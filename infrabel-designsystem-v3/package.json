@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "release": "rmdir /s /q dist && mkdir dist && xcopy src dist /e && sass --update src/styles.scss:../dist/design-system-base.css && sass --update src/styles.scss:../dist/design-system-base.css --style compressed"
+    "release": "(if exist dist rmdir /s /q dist) && mkdir dist && xcopy src dist /e && sass --update src/styles.scss:../dist/design-system-base.css && sass --update src/styles.scss:../dist/design-system-base.css --style compressed"
   },
   "author": "",
   "license": "ISC",
