@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "infrabel-theme-primeng-v17": {
+    "infrabel-theme-primeng-2024": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/theme-primeng-v17",
+            "outputPath": "dist/theme-primeng-2024",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],

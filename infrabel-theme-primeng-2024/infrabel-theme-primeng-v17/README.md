@@ -1,6 +1,6 @@
-# ThemePrimengV17
+# ThemePrimeng2024
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.0.
+This project generates an npm package allowing the user to add a custom primeng theme (SCSS, CSS) based on the 2024 Design system. Common Fonts, icons and (S)CSS variables are added from the reusable npm package designsystem-v3, which contains the base variables and assets for any Infrabel theme.
 
 ## Development server
 

@@ -1,12 +1,13 @@
 {
-  "name": "infrabel-theme-primeng",
+  "name": "infrabel-theme-primeng-v17",
   "version": "17.3.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "release": "rmdir /s /q dist && mkdir dist && sass --update src/styles.scss:../dist/infrabel-primeng-v17/infrabel-primeng-theme.css && sass --update src/styles.scss:../dist/infrabel-primeng-v17/infrabel-primeng-theme.min.css --style compressed"
   },
   "private": true,
   "dependencies": {

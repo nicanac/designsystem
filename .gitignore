@@ -127,5 +127,5 @@ out
 .pnp.*
 
 # App
-**/*/.angular/cache
-**/*/node_modules
+.angular/cache
+dist
