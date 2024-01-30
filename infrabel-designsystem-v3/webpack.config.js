@@ -14,8 +14,16 @@ module.exports = {
     static: path.resolve(__dirname, './dist'),
   },
   plugins: [
+    new CopyPlugin({
+      patterns: [
+        { from: 'src/scss', to: 'scss' },
+        { from: 'node_modules/font-awesome/fonts/', to: 'assets/fonts' },
+        { from: 'src/assets/fonts/', to: 'assets/fonts' },
+        { from: 'src/styles.scss', to: 'styles.scss', force: true },
+      ],
+    }),
     new MiniCssExtractPlugin({
-      filename: 'styles.css',
+      filename: 'styles.min.css',
     }),
     new ReplaceInFileWebpackPlugin([
       {
@@ -23,12 +31,16 @@ module.exports = {
         test: [/\.css$/, /\.scss/],
         rules: [
           {
-            search: /version/gi,
-            replace: '1.0.0',
+            search: '../node_modules/font-awesome/fonts/',
+            replace: './assets/fonts/',
           },
           {
             search: '../fonts/fontawesome',
             replace: './assets/fonts/fontawesome',
+          },
+          {
+            search: '../../assets/fonts/inter.woff2',
+            replace: './assets/fonts/inter.woff2',
           },
         ],
       },
@@ -41,22 +53,19 @@ module.exports = {
         // parameters for "before watch compilation" stage.
       },
       after: {
-        test: [
-          {
-            folder: 'dist',
-            method: (absoluteItemPath) => {
-              return new RegExp(
-                /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-                'm'
-              ).test(absoluteItemPath);
-            },
-            recursive: false,
-          },
-        ],
+        // test: [
+        //   {
+        //     folder: 'dist',
+        //     method: (absoluteItemPath) => {
+        //       return new RegExp(
+        //         /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+        //         'm'
+        //       ).test(absoluteItemPath);
+        //     },
+        //     recursive: false,
+        //   },
+        // ],
       },
-    }),
-    new CopyPlugin({
-      patterns: [{ from: 'src/scss', to: 'scss' }, 'src/styles.scss'],
     }),
   ],
 
@@ -73,28 +82,31 @@ module.exports = {
           },
         ],
       },
-      {
-        test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: '[name].[ext]',
-              outputPath: 'assets/fonts/',
-            },
-          },
-        ],
-      },
+      // {
+      //   test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
+      //   use: [
+      //     {
+      //       loader: 'file-loader',
+      //       options: {
+      //         name: '[name].[ext]',
+      //         outputPath: 'assets/fonts/',
+      //       },
+      //     },
+      //   ],
+      // },
       {
         test: /\.(scss|css)$/,
         use: [
           MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
+            options: {
+              url: false,
+            },
           },
-          {
-            loader: 'resolve-url-loader',
-          },
+          // {
+          //   loader: 'resolve-url-loader',
+          // },
           {
             loader: 'sass-loader',
             options: {
