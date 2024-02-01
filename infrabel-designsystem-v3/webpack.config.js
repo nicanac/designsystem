@@ -20,6 +20,8 @@ module.exports = {
         { from: 'node_modules/font-awesome/fonts/', to: 'assets/fonts' },
         { from: 'src/assets/fonts/', to: 'assets/fonts' },
         { from: 'src/styles.scss', to: 'styles.scss', force: true },
+        'package.json',
+        '.npmrc',
       ],
     }),
     new MiniCssExtractPlugin({

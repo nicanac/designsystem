@@ -1,6 +1,0 @@
-# ThemePrimeng2024
-
-This project generates an npm package allowing the user to add a custom primeng theme (SCSS, CSS) based on the 2024 Design system. Common Fonts, icons and (S)CSS variables are added from the reusable npm package designsystem-v3, which contains the base variables and assets for any Infrabel theme.
-
-Folder src/scss/primeng/theme-base shouldn't be modified. We only work in src/scss/primeng/themes/infrabel-custom-theme.
-If any scss or css variable value needs to be adapted, it can only be made in npm package designsystem-v3. If primeng variable names change, the new variable name has to be added in \_variables.scss of the infrabel-custom-theme.

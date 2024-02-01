@@ -10,8 +10,8 @@ pool:
   vmImage: "windows-latest"
 
 variables:
-  projectFolder: "./infrabel-theme-primeng-2024/infrabel-theme-primeng-2024-v17"
-  resultFolder: "./infrabel-theme-primeng-2024/dist/infrabel-theme-primeng-2024-v17"
+  projectFolder: "./infrabel-theme-primeng/infrabel-theme-primeng-v17"
+  resultFolder: "./infrabel-theme-primeng/dist/infrabel-theme-primeng-v17"
 
 steps:
   - task: Npm@1

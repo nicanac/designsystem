@@ -1,8 +1,0 @@
-{
-  "scripts": {
-    "build": "ng build"
-  },
-  "dependencies": {
-    "primeng": "^17.4.0"
-  }
-}
