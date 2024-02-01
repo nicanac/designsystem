@@ -4,11 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "webpack build --config webpack.config.js --mode production",
     "packagr": "ng-packagr -p ng-package.json",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "release": "(if exist dist\\infrabel-primeng-v17 rmdir /s /q dist\\infrabel-primeng-v17) && mkdir dist\\infrabel-primeng-v17\\assets  && mkdir dist\\infrabel-primeng-v17\\scss && xcopy src\\assets dist\\infrabel-primeng-v17\\assets /e && xcopy src\\scss dist\\infrabel-primeng-v17\\scss /e && copy src\\styles.scss dist\\infrabel-primeng-v17\\styles.scss && sass --update src/styles.scss:dist/infrabel-primeng-v17/infrabel-primeng-theme.css && sass --update src/styles.scss:dist/infrabel-primeng-v17/infrabel-primeng-theme.min.css --style compressed"
+    "test": "ng test"
   },
   "private": true,
   "peerDependencies": {
@@ -31,13 +30,28 @@
     "@angular/cli": "^17.1.0",
     "@angular/compiler-cli": "^17.1.0",
     "@types/jasmine": "~5.1.0",
+    "copy-webpack-plugin": "^12.0.2",
+    "css-loader": "^6.9.1",
+    "file-loader": "^6.2.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "mini-css-extract-plugin": "^2.7.7",
     "ng-packagr": "^17.1.2",
-    "typescript": "~5.3.2"
+    "node-sass": "^9.0.0",
+    "path": "^0.12.7",
+    "remove-files-webpack-plugin": "^1.5.0",
+    "replace-in-file-webpack-plugin": "^1.0.6",
+    "resolve-url-loader": "^5.0.0",
+    "sass": "^1.70.0",
+    "sass-loader": "^14.0.0",
+    "style-loader": "^3.3.4",
+    "typescript": "~5.3.2",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
   }
 }

@@ -31,15 +31,11 @@ module.exports = {
         test: [/\.css$/, /\.scss/],
         rules: [
           {
-            search: '../node_modules/font-awesome/fonts/',
-            replace: './assets/fonts/',
-          },
-          {
-            search: '../fonts/fontawesome',
+            search: /\.\.\/fonts\/fontawesome/gi,
             replace: './assets/fonts/fontawesome',
           },
           {
-            search: '../../assets/fonts/inter.woff2',
+            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
             replace: './assets/fonts/inter.woff2',
           },
         ],
