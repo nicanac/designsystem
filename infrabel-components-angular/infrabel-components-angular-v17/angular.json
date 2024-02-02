@@ -3,23 +3,23 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "infrabel-angular-library": {
+    "infrabel-components-angular": {
       "projectType": "library",
-      "root": "projects/infrabel-angular-library",
-      "sourceRoot": "projects/infrabel-angular-library/src",
+      "root": "projects/infrabel-components-angular",
+      "sourceRoot": "projects/infrabel-components-angular/src",
       "prefix": "inf",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
-            "project": "projects/infrabel-angular-library/ng-package.json"
+            "project": "projects/infrabel-components-angular/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/infrabel-angular-library/tsconfig.lib.prod.json"
+              "tsConfig": "projects/infrabel-components-angular/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/infrabel-angular-library/tsconfig.lib.json"
+              "tsConfig": "projects/infrabel-components-angular/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
@@ -27,7 +27,7 @@
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "tsConfig": "projects/infrabel-angular-library/tsconfig.spec.json",
+            "tsConfig": "projects/infrabel-components-angular/tsconfig.spec.json",
             "polyfills": ["zone.js", "zone.js/testing"]
           }
         }

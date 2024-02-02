@@ -1,5 +1,5 @@
 {
-  "name": "design-system-test-lib",
+  "name": "@infrabel/infrabel-components-angular",
   "version": "0.0.1",
   "scripts": {
     "ng": "ng",
