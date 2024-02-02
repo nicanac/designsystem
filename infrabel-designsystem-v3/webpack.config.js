@@ -36,8 +36,8 @@ module.exports = {
         test: [/\.css$/],
         rules: [
           {
-            search: /font-awesome\/fonts/gi,
-            replace: './assets/fonts',
+            search: /\.\.\/fonts\/fontawesome/gi,
+            replace: './assets/fonts/fontawesome',
           },
           {
             search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
@@ -89,9 +89,9 @@ module.exports = {
           MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
-            // options: {
-            //   url: false,
-            // },
+            options: {
+              url: false,
+            },
           },
 
           {

@@ -28,22 +28,22 @@ module.exports = {
     // new MiniCssExtractPlugin({
     //   filename: 'styles.min.css',
     // }),
-    // new ReplaceInFileWebpackPlugin([
-    //   {
-    //     dir: 'test',
-    //     files: ['index.js'],
-    //     rules: [
-    //       {
-    //         search: /\.\.\/fonts\/fontawesome/gi,
-    //         replace: './assets/fonts/fontawesome',
-    //       },
-    //       {
-    //         search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-    //         replace: './assets/fonts/inter.woff2',
-    //       },
-    //     ],
-    //   },
-    // ]),
+    new ReplaceInFileWebpackPlugin([
+      {
+        dir: 'test',
+        files: ['index.js'],
+        rules: [
+          {
+            search: /\.\.\/fonts\/fontawesome/gi,
+            replace: './assets/fonts/fontawesome',
+          },
+          {
+            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
+            replace: './assets/fonts/inter.woff2',
+          },
+        ],
+      },
+    ]),
     new RemovePlugin({
       before: {
         include: ['./test'],

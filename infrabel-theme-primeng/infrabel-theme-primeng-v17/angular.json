@@ -58,10 +58,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "theme-primeng-v17:build:production"
+              "buildTarget": "infrabel-theme-primeng:build:production"
             },
             "development": {
-              "buildTarget": "theme-primeng-v17:build:development"
+              "buildTarget": "infrabel-theme-primeng:build:development"
             }
           },
           "defaultConfiguration": "development"
