@@ -1,15 +1,15 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TestexampleComponent } from './features/testexample/testexample.component';
 
+import * as lib from '../../../infrabel-angular-library/src/public-api';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, TestexampleComponent],
+  imports: [RouterOutlet, lib.ExampleComponent],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  title = 'testapp';
+  title = 'Infrabel Library demo app';
 }

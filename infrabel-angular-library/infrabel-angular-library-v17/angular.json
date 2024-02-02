@@ -57,11 +57,13 @@
               "projects/infrabel-demo-app/src/favicon.ico",
               "projects/infrabel-demo-app/src/assets"
             ],
-            "styles": [
-              "projects/infrabel-demo-app/src/styles.scss",
-              "node_modules/primeng/resources/themes/lara-light-blue/theme.css",
-              "node_modules/primeng/resources/primeng.min.css"
-            ],
+            "styles": ["projects/infrabel-demo-app/src/styles.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/infrabel-demo-app/src/scss",
+                "node_modules/@infrabel/infrabel-designsystem/scss/base"
+              ]
+            },
             "scripts": []
           },
           "configurations": {
@@ -117,6 +119,12 @@
               "projects/infrabel-demo-app/src/assets"
             ],
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "projects/infrabel-demo-app/src/scss",
+                "node_modules/@infrabel/infrabel-designsystem/scss/base"
+              ]
+            },
             "scripts": []
           }
         }

@@ -30,7 +30,7 @@ module.exports = {
     new ReplaceInFileWebpackPlugin([
       {
         dir: "../dist/infrabel-theme-primeng-v17",
-        test: [/\.css$/, /\.scss/],
+        test: [/\.css$/],
         rules: [
           {
             search: /\.\.\/fonts\/fontawesome/gi,
