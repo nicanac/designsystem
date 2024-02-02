@@ -18,7 +18,10 @@ module.exports = {
       patterns: [
         { from: 'src/scss', to: 'scss' },
         { from: 'node_modules/font-awesome/fonts/', to: 'assets/fonts' },
-        { from: 'src/assets/fonts/', to: 'assets/fonts' },
+        {
+          from: 'src/assets/fonts/inter.woff2',
+          to: 'assets/fonts/inter.woff2',
+        },
         { from: 'src/styles.scss', to: 'styles.scss', force: true },
         'package.json',
         '.npmrc',
@@ -30,7 +33,7 @@ module.exports = {
     new ReplaceInFileWebpackPlugin([
       {
         dir: 'dist',
-        test: [/\.css$/, /\.scss/],
+        test: [/\.css$/],
         rules: [
           {
             search: /\.\.\/fonts\/fontawesome/gi,
@@ -80,31 +83,17 @@ module.exports = {
           },
         ],
       },
-      // {
-      //   test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-      //   use: [
-      //     {
-      //       loader: 'file-loader',
-      //       options: {
-      //         name: '[name].[ext]',
-      //         outputPath: 'assets/fonts/',
-      //       },
-      //     },
-      //   ],
-      // },
       {
         test: /\.(scss|css)$/,
         use: [
           MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
-            options: {
-              url: false,
-            },
+            // options: {
+            //   url: false,
+            // },
           },
-          // {
-          //   loader: 'resolve-url-loader',
-          // },
+
           {
             loader: 'sass-loader',
             options: {

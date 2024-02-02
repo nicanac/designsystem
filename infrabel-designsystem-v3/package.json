@@ -1,11 +1,12 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.3",
+  "version": "3.0.8",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm version patch && webpack build --config webpack.config.js --mode production",
-    "publish": "cd dist && npm publish"
+    "test": "webpack build --config webpack-test.config.js --mode development --watch",
+    "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
+    "publishPackage": "cd dist && npm publish"
   },
   "author": "",
   "license": "ISC",
