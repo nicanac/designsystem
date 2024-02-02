@@ -129,3 +129,4 @@ out
 # App
 .angular/cache
 dist
+infrabel-designsystem-v3/test
