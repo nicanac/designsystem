@@ -1,5 +1,5 @@
 {
-  "name": "infrabel-theme-primeng",
+  "name": "@infrabel/infrabel-theme-primeng",
   "version": "17.0.1",
   "scripts": {
     "ng": "ng",
@@ -8,9 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
-    "publish": "cd ../dist/infrabel-theme-primeng-v17 && npm publish"
+    "publishPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish"
   },
-  "private": true,
+  "private": false,
   "peerDependencies": {
     "@angular/animations": "^17.1.0",
     "@angular/common": "^17.1.0",

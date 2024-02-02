@@ -1,0 +1,126 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "infrabel-angular-library": {
+      "projectType": "library",
+      "root": "projects/infrabel-angular-library",
+      "sourceRoot": "projects/infrabel-angular-library/src",
+      "prefix": "inf",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/infrabel-angular-library/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/infrabel-angular-library/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/infrabel-angular-library/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/infrabel-angular-library/tsconfig.spec.json",
+            "polyfills": ["zone.js", "zone.js/testing"]
+          }
+        }
+      }
+    },
+    "infrabel-demo-app": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/infrabel-demo-app",
+      "sourceRoot": "projects/infrabel-demo-app/src",
+      "prefix": "inf",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/infrabel-demo-app",
+            "index": "projects/infrabel-demo-app/src/index.html",
+            "browser": "projects/infrabel-demo-app/src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "projects/infrabel-demo-app/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/infrabel-demo-app/src/favicon.ico",
+              "projects/infrabel-demo-app/src/assets"
+            ],
+            "styles": [
+              "projects/infrabel-demo-app/src/styles.scss",
+              "node_modules/primeng/resources/themes/lara-light-blue/theme.css",
+              "node_modules/primeng/resources/primeng.min.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "infrabel-demo-app:build:production"
+            },
+            "development": {
+              "buildTarget": "infrabel-demo-app:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "infrabel-demo-app:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "tsConfig": "projects/infrabel-demo-app/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "projects/infrabel-demo-app/src/favicon.ico",
+              "projects/infrabel-demo-app/src/assets"
+            ],
+            "styles": ["projects/infrabel-demo-app/src/styles.scss"],
+            "scripts": []
+          }
+        }
+      }
+    }
+  }
+}
