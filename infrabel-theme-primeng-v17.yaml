@@ -1,0 +1,30 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  - main
+
+pool:
+  vmImage: "windows-latest"
+
+variables:
+  projectFolder: "./infrabel-theme-primeng/infrabel-theme-primeng-v17"
+  resultFolder: "./infrabel-theme-primeng/dist/infrabel-theme-primeng-v17"
+
+steps:
+  - task: Npm@1
+    displayName: "Build the library"
+    inputs:
+      command: "custom"
+      customCommand: run build
+      workingDir: $(projectFolder)
+
+  - task: Npm@1
+    displayName: "publish the package"
+    inputs:
+      command: publish
+      workingDir: $(resultFolder)
+      publishRegistry: useFeed
+      publishFeed: infrabel-designsystem-v3

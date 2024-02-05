@@ -127,5 +127,7 @@ out
 .pnp.*
 
 # App
-.angular/cache
+**/.angular
+./infrabel-theme-primeng/infrabel-theme-primeng-v17/.angular
 dist
+infrabel-designsystem-v3/test

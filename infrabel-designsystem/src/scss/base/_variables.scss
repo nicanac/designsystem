@@ -1,0 +1,20 @@
+// Naming should be made from Versett's Figma
+// These are default variables that should be used in every themes.
+
+// Example
+
+$text-color-example: #f00 !default;
+$font-family-example: 'Inter', sans-serif !default;
+:root {
+  --text-color-example: #{$text-color-example};
+  --font-family-example: #{$font-family-example};
+}
+
+/*
+in Primeng Theme, the variable for the text color should be adapted like this, for example:
+
+$primeng-text-color-example: $text-color-example !default;
+:root {
+  --primeng-text-color-example: var(--text-color-example);
+}
+*/
