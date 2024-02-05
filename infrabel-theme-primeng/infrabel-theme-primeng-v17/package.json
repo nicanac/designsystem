@@ -55,7 +55,7 @@
     "webpack-dev-server": "^4.15.1"
   },
   "dependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.25",
+    "@infrabel/infrabel-designsystem": "^3.0.30",
     "font-awesome": "^4.7.0"
   }
 }
