@@ -16,10 +16,13 @@ module.exports = {
   plugins: [
     new CopyPlugin({
       patterns: [
-        { from: 'node_modules/font-awesome/fonts/', to: 'assets/fonts' },
+        // {
+        //   from: 'node_modules/@fortawesome/fontawesome-free/webfonts/',
+        //   to: 'assets/fonts',
+        // },
         {
-          from: 'src/assets/fonts/inter.woff2',
-          to: 'assets/fonts/inter.woff2',
+          from: 'src/assets/fonts/',
+          to: 'assets/fonts/',
         },
         { from: 'index.html', to: 'index.html' },
         // { from: 'src/styles.scss', to: 'styles.scss', force: true },
@@ -34,12 +37,8 @@ module.exports = {
         files: ['index.js'],
         rules: [
           {
-            search: /\.\.\/fonts\/fontawesome/gi,
-            replace: './assets/fonts/fontawesome',
-          },
-          {
-            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-            replace: './assets/fonts/inter.woff2',
+            search: /\.\.\/\.\.\/assets\/fonts/gi,
+            replace: './assets/fonts',
           },
         ],
       },
