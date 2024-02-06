@@ -8,8 +8,8 @@
     "build:webpack": "webpack build --config webpack.config.js --mode production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "buildPackage": "npm run build:webpack && ng build infrabel-components-angular",
-    "publishPackage": "npm version patch && npm publish infrabel-components-angular"
+    "buildPackage": "npm run build:webpack && npm version patch && ng build infrabel-components-angular",
+    "publishPackage": "npm publish infrabel-components-angular"
   },
   "private": false,
   "dependencies": {
