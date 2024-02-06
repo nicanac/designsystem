@@ -17,7 +17,10 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         { from: "src/scss", to: "scss" },
-        { from: "node_modules/font-awesome/fonts/", to: "assets/fonts" },
+        {
+          from: "node_modules/@fortawesome/fontawesome-free/webfonts/",
+          to: "assets/fonts",
+        },
         { from: "src/assets/fonts/", to: "assets/fonts" },
         { from: "src/styles.scss", to: "styles.scss", force: true },
         "package.json",
@@ -33,8 +36,8 @@ module.exports = {
         test: [/\.css$/],
         rules: [
           {
-            search: /\.\.\/fonts\/fontawesome/gi,
-            replace: "./assets/fonts/fontawesome",
+            search: /\.\.\/webfonts/gi,
+            replace: "./assets/fonts",
           },
           {
             search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
@@ -47,23 +50,6 @@ module.exports = {
       before: {
         include: ["../dist/infrabel-theme-primeng-v17"],
         allowRootAndOutside: true,
-      },
-      watch: {
-        // parameters for "before watch compilation" stage.
-      },
-      after: {
-        // test: [
-        //   {
-        //     folder: 'dist',
-        //     method: (absoluteItemPath) => {
-        //       return new RegExp(
-        //         /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-        //         'm'
-        //       ).test(absoluteItemPath);
-        //     },
-        //     recursive: false,
-        //   },
-        // ],
       },
     }),
   ],
@@ -81,18 +67,6 @@ module.exports = {
           },
         ],
       },
-      // {
-      //   test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
-      //   use: [
-      //     {
-      //       loader: 'file-loader',
-      //       options: {
-      //         name: '[name].[ext]',
-      //         outputPath: 'assets/fonts/',
-      //       },
-      //     },
-      //   ],
-      // },
       {
         test: /\.(scss|css)$/,
         use: [
@@ -103,9 +77,6 @@ module.exports = {
               url: false,
             },
           },
-          // {
-          //   loader: 'resolve-url-loader',
-          // },
           {
             loader: "sass-loader",
             options: {

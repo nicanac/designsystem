@@ -17,10 +17,13 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         { from: 'src/scss', to: 'scss' },
-        { from: 'node_modules/font-awesome/fonts/', to: 'assets/fonts' },
+        // {
+        //   from: 'node_modules/@fortawesome/fontawesome-free/webfonts/',
+        //   to: 'assets/fonts',
+        // },
         {
-          from: 'src/assets/fonts/inter.woff2',
-          to: 'assets/fonts/inter.woff2',
+          from: 'src/assets/fonts/',
+          to: 'assets/fonts/',
         },
         { from: 'src/styles.scss', to: 'styles.scss', force: true },
         'package.json',
@@ -30,22 +33,39 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: 'styles.min.css',
     }),
+    // new ReplaceInFileWebpackPlugin([
+    //   {
+    //     dir: 'dist',
+    //     test: [/\.css$/],
+    //     rules: [
+    //       {
+    //         search: /\.\.\/webfonts/gi,
+    //         replace: './assets/fonts',
+    //       },
+    //       {
+    //         search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
+    //         replace: './assets/fonts/inter.woff2',
+    //       },
+    //     ],
+    //   },
+    // ]),
     new ReplaceInFileWebpackPlugin([
       {
         dir: 'dist',
-        test: [/\.css$/],
+        test: [/\.scss$/],
         rules: [
           {
-            search: /\.\.\/fonts\/fontawesome/gi,
-            replace: './assets/fonts/fontawesome',
+            search: /\#\{\$fa-font-path\}/gi,
+            replace: '../../../assets/fonts',
           },
-          {
-            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-            replace: './assets/fonts/inter.woff2',
-          },
+          // {
+          //   search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
+          //   replace: '../../assets/fonts/inter.woff2',
+          // },
         ],
       },
     ]),
+
     new RemovePlugin({
       before: {
         include: ['./dist'],
