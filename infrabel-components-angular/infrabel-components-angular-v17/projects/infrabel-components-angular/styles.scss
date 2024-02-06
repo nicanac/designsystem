@@ -1,3 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
+/* This is the SCSS used to build the styles.min.css in the package */
 
-@import "@infrabel/infrabel-theme-primeng/styles.scss";
+@import "@infrabel/infrabel-theme-primeng/styles";
+@import "./scss/index";

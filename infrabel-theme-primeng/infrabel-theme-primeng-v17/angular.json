@@ -24,7 +24,7 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets", "src/scss"],
-            "styles": ["src/styles.scss"],
+            "styles": ["src/styles-dev.scss"],
             "stylePreprocessorOptions": {
               "includePaths": ["src/scss"]
             },

@@ -1,27 +1,14 @@
-# design-system-test-lib
+#infrabel-components-angular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.1.
+This project generates an npm package allowing the user to add a custom primeng theme (SCSS, CSS) based on the 2024 Design system. Common Fonts, icons and (S)CSS variables are added from the reusable npm package designsystem-v3, which contains the base variables and assets for any Infrabel theme.
 
-## Development server
+Folder src/scss/primeng/theme-base shouldn't be modified. We only work in src/scss/primeng/themes/infrabel-custom-theme.
+If any scss or css variable value needs to be adapted, it can only be made in npm package designsystem-v3. If primeng variable names change, the new variable name has to be added in \_variables.scss of the infrabel-custom-theme.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+To run: `npm run start`.
 
-## Code scaffolding
+To build the package: `npm run buildPackage`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+To publish the package: `npm run publishPackage`.
 
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+To be improved: Currently, a "styles-dev.scss", only used in ng serve and not in package publishing, has been added to avoid being dependant on infrabel-designsystem npm package and directly relying on ../../../infrabel-designsystem/src/styles.scss. This is not very clean.
