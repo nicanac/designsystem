@@ -1,3 +1,3 @@
 /* You can add global styles to this file, and also import other style files */
-
-@import "@infrabel/infrabel-theme-primeng/styles.scss";
+$fa-font-path: "../../../../../infrabel-designsystem/src/assets/fonts/" !default;
+@import "../../../../../infrabel-theme-primeng/infrabel-theme-primeng-v17/src/styles-dev.scss";
