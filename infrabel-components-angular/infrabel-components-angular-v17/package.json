@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-components-angular",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -9,7 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "buildPackage": "npm run build:webpack && npm version patch && ng build infrabel-components-angular",
-    "publishPackage": "ng publish @infrabel/infrabel-components-angular"
+    "publishPackage": "npm publish @infrabel/infrabel-components-angular"
   },
   "private": false,
   "dependencies": {
