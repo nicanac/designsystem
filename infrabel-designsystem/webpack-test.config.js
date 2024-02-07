@@ -1,11 +1,24 @@
 const path = require('path');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ReplaceInFileWebpackPlugin = require('replace-in-file-webpack-plugin');
 const RemovePlugin = require('remove-files-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: path.resolve(__dirname, './src/index.js'),
+  entry: [
+    path.resolve(__dirname, './src/index.js'),
+    // path.resolve(
+    //   __dirname,
+    //   './node_modules/@fortawesome/fontawesome-free/js/fontawesome.min.js'
+    // ),
+    // path.resolve(
+    //   __dirname,
+    //   './node_modules/@fortawesome/fontawesome-free/js/regular.min.js'
+    // ),
+    // path.resolve(
+    //   __dirname,
+    //   './node_modules/@fortawesome/fontawesome-free/css/svg-with-js.min.css'
+    // ),
+  ],
   output: {
     path: path.resolve(__dirname, './test'),
     filename: 'index.js',
@@ -13,24 +26,17 @@ module.exports = {
   devServer: {
     static: path.resolve(__dirname, './test'),
   },
+  devtool: 'eval-source-map',
   plugins: [
     new CopyPlugin({
       patterns: [
-        // {
-        //   from: 'node_modules/@fortawesome/fontawesome-free/webfonts/',
-        //   to: 'assets/fonts',
-        // },
         {
-          from: 'src/assets/fonts/',
-          to: 'assets/fonts/',
+          from: 'src/assets/',
+          to: 'assets/',
         },
-        { from: 'index.html', to: 'index.html' },
-        // { from: 'src/styles.scss', to: 'styles.scss', force: true },
+        { from: './src/index.html', to: 'index.html' },
       ],
     }),
-    // new MiniCssExtractPlugin({
-    //   filename: 'styles.min.css',
-    // }),
     new ReplaceInFileWebpackPlugin([
       {
         dir: 'test',
@@ -39,6 +45,10 @@ module.exports = {
           {
             search: /\.\.\/\.\.\/assets\/fonts/gi,
             replace: './assets/fonts',
+          },
+          {
+            search: /\.\/webfonts/gi,
+            replace: './node_modules/@fortawesome/fontawesome-free/webfonts',
           },
         ],
       },
@@ -53,22 +63,10 @@ module.exports = {
   ],
   module: {
     rules: [
-      // {
-      //   test: /.scss$/,
-      //   use: [
-      //     {
-      //       loader: 'file-loader',
-      //       options: {
-      //         name: '[name].[ext]',
-      //       },
-      //     },
-      //   ],
-      // },
       {
         test: /\.(scss|css)$/,
         use: [
           'style-loader',
-          // MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
             options: {

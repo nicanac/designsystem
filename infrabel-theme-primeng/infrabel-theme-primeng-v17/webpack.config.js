@@ -5,7 +5,14 @@ const RemovePlugin = require("remove-files-webpack-plugin");
 const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = {
-  entry: path.resolve(__dirname, "./src/index.js"),
+  entry: [
+    path.resolve(
+      __dirname,
+      "./node_modules/@fortawesome/fontawesome-free/css/all.min.css"
+    ),
+
+    path.resolve(__dirname, "./src/index.js"),
+  ],
   output: {
     path: path.resolve(__dirname, "../dist/infrabel-theme-primeng-v17"),
     filename: "bundle.js",
@@ -42,6 +49,16 @@ module.exports = {
           {
             search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
             replace: "./assets/fonts/inter.woff2",
+          },
+        ],
+      },
+      {
+        dir: "../dist/infrabel-theme-primeng-v17",
+        test: [/\.scss$/],
+        rules: [
+          {
+            search: '@import "@infrabel/infrabel-designsystem/styles";',
+            replace: "",
           },
         ],
       },

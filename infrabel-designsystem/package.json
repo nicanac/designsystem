@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.0",
+  "version": "3.0.2",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -10,7 +10,7 @@
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
+  "peerDependencies": {
     "@fortawesome/fontawesome-free": "^6.5.1"
   },
   "devDependencies": {
@@ -22,7 +22,6 @@
     "path": "^0.12.7",
     "remove-files-webpack-plugin": "^1.5.0",
     "replace-in-file-webpack-plugin": "^1.0.6",
-    "resolve-url-loader": "^5.0.0",
     "sass": "^1.70.0",
     "sass-loader": "^14.0.0",
     "style-loader": "^3.3.4",
