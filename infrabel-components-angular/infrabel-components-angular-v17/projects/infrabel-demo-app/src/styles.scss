@@ -1,3 +1,4 @@
-/* You can add global styles to this file, and also import other style files */
-
-@import "@infrabel/infrabel-theme-primeng/styles.scss";
+/* This SCSS is only used in the demo app. All changes should be made in infrabel-components-angular/scss */
+$fa-font-path: "../../../../../infrabel-designsystem/src/assets/fonts/" !default;
+@import "../../../../../infrabel-theme-primeng/infrabel-theme-primeng-v17/src/styles-dev.scss";
+@import "../../infrabel-components-angular/scss/index";

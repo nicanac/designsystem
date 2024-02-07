@@ -20,7 +20,7 @@
     "module": "ES2022",
     "useDefineForClassFields": false,
     "paths": {
-      "infrabel-components-angular": ["./dist/infrabel-components-angular"]
+      "infrabel-components-angular": ["./dist/infrabel-components-angular-v17"]
     },
     "lib": ["ES2022", "dom"]
   },
