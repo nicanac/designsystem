@@ -19,14 +19,6 @@ module.exports = {
     ),
   },
   plugins: [
-    new CopyPlugin({
-      patterns: [
-        {
-          from: "node_modules/@infrabel/infrabel-theme-primeng/assets/fonts/",
-          to: "assets/fonts/",
-        },
-      ],
-    }),
     new MiniCssExtractPlugin({
       filename: "styles.min.css",
     }),
@@ -38,22 +30,6 @@ module.exports = {
         ],
       },
     }),
-    new ReplaceInFileWebpackPlugin([
-      {
-        dir: "./projects/infrabel-components-angular/src",
-        test: [/\.css$/],
-        rules: [
-          {
-            search: /\.\.\/\.\.\/\.\.\/assets\/fonts/gi,
-            replace: "./assets/fonts",
-          },
-          {
-            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-            replace: "./assets/fonts/inter.woff2",
-          },
-        ],
-      },
-    ]),
   ],
 
   module: {
