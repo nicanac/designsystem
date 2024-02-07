@@ -87,7 +87,11 @@
             "stylePreprocessorOptions": {
               "includePaths": ["src/scss"]
             },
-            "scripts": []
+            "scripts": [
+              "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
+              "@infrabel/infrabel-designsystem/assets/js/fontawesome.min.js",
+              "@infrabel/infrabel-designsystem/assets/js/brands.min.js"
+            ]
           }
         }
       }
