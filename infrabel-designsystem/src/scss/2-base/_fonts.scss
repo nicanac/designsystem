@@ -1,47 +1,53 @@
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-Regular",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-Regular',
   400,
   normal,
-  woff2
+  woff2,
+  swap
 );
 
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-Italic",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-Italic',
   400,
   italic,
-  woff2
+  woff2,
+  swap
 );
 
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-Medium",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-Medium',
   500,
   normal,
-  woff2
+  woff2,
+  swap
 );
 
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-MediumItalic",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-MediumItalic',
   500,
   italic,
-  woff2
+  woff2,
+  swap
 );
 
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-SemiBold",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-SemiBold',
   600,
   normal,
-  woff2
+  woff2,
+  swap
 );
 
 @include fontface(
-  "Inter",
-  "#{get($vars, "path", "fonts")}/Inter-SemiBoldItalic",
+  'Inter',
+  '#{get($vars, 'path', 'fonts')}/Inter-SemiBoldItalic',
   600,
   italic,
-  woff2
+  woff2,
+  swap
 );

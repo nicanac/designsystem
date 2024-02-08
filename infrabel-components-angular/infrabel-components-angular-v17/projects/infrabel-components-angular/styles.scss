@@ -1,4 +1,5 @@
 /* This is the SCSS used to build the styles.min.css in the package */
-
-@import "@infrabel/infrabel-theme-primeng/styles";
+// TODO: optimize the 2 first lines when Gaëtan's integration will be imported
+@import "@infrabel/infrabel-designsystem/scss/base/mixins";
+@import "@infrabel/infrabel-designsystem/scss/base/variables";
 @import "./scss/index";

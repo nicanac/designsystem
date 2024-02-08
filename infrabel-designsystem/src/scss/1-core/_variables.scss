@@ -1,17 +1,17 @@
-$vars : (
-    "path": (
-        "fonts": "assets/fonts",
-        "img": "assets/img",
-      ),
-    "breakpoints": (
-        "large": 1200px,
-        "desktop": 992px,
-        "tablet": 768px,
-        "phone": 480px,
-    ),
-    "z-indexes": (
-        'modal',
-        'floating',
-        'page',
-    )
+$vars: (
+  'path': (
+    'fonts': '../../assets/fonts',
+    'img': '../../assets/img',
+  ),
+  'breakpoints': (
+    'large': 1200px,
+    'desktop': 992px,
+    'tablet': 768px,
+    'phone': 480px,
+  ),
+  'z-indexes': (
+    'modal',
+    'floating',
+    'page',
+  ),
 );

@@ -10,6 +10,7 @@ module.exports = {
     path: path.resolve(__dirname, './dist'),
     filename: 'bundle.js',
   },
+  mode: 'production',
   devServer: {
     static: path.resolve(__dirname, './dist'),
   },
@@ -35,8 +36,8 @@ module.exports = {
         test: [/\.css$/],
         rules: [
           {
-            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-            replace: './assets/fonts/inter.woff2',
+            search: /\.\.\/\.\.\/assets\/fonts/gi,
+            replace: './assets/fonts',
           },
         ],
       },
