@@ -1,0 +1,41 @@
+:root {
+    // Default
+    // ----------------------------------------------------------------
+    --fz-default: 1.6rem;
+
+    // Headings
+    // ----------------------------------------------------------------
+    --fz-heading-1: 3rem;
+    --fz-heading-2: 2.6rem;
+    --fz-heading-3: 2.4rem;
+    --fz-heading-4: 2rem;
+    --fz-heading-5: 1.8rem;
+    --fz-heading-6: 1.6rem;
+    
+    @include media('min','tablet') {
+        --fz-heading-1: 4.2rem;
+        --fz-heading-2: 3.4rem; 
+        --fz-heading-3: 2.8rem;
+        --fz-heading-4: 2.4rem;
+        --fz-heading-5: 2rem;
+        --fz-heading-6: 1.6rem;
+    }
+
+    // Body
+    // ----------------------------------------------------------------
+    --fz-text-l: 1.8rem;
+    --fz-text-m: var(--fz-default);
+    --fz-text-s: 1.4rem;
+    --fz-text-xs: 1.2rem;
+}
+
+// Map used to generate styles and classes
+// ----------------------------------------------------------------
+$headings : (
+    'h1' : var(--fz-heading-1),
+    'h2' : var(--fz-heading-2),
+    'h3' : var(--fz-heading-3),
+    'h4' : var(--fz-heading-4),
+    'h5' : var(--fz-heading-5),
+    'h6' : var(--fz-heading-6)
+);

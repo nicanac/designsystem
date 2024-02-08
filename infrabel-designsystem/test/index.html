@@ -6,10 +6,151 @@
     <script defer src="./assets/js/regular.min.js"></script>
     <script defer src="./assets/js/fontawesome.min.js"></script>
     <script defer src="./assets/js/brands.min.js"></script>
+
+    <style>
+
+      body {
+          display: grid;
+          place-items: center;
+          min-height: 100vh;
+          padding-top: 10rem;
+          padding-bottom: 10rem;
+      }
+      .section{
+          max-width: 800px;
+          margin-bottom: 170px;
+  
+          &.--colors {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 20px;
+              flex-wrap: wrap;
+          }
+  
+          &.--buttons {
+              position: relative;
+              text-align: center;
+              width: 100%;
+              padding-top: 4rem;
+              padding-bottom: 4rem;
+              
+              &::before {
+                  z-index: -1;
+                  content: '';
+                  border-radius: 24px;
+                  position: absolute;
+                  top: 0;
+                  bottom: 0;
+                  left: 0;
+                  right: 0;
+                  background-color: var(--theme-binary-light);
+                  opacity: .5;
+              }
+          }
+  
+          .section-cols {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              grid-gap: 30px;
+          }
+  
+          .section-title {
+              width: 100%;
+              text-align: center;
+              margin-bottom: 4rem;
+          }
+      }
+      .item {
+          width: 100px;
+          height: 100px;
+          border-radius: 50%;
+          border: solid var(--theme-borders) 1px;
+          box-shadow: inset 0 0 0 5px var(--theme-bg);
+          /* background: red; */
+      }
+  </style>
   </head>
-  <body>
+  <body class="theme-dark">
     <script src="./index.js"></script>
     test
-    <i class="far fa-envelope"></i>
+
+    <section class="section --buttons">
+      <h2 class="section-title">Buttons</h2>
+      
+      <button class="inf-btn --primary">.inf-btn.--primary</button>
+      <br><br><br>
+      
+      <button class="inf-btn --secondary">.inf-btn.--secondary</button>
+      <br><br><br>
+      
+      <button class="inf-btn --text">.inf-btn.--text</button>
+      <br><br><br>
+
+  </section>
+  
+  <section class="section --typo">
+      <h2 class="section-title">Typography</h2>
+      <div class="section-cols">
+          <div>
+              <h1>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h1>
+              <h2>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h2>
+              <h3>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h3>
+              <h4>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h4>
+              <h5>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h5>
+              <h6>
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </h6>
+          </div>
+          <div>
+              <div class="title-h1">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+              <div class="title-h2">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+              <div class="title-h3">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+              <div class="title-h4">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+              <div class="title-h5">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+              <div class="title-h6">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+              </div>
+          </div>
+      </div>
+
+      
+  </section>
+
+  <section class="section --colors">
+      <h2 class="section-title">Colors</h2>
+      <div class="item inf-background-primary"></div>
+      <div class="item inf-background-accent"></div>
+      <div class="item inf-background-text"></div>
+      <div class="item inf-background-text-secondary"></div>
+      <div class="item inf-background-bg-page"></div>
+      <div class="item inf-background-bg-page-lvl-100"></div>
+      <div class="item inf-background-bg-decor"></div>
+      <div class="item inf-background-functional-success"></div>
+      <div class="item inf-background-functional-warning"></div>
+      <div class="item inf-background-functional-error"></div>
+      <div class="item inf-background-binary-light"></div>
+      <div class="item inf-background-binary-dark"></div>
+  </section>
   </body>
 </html>

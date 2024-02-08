@@ -1,0 +1,82 @@
+// Font Face
+// ----------------------------------------------------------------
+@mixin fontface(
+  $name,
+  $path,
+  $weight: null,
+  $style: null,
+  $exts: eot woff2 woff ttf svg
+) {
+  $src: null;
+  $extmods: (
+    eot: "?",
+    svg: "#" + str-replace($name, " ", "_"),
+  );
+  $formats: (
+    otf: "opentype",
+    ttf: "truetype",
+  );
+  @each $ext in $exts {
+    $extmod: if(
+      map-has-key($extmods, $ext),
+      $ext + map-get($extmods, $ext),
+      $ext
+    );
+    $format: if(map-has-key($formats, $ext), map-get($formats, $ext), $ext);
+    $src: append(
+      $src,
+      url(quote($path + "." + $extmod)) format(quote($format)),
+      comma
+    );
+  }
+  @font-face {
+    font-family: quote($name);
+    font-style: $style;
+    font-weight: $weight;
+    src: $src;
+  } 
+}
+
+
+// Media Queries - Screen Size
+// ----------------------------------------------------------------
+@mixin media($minORmax, $break) {
+  @if ($minORmax == "min") {
+    $minORmax : 'min';
+  } @else if ($minORmax == "max") {
+    $minORmax : 'max';
+  } @else {
+    @error '@mixin media: wrong $minORmax value given';
+  }
+
+  @if (type_of($break) == number) {
+    $break: strip-unit($break);
+
+  } @else if (type_of(get($vars, 'breakpoints', $break)) == "number") {
+    $break: strip-unit(get($vars, 'breakpoints', $break));
+  } @else {
+    @error '@mixin media: $break should be a number or break point value (in $vars, _variables.scss)';
+  }
+  @if($minORmax == 'max') {
+    $break: $break - 1;
+  }
+  $break: $break + "px";
+  @media (#{$minORmax}-width: $break) {
+    @content; 
+  }
+}
+
+
+// Media Queries - Touch Screens
+// ----------------------------------------------------------------
+@mixin touch {
+  @media (hover: none) {
+      @content; 
+  }
+}
+
+@mixin no-touch {
+  @media (hover: hover) {
+      @content; 
+  }
+}

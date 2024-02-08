@@ -1,0 +1,32 @@
+//Get a value in a (nested) map
+// ----------------------------------------------------------------
+@function get($map, $keys...) {
+    $var-path: "$vars";
+    @each $key in $keys {
+      @if ($map == null) {
+        @error "`get()` function error: `get(#{$var-path})` is impossible.";
+      }
+      $var-path: $var-path + ", #{$key}";
+      $map: map-get($map, $key);
+    }
+    @if ($map == null) {
+      @error "`get()` function error: `get(#{$var-path})` is impossible.";
+    }
+    @return $map;
+}
+
+
+// Remove the unit of a length
+// ----------------------------------------------------------------
+@function strip-unit($number) {
+  @if type-of($number) == "number" and not unitless($number) {
+    @if index('px', unit($number)) != null {
+      @return calc($number / 1px); 
+    }
+    @else {
+      @return calc($number / ($number * 0 + 1)); 
+    }
+  }
+
+  @return $number;  
+} 

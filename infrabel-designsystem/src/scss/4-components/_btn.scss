@@ -1,0 +1,94 @@
+@mixin btn-reset {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    outline: none;
+    stroke: none;
+    border: none;
+    @include text-default;
+  }
+
+@mixin btn-base {
+    @include btn-reset;
+    font-size: var(--fz-text-s);
+    line-height: 1.42;
+    font-weight: 500;
+    padding: 1.2rem 1.6rem;
+    border-radius: 8px;
+    border: solid 1px transparent;
+}
+
+.inf-btn {
+    @include btn-base;
+
+    &,
+    &.--primary {
+        background-color: var(--theme-primary);
+        color: var(--color-white);
+    
+        .theme-dark & {
+            color: var(--color-blue-dark)
+        }
+    
+        &:hover {
+            background-color: var(--theme-primary-hover);
+        }
+    
+        &:active {
+            background-color: var(--theme-primary-pressed);
+    
+            .theme-dark & {
+                color: var(--color-white);
+            }
+        }
+    }
+
+    &.--secondary {
+        border: solid var(--theme-text) 1px;
+        color: var(--theme-text);
+        background-color: transparent;
+
+        &:hover {
+            background-color: var(--color-bluish-200);
+
+            .theme-dark & {
+                background-color: var(--color-grey-800);
+            }
+        }
+
+        &:active {
+            background-color: var(--color-bluish-300);
+            border-color: transparent;
+
+            .theme-dark & {
+                background-color: var(--color-grey-900);
+            }
+        }
+    }
+
+
+    &.--text {
+        background-color: transparent;
+        color: var(--theme-primary);
+
+        &:hover {
+            background-color: var(--color-bluish-200);
+
+            .theme-dark & {
+                background-color: var(--color-grey-800);
+            }
+        }
+
+        &:active {
+            background-color: var(--color-bluish-300);
+            border-color: var(--theme-primary);
+
+            .theme-dark & {
+                color: var(--theme-primary);
+                background-color: #3D4045;
+            }
+        }
+    }
+    
+}
