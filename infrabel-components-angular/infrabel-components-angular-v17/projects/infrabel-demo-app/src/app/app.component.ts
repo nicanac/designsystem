@@ -29,7 +29,7 @@ import { TimelineModule } from 'primeng/timeline';
 import { ToastModule } from 'primeng/toast';
 import { TooltipModule } from 'primeng/tooltip';
 import { SkeletonModule } from 'primeng/skeleton';
-import { TriStateCheckbox } from 'primeng/tristatecheckbox';
+import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { AvatarModule } from 'primeng/avatar';
 import { AvatarGroupModule } from 'primeng/avatargroup';
 import { CarouselModule } from 'primeng/carousel';
@@ -76,7 +76,7 @@ import { DeferModule } from 'primeng/defer';
 import { StyleClassModule } from 'primeng/styleclass';
 import { AnimateOnScrollModule } from 'primeng/animateonscroll';
 import { AutoFocusModule } from 'primeng/autofocus';
-import { ChartModule } from 'primeng/chart';
+// import { ChartModule } from 'primeng/chart';
 import { DockModule } from 'primeng/dock';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { DynamicDialogModule } from 'primeng/dynamicdialog';
@@ -89,7 +89,7 @@ import { OrderListModule } from 'primeng/orderlist';
 import { OrganizationChartModule } from 'primeng/organizationchart';
 import { PickListModule } from 'primeng/picklist';
 import { ScrollerModule } from 'primeng/scroller';
-import { EditorModule } from 'primeng/editor';
+// import { EditorModule } from 'primeng/editor';
 
 const primeNGModules = [
   BlockUIModule,
@@ -101,7 +101,7 @@ const primeNGModules = [
   StyleClassModule,
   AnimateOnScrollModule,
   AutoFocusModule,
-  ChartModule,
+  // ChartModule,
   DockModule,
   BreadcrumbModule,
   DynamicDialogModule,
@@ -114,7 +114,7 @@ const primeNGModules = [
   OrganizationChartModule,
   PickListModule,
   ScrollerModule,
-  EditorModule,
+  // EditorModule,
   AccordionModule,
   AnimateModule,
   AutoCompleteModule,
