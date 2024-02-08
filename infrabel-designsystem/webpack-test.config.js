@@ -4,28 +4,27 @@ const RemovePlugin = require('remove-files-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: [
-    path.resolve(__dirname, './src/index.js'),
-    // path.resolve(
-    //   __dirname,
-    //   './node_modules/@fortawesome/fontawesome-free/js/fontawesome.min.js'
-    // ),
-    // path.resolve(
-    //   __dirname,
-    //   './node_modules/@fortawesome/fontawesome-free/js/regular.min.js'
-    // ),
-    // path.resolve(
-    //   __dirname,
-    //   './node_modules/@fortawesome/fontawesome-free/css/svg-with-js.min.css'
-    // ),
-  ],
+  entry: [path.resolve(__dirname, './src/index.js')],
   output: {
     path: path.resolve(__dirname, './test'),
     filename: 'index.js',
+    publicPath: '/test/',
   },
+  mode: 'development',
   devServer: {
-    static: path.resolve(__dirname, './test'),
+    static: {
+      directory: path.resolve(__dirname, 'test'),
+    },
+    port: 9000,
+    liveReload: true /* This is not working and I don't know why */,
+    hot: false,
+    watchFiles: [path.resolve(__dirname, './test')],
   },
+  watchOptions: {
+    ignored: '/node_modules/',
+    poll: 1000, // Check for changes every second
+  },
+  target: 'web',
   devtool: 'eval-source-map',
   plugins: [
     new CopyPlugin({

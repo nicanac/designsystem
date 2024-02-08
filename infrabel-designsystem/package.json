@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "webpack build --config webpack-test.config.js --mode development --watch",
+    "start": "webpack build --config webpack-test.config.js --watch",
+    "serve": "webpack serve --config webpack-test.config.js --env development",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd dist && npm publish"
   },
