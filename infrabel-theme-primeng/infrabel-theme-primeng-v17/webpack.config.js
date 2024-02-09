@@ -21,6 +21,10 @@ module.exports = {
           from: "node_modules/@infrabel/infrabel-designsystem/assets",
           to: "assets",
         },
+        {
+          from: "node_modules/primeng/resources/images",
+          to: "assets/images",
+        },
         { from: "src/styles.scss", to: "styles.scss", force: true },
         "package.json",
         ".npmrc",
@@ -35,8 +39,12 @@ module.exports = {
         test: [/\.css$/],
         rules: [
           {
-            search: /\.\.\/\.\.\/assets\/fonts\/inter.woff2/gi,
-            replace: "./assets/fonts/inter.woff2",
+            search: /\.\.\/\.\.\/assets/gi,
+            replace: "./assets",
+          },
+          {
+            search: /\.\/images/gi,
+            replace: "./assets/images",
           },
         ],
       },

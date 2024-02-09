@@ -42,8 +42,8 @@ module.exports = {
         files: ['index.js'],
         rules: [
           {
-            search: /\.\.\/\.\.\/assets\/fonts/gi,
-            replace: './assets/fonts',
+            search: /\.\.\/\.\.\/assets/gi,
+            replace: './assets',
           },
         ],
       },
