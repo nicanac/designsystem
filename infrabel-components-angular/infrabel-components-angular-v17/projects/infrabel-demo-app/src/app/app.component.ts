@@ -177,7 +177,7 @@ const primeNGModules = [
   ToggleButtonModule,
   TooltipModule,
   TreeSelectModule,
-  TriStateCheckbox,
+  TriStateCheckboxModule,
 ];
 @Component({
   selector: 'app-root',
