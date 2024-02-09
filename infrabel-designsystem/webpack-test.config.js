@@ -1,36 +1,41 @@
 const path = require('path');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ReplaceInFileWebpackPlugin = require('replace-in-file-webpack-plugin');
 const RemovePlugin = require('remove-files-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: path.resolve(__dirname, './src/index.js'),
+  entry: [path.resolve(__dirname, './src/index.js')],
   output: {
     path: path.resolve(__dirname, './test'),
     filename: 'index.js',
+    publicPath: '/test/',
   },
+  mode: 'development',
   devServer: {
-    static: path.resolve(__dirname, './test'),
+    static: {
+      directory: path.resolve(__dirname, 'test'),
+    },
+    port: 9000,
+    liveReload: true /* This is not working and I don't know why */,
+    hot: false,
+    watchFiles: [path.resolve(__dirname, './test')],
   },
+  watchOptions: {
+    ignored: '/node_modules/',
+    poll: 1000, // Check for changes every second
+  },
+  target: 'web',
+  devtool: 'eval-source-map',
   plugins: [
     new CopyPlugin({
       patterns: [
-        // {
-        //   from: 'node_modules/@fortawesome/fontawesome-free/webfonts/',
-        //   to: 'assets/fonts',
-        // },
         {
-          from: 'src/assets/fonts/',
-          to: 'assets/fonts/',
+          from: 'src/assets/',
+          to: 'assets/',
         },
-        { from: 'index.html', to: 'index.html' },
-        // { from: 'src/styles.scss', to: 'styles.scss', force: true },
+        { from: './src/index.html', to: 'index.html' },
       ],
     }),
-    // new MiniCssExtractPlugin({
-    //   filename: 'styles.min.css',
-    // }),
     new ReplaceInFileWebpackPlugin([
       {
         dir: 'test',
@@ -53,22 +58,10 @@ module.exports = {
   ],
   module: {
     rules: [
-      // {
-      //   test: /.scss$/,
-      //   use: [
-      //     {
-      //       loader: 'file-loader',
-      //       options: {
-      //         name: '[name].[ext]',
-      //       },
-      //     },
-      //   ],
-      // },
       {
         test: /\.(scss|css)$/,
         use: [
           'style-loader',
-          // MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
             options: {

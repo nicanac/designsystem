@@ -1,0 +1,136 @@
+:root {
+    // Main
+    // ----------------------------------------------------------------
+    --color-blue: #025697;
+    --color-blue-dark: #213A53;
+    --color-cyan: #02BCF0;
+
+    // Decorative
+    // ----------------------------------------------------------------
+    --color-bluish-100: #F9FBFD;
+    --color-bluish-200: #F2F7FA;
+    --color-bluish-300: #E2EDF4;
+
+    --color-cyan-light: #DDF5FD;
+    --color-cyan-dark: #2D3B43;
+
+    // Blue shades
+    // ----------------------------------------------------------------
+    --color-blue-100: #C9F3FF;
+    --color-blue-200: #96E7FD;
+    --color-blue-300: #73D4FE;
+    --color-blue-400: #07BCF0;
+    --color-blue-500: #0E9CF6;
+    --color-blue-600: #0779CF;
+    --color-blue-700: #005697;
+    --color-blue-800: #044183;
+    --color-blue-900: #01295C;
+
+    // Greys
+    // ----------------------------------------------------------------
+    --color-grey-100 : #F2F2F2; 
+    --color-grey-200 : #DFDFDF;
+    --color-grey-300 : #A4A4A4;
+    --color-grey-400 : #999999;
+    --color-grey-500 : #717171;
+    --color-grey-600 : #585A5B;
+    --color-grey-700 : #41464D;
+    --color-grey-800 : #33363C;
+    --color-grey-900 : #2D2E33;
+
+    --color-grey-black : #232325;
+
+    // Functional
+    // ----------------------------------------------------------------
+    --color-green: #2E7D32;
+    --color-green-light: #00BD6A;
+    --color-orange: #D04900;
+    --color-orange-light: #FF9800;
+    --color-red: #DA1717;
+    --color-red-light: #FE5D79;
+
+    // Binary
+    // ----------------------------------------------------------------
+    --color-white: white;
+    --color-black: black;
+}
+
+
+// Map used to generate styles and --variables
+// ----------------------------------------------------------------
+$theme-colors: (
+    "primary": (
+        'light': var(--color-blue),
+        'dark': var(--color-cyan)
+    ),
+    "primary-hover": (
+        'light': var(--color-blue-600),
+        'dark': var(--color-blue-300)
+    ),
+    "primary-pressed": (
+        'light': var(--color-blue-800),
+        'dark': var(--color-blue-500)
+    ),
+    "accent": (
+        'light': var(--color-cyan),
+        'dark': var(--color-blue)
+    ),
+    "text": (
+        'light': var(--color-blue-dark),
+        'dark': var(--color-white)
+    ),
+    "text-secondary": (
+        'light': var(--color-grey-500),
+        'dark': var(--color-grey-400)
+    ),
+    "bg-page": (
+        'light': var(--color-bluish-200),
+        'dark': var(--color-grey-black)
+    ),
+    "bg-page-lvl-100": (
+        'light': var(--color-white),
+        'dark': var(--color-grey-900)
+    ),
+    "bg-decor": (
+        'light': var(--color-cyan-light),
+        'dark': var(--color-cyan-dark)
+    ),
+    "bg-items": (
+        'light': var(--color-white),
+        'dark': var(--color-grey-700)
+    ),
+    "bg-items-hover": (
+        'light': var(--color-bluish-100),
+        'dark': var(--color-bluish-800)
+    ),
+    "borders": (
+        'light': var(--color-grey-300),
+        'dark': var(--color-grey-300)
+    ),
+    "border-divider": (
+        'light': var(--color-grey-200),
+        'dark': var(--color-grey-600)
+    ),
+    "functional-success": (
+        'light': var(--color-green),
+        'dark': var(--color-green-light)
+    ),
+    "functional-warning": (
+        'light': var(--color-orange),
+        'dark': var(--color-orange-light)
+    ),
+    "functional-error": (
+        'light': var(--color-red),
+        'dark': var(--color-red-light)
+    ),
+    "binary-light": (
+        'light': var(--color-white),
+        'dark': var(--color-black)
+    ),
+    "binary-dark": (
+        'light': var(--color-black),
+        'dark': var(--color-white)
+    )
+);
+
+

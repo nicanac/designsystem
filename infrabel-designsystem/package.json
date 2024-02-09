@@ -1,18 +1,16 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "webpack build --config webpack-test.config.js --mode development --watch",
+    "start": "webpack build --config webpack-test.config.js --watch",
+    "serve": "webpack serve --config webpack-test.config.js --env development",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd dist && npm publish"
   },
   "author": "",
   "license": "ISC",
-  "dependencies": {
-    "@fortawesome/fontawesome-free": "^6.5.1"
-  },
   "devDependencies": {
     "copy-webpack-plugin": "^12.0.2",
     "css-loader": "^6.9.1",
@@ -22,7 +20,6 @@
     "path": "^0.12.7",
     "remove-files-webpack-plugin": "^1.5.0",
     "replace-in-file-webpack-plugin": "^1.0.6",
-    "resolve-url-loader": "^5.0.0",
     "sass": "^1.70.0",
     "sass-loader": "^14.0.0",
     "style-loader": "^3.3.4",
