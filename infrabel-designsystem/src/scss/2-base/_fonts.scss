@@ -1,53 +1,41 @@
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/fonts/Inter-Regular',
+  url('../../assets/fonts/Inter-Regular.woff2'),
   400,
-  normal,
-  woff2,
-  swap
+  normal
 );
 
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/Inter-Italic',
+  url('../../assets/fonts/Inter-Italic.woff2'),
   400,
-  italic,
-  woff2,
-  swap
+  italic
 );
 
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/Inter-Medium',
+  url('../../assets/fonts/Inter-Medium.woff2'),
   500,
-  normal,
-  woff2,
-  swap
+  normal
 );
 
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/Inter-MediumItalic',
+  url('../../assets/fonts/Inter-MediumItalic.woff2'),
   500,
-  italic,
-  woff2,
-  swap
+  italic
 );
 
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/Inter-SemiBold',
+  url('../../assets/fonts/Inter-SemiBold.woff2'),
   600,
-  normal,
-  woff2,
-  swap
+  normal
 );
 
-@include fontface(
+@include fontfaceInter(
   'Inter',
-  '#{get($vars, 'path', 'fonts')}/Inter-SemiBoldItalic',
+  url('../../assets/fonts/Inter-SemiBoldItalic.woff2'),
   600,
-  italic,
-  woff2,
-  swap
+  italic
 );
