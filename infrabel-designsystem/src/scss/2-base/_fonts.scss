@@ -1,6 +1,6 @@
 @include fontface(
   'Inter',
-  './assets/fonts/Inter-Regular',
+  '#{get($vars, 'path', 'fonts')}/fonts/Inter-Regular',
   400,
   normal,
   woff2,
