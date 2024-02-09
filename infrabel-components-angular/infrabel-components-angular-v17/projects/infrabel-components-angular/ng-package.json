@@ -16,9 +16,5 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "allowedNonPeerDependencies": [
-    "@angular/cli",
-    "@fortawesome/fontawesome-free",
-    "tslib"
-  ]
+  "allowedNonPeerDependencies": ["@angular/cli", "tslib"]
 }

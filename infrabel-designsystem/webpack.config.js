@@ -36,8 +36,8 @@ module.exports = {
         test: [/\.css$/],
         rules: [
           {
-            search: /\.\.\/\.\.\/assets\/fonts/gi,
-            replace: './assets/fonts',
+            search: /\.\.\/\.\.\/assets/gi,
+            replace: './assets',
           },
         ],
       },
