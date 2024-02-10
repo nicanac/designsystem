@@ -11,7 +11,7 @@
     "build:webpack": "webpack build --config webpack.config.js --mode production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "buildNoPatch": "npm run build:webpack && ng build infrabel-components-angular",
+    "buildForDev": "npm run build:webpack && ng build infrabel-components-angular --watch",
     "buildPackage": "npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish"
   },
