@@ -10,8 +10,8 @@ pool:
   vmImage: "windows-latest"
 
 variables:
-  projectFolder: "./infrabel-designsystem"
-  resultFolder: "./infrabel-designsystem/dist"
+  projectFolder: "./1-infrabel-designsystem"
+  resultFolder: "./1-infrabel-designsystem/dist"
 
 steps:
   - task: Npm@1
@@ -27,4 +27,4 @@ steps:
       command: publishPackage
       workingDir: $(resultFolder)
       publishRegistry: useFeed
-      publishFeed: infrabel-designsystem
+      publishFeed: designsystem-v3

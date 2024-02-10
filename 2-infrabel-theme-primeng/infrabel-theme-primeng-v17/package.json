@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "buildNoPatch": "webpack build --config webpack.config.js --mode production",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish"
   },
