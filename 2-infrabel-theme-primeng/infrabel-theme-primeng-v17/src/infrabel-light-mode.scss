@@ -1,3 +1,9 @@
-.light {
-  background: lightblue;
+
+@import "../../../1-infrabel-designsystem/dist/scss/1-core";
+ 
+:root {
+  @each $key, $val in $theme-colors {
+    --theme-#{$key}: #{get($val, "light")};
+  }
 }
+ 

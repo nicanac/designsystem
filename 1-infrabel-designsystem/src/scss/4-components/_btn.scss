@@ -1,3 +1,5 @@
+// Mixins
+// ----------------------------------------------------------------
 @mixin btn-reset {
     text-decoration: none;
     cursor: pointer;
@@ -19,6 +21,9 @@
     border: solid 1px transparent;
 }
 
+
+// Styles
+// ----------------------------------------------------------------
 .inf-btn {
     @include btn-base;
 

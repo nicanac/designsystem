@@ -1,0 +1,4 @@
+.p-button {
+    @include text-button;
+    border-radius: var(--radius-m);
+}

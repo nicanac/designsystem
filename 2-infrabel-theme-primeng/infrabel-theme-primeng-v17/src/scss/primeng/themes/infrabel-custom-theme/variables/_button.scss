@@ -1,6 +1,6 @@
 /// Padding of a button, must be defined with a shorthand for vertical and horizontal values e.g. ".5rem .5rem"
 /// @group button
-$buttonPadding: 0.5rem 1rem;
+$buttonPadding: 1.2rem 1.6rem;
 
 /// Width of a button having an icon with no label
 /// @group button
@@ -12,7 +12,7 @@ $buttonIconOnlyPadding: 0.5rem 0;
 
 /// Background of a button
 /// @group button
-$buttonBg: $primaryColor;
+$buttonBg: var(--theme-button-primary-surface);
 
 /// Text color of a button
 /// @group button
