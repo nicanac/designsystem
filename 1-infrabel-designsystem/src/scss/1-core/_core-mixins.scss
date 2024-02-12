@@ -1,5 +1,16 @@
 // Font Face
 // ----------------------------------------------------------------
+// Forced to simplify because url(#{}) seems buggy with the complexity of sources
+@mixin fontfaceInter($name, $src, $weight: null, $style: null) {
+  @font-face {
+    font-family: quote($name);
+    src: $src format('woff2');
+    font-style: $style;
+    font-weight: $weight;
+    font-display: swap;
+  }
+}
+
 @mixin fontface(
   $name,
   $path,

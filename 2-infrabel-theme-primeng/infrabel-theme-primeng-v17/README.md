@@ -11,6 +11,6 @@ To build the package: `npm run buildPackage`.
 
 To publish the package: `npm run publishPackage`.
 
-To be improved: Currently, a "styles-dev.scss", only used in ng serve and not in package publishing, has been added to avoid being dependant on infrabel-designsystem npm package and directly relying on ../../../infrabel-designsystem/src/styles.scss. This is not very clean.
+To be improved: Currently, a "styles-dev.scss", only used in ng serve and not in package publishing, has been added to avoid being dependant on infrabel-designsystem npm package and directly relying on ../../../1-infrabel-designsystem/src/styles.scss. This is not very clean.
 
 TODO: add primeng modules to test

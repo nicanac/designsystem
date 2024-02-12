@@ -1,6 +1,6 @@
 {
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../dist/infrabel-components-angular-v17",
+  "dest": "../../../dist/infrabel-components-angular-v17",
   "assets": [
     {
       "glob": "**/*",

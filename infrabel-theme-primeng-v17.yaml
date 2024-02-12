@@ -10,8 +10,8 @@ pool:
   vmImage: "windows-latest"
 
 variables:
-  projectFolder: "./infrabel-theme-primeng/infrabel-theme-primeng-v17"
-  resultFolder: "./infrabel-theme-primeng/dist/infrabel-theme-primeng-v17"
+  projectFolder: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
+  resultFolder: "./2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17"
 
 steps:
   - task: Npm@1
@@ -27,4 +27,4 @@ steps:
       command: publish
       workingDir: $(resultFolder)
       publishRegistry: useFeed
-      publishFeed: infrabel-designsystem-v3
+      publishFeed: designsystem-v3
