@@ -1,5 +1,11 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import {
+  ApplicationRef,
+  Component,
+  Inject,
+  WritableSignal,
+  signal,
+} from '@angular/core';
 import { RouterModule, RouterOutlet } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AccordionModule } from 'primeng/accordion';
@@ -187,4 +193,21 @@ const primeNGModules = [
 })
 export class AppComponent {
   title = 'infrabel-theme-primeng-v17';
+  isLight = true;
+
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private appRef: ApplicationRef
+  ) {}
+  switchTheme() {
+    let themeLink = this.document.getElementById(
+      'style-mode'
+    ) as HTMLLinkElement;
+    this.isLight = !this.isLight;
+    if (themeLink.href.includes('light')) {
+      themeLink.href = `infrabel-dark-mode.css`;
+    } else {
+      themeLink.href = `infrabel-light-mode.css`;
+    }
+  }
 }
