@@ -1,9 +1,9 @@
-@each $color, $value in $theme-colors {
-  .inf-background-#{$color} {
-    background-color: var(--theme-#{$color});
-  }
-  .inf-color-#{$color} {
-      color: var(--theme-#{$color});
-  }
-}
+// @each $color, $value in $theme-colors {
+//   .inf-background-#{$color} {
+//     background-color: var(--theme-#{$color});
+//   }
+//   .inf-color-#{$color} {
+//       color: var(--theme-#{$color});
+//   }
+// }
  

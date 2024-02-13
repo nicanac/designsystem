@@ -5,13 +5,15 @@
 
     // Headings
     // ----------------------------------------------------------------
-    --fz-heading-1: 3rem;
-    --fz-heading-2: 2.6rem;
-    --fz-heading-3: 2.4rem;
-    --fz-heading-4: 2rem;
-    --fz-heading-5: 1.8rem;
-    --fz-heading-6: 1.6rem;
-    
+    @include media('max','tablet') {
+        --fz-heading-1: 3rem;
+        --fz-heading-2: 2.6rem;
+        --fz-heading-3: 2.4rem;
+        --fz-heading-4: 2rem;
+        --fz-heading-5: 1.8rem;
+        --fz-heading-6: 1.6rem;
+    }
+
     @include media('min','tablet') {
         --fz-heading-1: 4.2rem;
         --fz-heading-2: 3.4rem; 
