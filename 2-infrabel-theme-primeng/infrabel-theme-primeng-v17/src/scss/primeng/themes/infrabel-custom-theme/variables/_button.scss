@@ -4,11 +4,11 @@ $buttonPadding: 1.2rem 1.6rem;
 
 /// Width of a button having an icon with no label
 /// @group button
-$buttonIconOnlyWidth: 2.357rem;
+$buttonIconOnlyWidth: 4rem;
 
 /// Padding of a button having an icon with no label
 /// @group button
-$buttonIconOnlyPadding: 0.5rem 0;
+$buttonIconOnlyPadding: .5rem .5rem;
 
 /// Background of a button
 /// @group button
@@ -16,35 +16,35 @@ $buttonBg: var(--theme-button-primary-surface);
 
 /// Text color of a button
 /// @group button
-$buttonTextColor: $primaryTextColor;
+$buttonTextColor:  var(--theme-button-primary-text);
 
 /// Border of a button
 /// @group button
-$buttonBorder: 1px solid $primaryColor;
+$buttonBorder: var(--theme-button-primary-border);
 
 /// Background of a button in hover state
 /// @group button
-$buttonHoverBg: $primaryDarkColor;
+$buttonHoverBg: var(--theme-button-primary-surface-hover);
 
 /// Text color of a button in hover state
 /// @group button
-$buttonTextHoverColor: $primaryTextColor;
+$buttonTextHoverColor: var(--theme-button-primary-text-hover);
 
 /// Border color of a button in hover state
 /// @group button
-$buttonHoverBorderColor: $primaryDarkColor;
+$buttonHoverBorderColor: var(--theme-button-primary-border-hover);
 
 /// Background of a button in pressed state
 /// @group button
-$buttonActiveBg: $primaryDarkerColor;
+$buttonActiveBg: var(--theme-button-primary-surface-pressed);
 
 /// Color of a button in pressed state
 /// @group button
-$buttonTextActiveColor: $primaryTextColor;
+$buttonTextActiveColor: var(--theme-button-primary-text-pressed);
 
 /// Border color of a button in pressed state
 /// @group button
-$buttonActiveBorderColor: $primaryDarkerColor;
+$buttonActiveBorderColor: var(--theme-button-primary-border-pressed);;
 
 /// Shadow of a raised button
 /// @group button
@@ -117,7 +117,7 @@ $secondaryButtonActiveBorderColor: #455a64;
 
 /// Box shadow of a secondary button in focused state
 /// @group button
-$secondaryButtonFocusShadow: 0 0 0 0.2rem #b0bec5;
+$secondaryButtonFocusShadow: none;
 
 /// Background of an info button
 /// @group button
@@ -157,7 +157,7 @@ $infoButtonActiveBorderColor: #0288d1;
 
 /// Box shadow of an info button in focused state
 /// @group button
-$infoButtonFocusShadow: 0 0 0 0.2rem lighten($infoButtonBg, 35%);
+$infoButtonFocusShadow: none;
 
 /// Background of a success button
 /// @group button
@@ -197,7 +197,7 @@ $successButtonActiveBorderColor: #388e3c;
 
 /// Box shadow of a success button in focused state
 /// @group button
-$successButtonFocusShadow: 0 0 0 0.2rem lighten($successButtonBg, 35%);
+$successButtonFocusShadow: none;
 
 /// Background of a warning button
 /// @group button
@@ -237,7 +237,7 @@ $warningButtonActiveBorderColor: #ffa000;
 
 /// Box shadow of a warning button in focused state
 /// @group button
-$warningButtonFocusShadow: 0 0 0 0.2rem lighten($warningButtonBg, 35%);
+$warningButtonFocusShadow: none;
 
 /// Background of a help button
 /// @group button
@@ -277,7 +277,7 @@ $helpButtonActiveBorderColor: #7b1fa2;
 
 /// Box shadow of a help button in focused state
 /// @group button
-$helpButtonFocusShadow: 0 0 0 0.2rem #ce93d8;
+$helpButtonFocusShadow: none;
 
 /// Background of a danger button
 /// @group button
@@ -317,7 +317,7 @@ $dangerButtonActiveBorderColor: #d32f2f;
 
 /// Box shadow of a danger button in focused state
 /// @group button
-$dangerButtonFocusShadow: 0 0 0 0.2rem lighten($dangerButtonBg, 35%);
+$dangerButtonFocusShadow: none;
 
 /// Text color of a link button
 /// @group button
@@ -333,7 +333,7 @@ $linkButtonTextHoverDecoration: underline;
 
 /// Box shadow of a link button in focused state
 /// @group button
-$linkButtonFocusShadow: 0 0 0 0.2rem $focusOutlineColor;
+$linkButtonFocusShadow: none;
 
 /// Background of a toggle button
 /// @group button

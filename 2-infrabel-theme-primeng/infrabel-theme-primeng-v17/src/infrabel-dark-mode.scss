@@ -1,7 +1,9 @@
 
-@import "../../../1-infrabel-designsystem/dist/scss/1-core";
+@import "../../../1-infrabel-designsystem/dist/scss/1-core/theme-vars/index";
  
 :root {
+  color-scheme: dark;
+
   @each $key, $val in $theme-colors {
     --theme-#{$key}: #{get($val, "dark")};
   }

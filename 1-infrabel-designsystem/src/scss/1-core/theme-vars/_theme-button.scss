@@ -1,3 +1,5 @@
+@import "../core-functions";
+
 // Button Theme colors
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
@@ -5,40 +7,58 @@ $theme-colors: map-extend(
         // Button Primary
         // ...................
         "button-primary-surface": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
         "button-primary-text": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-white),
+            'dark': var(--color-blue-dark)
         ),
         "button-primary-border": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
+
         "button-primary-surface-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover),
         ),
         "button-primary-text-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-white),
+            'dark': var(--color-blue-dark)
         ),
         "button-primary-border-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover),
         ),
+
         "button-primary-surface-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover),
         ),
         "button-primary-text-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-white),
+            'dark': var(--color-blue-dark)
         ),
         "button-primary-border-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover),
+        ),
+        "button-primary-shadow-focus": (
+            'light': var(--color-blue-dark),
+            'dark': var(--color-grey-100)
+        ),
+        "button-primary-surface-pressed": (
+            'light': var(--theme-primary-pressed),
+            'dark': var(--theme-primary-pressed),
+        ),
+        "button-primary-text-pressed": (
+            'light': var(--color-white),
+            'dark': var(--color-white),
+        ),
+        "button-primary-border-pressed": (
+            'light': var(--theme-primary-pressed),
+            'dark': var(--theme-primary-pressed),
         ),
 
         // Button Secondary

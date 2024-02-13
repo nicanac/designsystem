@@ -1,4 +1,13 @@
 .p-button {
     @include text-button;
     border-radius: var(--radius-m);
+
+    &:focus-visible {
+        outline: dashed var(--theme-button-primary-shadow-focus) 1.5px;
+        outline-offset: .2rem;
+    }
+}
+
+.p-button-label {
+    transition: none;   
 }

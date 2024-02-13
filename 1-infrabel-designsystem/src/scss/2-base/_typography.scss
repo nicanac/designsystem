@@ -21,7 +21,19 @@
 
 // Texts
 // ----------------------------------------------------------------
+@mixin text-base {
+  font-family: 'Inter', sans-serif;
+}
 
 @mixin text-default {
-  font-family: 'Inter', sans-serif;
+  @include text-base();
+  font-weight: 400;
+  font-size: var(--fz-default);
+}
+
+// Labels
+// ----------------------------------------------------------------
+@mixin text-button {
+  @include text-base();
+  font-weight: 500;
 }
