@@ -7,10 +7,8 @@ If any scss or css variable value needs to be adapted, it can only be made in np
 
 To run: `npm run start`.
 
-To build the library package: `npm run buildPackage`.
+To build the npm library package without patch version: `npm run buildForDev`.
 
-To publish the library package: `npm run publishPackage`.
+To build the npm library package: `npm run buildPackage`.
 
-To be improved: Currently, 3 "infrabel-[styles]-dev.scss", only used in ng serve and not in package publishing, has been added to avoid being dependant on infrabel-designsystem npm package and directly relying on ../../../1-infrabel-designsystem/src/styles.scss. This is not very clean.
-
-TODO: add primeng modules in demo app to test
+To publish the npm library package: `npm run publishPackage`.
