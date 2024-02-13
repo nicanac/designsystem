@@ -1,12 +1,12 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.6",
+  "version": "3.0.7",
   "description": "",
   "main": "index.js",
   "scripts": {
     "start": "webpack build --config webpack-test.config.js --watch",
     "serve": "webpack serve --config webpack-test.config.js --env development",
-    "buildNoPatch": "webpack build --config webpack.config.js --mode production",
+    "buildForDev": "webpack build --config webpack.config.js --mode development --watch",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd dist && npm publish"
   },

@@ -55,7 +55,13 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               "projects/infrabel-demo-app/src/favicon.ico",
-              "projects/infrabel-demo-app/src/assets"
+              "projects/infrabel-demo-app/src/assets",
+
+              {
+                "glob": "**/*.css",
+                "input": "../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/",
+                "output": "css/"
+              }
             ],
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "stylePreprocessorOptions": {

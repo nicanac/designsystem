@@ -2,10 +2,12 @@
 
 This project generates an npm package allowing the user to add default (S)CSS variables and fonts in their theme.
 
-To test it, just run `npm run start`.
+To test it independently, run `npm run start`.
 
-To build the package: `npm run buildPackage`.
+To build the npm package without patch version: `npm run buildForDev`.
 
-To publish the package: `npm run publishPackage`.
+To build the npm package: `npm run buildPackage`.
 
-To be improved: Add a server with auto reload on test
+To publish the npm package: `npm run publishPackage`.
+
+To be improved: Add a server with auto reload on test/index.html

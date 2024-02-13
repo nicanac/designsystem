@@ -24,7 +24,20 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets", "src/scss"],
-            "styles": ["src/styles-dev.scss"],
+            "styles": [
+              "../../1-infrabel-designsystem/dist/styles.scss",
+              "src/infrabel-common.scss",
+              {
+                "input": "src/infrabel-dark-mode.scss",
+                "bundleName": "infrabel-dark-mode",
+                "inject": false
+              },
+              {
+                "input": "src/infrabel-light-mode.scss",
+                "bundleName": "infrabel-light-mode",
+                "inject": false
+              }
+            ],
             "stylePreprocessorOptions": {
               "includePaths": ["src/scss"]
             },
