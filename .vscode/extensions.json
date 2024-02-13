@@ -5,6 +5,7 @@
     "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
     "sibiraj-s.vscode-scss-formatter",
-    "mrmlnc.vscode-scss"
+    "mrmlnc.vscode-scss",
+    "ritwickdey.live-sass"
   ]
 }
