@@ -83,16 +83,6 @@ module.exports = {
           },
         ],
       },
-      {
-        dir: "../dist/infrabel-theme-primeng-v17",
-        test: [/\.scss$/],
-        rules: [
-          {
-            search: '@import "@infrabel/infrabel-designsystem/styles";',
-            replace: "",
-          },
-        ],
-      },
     ]),
     new RemovePlugin({
       before: {

@@ -135,3 +135,5 @@ out
 ./2-infrabel-theme-primeng/infrabel-theme-primeng-v17/.angular
 dist
 1-infrabel-designsystem-v3/test
+
+.vscode/settings.json
