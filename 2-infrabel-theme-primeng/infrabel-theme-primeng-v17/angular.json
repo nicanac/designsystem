@@ -39,7 +39,10 @@
               }
             ],
             "stylePreprocessorOptions": {
-              "includePaths": ["src/scss"]
+              "includePaths": [
+                "src/scss",
+                "../../1-infrabel-designsystem/dist/scss"
+              ]
             },
             "scripts": [
               "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
