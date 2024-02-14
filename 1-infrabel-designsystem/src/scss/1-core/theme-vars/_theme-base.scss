@@ -67,6 +67,14 @@ $theme-colors: map-extend(
         'light': var(--color-red),
         'dark': var(--color-red-light),
         ),
+        'shadow-close': (
+          'light': rgba(0,0,0,.2),
+          'dark': rgba(0, 0, 0, .6),
+        ),
+        'shadow-far': (
+          'light': rgba(74, 74, 87, 0.14),
+          'dark': rgba(0, 0, 0, .6),
+        ),
         'binary-light': (
         'light': var(--color-white),
         'dark': var(--color-black),
