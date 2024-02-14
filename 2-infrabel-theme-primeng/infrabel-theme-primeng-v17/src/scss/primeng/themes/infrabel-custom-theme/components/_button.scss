@@ -1,10 +1,61 @@
 .p-button {
     @include text-button;
     border-radius: var(--radius-m);
+    transition: none;   
 
     &:focus-visible {
-        outline: dashed var(--theme-button-primary-shadow-focus) 1.5px;
+        outline: dashed var(--theme-button-primary-outline-focus) 1.5px;
         outline-offset: .2rem;
+        background-color: var(--theme-button-primary-surface-focus);
+        border-color: transparent;
+    }
+
+    &.p-button-outlined {
+        background-color: var(--theme-button-secondary-surface);
+        color: var(--theme-button-secondary-text);
+        border-color: var(--theme-button-secondary-border);
+        
+        &:hover {
+            background-color: var(--theme-button-secondary-surface-hover);
+            color: var(--theme-button-secondary-text-hover);
+            border-color: var(--theme-button-secondary-border-hover);
+        }
+        &:active {
+            background-color: var(--theme-button-secondary-surface-pressed);
+            color: var(--theme-button-secondary-text-pressed);
+            border-color: var(--theme-button-secondary-border-pressed);
+        }
+
+        &:focus-visible {
+            background-color: var(--theme-button-secondary-surface-hover);
+            color: var(--theme-button-secondary-text-hover);
+            border-color: transparent;
+        }
+    }
+    
+    &.p-button-text {
+        background-color: var(--theme-button-text-surface);
+        color: var(--theme-button-text-text);
+        border: solid 1px;
+        border-color: var(--theme-button-text-border);
+        
+        &:hover {
+            background-color: var(--theme-button-text-surface-hover);
+            color: var(--theme-button-text-text-hover);
+            border-color: var(--theme-button-text-border-hover);
+        }
+        &:active {
+            background-color: var(--theme-button-text-surface-pressed);
+            color: var(--theme-button-text-text-pressed);
+            border-color: var(--theme-button-text-border-pressed);
+        }
+
+        &:focus-visible {
+            background-color: var(--theme-button-text-surface-hover);
+            color: var(--theme-button-text-text-hover);
+            border-color: transparent;
+            outline-color: var(--theme-button-text-outline-focus)
+        }
     }
 }
 

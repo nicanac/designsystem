@@ -57,11 +57,11 @@ $roundedButtonBorderRadius: 2rem;
 
 /// Alpha level of a text button background in hover state
 /// @group button
-$textButtonHoverBgOpacity: 0.04;
+$textButtonHoverBgOpacity: 1;
 
 /// Alpha level of a text button background in active state
 /// @group button
-$textButtonActiveBgOpacity: 0.16;
+$textButtonActiveBgOpacity: 1;
 
 /// Border style of a outlined button
 /// @group button
@@ -81,39 +81,39 @@ $plainButtonActiveBgColor: #dee2e6;
 
 /// Background of a secondary button
 /// @group button
-$secondaryButtonBg: #607d8b;
+$secondaryButtonBg: var(--theme-button-secondary-surface);
 
 /// Text color of a secondary button
 /// @group button
-$secondaryButtonTextColor: #ffffff;
+$secondaryButtonTextColor: var(--theme-button-secondary-text);
 
 /// Border of a secondary button
 /// @group button
-$secondaryButtonBorder: 1px solid #607d8b;
+$secondaryButtonBorder: 1px solid var(--theme-button-secondary-border);
 
 /// Background of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBg: #546e7a;
+$secondaryButtonHoverBg: var(--theme-button-secondary-surface-hover);
 
 /// Text color of a secondary button in hover state
 /// @group button
-$secondaryButtonTextHoverColor: #ffffff;
+$secondaryButtonTextHoverColor: var(--theme-button-secondary-text-hover);
 
 /// Border color of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBorderColor: #546e7a;
+$secondaryButtonHoverBorderColor: var(--theme-button-secondary-border-hover);
 
 /// Background of a secondary button in pressed state
 /// @group button
-$secondaryButtonActiveBg: #455a64;
+$secondaryButtonActiveBg: var(--theme-button-secondary-surface-hover);
 
 /// Text color of a secondary button in pressed state
 /// @group button
-$secondaryButtonTextActiveColor: #ffffff;
+$secondaryButtonTextActiveColor: var(--theme-button-secondary-text-hover);
 
 /// Border color of a secondary button in pressed state
 /// @group button
-$secondaryButtonActiveBorderColor: #455a64;
+$secondaryButtonActiveBorderColor: transparent;
 
 /// Box shadow of a secondary button in focused state
 /// @group button
