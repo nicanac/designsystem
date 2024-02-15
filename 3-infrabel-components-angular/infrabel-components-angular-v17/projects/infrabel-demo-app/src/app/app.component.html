@@ -1,7 +1,8 @@
 <router-outlet />
 <main class="main">
-    <!-- Template to add a component section -->
-    <!-- 
+  <h1>Infrabel Library demo app</h1>
+  <!-- Template to add a component section -->
+  <!-- 
     <section class="section">
         <h2 class="section-title">
             Button
@@ -18,19 +19,43 @@
     </section> 
     -->
 
-    <!-- Button -->
-    <section class="section">
-        <h2 class="section-title">
-            Button
-        </h2>
-        <div class="section-box --large">
-            <p-button label="Submit"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit"></p-button>
-        </div>
-    </section>
+  <!-- Button -->
+  <section class="section">
+    <h2 class="section-title">Button</h2>
+    <div class="section-box --large">
+      <p-button label="Submit"></p-button>
+    </div>
+    <div class="section-box">
+      <p-button label="Submit"></p-button>
+    </div>
+    <div class="section-box">
+      <p-button label="Submit"></p-button>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Labeled Input Wrapper</h2>
+    <!-- <div class="section-box --large">
+      <inf-labeled-input-base></inf-labeled-input-base>
+    </div> -->
+    <div class="section-box">
+      <inf-labeled-input-base
+        labelText="Input with text at left"
+        [labelAfter]="false"
+        labelFor="buttonWithLeftLabel"
+        ><p-inputSwitch id="buttonWithLeftLabel"
+          >Wrapped Input</p-inputSwitch
+        ></inf-labeled-input-base
+      >
+    </div>
+    <div class="section-box">
+      <inf-labeled-input-base
+        labelText="Input with text at right"
+        [labelAfter]="true"
+        labelFor="buttonWithRightLabel"
+        ><p-inputSwitch id="buttonWithRightLabel"
+          >Wrapped Input</p-inputSwitch
+        ></inf-labeled-input-base
+      >
+    </div>
+  </section>
 </main>
