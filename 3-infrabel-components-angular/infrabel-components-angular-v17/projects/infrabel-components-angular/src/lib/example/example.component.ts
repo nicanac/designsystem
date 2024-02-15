@@ -6,8 +6,7 @@ import { ButtonModule } from 'primeng/button';
   standalone: true,
   imports: [ButtonModule],
   templateUrl: './example.component.html',
-  styleUrl: './example.component.scss'
+  styleUrl: './example.component.scss',
 })
-export class ExampleComponent {
+export class ExampleComponent {}
 
-}
