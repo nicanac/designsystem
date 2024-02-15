@@ -321,15 +321,15 @@ $dangerButtonFocusShadow: none;
 
 /// Text color of a link button
 /// @group button
-$linkButtonColor: var(--theme-primary-pressed);
+$linkButtonColor: var(--theme-primary);
 
 /// Text color of a link button in hover state
 /// @group button
-$linkButtonHoverColor: var(--theme-primary-pressed);
+$linkButtonHoverColor: var(--theme-primary);
 
 /// Text decoration of a link button in hover state
 /// @group button
-$linkButtonTextHoverDecoration: underline;
+$linkButtonTextHoverDecoration: none;
 
 /// Box shadow of a link button in focused state
 /// @group button
