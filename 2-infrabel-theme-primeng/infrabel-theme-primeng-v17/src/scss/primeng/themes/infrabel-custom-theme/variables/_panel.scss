@@ -220,11 +220,11 @@ $tabviewHeaderActiveBg: #ffffff;
 
 /// Border of a tabview header in selected state
 /// @group panel
-$tabviewHeaderActiveBorderColor: $primaryColor;
+$tabviewHeaderActiveBorderColor: var(--theme-primary);
 
 /// Text color of a tabview header in selected state
 /// @group panel
-$tabviewHeaderTextActiveColor: $primaryColor;
+$tabviewHeaderTextActiveColor: var(--theme-primary);
 
 /// Border for content section of a tabview tab
 /// @group panel

@@ -24,11 +24,11 @@ $inputBorder: 1px solid #ced4da;
 
 /// Border of an input field in hover state
 /// @group form
-$inputHoverBorderColor: $primaryColor;
+$inputHoverBorderColor: var(--theme-primary);
 
 /// Border of an input field in focus state
 /// @group form
-$inputFocusBorderColor: $primaryColor;
+$inputFocusBorderColor: var(--theme-primary);
 
 /// Color of an input field in invalid state
 /// @group form
@@ -177,11 +177,11 @@ $checkboxIconFontSize: 14px;
 
 /// Border color of a selected checkbox
 /// @group form
-$checkboxActiveBorderColor: $primaryColor;
+$checkboxActiveBorderColor: var(--theme-primary);
 
 /// Background of a selected checkbox
 /// @group form
-$checkboxActiveBg: $primaryColor;
+$checkboxActiveBg: var(--theme-primary);
 
 /// Icon color of a selected checkbox
 /// @group form
@@ -189,7 +189,7 @@ $checkboxIconActiveColor: $primaryTextColor;
 
 /// Background of a selected checkbox in hover state
 /// @group form
-$checkboxActiveHoverBg: $primaryDarkerColor;
+$checkboxActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected checkbox in hover state
 /// @group form
@@ -197,7 +197,7 @@ $checkboxIconActiveHoverColor: $primaryTextColor;
 
 /// Border color of a selected checkbox in hover state
 /// @group form
-$checkboxActiveHoverBorderColor: $primaryDarkerColor;
+$checkboxActiveHoverBorderColor: var(--theme-primary-pressed);
 
 /// Width of a radiobutton
 /// @group form
@@ -217,11 +217,11 @@ $radiobuttonIconSize: 12px;
 
 /// Border color of a selected radiobutton
 /// @group form
-$radiobuttonActiveBorderColor: $primaryColor;
+$radiobuttonActiveBorderColor: var(--theme-primary);
 
 /// Background of a selected radiobutton
 /// @group form
-$radiobuttonActiveBg: $primaryColor;
+$radiobuttonActiveBg: var(--theme-primary);
 
 /// Icon color of a selected radiobutton
 /// @group form
@@ -229,7 +229,7 @@ $radiobuttonIconActiveColor: $primaryTextColor;
 
 /// Background of a selected radiobutton in hover state
 /// @group form
-$radiobuttonActiveHoverBg: $primaryDarkerColor;
+$radiobuttonActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected radiobutton in hover state
 /// @group form
@@ -237,7 +237,7 @@ $radiobuttonIconActiveHoverColor: $primaryTextColor;
 
 /// Border color of a selected radiobutton in hover state
 /// @group form
-$radiobuttonActiveHoverBorderColor: $primaryDarkerColor;
+$radiobuttonActiveHoverBorderColor: var(--theme-primary-pressed);
 
 /// Width of a color picker preview element
 /// @group form
@@ -277,11 +277,11 @@ $ratingStarIconOffColor: $textColor;
 
 /// Icon color for the star icon of a rating in selected state
 /// @group form
-$ratingStarIconOnColor: $primaryColor;
+$ratingStarIconOnColor: var(--theme-primary);
 
 /// Icon color for the star icon of a rating in hover state
 /// @group form
-$ratingStarIconHoverColor: $primaryColor;
+$ratingStarIconHoverColor: var(--theme-primary);
 
 /// Background of a slider
 /// @group form
@@ -313,7 +313,7 @@ $sliderHandleBg: #ffffff;
 
 /// Border of a slider handle
 /// @group form
-$sliderHandleBorder: 2px solid $primaryColor;
+$sliderHandleBorder: 2px solid var(--theme-primary);
 
 /// Border radius of a slider handle
 /// @group form
@@ -321,15 +321,15 @@ $sliderHandleBorderRadius: 50%;
 
 /// Border of a slider handle in hover state
 /// @group form
-$sliderHandleHoverBorderColor: $primaryColor;
+$sliderHandleHoverBorderColor: var(--theme-primary);
 
 /// Background of a slider handle in hover state
 /// @group form
-$sliderHandleHoverBg: $primaryColor;
+$sliderHandleHoverBg: var(--theme-primary);
 
 /// Background color of a range slider
 /// @group form
-$sliderRangeBg: $primaryColor;
+$sliderRangeBg: var(--theme-primary);
 
 /// Margin of a calendar table
 /// @group form
@@ -389,7 +389,7 @@ $calendarHeaderCellPadding: .5rem;
 
 /// Text color of current month and year text in hover state
 /// @group form
-$calendarMonthYearHeaderHoverTextColor: $primaryColor !default;
+$calendarMonthYearHeaderHoverTextColor: var(--theme-primary) !default;
 
 /// Padding of a calendar date cell
 /// @group form
@@ -493,11 +493,11 @@ $inputSwitchSliderOffHoverBg: #c3cad2;
 
 /// Background color of an inputswitch slider when selected
 /// @group form
-$inputSwitchSliderOnBg: $primaryColor;
+$inputSwitchSliderOnBg: var(--theme-primary);
 
 /// Hover background color of an inputswitch slider when selected
 /// @group form
-$inputSwitchSliderOnHoverBg: $primaryDarkColor;
+$inputSwitchSliderOnHoverBg: var(--theme-primary-hover);
 
 /// Background color of an inputswitch handle when selected
 /// @group form
@@ -537,7 +537,7 @@ $editorToolbarIconHoverColor:#495057;
 
 /// Icon color of an editor toolbar in active state
 /// @group input
-$editorIconActiveColor:$primaryColor;
+$editorIconActiveColor: var(--theme-primary);
 
 /// Border of an editor content
 /// @group input

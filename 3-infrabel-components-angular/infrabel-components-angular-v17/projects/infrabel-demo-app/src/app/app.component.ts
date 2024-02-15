@@ -15,5 +15,14 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
+  theme = 'light';
+
+  toggleTheme($event: MouseEvent) {
+    const newTheme = this.theme === 'light' ? 'dark' : 'light';
+    const stylesheet = document.getElementById('style-mode') as HTMLLinkElement;
+    stylesheet.href = `./css/infrabel-${newTheme}-mode.min.css`;
+
+    this.theme = newTheme;
+  }
 }
 

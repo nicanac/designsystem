@@ -9,7 +9,7 @@
 
 @mixin title($hx) {
   @include title-base;
-  font-size: get($headings, $hx);
+  font-size: get-in-map($headings, $hx);
 }
 
 @each $hx, $value in $headings {
@@ -36,4 +36,5 @@
 @mixin text-button {
   @include text-base();
   font-weight: 500;
+  font-size: var(--fz-text-s);
 }

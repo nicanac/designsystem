@@ -12,7 +12,7 @@ $inplaceTextHoverColor: $textColor;
 
 /// Background of a badge
 /// @group misc
-$badgeBg: $primaryColor;
+$badgeBg: var(--theme-primary);
 
 /// Text color of a badge
 /// @group misc
@@ -52,7 +52,7 @@ $progressBarBg: #dee2e6;
 
 /// Background of a progress bar value
 /// @group misc
-$progressBarValueBg: $primaryColor;
+$progressBarValueBg: var(--theme-primary);
 
 /// Text color of a progress bar value
 /// @group misc
