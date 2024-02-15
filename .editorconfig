@@ -8,11 +8,11 @@ indent_size = 2
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.ts]
+[*.{js,ts}]
 quote_type = single
 
-[*.js]
-quote_type = single
+[*.{css, scss}]
+quote_type = double
 
 [*.md]
 max_line_length = off

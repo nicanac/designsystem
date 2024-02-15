@@ -21,7 +21,7 @@ $theme-colors: map-extend(
         ),
         'text': (
         'light': var(--color-blue-dark),
-        'dark': var(--color-white),
+        'dark': var(--color-grey-100),
         ),
         'text-secondary': (
         'light': var(--color-grey-500),
@@ -33,7 +33,7 @@ $theme-colors: map-extend(
         ),
         'bg-page-lvl-100': (
         'light': var(--color-white),
-        'dark': var(--color-grey-900),
+        'dark': var(--color-grey-800),
         ),
         'bg-decor': (
         'light': var(--color-cyan-light),
@@ -66,6 +66,14 @@ $theme-colors: map-extend(
         'functional-error': (
         'light': var(--color-red),
         'dark': var(--color-red-light),
+        ),
+        'shadow-close': (
+          'light': rgba(0,0,0,.2),
+          'dark': rgba(0, 0, 0, .6),
+        ),
+        'shadow-far': (
+          'light': rgba(74, 74, 87, 0.14),
+          'dark': rgba(0, 0, 0, .6),
         ),
         'binary-light': (
         'light': var(--color-white),

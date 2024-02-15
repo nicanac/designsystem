@@ -1,4 +1,4 @@
-import { Component, HostBinding, Input, OnInit } from '@angular/core';
+import { Component, HostBinding, Input } from '@angular/core';
 
 @Component({
   selector: 'inf-labeled-input-base',
@@ -7,13 +7,11 @@ import { Component, HostBinding, Input, OnInit } from '@angular/core';
   templateUrl: './labeled-input-base.component.html',
   styleUrl: './labeled-input-base.component.scss',
 })
-export class LabeledInputBaseComponent implements OnInit {
+export class LabeledInputBaseComponent {
   @Input() labelText: string = '';
-  @Input() labelAfter: boolean = true;
+  @Input() set hasLabelAfter(val: boolean) {
+    this.class += val ? 'flex-inverse' : '';
+  }
   @Input() labelFor: string = '';
   @HostBinding('class') class = '';
-
-  ngOnInit(): void {
-    this.class = this.labelAfter ? 'flex-inverse' : '';
-  }
 }

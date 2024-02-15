@@ -8,6 +8,15 @@
       "root": "projects/infrabel-components-angular",
       "sourceRoot": "projects/infrabel-components-angular/src",
       "prefix": "inf",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss",
+          "standalone": true
+        },
+        "@schematics/angular:directive": {
+          "standalone": true
+        }
+      },
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
@@ -29,6 +38,13 @@
           "options": {
             "tsConfig": "projects/infrabel-components-angular/tsconfig.spec.json",
             "polyfills": ["zone.js", "zone.js/testing"]
+          }
+        },
+
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/**/*.ts", "projects/**/*.html"]
           }
         }
       }
@@ -65,7 +81,11 @@
             ],
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "stylePreprocessorOptions": {
-              "includePaths": ["projects/infrabel-demo-app/src/scss"]
+              "includePaths": [
+                "projects/infrabel-demo-app/src/scss",
+                "src/scss",
+                "../../1-infrabel-designsystem/dist/scss/"
+              ]
             },
             "scripts": [
               "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
@@ -127,7 +147,11 @@
             ],
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "stylePreprocessorOptions": {
-              "includePaths": ["projects/infrabel-demo-app/src/scss"]
+              "includePaths": [
+                "projects/infrabel-demo-app/src/scss",
+                "src/scss",
+                "../../1-infrabel-designsystem/dist/scss/"
+              ]
             },
             "scripts": [
               "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
@@ -140,6 +164,8 @@
     }
   },
   "cli": {
+    "schematicCollections": ["@angular-eslint/schematics"],
     "analytics": false
   }
 }
+
