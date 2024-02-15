@@ -4,8 +4,11 @@
     (click)="toggleTheme()"
     class="theme-switcher"
   >
-    <span *ngIf="theme === 'light'"><i class="far fa-moon"></i></span>
-    <span *ngIf="theme === 'dark'"><i class="far fa-sun"></i></span>
+    @if(theme === 'light'){
+    <span><i class="far fa-moon"></i></span>
+    }@else {
+    <span><i class="far fa-sun"></i></span>
+    }
   </button>
   <!-- Template to add a component section -->
   <!-- 
@@ -27,7 +30,8 @@
 
   <!-- Button -->
   <section class="section">
-    <h2 class="section-title">Button</h2>
+    <h2 class="section-title">Buttons</h2>
+    <h3 class="section-title --subtitle">Primary Button</h3>
     <div class="section-box --large">
       <p-button label="Submit"></p-button>
     </div>
@@ -44,6 +48,8 @@
         iconPos="right"
       ></p-button>
     </div>
+
+    <h3 class="section-title --subtitle">Secondary Button</h3>
     <div class="section-box --large">
       <p-button
         label="Submit"
@@ -65,6 +71,8 @@
         [outlined]="true"
       ></p-button>
     </div>
+
+    <h3 class="section-title --subtitle">Text Button</h3>
     <div class="section-box --large">
       <p-button
         label="Submit"
@@ -86,6 +94,8 @@
         [text]="true"
       ></p-button>
     </div>
+
+    <h3 class="section-title --subtitle">Icon Button</h3>
     <div class="section-box">
       <p-button
         icon="far fa-check"
@@ -95,28 +105,13 @@
     <div class="section-box">
       <p-button icon="far fa-check"></p-button>
     </div>
-  </section>
-  <section class="section">
-    <h2 class="section-title">Labeled Input Base</h2>
-    <div class="section-box">
-      <inf-labeled-input-base
-        labelText="Input with text at left"
-        [hasLabelAfter]="false"
-        labelFor="inputSwitchWithLeftLabel"
-        ><p-inputSwitch id="inputSwitchWithLeftLabel"
-          >Wrapped Switch</p-inputSwitch
-        ></inf-labeled-input-base
-      >
-    </div>
-    <div class="section-box">
-      <inf-labeled-input-base
-        labelText="Input with text at right"
-        [hasLabelAfter]="true"
-        labelFor="inputSwitchWithRightLabel"
-        ><p-inputSwitch id="inputSwitchWithRightLabel"
-          >Wrapped Switch</p-inputSwitch
-        ></inf-labeled-input-base
-      >
+
+    <h3 class="section-title --subtitle">Button Link</h3>
+    <div class="section-box --large">
+      <p-button
+        label="Read more"
+        [link]="true"
+      ></p-button>
     </div>
   </section>
 </main>

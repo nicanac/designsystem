@@ -23,7 +23,11 @@ $theme-colors: map-extend(
         'light': var(--color-blue-dark),
         'dark': var(--color-grey-100),
         ),
-        'text-secondary': (
+        'text-invert': (
+          'light': var(--color-grey-100),
+          'dark': var(--color-blue-dark),
+        ),
+       'text-secondary': (
         'light': var(--color-grey-500),
         'dark': var(--color-grey-400),
         ),
