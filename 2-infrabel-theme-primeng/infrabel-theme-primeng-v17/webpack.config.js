@@ -77,10 +77,10 @@ module.exports = {
             search: /\.\.\/\.\.\/assets/gi,
             replace: './assets',
           },
-          {
-            search: /\.\/images/gi,
-            replace: './assets/images',
-          },
+          // {
+          //   search: /\.\/images/gi,
+          //   replace: './assets/images',
+          // },
         ],
       },
     ]),
