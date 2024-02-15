@@ -13,7 +13,8 @@
     "test": "ng test",
     "buildForDev": "npm run build:webpack && ng build infrabel-components-angular --watch",
     "buildPackage": "npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
-    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish"
+    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
+    "lint": "ng lint"
   },
   "private": false,
   "peerDependencies": {
@@ -37,10 +38,22 @@
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^17.1.1",
+    "@angular-eslint/builder": "17.2.1",
+    "@angular-eslint/eslint-plugin": "17.2.1",
+    "@angular-eslint/eslint-plugin-template": "17.2.1",
+    "@angular-eslint/schematics": "17.2.1",
+    "@angular-eslint/template-parser": "17.2.1",
     "@angular/cli": "^17.1.1",
     "@angular/compiler-cli": "^17.1.0",
     "@types/jasmine": "~5.1.0",
+    "@typescript-eslint/eslint-plugin": "6.19.0",
+    "@typescript-eslint/parser": "6.19.0",
     "copy-webpack-plugin": "^12.0.2",
+    "eslint": "^8.56.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsdoc": "^48.1.0",
+    "eslint-plugin-prefer-arrow": "^1.2.3",
+    "eslint-plugin-unused-imports": "^3.1.0",
     "file-loader": "^6.2.0",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
