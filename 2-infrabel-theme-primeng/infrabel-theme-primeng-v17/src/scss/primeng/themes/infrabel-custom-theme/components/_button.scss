@@ -1,13 +1,108 @@
 .p-button {
+    display: inline-flex;
+    align-items: center;
+    
     @include text-button;
     border-radius: var(--radius-m);
+    transition: none;   
+    
+    &:not(.p-button-icon-only) {
+        gap: .8rem;
+    }
 
     &:focus-visible {
-        outline: dashed var(--theme-button-primary-shadow-focus) 1.5px;
+        outline: dashed var(--theme-button-primary-outline-focus) 1.5px;
         outline-offset: .2rem;
+        background-color: var(--theme-button-primary-surface-focus);
+        border-color: transparent;
     }
+
+    &.p-button-outlined {
+        background-color: var(--theme-button-secondary-surface);
+        color: var(--theme-button-secondary-text);
+        border-color: var(--theme-button-secondary-border);
+        
+        &:hover {
+            background-color: var(--theme-button-secondary-surface-hover);
+            color: var(--theme-button-secondary-text-hover);
+            border-color: var(--theme-button-secondary-border-hover);
+        }
+        &:active {
+            background-color: var(--theme-button-secondary-surface-pressed);
+            color: var(--theme-button-secondary-text-pressed);
+            border-color: var(--theme-button-secondary-border-pressed);
+        }
+
+        &:focus-visible {
+            background-color: var(--theme-button-secondary-surface-hover);
+            color: var(--theme-button-secondary-text-hover);
+            border-color: transparent;
+        }
+    }
+    
+    &.p-button-text {
+        background-color: var(--theme-button-text-surface);
+        color: var(--theme-button-text-text);
+        border: solid 1px;
+        border-color: var(--theme-button-text-border);
+        
+        &:hover {
+            background-color: var(--theme-button-text-surface-hover);
+            color: var(--theme-button-text-text-hover);
+            border-color: var(--theme-button-text-border-hover);
+        }
+        &:active {
+            background-color: var(--theme-button-text-surface-pressed);
+            color: var(--theme-button-text-text-pressed);
+            border-color: var(--theme-button-text-border-pressed);
+        }
+
+        &:focus-visible {
+            background-color: var(--theme-button-text-surface-hover);
+            color: var(--theme-button-text-text-hover);
+            border-color: transparent;
+            outline-color: var(--theme-button-text-outline-focus)
+        }
+    }
+
+    &.p-button-icon-only {
+        height: $buttonIconOnlyWidth;
+        width: $buttonIconOnlyWidth;
+        border-radius: 50%;
+        border-color: transparent;
+       
+        &.p-button-text {
+            color: var(--theme-text);
+        }
+
+        &:active {
+            border-color: transparent;
+            color: var(--color-blue-dark);
+
+            &.p-button-text {
+                color: var(--theme-text);
+            }
+        }
+        
+        &:focus-visible {
+            outline-offset: -.1rem;
+            background-color: var(--theme-button-primary-surface-hover);
+            outline-color: var(--theme-text);
+
+            &.p-button-text {
+                background-color: var(--theme-button-text-surface-focus);
+            }
+        }
+    }
+
+   
 }
 
 .p-button-label {
     transition: none;   
+}
+
+.p-button-icon {
+    margin-left: 0;
+    margin-right: 0;
 }

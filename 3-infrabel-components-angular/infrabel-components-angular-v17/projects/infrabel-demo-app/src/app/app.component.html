@@ -1,5 +1,10 @@
 <router-outlet />
 <main class="main">
+
+    <button (click)="toggleTheme($event)" class="theme-switcher">
+        <span *ngIf="theme === 'light'"><i  class="far fa-moon"></i></span>
+        <span *ngIf="theme === 'dark'"><i  class="far fa-sun"></i></span>
+    </button>
     <!-- Template to add a component section -->
     <!-- 
     <section class="section">
@@ -27,10 +32,35 @@
             <p-button label="Submit"></p-button>
         </div>
         <div class="section-box">
-            <p-button label="Submit"></p-button>
+            <p-button label="Submit" icon="far fa-trash"></p-button>
         </div>
         <div class="section-box">
-            <p-button label="Submit"></p-button>
+            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right"></p-button>
         </div>
+        <div class="section-box --large">
+            <p-button label="Submit" [outlined]="true"></p-button>
+        </div>
+        <div class="section-box">
+            <p-button label="Add item" icon="far fa-plus" [outlined]="true"></p-button>
+        </div>
+        <div class="section-box">
+            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [outlined]="true"></p-button>
+        </div>
+        <div class="section-box --large">
+            <p-button label="Submit" [text]="true"></p-button>
+        </div>
+        <div class="section-box">
+            <p-button label="Add item" icon="far fa-search" [text]="true"></p-button>
+        </div>
+        <div class="section-box">
+            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [text]="true"></p-button>
+        </div>
+            <div class="section-box">
+            <p-button icon="far fa-check" [text]="true"></p-button>
+        </div>
+        <div class="section-box">
+            <p-button icon="far fa-check"></p-button>
+        </div>
+    
     </section>
 </main>

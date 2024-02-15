@@ -44,7 +44,7 @@ $theme-colors: map-extend(
             'light': var(--theme-primary-hover),
             'dark': var(--theme-primary-hover),
         ),
-        "button-primary-shadow-focus": (
+        "button-primary-outline-focus": (
             'light': var(--color-blue-dark),
             'dark': var(--color-grey-100)
         ),
@@ -64,79 +64,112 @@ $theme-colors: map-extend(
         // Button Secondary
         // ...................
         "button-secondary-surface": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent
         ),
         "button-secondary-text": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
         ),
         "button-secondary-border": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
         ),
+
         "button-secondary-surface-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-bluish-200),
+            'dark': var(--color-grey-700)
         ),
         "button-secondary-text-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
         ),
         "button-secondary-border-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
         ),
+
         "button-secondary-surface-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-bluish-200),
+            'dark': var(--color-grey-700)
         ),
         "button-secondary-text-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
         ),
         "button-secondary-border-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent,
+        ),
+
+        "button-secondary-surface-pressed": (
+            'light': var(--color-bluish-300),
+            'dark': var(--color-grey-900),
+        ),
+        "button-secondary-text-pressed": (
+            'light': var(--theme-text),
+            'dark': var(--theme-text),
+        ),
+
+        "button-secondary-border-pressed": (
+            'light': transparent,
+            'dark': transparent,
         ),
 
         // Button Text
         // ...................
         "button-text-surface": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent
         ),
         "button-text-text": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
         "button-text-border": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent
         ),
         "button-text-surface-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-bluish-200),
+            'dark': var(--color-grey-700)
         ),
         "button-text-text-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
         "button-text-border-hover": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent
         ),
+
         "button-text-surface-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--color-bluish-200),
+            'dark': var(--color-grey-700)
         ),
         "button-text-text-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
         "button-text-border-focus": (
-            'light': var(--color-blue),
-            'dark': var(--color-cyan)
+            'light': transparent,
+            'dark': transparent
+        ),
+        "button-text-outline-focus": (
+            'light': var(--theme-primary),
+            'dark': var(--color-grey-100)
+        ),
+        "button-text-surface-pressed": (
+            'light': var(--color-bluish-300),
+            'dark': var(--color-disabled)
+        ),
+        "button-text-text-pressed": (
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
+        ),
+        "button-text-border-pressed": (
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
         ),
   
     ),
