@@ -3,3 +3,4 @@
  */
 
 export * from './lib/example/example.component';
+export * from './lib/labeled-input-base/labeled-input-base.component';
