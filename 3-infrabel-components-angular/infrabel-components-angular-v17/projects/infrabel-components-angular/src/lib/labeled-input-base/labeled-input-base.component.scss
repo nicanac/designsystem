@@ -1,0 +1,6 @@
+:host {
+  display: flex;
+  &.flex-inverse {
+    flex-flow: row-reverse;
+  }
+}
