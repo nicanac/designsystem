@@ -1,12 +1,17 @@
 <router-outlet />
 <main class="main">
-
-    <button (click)="toggleTheme($event)" class="theme-switcher">
-        <span *ngIf="theme === 'light'"><i  class="far fa-moon"></i></span>
-        <span *ngIf="theme === 'dark'"><i  class="far fa-sun"></i></span>
-    </button>
-    <!-- Template to add a component section -->
-    <!-- 
+  <button
+    (click)="toggleTheme()"
+    class="theme-switcher"
+  >
+    @if(theme === 'light'){
+    <span><i class="far fa-moon"></i></span>
+    }@else {
+    <span><i class="far fa-sun"></i></span>
+    }
+  </button>
+  <!-- Template to add a component section -->
+  <!-- 
     <section class="section">
         <h2 class="section-title">
             Button
@@ -23,66 +28,91 @@
     </section> 
     -->
 
-    <!-- Button -->
-    <section class="section">
-        <h2 class="section-title">
-            Buttons
-        </h2>
-        <h3 class="section-title --subtitle">
-            Primary Button
-        </h3>
-        <div class="section-box --large">
-            <p-button label="Submit"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit" icon="far fa-trash"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right"></p-button>
-        </div>
-        
-        <h3 class="section-title --subtitle">
-            Secondary Button
-        </h3>
-        <div class="section-box --large">
-            <p-button label="Submit" [outlined]="true"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Add item" icon="far fa-plus" [outlined]="true"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [outlined]="true"></p-button>
-        </div>
+  <!-- Button -->
+  <section class="section">
+    <h2 class="section-title">Buttons</h2>
+    <h3 class="section-title --subtitle">Primary Button</h3>
+    <div class="section-box --large">
+      <p-button label="Submit"></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-trash"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+      ></p-button>
+    </div>
 
-        <h3 class="section-title --subtitle">
-            Text Button
-        </h3>
-        <div class="section-box --large">
-            <p-button label="Submit" [text]="true"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Add item" icon="far fa-search" [text]="true"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [text]="true"></p-button>
-        </div>
+    <h3 class="section-title --subtitle">Secondary Button</h3>
+    <div class="section-box --large">
+      <p-button
+        label="Submit"
+        [outlined]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Add item"
+        icon="far fa-plus"
+        [outlined]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+        [outlined]="true"
+      ></p-button>
+    </div>
 
-        <h3 class="section-title --subtitle">
-            Icon Button
-        </h3>
-        <div class="section-box">
-            <p-button icon="far fa-check" [text]="true"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button icon="far fa-check"></p-button>
-        </div>
+    <h3 class="section-title --subtitle">Text Button</h3>
+    <div class="section-box --large">
+      <p-button
+        label="Submit"
+        [text]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Add item"
+        icon="far fa-search"
+        [text]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+        [text]="true"
+      ></p-button>
+    </div>
 
-        <h3 class="section-title --subtitle">
-            Button Link
-        </h3>
-        <div class="section-box --large">
-            <p-button label="Read more" [link]="true"></p-button>
-        </div>
+    <h3 class="section-title --subtitle">Icon Button</h3>
+    <div class="section-box">
+      <p-button
+        icon="far fa-check"
+        [text]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button icon="far fa-check"></p-button>
+    </div>
 
-    </section>
+    <h3 class="section-title --subtitle">Button Link</h3>
+    <div class="section-box --large">
+      <p-button
+        label="Read more"
+        [link]="true"
+      ></p-button>
+    </div>
+  </section>
 </main>
+

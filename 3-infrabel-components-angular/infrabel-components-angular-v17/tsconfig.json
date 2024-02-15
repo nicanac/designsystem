@@ -19,9 +19,6 @@
     "target": "ES2022",
     "module": "ES2022",
     "useDefineForClassFields": false,
-    "paths": {
-      "infrabel-components-angular": ["../dist/infrabel-components-angular-v17"]
-    },
     "lib": ["ES2022", "dom"]
   },
   "angularCompilerOptions": {
@@ -29,5 +26,7 @@
     "strictInjectionParameters": true,
     "strictInputAccessModifiers": true,
     "strictTemplates": true
-  }
+  },
+  "preserveSymlinks": true
 }
+

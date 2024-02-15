@@ -11,10 +11,10 @@
     {
       "files": ["*.ts"],
       "parserOptions": {
-        "project": [
-          "${workspaceFolder}/3-infrabel-components-angular/infrabel-components-angular-v17/tsconfig.json",
-          "e2e/tsconfig.json"
-        ],
+        "parserOptions": {
+          "project": "tsconfig.json"
+        },
+
         "createDefaultProgram": true
       },
       "extends": [

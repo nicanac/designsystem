@@ -9,3 +9,4 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './example.component.scss',
 })
 export class ExampleComponent {}
+
