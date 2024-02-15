@@ -8,10 +8,12 @@ import { Component, HostBinding, Input } from '@angular/core';
   styleUrl: './labeled-input-base.component.scss',
 })
 export class LabeledInputBaseComponent {
-  @Input() labelText: string = '';
+  @HostBinding('class') class = '';
+
+  @Input() labelFor = '';
+  @Input() labelText = '';
   @Input() set hasLabelAfter(val: boolean) {
     this.class += val ? 'flex-inverse' : '';
   }
-  @Input() labelFor: string = '';
-  @HostBinding('class') class = '';
 }
+

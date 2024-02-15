@@ -26,3 +26,4 @@ describe('LabeledInputBaseComponent', () => {
     expect(true).toBeTrue();
   });
 });
+
