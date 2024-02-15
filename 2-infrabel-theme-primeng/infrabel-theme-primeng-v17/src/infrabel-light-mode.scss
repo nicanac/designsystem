@@ -5,7 +5,7 @@
   color-scheme: light;
 
   @each $key, $val in $theme-colors {
-    --theme-#{$key}: #{get($val, "light")};
+    --theme-#{$key}: #{get-in-map($val, "light")};
   }
 }
  

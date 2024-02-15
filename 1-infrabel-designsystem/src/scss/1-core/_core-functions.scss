@@ -1,16 +1,16 @@
 // Get a value in a (nested) map
 // ----------------------------------------------------------------
-@function get($map, $keys...) {
+@function get-in-map($map, $keys...) {
   $var-path: "$vars";
   @each $key in $keys {
     @if ($map == null) {
-      @error "`get()` function error: `get(#{$var-path})` is impossible.";
+      @error "`get-in-map()` function error: `get-in-map(#{$var-path})` is impossible.";
     }
     $var-path: $var-path + ", #{$key}";
     $map: map-get($map, $key);
   }
   @if ($map == null) {
-    @error "`get()` function error: `get(#{$var-path})` is impossible.";
+    @error "`get-in-map()` function error: `get-in-map(#{$var-path})` is impossible.";
   }
   @return $map;
 }

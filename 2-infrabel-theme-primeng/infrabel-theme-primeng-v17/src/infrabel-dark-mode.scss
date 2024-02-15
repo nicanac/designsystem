@@ -5,7 +5,7 @@
   color-scheme: dark;
 
   @each $key, $val in $theme-colors {
-    --theme-#{$key}: #{get($val, "dark")};
+    --theme-#{$key}: #{get-in-map($val, "dark")};
   }
 }
  

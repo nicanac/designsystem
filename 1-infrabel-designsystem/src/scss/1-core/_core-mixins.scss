@@ -65,8 +65,8 @@
 
   @if (type_of($break) == number) {
     $break: strip-unit($break);
-  } @else if (type_of(get($vars, 'breakpoints', $break)) == 'number') {
-    $break: strip-unit(get($vars, 'breakpoints', $break));
+  } @else if (type_of(get-in-map($vars, 'breakpoints', $break)) == 'number') {
+    $break: strip-unit(get-in-map($vars, 'breakpoints', $break));
   } @else {
     @error '@mixin media: $break should be a number or break point value (in $vars, _variables.scss)';
   }

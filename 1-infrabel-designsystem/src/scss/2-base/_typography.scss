@@ -9,7 +9,7 @@
 
 @mixin title($hx) {
   @include title-base;
-  font-size: get($headings, $hx);
+  font-size: get-in-map($headings, $hx);
 }
 
 @each $hx, $value in $headings {
