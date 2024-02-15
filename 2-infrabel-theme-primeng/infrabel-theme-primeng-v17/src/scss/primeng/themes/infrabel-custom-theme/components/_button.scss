@@ -5,7 +5,6 @@
     @include text-button;
     border-radius: var(--radius-m);
     transition: none;   
-    box-shadow: var(--shadow-s);
     
     &:not(.p-button-icon-only) {
         gap: .8rem;
@@ -70,7 +69,6 @@
         height: $buttonIconOnlyWidth;
         width: $buttonIconOnlyWidth;
         border-radius: 50%;
-        // color: var(--theme-text);
         border-color: transparent;
        
         &.p-button-text {

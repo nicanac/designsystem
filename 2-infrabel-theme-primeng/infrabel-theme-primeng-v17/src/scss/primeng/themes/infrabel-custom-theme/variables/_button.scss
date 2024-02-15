@@ -321,11 +321,11 @@ $dangerButtonFocusShadow: none;
 
 /// Text color of a link button
 /// @group button
-$linkButtonColor: $primaryDarkerColor;
+$linkButtonColor: var(--theme-primary-pressed);
 
 /// Text color of a link button in hover state
 /// @group button
-$linkButtonHoverColor: $primaryDarkerColor;
+$linkButtonHoverColor: var(--theme-primary-pressed);
 
 /// Text decoration of a link button in hover state
 /// @group button
@@ -369,11 +369,11 @@ $toggleButtonIconHoverColor: $textSecondaryColor;
 
 /// Background of a toggle button in selected state
 /// @group button
-$toggleButtonActiveBg: $primaryColor;
+$toggleButtonActiveBg: var(--theme-primary);
 
 /// Border color of a toggle button in selected state
 /// @group button
-$toggleButtonActiveBorderColor: $primaryColor;
+$toggleButtonActiveBorderColor: var(--theme-primary);
 
 /// Text color of a toggle button in selected state
 /// @group button
@@ -385,11 +385,11 @@ $toggleButtonIconActiveColor: $primaryTextColor;
 
 /// Hover background of a toggle button in selected state
 /// @group button
-$toggleButtonActiveHoverBg: $primaryDarkColor;
+$toggleButtonActiveHoverBg: var(--theme-primary-hover);
 
 /// Hover border color of a toggle button in selected state
 /// @group button
-$toggleButtonActiveHoverBorderColor: $primaryDarkColor;
+$toggleButtonActiveHoverBorderColor: var(--theme-primary-hover);
 
 /// Hover text color of a toggle button in selected state
 /// @group button

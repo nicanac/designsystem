@@ -28,7 +28,7 @@ $highlightTextColor: $primaryTextColor;
 
 /// Background of a highlighted item in focus state
 /// @group general
-$highlightFocusBg: rgba($primaryColor, 0.24) !default;
+$highlightFocusBg: rgba(var(--theme-primary), 0.24) !default;
 
 /// Radius of the corners
 /// @group general
