@@ -114,11 +114,25 @@
       ></p-button>
     </div>
   </section>
-  <inf-labeled-input-switch
-    [inputId]="'inputId'"
-    [(ngModel)]="checked"
-    [disabled]="true"
-    [styleClass]="'test-class'"
-  />
+  <section class="section">
+    <h3 class="section-title --subtitle">Input switch</h3>
+    <div class="section-box">
+      <inf-wrapped-input-switch
+        [inputId]="'inputId'"
+        [(ngModel)]="checked"
+        [styleClass]="'test-class'"
+        [labelText]="'Label'"
+      />
+    </div>
+    <div class="section-box">
+      <inf-wrapped-input-switch
+        [inputId]="'inputId'"
+        [(ngModel)]="checked"
+        [styleClass]="'test-class'"
+        [labelText]="'Label'"
+        [hasLabelAfter]="true"
+      />
+    </div>
+  </section>
 </main>
 

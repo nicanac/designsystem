@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LabeledInputBaseComponent } from './labeled-input-base.component';
+import { InputWrapperComponent } from './input-wrapper.component';
 
-describe('LabeledInputBaseComponent', () => {
-  let component: LabeledInputBaseComponent;
-  let fixture: ComponentFixture<LabeledInputBaseComponent>;
+describe('InputWrapperComponent', () => {
+  let component: InputWrapperComponent;
+  let fixture: ComponentFixture<InputWrapperComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LabeledInputBaseComponent],
+      imports: [InputWrapperComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(LabeledInputBaseComponent);
+    fixture = TestBed.createComponent(InputWrapperComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

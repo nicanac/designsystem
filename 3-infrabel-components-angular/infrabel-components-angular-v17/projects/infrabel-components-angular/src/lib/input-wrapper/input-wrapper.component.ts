@@ -1,16 +1,15 @@
 import { Component, HostBinding, Input } from '@angular/core';
 
 @Component({
-  selector: 'inf-labeled-input-base',
+  selector: 'inf-input-wrapper',
   standalone: true,
   imports: [],
-  templateUrl: './labeled-input-base.component.html',
-  styleUrl: './labeled-input-base.component.scss',
+  templateUrl: './input-wrapper.component.html',
+  styleUrl: './input-wrapper.component.scss',
 })
-export class LabeledInputBaseComponent {
+export class InputWrapperComponent {
   @HostBinding('class') class = '';
-
-  @Input() labelFor = '';
+  @Input() inputId = '';
   @Input() labelText = '';
   @Input() set hasLabelAfter(val: boolean) {
     this.class += val ? 'flex-inverse' : '';

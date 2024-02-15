@@ -7,26 +7,27 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputSwitch, InputSwitchModule } from 'primeng/inputswitch';
-import { LabeledInputBaseComponent } from '../labeled-input-base/labeled-input-base.component';
-export const LABELED_INPUTSWITCH_VALUE_ACCESSOR: any = {
+import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
+export const WRAPPED_INPUTSWITCH_VALUE_ACCESSOR: any = {
   provide: NG_VALUE_ACCESSOR,
   // eslint-disable-next-line @typescript-eslint/no-use-before-define, no-use-before-define
-  useExisting: forwardRef(() => LabeledInputSwitchComponent),
+  useExisting: forwardRef(() => WrappedInputSwitchComponent),
   multi: true,
 };
 @Component({
-  selector: 'inf-labeled-input-switch',
+  selector: 'inf-wrapped-input-switch',
   standalone: true,
-  imports: [LabeledInputBaseComponent, InputSwitchModule],
-  providers: [LABELED_INPUTSWITCH_VALUE_ACCESSOR],
+  imports: [InputWrapperComponent, InputSwitchModule],
+  providers: [WRAPPED_INPUTSWITCH_VALUE_ACCESSOR],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
-  templateUrl: './labeled-input-switch.component.html',
-  styleUrl: './labeled-input-switch.component.scss',
+  templateUrl: './wrapped-input-switch.component.html',
+  styleUrl: './wrapped-input-switch.component.scss',
 })
-export class LabeledInputSwitchComponent
+export class WrappedInputSwitchComponent
   extends InputSwitch
   implements ControlValueAccessor
 {
   @Input() labelText = '';
+  @Input() hasLabelAfter = false;
 }
