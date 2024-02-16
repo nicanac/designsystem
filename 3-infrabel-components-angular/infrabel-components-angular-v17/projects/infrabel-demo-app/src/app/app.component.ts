@@ -7,12 +7,7 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    RouterOutlet,
-    lib.ExampleComponent,
-    lib.LabeledInputBaseComponent,
-    ...primeNGModules,
-  ],
+  imports: [RouterOutlet, lib.ExampleComponent, ...primeNGModules],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
