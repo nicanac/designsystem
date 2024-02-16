@@ -51,6 +51,7 @@ export class LabelTextDirective implements AfterViewInit {
 
   private createWrapper(reverse: boolean = false) {
     // in design system, only these eleemnts have left/right alignment with their label
+    // TODO: adapt classes
     if (
       this.el.tagName === 'P-INPUTSWITCH' ||
       this.el.tagName === 'P-RADIOBUTTON' ||
