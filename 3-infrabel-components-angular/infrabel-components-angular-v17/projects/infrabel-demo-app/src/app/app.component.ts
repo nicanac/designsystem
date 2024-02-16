@@ -1,13 +1,21 @@
+import { InputSwitchModule } from 'primeng/inputswitch';
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
-
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, lib.ExampleComponent, ...primeNGModules],
+
+  imports: [
+    lib.LabelTextDirective,
+    RouterOutlet,
+    lib.ExampleComponent,
+    InputSwitchModule,
+    ...primeNGModules,
+  ],
+
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

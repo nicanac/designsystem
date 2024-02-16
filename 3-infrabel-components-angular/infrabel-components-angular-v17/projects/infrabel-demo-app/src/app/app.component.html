@@ -10,6 +10,7 @@
     <span><i class="far fa-sun"></i></span>
     }
   </button>
+
   <!-- Template to add a component section -->
   <!-- 
     <section class="section">
@@ -112,6 +113,30 @@
         label="Read more"
         [link]="true"
       ></p-button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3 class="section-title --subtitle">Labeled input switch</h3>
+    <div class="section-box">
+      <p-inputSwitch
+        infLabelText="This is a top label"
+        inputId="input1"
+      />
+    </div>
+    <div class="section-box">
+      <p-inputSwitch
+        infLabelText="This is a left label"
+        inputId="input2"
+        hasLabelLeft
+      />
+    </div>
+    <div class="section-box">
+      <p-inputSwitch
+        infLabelText="This is a rightlabel"
+        inputId="input3"
+        hasLabelRight
+      />
     </div>
   </section>
 </main>
