@@ -5,6 +5,7 @@ import {
   ElementRef,
   Inject,
   Input,
+  Renderer2,
 } from '@angular/core';
 
 @Directive({
@@ -18,6 +19,7 @@ export class LabelTextDirective implements AfterViewInit {
 
   constructor(
     private elementRef: ElementRef<any>,
+    private renderer: Renderer2,
     @Inject(DOCUMENT) private doc: any,
   ) {
     this.el = this.elementRef.nativeElement;
@@ -28,16 +30,19 @@ export class LabelTextDirective implements AfterViewInit {
     this.label.innerText = val;
   }
 
-  @Input() set hasLabelLeft(val: any) {
+  @Input() set hasLabelLeft(_: any) {
     this.createWrapper();
   }
 
-  @Input() set hasLabelRight(val: any) {
+  @Input() set hasLabelRight(_: any) {
     this.createWrapper(true);
   }
 
   @Input({ required: true }) set inputId(val: string) {
     this.label.htmlFor = val;
+    if (this.el.tagName === 'INPUT' || this.el.tagName === 'TEXTAREA') {
+      this.renderer.setAttribute(this.el, 'id', val);
+    }
   }
 
   ngAfterViewInit() {
@@ -45,10 +50,17 @@ export class LabelTextDirective implements AfterViewInit {
   }
 
   private createWrapper(reverse: boolean = false) {
-    this.wrapper = <HTMLDivElement>this.doc.createElement('div');
-    this.wrapper.classList.add('flex');
-    if (reverse) this.wrapper.classList.add('flex-row-reverse');
-    this.el.parentNode.insertBefore(this.wrapper, this.el);
-    this.wrapper.appendChild(this.el);
+    // in design system, only these eleemnts have left/right alignment with their label
+    if (
+      this.el.tagName === 'P-INPUTSWITCH' ||
+      this.el.tagName === 'P-RADIOBUTTON' ||
+      this.el.tagName === 'P-CHECKBOX'
+    ) {
+      this.wrapper = <HTMLDivElement>this.doc.createElement('div');
+      this.renderer.addClass(this.wrapper, 'flex');
+      if (reverse) this.renderer.addClass(this.wrapper, 'flex-row-reverse');
+      this.el.parentNode.insertBefore(this.wrapper, this.el);
+      this.wrapper.appendChild(this.el);
+    }
   }
 }
