@@ -12,8 +12,6 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
     RouterOutlet,
     InputSwitchModule,
     lib.ExampleComponent,
-    lib.InputWrapperComponent,
-    lib.WrappedInputSwitchComponent,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
