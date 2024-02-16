@@ -82,7 +82,7 @@
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "projects/infrabel-demo-app/src/scss",
+                "projects/infrabel-demo-app/src/**/*.scss",
                 "src/scss",
                 "../../1-infrabel-designsystem/dist/scss/"
               ]
@@ -148,7 +148,7 @@
             "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "projects/infrabel-demo-app/src/scss",
+                "projects/infrabel-demo-app/src/**/*.scss",
                 "src/scss",
                 "../../1-infrabel-designsystem/dist/scss/"
               ]
@@ -168,4 +168,3 @@
     "analytics": false
   }
 }
-
