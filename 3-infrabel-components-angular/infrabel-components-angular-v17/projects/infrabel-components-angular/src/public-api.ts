@@ -3,3 +3,4 @@
  */
 
 export * from './lib/example/example.component';
+export * from './lib/language-switcher/language-switcher.component';
