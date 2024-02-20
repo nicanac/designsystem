@@ -1,7 +1,15 @@
 <p-dropdown
-  [options]="filteredLangs"
+  [options]="langs"
   [(ngModel)]="selectedLang"
-  optionLabel="label"
-  optionValue="value"
-  (change)="changeLang($event)"
-></p-dropdown>
+  (onChange)="changeLang($event)"
+>
+  <!-- <ng-template pTemplate="selectedItem"></ng-template> -->
+  <ng-template
+    pTemplate="item"
+    let-value
+  >
+    @if(value !== selectedLang){
+    {{ value }}
+    }
+  </ng-template>
+</p-dropdown>
