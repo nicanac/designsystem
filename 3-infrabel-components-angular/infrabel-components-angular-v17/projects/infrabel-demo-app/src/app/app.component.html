@@ -1,17 +1,17 @@
 <router-outlet />
 <main class="main">
-    <button
+  <button
     (click)="toggleTheme()"
     class="theme-switcher"
   >
-        @if(theme === 'light'){
-        <span><i class="far fa-moon"></i></span>
-        }@else {
-        <span><i class="far fa-sun"></i></span>
-        }
-    </button>
-    <!-- Template to add a component section -->
-    <!-- 
+    @if(theme === 'light'){
+    <span><i class="far fa-moon"></i></span>
+    }@else {
+    <span><i class="far fa-sun"></i></span>
+    }
+  </button>
+  <!-- Template to add a component section -->
+  <!-- 
     <section class="section">
         <h2 class="section-title">
             Button
@@ -28,104 +28,170 @@
     </section> 
     -->
 
-    <section class="section">
-        <h2 class="section-title">Checkboxes</h2>
-        <div class="section-box --large">
-            <p-triStateCheckbox [(ngModel)]="thirdCheckboxChecked" checkboxTrueIcon="far fa-check" checkboxFalseIcon="far fa-sharp fa-hyphen"></p-triStateCheckbox>
-        </div>
-        <div class="section-box">
-            <p-checkbox [(ngModel)]="secondCheckboxChecked" [binary]="true"></p-checkbox>
-        </div>
-        <div class="section-box">
-            <p-checkbox [(ngModel)]="firstCheckboxChecked" [binary]="true"></p-checkbox>
-        </div>
-    </section> 
+  <section class="section">
+    <h2 class="section-title">Checkboxes</h2>
 
-    <!-- Button -->
-    <section class="section">
-        <h2 class="section-title">Buttons</h2>
-        <h3 class="section-title --subtitle">Primary Button</h3>
-        <div class="section-box --large">
-            <p-button label="Submit"></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    <h3 class="section-title --subtitle">2-State Checkbox</h3>
+    <div class="section-box">
+      <p-checkbox
+        [(ngModel)]="firstSimpleCheckboxChecked"
+        [binary]="true"
+      ></p-checkbox>
+    </div>
+    <div class="section-box">
+      <p-checkbox
+        [(ngModel)]="secondSimpleCheckboxChecked"
+        [binary]="true"
+        label="Label"
+      ></p-checkbox>
+    </div>
+    <div class="section-box">
+      <p-checkbox
+        [(ngModel)]="thirdSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled checked"
+        [disabled]="true"
+      ></p-checkbox>
+    </div>
+    <div class="section-box">
+      <p-checkbox
+        [(ngModel)]="fourthSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled unchecked"
+        [disabled]="true"
+      ></p-checkbox>
+    </div>
+
+    <h3 class="section-title --subtitle">3-State Checkbox</h3>
+    <div class="section-box">
+      <p-triStateCheckbox
+        [(ngModel)]="firstPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+      ></p-triStateCheckbox>
+    </div>
+    <div class="section-box">
+      <p-triStateCheckbox
+        [(ngModel)]="secondPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Label"
+      ></p-triStateCheckbox>
+    </div>
+    <div class="section-box">
+      <p-triStateCheckbox
+        [(ngModel)]="thirdPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled partially checked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+    </div>
+    <div class="section-box">
+      <p-triStateCheckbox
+        [(ngModel)]="fourthPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled checked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+    </div>
+    <div class="section-box --large">
+      <p-triStateCheckbox
+        [(ngModel)]="fifthPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled unchecked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+    </div>
+  </section>
+
+  <!-- Button -->
+  <section class="section">
+    <h2 class="section-title">Buttons</h2>
+    <h3 class="section-title --subtitle">Primary Button</h3>
+    <div class="section-box --large">
+      <p-button label="Submit"></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
         label="Submit"
         icon="far fa-trash"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    </div>
+    <div class="section-box">
+      <p-button
         label="Submit"
         icon="far fa-arrow-right"
         iconPos="right"
       ></p-button>
-        </div>
+    </div>
 
-        <h3 class="section-title --subtitle">Secondary Button</h3>
-        <div class="section-box --large">
-            <p-button
+    <h3 class="section-title --subtitle">Secondary Button</h3>
+    <div class="section-box --large">
+      <p-button
         label="Submit"
         [outlined]="true"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    </div>
+    <div class="section-box">
+      <p-button
         label="Add item"
         icon="far fa-plus"
         [outlined]="true"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    </div>
+    <div class="section-box">
+      <p-button
         label="Submit"
         icon="far fa-arrow-right"
         iconPos="right"
         [outlined]="true"
       ></p-button>
-        </div>
+    </div>
 
-        <h3 class="section-title --subtitle">Text Button</h3>
-        <div class="section-box --large">
-            <p-button
+    <h3 class="section-title --subtitle">Text Button</h3>
+    <div class="section-box --large">
+      <p-button
         label="Submit"
         [text]="true"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    </div>
+    <div class="section-box">
+      <p-button
         label="Add item"
         icon="far fa-search"
         [text]="true"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button
+    </div>
+    <div class="section-box">
+      <p-button
         label="Submit"
         icon="far fa-arrow-right"
         iconPos="right"
         [text]="true"
       ></p-button>
-        </div>
+    </div>
 
-        <h3 class="section-title --subtitle">Icon Button</h3>
-        <div class="section-box">
-            <p-button
+    <h3 class="section-title --subtitle">Icon Button</h3>
+    <div class="section-box">
+      <p-button
         icon="far fa-check"
         [text]="true"
       ></p-button>
-        </div>
-        <div class="section-box">
-            <p-button icon="far fa-check"></p-button>
-        </div>
+    </div>
+    <div class="section-box">
+      <p-button icon="far fa-check"></p-button>
+    </div>
 
-        <h3 class="section-title --subtitle">Button Link</h3>
-        <div class="section-box --large">
-            <p-button
+    <h3 class="section-title --subtitle">Button Link</h3>
+    <div class="section-box --large">
+      <p-button
         label="Read more"
         [link]="true"
       ></p-button>
-        </div>
-    </section>
+    </div>
+  </section>
 </main>
 

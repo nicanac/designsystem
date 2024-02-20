@@ -17,9 +17,16 @@ export class AppComponent {
   title = 'Infrabel Library demo app';
   theme = 'light';
 
-  firstCheckboxChecked: boolean = true;
-  secondCheckboxChecked: boolean = false;
-  thirdCheckboxChecked: any = false;
+  firstSimpleCheckboxChecked: boolean = true;
+  secondSimpleCheckboxChecked: boolean = true;
+  thirdSimpleCheckboxChecked: boolean = true;
+  fourthSimpleCheckboxChecked: boolean = false;
+
+  firstPartiallyCheckboxChecked: any = false;
+  secondPartiallyCheckboxChecked: any = true;
+  thirdPartiallyCheckboxChecked: any = false;
+  fourthPartiallyCheckboxChecked: any = true;
+  fifthPartiallyCheckboxChecked: any = null;
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
