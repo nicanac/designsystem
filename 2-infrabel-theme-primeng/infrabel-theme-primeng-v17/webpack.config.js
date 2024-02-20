@@ -39,7 +39,7 @@ module.exports = {
       patterns: [
         { from: 'src/scss', to: 'scss' },
         {
-          from: 'node_modules/@infrabel/infrabel-designsystem/assets',
+          from: '../../1-infrabel-designsystem/src/assets',
           to: 'assets',
         },
         {
@@ -73,6 +73,10 @@ module.exports = {
         dir: '../dist/infrabel-theme-primeng-v17',
         test: [/\.css$/],
         rules: [
+          {
+            search: /\.\.\/\.\.\/\.\.\/assets/gi,
+            replace: './assets',
+          },
           {
             search: /\.\.\/\.\.\/assets/gi,
             replace: './assets',
