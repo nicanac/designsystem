@@ -3,17 +3,23 @@ import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
 
 import * as lib from '../../../infrabel-components-angular/src/public-api';
+import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, lib.ExampleComponent, ...primeNGModules],
+  imports: [TriStateCheckboxModule, RouterOutlet, lib.ExampleComponent, ...primeNGModules],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+
   title = 'Infrabel Library demo app';
   theme = 'light';
+
+  firstCheckboxChecked: boolean = true;
+  secondCheckboxChecked: boolean = false;
+  thirdCheckboxChecked: any = false;
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
