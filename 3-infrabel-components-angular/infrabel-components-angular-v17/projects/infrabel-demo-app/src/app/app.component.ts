@@ -22,11 +22,11 @@ export class AppComponent {
   thirdSimpleCheckboxChecked: boolean = true;
   fourthSimpleCheckboxChecked: boolean = false;
 
-  firstPartiallyCheckboxChecked: any = false;
-  secondPartiallyCheckboxChecked: any = true;
-  thirdPartiallyCheckboxChecked: any = false;
-  fourthPartiallyCheckboxChecked: any = true;
-  fifthPartiallyCheckboxChecked: any = null;
+  firstPartiallyCheckboxChecked: boolean = false;
+  secondPartiallyCheckboxChecked: boolean = true;
+  thirdPartiallyCheckboxChecked: boolean = false;
+  fourthPartiallyCheckboxChecked: boolean = true;
+  fifthPartiallyCheckboxChecked: boolean = null;
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
