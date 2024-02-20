@@ -1,6 +1,7 @@
-@import './variables';
-@import '../../theme-base/_components';
-@import '../../../../../../../1-infrabel-designsystem/src/styles';
-@import './components/index';
-@import './_extensions';
-
+$fa-style: 400;
+$fa-font-path: "../../../../assets/fonts" !default;
+@import "./variables";
+@import "../../theme-base/_components";
+@import "../../../../../../../1-infrabel-designsystem/src/styles";
+@import "./components/index";
+@import "./_extensions";
