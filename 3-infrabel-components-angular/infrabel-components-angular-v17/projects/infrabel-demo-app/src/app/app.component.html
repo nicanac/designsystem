@@ -29,7 +29,7 @@
     </section> 
     -->
 
-  <!-- Button -->
+  <!-- Buttons -->
   <section class="section">
     <h2 class="section-title">Buttons</h2>
     <h3 class="section-title --subtitle">Primary Button</h3>
@@ -113,6 +113,33 @@
         label="Read more"
         [link]="true"
       ></p-button>
+    </div>
+  </section> 
+
+  <!-- Form Elements -->
+  <section class="section">
+    <h2 class="section-title">Form elements</h2>
+    <h3 class="section-title --subtitle">Input Switch</h3>
+    <div class="section-box --large">
+      <p-inputSwitch></p-inputSwitch>
+    </div>
+    <div class="section-box">
+      <input type="text" pInputText />
+    </div>
+    <div class="section-box">
+      <textarea rows="5" cols="30" pInputTextarea ></textarea>
+    </div>
+    <div class="section-box">
+      <div>
+        <p-radioButton name="pizza" value="Mushroom" inputId="ingredient2"></p-radioButton>
+        <label for="ingredient2" class="ml-2">Mushroom</label>
+      </div>
+    </div>
+    <div class="section-box"> 
+      <div>
+        <p-checkbox formControlName="city" value="New York" inputId="ny"></p-checkbox>
+         <label for="ny">New York</label>
+      </div>
     </div>
   </section>
 </main>

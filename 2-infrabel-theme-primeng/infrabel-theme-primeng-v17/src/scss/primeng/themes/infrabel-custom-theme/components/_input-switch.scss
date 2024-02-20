@@ -1,0 +1,13 @@
+.p-inputswitch {
+    // width: 4rem;
+    &:has(input:focus-visible) {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+        outline-offset: 0.2rem;
+        border-radius: 100rem;
+        border-color: transparent;
+    } 
+}
+
+.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
+    transform: translateX(calc($inputSwitchHandleWidth - 0.1rem));
+}

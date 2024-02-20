@@ -453,23 +453,23 @@ $calendarCellDatePaddingSM: 0;
 
 /// Width of an inputswitch
 /// @group form
-$inputSwitchWidth: 3rem;
+$inputSwitchWidth: 4rem;
 
 /// Height of an inputswitch
 /// @group form
-$inputSwitchHeight: 1.75rem;
+$inputSwitchHeight: 2.4rem;
 
 /// Border radius of an inputswitch
 /// @group form
-$inputSwitchBorderRadius: 30px;
+$inputSwitchBorderRadius: 100rem;
 
 /// Width of an inputswitch handle
 /// @group form
-$inputSwitchHandleWidth: 1.250rem;
+$inputSwitchHandleWidth: 1.6rem;
 
 /// Height of an inputswitch handle
 /// @group form
-$inputSwitchHandleHeight: 1.250rem;
+$inputSwitchHandleHeight: 1.6rem;
 
 /// Border radius of an inputswitch handle
 /// @group form
@@ -477,19 +477,19 @@ $inputSwitchHandleBorderRadius: 50%;
 
 /// Padding of an inputswitch slider
 /// @group form
-$inputSwitchSliderPadding: .25rem;
+$inputSwitchSliderPadding: .4rem;
 
 /// Background color of an inputswitch slider when unselected
 /// @group form
-$inputSwitchSliderOffBg: #ced4da;
+$inputSwitchSliderOffBg: var(--theme-switch-off-surface);
 
 /// Background color of an inputswitch handle when unselected
 /// @group form
-$inputSwitchHandleOffBg: #ffffff;
+$inputSwitchHandleOffBg: var(--color-white);
 
 /// Hover background color of an inputswitch slider when unselected
 /// @group form
-$inputSwitchSliderOffHoverBg: #c3cad2;
+$inputSwitchSliderOffHoverBg: var(--theme-switch-off-surface-hover); 
 
 /// Background color of an inputswitch slider when selected
 /// @group form
@@ -501,11 +501,11 @@ $inputSwitchSliderOnHoverBg: var(--theme-primary-hover);
 
 /// Background color of an inputswitch handle when selected
 /// @group form
-$inputSwitchHandleOnBg: #ffffff;
+$inputSwitchHandleOnBg: var(--color-white);
 
 /// Height for the progress bar of a fileupload
 /// @group input
-$fileUploadProgressBarHeight: .25rem;
+$fileUploadProgressBarHeight: .4rem;
 
 /// Padding of the fileupload content section
 /// @group input

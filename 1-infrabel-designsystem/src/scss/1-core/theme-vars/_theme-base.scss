@@ -59,6 +59,10 @@ $theme-colors: map-extend(
         'light': var(--color-grey-200),
         'dark': var(--color-grey-600),
         ),
+        'focus-outline': (
+          'light': var(--color-blue-dark),
+          'dark': var(--color-grey-100),       
+        ),
         'functional-success': (
         'light': var(--color-green),
         'dark': var(--color-green-light),
