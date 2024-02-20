@@ -1,41 +1,11 @@
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-Regular.woff2'),
-  400,
-  normal
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-Regular.woff2"), 400, normal);
 
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-Italic.woff2'),
-  400,
-  italic
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-Italic.woff2"), 400, italic);
 
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-Medium.woff2'),
-  500,
-  normal
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-Medium.woff2"), 500, normal);
 
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-MediumItalic.woff2'),
-  500,
-  italic
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-MediumItalic.woff2"), 500, italic);
 
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-SemiBold.woff2'),
-  600,
-  normal
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-SemiBold.woff2"), 600, normal);
 
-@include fontfaceInter(
-  'Inter',
-  url('../../assets/fonts/Inter-SemiBoldItalic.woff2'),
-  600,
-  italic
-);
+@include fontfaceInter("Inter", url("../../assets/fonts/Inter-SemiBoldItalic.woff2"), 600, italic);
