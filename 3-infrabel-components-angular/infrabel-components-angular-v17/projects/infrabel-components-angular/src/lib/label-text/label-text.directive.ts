@@ -30,22 +30,22 @@ export class LabelTextDirective implements AfterViewInit {
     this.label.innerText = val;
   }
 
-  @Input() set hasLabelLeft(_: any) {
+  @Input() set infHasLabelLeft(_: any) {
     this.createWrapper();
   }
 
-  @Input() set hasLabelRight(_: any) {
+  @Input() set infHasLabelRight(_: any) {
     this.createWrapper(true);
   }
 
   @Input({ required: true }) set inputId(val: string) {
-    this.label.htmlFor = val;
     if (this.el.tagName === 'INPUT' || this.el.tagName === 'TEXTAREA') {
       this.renderer.setAttribute(this.el, 'id', val);
     }
   }
 
   ngAfterViewInit() {
+    this.label.htmlFor = this.inputId;
     this.el.parentNode.insertBefore(this.label, this.el);
   }
 
