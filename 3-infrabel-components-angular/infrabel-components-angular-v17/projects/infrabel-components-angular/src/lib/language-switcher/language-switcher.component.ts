@@ -34,7 +34,10 @@ export const defaultConfig: AppLanguages = {
 export class LanguageSwitcherComponent implements OnInit {
   // @Output() change
   @Input() selectedLang: LanguageOption;
+  filteredLangs: Array<LanguageOption>;
+
   private _langs: Array<LanguageOption>;
+
   get langs() {
     return this._langs;
   }
@@ -46,25 +49,18 @@ export class LanguageSwitcherComponent implements OnInit {
   }
 
   ngOnInit() {
-    // if (!this._langs)
-    //
-    //   this.langs = defaultConfig.languages.
-    //
-    //     [
-    //     {
-    //       label: 'FR',
-    //       value: 'fr',
-    //     },
-    //     {
-    //       label: 'EN',
-    //       value: 'en',
-    //     },
-    //     ,
-    //     {
-    //       label: 'FR',
-    //       value: 'fr',
-    //     },
-    //   ];
+    if (!this.selectedLang)
+      this.selectedLang = {
+        label: Language.EN,
+        value: Language.EN,
+      };
+    if (!this._langs)
+      this.langs = defaultConfig.languages.sort().map((lg) => ({
+        label: lg,
+        value: lg,
+      }));
+
+    this.filteredLangs = this.langs.filter((lg) => lg !== this.selectedLang);
   }
   changeLang(e: any) {}
 }

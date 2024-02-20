@@ -4,12 +4,12 @@
     (click)="toggleTheme()"
     class="theme-switcher"
   >
-    @if(theme === 'light'){
-    <span><i class="far fa-moon"></i></span>
-    }@else {
-    <span><i class="far fa-sun"></i></span>
-    }
+    <i
+      class="fa"
+      [ngClass]="{ 'fa-moon': theme === 'light', 'fa-sun': theme === 'dark' }"
+    ></i>
   </button>
+  <inf-language-switcher></inf-language-switcher>
   <!-- Template to add a component section -->
   <!-- 
     <section class="section">
