@@ -4,11 +4,12 @@ import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infra
 
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [TriStateCheckboxModule, RouterOutlet, lib.ExampleComponent, ...primeNGModules],
+  imports: [InputTextModule, TriStateCheckboxModule, RouterOutlet, lib.ExampleComponent, ...primeNGModules],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -22,11 +23,20 @@ export class AppComponent {
   thirdSimpleCheckboxChecked: boolean = true;
   fourthSimpleCheckboxChecked: boolean = false;
 
+  firstListSimpleCheckboxChecked: boolean = true;
+  secondListSimpleCheckboxChecked: boolean = false;
+  thirdListSimpleCheckboxChecked: boolean = true;
+
   firstPartiallyCheckboxChecked: boolean = false;
   secondPartiallyCheckboxChecked: boolean = true;
   thirdPartiallyCheckboxChecked: boolean = false;
   fourthPartiallyCheckboxChecked: boolean = true;
   fifthPartiallyCheckboxChecked: boolean = null;
+
+  firstListPartiallyCheckboxChecked: boolean = true;
+  secondListPartiallyCheckboxChecked: boolean = false;
+  thirdListPartiallyCheckboxChecked: boolean = null;
+
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
