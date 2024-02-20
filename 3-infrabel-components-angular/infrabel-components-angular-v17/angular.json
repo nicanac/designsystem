@@ -88,11 +88,7 @@
                 "../../1-infrabel-designsystem/dist/scss/"
               ]
             },
-            "scripts": [
-              "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
-              "@infrabel/infrabel-designsystem/assets/js/fontawesome.min.js",
-              "@infrabel/infrabel-designsystem/assets/js/brands.min.js"
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -154,11 +150,7 @@
                 "../../1-infrabel-designsystem/dist/scss/"
               ]
             },
-            "scripts": [
-              "@infrabel/infrabel-designsystem/assets/js/regular.min.js",
-              "@infrabel/infrabel-designsystem/assets/js/fontawesome.min.js",
-              "@infrabel/infrabel-designsystem/assets/js/brands.min.js"
-            ]
+            "scripts": []
           }
         }
       }
@@ -169,3 +161,4 @@
     "analytics": false
   }
 }
+
