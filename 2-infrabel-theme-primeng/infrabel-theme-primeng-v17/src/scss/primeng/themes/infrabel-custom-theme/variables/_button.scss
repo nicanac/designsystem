@@ -377,11 +377,11 @@ $toggleButtonActiveBorderColor: var(--theme-primary);
 
 /// Text color of a toggle button in selected state
 /// @group button
-$toggleButtonTextActiveColor: $primaryTextColor;
+$toggleButtonTextActiveColor: var(--theme-text);
 
 /// Icon color of a toggle button in selected state
 /// @group button
-$toggleButtonIconActiveColor: $primaryTextColor;
+$toggleButtonIconActiveColor: var(--theme-text);
 
 /// Hover background of a toggle button in selected state
 /// @group button
@@ -393,11 +393,11 @@ $toggleButtonActiveHoverBorderColor: var(--theme-primary-hover);
 
 /// Hover text color of a toggle button in selected state
 /// @group button
-$toggleButtonTextActiveHoverColor: $primaryTextColor;
+$toggleButtonTextActiveHoverColor: var(--theme-text);
 
 /// Hover icon of a toggle button in selected state
 /// @group button
-$toggleButtonIconActiveHoverColor: $primaryTextColor;
+$toggleButtonIconActiveHoverColor: var(--theme-text);
 
 /// Width of a floating action button on speed dial
 /// @group button

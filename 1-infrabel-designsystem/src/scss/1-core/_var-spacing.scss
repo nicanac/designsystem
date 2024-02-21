@@ -1,0 +1,26 @@
+$spacing-unit : 0.8rem;
+
+$spacers : (
+    '0' : 0,
+    
+    'xs': calc(0.5 * $spacing-unit),
+    's': calc(1 * $spacing-unit),
+    'm': calc(1.5 * $spacing-unit),
+    'l': calc(2 * $spacing-unit),
+    'xl': calc(2.5 * $spacing-unit),
+    'xxl': calc(3 * $spacing-unit),
+    'big': calc(4 * $spacing-unit),
+
+    'section-s': calc(5 * $spacing-unit),
+    'section-m': calc(6.5 * $spacing-unit),
+    'section-l': calc(8 * $spacing-unit),
+    'section-xl': calc(10 * $spacing-unit),
+    'section-xxl': calc(15 * $spacing-unit),
+    'section-big': calc(20 * $spacing-unit)
+);
+
+:root {
+  @each $key, $val in $spacers {
+    --spacing-#{$key}: #{$val};
+  }
+}
