@@ -8,6 +8,30 @@ p-radiobutton {
         background-color: var(--theme-text-invert);
     }
 
+    
+    .p-radiobutton.p-radiobutton-disabled,
+    .p-checkbox.p-checkbox-disabled {
+        pointer-events: none;
+        
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            background-color: var(--theme-border-divider);
+            border-color: var(--theme-borders);
+
+            .p-radiobutton-icon {
+                background-color: var(--theme-borders);
+            }
+         }
+    }
+
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+        pointer-events: none;
+        
+        & + label {
+            color: var(--theme-text-disabled);
+        }
+    }
+
     .p-checkbox-box {
         border-radius: var(--radius-s)
     }
@@ -32,6 +56,10 @@ p-radiobutton {
     & + label {
         @include text-small;
     }
+
+    & *:disabled {
+        border: solid red;
+    }
 }
 
 .p-radiobutton-wrapper,
@@ -39,10 +67,21 @@ p-radiobutton {
     display: flex;
     align-items: center;
     gap: var(--spacing-s);
+    border-radius: var(--radius-xs);
+
+    & + .p-radiobutton-wrapper,
+    & + .p-checkbox-wrapper {
+        margin-top: var(--spacing-m);
+    }
 
     p-checkbox,
     p-radiobutton {
         align-self: flex-start;
+    }
+
+    &:focus-within {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+        outline-offset: 0.2rem;
     }
 
     
@@ -56,5 +95,22 @@ p-radiobutton {
         }
     }
 
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+        pointer-events: none;
+    }
+}
 
+.p-radiobutton-list,
+.p-checkbox-list {
+    margin-top: var(--spacing-l);
+    margin-bottom: var(--spacing-l);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-m);
+
+    .p-radiobutton-wrapper,
+    .p-checkbox-wrapper {
+        margin-top: 0;
+    }
 }
