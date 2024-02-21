@@ -15,3 +15,7 @@ $primaryTextColor: #213A53;
 @import "./variables/_menu";
 @import "./variables/_media";
 @import "./variables/_misc";
+
+:root {
+    --font-family: var(--font-family-main);
+}

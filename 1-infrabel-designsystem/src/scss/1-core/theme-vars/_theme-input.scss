@@ -1,0 +1,24 @@
+// Inputs Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'input-surface': (
+        'light': var(--theme-bg-items),
+        'dark': var(--theme-bg-items),
+    ),
+    'switch-off-surface': (
+        'light': var(--color-grey-300),
+        'dark': #B4B3B3,
+    ),
+    'switch-off-surface-hover': (
+        'light': var(--color-grey-500),
+        'dark': var(--color-grey-300),
+    ),
+    'switch-off-surface-focus': (
+        'light': var(--color-grey-500),
+        'dark': var(--color-grey-300),
+    ),
+  ),
+  $theme-colors
+);
+

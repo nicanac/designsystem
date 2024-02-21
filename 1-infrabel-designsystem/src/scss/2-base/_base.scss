@@ -11,7 +11,13 @@ html {
 body {
   background-color: var(--theme-bg-page);
   color: var(--theme-text);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   font-size: var(--fz-default);
   margin: 0;
+}
+
+
+::selection {
+  background-color: var(--theme-primary);
+  color: var(--theme-text-invert);
 }

@@ -1,0 +1,60 @@
+p-checkbox,
+p-radiobutton {
+    .p-checkbox-icon {
+        color: var(--theme-text-invert);
+    }
+
+    .p-radiobutton-icon {
+        background-color: var(--theme-text-invert);
+    }
+
+    .p-checkbox-box {
+        border-radius: var(--radius-s)
+    }
+
+    .p-radiobutton-box,
+    .p-checkbox-box {
+        &:hover {
+            border-color: var(--theme-borders)
+        }
+    }
+
+    .p-checkbox-checked,
+    .p-radiobutton-checked {
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            &, &:hover {
+                border-color: transparent;
+            }
+        }
+    }
+
+    & + label {
+        @include text-small;
+    }
+}
+
+.p-radiobutton-wrapper,
+.p-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+
+    p-checkbox,
+    p-radiobutton {
+        align-self: flex-start;
+    }
+
+    
+    &:hover {
+        .p-checkbox:not(.p-checkbox-checked),
+        .p-radiobutton:not(.p-radiobutton-checked) {
+            .p-radiobutton-box,
+            .p-checkbox-box {
+                background-color: var(--theme-bg-page);
+            }
+        }
+    }
+
+
+}
