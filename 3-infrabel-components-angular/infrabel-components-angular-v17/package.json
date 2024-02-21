@@ -1,5 +1,5 @@
 {
-  "name": "@infrabel/infrabel-components-angular",
+  "name": "infrabel-components-angular",
   "version": "17.0.8",
   "workspaces": [
     "projects/infrabel-components-angular"
@@ -65,3 +65,4 @@
     "webpack-cli": "^5.1.4"
   }
 }
+
