@@ -185,7 +185,7 @@ $checkboxActiveBg: var(--theme-primary);
 
 /// Icon color of a selected checkbox
 /// @group form
-$checkboxIconActiveColor: $primaryTextColor;
+$checkboxIconActiveColor: var(--theme-text);
 
 /// Background of a selected checkbox in hover state
 /// @group form
@@ -193,7 +193,7 @@ $checkboxActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected checkbox in hover state
 /// @group form
-$checkboxIconActiveHoverColor: $primaryTextColor;
+$checkboxIconActiveHoverColor: var(--theme-text);
 
 /// Border color of a selected checkbox in hover state
 /// @group form
@@ -225,7 +225,7 @@ $radiobuttonActiveBg: var(--theme-primary);
 
 /// Icon color of a selected radiobutton
 /// @group form
-$radiobuttonIconActiveColor: $primaryTextColor;
+$radiobuttonIconActiveColor: var(--theme-text);
 
 /// Background of a selected radiobutton in hover state
 /// @group form
@@ -233,7 +233,7 @@ $radiobuttonActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected radiobutton in hover state
 /// @group form
-$radiobuttonIconActiveHoverColor: $primaryTextColor;
+$radiobuttonIconActiveHoverColor: var(--theme-text);
 
 /// Border color of a selected radiobutton in hover state
 /// @group form

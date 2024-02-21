@@ -9,12 +9,17 @@ import { InputTextModule } from 'primeng/inputtext';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [InputTextModule, TriStateCheckboxModule, RouterOutlet, lib.ExampleComponent, ...primeNGModules],
+  imports: [
+    InputTextModule,
+    TriStateCheckboxModule,
+    RouterOutlet,
+    lib.ExampleComponent,
+    ...primeNGModules,
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-
   title = 'Infrabel Library demo app';
   theme = 'light';
 
@@ -37,6 +42,10 @@ export class AppComponent {
   secondListPartiallyCheckboxChecked: boolean = false;
   thirdListPartiallyCheckboxChecked: boolean = null;
 
+  brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
+  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
+    'Disabled checked';
+  fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
