@@ -1,34 +1,34 @@
 /// Padding of an input field, must be defined with a shorthand for vertical and horizontal values e.g. ".5rem .5rem"
 /// @group form
-$inputPadding: .5rem .5rem;
+$inputPadding: 1.2rem 1.2rem;
 
 /// Background of an input field
 /// @group form
-$inputBg: #ffffff;
+$inputBg: var(--theme-input-surface);
 
 /// Font size of an input field
 /// @group form
-$inputTextFontSize: 1rem;
+$inputTextFontSize: 1.6rem;
 
 /// Text color of an input field
 /// @group form
-$inputTextColor: $textColor;
+$inputTextColor: var(--theme-text);
 
 /// Color of an icon inside an input field
 /// @group form
-$inputIconColor: $textColor;
+$inputIconColor: var(--theme-text);
 
 /// Border of an input field
 /// @group form
-$inputBorder: 1px solid #ced4da;
+$inputBorder: 1px solid var(--theme-borders);
 
 /// Border of an input field in hover state
 /// @group form
-$inputHoverBorderColor: var(--theme-primary);
+$inputHoverBorderColor:  var(--theme-text);
 
 /// Border of an input field in focus state
 /// @group form
-$inputFocusBorderColor: var(--theme-primary);
+$inputFocusBorderColor:  var(--theme-text);
 
 /// Color of an input field in invalid state
 /// @group form
@@ -36,19 +36,19 @@ $inputErrorBorderColor: #ced4da #ced4da #ced4da $errorColor;
 
 /// Text color of a placeholder
 /// @group form
-$inputPlaceholderTextColor: #6c757d;
+$inputPlaceholderTextColor: var(--theme-text-subdued);
 
 /// Background of a filled input
 /// @group form
-$inputFilledBg:#f8f9fa;
+$inputFilledBg:var(--theme-input-surface);
 
 /// Background of a filled input in hover state
 /// @group form
-$inputFilledHoverBg:#f8f9fa;
+$inputFilledHoverBg:var(--theme-input-surface);
 
 /// Background of a filled input in focus state
 /// @group form
-$inputFilledFocusBg:#f8f9fa;
+$inputFilledFocusBg:var(--theme-input-surface);
 
 /// Backgroud color of an input group addon
 /// @group form
@@ -161,19 +161,19 @@ $inputOverlayShadow: 0 3px 6px 0 rgba(0, 0, 0, 0.1);
 
 /// Width of a checkbox
 /// @group form
-$checkboxWidth: 20px;
+$checkboxWidth: 1.6rem;
 
 /// Height of a checkbox
 /// @group form
-$checkboxHeight: 20px;
+$checkboxHeight: 1.6rem;
 
 /// Border of a checkbox
 /// @group form
-$checkboxBorder: 2px solid #ced4da;
+$checkboxBorder: 1px solid var(--theme-borders);
 
 /// Size of a checkbox icon
 /// @group form
-$checkboxIconFontSize: 14px;
+$checkboxIconFontSize: 1.2rem;
 
 /// Border color of a selected checkbox
 /// @group form
@@ -201,19 +201,19 @@ $checkboxActiveHoverBorderColor: var(--theme-primary-pressed);
 
 /// Width of a radiobutton
 /// @group form
-$radiobuttonWidth: 20px;
+$radiobuttonWidth: 1.6rem;
 
 /// Height of a radiobutton
 /// @group form
-$radiobuttonHeight: 20px;
+$radiobuttonHeight: 1.6rem;
 
 /// Border of a radiobutton
 /// @group form
-$radiobuttonBorder: 2px solid #ced4da;
+$radiobuttonBorder: 1px solid var(--theme-borders);
 
 /// Font size of a radiobutton icon
 /// @group form
-$radiobuttonIconSize: 12px;
+$radiobuttonIconSize: 0.8rem;
 
 /// Border color of a selected radiobutton
 /// @group form

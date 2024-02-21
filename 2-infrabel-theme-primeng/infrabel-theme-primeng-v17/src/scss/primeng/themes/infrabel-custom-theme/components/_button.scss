@@ -7,7 +7,7 @@
     transition: none;
 
     &:not(.p-button-icon-only) {
-        gap: 0.8rem;
+        gap: var(--spacing-s);
     }
 
     &:focus-visible {

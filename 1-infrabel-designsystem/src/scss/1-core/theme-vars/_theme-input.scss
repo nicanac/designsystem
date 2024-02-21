@@ -2,6 +2,10 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
     (
+    'input-surface': (
+        'light': var(--theme-bg-items),
+        'dark': var(--theme-bg-items),
+    ),
     'switch-off-surface': (
         'light': var(--color-grey-300),
         'dark': #B4B3B3,
