@@ -16,6 +16,11 @@ export class AppComponent {
   title = 'Infrabel Library demo app';
   theme = 'light';
 
+  brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
+  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
+    'Disabled checked';
+  fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
+
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
     const stylesheet = document.getElementById('style-mode') as HTMLLinkElement;
