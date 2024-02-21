@@ -131,27 +131,6 @@
           "options": {
             "buildTarget": "infrabel-demo-app:build"
           }
-        },
-        "test": {
-          "builder": "@angular-devkit/build-angular:karma",
-          "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
-            "tsConfig": "projects/infrabel-demo-app/tsconfig.spec.json",
-            "inlineStyleLanguage": "scss",
-            "assets": [
-              "projects/infrabel-demo-app/src/favicon.ico",
-              "projects/infrabel-demo-app/src/assets"
-            ],
-            "styles": ["projects/infrabel-demo-app/src/styles.scss"],
-            "stylePreprocessorOptions": {
-              "includePaths": [
-                "projects/infrabel-demo-app/src/**/*.scss",
-                "src/scss",
-                "../../1-infrabel-designsystem/dist/scss/"
-              ]
-            },
-            "scripts": []
-          }
         }
       }
     }
@@ -161,4 +140,3 @@
     "analytics": false
   }
 }
-
