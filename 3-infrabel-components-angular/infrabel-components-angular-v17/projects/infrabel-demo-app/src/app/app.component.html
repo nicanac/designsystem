@@ -6,11 +6,10 @@
   >
     @if(theme === 'light'){
     <span><i class="far fa-moon"></i></span>
-    }@else { 
+    }@else {
     <span><i class="far fa-sun"></i></span>
     }
   </button>
-
 
   <!-- Template to add a component section -->
   <!-- 
@@ -181,7 +180,7 @@
         [link]="true"
       ></p-button>
     </div>
-  </section> 
+  </section>
 
   <!-- Form Elements -->
   <section class="section">
@@ -191,35 +190,62 @@
       <p-inputSwitch></p-inputSwitch>
     </div>
     <div class="section-box">
-      <input type="text" pInputText placeholder="Placeholder"/>
+      <input
+        type="text"
+        pInputText
+        placeholder="Placeholder"
+      />
     </div>
     <div class="section-box">
       <span class="p-input-icon-left">
         <i class="far fa-search"></i>
-        <input type="text" pInputText placeholder="Search..."/>
-    </span>
+        <input
+          type="text"
+          pInputText
+          placeholder="Search..."
+        />
+      </span>
     </div>
     <div class="section-box">
-      <span class="p-input-icon-right"> 
+      <span class="p-input-icon-right">
         <i class="far fa-calendar"></i>
-        <input type="text" pInputText placeholder="Search..."/>
-    </span>
+        <input
+          type="text"
+          pInputText
+          placeholder="Search..."
+        />
+      </span>
     </div>
     <div class="section-box">
-      <textarea pInputTextarea placeholder="Your message"></textarea>
+      <textarea
+        pInputTextarea
+        placeholder="Your message"
+      ></textarea>
     </div>
     <div class="section-box">
       <div class="p-radiobutton-wrapper">
-        <p-radioButton name="pizza" value="Mushroom" inputId="ingredient2"></p-radioButton>
-        <label for="ingredient2" class="ml-2">Mushroom</label>
+        <p-radioButton
+          name="pizza"
+          value="Mushroom"
+          inputId="ingredient2"
+        ></p-radioButton>
+        <label
+          for="ingredient2"
+          class="ml-2"
+          >Mushroom</label
+        >
       </div>
     </div>
-    <div class="section-box"> 
+    <div class="section-box">
       <div class="p-checkbox-wrapper">
-        <p-checkbox formControlName="city" value="New York" inputId="ny"></p-checkbox>
-         <label for="ny">New York</label>
+        <p-checkbox
+          formControlName="city"
+          value="New York"
+          inputId="ny"
+        ></p-checkbox>
+        <label for="ny">New York</label>
       </div>
-    </div> 
+    </div>
   </section>
 </main>
 
