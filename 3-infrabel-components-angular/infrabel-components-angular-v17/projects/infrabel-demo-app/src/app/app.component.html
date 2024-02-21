@@ -29,6 +29,71 @@
     </section> 
     -->
 
+  <!-- Radio Button -->
+  <section class="section">
+    <h2 class="section-title">Radio Button</h2>
+    <div class="section-box">
+      <p-radioButton
+        value="Coca Cola"
+        [(ngModel)]="brand"
+        inputId="cocaCola"
+      ></p-radioButton>
+      <label for="cocaCola">Coca Cola</label>
+      <p-radioButton
+        value="Pepsi Cola"
+        [(ngModel)]="brand"
+        inputId="pepsiCola"
+      ></p-radioButton>
+      <label for="pepsiCola">Pepsi Cola</label>
+    </div>
+    <div class="section-box">
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        inputId="disabledChecked"
+        [disabled]="true"
+      ></p-radioButton>
+      <label for="disabledChecked">Disabed checked</label>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        inputId="disabledUnchecked"
+        [disabled]="true"
+      ></p-radioButton>
+      <label for="disabledUnchecked">Disabled unchecked</label>
+    </div>
+    <div class="section-box --large">
+      <input
+        value="Top input"
+        pInputText
+        type="text"
+      />
+      <p-radioButton
+        value="Apple"
+        [(ngModel)]="fruit"
+        inputId="apple"
+      ></p-radioButton>
+      <label for="apple">Apple</label>
+      <p-radioButton
+        value="Banana"
+        [(ngModel)]="fruit"
+        inputId="banana"
+      ></p-radioButton>
+      <label for="banana">Banana</label>
+      <p-radioButton
+        value="Cherry"
+        [(ngModel)]="fruit"
+        inputId="cherry"
+      ></p-radioButton>
+      <label for="cherry">Cherry</label>
+      <input
+        value="Bottom input"
+        pInputText
+        type="text"
+      />
+    </div>
+  </section>
+
   <!-- Button -->
   <section class="section">
     <h2 class="section-title">Buttons</h2>
