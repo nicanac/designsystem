@@ -5,6 +5,7 @@ import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infra
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputTextModule } from 'primeng/inputtext';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
