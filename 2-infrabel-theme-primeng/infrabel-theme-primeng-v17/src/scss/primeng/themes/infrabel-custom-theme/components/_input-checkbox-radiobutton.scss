@@ -1,39 +1,49 @@
 p-checkbox,
-p-radiobutton {
-    margin-right: var(--spacing-s);
+p-radiobutton,
+p-tristatecheckbox {
 
-    .p-checkbox-icon {
-        color: var(--theme-text-invert);
-    }
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-xs);
 
-    .p-radiobutton-icon {
-        background-color: var(--theme-text-invert);
-    }
+    &:has(input:focus-visible) {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+        outline-offset: 0.2rem;
 
-    
-    .p-radiobutton.p-radiobutton-disabled,
-    .p-checkbox.p-checkbox-disabled {
-        pointer-events: none;
-        
-        .p-radiobutton-box,
-        .p-checkbox-box {
-            background-color: var(--theme-border-divider);
+        .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
             border-color: var(--theme-borders);
-
-            .p-radiobutton-icon {
-                background-color: var(--theme-borders);
-            }
-         }
-    }
-
-    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
-        pointer-events: none;
+        }
         
-        & + label {
-            color: var(--theme-text-disabled);
+        .p-checkbox-box {
+            border-color: var(--theme-borders);
+            
+            &:has(.p-checkbox-icon) {
+                border-color: transparent;
+            }
         }
     }
 
+    &:hover {
+        .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
+            background-color: var(--theme-bg-page);
+        }
+
+        .p-checkbox-box {
+            background-color: var(--theme-bg-page);
+            
+            &:has(.p-checkbox-icon) {
+                background-color: var(--theme-primary);
+            }
+        }
+    }
+
+
+    .p-checkbox,
+    .p-radiobutton {
+        align-self: flex-start;
+    }
+
+    
     .p-checkbox-box {
         border-radius: var(--radius-s)
     }
@@ -55,48 +65,57 @@ p-radiobutton {
         }
     }
 
-    & + label {
-        @include text-small;
-    }
-}
-
-.p-radiobutton-wrapper,
-.p-checkbox-wrapper {
-    display: flex;
-    align-items: center;
-    border-radius: var(--radius-xs);
-
-    & + .p-radiobutton-wrapper,
-    & + .p-checkbox-wrapper {
-        margin-top: var(--spacing-m);
+    .p-checkbox-icon {
+        color: var(--theme-text-invert);
     }
 
-    p-checkbox,
-    p-radiobutton {
-        align-self: flex-start;
-    }
-
-    &:focus-within {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
+    .p-radiobutton-icon {
+        background-color: var(--theme-text-invert);
     }
 
     
-    &:hover {
-        .p-checkbox:not(.p-checkbox-checked),
-        .p-radiobutton:not(.p-radiobutton-checked) {
-            .p-radiobutton-box,
-            .p-checkbox-box {
-                background-color: var(--theme-bg-page);
+
+    // Disabled state
+    .p-radiobutton.p-radiobutton-disabled,
+    .p-checkbox.p-checkbox-disabled {
+        pointer-events: none;
+        
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            background-color: var(--theme-border-divider);
+            border-color: var(--theme-borders);
+
+            .p-radiobutton-icon {
+                background-color: var(--theme-borders);
             }
+            .p-checkbox-icon {
+                color: var(--theme-borders);
+            }
+         }
+    }
+
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+        pointer-events: none;
+        
+        & + label {
+            color: var(--theme-text-disabled);
         }
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
         pointer-events: none;
     }
+
+    
+    // Label
+    label {
+        margin-left: var(--spacing-s);
+        @include text-small;
+    }
 }
 
+
+// List of radio buttons / checkboxes
 .p-radiobutton-list,
 .p-checkbox-list {
     margin-top: var(--spacing-l);
@@ -109,10 +128,5 @@ p-radiobutton {
     &.--row {
         flex-direction: row;
         gap: var(--spacing-l);
-    }
-
-    .p-radiobutton-wrapper,
-    .p-checkbox-wrapper {
-        margin-top: 0;
     }
 }
