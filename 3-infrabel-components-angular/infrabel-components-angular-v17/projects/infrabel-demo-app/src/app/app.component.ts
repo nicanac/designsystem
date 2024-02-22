@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { InputSwitchModule } from 'primeng/inputswitch';
 import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
 
 import { FormsModule } from '@angular/forms';
@@ -11,11 +12,13 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
   selector: 'app-root',
   standalone: true,
   imports: [
+    RouterOutlet,
     FormsModule,
     InputTextModule,
+    InputSwitchModule,
     TriStateCheckboxModule,
-    RouterOutlet,
     lib.ExampleComponent,
+    lib.LabelTextDirective,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
