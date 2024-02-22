@@ -1,5 +1,7 @@
 p-checkbox,
 p-radiobutton {
+    margin-right: var(--spacing-s);
+
     .p-checkbox-icon {
         color: var(--theme-text-invert);
     }
@@ -56,17 +58,12 @@ p-radiobutton {
     & + label {
         @include text-small;
     }
-
-    & *:disabled {
-        border: solid red;
-    }
 }
 
 .p-radiobutton-wrapper,
 .p-checkbox-wrapper {
     display: flex;
     align-items: center;
-    gap: var(--spacing-s);
     border-radius: var(--radius-xs);
 
     & + .p-radiobutton-wrapper,
@@ -108,6 +105,11 @@ p-radiobutton {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-m);
+
+    &.--row {
+        flex-direction: row;
+        gap: var(--spacing-l);
+    }
 
     .p-radiobutton-wrapper,
     .p-checkbox-wrapper {
