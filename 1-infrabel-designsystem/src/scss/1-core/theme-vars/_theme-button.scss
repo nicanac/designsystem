@@ -1,4 +1,4 @@
-@import "../core-functions";
+// @import "../core-functions";
 
 // Button Theme colors
 // ----------------------------------------------------------------
@@ -45,8 +45,8 @@ $theme-colors: map-extend(
             'dark': var(--theme-primary-hover),
         ),
         "button-primary-outline-focus": (
-            'light': var(--color-blue-dark),
-            'dark': var(--color-grey-100)
+            'light': var(--theme-focus-outline),
+            'dark': var(--theme-focus-outline),
         ),
         "button-primary-surface-pressed": (
             'light': var(--theme-primary-pressed),

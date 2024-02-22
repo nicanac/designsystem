@@ -17,7 +17,7 @@
     font-size: var(--fz-text-s);
     line-height: 1.42;
     font-weight: 500;
-    padding: 1.2rem 1.6rem;
+    padding: var(--spacing-m) var(--spacing-l);
     border-radius: 8px;
     border: solid 1px transparent;
 }
