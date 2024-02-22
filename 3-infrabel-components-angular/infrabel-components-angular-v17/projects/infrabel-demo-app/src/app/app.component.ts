@@ -2,15 +2,16 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
 
-import * as lib from '../../../infrabel-components-angular/src/public-api';
-import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
-import { InputTextModule } from 'primeng/inputtext';
 import { FormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
+import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
+import * as lib from '../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
+    FormsModule,
     InputTextModule,
     TriStateCheckboxModule,
     RouterOutlet,
@@ -24,23 +25,23 @@ export class AppComponent {
   title = 'Infrabel Library demo app';
   theme = 'light';
 
-  firstSimpleCheckboxChecked: boolean = true;
-  secondSimpleCheckboxChecked: boolean = true;
-  thirdSimpleCheckboxChecked: boolean = true;
-  fourthSimpleCheckboxChecked: boolean = false;
+  firstSimpleCheckboxChecked = true;
+  secondSimpleCheckboxChecked = true;
+  thirdSimpleCheckboxChecked = true;
+  fourthSimpleCheckboxChecked = false;
 
-  firstListSimpleCheckboxChecked: boolean = true;
-  secondListSimpleCheckboxChecked: boolean = false;
-  thirdListSimpleCheckboxChecked: boolean = true;
+  firstListSimpleCheckboxChecked = true;
+  secondListSimpleCheckboxChecked = false;
+  thirdListSimpleCheckboxChecked = true;
 
-  firstPartiallyCheckboxChecked: boolean = false;
-  secondPartiallyCheckboxChecked: boolean = true;
-  thirdPartiallyCheckboxChecked: boolean = false;
-  fourthPartiallyCheckboxChecked: boolean = true;
+  firstPartiallyCheckboxChecked = false;
+  secondPartiallyCheckboxChecked = true;
+  thirdPartiallyCheckboxChecked = false;
+  fourthPartiallyCheckboxChecked = true;
   fifthPartiallyCheckboxChecked: boolean = null;
 
-  firstListPartiallyCheckboxChecked: boolean = true;
-  secondListPartiallyCheckboxChecked: boolean = false;
+  firstListPartiallyCheckboxChecked = true;
+  secondListPartiallyCheckboxChecked = false;
   thirdListPartiallyCheckboxChecked: boolean = null;
 
   brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
