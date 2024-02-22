@@ -6,6 +6,7 @@ p-tristatecheckbox {
     align-items: center;
     border-radius: var(--radius-xs);
 
+
     &:has(input:focus-visible) {
         outline: dashed var(--theme-focus-outline) 1.5px;
         outline-offset: 0.2rem;
@@ -22,6 +23,7 @@ p-tristatecheckbox {
             }
         }
     }
+
 
     &:hover {
         .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
@@ -67,10 +69,6 @@ p-tristatecheckbox {
 
     .p-checkbox-icon {
         color: var(--theme-text-invert);
-    }
-
-    .p-radiobutton-icon {
-        background-color: var(--theme-text-invert);
     }
 
     
