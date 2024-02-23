@@ -19,6 +19,7 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
     TriStateCheckboxModule,
     lib.ExampleComponent,
     lib.LabelTextDirective,
+    lib.SearchBarComponent,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
@@ -51,6 +52,9 @@ export class AppComponent {
   disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
     'Disabled checked';
   fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
+  country = ['Argentina', 'Belgium', 'France', 'Morocco', 'Portugal', 'Spain'];
+
+  textOutput= '';
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
@@ -59,5 +63,14 @@ export class AppComponent {
 
     this.theme = newTheme;
   }
+
+  newItemSelected(item: string){
+    this.textOutput = item;
+  }
+
+  onClickAutoCompleteButton(event: any){
+    window.location.href= 'https://www.infrabel.be/nl';
+  }
+
 }
 
