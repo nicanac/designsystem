@@ -55,9 +55,6 @@ export class LabelTextDirective implements AfterViewInit {
     // @Catherine: we don't need these for Radiobutton and checkbox. PrimeNG component does this automatically.
     if (
       this.el.tagName === 'P-INPUTSWITCH' 
-      //||
-      //this.el.tagName === 'P-RADIOBUTTON' ||
-      //this.el.tagName === 'P-CHECKBOX'
     ) {
       this.wrapper = <HTMLDivElement>this.doc.createElement('div');
       this.renderer.addClass(this.wrapper, 'p-inputswitch-wrapper');

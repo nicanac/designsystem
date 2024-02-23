@@ -225,7 +225,7 @@ $radiobuttonActiveBg: var(--theme-primary);
 
 /// Icon color of a selected radiobutton
 /// @group form
-$radiobuttonIconActiveColor: var(--theme-text);
+$radiobuttonIconActiveColor: var(--color-white);
 
 /// Background of a selected radiobutton in hover state
 /// @group form
@@ -233,7 +233,7 @@ $radiobuttonActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected radiobutton in hover state
 /// @group form
-$radiobuttonIconActiveHoverColor: var(--theme-text);
+$radiobuttonIconActiveHoverColor: var(--color-white);
 
 /// Border color of a selected radiobutton in hover state
 /// @group form
