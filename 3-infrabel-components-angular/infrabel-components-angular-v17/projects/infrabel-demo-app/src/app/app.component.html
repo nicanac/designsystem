@@ -154,6 +154,110 @@
         />
       </span>
     </div>
+    <h3 class="section-title --subtitle">Time picker</h3>
+    <div class="section-box">
+      <h5>Timepicker 12h</h5>
+      <!-- Start code -->
+      <label for="timepicker-12">Time</label>
+      <p-calendar
+        id="timepicker-12"
+        [showTime]="true" 
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        [timeOnly]="true"
+        [hourFormat]="'12'"
+        inputId="templatedisplay"
+      >
+        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        </ng-template>
+      </p-calendar>
+      <!-- End code -->
+    </div>
+    <div class="section-box">
+      <h5>Timepicker 24h</h5>
+      <!-- Start code -->
+      <label for="timepicker-24">Time</label>
+      <p-calendar
+        id="timepicker-24"
+        [showTime]="true" 
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        [timeOnly]="true"
+        [hourFormat]="'24'"
+        inputId="templatedisplay"
+      >
+        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        </ng-template>
+      </p-calendar>
+      <!-- End code -->
+    </div>
+    <div class="section-box">
+      <h5>Timepicker with seconds 12h</h5>
+      <!-- Start code -->
+      <label for="timepicker-seconds-12">Time</label>
+      <p-calendar
+        id="timepicker-seconds-12"
+        [showTime]="true" 
+        [showSeconds]="true" 
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        [timeOnly]="true"
+        [hourFormat]="'12'"
+        inputId="templatedisplay"
+      >
+        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        </ng-template>
+      </p-calendar>
+      <!-- End code -->
+    </div>
+    <div class="section-box">
+      <h5>Timepicker with seconds 24h</h5>
+      <!-- Start code -->
+      <label for="timepicker-seconds-24">Time</label>
+      <p-calendar
+        id="timepicker-seconds-24"
+        [showTime]="true" 
+        [showSeconds]="true" 
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        [timeOnly]="true"
+        [hourFormat]="'24'"
+        inputId="templatedisplay"
+      >
+        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        </ng-template>
+      </p-calendar>
+      <!-- End code -->
+    </div>
+    <div class="section-box">
+      <h5>Timepicker disabled</h5>
+      <p-fieldset legend="TODO">
+        <p>Disable clickCallBack on ng-template for icon to not trigger if [disabled]="true. Add this to all sections.</p>
+      </p-fieldset>
+      <br />
+      <!-- Start code -->
+      <label for="timepicker-disabled">Time</label>
+      <p-calendar
+        id="timepicker-disabled"
+        [showTime]="true" 
+        [iconDisplay]="'input'"
+        [showIcon]="true"
+        [timeOnly]="true"
+        [hourFormat]="'24'"
+        inputId="templatedisplay"
+        [disabled]="true"
+        [(ngModel)]="timepickerDisabled"
+      >
+        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
+          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        </ng-template>
+      </p-calendar>
+      <!-- End code -->
+    </div>
 
     <!-- Text area -->
     <h3 class="section-title --subtitle">Textarea</h3>
