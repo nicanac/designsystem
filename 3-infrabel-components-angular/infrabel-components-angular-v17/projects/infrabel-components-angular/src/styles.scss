@@ -1,2 +1,3 @@
-// extracted by mini-css-extract-plugin
-export {};
+/* This is the SCSS used to build the styles.min.css in the package */
+@import "../../../../../1-infrabel-designsystem/src/scss/scss-utils.scss";
+@import "./scss/index";

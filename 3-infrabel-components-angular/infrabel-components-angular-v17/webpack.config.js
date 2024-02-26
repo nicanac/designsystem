@@ -23,14 +23,11 @@ module.exports = {
   },
   plugins: [
     new MiniCssExtractPlugin({
-      filename: 'styles.min.css',
+      filename: '../styles.min.css',
     }),
     new RemovePlugin({
       after: {
-        include: [
-          './projects/infrabel-components-angular/src/extract/main.js',
-          './projects/infrabel-components-angular/extract/styles.scss',
-        ],
+        include: ['./projects/infrabel-components-angular/src/extract'],
       },
     }),
   ],
