@@ -1,1 +1,9 @@
 
+:host ::ng-deep .p-menu { /** other way to avoid ng-deep **/
+  padding: 0.25rem 0;
+  background: #ffffff;
+  color: #495057;
+  border: 1px solid #dee2e6;
+  border-radius: 3px;
+  width: 15rem !important;
+}
