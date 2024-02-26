@@ -1,0 +1,130 @@
+p-checkbox,
+p-radiobutton,
+p-tristatecheckbox {
+
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-xs);
+
+
+    &:has(input:focus-visible) {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+        outline-offset: 0.2rem;
+
+        .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
+            border-color: var(--theme-borders);
+        }
+        
+        .p-checkbox-box {
+            border-color: var(--theme-borders);
+            
+            &:has(.p-checkbox-icon) {
+                border-color: transparent;
+            }
+        }
+    }
+
+
+    &:hover {
+        .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
+            background-color: var(--theme-bg-page);
+        }
+
+        .p-checkbox-box {
+            background-color: var(--theme-bg-page);
+            
+            &:has(.p-checkbox-icon) {
+                background-color: var(--theme-primary);
+            }
+        }
+    }
+
+
+    .p-checkbox,
+    .p-radiobutton {
+        align-self: flex-start;
+    }
+
+    
+    .p-checkbox-box {
+        border-radius: var(--radius-s)
+    }
+
+    .p-radiobutton-box,
+    .p-checkbox-box {
+        &:hover {
+            border-color: var(--theme-borders)
+        }
+    }
+
+    .p-checkbox-checked,
+    .p-radiobutton-checked {
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            &, &:hover {
+                border-color: transparent;
+            }
+        }
+    }
+
+    .p-checkbox-icon {
+        color: var(--theme-text-invert);
+    }
+
+    
+
+    // Disabled state
+    .p-radiobutton.p-radiobutton-disabled,
+    .p-checkbox.p-checkbox-disabled {
+        pointer-events: none;
+        
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            background-color: var(--theme-border-divider);
+            border-color: var(--theme-borders);
+
+            .p-radiobutton-icon {
+                background-color: var(--theme-borders);
+            }
+            .p-checkbox-icon {
+                color: var(--theme-borders);
+            }
+         }
+    }
+
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+        pointer-events: none;
+        
+        & + label {
+            color: var(--theme-text-disabled);
+        }
+    }
+
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+        pointer-events: none;
+    }
+
+    
+    // Label
+    label {
+        margin-left: var(--spacing-s);
+        @include text-small;
+    }
+}
+
+
+// List of radio buttons / checkboxes
+.p-radiobutton-list,
+.p-checkbox-list {
+    margin-top: var(--spacing-l);
+    margin-bottom: var(--spacing-l);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-m);
+
+    &.--row {
+        flex-direction: row;
+        gap: var(--spacing-l);
+    }
+}

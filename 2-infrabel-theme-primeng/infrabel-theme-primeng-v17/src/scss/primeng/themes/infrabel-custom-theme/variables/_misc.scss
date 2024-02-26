@@ -16,7 +16,7 @@ $badgeBg: var(--theme-primary);
 
 /// Text color of a badge
 /// @group misc
-$badgeTextColor: $primaryTextColor;
+$badgeTextColor: var(--theme-text);
 
 /// Minimum width of a badge
 /// @group misc
@@ -56,7 +56,7 @@ $progressBarValueBg: var(--theme-primary);
 
 /// Text color of a progress bar value
 /// @group misc
-$progressBarValueTextColor:$primaryTextColor;
+$progressBarValueTextColor:var(--theme-text);
 
 /// Background of an avatar
 /// @group misc

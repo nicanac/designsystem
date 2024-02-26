@@ -4,7 +4,7 @@ $primaryDarkColor: #213A53;
 $primaryDarkerColor: #2D3B43;
 $primaryTextColor: #213A53;
 
-// Mandatory Designer Variables
+// Mandatory Designer Variables 
 @import "./variables/general";
 @import "./variables/form";
 @import "./variables/button";
@@ -15,3 +15,7 @@ $primaryTextColor: #213A53;
 @import "./variables/_menu";
 @import "./variables/_media";
 @import "./variables/_misc";
+
+:root {
+    --font-family: var(--font-family-main);
+}

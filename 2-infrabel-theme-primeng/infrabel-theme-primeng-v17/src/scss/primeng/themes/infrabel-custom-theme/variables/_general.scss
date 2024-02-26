@@ -24,7 +24,7 @@ $highlightBg: $primaryColor;
 
 /// Text color of a highlighted item
 /// @group general
-$highlightTextColor: $primaryTextColor;
+$highlightTextColor: var(--theme-text);
 
 /// Background of a highlighted item in focus state
 /// @group general
@@ -80,7 +80,7 @@ $loadingIconFontSize: 2rem;
 
 /// Color to use on an invalid element e.g. invalid input
 /// @group general
-$errorColor: #e4677e;
+$errorColor: var(--theme-functional-error);
 
 /// Outline color of a focused element
 /// @group general
