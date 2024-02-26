@@ -5,21 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : menu">
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.spec.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.spec.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.scss" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.spec.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.scss" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.routes.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,6 +14,11 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="develop" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="MarkdownSettingsMigration">
@@ -73,7 +65,7 @@
       <updated>1708346324422</updated>
       <workItem from="1708346325753" duration="16437000" />
       <workItem from="1708439328282" duration="18090000" />
-      <workItem from="1708935971024" duration="592000" />
+      <workItem from="1708935971024" duration="741000" />
     </task>
     <task id="LOCAL-00001" summary="cw : menu">
       <option name="closed" value="true" />
@@ -83,7 +75,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708934775164</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="cw : menu">
+      <option name="closed" value="true" />
+      <created>1708936848998</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1708936848998</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
