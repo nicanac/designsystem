@@ -9,7 +9,6 @@
       [ngClass]="{ 'fa-moon': theme === 'light', 'fa-sun': theme === 'dark' }"
     ></i>
   </button>
-  <inf-language-switcher></inf-language-switcher>
   <!-- Template to add a component section -->
   <!-- 
 
@@ -350,6 +349,12 @@
         infLabelText="This is a left label"
         infHasLabelLeft
       />
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">Language switch</h2>
+    <div class="section-box --large">
+      <inf-language-switcher></inf-language-switcher>
     </div>
   </section>
 </main>

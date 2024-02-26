@@ -15,12 +15,16 @@ export enum Language {
 }
 
 interface AppLanguages {
-  languages: Array<Language | string>;
+  languages: Array<LanguageOption>;
   defaultLanguage: Language | string;
 }
 
 export const defaultConfig: AppLanguages = {
-  languages: [Language.FR, Language.NL, Language.EN],
+  languages: [
+    { label: 'English', value: Language.EN },
+    { label: 'Français', value: Language.FR },
+    { label: 'Nederlands', value: Language.NL },
+  ],
   defaultLanguage: Language.EN,
 };
 
@@ -34,9 +38,8 @@ export const defaultConfig: AppLanguages = {
 export class LanguageSwitcherComponent implements OnInit {
   // @Output() change
   @Input() selectedLang: string;
-  filteredLangs: Array<Language | string>;
 
-  private _langs: Array<Language | string>;
+  private _langs: Array<LanguageOption>;
 
   get langs() {
     return this._langs;
@@ -44,15 +47,15 @@ export class LanguageSwitcherComponent implements OnInit {
 
   // constructor() {
   // }
-  @Input() set langs(val: Array<Language | string>) {
-    this._langs = val.sort();
+  @Input() set langs(val: Array<LanguageOption>) {
+    this._langs = val.sort((a, b) =>
+      a.label < b.label ? -1 : a.label > b.label ? 1 : 0,
+    );
   }
 
   ngOnInit() {
     if (!this.selectedLang) this.selectedLang = 'fr';
     if (!this._langs) this.langs = defaultConfig.languages;
-
-    this.filteredLangs = this.langs.filter((lg) => lg !== this.selectedLang);
   }
   changeLang(e: any) {
     console.log(e);

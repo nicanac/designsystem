@@ -3,7 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
 
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
@@ -13,16 +13,16 @@ import { CommonModule } from '@angular/common';
   selector: 'app-root',
   standalone: true,
   imports: [
-    ...primeNGModules,
     RouterOutlet,
     CommonModule,
     FormsModule,
-    FormsModule,
+    ReactiveFormsModule,
     InputTextModule,
     InputSwitchModule,
     TriStateCheckboxModule,
     lib.LabelTextDirective,
     lib.LanguageSwitcherComponent,
+    ...primeNGModules,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

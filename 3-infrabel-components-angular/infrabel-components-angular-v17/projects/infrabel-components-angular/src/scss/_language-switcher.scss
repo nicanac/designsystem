@@ -1,3 +1,57 @@
-inf-language-switcher p-dropdownitem:has(.p-highlight) {
-  display: none;
+inf-language-switcher {
+  width: 100%;
+}
+.dropdown--language {
+  .p-dropdown {
+    border: none;
+  }
+
+  p-dropdownitem:has(.p-highlight) {
+    display: none;
+  }
+
+  .icon {
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
+  [data-acronym] {
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .p-inputtext {
+    min-width: 0;
+    padding: var(--spacing-m) var(--spacing-s) var(--spacing-m) var(--spacing-l);
+  }
+
+  .p-dropdown-trigger {
+    width: auto;
+    padding-right: var(--spacing-m);
+  }
+
+  .p-dropdown-item:not(.p-highlight):not(.p-disabled).p-focus [data-acronym]:before {
+    background-color: $menuitemFocusBg;
+  }
+
+  @media (max-width: 575px) {
+    .p-dropdown {
+      display: flex;
+      background-color: var(--color-bluish-200);
+    }
+    [data-acronym] {
+      position: relative;
+      text-transform: inherit;
+      font-weight: 400;
+      &:before {
+        content: attr(data-acronym);
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: var(--color-white);
+      }
+    }
+  }
 }
