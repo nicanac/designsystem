@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : menu">
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.spec.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.spec.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-switch/input-switch.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.scss" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.spec.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.scss" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.spec.ts" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="2caOfIvukJyg1xTkBeAPQjnEdSQ" />
+  <component name="ProjectViewState">
+    <option name="autoscrollFromSource" value="true" />
+    <option name="autoscrollToSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showVisibilityIcons" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "false",
+    "git-widget-placeholder": "menu-split",
+    "last_opened_file_path": "C:/projects/design systems/designsystemv3_snippets",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "watcher.settings",
+    "ts.external.directory.path": "C:\\Users\\DDF8001\\AppData\\Local\\JetBrains\\IntelliJ IDEA 2023.2\\plugins\\javascript-impl\\jsLanguageServicesImpl\\external",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="" />
+      <created>1708346324422</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1708346324422</updated>
+      <workItem from="1708346325753" duration="16437000" />
+      <workItem from="1708439328282" duration="18090000" />
+      <workItem from="1708935971024" duration="592000" />
+    </task>
+    <task id="LOCAL-00001" summary="cw : menu">
+      <option name="closed" value="true" />
+      <created>1708934775164</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1708934775164</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="cw : menu" />
+    <option name="LAST_COMMIT_MESSAGE" value="cw : menu" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

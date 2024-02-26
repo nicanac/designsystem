@@ -1,0 +1,23 @@
+
+<p-menu [model]="items">
+  <ng-template pTemplate="item" let-item>
+    <a *ngIf="!item?.url" [attr.tabindex]="-1" class="p-menuitem-link flex justify-content-between align-items-center p-3" [routerLink]="item.routerLink">
+      <div>
+        <span [class]="item.icon"></span>
+        <span> {{ item.label }}</span>
+      </div>
+      <div>
+        <span *ngIf="item.shortcut" [class]="item.shortcutClass">{{ item.shortcut }}</span>
+      </div>
+    </a>
+    <a *ngIf="item?.url" [attr.tabindex]="-1" class="p-menuitem-link flex justify-content-between align-items-center p-3" [attr.href]="item.url">
+      <div>
+        <span [class]="item.icon"></span>
+        <span> {{ item.label }}</span>
+      </div>
+      <div>
+        <span *ngIf="item.shortcut" [class]="item.shortcutClass">{{ item.shortcut }}</span>
+      </div>
+    </a>
+  </ng-template>
+</p-menu>
