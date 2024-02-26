@@ -1,20 +1,16 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
-import { NgIf } from '@angular/common';
-
 
 @Component({
-  selector: 'inf-menu',
+  selector: 'demo-app-menu',
   standalone: true,
-  imports: [
-    MenuModule,
-    NgIf,
-  ],
+  imports: [CommonModule, MenuModule],
   templateUrl: './menu.component.html',
-  styleUrl: './menu.component.scss'
+  styleUrl: './menu.component.scss',
 })
-export class MenuComponent implements OnInit{
+export class MenuComponent implements OnInit {
   items: MenuItem[] | undefined;
 
   ngOnInit() {
@@ -23,30 +19,25 @@ export class MenuComponent implements OnInit{
         label: 'Components',
         items: [
           {
-            label: '<span class="text-xl font-bold">Buttons</span>',
-            escape: false,
-            icon: 'pi pi-refresh',
-            iconClass: 'text-xl',
-            url: "buttons"
-          }
-        ]
+            label: 'Buttons',
+            routerLink: 'buttons',
+          },
+        ],
       },
       {
         label: 'Form Elements',
         items: [
           {
             label: 'Input Switch',
-            icon: 'pi pi-external-link',
-            url: "input-switch"
+            routerLink: 'input-switch',
           },
           {
             label: 'Input Text',
-            icon: 'pi pi-upload',
-
-          }
-        ]
-      }
+            routerLink: 'input-text',
+          },
+        ],
+      },
     ];
   }
 }
-//routerLink: '/fileupload'
+
