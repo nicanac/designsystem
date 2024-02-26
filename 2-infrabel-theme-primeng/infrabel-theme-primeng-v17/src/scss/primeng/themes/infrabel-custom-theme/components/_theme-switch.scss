@@ -61,7 +61,7 @@
 
     .p-inputswitch:hover {
         .p-inputswitch-slider {
-            background-color: rgba(var(--theme-binary-dark), .5);
+            background-color: var(--theme-transparent-hover);
         }
     }
 }

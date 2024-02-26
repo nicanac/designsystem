@@ -103,7 +103,12 @@ $theme-colors: map-extend(
         'light': var(--color-black),
         'dark': var(--color-white),
         ),
+        'transparent-hover': (
+          'light': rgba(0,0,0, .04),
+          'dark': rgba(255,255,255, .1),
+        ),
   ),
   $theme-colors
 );
 
+v
