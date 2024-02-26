@@ -4,9 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : menu">
+    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : links">
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/buttons/buttons.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/test-menu/test-menu.component.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/test-menu/test-menu.component.scss" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/test-menu/test-menu.component.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/test-menu/test-menu.component.ts" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,29 +39,69 @@
     <option name="autoscrollFromSource" value="true" />
     <option name="autoscrollToSource" value="true" />
     <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="openDirectoriesWithSingleClick" value="true" />
     <option name="showLibraryContents" value="true" />
     <option name="showVisibilityIcons" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "WebServerToolWindowFactoryState": "false",
-    "git-widget-placeholder": "menu-split",
-    "last_opened_file_path": "C:/projects/design systems/designsystemv3_snippets",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "watcher.settings",
-    "ts.external.directory.path": "C:\\Users\\DDF8001\\AppData\\Local\\JetBrains\\IntelliJ IDEA 2023.2\\plugins\\javascript-impl\\jsLanguageServicesImpl\\external",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;WebServerToolWindowFactoryState&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;menu-split&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/projects/design systems/designsystemv3_snippets&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;watcher.settings&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\DDF8001\\AppData\\Local\\JetBrains\\IntelliJ IDEA 2023.2\\plugins\\javascript-impl\\jsLanguageServicesImpl\\external&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RunManager" selected="npm.start">
+    <configuration name="buildForDev (1)" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/2-infrabel-theme-primeng/infrabel-theme-primeng-v17/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="buildForDev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="buildForDev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/1-infrabel-designsystem/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="buildForDev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <configuration name="start" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="start" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="npm.start" />
+        <item itemvalue="npm.buildForDev (1)" />
+        <item itemvalue="npm.buildForDev" />
+      </list>
+    </recent_temporary>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -65,7 +112,8 @@
       <updated>1708346324422</updated>
       <workItem from="1708346325753" duration="16437000" />
       <workItem from="1708439328282" duration="18090000" />
-      <workItem from="1708935971024" duration="741000" />
+      <workItem from="1708935971024" duration="4143000" />
+      <workItem from="1708942832867" duration="788000" />
     </task>
     <task id="LOCAL-00001" summary="cw : menu">
       <option name="closed" value="true" />
@@ -83,7 +131,15 @@
       <option name="project" value="LOCAL" />
       <updated>1708936848998</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="cw : links">
+      <option name="closed" value="true" />
+      <created>1708936963042</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1708936963042</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -102,7 +158,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="cw : menu" />
-    <option name="LAST_COMMIT_MESSAGE" value="cw : menu" />
+    <MESSAGE value="cw : links" />
+    <option name="LAST_COMMIT_MESSAGE" value="cw : links" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

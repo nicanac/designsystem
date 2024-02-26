@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
+import { MenuComponent } from './menu/menu.component';
 
 @Component({
   selector: 'app-root',
@@ -20,6 +21,7 @@ import * as lib from '../../../infrabel-components-angular/src/public-api';
     lib.ExampleComponent,
     lib.LabelTextDirective,
     ...primeNGModules,
+    MenuComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
