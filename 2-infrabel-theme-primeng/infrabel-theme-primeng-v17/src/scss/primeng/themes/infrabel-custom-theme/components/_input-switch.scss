@@ -1,3 +1,17 @@
+.p-inputswitch-wrapper {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+
+    &.--reverse {
+        flex-flow: row-reverse;
+    }
+
+    label {
+        font-weight: 600;
+    }
+}
+
 .p-inputswitch {
     // width: 4rem;
     &:has(input:focus-visible) {
