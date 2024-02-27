@@ -113,6 +113,25 @@
                 outline-color: var(--theme-text);
             }
         }
+
+        .--floating-action-button & {
+            width: 5.6rem;
+            height: 5.6rem;
+            font-size: 2rem;
+            box-shadow: var(--shadow-s);
+
+            &:focus-visible {
+                outline-offset: 0.2rem;
+                background-color: var(--theme-button-primary-surface-hover);
+                outline-color: var(--theme-text);
+            }
+
+            &.p-disabled {
+                background-color: var(--theme-button-floating-surface-disabled);
+                color: var(--theme-disabled-text);
+                box-shadow: none;
+            }
+        }
     }
 
     &.p-disabled {
