@@ -171,6 +171,10 @@ $theme-colors: map-extend(
             'light': var(--theme-primary),
             'dark': var(--theme-primary),
         ),
+        "button-floating-surface-disabled": (
+            'light': var(--color-grey-100),
+            'dark': var(--color-grey-700),
+        ),
   
     ),
     $theme-colors
