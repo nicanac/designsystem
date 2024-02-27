@@ -11,7 +11,7 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-} from './containers';
+} from './demo-pages';
 
 export const componentRoutes: Routes = [
   { path: 'button', component: ButtonComponent, title: 'Buttons' },
