@@ -5,6 +5,8 @@ import { RadioButtonComponent } from './radio-button/radio-button.component';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ButtonComponent } from './button/button.component';
 import { TextAreaComponent } from './text-area/text-area.component';
+import { LabeledInputSwitchComponent } from './labeled-input-switch/labeled-input-switch.component';
+import { LabeledInputComponent } from './labeled-input/labeled-input.component';
 
 export const routes: Routes = [
   { path: 'button', component: ButtonComponent },
@@ -13,4 +15,6 @@ export const routes: Routes = [
   { path: 'radio-button', component:  RadioButtonComponent },
   { path: 'checkbox', component:  CheckboxComponent },
   { path: 'input-switch', component: InputSwitchComponent },
+  { path: 'labeled-input-switch', component: LabeledInputSwitchComponent },
+  { path: 'labeled-input', component: LabeledInputComponent },
 ];
