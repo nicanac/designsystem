@@ -1,82 +1,65 @@
+<h2 class="section-title">Date picker</h2>
 <section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">With a p-footer</h3>
-  <div class="section-box --large">
+
+  <div class="section-box">
+    <h5 class="section-title --subtitle">With a p-footer</h5>
+    <label for="datepicker-footer">Date</label>
     <p-calendar
-      #cal1
+      #cal
       dateFormat="dd-mm-yy"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="false">
+      [showButtonBar]="false"
+      inputId="datepicker-footer">
       <p-footer>
-        <p-button (click)="clearDate1()">Cancel</p-button>
-        <p-button (click)="cal1.hideOverlay()">Done</p-button>
+        <p-button (click)="clearDate()">Cancel</p-button>
+        <p-button (click)="cal.hideOverlay()">Done</p-button>
       </p-footer>
     </p-calendar>
   </div>
-</section>
-<section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">With a footer template</h3>
-  <div class="section-box --large">
-    <p-calendar
-      #cal2
-      dateFormat="dd-mm-yy"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
-      [showButtonBar]="false">
-      <ng-template pTemplate="header">Header</ng-template>
-      <ng-template pTemplate="footer">
-        <p-button (click)="clearDate2()">Cancel</p-button>
-        <p-button (click)="cal2.hideOverlay()">Done</p-button>
-      </ng-template>
-    </p-calendar>
-  </div>
-</section>
-<section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">With show button bar</h3>
+
   <div class="section-box">
+    <h5 class="section-title --subtitle">With show button bar</h5>
+    <label for="datepicker-showbuttonbar">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true">
+      [showButtonBar]="true"
+      inputId="datepicker-showbuttonbar">
     </p-calendar>
   </div>
-</section>
-<section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">Disabled</h3>
-  <div class="section-box --large">
+
+  <div class="section-box">
+    <h5 class="section-title --subtitle">Disabled</h5>
+    <label for="datepicker-disabled">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
       [ngModel]="selectedDate"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [disabled]="true">
+      [disabled]="true"
+      inputId="datepicker-disabled">
     </p-calendar>
   </div>
-</section>
-<section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">Range</h3>
-  <div class="section-box --large">
+
+  <div class="section-box">
+    <h5 class="section-title --subtitle">Range</h5>
+    <label for="datepicker-range">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
-      [(ngModel)]="selectedRangeDates"
       selectionMode="range"
       [readonlyInput]="true"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true">
+      [showButtonBar]="true"
+      inputId="datepicker-range">
     </p-calendar>
   </div>
-</section>
-<section class="section">
-  <h2 class="section-title">Date picker</h2>
-  <h3 class="section-title --subtitle">Multiple Months</h3>
+
   <div class="section-box">
+    <h5 class="section-title --subtitle">Multiple Months</h5>
+    <label for="datepicker-multiple">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
       [numberOfMonths]="2"
@@ -84,7 +67,9 @@
       selectionMode="multiple"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true">
+      [showButtonBar]="true"
+      inputId="datepicker-multiple">
     </p-calendar>
   </div>
+
 </section>
