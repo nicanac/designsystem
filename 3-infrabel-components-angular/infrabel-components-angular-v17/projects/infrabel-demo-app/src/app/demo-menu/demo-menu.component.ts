@@ -6,13 +6,13 @@ import { componentRoutes, formRoutes } from '../app.routes';
 import { Routes } from '@angular/router';
 
 @Component({
-  selector: 'demo-app-menu',
+  selector: 'demo-menu',
   standalone: true,
   imports: [CommonModule, MenuModule, SharedModule],
-  templateUrl: './menu.component.html',
-  styleUrl: './menu.component.scss',
+  templateUrl: './demo-menu.component.html',
+  styleUrl: './demo-menu.component.scss',
 })
-export class MenuComponent implements OnInit {
+export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
 
   ngOnInit() {

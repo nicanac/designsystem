@@ -4,7 +4,7 @@ import { primeNGModules } from '../primeng-modules';
 
 import { FormsModule } from '@angular/forms';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
-import { MenuComponent } from './menu/menu.component';
+import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +14,7 @@ import { MenuComponent } from './menu/menu.component';
     FormsModule,
     lib.ExampleComponent,
     lib.LabelTextDirective,
-    MenuComponent,
+    DemoMenuComponent,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
