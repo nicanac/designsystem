@@ -11,6 +11,7 @@ import { Calendar, CalendarModule } from 'primeng/calendar';
 })
 export class DemoCalendarComponent implements AfterViewInit {
   @ViewChild('cal1') cal1: Calendar;
+  @ViewChild('cal2') cal2: Calendar;
   selectedDate: Date;
   selectedRangeDates: Date[];
 
@@ -20,10 +21,16 @@ export class DemoCalendarComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.cal1.hideOnDateTimeSelect = false;
+    this.cal2.hideOnDateTimeSelect = false;
   }
 
-  clearDate(): void {
+  clearDate1(): void {
     this.cal1.clear();
     this.cal1.hideOverlay();
+  }
+
+  clearDate2(): void {
+    this.cal2.clear();
+    this.cal2.hideOverlay();
   }
 }
