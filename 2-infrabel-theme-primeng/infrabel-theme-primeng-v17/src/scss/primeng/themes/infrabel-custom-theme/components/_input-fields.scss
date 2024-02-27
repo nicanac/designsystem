@@ -26,6 +26,17 @@
     .p-input-icon-right & {
         padding-right: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
     }
+
+    &:disabled {
+        border-color: var(--theme-disabled-text);
+        background-color: var(--theme-input-disabled-surface);
+        color: var(--theme-disabled-text);
+
+        &::placeholder {
+            color: var(--theme-input-disabled-placeholder);
+            opacity: 1;
+        }
+    }
 }
 
 .p-inputtextarea {
