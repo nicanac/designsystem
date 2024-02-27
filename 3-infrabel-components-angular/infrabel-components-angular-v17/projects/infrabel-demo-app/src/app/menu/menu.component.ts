@@ -47,6 +47,14 @@ export class MenuComponent implements OnInit {
             label: 'Checkbox',
             routerLink: 'checkbox',
           },
+          {
+            label: 'Labeled Input Switch',
+            routerLink: 'labeled-input-switch',
+          },
+          {
+            label: 'Labeled Input',
+            routerLink: 'labeled-input',
+          },
         ],
       },
     ];

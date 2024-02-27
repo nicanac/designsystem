@@ -4,11 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : changes">
+    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : add labeled input / switch">
+      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/text-area/text-area.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/text-area/text-area.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input-switch/labeled-input-switch.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input-switch/labeled-input-switch.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input-switch/labeled-input-switch.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input-switch/labeled-input-switch.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input/labeled-input.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input/labeled-input.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input/labeled-input.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/labeled-input/labeled-input.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -120,7 +123,7 @@
       <workItem from="1708439328282" duration="18090000" />
       <workItem from="1708935971024" duration="4143000" />
       <workItem from="1708942832867" duration="1016000" />
-      <workItem from="1709021309231" duration="255000" />
+      <workItem from="1709021309231" duration="987000" />
     </task>
     <task id="LOCAL-00001" summary="cw : menu">
       <option name="closed" value="true" />
@@ -242,7 +245,31 @@
       <option name="project" value="LOCAL" />
       <updated>1709021522476</updated>
     </task>
-    <option name="localTasksCounter" value="16" />
+    <task id="LOCAL-00016" summary="cw : changes">
+      <option name="closed" value="true" />
+      <created>1709021663308</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1709021663308</updated>
+    </task>
+    <task id="LOCAL-00017" summary="cw : changes">
+      <option name="closed" value="true" />
+      <created>1709021690493</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1709021690493</updated>
+    </task>
+    <task id="LOCAL-00018" summary="cw : add labeled input / switch">
+      <option name="closed" value="true" />
+      <created>1709022417287</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1709022417287</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -267,7 +294,8 @@
     <MESSAGE value="cw : add text area component" />
     <MESSAGE value="cw : change link" />
     <MESSAGE value="cw : changes" />
-    <option name="LAST_COMMIT_MESSAGE" value="cw : changes" />
+    <MESSAGE value="cw : add labeled input / switch" />
+    <option name="LAST_COMMIT_MESSAGE" value="cw : add labeled input / switch" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
