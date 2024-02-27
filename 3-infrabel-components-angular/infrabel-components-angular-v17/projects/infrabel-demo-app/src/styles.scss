@@ -50,6 +50,10 @@ body {
       margin-top: 0;
     }
   }
+
+  page-title + .section-title {
+    margin-top: 0;
+  }
 }
 
 .section-box {
