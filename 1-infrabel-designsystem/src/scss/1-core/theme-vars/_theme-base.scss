@@ -67,6 +67,14 @@ $theme-colors: map-extend(
           'light': var(--color-blue-dark),
           'dark': var(--color-grey-100),       
         ),
+        'disabled-surface': (
+        'light': var(--color-grey-200),
+        'dark': var(--color-disabled),
+        ),
+        'disabled-text': (
+        'light': var(--color-disabled-light),
+        'dark': var(--color-disabled-light),
+        ),
         'functional-success': (
         'light': var(--color-green),
         'dark': var(--color-green-light),
