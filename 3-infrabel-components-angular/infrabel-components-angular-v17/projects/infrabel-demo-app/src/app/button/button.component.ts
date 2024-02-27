@@ -3,7 +3,7 @@ import { ButtonModule } from 'primeng/button';
 
 
 @Component({
-  selector: 'inf-button',
+  selector: 'demo-button',
   standalone: true,
   imports: [
     ButtonModule,

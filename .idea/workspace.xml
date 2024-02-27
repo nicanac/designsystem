@@ -4,9 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : add text area component">
+    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : change link">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/button/button.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/button/button.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/checkbox/checkbox.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/checkbox/checkbox.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-text/input-text.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/input-text/input-text.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/radio-button/radio-button.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/radio-button/radio-button.component.ts" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -196,7 +199,23 @@
       <option name="project" value="LOCAL" />
       <updated>1709020775232</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="cw : add text area component">
+      <option name="closed" value="true" />
+      <created>1709021138183</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1709021138184</updated>
+    </task>
+    <task id="LOCAL-00013" summary="cw : change link">
+      <option name="closed" value="true" />
+      <created>1709021184047</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1709021184047</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -220,7 +239,8 @@
     <MESSAGE value="cw : add input text component" />
     <MESSAGE value="cw : add radio button component" />
     <MESSAGE value="cw : add text area component" />
-    <option name="LAST_COMMIT_MESSAGE" value="cw : add text area component" />
+    <MESSAGE value="cw : change link" />
+    <option name="LAST_COMMIT_MESSAGE" value="cw : change link" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

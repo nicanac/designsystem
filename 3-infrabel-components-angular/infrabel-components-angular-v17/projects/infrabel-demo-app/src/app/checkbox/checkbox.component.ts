@@ -4,7 +4,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 
 @Component({
-  selector: 'inf-checkbox',
+  selector: 'demo-checkbox',
   standalone: true,
   imports: [ TriStateCheckboxModule, FormsModule, CheckboxModule ],
   templateUrl: './checkbox.component.html',

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'inf-text-area',
+  selector: 'demo-text-area',
   standalone: true,
   imports: [],
   templateUrl: './text-area.component.html',

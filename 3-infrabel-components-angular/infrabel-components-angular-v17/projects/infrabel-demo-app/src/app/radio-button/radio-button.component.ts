@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RadioButtonModule } from 'primeng/radiobutton';
 
 @Component({
-  selector: 'inf-radio-button',
+  selector: 'demo-radio-button',
   standalone: true,
   imports: [FormsModule,RadioButtonModule  ],
   templateUrl: './radio-button.component.html',

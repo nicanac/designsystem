@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
-  selector: 'inf-input-text',
+  selector: 'demo-input-text',
   standalone: true,
   imports: [ InputTextModule],
   templateUrl: './input-text.component.html',
