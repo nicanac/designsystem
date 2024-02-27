@@ -4,11 +4,13 @@ import { InputTextComponent } from './input-text/input-text.component';
 import { RadioButtonComponent } from './radio-button/radio-button.component';
 import { CheckboxComponent } from './checkbox/checkbox.component';
 import { ButtonComponent } from './button/button.component';
+import { TextAreaComponent } from './text-area/text-area.component';
 
 export const routes: Routes = [
   { path: 'button', component: ButtonComponent },
-  { path: 'input-switch', component: InputSwitchComponent },
   { path: 'input-text', component:  InputTextComponent },
+  { path: 'text-area', component: TextAreaComponent},
   { path: 'radio-button', component:  RadioButtonComponent },
   { path: 'checkbox', component:  CheckboxComponent },
+  { path: 'input-switch', component: InputSwitchComponent },
 ];

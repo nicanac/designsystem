@@ -36,6 +36,10 @@ export class MenuComponent implements OnInit {
             routerLink: 'input-text',
           },
           {
+            label: 'Text Area',
+            routerLink: 'text-area',
+          },
+          {
             label: 'Radio Button',
             routerLink: 'radio-button',
           },
