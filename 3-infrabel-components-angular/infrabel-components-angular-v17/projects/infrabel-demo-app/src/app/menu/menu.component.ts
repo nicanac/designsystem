@@ -20,7 +20,7 @@ export class MenuComponent implements OnInit {
         items: [
           {
             label: 'Buttons',
-            routerLink: 'buttons',
+            routerLink: 'button',
           },
         ],
       },
