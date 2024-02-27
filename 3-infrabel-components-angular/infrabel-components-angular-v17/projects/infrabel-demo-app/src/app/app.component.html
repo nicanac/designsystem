@@ -50,6 +50,14 @@
         iconPos="right"
       ></p-button>
     </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+        [disabled]="true"
+      ></p-button>
+    </div>
 
     <h3 class="section-title --subtitle">Secondary Button</h3>
     <div class="section-box --large">
@@ -71,6 +79,15 @@
         icon="far fa-arrow-right"
         iconPos="right"
         [outlined]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+        [outlined]="true"
+        [disabled]="true"
       ></p-button>
     </div>
 
@@ -96,6 +113,15 @@
         [text]="true"
       ></p-button>
     </div>
+    <div class="section-box">
+      <p-button
+        label="Submit"
+        icon="far fa-arrow-right"
+        iconPos="right"
+        [text]="true"
+        [disabled]="true"
+      ></p-button>
+    </div>
 
     <h3 class="section-title --subtitle">Icon Button</h3>
     <div class="section-box">
@@ -105,7 +131,22 @@
       ></p-button>
     </div>
     <div class="section-box">
-      <p-button icon="far fa-check"></p-button>
+      <p-button
+        icon="far fa-check"
+        [text]="true"
+        [disabled]="true"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button 
+        icon="far fa-check"
+      ></p-button>
+    </div>
+    <div class="section-box">
+      <p-button 
+        icon="far fa-check"
+        [disabled]="true"
+      ></p-button>
     </div>
 
     <h3 class="section-title --subtitle">Button Link</h3>
@@ -113,6 +154,13 @@
       <p-button
         label="Read more"
         [link]="true"
+      ></p-button>
+    </div>
+    <div class="section-box --large">
+      <p-button
+        label="Read more"
+        [link]="true"
+        [disabled]="true"
       ></p-button>
     </div>
   </section>
