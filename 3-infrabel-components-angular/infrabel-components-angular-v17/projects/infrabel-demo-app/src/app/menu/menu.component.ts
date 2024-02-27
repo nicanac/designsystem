@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
+import { componentRoutes, formRoutes } from '../app.routes';
+import { Routes } from '@angular/router';
 
 @Component({
   selector: 'demo-app-menu',
@@ -17,47 +19,19 @@ export class MenuComponent implements OnInit {
     this.items = [
       {
         label: 'Components',
-        items: [
-          {
-            label: 'Buttons',
-            routerLink: 'button',
-          },
-        ],
+        items: this.mapRoutes(componentRoutes),
       },
       {
         label: 'Form Elements',
-        items: [
-          {
-            label: 'Input Switch',
-            routerLink: 'input-switch',
-          },
-          {
-            label: 'Input Text',
-            routerLink: 'input-text',
-          },
-          {
-            label: 'Text Area',
-            routerLink: 'text-area',
-          },
-          {
-            label: 'Radio Button',
-            routerLink: 'radio-button',
-          },
-          {
-            label: 'Checkbox',
-            routerLink: 'checkbox',
-          },
-          {
-            label: 'Labeled Input Switch',
-            routerLink: 'labeled-input-switch',
-          },
-          {
-            label: 'Labeled Input',
-            routerLink: 'labeled-input',
-          },
-        ],
+        items: this.mapRoutes(formRoutes),
       },
     ];
+  }
+  private mapRoutes(routes: Routes) {
+    return routes.map((x) => ({
+      label: <string>x.title,
+      routerLink: x.path,
+    }));
   }
 }
 

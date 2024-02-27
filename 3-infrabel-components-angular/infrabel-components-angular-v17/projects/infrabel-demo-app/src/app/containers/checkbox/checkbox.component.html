@@ -1,0 +1,48 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Check Box -->
+  <page-title subtitle></page-title>
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p-checkbox
+        [(ngModel)]="firstListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Apple"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="secondListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Banana"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="thirdListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Cherry"
+      ></p-checkbox>
+    </div>
+  </div>
+  <div class="section-box">
+    <p-checkbox
+      [(ngModel)]="firstSimpleCheckboxChecked"
+      [binary]="true"
+    ></p-checkbox>
+  </div>
+
+  <div class="section-box">
+    <div class="p-checkbox-list">
+      <p-checkbox
+        [(ngModel)]="thirdSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled checked"
+        [disabled]="true"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="fourthSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled unchecked"
+        [disabled]="true"
+      ></p-checkbox>
+    </div>
+  </div>
+</section>
+

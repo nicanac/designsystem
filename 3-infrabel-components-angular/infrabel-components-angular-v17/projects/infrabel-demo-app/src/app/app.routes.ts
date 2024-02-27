@@ -1,20 +1,58 @@
 import { Routes } from '@angular/router';
-import { InputSwitchComponent } from './input-switch/input-switch.component';
-import { InputTextComponent } from './input-text/input-text.component';
-import { RadioButtonComponent } from './radio-button/radio-button.component';
-import { CheckboxComponent } from './checkbox/checkbox.component';
-import { ButtonComponent } from './button/button.component';
-import { TextAreaComponent } from './text-area/text-area.component';
-import { LabeledInputSwitchComponent } from './labeled-input-switch/labeled-input-switch.component';
-import { LabeledInputComponent } from './labeled-input/labeled-input.component';
+import {
+  ButtonComponent,
+  Checkbox3StateComponent,
+  CheckboxComponent,
+  DatePickerComponent,
+  InputLabeledComponent,
+  InputSwitchComponent,
+  InputSwitchLabeledComponent,
+  InputTextComponent,
+  RadioButtonComponent,
+  TextAreaComponent,
+  TimePickerComponent,
+} from './containers';
 
-export const routes: Routes = [
-  { path: 'button', component: ButtonComponent },
-  { path: 'input-text', component:  InputTextComponent },
-  { path: 'text-area', component: TextAreaComponent},
-  { path: 'radio-button', component:  RadioButtonComponent },
-  { path: 'checkbox', component:  CheckboxComponent },
-  { path: 'input-switch', component: InputSwitchComponent },
-  { path: 'labeled-input-switch', component: LabeledInputSwitchComponent },
-  { path: 'labeled-input', component: LabeledInputComponent },
+export const componentRoutes: Routes = [
+  { path: 'button', component: ButtonComponent, title: 'Buttons' },
 ];
+
+export const formRoutes: Routes = [
+  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox' },
+  {
+    path: 'checkbox-3-state',
+    component: Checkbox3StateComponent,
+    title: 'Checkbox (3 states)',
+  },
+  { path: 'input-text', component: InputTextComponent, title: 'Input Text' },
+  {
+    path: 'input-labeled',
+    component: InputLabeledComponent,
+    title: 'Input - Labeled',
+  },
+  {
+    path: 'input-switch',
+    component: InputSwitchComponent,
+    title: 'Input Switch',
+  },
+  {
+    path: 'input-switch-labeled',
+    component: InputSwitchLabeledComponent,
+    title: 'Input Switch - Labeled ',
+  },
+  {
+    path: 'radio-button',
+    component: RadioButtonComponent,
+    title: 'Radio button',
+  },
+  { path: 'text-area', component: TextAreaComponent, title: 'Text area' },
+  {
+    path: 'date-picker',
+    component: DatePickerComponent,
+    title: 'Date Picker',
+  },
+  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+];
+
+export const routes: Routes = [...componentRoutes, ...formRoutes];
+

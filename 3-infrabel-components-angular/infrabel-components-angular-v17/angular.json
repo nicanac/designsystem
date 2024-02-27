@@ -140,7 +140,7 @@
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": ["scss"],
             "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/styles.scss"],
+            "styles": ["projects/infrabel-demo-app/src/styles.scss"],
             "configPath": "jest.config.ts",
             "scripts": []
           }
@@ -153,3 +153,4 @@
     "analytics": false
   }
 }
+
