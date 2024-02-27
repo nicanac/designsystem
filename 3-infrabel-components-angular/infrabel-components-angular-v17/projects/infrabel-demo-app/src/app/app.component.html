@@ -160,13 +160,12 @@
       <!-- Start code -->
       <label for="timepicker-12">Time</label>
       <p-calendar
-        id="timepicker-12"
         [showTime]="true" 
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'12'"
-        inputId="templatedisplay"
+        inputId="timepicker-12"
       >
         <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
           <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
@@ -179,13 +178,12 @@
       <!-- Start code -->
       <label for="timepicker-24">Time</label>
       <p-calendar
-        id="timepicker-24"
         [showTime]="true" 
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'24'"
-        inputId="templatedisplay"
+        inputId="timepicker-24"
       >
         <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
           <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
@@ -198,14 +196,13 @@
       <!-- Start code -->
       <label for="timepicker-seconds-12">Time</label>
       <p-calendar
-        id="timepicker-seconds-12"
         [showTime]="true" 
         [showSeconds]="true" 
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'12'"
-        inputId="templatedisplay"
+        inputId="timepicker-seconds-12"
       >
         <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
           <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
@@ -218,14 +215,13 @@
       <!-- Start code -->
       <label for="timepicker-seconds-24">Time</label>
       <p-calendar
-        id="timepicker-seconds-24"
         [showTime]="true" 
         [showSeconds]="true" 
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'24'"
-        inputId="templatedisplay"
+        inputId="timepicker-seconds-24"
       >
         <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
           <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
@@ -242,13 +238,12 @@
       <!-- Start code -->
       <label for="timepicker-disabled">Time</label>
       <p-calendar
-        id="timepicker-disabled"
         [showTime]="true" 
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'24'"
-        inputId="templatedisplay"
+        inputId="timepicker-disabled"
         [disabled]="true"
         [(ngModel)]="timepickerDisabled"
       >
