@@ -51,15 +51,14 @@ export class LabelTextDirective implements AfterViewInit {
 
   private createWrapper(reverse: boolean = false) {
     // To check: in design system, only these elements can have left/right alignment with their label
-    // TODO for Gaetan?: adapt classes
+    // TODO for Gaetan?: adapt classes ->DONE
+    // @Catherine: we don't need these for Radiobutton and checkbox. PrimeNG component does this automatically.
     if (
-      this.el.tagName === 'P-INPUTSWITCH' ||
-      this.el.tagName === 'P-RADIOBUTTON' ||
-      this.el.tagName === 'P-CHECKBOX'
+      this.el.tagName === 'P-INPUTSWITCH' 
     ) {
       this.wrapper = <HTMLDivElement>this.doc.createElement('div');
-      this.renderer.addClass(this.wrapper, 'flex');
-      if (reverse) this.renderer.addClass(this.wrapper, 'flex-row-reverse');
+      this.renderer.addClass(this.wrapper, 'p-inputswitch-wrapper');
+      if (reverse) this.renderer.addClass(this.wrapper, '--reverse');
       this.el.parentNode.insertBefore(this.wrapper, this.el);
       this.wrapper.appendChild(this.el);
     }

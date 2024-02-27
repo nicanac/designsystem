@@ -120,10 +120,6 @@
   <!-- Form Elements -->
   <section class="section">
     <h2 class="section-title">Form elements</h2>
-    <h3 class="section-title --subtitle">Input Switch</h3>
-    <div class="section-box --large">
-      <p-inputSwitch></p-inputSwitch>
-    </div>
 
     <!-- Input Text -->
     <h3 class="section-title --subtitle">Input Text</h3>
@@ -154,6 +150,25 @@
         />
       </span>
     </div>
+    
+    <div class="section-box">
+      <input
+        type="text"
+        pInputText
+        inputId="input4"
+        infLabelText="This is a right label"
+      />
+    </div>
+    <div class="section-box">
+      <input
+        type="text"
+        pInputText
+        inputId="input5"
+        infLabelText="This is a left label"
+      />
+    </div>
+
+    <!-- Time Picker -->
     <h3 class="section-title --subtitle">Time picker</h3>
     <div class="section-box">
       <h5>Timepicker 12h</h5>
@@ -252,7 +267,6 @@
         </ng-template>
       </p-calendar>
       <!-- End code -->
-    </div>
 
     <!-- Text area -->
     <h3 class="section-title --subtitle">Textarea</h3>
@@ -262,97 +276,171 @@
         placeholder="Your message"
       ></textarea>
     </div>
-
-    <!-- Radio Button -->
-    <h3 class="section-title --subtitle">Radio Button</h3>
-    <div class="section-box">
-      <div class="p-radiobutton-list --row">
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Coca Cola"
-            [(ngModel)]="brand"
-            inputId="cocaCola"
-          ></p-radioButton>
-          <label for="cocaCola">Coca Cola</label>
-        </div>
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Pepsi Cola"
-            [(ngModel)]="brand"
-            inputId="pepsiCola"
-          ></p-radioButton>
-          <label for="pepsiCola">Pepsi Cola</label>
-        </div>
-      </div>
-    </div>
-    <div class="section-box">
-      <div>
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Disabled checked"
-            [(ngModel)]="disabledRadioButtonGroup"
-            inputId="disabledChecked"
-            [disabled]="true"
-          ></p-radioButton>
-          <label for="disabledChecked">Disabed checked</label>
-        </div>
-
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Disabled unchecked"
-            [(ngModel)]="disabledRadioButtonGroup"
-            inputId="disabledUnchecked"
-            [disabled]="true"
-          ></p-radioButton>
-          <label for="disabledUnchecked">Disabled unchecked</label>
-        </div>
-      </div>
-    </div>
-
+    
+  <!-- Check Box -->
+    <h3 class="section-title --subtitle">Checkbox</h3>
     <div class="section-box --large">
-      <input
-        value="Top input"
-        pInputText
-        type="text"
-      />
-
-      <div class="p-radiobutton-list">
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Apple"
-            [(ngModel)]="fruit"
-            inputId="apple"
-          ></p-radioButton>
-          <label for="apple">Apple</label>
-        </div>
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Banana"
-            [(ngModel)]="fruit"
-            inputId="banana"
-          ></p-radioButton>
-          <label for="banana">Banana</label>
-        </div>
-        <div class="p-radiobutton-wrapper">
-          <p-radioButton
-            value="Cherry"
-            [(ngModel)]="fruit"
-            inputId="cherry"
-          ></p-radioButton>
-          <label for="cherry">Cherry</label>
-        </div>
+      <div class="p-checkbox-list">
+        <p-checkbox
+          [(ngModel)]="firstListSimpleCheckboxChecked"
+          [binary]="true"
+          label="Apple"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="secondListSimpleCheckboxChecked"
+          [binary]="true"
+          label="Banana"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="thirdListSimpleCheckboxChecked"
+          [binary]="true"
+          label="Cherry"
+        ></p-checkbox>
       </div>
-
-      <input
-        value="Bottom input"
-        pInputText
-        type="text"
-      />
     </div>
-  </section>
+    <div class="section-box">
+      <p-checkbox
+        [(ngModel)]="firstSimpleCheckboxChecked"
+        [binary]="true"
+      ></p-checkbox>
+    </div>
 
-  <section class="section">
-    <h3 class="section-title --subtitle">Labeled inputs - switch</h3>
+    <div class="section-box">
+      <div class="p-checkbox-list">
+        <p-checkbox
+          [(ngModel)]="thirdSimpleCheckboxChecked"
+          [binary]="true"
+          label="Disabled checked"
+          [disabled]="true"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="fourthSimpleCheckboxChecked"
+          [binary]="true"
+          label="Disabled unchecked"
+          [disabled]="true"
+        ></p-checkbox>
+      </div>
+    </div>
+
+
+    <h3 class="section-title --subtitle">3-State Checkbox</h3>
+    <div class="section-box --large">
+      <div class="p-checkbox-list">
+        <p-triStateCheckbox
+          [(ngModel)]="firstListPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Apple"
+        ></p-triStateCheckbox>
+        <p-triStateCheckbox
+          [(ngModel)]="secondListPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Banana"
+        ></p-triStateCheckbox>
+        <p-triStateCheckbox
+          [(ngModel)]="thirdListPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Cherry"
+        ></p-triStateCheckbox>
+      </div>
+    </div>
+    <div class="section-box">
+      <p-triStateCheckbox
+        [(ngModel)]="firstPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+      ></p-triStateCheckbox>
+    </div>
+    <div class="section-box">
+      <div class="p-checkbox-list">
+        <p-triStateCheckbox
+          [(ngModel)]="thirdPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Disabled partially checked"
+          [disabled]="true"
+        ></p-triStateCheckbox>
+        <p-triStateCheckbox
+          [(ngModel)]="fourthPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Disabled checked"
+          [disabled]="true"
+        ></p-triStateCheckbox>
+        <p-triStateCheckbox
+          [(ngModel)]="fifthPartiallyCheckboxChecked"
+          checkboxTrueIcon="far fa-check"
+          checkboxFalseIcon="far fa-sharp fa-hyphen"
+          label="Disabled unchecked"
+          [disabled]="true"
+        ></p-triStateCheckbox>
+      </div>
+    </div>
+
+
+     <!-- Radio Button -->
+     <h3 class="section-title --subtitle">Radio Button</h3>
+     <div class="section-box --large">
+       <div class="p-radiobutton-list">
+           <p-radioButton
+             value="Apple"
+             [(ngModel)]="fruit"
+             label="Apple"
+           ></p-radioButton>
+           <p-radioButton
+             value="Banana"
+             [(ngModel)]="fruit"
+             label="Banana"
+           ></p-radioButton>
+           <p-radioButton
+             value="Cherry"
+             [(ngModel)]="fruit"
+             label="Cherry"
+           ></p-radioButton>
+       </div>
+     </div>
+     <div class="section-box">
+       <div class="p-radiobutton-list --row">
+           <p-radioButton
+             value="Coca Cola"
+             [(ngModel)]="brand"
+             label="Coca Cola"
+           ></p-radioButton>
+           <p-radioButton
+             value="Pepsi Cola"
+             [(ngModel)]="brand"
+             label="Pepsi Cola"
+           ></p-radioButton>
+       </div>
+     </div>
+     <div class="section-box">
+       <div class="p-radiobutton-list">
+           <p-radioButton
+             value="Disabled checked"
+             [(ngModel)]="disabledRadioButtonGroup"
+             [disabled]="true"
+             label="Disabed checked"
+           ></p-radioButton>
+           <p-radioButton
+             value="Disabled unchecked"
+             [(ngModel)]="disabledRadioButtonGroup"
+             [disabled]="true"
+             label="Disabled unchecked"
+           ></p-radioButton>
+       </div>
+     </div>
+ 
+
+    <!-- Input Switch -->
+
+    <h3 class="section-title --subtitle">Input Switch</h3>
+    <div class="section-box --large">
+      <p-inputSwitch></p-inputSwitch>
+    </div>
+
+    <h3 class="section-title --subtitle">Labeled Input Switch</h3>
     <div class="section-box">
       <p-inputSwitch
         inputId="input2"
@@ -369,163 +457,7 @@
     </div>
   </section>
 
-  <section class="section">
-    <h3 class="section-title --subtitle">Labeled inputs - input</h3>
-    <div class="section-box">
-      <input
-        type="text"
-        pInputText
-        inputId="input4"
-        infLabelText="This is a right label"
-        infHasLabelRight
-      />
-    </div>
-    <div class="section-box">
-      <input
-        type="text"
-        pInputText
-        inputId="input5"
-        infLabelText="This is a left label"
-        infHasLabelLeft
-      />
-    </div>
-  </section>
 
-  <!-- Check Box -->
-  <section class="section">
-    <h2 class="section-title">Checkboxes</h2>
 
-    <h3 class="section-title --subtitle">2-State Checkbox</h3>
-    <div class="section-box">
-      <p-checkbox
-        [(ngModel)]="firstSimpleCheckboxChecked"
-        [binary]="true"
-      ></p-checkbox>
-    </div>
-    <div class="section-box">
-      <p-checkbox
-        [(ngModel)]="secondSimpleCheckboxChecked"
-        [binary]="true"
-        label="Label"
-      ></p-checkbox>
-    </div>
-    <div class="section-box">
-      <p-checkbox
-        [(ngModel)]="thirdSimpleCheckboxChecked"
-        [binary]="true"
-        label="Disabled checked"
-        [disabled]="true"
-      ></p-checkbox>
-    </div>
-    <div class="section-box">
-      <p-checkbox
-        [(ngModel)]="fourthSimpleCheckboxChecked"
-        [binary]="true"
-        label="Disabled unchecked"
-        [disabled]="true"
-      ></p-checkbox>
-    </div>
-    <div class="section-box --large">
-      <input
-        value="Top input"
-        pInputText
-        type="text"
-      />
-      <p-checkbox
-        [(ngModel)]="firstListSimpleCheckboxChecked"
-        [binary]="true"
-        label="Apple"
-      ></p-checkbox>
-      <p-checkbox
-        [(ngModel)]="secondListSimpleCheckboxChecked"
-        [binary]="true"
-        label="Banana"
-      ></p-checkbox>
-      <p-checkbox
-        [(ngModel)]="thirdListSimpleCheckboxChecked"
-        [binary]="true"
-        label="Cherry"
-      ></p-checkbox>
-      <input
-        value="Bottom input"
-        pInputText
-        type="text"
-      />
-    </div>
-
-    <h3 class="section-title --subtitle">3-State Checkbox</h3>
-    <div class="section-box">
-      <p-triStateCheckbox
-        [(ngModel)]="firstPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-      ></p-triStateCheckbox>
-    </div>
-    <div class="section-box">
-      <p-triStateCheckbox
-        [(ngModel)]="secondPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Label"
-      ></p-triStateCheckbox>
-    </div>
-    <div class="section-box">
-      <p-triStateCheckbox
-        [(ngModel)]="thirdPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Disabled partially checked"
-        [disabled]="true"
-      ></p-triStateCheckbox>
-    </div>
-    <div class="section-box">
-      <p-triStateCheckbox
-        [(ngModel)]="fourthPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Disabled checked"
-        [disabled]="true"
-      ></p-triStateCheckbox>
-    </div>
-    <div class="section-box --large">
-      <p-triStateCheckbox
-        [(ngModel)]="fifthPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Disabled unchecked"
-        [disabled]="true"
-      ></p-triStateCheckbox>
-    </div>
-    <div class="section-box --large">
-      <input
-        value="Top input"
-        pInputText
-        type="text"
-      />
-      <p-triStateCheckbox
-        [(ngModel)]="firstListPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Apple"
-      ></p-triStateCheckbox>
-      <p-triStateCheckbox
-        [(ngModel)]="secondListPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Banana"
-      ></p-triStateCheckbox>
-      <p-triStateCheckbox
-        [(ngModel)]="thirdListPartiallyCheckboxChecked"
-        checkboxTrueIcon="far fa-check"
-        checkboxFalseIcon="far fa-sharp fa-hyphen"
-        label="Cherry"
-      ></p-triStateCheckbox>
-      <input
-        value="Bottom input"
-        pInputText
-        type="text"
-      />
-    </div>
-  </section>
 </main>
 
