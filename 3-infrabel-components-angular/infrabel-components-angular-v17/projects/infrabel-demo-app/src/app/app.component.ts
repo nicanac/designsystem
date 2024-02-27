@@ -54,6 +54,8 @@ export class AppComponent {
     'Disabled checked';
   fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
 
+  timepickerDisabled: Date = new Date(2017, 6, 20, 17, 23, 42, 72);  
+
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
     const stylesheet = document.getElementById('style-mode') as HTMLLinkElement;
