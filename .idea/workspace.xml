@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : change link">
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+    <list default="true" id="c0630480-46b8-43dc-9d12-1234f6bfdead" name="Changes" comment="cw : changes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/menu/menu.component.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/text-area/text-area.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/text-area/text-area.component.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -120,7 +120,7 @@
       <workItem from="1708439328282" duration="18090000" />
       <workItem from="1708935971024" duration="4143000" />
       <workItem from="1708942832867" duration="1016000" />
-      <workItem from="1709021309231" duration="88000" />
+      <workItem from="1709021309231" duration="255000" />
     </task>
     <task id="LOCAL-00001" summary="cw : menu">
       <option name="closed" value="true" />
@@ -234,7 +234,15 @@
       <option name="project" value="LOCAL" />
       <updated>1709021232284</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="cw : changes">
+      <option name="closed" value="true" />
+      <created>1709021522476</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1709021522476</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -254,12 +262,12 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="cw : menu" />
     <MESSAGE value="cw : links" />
-    <MESSAGE value="cw : changes" />
     <MESSAGE value="cw : add input text component" />
     <MESSAGE value="cw : add radio button component" />
     <MESSAGE value="cw : add text area component" />
     <MESSAGE value="cw : change link" />
-    <option name="LAST_COMMIT_MESSAGE" value="cw : change link" />
+    <MESSAGE value="cw : changes" />
+    <option name="LAST_COMMIT_MESSAGE" value="cw : changes" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
