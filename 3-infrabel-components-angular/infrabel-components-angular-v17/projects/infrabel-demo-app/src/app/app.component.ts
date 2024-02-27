@@ -50,9 +50,8 @@ export class AppComponent {
   thirdListPartiallyCheckboxChecked: boolean = null;
 
  
-  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
-    'Disabled checked';
-  fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
+  
+  
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
