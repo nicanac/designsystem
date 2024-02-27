@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { InputSwitchModule } from 'primeng/inputswitch';
-import { primeNGModules } from '../../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/primeng-modules';
+import { primeNGModules } from '../primeng-modules';
 
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
@@ -52,7 +52,7 @@ export class AppComponent {
     'Disabled checked';
   fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
 
-  timepickerDisabled: Date = new Date(2017, 6, 20, 17, 23, 42, 72);  
+  timepickerDisabled: Date = new Date(2017, 6, 20, 17, 23, 42, 72);
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';

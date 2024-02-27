@@ -1,5 +1,6 @@
 <router-outlet />
 <main class="main">
+  <h1>{{ title }}</h1>
   <button
     (click)="toggleTheme()"
     class="theme-switcher"
@@ -150,7 +151,7 @@
         />
       </span>
     </div>
-    
+
     <div class="section-box">
       <input
         type="text"
@@ -175,15 +176,21 @@
       <!-- Start code -->
       <label for="timepicker-12">Time</label>
       <p-calendar
-        [showTime]="true" 
+        [showTime]="true"
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'12'"
         inputId="timepicker-12"
       >
-        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
-          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        <ng-template
+          pTemplate="inputicon"
+          let-clickCallBack="clickCallBack"
+        >
+          <i
+            class="far fa-timer pointer-events-none"
+            (click)="clickCallBack($event)"
+          ></i>
         </ng-template>
       </p-calendar>
       <!-- End code -->
@@ -193,15 +200,21 @@
       <!-- Start code -->
       <label for="timepicker-24">Time</label>
       <p-calendar
-        [showTime]="true" 
+        [showTime]="true"
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'24'"
         inputId="timepicker-24"
       >
-        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
-          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        <ng-template
+          pTemplate="inputicon"
+          let-clickCallBack="clickCallBack"
+        >
+          <i
+            class="far fa-timer pointer-events-none"
+            (click)="clickCallBack($event)"
+          ></i>
         </ng-template>
       </p-calendar>
       <!-- End code -->
@@ -211,16 +224,22 @@
       <!-- Start code -->
       <label for="timepicker-seconds-12">Time</label>
       <p-calendar
-        [showTime]="true" 
-        [showSeconds]="true" 
+        [showTime]="true"
+        [showSeconds]="true"
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'12'"
         inputId="timepicker-seconds-12"
       >
-        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
-          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        <ng-template
+          pTemplate="inputicon"
+          let-clickCallBack="clickCallBack"
+        >
+          <i
+            class="far fa-timer pointer-events-none"
+            (click)="clickCallBack($event)"
+          ></i>
         </ng-template>
       </p-calendar>
       <!-- End code -->
@@ -230,16 +249,22 @@
       <!-- Start code -->
       <label for="timepicker-seconds-24">Time</label>
       <p-calendar
-        [showTime]="true" 
-        [showSeconds]="true" 
+        [showTime]="true"
+        [showSeconds]="true"
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
         [hourFormat]="'24'"
         inputId="timepicker-seconds-24"
       >
-        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
-          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        <ng-template
+          pTemplate="inputicon"
+          let-clickCallBack="clickCallBack"
+        >
+          <i
+            class="far fa-timer pointer-events-none"
+            (click)="clickCallBack($event)"
+          ></i>
         </ng-template>
       </p-calendar>
       <!-- End code -->
@@ -247,13 +272,16 @@
     <div class="section-box">
       <h5>Timepicker disabled</h5>
       <p-fieldset legend="TODO">
-        <p>Disable clickCallBack on ng-template for icon to not trigger if [disabled]="true". Add this to all sections.</p>
+        <p>
+          Disable clickCallBack on ng-template for icon to not trigger if
+          [disabled]="true". Add this to all sections.
+        </p>
       </p-fieldset>
       <br />
       <!-- Start code -->
       <label for="timepicker-disabled">Time</label>
       <p-calendar
-        [showTime]="true" 
+        [showTime]="true"
         [iconDisplay]="'input'"
         [showIcon]="true"
         [timeOnly]="true"
@@ -262,8 +290,14 @@
         [disabled]="true"
         [(ngModel)]="timepickerDisabled"
       >
-        <ng-template pTemplate="inputicon" let-clickCallBack="clickCallBack">
-          <i class="far fa-timer pointer-events-none" (click)="clickCallBack($event)"></i>
+        <ng-template
+          pTemplate="inputicon"
+          let-clickCallBack="clickCallBack"
+        >
+          <i
+            class="far fa-timer pointer-events-none"
+            (click)="clickCallBack($event)"
+          ></i>
         </ng-template>
       </p-calendar>
       <!-- End code -->
@@ -277,8 +311,8 @@
         placeholder="Your message"
       ></textarea>
     </div>
-    
-  <!-- Check Box -->
+
+    <!-- Check Box -->
     <h3 class="section-title --subtitle">Checkbox</h3>
     <div class="section-box --large">
       <div class="p-checkbox-list">
@@ -322,7 +356,6 @@
         ></p-checkbox>
       </div>
     </div>
-
 
     <h3 class="section-title --subtitle">3-State Checkbox</h3>
     <div class="section-box --large">
@@ -380,59 +413,57 @@
       </div>
     </div>
 
-
-     <!-- Radio Button -->
-     <h3 class="section-title --subtitle">Radio Button</h3>
-     <div class="section-box --large">
-       <div class="p-radiobutton-list">
-           <p-radioButton
-             value="Apple"
-             [(ngModel)]="fruit"
-             label="Apple"
-           ></p-radioButton>
-           <p-radioButton
-             value="Banana"
-             [(ngModel)]="fruit"
-             label="Banana"
-           ></p-radioButton>
-           <p-radioButton
-             value="Cherry"
-             [(ngModel)]="fruit"
-             label="Cherry"
-           ></p-radioButton>
-       </div>
-     </div>
-     <div class="section-box">
-       <div class="p-radiobutton-list --row">
-           <p-radioButton
-             value="Coca Cola"
-             [(ngModel)]="brand"
-             label="Coca Cola"
-           ></p-radioButton>
-           <p-radioButton
-             value="Pepsi Cola"
-             [(ngModel)]="brand"
-             label="Pepsi Cola"
-           ></p-radioButton>
-       </div>
-     </div>
-     <div class="section-box">
-       <div class="p-radiobutton-list">
-           <p-radioButton
-             value="Disabled checked"
-             [(ngModel)]="disabledRadioButtonGroup"
-             [disabled]="true"
-             label="Disabed checked"
-           ></p-radioButton>
-           <p-radioButton
-             value="Disabled unchecked"
-             [(ngModel)]="disabledRadioButtonGroup"
-             [disabled]="true"
-             label="Disabled unchecked"
-           ></p-radioButton>
-       </div>
-     </div>
- 
+    <!-- Radio Button -->
+    <h3 class="section-title --subtitle">Radio Button</h3>
+    <div class="section-box --large">
+      <div class="p-radiobutton-list">
+        <p-radioButton
+          value="Apple"
+          [(ngModel)]="fruit"
+          label="Apple"
+        ></p-radioButton>
+        <p-radioButton
+          value="Banana"
+          [(ngModel)]="fruit"
+          label="Banana"
+        ></p-radioButton>
+        <p-radioButton
+          value="Cherry"
+          [(ngModel)]="fruit"
+          label="Cherry"
+        ></p-radioButton>
+      </div>
+    </div>
+    <div class="section-box">
+      <div class="p-radiobutton-list --row">
+        <p-radioButton
+          value="Coca Cola"
+          [(ngModel)]="brand"
+          label="Coca Cola"
+        ></p-radioButton>
+        <p-radioButton
+          value="Pepsi Cola"
+          [(ngModel)]="brand"
+          label="Pepsi Cola"
+        ></p-radioButton>
+      </div>
+    </div>
+    <div class="section-box">
+      <div class="p-radiobutton-list">
+        <p-radioButton
+          value="Disabled checked"
+          [(ngModel)]="disabledRadioButtonGroup"
+          [disabled]="true"
+          label="Disabed checked"
+        ></p-radioButton>
+        <p-radioButton
+          value="Disabled unchecked"
+          [(ngModel)]="disabledRadioButtonGroup"
+          [disabled]="true"
+          label="Disabled unchecked"
+        ></p-radioButton>
+      </div>
+    </div>
 
     <!-- Input Switch -->
 
@@ -457,6 +488,5 @@
       />
     </div>
   </section>
-  
 </main>
 
