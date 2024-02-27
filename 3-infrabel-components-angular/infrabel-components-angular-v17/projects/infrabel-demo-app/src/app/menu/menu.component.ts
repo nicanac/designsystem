@@ -39,6 +39,10 @@ export class MenuComponent implements OnInit {
             label: 'Radio Button',
             routerLink: 'radio-button',
           },
+          {
+            label: 'Checkbox',
+            routerLink: 'checkbox',
+          },
         ],
       },
     ];

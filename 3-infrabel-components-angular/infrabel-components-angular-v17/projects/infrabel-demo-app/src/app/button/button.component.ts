@@ -3,14 +3,14 @@ import { ButtonModule } from 'primeng/button';
 
 
 @Component({
-  selector: 'inf-buttons',
+  selector: 'inf-button',
   standalone: true,
   imports: [
     ButtonModule,
   ],
-  templateUrl: './buttons.component.html',
-  styleUrl: './buttons.component.scss'
+  templateUrl: './button.component.html',
+  styleUrl: './button.component.scss'
 })
-export class ButtonsComponent {
+export class ButtonComponent {
 
 }

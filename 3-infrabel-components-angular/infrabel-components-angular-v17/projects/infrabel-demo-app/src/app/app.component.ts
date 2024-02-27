@@ -49,9 +49,10 @@ export class AppComponent {
   secondListPartiallyCheckboxChecked = false;
   thirdListPartiallyCheckboxChecked: boolean = null;
 
- 
-  
-  
+  brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
+  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
+    'Disabled checked';
+  fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
 
   toggleTheme() {
     const newTheme = this.theme === 'light' ? 'dark' : 'light';
