@@ -1,15 +1,16 @@
 import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Calendar, CalendarModule } from 'primeng/calendar';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
-  selector: 'app-demo-calendar',
+  selector: 'demo-date-picker',
   standalone: true,
-  imports: [ CalendarModule, FormsModule ],
-  templateUrl: './demo-calendar.component.html',
-  styleUrl: './demo-calendar.component.scss'
+  imports: [CalendarModule, DemoPageTitleComponent, FormsModule],
+  templateUrl: './date-picker.component.html',
+  styleUrl: './date-picker.component.scss',
 })
-export class DemoCalendarComponent implements AfterViewInit {
+export class DatePickerComponent implements AfterViewInit {
   @ViewChild('cal') cal: Calendar;
   selectedDate: Date;
   selectedRangeDates: Date[];
@@ -27,3 +28,4 @@ export class DemoCalendarComponent implements AfterViewInit {
     this.cal.hideOverlay();
   }
 }
+

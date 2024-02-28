@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DemoCalendarComponent } from './demo-calendar.component';
+import { CheckboxesComponent } from './checkboxes.component';
 
-describe('DemoCalendarComponent', () => {
-  let component: DemoCalendarComponent;
-  let fixture: ComponentFixture<DemoCalendarComponent>;
+describe('CheckboxesComponent', () => {
+  let component: CheckboxesComponent;
+  let fixture: ComponentFixture<CheckboxesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DemoCalendarComponent]
+      imports: [CheckboxesComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(DemoCalendarComponent);
+    fixture = TestBed.createComponent(CheckboxesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

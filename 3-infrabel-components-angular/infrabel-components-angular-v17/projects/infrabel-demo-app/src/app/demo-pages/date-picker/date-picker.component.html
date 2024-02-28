@@ -1,5 +1,7 @@
-<h2 class="section-title">Date picker</h2>
 <section class="section">
+  <h2 class="section-title">Form elements</h2>
+
+  <demo-page-title subtitle></demo-page-title>
 
   <div class="section-box">
     <h5 class="section-title --subtitle">With a p-footer</h5>
@@ -10,7 +12,8 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="false"
-      inputId="datepicker-footer">
+      inputId="datepicker-footer"
+    >
       <p-footer>
         <p-button (click)="clearDate()">Cancel</p-button>
         <p-button (click)="cal.hideOverlay()">Done</p-button>
@@ -26,7 +29,8 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="true"
-      inputId="datepicker-showbuttonbar">
+      inputId="datepicker-showbuttonbar"
+    >
     </p-calendar>
   </div>
 
@@ -39,7 +43,8 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       [disabled]="true"
-      inputId="datepicker-disabled">
+      inputId="datepicker-disabled"
+    >
     </p-calendar>
   </div>
 
@@ -53,7 +58,8 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="true"
-      inputId="datepicker-range">
+      inputId="datepicker-range"
+    >
     </p-calendar>
   </div>
 
@@ -68,8 +74,9 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="true"
-      inputId="datepicker-multiple">
+      inputId="datepicker-multiple"
+    >
     </p-calendar>
   </div>
-
 </section>
+

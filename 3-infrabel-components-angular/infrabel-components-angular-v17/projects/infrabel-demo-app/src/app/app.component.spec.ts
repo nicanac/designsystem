@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
+
 describe('AppComponent', () => {
   let app: AppComponent;
   let fixture: ComponentFixture<AppComponent>;
@@ -30,4 +31,12 @@ describe('AppComponent', () => {
     );
   });
 });
+
+
+function beforeEach(arg0: () => Promise<void>) {
+    throw new Error('Function not implemented.');
+}
+function expect(app: AppComponent) {
+    throw new Error('Function not implemented.');
+}
 

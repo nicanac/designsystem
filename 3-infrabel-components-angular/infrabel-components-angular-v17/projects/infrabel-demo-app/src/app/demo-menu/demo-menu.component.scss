@@ -1,0 +1,14 @@
+:host {
+  width: 30rem;
+  background: #ffffff;
+  ::ng-deep .p-menu {
+    width: fit-content;
+    margin: 2rem auto;
+    /** other way to avoid ng-deep **/
+    padding: 0.25rem 0;
+    background: #ffffff;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+  }
+}
