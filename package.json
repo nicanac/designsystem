@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "start": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run start",
+    "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 &&  ng lint",
+    "test": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib"
+  }
+}
+
