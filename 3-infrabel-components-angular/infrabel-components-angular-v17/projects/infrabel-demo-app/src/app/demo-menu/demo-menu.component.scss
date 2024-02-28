@@ -22,10 +22,6 @@
     scrollbar-width: none;  /* Firefox */
   }
 
- & ~ .page-content {
-  border: solid red;
- }
-
   ::ng-deep .p-menu {
     width: 100%;
     padding: 0;

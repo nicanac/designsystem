@@ -4,17 +4,20 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  IconButtonComponent,
   InputLabeledComponent,
   InputSwitchComponent,
-  InputSwitchLabeledComponent,
   InputTextComponent,
+  LinkButtonComponent,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
 
-export const componentRoutes: Routes = [
-  { path: 'button', component: ButtonComponent, title: 'Buttons' },
+export const actionRoutes: Routes = [
+  { path: 'button', component: ButtonComponent, title: 'Button' },
+  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
+  { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
 ];
 
 export const formRoutes: Routes = [
@@ -36,11 +39,6 @@ export const formRoutes: Routes = [
     title: 'Input Switch',
   },
   {
-    path: 'input-switch-labeled',
-    component: InputSwitchLabeledComponent,
-    title: 'Input Switch - Labeled ',
-  },
-  {
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
@@ -54,5 +52,5 @@ export const formRoutes: Routes = [
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
 ];
 
-export const routes: Routes = [...componentRoutes, ...formRoutes];
+export const routes: Routes = [...actionRoutes, ...formRoutes];
 
