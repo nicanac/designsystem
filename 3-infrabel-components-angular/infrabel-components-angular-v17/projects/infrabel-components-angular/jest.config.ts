@@ -11,8 +11,9 @@ const config: Config = {
   collectCoverage: true,
   testEnvironment: '@happy-dom/jest-environment',
   transform: {
-    '^.+\\.tsx?$': 'jest-preset-angular',
+    '^.+\\.(ts|mjs|js|html)$': 'jest-preset-angular',
   },
+  modulePaths: ['<rootDir>'],
 };
 
 export default config;

@@ -3,11 +3,11 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "../../out-tsc/spec",
-    "emitDecoratorMetadata": true ,
+    "emitDecoratorMetadata": true,
+    "module": "ES2022",
+    "target": "ES2022",
     "types": ["jest"]
   },
-  "include": [
-    "**/*.spec.ts",
-    "**/*.d.ts"
-  ]
+  "include": ["**/*.spec.ts", "**/*.d.ts"]
 }
+
