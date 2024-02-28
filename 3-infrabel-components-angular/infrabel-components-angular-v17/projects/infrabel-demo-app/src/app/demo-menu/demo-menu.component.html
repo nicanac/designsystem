@@ -8,6 +8,7 @@
       [attr.tabindex]="-1"
       class="p-menuitem-link p-3"
       [routerLink]="item.routerLink"
+      [ngClass]="{ '--active': isMenuItemActive(item) }"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -18,7 +19,7 @@
     <a
       *ngIf="item?.url"
       [attr.tabindex]="-1"
-      class="p-menuitem-link p-3"
+      class="p-menuitem-link"
       [attr.href]="item.url"
     >
       <ng-container
