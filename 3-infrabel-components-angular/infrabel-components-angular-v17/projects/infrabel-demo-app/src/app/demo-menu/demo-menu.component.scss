@@ -1,11 +1,30 @@
 :host {
-  width: 34rem;
+  width: var(--side-navigation-width);
   padding-left: calc(4rem - #{var(--spacing-m)});
   padding-right: calc(4rem - #{var(--spacing-m)});
   padding-top: 3.2rem;
   padding-bottom: 3.2rem;
   background: var(--theme-bg-page-lvl-100);
   border-right: var(--theme-border-divider) solid 1px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  
+
+  // Hide scrollbar
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+ & ~ .page-content {
+  border: solid red;
+ }
 
   ::ng-deep .p-menu {
     width: 100%;
