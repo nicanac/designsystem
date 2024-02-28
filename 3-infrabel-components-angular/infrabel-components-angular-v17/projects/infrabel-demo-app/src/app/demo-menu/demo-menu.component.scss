@@ -37,6 +37,23 @@
     .p-submenu-header {
       background-color: transparent;
       color: var(--theme-text);
+      font-size: 1.4rem;
+      color: var(--theme-disabled-text);
+
+      span {
+        display: block;
+        width: 100%;
+        border-bottom: solid var(--theme-border-divider) 1px;
+        padding-bottom: var(--spacing-xs);
+      }
+    }
+
+    .p-menuitem.p-focus {
+      .p-menuitem-content {
+        background-color: transparent;
+        color: var(--theme-menu-item-active-text);
+
+      }
     }
 
     .p-menuitem-link {
@@ -74,6 +91,12 @@
         &::before {
           background-color: var(--theme-menu-item-active-surface);
         }
+      }
+    }
+
+    .p-submenu-header {
+      &:not(:first-child) {
+        margin-top: var(--spacing-s);
       }
     }
   }
