@@ -15,6 +15,7 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     lib.ExampleComponent,
     lib.LabelTextDirective,
     DemoMenuComponent,
+    lib.PThemeSwitchComponent,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
@@ -22,14 +23,6 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
-  theme = 'light';
 
-  toggleTheme() {
-    const newTheme = this.theme === 'light' ? 'dark' : 'light';
-    const stylesheet = document.getElementById('style-mode') as HTMLLinkElement;
-    stylesheet.href = `./css/infrabel-${newTheme}-mode.min.css`;
-
-    this.theme = newTheme;
-  }
 }
 
