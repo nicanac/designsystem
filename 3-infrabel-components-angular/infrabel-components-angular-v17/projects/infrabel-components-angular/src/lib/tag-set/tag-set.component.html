@@ -1,0 +1,18 @@
+<div>
+  <!-- tag-set -->
+  <div>
+    <!-- tag-scroller -->
+    @for(tag of workingCopyOfTags; track tag) {
+    <p-tag (click)="onClickTag(tag)">
+      @if(tag.iconClass) {
+      <i [class]="tag.iconClass"></i>
+      }
+      <span class="text-base">{{ tag.label }}</span>
+      @if(removable) {
+      <button (click)="onRemoveTag(tag)">X</button
+      ><!-- Cross icon injected by css -->
+      }
+    </p-tag>
+    }
+  </div>
+</div>

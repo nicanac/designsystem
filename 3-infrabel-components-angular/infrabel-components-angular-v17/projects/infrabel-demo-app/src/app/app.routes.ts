@@ -10,8 +10,9 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   RadioButtonComponent,
+  TagPageComponent,
   TextAreaComponent,
-  TimePickerComponent,
+  TimePickerComponent
 } from './demo-pages';
 
 export const actionRoutes: Routes = [
@@ -52,9 +53,14 @@ export const formRoutes: Routes = [
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
 ];
 
+export const indicatorRoutes: Routes = [
+  { path: 'tag', component: TagPageComponent, title: 'Tag/Chip' },
+];
+
 export const routes: Routes = [
   ...actionRoutes,
   ...formRoutes,
+  ...indicatorRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 

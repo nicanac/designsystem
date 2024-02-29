@@ -8,5 +8,6 @@ export * from './input-switch/input-switch.component';
 export * from './input-text/input-text.component';
 export * from './link-button/link-button.component';
 export * from './radio-button/radio-button.component';
+export * from './tag/tag-page.component';
 export * from './text-area/text-area.component';
 export * from './time-picker/time-picker.component';

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
-import { actionRoutes, formRoutes } from '../app.routes';
+import { actionRoutes, formRoutes, indicatorRoutes } from '../app.routes';
 import { Routes } from '@angular/router';
 
 @Component({
@@ -27,6 +27,10 @@ export class DemoMenuComponent implements OnInit {
       {
         label: 'Form Elements',
         items: this.mapRoutes(formRoutes),
+      },
+      {
+        label: 'Indicators',
+        items: this.mapRoutes(indicatorRoutes)
       },
     ];
   }
