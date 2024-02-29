@@ -144,6 +144,24 @@ p-calendar {
         }
     }
 
+    .p-monthpicker {
+        margin: 0;
+
+        .p-monthpicker-month {
+            padding-top: var(--spacing-s);
+            padding-bottom: var(--spacing-s);
+        }
+    }
+
+    .p-yearpicker {
+        margin: 0;
+
+        .p-yearpicker-year {
+            padding-top: var(--spacing-s);
+            padding-bottom: var(--spacing-s);
+        }
+    }
+
     p-footer {
         width: 100%;
         display: flex;
