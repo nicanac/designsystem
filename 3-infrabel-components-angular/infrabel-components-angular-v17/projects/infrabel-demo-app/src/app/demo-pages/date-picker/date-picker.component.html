@@ -88,5 +88,27 @@
     >
     </p-calendar>
   </div>
+
+  <div class="section-box --large">
+    <h5 class="section-title --subtitle">Multiple Months with a p-footer</h5>
+    <label for="datepicker-multiple">Date</label>
+    <p-calendar
+      #multical
+      dateFormat="dd-mm-yy"
+      [numberOfMonths]="2"
+      [readonlyInput]="true"
+      selectionMode="multiple"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      [showButtonBar]="false"
+      inputId="datepicker-multiple"
+    >
+    <p-footer>
+      <p-button (click)="clearMultiDates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical.hideOverlay()" label="Done"></p-button>
+    </p-footer>
+    </p-calendar>
+  </div>
+
 </section>
 
