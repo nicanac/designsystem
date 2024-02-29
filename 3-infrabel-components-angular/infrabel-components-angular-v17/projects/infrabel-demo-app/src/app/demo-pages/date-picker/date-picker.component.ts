@@ -74,6 +74,7 @@ export class DatePickerComponent implements AfterViewInit {
   }
 
   clearRangeCal2Dates() {
+    this.rangecal2.inline = false;
     this.rangecal2.clear();
     this.rangecal2.hideOverlay();
   }
