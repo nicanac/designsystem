@@ -42,6 +42,7 @@ describe('LabelTextDirective', () => {
   it('TO FIX', () => {
     // should have a label + a wrapper
     console.log('ok');
+
     expect(
       component.container.input.nativeElement.parentElement.parentElement
         .parentElement,

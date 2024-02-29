@@ -8,6 +8,6 @@
     "target": "ES2022",
     "types": ["jest"]
   },
-  "include": ["**/*.spec.ts", "**/*.d.ts"]
+  "include": ["src/**/*.spec.ts", "src/**/*.d.ts"]
 }
 

@@ -1,7 +1,6 @@
 {
   "name": "@infrabel/infrabel-components-angular",
   "version": "17.0.8",
-  "type": "module",
   "exports": {
     "./styles.min.css": {
       "default": "./styles.min.css"
