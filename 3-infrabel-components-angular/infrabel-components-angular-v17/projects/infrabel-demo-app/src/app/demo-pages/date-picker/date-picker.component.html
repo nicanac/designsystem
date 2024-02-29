@@ -2,21 +2,8 @@
   <h2 class="section-title">Form elements</h2>
 
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box --large">
-    <p-calendar
-    dateFormat="dd-mm-yy"
-    [firstDayOfWeek]="firstDayOfWeek"
-    [iconDisplay]="'input'"
-    [showIcon]="true"
-    [showButtonBar]="true"
-    inputId="datepicker-showbuttonbar"
-    >
-  </p-calendar>
-  </div>
 
   <div class="section-box">
-    <h5 class="section-title --subtitle">With a p-footer</h5>
-    <label for="datepicker-footer">Date</label>
     <p-calendar
       #cal
       dateFormat="dd-mm-yy"
@@ -33,23 +20,8 @@
     </p-calendar>
   </div>
 
+ 
   <div class="section-box">
-    <h5 class="section-title --subtitle">With show button bar</h5>
-    <label for="datepicker-showbuttonbar">Date</label>
-    <p-calendar
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
-      [showButtonBar]="true"
-      inputId="datepicker-showbuttonbar"
-    >
-    </p-calendar>
-  </div>
-
-  <div class="section-box">
-    <h5 class="section-title --subtitle">Disabled</h5>
-    <label for="datepicker-disabled">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
@@ -59,12 +31,15 @@
       [disabled]="true"
       inputId="datepicker-disabled"
     >
+    <p-footer>
+      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
 
-  <div class="section-box">
-    <h5 class="section-title --subtitle">Range</h5>
-    <label for="datepicker-range">Date</label>
+  <h3 class="section-title --subtitle">Range Dates</h3>
+  <div class="section-box --large">
     <p-calendar
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
@@ -72,15 +47,35 @@
       [readonlyInput]="true"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true"
       inputId="datepicker-range"
     >
+    <p-footer>
+      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
 
-  <div class="section-box">
-    <h5 class="section-title --subtitle">Multiple Months</h5>
-    <label for="datepicker-multiple">Date</label>
+  <h3 class="section-title --subtitle">Multiple Dates</h3>
+  <div class="section-box --large">
+    <p-calendar
+       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
+      selectionMode="multiple"
+      [readonlyInput]="true"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      inputId="datepicker-multiple"
+    >
+    <p-footer>
+      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+    </p-footer>
+    </p-calendar>
+  </div>
+
+  <h3 class="section-title --subtitle">Multiple Months</h3>
+  <div class="section-box --large">
     <p-calendar
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
@@ -89,25 +84,26 @@
       selectionMode="multiple"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true"
       inputId="datepicker-multiple"
     >
+    <p-footer>
+      <p-button (click)="clearMultiDates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
 
+  <h3 class="section-title --subtitle">Multiple Months - Range Dates</h3>
   <div class="section-box --large">
-    <h5 class="section-title --subtitle">Multiple Months with a p-footer</h5>
-    <label for="datepicker-multiple">Date</label>
     <p-calendar
       #multical
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
-      selectionMode="multiple"
+      selectionMode="range"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="false"
       inputId="datepicker-multiple"
     >
     <p-footer>
