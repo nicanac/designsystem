@@ -37,8 +37,5 @@ export class DemoMenuComponent implements OnInit {
       routerLink: x.path,
     }));
   }
-
-  isMenuItemActive(item: any) {
-    return this.router.isActive(item.routerLink, true);
-  }
 }
+

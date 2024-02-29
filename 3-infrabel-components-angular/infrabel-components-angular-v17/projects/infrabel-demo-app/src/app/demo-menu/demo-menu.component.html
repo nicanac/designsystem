@@ -3,12 +3,13 @@
     pTemplate="item"
     let-item
   >
-    @if (item?.routerLink) {
+    @if (item?.routerLink || item?.routerLink === '') {
     <a
       [attr.tabindex]="-1"
       class="p-menuitem-link p-3"
       [routerLink]="item.routerLink"
-      [ngClass]="{ '--active': isMenuItemActive(item) }"
+      routerLinkActive="--active"
+      [routerLinkActiveOptions]="{ exact: true }"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -36,3 +37,4 @@
   {{ item.label }}
 </ng-template>
 <!-- TODO : could you add some spacing for the 2 level of items: buttons, input switch, ... -->
+
