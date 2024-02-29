@@ -12,6 +12,7 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
+  PaginatorComponent
 } from './demo-pages';
 
 export const actionRoutes: Routes = [
@@ -52,7 +53,12 @@ export const formRoutes: Routes = [
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
 ];
 
+export const paginationRoutes: Routes = [
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
+];
+
 export const routes: Routes = [
+  ...paginationRoutes,
   ...actionRoutes,
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
