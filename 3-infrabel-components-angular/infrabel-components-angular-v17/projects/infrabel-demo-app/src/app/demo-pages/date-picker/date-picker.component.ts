@@ -14,6 +14,7 @@ export class DatePickerComponent implements AfterViewInit {
   @ViewChild('cal') cal: Calendar;
   @ViewChild('multical') multical: Calendar;
   selectedDate: Date;
+  firstDayOfWeek = 1;
 
   constructor() {
     this.selectedDate = new Date(2024, 1, 27);

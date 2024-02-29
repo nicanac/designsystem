@@ -5,6 +5,7 @@
   <div class="section-box --large">
     <p-calendar
     dateFormat="dd-mm-yy"
+    [firstDayOfWeek]="firstDayOfWeek"
     [iconDisplay]="'input'"
     [showIcon]="true"
     [showButtonBar]="true"
@@ -19,6 +20,7 @@
     <p-calendar
       #cal
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="false"
@@ -36,6 +38,7 @@
     <label for="datepicker-showbuttonbar">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="true"
@@ -49,6 +52,7 @@
     <label for="datepicker-disabled">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [ngModel]="selectedDate"
       [iconDisplay]="'input'"
       [showIcon]="true"
@@ -63,6 +67,7 @@
     <label for="datepicker-range">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="range"
       [readonlyInput]="true"
       [iconDisplay]="'input'"
@@ -78,6 +83,7 @@
     <label for="datepicker-multiple">Date</label>
     <p-calendar
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
@@ -95,6 +101,7 @@
     <p-calendar
       #multical
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
