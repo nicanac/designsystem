@@ -5,7 +5,7 @@
 
   <div class="section-box">
     <p-calendar
-      #cal
+      #cal1
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       [iconDisplay]="'input'"
@@ -14,15 +14,16 @@
       inputId="datepicker-footer"
     >
       <p-footer>
-        <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
-        <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+        <p-button (click)="clearCal1Date()" label="Cancel" [outlined]="true"></p-button>
+        <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
       </p-footer>
     </p-calendar>
   </div>
 
- 
+
   <div class="section-box">
     <p-calendar
+      #cal2
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       [ngModel]="selectedDate"
@@ -32,8 +33,8 @@
       inputId="datepicker-disabled"
     >
     <p-footer>
-      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clearCal2Date()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -41,6 +42,7 @@
   <h3 class="section-title --subtitle">Range Dates</h3>
   <div class="section-box --large">
     <p-calendar
+      #rangecal1
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="range"
@@ -50,8 +52,8 @@
       inputId="datepicker-range"
     >
     <p-footer>
-      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clearRangeCal1Dates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -59,7 +61,8 @@
   <h3 class="section-title --subtitle">Multiple Dates</h3>
   <div class="section-box --large">
     <p-calendar
-       dateFormat="dd-mm-yy"
+      #multical1
+      dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="multiple"
       [readonlyInput]="true"
@@ -68,8 +71,8 @@
       inputId="datepicker-multiple"
     >
     <p-footer>
-      <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clearMultiCal1Dates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -77,6 +80,7 @@
   <h3 class="section-title --subtitle">Multiple Months</h3>
   <div class="section-box --large">
     <p-calendar
+      #multical2
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
@@ -87,16 +91,16 @@
       inputId="datepicker-multiple"
     >
     <p-footer>
-      <p-button (click)="clearMultiDates()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="multical.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clearMultiCal2Dates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
 
-  <h3 class="section-title --subtitle">Multiple Months - Range Dates</h3>
+  <h3 class="section-title --subtitle">Multi Months Range Dates</h3>
   <div class="section-box --large">
     <p-calendar
-      #multical
+      #rangecal2
       dateFormat="dd-mm-yy"
       [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
@@ -107,8 +111,8 @@
       inputId="datepicker-multiple"
     >
     <p-footer>
-      <p-button (click)="clearMultiDates()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="multical.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clearRangeCal2Dates()" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
