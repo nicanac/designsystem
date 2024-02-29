@@ -53,14 +53,33 @@ export class DatePickerComponent implements AfterViewInit {
     this.multical2.hideOverlay();
   }
 
+  doneRangeCal1Dates() {
+    this.rangecal1.inline = false;
+    this.rangecal1.hideOverlay();
+  }
+
   clearRangeCal1Dates() {
+    this.rangecal1.inline = false;
     this.rangecal1.clear();
     this.rangecal1.hideOverlay();
+  }
+
+  onRangeCal1Select() {
+    this.rangecal1.inline = true;
+  }
+
+  doneRangeCal2Dates() {
+    this.rangecal2.inline = false;
+    this.rangecal2.hideOverlay();
   }
 
   clearRangeCal2Dates() {
     this.rangecal2.clear();
     this.rangecal2.hideOverlay();
+  }
+
+  onRangeCal2Select() {
+    this.rangecal2.inline = true;
   }
 }
 

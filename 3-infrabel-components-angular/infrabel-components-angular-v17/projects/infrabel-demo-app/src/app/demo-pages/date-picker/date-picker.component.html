@@ -50,10 +50,11 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       inputId="datepicker-range"
+      (onSelect)="onRangeCal1Select()"
     >
     <p-footer>
       <p-button (click)="clearRangeCal1Dates()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="doneRangeCal1Dates()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -109,10 +110,11 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       inputId="datepicker-multiple"
+      (onSelect)="onRangeCal2Select()"
     >
     <p-footer>
       <p-button (click)="clearRangeCal2Dates()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="doneRangeCal2Dates()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
