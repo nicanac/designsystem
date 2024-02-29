@@ -1,4 +1,6 @@
 p-calendar {
+    --p-calendar-width: 36rem;
+
     width: 100%;
 
     .p-datepicker {
@@ -6,12 +8,45 @@ p-calendar {
         min-width: auto;
         border-radius: var(--radius-l);
         border: solid 1px var(--theme-border-divider);
+        box-shadow: var(--shadow-l);
+        width: var(--p-calendar-width);
 
 
-        &:not(.p-datepicker-inline) {
-            box-shadow: var(--shadow-l);
-            width: 36rem;
+        &.p-datepicker-multiple-month {
+            .p-datepicker-group {
+                border: none;
+            }
+
+            &:has(.p-datepicker-group:nth-child(2)) {
+                width: calc(#{ var(--p-calendar-width)} * 2);
+             }
+     
+             &:has(.p-datepicker-group:nth-child(3)) {
+                 width: calc(#{ var(--p-calendar-width)} * 3);
+             }
+
+             .p-datepicker-group {
+                .p-datepicker-calendar-container {
+                    position: relative;
+
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: calc($calendarPadding * -1);
+                        bottom: 0;
+                        border-left: solid var(--theme-border-divider) 1px;
+                    }
+                }
+
+                &:first-child .p-datepicker-calendar-container::before {
+                    left: auto;
+                    right: calc(($calendarPadding + .1rem) * -1);
+                } 
+             }
         }
+
+     
 
         .p-datepicker-header {
             margin-bottom: var(--spacing-xxl);
@@ -72,7 +107,27 @@ p-calendar {
                 }
             }
 
-          
+            //From To datepicker
+            // tr:has(.p-highlight) {
+
+            //     td:has(.p-highlight) {
+            //         border: solid lime;
+
+            //         & + td:has(.p-highlight) {
+            //             border: solid blue;
+            //         }
+
+            //         &:has( + td:not(:has(.p-highlight))) {
+            //             border: solid deeppink;
+            //         }
+            //     }
+                
+            //     & + tr:has(.p-highlight) {
+            //         td:first-child:has(.p-highlight) {
+            //             border: solid blue;
+            //         }  
+            //     }
+            // }
         }
 
         .p-datepicker-buttonbar {
