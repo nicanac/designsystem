@@ -2,6 +2,16 @@
   <h2 class="section-title">Form elements</h2>
 
   <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <p-calendar
+    dateFormat="dd-mm-yy"
+    [iconDisplay]="'input'"
+    [showIcon]="true"
+    [showButtonBar]="true"
+    inputId="datepicker-showbuttonbar"
+    >
+  </p-calendar>
+  </div>
 
   <div class="section-box">
     <h5 class="section-title --subtitle">With a p-footer</h5>
@@ -15,8 +25,8 @@
       inputId="datepicker-footer"
     >
       <p-footer>
-        <p-button (click)="clearDate()">Cancel</p-button>
-        <p-button (click)="cal.hideOverlay()">Done</p-button>
+        <p-button (click)="clearDate()" label="Cancel" [outlined]="true"></p-button>
+        <p-button (click)="cal.hideOverlay()" label="Done"></p-button>
       </p-footer>
     </p-calendar>
   </div>

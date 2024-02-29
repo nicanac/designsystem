@@ -337,19 +337,19 @@ $calendarTableMargin: .5rem 0;
 
 /// Margin of a calendar
 /// @group form
-$calendarPadding: .5rem;
+$calendarPadding: var(--spacing-xxl);
 
 /// Background of a calendar
 /// @group form
-$calendarBg:#ffffff;
+$calendarBg: var(--theme-bg-page-lvl-100);
 
 /// Background of an inlime calendar
 /// @group form
-$calendarInlineBg:$calendarBg;
+$calendarInlineBg: var(--theme-bg-page-lvl-100);
 
 /// Text color of a calendar
 /// @group form
-$calendarTextColor: $textColor;
+$calendarTextColor: var(--theme-text);
 
 /// Border of an inline calendar
 /// @group form
@@ -361,31 +361,31 @@ $calendarOverlayBorder: $inputOverlayBorder;
 
 /// Padding of a calendar header
 /// @group form
-$calendarHeaderPadding: .5rem;
+$calendarHeaderPadding: 0;
 
 /// Background of a calendar header
 /// @group form
-$calendarHeaderBg: #ffffff;
+$calendarHeaderBg: transparent;
 
 /// Background of an inline calendar header
 /// @group form
-$calendarInlineHeaderBg:$calendarBg;
+$calendarInlineHeaderBg: transparent;
 
 /// Border of a calendar header
 /// @group form
-$calendarHeaderBorder: 1px solid #dee2e6;
+$calendarHeaderBorder: none;
 
 /// Text color of a calendar header
 /// @group form
-$calendarHeaderTextColor: $textColor;
+$calendarHeaderTextColor: var(--theme-text);
 
 /// Font weight of a calendar header
 /// @group form
-$calendarHeaderFontWeight: 600;
+$calendarHeaderFontWeight: 400;
 
 /// Padding of a calendar weekday cell
 /// @group form
-$calendarHeaderCellPadding: .5rem;
+$calendarHeaderCellPadding: var(--spacing-m) 0;
 
 /// Text color of current month and year text in hover state
 /// @group form
@@ -393,19 +393,19 @@ $calendarMonthYearHeaderHoverTextColor: var(--theme-primary) !default;
 
 /// Padding of a calendar date cell
 /// @group form
-$calendarCellDatePadding: .5rem;
+$calendarCellDatePadding: .3rem;
 
 /// Width of a calendar date cell
 /// @group form
-$calendarCellDateWidth: 2.5rem;
+$calendarCellDateWidth: 3.8rem;
 
 /// Height of a calendar date cell
 /// @group form
-$calendarCellDateHeight: 2.5rem;
+$calendarCellDateHeight: 3.8rem;
 
 /// Border radius of a calendar date cell
 /// @group form
-$calendarCellDateBorderRadius: 50%;
+$calendarCellDateBorderRadius: var(--radius-m);
 
 /// Border of a calendar date cell
 /// @group form
@@ -413,23 +413,23 @@ $calendarCellDateBorder:1px solid transparent;
 
 /// Background of a calendar date cell in hover state
 /// @group form
-$calendarCellDateHoverBg: #e9ecef;
+$calendarCellDateHoverBg: var(--theme-button-secondary-surface-hover);
 
 /// Background of a calendar date cell indicating today
 /// @group form
-$calendarCellDateTodayBg: #ced4da;
+$calendarCellDateTodayBg: transparent;
 
 /// Border color of a calendar date cell indicating today
 /// @group form
-$calendarCellDateTodayBorderColor: transparent;
+$calendarCellDateTodayBorderColor: var(--theme-text);
 
 /// Text color of a calendar date cell indicating today
 /// @group form
-$calendarCellDateTodayTextColor: $textColor;
+$calendarCellDateTodayTextColor: var(--theme-text);
 
 /// Padding of the calendar button bar
 /// @group form
-$calendarButtonBarPadding: 1rem 0;
+$calendarButtonBarPadding: 0 0;
 
 /// Padding of a time picker container of a calendar
 /// @group form

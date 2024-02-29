@@ -1,0 +1,98 @@
+p-calendar {
+    width: 100%;
+
+    .p-datepicker {
+        width: auto;
+        min-width: auto;
+        border-radius: var(--radius-l);
+        border: solid 1px var(--theme-border-divider);
+
+
+        &:not(.p-datepicker-inline) {
+            box-shadow: var(--shadow-l);
+            width: 36rem;
+        }
+
+        .p-datepicker-header {
+            margin-bottom: var(--spacing-xxl);
+            
+            .p-datepicker-next,
+            .p-datepicker-prev {
+                @extend .p-button;
+                @extend .p-button-icon-only;
+                @extend .p-button-text;
+                height: 3rem;
+                width: 3rem;
+            }
+        }
+
+        .p-datepicker-title {
+            button {
+                border: solid 1px var(--theme-borders);
+                padding: var(--spacing-m);
+
+                &::after {
+                    content:'\f0d7';
+                    font-family: 'Font Awesome 6 Pro';
+                    margin-left: var(--spacing-m);
+                    font-weight: normal;
+                }
+
+                &:hover {
+                    color: var(--theme-text);
+                    background-color: var(--theme-bg-items-hover);
+                }
+
+                &:not(:last-child) {
+                    margin-right: var(--spacing-s);
+                }
+            }
+        }
+
+        table.p-datepicker-calendar {
+            @include text-small;
+            margin: 0;
+
+            td > span {
+                &.p-highlight {
+                    background-color: var(--theme-primary);
+                }
+            }
+
+            td.p-datepicker-other-month > span {
+                &.p-disabled {
+                    opacity: 1;
+                    color: var(--theme-text-disabled);
+                }
+            }
+
+            tbody tr:first-child {
+                td.p-datepicker-other-month > span.p-disabled {
+                    text-decoration: line-through;
+                }
+            }
+
+          
+        }
+
+        .p-datepicker-buttonbar {
+            border-top: 0;
+        }
+    }
+
+    p-footer {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        gap: var(--spacing-m);
+        margin-top: var(--spacing-xxl);
+
+        & > * {
+            flex-basis: 50%;
+        }
+
+        .p-button {
+            width: 100%;
+        }
+    }
+}
