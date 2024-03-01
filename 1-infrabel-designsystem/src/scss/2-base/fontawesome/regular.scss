@@ -16,9 +16,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: $fa-font-display;
-  src:
-    url("../../../assets/fonts/fa-regular-400.woff2") format("woff2"),
-    url("../../../assets/fonts/fa-regular-400.ttf") format("truetype");
+  src: url("../../../assets/fonts/fa-regular-400.woff2") format("woff2");
 }
 .far,
 .#{$fa-css-prefix}-regular {
