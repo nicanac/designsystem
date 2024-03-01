@@ -1,0 +1,22 @@
+<p-dropdown
+  [options]="langs"
+  [(ngModel)]="selectedLang"
+  (onChange)="changeLang($event)"
+  class="dropdown--language"
+>
+  <ng-template
+    pTemplate="selectedItem"
+    let-selected
+    ><span [attr.data-acronym]="selected.label">{{
+      selected.value
+    }}</span></ng-template
+  >
+  <ng-template
+    pTemplate="item"
+    let-option
+  >
+    @if(option !== selectedLang){
+    <span [attr.data-acronym]="option.label">{{ option.value }}</span>
+    }
+  </ng-template>
+</p-dropdown>

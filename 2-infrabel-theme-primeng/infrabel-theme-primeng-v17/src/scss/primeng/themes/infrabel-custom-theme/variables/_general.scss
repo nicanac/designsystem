@@ -12,7 +12,7 @@ $fontWeight: normal;
 
 /// Primary text color
 /// @group general
-$textColor: #495057;
+$textColor: var(--theme-text);
 
 /// Secondary text color
 /// @group general
@@ -24,7 +24,7 @@ $highlightBg: $primaryColor;
 
 /// Text color of a highlighted item
 /// @group general
-$highlightTextColor: var(--theme-text);
+$highlightTextColor: var(--theme-button-primary-text);
 
 /// Background of a highlighted item in focus state
 /// @group general
@@ -32,7 +32,7 @@ $highlightFocusBg: rgba(var(--theme-primary), 0.24) !default;
 
 /// Radius of the corners
 /// @group general
-$borderRadius: 3px;
+$borderRadius: 4px;
 
 /// Duration of the property transitions
 /// @group general
@@ -56,7 +56,7 @@ $listItemTransition: background-color $transitionDuration,
 
 /// Size of the Icons
 /// @group general
-$primeIconFontSize: 1rem;
+$primeIconFontSize: 1.4rem;
 
 /// Separator border
 /// @group general

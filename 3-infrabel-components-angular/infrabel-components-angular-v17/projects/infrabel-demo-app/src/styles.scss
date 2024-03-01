@@ -1,3 +1,85 @@
 /* This SCSS is only used in the demo app. All changes should be made in infrabel-components-angular/scss */
 // @import "../../../../../1-infrabel-designsystem/src/styles.scss";
 @import "../../../../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/infrabel-common.scss"; // @import "../../infrabel-components-angular/scss/index";
+
+:root {
+  --side-navigation-width: 32rem;
+}
+
+.page-content {
+  @media (min-width: 768px) {
+    margin-left: var(--side-navigation-width);
+  }
+}
+
+.main {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  /* margin-top: 50px;*/
+  padding-bottom: 100px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1rem;
+
+  .section-title {
+    grid-column: 1 / -1;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+
+    &.--subtitle {
+      font-size: 1.3em;
+    }
+
+    & + .section-title {
+      margin-top: 0;
+    }
+  }
+
+  demo-page-title + .section-title {
+    margin-top: 0;
+  }
+}
+
+.section-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 200px;
+  height: 100%;
+  border-radius: var(--radius-l);
+  background-color: var(--theme-bg-page-lvl-100);
+  border: solid var(--theme-border-divider) 1px;
+
+  &.--large {
+    grid-column: 1 / -1;
+    min-height: 300px;
+  }
+
+  &.--row {
+    flex-direction: row;
+  }
+}
+
+.theme-switcher {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+
+  background-color: var(--theme-bg-page-lvl-100);
+  font-size: 2rem;
+}

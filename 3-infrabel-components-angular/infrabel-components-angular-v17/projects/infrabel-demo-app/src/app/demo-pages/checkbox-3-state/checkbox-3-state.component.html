@@ -1,0 +1,60 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p-triStateCheckbox
+        [(ngModel)]="firstListPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Apple"
+      ></p-triStateCheckbox>
+      <p-triStateCheckbox
+        [(ngModel)]="secondListPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Banana"
+      ></p-triStateCheckbox>
+      <p-triStateCheckbox
+        [(ngModel)]="thirdListPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Cherry"
+      ></p-triStateCheckbox>
+    </div>
+  </div>
+  <div class="section-box">
+    <p-triStateCheckbox
+      [(ngModel)]="firstPartiallyCheckboxChecked"
+      checkboxTrueIcon="far fa-check"
+      checkboxFalseIcon="far fa-sharp fa-hyphen"
+    ></p-triStateCheckbox>
+  </div>
+  <div class="section-box">
+    <div class="p-checkbox-list">
+      <p-triStateCheckbox
+        [(ngModel)]="thirdPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled partially checked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+      <p-triStateCheckbox
+        [(ngModel)]="fourthPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled checked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+      <p-triStateCheckbox
+        [(ngModel)]="fifthPartiallyCheckboxChecked"
+        checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen"
+        label="Disabled unchecked"
+        [disabled]="true"
+      ></p-triStateCheckbox>
+    </div>
+  </div>
+</section>
+

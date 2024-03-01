@@ -37,7 +37,8 @@
           "builder": "@angular-builders/jest:run",
           "options": {
             "tsConfig": "tsconfig.spec.json",
-            "polyfills": ["zone.js", "zone.js/testing"]
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "configPath": "jest.config.ts"
           }
         },
 
@@ -53,12 +54,25 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss"
+          "style": "scss",
+          "skipTests": true
+        },
+        "@schematics/angular:class": {
+          "skipTests": true
+        },
+        "@schematics/angular:directive": {
+          "skipTests": true
+        },
+        "@schematics/angular:pipe": {
+          "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "skipTests": true
         }
       },
       "root": "projects/infrabel-demo-app",
       "sourceRoot": "projects/infrabel-demo-app/src",
-      "prefix": "inf",
+      "prefix": "",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",
@@ -133,14 +147,13 @@
         },
         "test": {
           "builder": "@angular-builders/jest:run",
-
           "options": {
             "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": ["scss"],
             "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/styles.scss"],
-
+            "styles": ["projects/infrabel-demo-app/src/styles.scss"],
+            "configPath": "jest.config.ts",
             "scripts": []
           }
         }
