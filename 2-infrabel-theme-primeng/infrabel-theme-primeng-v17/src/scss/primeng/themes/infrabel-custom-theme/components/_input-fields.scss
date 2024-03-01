@@ -31,10 +31,15 @@
         border-color: var(--theme-disabled-text);
         background-color: var(--theme-input-disabled-surface);
         color: var(--theme-disabled-text);
-
+        pointer-events: none;
+        
         &::placeholder {
             color: var(--theme-input-disabled-placeholder);
             opacity: 1;
+        }
+
+        & + .far {
+            pointer-events: none;
         }
     }
 }

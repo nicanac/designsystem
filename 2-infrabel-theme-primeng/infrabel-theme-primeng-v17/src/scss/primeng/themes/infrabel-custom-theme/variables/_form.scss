@@ -405,7 +405,7 @@ $calendarCellDateHeight: 3.8rem;
 
 /// Border radius of a calendar date cell
 /// @group form
-$calendarCellDateBorderRadius: var(--radius-m);
+$calendarCellDateBorderRadius: 0;
 
 /// Border of a calendar date cell
 /// @group form
@@ -421,7 +421,7 @@ $calendarCellDateTodayBg: transparent;
 
 /// Border color of a calendar date cell indicating today
 /// @group form
-$calendarCellDateTodayBorderColor: var(--theme-text);
+$calendarCellDateTodayBorderColor: transparent;
 
 /// Text color of a calendar date cell indicating today
 /// @group form
