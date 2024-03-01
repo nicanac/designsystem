@@ -33,54 +33,24 @@ export class DatePickerComponent implements AfterViewInit {
     this.rangecal2.hideOnDateTimeSelect = false;
   }
 
-  clearCal1Date(): void {
-    this.cal1.clear();
-    this.cal1.hideOverlay();
+  clear(calendar: Calendar): void {
+    calendar.clear();
+    calendar.hideOverlay();
   }
 
-  clearCal2Date(): void {
-    this.cal2.clear();
-    this.cal2.hideOverlay();
+  doneRange(calendar: Calendar): void {
+    calendar.inline = false;
+    calendar.hideOverlay();
   }
 
-  clearMultiCal1Dates(): void {
-    this.multical1.clear();
-    this.multical1.hideOverlay();
+  clearRange(calendar: Calendar): void {
+    calendar.inline = false;
+    calendar.clear();
+    calendar.hideOverlay();
   }
 
-  clearMultiCal2Dates(): void {
-    this.multical2.clear();
-    this.multical2.hideOverlay();
-  }
-
-  doneRangeCal1Dates() {
-    this.rangecal1.inline = false;
-    this.rangecal1.hideOverlay();
-  }
-
-  clearRangeCal1Dates() {
-    this.rangecal1.inline = false;
-    this.rangecal1.clear();
-    this.rangecal1.hideOverlay();
-  }
-
-  onRangeCal1Select() {
-    this.rangecal1.inline = true;
-  }
-
-  doneRangeCal2Dates() {
-    this.rangecal2.inline = false;
-    this.rangecal2.hideOverlay();
-  }
-
-  clearRangeCal2Dates() {
-    this.rangecal2.inline = false;
-    this.rangecal2.clear();
-    this.rangecal2.hideOverlay();
-  }
-
-  onRangeCal2Select() {
-    this.rangecal2.inline = true;
+  onRangeSelect(calendar: Calendar): void {
+    calendar.inline = true;
   }
 }
 
