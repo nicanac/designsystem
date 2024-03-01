@@ -2,6 +2,7 @@
   "compileOnSave": false,
   "preserveWhitespaces": false,
   "compilerOptions": {
+    "baseUrl": "./projects/infrabel-demo-app/",
     "outDir": "./dist/out-tsc",
     "types": ["jest"],
     "forceConsistentCasingInFileNames": true,

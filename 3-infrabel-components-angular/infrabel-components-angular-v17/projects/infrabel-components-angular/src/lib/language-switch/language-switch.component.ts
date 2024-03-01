@@ -1,7 +1,25 @@
-import { CommonModule } from '@angular/common';
-import { DropdownModule } from 'primeng/dropdown';
-import { Component, Input, OnInit } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import { HttpBackend } from '@angular/common/http';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  Input,
+  OnInit,
+  Output,
+  Renderer2,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Meta, Title } from '@angular/platform-browser';
+import {
+  TranslateLoader,
+  TranslateService,
+  TranslateStore,
+} from '@ngx-translate/core';
+import { MultiTranslateHttpLoader } from 'ngx-translate-multi-http-loader';
+import { PrimeNGConfig } from 'primeng/api';
+import { DropdownModule } from 'primeng/dropdown';
+import { InfUtils } from './../inf-utils';
 
 export interface LanguageOption {
   label: string;
@@ -32,21 +50,28 @@ export const defaultConfig: AppLanguages = {
   selector: 'inf-language-switch',
   standalone: true,
   imports: [DropdownModule, CommonModule, FormsModule],
+  providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
 })
 export class LanguageSwitchComponent implements OnInit {
-  // @Output() change
+  @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
   @Input() selectedLang: string;
 
   private _langs: Array<LanguageOption>;
-
+  private destroy$ = InfUtils.destroy();
+  constructor(
+    private translate: TranslateService,
+    private titleService: Title,
+    private meta: Meta,
+    private primengConfig: PrimeNGConfig,
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: any,
+  ) {}
   get langs() {
     return this._langs;
   }
 
-  // constructor() {
-  // }
   @Input() set langs(val: Array<LanguageOption>) {
     this._langs = val.sort((a, b) =>
       a.label < b.label ? -1 : a.label > b.label ? 1 : 0,
@@ -54,10 +79,29 @@ export class LanguageSwitchComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (!this.selectedLang) this.selectedLang = 'fr';
+    if (!this.selectedLang) this.selectedLang = Language.FR;
     if (!this._langs) this.langs = defaultConfig.languages;
+
+    this.translate.addLangs(this.langs.map((x) => x.value));
+
+    this.translate
+      .stream('primeng')
+      .pipe(this.destroy$())
+      .subscribe((x) => {
+        this.primengConfig.setTranslation(x);
+      });
   }
-  changeLang(e: any) {
-    console.log(e);
+  changeLang(e?: any) {
+    this.translate.use(this.selectedLang);
+    this.translate.setDefaultLang(this.selectedLang);
+    this.onChangeLanguage.emit(this.selectedLang);
+    this.setHTMLAttribute();
+  }
+  private setHTMLAttribute() {
+    this.renderer.setAttribute(
+      this.document.querySelector('html'),
+      'lang',
+      this.selectedLang,
+    );
   }
 }

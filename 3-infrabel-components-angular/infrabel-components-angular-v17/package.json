@@ -14,10 +14,11 @@
     "test:lib": "ng test infrabel-components-angular",
     "test:lib:coverage": "ng test infrabel-components-angular --coverage",
     "test:app": "ng test infrabel-demo-app",
-    "buildForDev": "npm run build:webpack && ng build infrabel-components-angular --watch",
-    "buildPackage": "npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
+    "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
+    "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-concat/files"
   },
   "private": false,
   "peerDependencies": {
@@ -36,6 +37,10 @@
     "@angular/platform-browser-dynamic": "^17.1.0",
     "@angular/router": "^17.1.0",
     "@babel/helpers": "^7.24.0",
+    "@ngx-translate/core": "^15.0.0",
+    "@ngx-translate/http-loader": "^8.0.0",
+    "ngx-i18n-combine": "^1.2.0",
+    "ngx-translate-multi-http-loader": "^17.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
