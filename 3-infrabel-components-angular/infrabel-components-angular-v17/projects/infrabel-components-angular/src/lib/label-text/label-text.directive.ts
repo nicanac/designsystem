@@ -17,6 +17,7 @@ export class LabelTextDirective implements AfterViewInit {
   el: any;
   private wrapper: HTMLDivElement;
   private label: HTMLLabelElement;
+  private _inputId: string;
 
   constructor(
     private renderer: Renderer2,
@@ -26,9 +27,20 @@ export class LabelTextDirective implements AfterViewInit {
     this.el = this.elementRef.nativeElement;
   }
 
+  @Input({ required: true }) set inputId(val: string) {
+    if (this.el.tagName === 'INPUT' || this.el.tagName === 'TEXTAREA') {
+      this.renderer.setAttribute(this.el, 'id', val);
+    }
+    this._inputId = val;
+    if (this.label)
+      this.renderer.setAttribute(this.label, 'for', this._inputId);
+  }
+
   @Input() set infLabelText(val: string) {
     this.label = <HTMLLabelElement>this.doc.createElement('label');
     this.label.innerText = val;
+    if (this._inputId)
+      this.renderer.setAttribute(this.label, 'for', this._inputId);
   }
 
   @Input({ transform: booleanAttribute }) set infHasLabelLeft(_: any) {
@@ -39,14 +51,7 @@ export class LabelTextDirective implements AfterViewInit {
     this.createWrapper(true);
   }
 
-  @Input({ required: true }) set inputId(val: string) {
-    if (this.el.tagName === 'INPUT' || this.el.tagName === 'TEXTAREA') {
-      this.renderer.setAttribute(this.el, 'id', val);
-    }
-  }
-
   ngAfterViewInit() {
-    this.label.htmlFor = this.inputId;
     this.el.parentNode.insertBefore(this.label, this.el);
   }
 

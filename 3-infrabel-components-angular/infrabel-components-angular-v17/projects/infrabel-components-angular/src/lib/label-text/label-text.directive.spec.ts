@@ -1,15 +1,13 @@
-import { Component, DebugElement, ViewChild } from '@angular/core';
+import { Component, Renderer2 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { InputSwitch, InputSwitchModule } from 'primeng/inputswitch';
+import { InputSwitchModule } from 'primeng/inputswitch';
 import { LabelTextDirective } from './label-text.directive';
-import { By } from '@angular/platform-browser';
 
 @Component({
   template: `
     <div>
       <p-inputSwitch
-        #container
-        inputId="input4"
+        inputId="inputId"
         [infLabelText]="'This is a right label'"
         infHasLabelRight
       ></p-inputSwitch>
@@ -18,34 +16,27 @@ import { By } from '@angular/platform-browser';
   standalone: true,
   imports: [InputSwitchModule, LabelTextDirective],
 })
-class TestComponent {
-  @ViewChild('container', { static: true }) container: InputSwitch;
-}
+class TestComponent {}
 
 describe('LabelTextDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
-  let inputSwitch: DebugElement;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [LabelTextDirective, TestComponent],
+      providers: [Renderer2],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestComponent);
-    component = fixture.componentInstance;
-    inputSwitch = fixture.debugElement.query(By.css('p-inputSwitch'));
-
     fixture.detectChanges();
   });
 
-  it('TO FIX', () => {
-    // should have a label + a wrapper
-    console.log('ok');
+  const fqs = (selector: string) =>
+    fixture.nativeElement.querySelector(selector);
 
-    expect(
-      component.container.input.nativeElement.parentElement.parentElement
-        .parentElement,
-    ).toBeTruthy();
+  it('should have a label + a wrapper, and a class "reverse"', () => {
+    expect(fqs('.p-inputswitch-wrapper.--reverse')).toBeTruthy();
+    expect(fqs('label').innerText).toBe('This is a right label');
+    expect(fqs('label[for="inputId"]')).toBeTruthy();
   });
 });
