@@ -1,0 +1,9 @@
+form {
+    label  {
+        @include text-small;
+    }
+}
+
+label  {
+    @include text-small;
+}

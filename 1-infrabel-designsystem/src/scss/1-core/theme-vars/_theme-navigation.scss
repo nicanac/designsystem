@@ -1,0 +1,20 @@
+// Navigation Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'menu-item-active-text': (
+        'light': var(--color-blue),
+        'dark': var(--color-blue-dark),
+    ),
+    'menu-item-active-surface': (
+        'light': var(--color-blue-200),
+        'dark': var(--color-cyan),
+    ),
+    'menu-item-hover-surface': (
+        'light': var(--color-blue-100),
+        'dark': #1D677F,
+    ),
+  ),
+  $theme-colors
+);
+

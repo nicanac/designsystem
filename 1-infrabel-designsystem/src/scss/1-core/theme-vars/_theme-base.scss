@@ -52,8 +52,8 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-700),
         ),
         'bg-items-hover': (
-        'light': var(--color-bluish-100),
-        'dark': var(--color-bluish-800),
+        'light': var(--color-bluish-200),
+        'dark': var(--color-grey-700)
         ),
         'borders': (
         'light': var(--color-grey-300),
@@ -64,8 +64,16 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-600),
         ),
         'focus-outline': (
-          'light': var(--color-blue-dark),
-          'dark': var(--color-grey-100),       
+        'light': var(--color-blue-dark),
+        'dark': var(--color-grey-100),       
+        ),
+        'disabled-surface': (
+        'light': var(--color-grey-200),
+        'dark': var(--color-disabled),
+        ),
+        'disabled-text': (
+        'light': var(--color-disabled-light),
+        'dark': var(--color-disabled-light),
         ),
         'functional-success': (
         'light': var(--color-green),
@@ -80,12 +88,12 @@ $theme-colors: map-extend(
         'dark': var(--color-red-light),
         ),
         'shadow-close': (
-          'light': rgba(0,0,0,.2),
-          'dark': rgba(0, 0, 0, .6),
+        'light': rgba(0,0,0,.2),
+        'dark': rgba(0, 0, 0, .6),
         ),
         'shadow-far': (
-          'light': rgba(74, 74, 87, 0.14),
-          'dark': rgba(0, 0, 0, .6),
+        'light': rgba(74, 74, 87, 0.14),
+        'dark': rgba(0, 0, 0, .6),
         ),
         'binary-light': (
         'light': var(--color-white),

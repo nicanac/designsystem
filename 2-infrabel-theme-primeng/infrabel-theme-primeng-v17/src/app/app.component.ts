@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 // import { ChartModule } from 'primeng/chart';
-import { primeNGModules } from '../primeng-modules';
+import { primeNGModules } from '../../../../3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/primeng-modules';
 // import { EditorModule } from 'primeng/editor';
 
 @Component({
@@ -29,3 +29,4 @@ export class AppComponent {
     }
   }
 }
+
