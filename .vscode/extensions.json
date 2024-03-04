@@ -6,6 +6,7 @@
     "esbenp.prettier-vscode",
     "sibiraj-s.vscode-scss-formatter",
     "mrmlnc.vscode-scss",
-    "glenn2223.live-sass"
+    "glenn2223.live-sass",
+    "firsttris.vscode-jest-runner"
   ]
 }

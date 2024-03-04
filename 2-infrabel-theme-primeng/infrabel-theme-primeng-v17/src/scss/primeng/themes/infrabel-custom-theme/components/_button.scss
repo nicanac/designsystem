@@ -1,6 +1,7 @@
 .p-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
 
     @include text-button;
     border-radius: var(--radius-m);
@@ -38,6 +39,11 @@
             color: var(--theme-button-secondary-text-hover);
             border-color: transparent;
         }
+        
+        &.p-disabled {
+            background-color: transparent;
+            border-color: var(--theme-disabled-text);
+        }
     }
 
     &.p-button-text {
@@ -63,6 +69,11 @@
             border-color: transparent;
             outline-color: var(--theme-button-text-outline-focus);
         }
+
+        &.p-disabled {
+            background-color: transparent;
+            color: var(--theme-disabled-text);
+        }
     }
 
     &.p-button-icon-only {
@@ -72,8 +83,17 @@
         border-color: transparent;
         color: var(--theme-text-invert);
 
+        &.p-disabled {
+            color: var(--theme-disabled-text);
+            background-color: transparent;
+        }
+
         &.p-button-text {
             color: var(--theme-text);
+
+            &.p-disabled {
+                color: var(--theme-disabled-text);
+            }
         }
 
         &:active {
@@ -94,6 +114,31 @@
                 outline-color: var(--theme-text);
             }
         }
+
+        .--floating-action-button & {
+            width: 5.6rem;
+            height: 5.6rem;
+            font-size: 2rem;
+            box-shadow: var(--shadow-s);
+
+            &:focus-visible {
+                outline-offset: 0.2rem;
+                background-color: var(--theme-button-primary-surface-hover);
+                outline-color: var(--theme-text);
+            }
+
+            &.p-disabled {
+                background-color: var(--theme-button-floating-surface-disabled);
+                color: var(--theme-disabled-text);
+                box-shadow: none;
+            }
+        }
+    }
+
+    &.p-disabled {
+        background-color: var(--theme-disabled-surface);
+        color: var(--theme-disabled-text);
+        pointer-events: none;
     }
 }
 
@@ -145,5 +190,10 @@
         &::before {
             height: 1px;
         }
+    }
+
+    &.p-disabled {
+        background-color: transparent;
+        color: var(--theme-disabled-text);
     }
 }

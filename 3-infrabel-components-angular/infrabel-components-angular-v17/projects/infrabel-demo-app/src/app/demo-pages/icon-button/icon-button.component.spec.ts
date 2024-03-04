@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { DemoCalendarComponent } from './demo-calendar.component';
+import { IconButtonComponent } from './icon-button.component';
 
-describe('DemoCalendarComponent', () => {
-  let component: DemoCalendarComponent;
-  let fixture: ComponentFixture<DemoCalendarComponent>;
+describe('IconButtonComponent', () => {
+  let component: IconButtonComponent;
+  let fixture: ComponentFixture<IconButtonComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DemoCalendarComponent]
+      imports: [IconButtonComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(DemoCalendarComponent);
+    fixture = TestBed.createComponent(IconButtonComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

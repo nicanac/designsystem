@@ -59,7 +59,7 @@
       },
       "root": "projects/infrabel-demo-app",
       "sourceRoot": "projects/infrabel-demo-app/src",
-      "prefix": "inf",
+      "prefix": "demo",
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:application",

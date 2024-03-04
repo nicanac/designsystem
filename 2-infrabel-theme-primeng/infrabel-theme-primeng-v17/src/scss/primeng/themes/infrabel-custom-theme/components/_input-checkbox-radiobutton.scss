@@ -109,6 +109,10 @@ p-tristatecheckbox {
     label {
         margin-left: var(--spacing-s);
         @include text-small;
+
+        &.p-disabled {
+            color: var(--theme-disabled-text);
+        }
     }
 }
 

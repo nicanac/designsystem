@@ -9,6 +9,12 @@
   },
   "overrides": [
     {
+      "files": ["*.spec.ts"],
+      "env": {
+        "jest": true
+      }
+    },
+    {
       "files": ["*.ts"],
       "parserOptions": {
         "parserOptions": {
