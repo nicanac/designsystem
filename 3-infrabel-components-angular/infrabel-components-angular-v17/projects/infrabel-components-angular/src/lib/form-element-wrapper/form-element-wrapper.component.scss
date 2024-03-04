@@ -1,0 +1,34 @@
+.wrapper-description{
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+}
+.wrapper-description:not(:first-child){
+    padding-top: 8px;
+}
+
+.wrapper-label-optional{
+    font-style: italic;
+}
+
+.description-right{
+    justify-content: end;
+}
+
+.wrapper-input{
+    padding: 8px 0;
+}
+
+:host ::ng-deep .wrapper-description > p{
+    margin: 0;
+}
+
+.success-icon{
+    color: green;
+    margin-right: 0.5rem;
+}
+
+.error-icon{
+    color: red;
+    margin-right: 0.5rem;
+}

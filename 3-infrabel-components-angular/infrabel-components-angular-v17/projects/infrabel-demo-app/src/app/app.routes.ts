@@ -12,6 +12,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { WrapperTestPageComponent } from './demo-pages/wrapper-test-page/wrapper-test-page.component';
 
 export const componentRoutes: Routes = [
   { path: 'button', component: ButtonComponent, title: 'Buttons' },
@@ -52,6 +53,7 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+  { path: 'wrapper-test', component: WrapperTestPageComponent, title: 'Wrapper test page' },
 ];
 
 export const routes: Routes = [...componentRoutes, ...formRoutes];

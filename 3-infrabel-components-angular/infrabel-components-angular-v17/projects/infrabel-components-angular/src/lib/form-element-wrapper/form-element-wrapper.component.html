@@ -1,0 +1,51 @@
+<div class="wrapper">
+    @if (labelText) {
+        <label [for]="labelFor">{{labelText}}
+        @if (!required) {
+            <span class="wrapper-label-optional">(Optional)</span>
+        }
+        </label>
+    }
+
+    @if (tooltipText) {
+        <button class="tooltip-icon" pButton [pTooltip]="tooltipContent" tooltipPosition="right" label="?"></button>
+            
+        <ng-template #tooltipContent>
+            <div class="flex align-items-center">
+                <img src="https://primefaces.org/cdn/primeng/images/primeng.svg" height="20" class="mr-2" />
+                <span> {{tooltipText}} </span>
+            </div>
+        </ng-template>
+    }
+
+    <div class="wrapper-input">
+        <ng-content></ng-content>
+    </div>
+    @if (ariaDescribedby) {
+        <small [id]="ariaDescribedby">
+            @if (descriptionRightContent) {
+                @for (item of descriptionRightContent; track $index) {
+                    <span class="wrapper-description description-right"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                }
+            }
+
+            @if (descriptionContent) {
+                @for (item of descriptionContent; track $index) {
+                    <span class="wrapper-description"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                }
+            }
+
+            @if (successContent) {
+                @for (item of successContent; track $index) {
+                    <span class="wrapper-description"><i class="fa-solid fa-circle-check success-icon"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                }
+            }
+
+            @if (errorContent) {
+                @for (item of errorContent; track $index) {
+                    <span class="wrapper-description"><i class="fa-solid fa-circle-exclamation error-icon"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                }
+            }
+        </small>
+    }
+</div>

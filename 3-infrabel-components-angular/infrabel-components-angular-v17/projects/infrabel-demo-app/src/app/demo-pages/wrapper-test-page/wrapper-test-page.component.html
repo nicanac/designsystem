@@ -1,0 +1,89 @@
+<section class="section">
+    <h2 class="section-title">Wrapper</h2>
+
+    <!-- Time Picker -->
+    <demo-page-title subtitle></demo-page-title>
+    <div class="section-box">
+        <inf-form-element-wrapper [required]="false" tooltipText="sqdqsd" labelText="Label text" labelFor="Label1-input" ariaDescribedby="description-text">
+            <input
+                id="Label1-input"
+                type="text"
+                pInputText
+                placeholder="Placeholder"
+                aria-describedby="description-text"
+            />
+            
+            <ng-template descriptionContent>
+                <p>This is a field description</p>
+            </ng-template>
+        </inf-form-element-wrapper>
+    </div>
+    <div class="section-box">
+        <inf-form-element-wrapper labelText="Label text success" labelFor="success-input" ariaDescribedby="success-text">
+            <input
+                id="success-input"
+                type="text"
+                pInputText
+                placeholder="Placeholder"
+                aria-describedby="success-text"
+                [(ngModel)]="successValue"
+            />
+            @if (successValue){
+                <ng-template successContent>
+                    <p>This is a success description</p>
+                </ng-template>
+            }
+
+        </inf-form-element-wrapper>
+    </div>
+    <div class="section-box">
+        <inf-form-element-wrapper labelText="Label text error" labelFor="error-input" ariaDescribedby="error-text">
+            <input
+                id="error-input"
+                type="text"
+                pInputText
+                placeholder="Placeholder"
+                aria-describedby="error-text"
+                [(ngModel)]="errorValue"
+            />
+            @if (errorValue){
+                <ng-template errorContent>
+                    <p>This is an error description</p>
+                </ng-template>
+            }
+        </inf-form-element-wrapper>
+    </div>
+    <div class="section-box">
+        <inf-form-element-wrapper labelText="Label text description and error" labelFor="error-description-input" ariaDescribedby="error-description-text">
+            <input
+                id="error-description-input"
+                type="text"
+                pInputText
+                placeholder="Placeholder"
+                aria-describedby="error-description-text"
+                [(ngModel)]="errorDescriptionValue"
+            />
+            <ng-template descriptionContent>
+                <p>This is a field description</p>
+            </ng-template>
+            @if (errorDescriptionValue){
+                <ng-template errorContent>
+                    <p>This is an error description</p>
+                </ng-template>
+            }
+        </inf-form-element-wrapper>
+    </div>
+    <div class="section-box">
+        <inf-form-element-wrapper labelText="Label text area" labelFor="text-area" ariaDescribedby="text-area description">
+            <textarea 
+                id="text-area"
+                pInputTextarea 
+                placeholder="Placeholder"
+                aria-describedby="error-description-text"
+            ></textarea>
+            <ng-template descriptionRightContent>
+                <p>0/100</p>
+            </ng-template>
+        </inf-form-element-wrapper>
+    </div>
+</section>
