@@ -27,6 +27,10 @@
     align-items: center;
     justify-content: flex-start;
 
+    &.--right {
+        justify-content: flex-end;
+    }
+
     i {
         @include make-circle-icon;
         margin-right: var(--spacing-xs); 

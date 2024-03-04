@@ -1,34 +1,38 @@
-.wrapper-description{
-    display: flex;
-    flex-direction: row;
-    align-items: start;
-}
-.wrapper-description:not(:first-child){
-    padding-top: 8px;
+:host {
+    width: 100%;
 }
 
-.wrapper-label-optional{
-    font-style: italic;
-}
+// .wrapper-description{
+//     display: flex;
+//     flex-direction: row;
+//     align-items: start;
+// }
+// .wrapper-description:not(:first-child){
+//     padding-top: 8px;
+// }
 
-.description-right{
-    justify-content: end;
-}
+// .wrapper-label-optional{
+//     font-style: italic;
+// }
 
-.wrapper-input{
-    padding: 8px 0;
-}
+// .description-right{
+//     justify-content: end;
+// }
 
-:host ::ng-deep .wrapper-description > p{
-    margin: 0;
-}
+// .wrapper-input{
+//     padding: 8px 0;
+// }
 
-.success-icon{
-    color: green;
-    margin-right: 0.5rem;
-}
+// :host ::ng-deep .wrapper-description > p{
+//     margin: 0;
+// }
 
-.error-icon{
-    color: red;
-    margin-right: 0.5rem;
-}
+// .success-icon{
+//     color: green;
+//     margin-right: 0.5rem;
+// }
+
+// .error-icon{
+//     color: red;
+//     margin-right: 0.5rem;
+// }

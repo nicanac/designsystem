@@ -45,8 +45,9 @@
 }
 
 .p-inputtextarea {
-    resize: none;
+    display: block;
     height: var(--spacing-section-xxl);
+    resize: none;
 }
 
 .p-input-icon-left,

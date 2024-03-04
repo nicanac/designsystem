@@ -1,0 +1,11 @@
+@mixin make-circle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    color: var(--color-white);
+    background-color: var(--theme-primary);
+    font-size: 1rem;
+}

@@ -1,4 +1,4 @@
-<div class="wrapper">
+<div class="input-wrapper">
     @if (labelText) {
         <label [for]="labelFor">{{labelText}}
         @if (!required) {
@@ -18,34 +18,34 @@
         </ng-template>
     }
 
-    <div class="wrapper-input">
+    <!-- <div class="wrapper-input"> -->
         <ng-content></ng-content>
-    </div>
+    <!-- </div> -->
     @if (ariaDescribedby) {
-        <small [id]="ariaDescribedby">
+        <div [id]="ariaDescribedby">
             @if (descriptionRightContent) {
                 @for (item of descriptionRightContent; track $index) {
-                    <span class="wrapper-description description-right"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                    <small class="input-helper --right"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
                 }
             }
 
             @if (descriptionContent) {
                 @for (item of descriptionContent; track $index) {
-                    <span class="wrapper-description"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                    <small class="input-helper"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
                 }
             }
 
             @if (successContent) {
                 @for (item of successContent; track $index) {
-                    <span class="wrapper-description"><i class="fa-solid fa-circle-check success-icon"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                    <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
                 }
             }
 
             @if (errorContent) {
                 @for (item of errorContent; track $index) {
-                    <span class="wrapper-description"><i class="fa-solid fa-circle-exclamation error-icon"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></span>
+                    <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
                 }
             }
-        </small>
+        </div>
     }
 </div>
