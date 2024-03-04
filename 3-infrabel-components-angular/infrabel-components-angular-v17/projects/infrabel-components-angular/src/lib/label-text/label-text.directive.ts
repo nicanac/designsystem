@@ -6,6 +6,7 @@ import {
   Inject,
   Input,
   Renderer2,
+  booleanAttribute,
 } from '@angular/core';
 
 @Directive({
@@ -18,8 +19,8 @@ export class LabelTextDirective implements AfterViewInit {
   private label: HTMLLabelElement;
 
   constructor(
-    private elementRef: ElementRef<any>,
     private renderer: Renderer2,
+    public elementRef: ElementRef<any>,
     @Inject(DOCUMENT) private doc: any,
   ) {
     this.el = this.elementRef.nativeElement;
@@ -30,11 +31,11 @@ export class LabelTextDirective implements AfterViewInit {
     this.label.innerText = val;
   }
 
-  @Input() set infHasLabelLeft(_: any) {
+  @Input({ transform: booleanAttribute }) set infHasLabelLeft(_: any) {
     this.createWrapper();
   }
 
-  @Input() set infHasLabelRight(_: any) {
+  @Input({ transform: booleanAttribute }) set infHasLabelRight(_: any) {
     this.createWrapper(true);
   }
 
@@ -50,12 +51,7 @@ export class LabelTextDirective implements AfterViewInit {
   }
 
   private createWrapper(reverse: boolean = false) {
-    // To check: in design system, only these elements can have left/right alignment with their label
-    // TODO for Gaetan?: adapt classes ->DONE
-    // @Catherine: we don't need these for Radiobutton and checkbox. PrimeNG component does this automatically.
-    if (
-      this.el.tagName === 'P-INPUTSWITCH' 
-    ) {
+    if (this.el.tagName === 'P-INPUTSWITCH') {
       this.wrapper = <HTMLDivElement>this.doc.createElement('div');
       this.renderer.addClass(this.wrapper, 'p-inputswitch-wrapper');
       if (reverse) this.renderer.addClass(this.wrapper, '--reverse');
