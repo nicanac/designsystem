@@ -1,7 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { FormElementWrapperComponent, FormElementWrapperModule } from '../../../../../infrabel-components-angular/src/public-api';
-import { TimePickerComponent } from '../../time-picker/time-picker.component';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { FormsModule } from '@angular/forms';
@@ -13,7 +12,6 @@ import { FormsModule } from '@angular/forms';
     styleUrl: './wrapper-test-page.component.scss',
     imports: [
         DemoPageTitleComponent,
-        TimePickerComponent,
         InputTextModule,
         InputTextareaModule,
         FormElementWrapperModule,
