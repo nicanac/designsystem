@@ -1,0 +1,33 @@
+<div class="wrapper">
+    <label for="timepicker-24">Time</label>
+    <p-calendar
+      #childCtrl
+      [showTime]="true"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      [timeOnly]="true"
+      [hourFormat]="hourFormat"
+      inputId="timepicker-24"
+      [disabled]="disabled"
+      [touchUI]="touchUI"
+      [readonlyInput]="readonlyInput"
+      [attr.class]="invalid ? 'ng-invalid ng-dirty':''"
+      [showSeconds]="showSeconds"
+      [(ngModel)]="date"
+    >
+      <ng-template
+        pTemplate="inputicon"
+        let-clickCallBack="clickCallBack"
+      >
+      @if (disabled) {
+        <i class="far fa-timer pointer-events-none"></i>
+      } @else {
+        <i
+          class="far fa-timer pointer-events-none"
+          (click)="clickCallBack($event)"
+        ></i>
+      }
+      </ng-template>
+    </p-calendar>
+</div>
+<p>{{date}}</p>

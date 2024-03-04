@@ -8,4 +8,4 @@ export * from './input-switch-labeled/input-switch-labeled.component';
 export * from './input-text/input-text.component';
 export * from './radio-button/radio-button.component';
 export * from './text-area/text-area.component';
-export * from './time-picker/time-picker.component';
+export * from './time-picker/time-picker-page.component';

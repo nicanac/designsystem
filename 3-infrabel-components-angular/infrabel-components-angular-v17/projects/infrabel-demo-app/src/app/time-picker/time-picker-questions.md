@@ -1,0 +1,3 @@
+# Time picker questions
+- Does it need to be possible to add subtext: error, success message, ...
+- 
