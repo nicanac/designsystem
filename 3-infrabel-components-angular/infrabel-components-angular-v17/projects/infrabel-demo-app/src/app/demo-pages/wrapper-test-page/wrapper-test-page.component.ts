@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FormElementWrapperComponent, FormElementWrapperModule } from '../../../../../infrabel-components-angular/src/public-api';
+import { FormElementWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,6 @@ import { FormsModule } from '@angular/forms';
         DemoPageTitleComponent,
         InputTextModule,
         InputTextareaModule,
-        FormElementWrapperModule,
         FormElementWrapperComponent,
         FormsModule
     ]

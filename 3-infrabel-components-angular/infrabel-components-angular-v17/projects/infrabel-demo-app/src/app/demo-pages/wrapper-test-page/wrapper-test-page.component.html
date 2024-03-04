@@ -13,7 +13,7 @@
                 aria-describedby="description-text"
             />
             
-            <ng-template descriptionContent>
+            <ng-template #descriptionContent>
                 <p>This is a field description</p>
             </ng-template>
         </inf-form-element-wrapper>
@@ -29,7 +29,7 @@
                 [(ngModel)]="successValue"
             />
             @if (successValue){
-                <ng-template successContent>
+                <ng-template #successContent>
                     <p>This is a success description</p>
                 </ng-template>
             }
@@ -47,7 +47,7 @@
                 [(ngModel)]="errorValue"
             />
             @if (errorValue){
-                <ng-template errorContent>
+                <ng-template #errorContent>
                     <p>This is an error description</p>
                 </ng-template>
             }
@@ -63,11 +63,11 @@
                 aria-describedby="error-description-text"
                 [(ngModel)]="errorDescriptionValue"
             />
-            <ng-template descriptionContent>
+            <ng-template #descriptionContent>
                 <p>This is a field description</p>
             </ng-template>
             @if (errorDescriptionValue){
-                <ng-template errorContent>
+                <ng-template #errorContent>
                     <p>This is an error description</p>
                 </ng-template>
             }
@@ -83,7 +83,7 @@
                 [(ngModel)]="textAreaValue"
                 [maxlength]="textAreaMaxLength"
             ></textarea>
-            <ng-template descriptionRightContent>
+            <ng-template #descriptionRightContent>
                 <p>{{textAreaValue.length}}/{{textAreaMaxLength}}</p>
             </ng-template>
         </inf-form-element-wrapper>

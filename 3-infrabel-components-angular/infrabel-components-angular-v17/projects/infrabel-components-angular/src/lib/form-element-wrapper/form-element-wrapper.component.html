@@ -24,27 +24,19 @@
     @if (ariaDescribedby) {
         <div [id]="ariaDescribedby">
             @if (descriptionRightContent) {
-                @for (item of descriptionRightContent; track $index) {
-                    <small class="input-helper --right"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
-                }
+                <small class="input-helper --right"><ng-container [ngTemplateOutlet]="descriptionRightContent" ></ng-container></small>
             }
 
             @if (descriptionContent) {
-                @for (item of descriptionContent; track $index) {
-                    <small class="input-helper"><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
-                }
+                <small class="input-helper"><ng-container [ngTemplateOutlet]="descriptionContent" ></ng-container></small>
             }
 
             @if (successContent) {
-                @for (item of successContent; track $index) {
-                    <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
-                }
+                <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="successContent" ></ng-container></small>
             }
 
             @if (errorContent) {
-                @for (item of errorContent; track $index) {
-                    <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="item.templateRef" ></ng-container></small>
-                }
+                <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="errorContent" ></ng-container></small>
             }
         </div>
     }

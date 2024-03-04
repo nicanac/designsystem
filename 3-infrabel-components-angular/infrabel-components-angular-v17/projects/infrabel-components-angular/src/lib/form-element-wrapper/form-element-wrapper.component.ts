@@ -1,47 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { Component, ContentChildren, Directive, Input, NgModule, QueryList, TemplateRef } from '@angular/core';
+import { Component, ContentChild, ContentChildren, Directive, Input, NgModule, QueryList, TemplateRef } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
-// Description right content
-@Directive({
-  selector: '[descriptionRightContent]'
-})
-export class DescriptionRightContentDirective {
-  constructor(public templateRef: TemplateRef<unknown>) {}
-}
-
-// Description content
-@Directive({
-  selector: '[descriptionContent]'
-})
-export class DescriptionContentDirective {
-  constructor(public templateRef: TemplateRef<unknown>) {}
-}
-
-// Success content
-@Directive({
-  selector: '[successContent]'
-})
-export class SuccessContentDirective {
-  constructor(public templateRef: TemplateRef<unknown>) {}
-}
-
-// Error content
-@Directive({
-  selector: '[errorContent]'
-})
-export class ErrorContentDirective {
-  constructor(public templateRef: TemplateRef<unknown>) {}
-}
-
-@NgModule({
-  imports:      [  ],
-  providers:    [  ],
-  declarations: [ DescriptionRightContentDirective, DescriptionContentDirective, SuccessContentDirective, ErrorContentDirective ],
-  exports:      [ DescriptionRightContentDirective, DescriptionContentDirective, SuccessContentDirective, ErrorContentDirective ],
-  bootstrap:    [  ]
-})
 export class FormElementWrapperModule { }
 
 @Component({
@@ -49,7 +10,6 @@ export class FormElementWrapperModule { }
   standalone: true,
   imports: [
     CommonModule,
-    FormElementWrapperModule,
     ButtonModule,
     TooltipModule
   ],
@@ -63,9 +23,9 @@ export class FormElementWrapperComponent {
   @Input() required = true;
   @Input() tooltipText: string;
 
-  @ContentChildren(DescriptionRightContentDirective) descriptionRightContent: QueryList<DescriptionRightContentDirective>;
-  @ContentChildren(DescriptionContentDirective) descriptionContent: QueryList<DescriptionContentDirective>;
-  @ContentChildren(SuccessContentDirective) successContent: QueryList<SuccessContentDirective>;
-  @ContentChildren(ErrorContentDirective) errorContent!: QueryList<ErrorContentDirective>;
+  @ContentChild('descriptionRightContent') descriptionRightContent: TemplateRef<any>;
+  @ContentChild('descriptionContent') descriptionContent: TemplateRef<any>;
+  @ContentChild('successContent') successContent: TemplateRef<any>;
+  @ContentChild('errorContent') errorContent: TemplateRef<any>;
 
 }
