@@ -1,3 +1,4 @@
+export * from './appname-logo-page/appname-logo-page.component';
 export * from './button/button.component';
 export * from './checkbox/checkbox.component';
 export * from './checkbox-3-state/checkbox-3-state.component';
