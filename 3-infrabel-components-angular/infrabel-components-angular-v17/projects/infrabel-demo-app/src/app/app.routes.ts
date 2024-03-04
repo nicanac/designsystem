@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import {
+  ActionMenuComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -18,6 +19,7 @@ export const actionRoutes: Routes = [
   { path: '', component: ButtonComponent, title: 'Button' },
   { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
   { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
+  { path: 'action-menu', component: ActionMenuComponent, title: 'Action menu' },
 ];
 
 export const formRoutes: Routes = [
@@ -57,4 +59,3 @@ export const routes: Routes = [
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
