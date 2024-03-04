@@ -10,7 +10,7 @@ import {
   InputTextComponent,
   RadioButtonComponent,
   TextAreaComponent,
-  TimePickerComponent,
+  TimePickerPageComponent,
 } from './demo-pages';
 
 export const componentRoutes: Routes = [
@@ -51,7 +51,7 @@ export const formRoutes: Routes = [
     component: DatePickerComponent,
     title: 'Date Picker',
   },
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+  { path: 'time-picker', component: TimePickerPageComponent, title: 'Time picker' },
 ];
 
 export const routes: Routes = [...componentRoutes, ...formRoutes];

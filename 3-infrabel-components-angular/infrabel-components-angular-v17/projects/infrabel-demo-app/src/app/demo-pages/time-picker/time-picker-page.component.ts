@@ -13,10 +13,10 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     FieldsetModule,
     DemoPageTitleComponent,
   ],
-  templateUrl: './time-picker.component.html',
-  styleUrl: './time-picker.component.scss',
+  templateUrl: './time-picker-page.component.html',
+  styleUrl: './time-picker-page.component.scss',
 })
-export class TimePickerComponent {
+export class TimePickerPageComponent {
   timepickerDisabled: Date = new Date(2017, 6, 20, 17, 23, 42, 72);
 }
 

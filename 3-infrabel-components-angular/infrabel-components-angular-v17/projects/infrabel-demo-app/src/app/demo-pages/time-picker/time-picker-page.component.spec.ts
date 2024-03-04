@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TimePickerComponent } from './time-picker.component';
+import { TimePickerPageComponent } from './time-picker-page.component';
 
 describe('TimePickerComponent', () => {
-  let component: TimePickerComponent;
-  let fixture: ComponentFixture<TimePickerComponent>;
+  let component: TimePickerPageComponent;
+  let fixture: ComponentFixture<TimePickerPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TimePickerComponent],
+      imports: [TimePickerPageComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TimePickerComponent);
+    fixture = TestBed.createComponent(TimePickerPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
