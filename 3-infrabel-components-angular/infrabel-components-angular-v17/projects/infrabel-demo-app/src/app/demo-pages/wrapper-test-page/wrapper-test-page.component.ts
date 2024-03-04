@@ -20,9 +20,9 @@ import { FormsModule } from '@angular/forms';
     ]
 })
 export class WrapperTestPageComponent {
-    successValue: string;
-    errorValue: string;
-    errorDescriptionValue: string;
-    textAreaValue='';
-    textAreaMaxLength= 20;
+    protected successValue: string;
+    protected errorValue: string;
+    protected errorDescriptionValue: string;
+    protected textAreaMaxLength= 20;
+    protected textAreaValue='';
 }
