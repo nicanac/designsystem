@@ -12,9 +12,16 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
+
 
 export const componentRoutes: Routes = [
   { path: 'button', component: ButtonComponent, title: 'Buttons' },
+  {
+    path: 'theme-switch',
+    component: ThemeSwitchComponent,
+    title: 'Theme switch',
+  },
 ];
 
 export const formRoutes: Routes = [
@@ -54,5 +61,7 @@ export const formRoutes: Routes = [
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
 ];
 
-export const routes: Routes = [...componentRoutes, ...formRoutes];
-
+export const routes: Routes = [
+  ...componentRoutes,
+  ...formRoutes
+];
