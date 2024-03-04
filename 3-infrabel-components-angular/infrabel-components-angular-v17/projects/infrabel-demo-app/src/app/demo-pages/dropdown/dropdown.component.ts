@@ -11,7 +11,7 @@ interface City {
   code: string
 }
 @Component({
-  selector: 'app-dropdown',
+  selector: 'demo-dropdown',
   standalone: true,
   imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule],
   templateUrl: './dropdown.component.html',

@@ -10,7 +10,6 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
   selector: 'app-root',
   standalone: true,
   imports: [
-    DemoCalendarComponent,
     RouterOutlet,
     FormsModule,
     lib.ExampleComponent,
@@ -22,25 +21,6 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
-  cities: City[];
-
-  selectedCity1: City;
-
-  selectedCity2: City;
-
-  selectedCity3: string;
-
-  selectedCountry: string;
-
-  countries: any[];
-
-  groupedCities: SelectItemGroup[];
-
-  items: SelectItem[];
-
-  item: string;
-
-
   title = 'Infrabel Library demo app';
   theme = 'light';
 
@@ -52,4 +32,3 @@ export class AppComponent {
     this.theme = newTheme;
   }
 }
-
