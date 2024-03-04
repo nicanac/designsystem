@@ -8,9 +8,9 @@
   </div>
   <h3 class="section-title --subtitle">Responsive</h3>
   <div class="section-box ">
-    <!--<p-breadcrumb styleClass="test" [model]="itemsAll" [home]="homeView"></p-breadcrumb>-->
 
-    <p-breadcrumb  [model]="itemsAll" [home]="homeView">
+
+    <p-breadcrumb styleClass='test' [model]="itemsAll" [home]="homeView">
       <ng-template pTemplate="item" let-item>
         <a [routerLink]="item.url" [routerLinkActive]="'active'" [class]="item.styleClass">{{item.label}}</a>
       </ng-template>

@@ -9,7 +9,8 @@
   }
 }*/
 
-/*::ng-deep .p-breadcrumb {
+/*
+::ng-deep .p-breadcrumb {
   background-color: yellow !important;
 
 
@@ -22,6 +23,36 @@
   .p-menuitem-separator {
     color: white !important;
   }
-}*/
+}
+
+*/
+
+
+/* Styles for smaller container width */
+@media (max-width: 1000px) {
+  ::ng-deep .p-breadcrumb {
+    background-color: transparent !important;
+
+
+    .p-menuitem-text {
+      visibility: hidden;
+      color: black;
+      background-color: black;
+      width: 20px;
+
+      &:before {
+        visibility: visible;
+        content: "...";
+        color: black;
+        background-color: white;
+      }
+    }
+
+
+    .p-menuitem-separator {
+      color: black !important;
+    }
+  }
+}
 
 

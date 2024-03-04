@@ -20,10 +20,10 @@ export class BreadCrumbsComponent {
 
 
   ngOnInit() {
-    this.itemsView = [{ label: 'Computer' }, { label: 'Notebook' }, { label: 'Accessories' }, { label: 'Backpacks' }, { label: 'Item' }];
+    this.itemsView = [{ label: 'Computer',styleClass:'item' }, { label: 'Notebook',styleClass:'item' }, { label: 'Accessories',styleClass:'item' }, { label: 'Backpacks' }, { label: 'Item',styleClass:'item' }];
     this.homeView = { icon: 'pi pi-home', routerLink: '/' };
 
 
-    this.itemsAll = [{ label: 'Computer', styleClass:'item' }, { label: 'Notebook', styleClass:'item',  }, { label: 'Accessories' }, { label: 'Backpacks' }, { label: 'Item' }, { label: 'SubItem' }, , { label: 'SubItem' }, , { label: 'SubItem' }];
+    this.itemsAll = [{ label: 'Computer', styleClass:'item' }, { label: 'Notebook', styleClass:'item',  }, { label: 'Accessories', styleClass:'item' }, { label: 'Backpacks', styleClass:'item' }, { label: 'Item', styleClass:'item' }, { label: 'SubItem', styleClass:'item' },  { label: 'SubItem', styleClass:'item'}, { label: 'SubItem', styleClass:'item' }];
   }
 }
