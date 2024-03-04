@@ -1,0 +1,22 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+
+  <demo-page-title subtitle></demo-page-title>
+  <h3 class="section-title --subtitle">View</h3>
+  <div class="section-box --large">
+    <p-breadcrumb class="max-w-full" [model]="itemsView" [home]="homeView"></p-breadcrumb>
+  </div>
+  <h3 class="section-title --subtitle">Responsive</h3>
+  <div class="section-box ">
+    <!--<p-breadcrumb styleClass="test" [model]="itemsAll" [home]="homeView"></p-breadcrumb>-->
+
+    <p-breadcrumb [model]="itemsAll" [home]="homeView">
+      <ng-template pTemplate="item" let-item>
+        <a [routerLink]="item.url" [routerLinkActive]="'active'" [class]="item.styleClass">{{item.label}}</a>
+      </ng-template>
+    </p-breadcrumb>
+  </div>
+  <div class="section-box">
+    Empty box with a a lot of data<br>msdfjmqksdfjmqskjdfmq sdkjfqmskfdjmsdqkfj mqskdfjmskfdjmskdfjmsqklfdjqmkj
+  </div>
+</section>

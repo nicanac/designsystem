@@ -22,6 +22,7 @@ import {
   TimePickerComponent,
   TablePaginatorComponent
 } from './demo-pages';
+import { BreadCrumbsComponent } from './demo-pages/bread-crumbs/bread-crumbs.component';
 
 export enum StatusClass {
   WORK_IN_PROGRESS = '',
@@ -178,6 +179,8 @@ export const indicatorsRoutes: Routes = [
     title: 'Tag/Chip',
     data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
+  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs' },
 ];
 
 export const routes: Routes = [
