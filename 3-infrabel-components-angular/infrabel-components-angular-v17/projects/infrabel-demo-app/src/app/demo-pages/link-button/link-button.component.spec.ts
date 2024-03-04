@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InputSwitchComponent } from './input-switch.component';
+import { LinkButtonComponent } from './link-button.component';
 
-
-describe('InputSwitchComponent', () => {
-  let component: InputSwitchComponent;
-  let fixture: ComponentFixture<InputSwitchComponent>;
+describe('LinkButtonComponent', () => {
+  let component: LinkButtonComponent;
+  let fixture: ComponentFixture<LinkButtonComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InputSwitchComponent]
+      imports: [LinkButtonComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(InputSwitchComponent);
+    fixture = TestBed.createComponent(LinkButtonComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

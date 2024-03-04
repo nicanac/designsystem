@@ -1,14 +1,103 @@
 :host {
-  width: 30rem;
-  background: #ffffff;
+  width: var(--side-navigation-width);
+  padding-left: calc(4rem - #{var(--spacing-m)});
+  padding-right: calc(4rem - #{var(--spacing-m)});
+  padding-top: 3.2rem;
+  padding-bottom: 3.2rem;
+  background: var(--theme-bg-page-lvl-100);
+  border-right: var(--theme-border-divider) solid 1px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  
+
+  // Hide scrollbar
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
   ::ng-deep .p-menu {
-    width: fit-content;
-    margin: 2rem auto;
-    /** other way to avoid ng-deep **/
-    padding: 0.25rem 0;
-    background: #ffffff;
-    color: #495057;
-    border: 1px solid #dee2e6;
-    border-radius: 3px;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+
+    .p-menuitem-content {
+      &:hover {
+        background-color: transparent;
+      }
+    }
+
+    .p-submenu-header {
+      background-color: transparent;
+      color: var(--theme-text);
+      font-size: 1.4rem;
+      color: var(--theme-disabled-text);
+
+      span {
+        display: block;
+        width: 100%;
+        border-bottom: solid var(--theme-border-divider) 1px;
+        padding-bottom: var(--spacing-xs);
+      }
+    }
+
+    .p-menuitem.p-focus {
+      .p-menuitem-content {
+        background-color: transparent;
+        color: var(--theme-menu-item-active-text);
+
+      }
+    }
+
+    .p-menuitem-link {
+      position: relative;
+      padding: var(--spacing-m);
+      margin: 0;
+      z-index: 1;
+      color: var(--theme-text);
+      font-size: 1.4rem;
+
+      &::before {
+        content:'';
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: transparent;
+        z-index: -1;
+        border-radius: var(--radius-s);
+      }
+
+      &:hover {
+        background-color: transparent;
+        
+        &::before {
+          background-color: var(--theme-menu-item-hover-surface);
+        }
+      }
+
+      &.--active {
+        background-color: transparent;
+        font-weight: 600;
+        color: var(--theme-menu-item-active-text);
+        &::before {
+          background-color: var(--theme-menu-item-active-surface);
+        }
+      }
+    }
+
+    .p-submenu-header {
+      &:not(:first-child) {
+        margin-top: var(--spacing-s);
+      }
+    }
   }
 }
