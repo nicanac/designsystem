@@ -14,8 +14,8 @@
       inputId="datepicker-footer"
     >
       <p-footer>
-        <p-button (click)="clear(this.cal1)" label="Cancel" [outlined]="true"></p-button>
-        <p-button (click)="this.cal1.hideOverlay()" label="Done"></p-button>
+        <p-button (click)="clear(cal1)" label="Cancel" [outlined]="true"></p-button>
+        <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
       </p-footer>
     </p-calendar>
   </div>
@@ -33,8 +33,8 @@
       inputId="datepicker-disabled"
     >
     <p-footer>
-      <p-button (click)="clear(this.cal2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="this.cal2.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clear(cal2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -50,11 +50,10 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       inputId="datepicker-range"
-      (onSelect)="onRangeSelect(this.rangecal1)"
     >
     <p-footer>
-      <p-button (click)="clearRange(this.rangecal1)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="doneRange(this.rangecal1)" label="Done"></p-button>
+      <p-button (click)="clearRange(rangecal1)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -72,8 +71,8 @@
       inputId="datepicker-multiple"
     >
     <p-footer>
-      <p-button (click)="clear(this.multical1)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="this.multical1.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clear(multical1)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -92,8 +91,8 @@
       inputId="datepicker-multiple"
     >
     <p-footer>
-      <p-button (click)="clear(this.multical2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="this.multical2.hideOverlay()" label="Done"></p-button>
+      <p-button (click)="clear(multical2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>
@@ -110,11 +109,10 @@
       [iconDisplay]="'input'"
       [showIcon]="true"
       inputId="datepicker-multiple"
-      (onSelect)="onRangeSelect(this.rangecal2)"
     >
     <p-footer>
-      <p-button (click)="clearRange(this.rangecal2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="doneRange(this.rangecal2)" label="Done"></p-button>
+      <p-button (click)="clearRange(rangecal2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
     </p-footer>
     </p-calendar>
   </div>

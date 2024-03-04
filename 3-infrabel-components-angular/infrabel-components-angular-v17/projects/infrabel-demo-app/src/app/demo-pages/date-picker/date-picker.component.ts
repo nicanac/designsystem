@@ -37,20 +37,4 @@ export class DatePickerComponent implements AfterViewInit {
     calendar.clear();
     calendar.hideOverlay();
   }
-
-  doneRange(calendar: Calendar): void {
-    calendar.inline = false;
-    calendar.hideOverlay();
-  }
-
-  clearRange(calendar: Calendar): void {
-    calendar.inline = false;
-    calendar.clear();
-    calendar.hideOverlay();
-  }
-
-  onRangeSelect(calendar: Calendar): void {
-    calendar.inline = true;
-  }
 }
-
