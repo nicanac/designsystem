@@ -1,5 +1,9 @@
 import { CommonModule, DOCUMENT } from '@angular/common';
-import { Component, Inject, Renderer2 } from '@angular/core';
+import {
+  Component,
+  Inject,
+  Renderer2,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 
@@ -7,8 +11,7 @@ import { InputSwitchModule } from 'primeng/inputswitch';
   selector: 'inf-p-theme-switch',
   standalone: true,
   imports: [CommonModule, InputSwitchModule, FormsModule],
-  templateUrl: './p-theme-switch.component.html',
-  styleUrl: './p-theme-switch.component.scss',
+  templateUrl: './p-theme-switch.component.html'
 })
 export class PThemeSwitchComponent {
   /* Those variables are initializes with light theme. */
@@ -22,12 +25,18 @@ export class PThemeSwitchComponent {
     private renderer: Renderer2,
   ) {}
 
-  /* Get the preference theme or the dowload theme. */
   ngOnInit(): void {
+    this.initTheme();
+  }
+
+  /* Get the preference theme or the dowload theme. */
+  initTheme(): void {
     if (this.getCurrentThemeRef()) {
+      this.getThemeFromLocalStorage() ?? this.putMediaPreference();
       const currentTheme =
         this.getThemeFromLocalStorage() ??
         this.getCurrentTheme(this.isLightThemeCheck());
+
       if (!currentTheme) {
         console.log('css file not found, please contact support');
         return;
@@ -43,7 +52,7 @@ export class PThemeSwitchComponent {
   /* Switch between the two availables themes. */
   switchTheme(): void {
     this.isLightTheme = !this.isLightThemeCheck();
-    const currentTheme = this.getCurrentTheme(this.isLightTheme);
+    let currentTheme = this.getCurrentTheme(this.isLightTheme);
     this.changeTheme(currentTheme);
     this.setThemeInLocalStorage(currentTheme);
   }
@@ -67,22 +76,30 @@ export class PThemeSwitchComponent {
     return currentTheme;
   }
 
-  /* Check if the downloaded theme is light or not. */
+  /* Put the user's media preference: depends on the browser used (Windows or navigator) */
+  private putMediaPreference(): void {
+    const prefersLightMode = window.matchMedia(
+      '(prefers-color-scheme: light)',
+    ).matches;
+    this.setThemeInLocalStorage(this.getCurrentTheme(prefersLightMode));
+  }
+
+  /* Check if the default theme is light or not. */
   private isLightThemeCheck(): boolean {
     return this.getCurrentThemeRef()?.includes(this.lightTheme) ?? false;
   }
 
-  /* Get the name of the downloaded theme. */
+  /* Get the name of the current theme. */
   private getCurrentTheme(isLightTheme: boolean): string {
     return isLightTheme ? 'light' : 'dark';
   }
 
-  /* Get the theme preference from the session storage. */
+  /* Get the theme preference from the local storage. */
   private getThemeFromLocalStorage(): string {
     return localStorage.getItem(this.themeKey);
   }
 
-  /* Set the new preference theme after switch between themes. */
+  /* Set the new preference theme in the local after switch between themes. */
   private setThemeInLocalStorage(value: string): void {
     localStorage.setItem(this.themeKey, value);
   }
