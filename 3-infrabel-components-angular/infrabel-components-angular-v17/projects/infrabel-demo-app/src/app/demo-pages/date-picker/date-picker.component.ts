@@ -11,21 +11,30 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   styleUrl: './date-picker.component.scss',
 })
 export class DatePickerComponent implements AfterViewInit {
-  @ViewChild('cal') cal: Calendar;
+  @ViewChild('cal1') cal1: Calendar;
+  @ViewChild('cal2') cal2: Calendar;
+  @ViewChild('multical1') multical1: Calendar;
+  @ViewChild('multical2') multical2: Calendar;
+  @ViewChild('rangecal1') rangecal1: Calendar;
+  @ViewChild('rangecal2') rangecal2: Calendar;
   selectedDate: Date;
-  selectedRangeDates: Date[];
+  firstDayOfWeek = 1;
 
   constructor() {
     this.selectedDate = new Date(2024, 1, 27);
   }
 
   ngAfterViewInit(): void {
-    this.cal.hideOnDateTimeSelect = false;
+    this.cal1.hideOnDateTimeSelect = false;
+    this.cal2.hideOnDateTimeSelect = false;
+    this.multical1.hideOnDateTimeSelect = false;
+    this.multical2.hideOnDateTimeSelect = false;
+    this.rangecal1.hideOnDateTimeSelect = false;
+    this.rangecal2.hideOnDateTimeSelect = false;
   }
 
-  clearDate(): void {
-    this.cal.clear();
-    this.cal.hideOverlay();
+  clear(calendar: Calendar): void {
+    calendar.clear();
+    calendar.hideOverlay();
   }
 }
-

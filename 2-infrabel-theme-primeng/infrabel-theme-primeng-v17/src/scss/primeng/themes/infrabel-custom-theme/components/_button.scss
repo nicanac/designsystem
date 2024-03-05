@@ -1,6 +1,7 @@
 .p-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
 
     @include text-button;
     border-radius: var(--radius-m);

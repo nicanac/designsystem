@@ -1,25 +1,33 @@
+import { Router, ActivatedRoute } from '@angular/router'; // Import Router and ActivatedRoute
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
-import { componentRoutes, formRoutes } from '../app.routes';
+import { visualsMediaRoutes, actionRoutes, formRoutes } from '../app.routes';
 import { Routes } from '@angular/router';
+import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
 
 @Component({
   selector: 'demo-menu',
   standalone: true,
-  imports: [CommonModule, MenuModule, SharedModule],
+  imports: [CommonModule, MenuModule, SharedModule, AppnameLogoComponent],
   templateUrl: './demo-menu.component.html',
-  styleUrl: './demo-menu.component.scss',
+  styleUrls: ['./demo-menu.component.scss'],
 })
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
 
+  constructor(private router: Router, private route: ActivatedRoute) {} // Inject Router and ActivatedRoute
+
   ngOnInit() {
     this.items = [
       {
-        label: 'Components',
-        items: this.mapRoutes(componentRoutes),
+        label: 'Visuals & media',
+        items: this.mapRoutes(visualsMediaRoutes),
+      },
+      {
+        label: 'Actions',
+        items: this.mapRoutes(actionRoutes),
       },
       {
         label: 'Form Elements',
@@ -27,6 +35,7 @@ export class DemoMenuComponent implements OnInit {
       },
     ];
   }
+
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({
       label: <string>x.title,

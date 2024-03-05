@@ -1,0 +1,14 @@
+import { Component } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+
+@Component({
+  selector: 'demo-icon-button',
+  standalone: true,
+  imports: [ButtonModule, DemoPageTitleComponent],
+  templateUrl: './icon-button.component.html',
+  styleUrl: './icon-button.component.scss'
+})
+export class IconButtonComponent {
+
+}

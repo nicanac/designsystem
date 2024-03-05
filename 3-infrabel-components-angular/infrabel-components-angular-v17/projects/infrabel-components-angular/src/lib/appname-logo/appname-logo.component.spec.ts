@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TextAreaComponent } from './text-area.component';
+import { AppnameLogoComponent } from './appname-logo.component';
 
-describe('TextAreaComponent', () => {
-  let component: TextAreaComponent;
-  let fixture: ComponentFixture<TextAreaComponent>;
+describe('AppnameLogoComponent', () => {
+  let component: AppnameLogoComponent;
+  let fixture: ComponentFixture<AppnameLogoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TextAreaComponent]
+      imports: [AppnameLogoComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(TextAreaComponent);
+    fixture = TestBed.createComponent(AppnameLogoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
