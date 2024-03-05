@@ -15,15 +15,15 @@ export class BreadCrumbsComponent {
   homeView: MenuItem | undefined;
 
 
-  itemsAll: MenuItem[] | undefined;
+  itemsReponsive: MenuItem[] | undefined;
   homeAll: MenuItem | undefined;
 
 
   ngOnInit() {
-    this.itemsView = [{ label: 'Computer',styleClass:'item' }, { label: 'Notebook',styleClass:'item' }, { label: 'Accessories',styleClass:'item' }, { label: 'Backpacks' }, { label: 'Item',styleClass:'item' }];
+    this.itemsView = [{ label: 'Home' }, { label: 'Software' }, { label: 'Project Management'}, { label: 'Microsoft Project' }];
     this.homeView = { icon: 'pi pi-home', routerLink: '/' };
 
 
-    this.itemsAll = [{ label: 'Computer', styleClass:'item' }, { label: 'Notebook', styleClass:'item',  }, { label: 'Accessories', styleClass:'item' }, { label: 'Backpacks', styleClass:'item' }, { label: 'Item', styleClass:'item' }, { label: 'SubItem', styleClass:'item' },  { label: 'SubItem', styleClass:'item'}, { label: 'SubItem', styleClass:'item' }];
+    this.itemsReponsive = [{ label: 'Home' }, { label: 'Software' }, { label: 'Project Management'}, { label: 'Microsoft Project' }];
   }
 }
