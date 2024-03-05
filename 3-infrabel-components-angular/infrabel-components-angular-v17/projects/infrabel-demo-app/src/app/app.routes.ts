@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import {
+  AppnameLogoPageComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -14,6 +15,10 @@ import {
   TimePickerComponent,
 } from './demo-pages';
 import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
+
+export const visualsMediaRoutes: Routes = [
+  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo' },
+];
 
 export const actionRoutes: Routes = [
   { path: '', component: ButtonComponent, title: 'Button' },
@@ -56,6 +61,7 @@ export const formRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
