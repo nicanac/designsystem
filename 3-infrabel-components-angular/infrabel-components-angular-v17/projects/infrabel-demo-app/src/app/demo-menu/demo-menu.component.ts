@@ -31,15 +31,18 @@ export class DemoMenuComponent implements OnInit {
       },
       {
         label: 'Form Elements',
-        items: this.mapRoutes(formRoutes),
+        items: this.mapRoutes(formRoutes)
       },
     ];
+
+    console.log("items ", this.items);
   }
 
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({
       label: <string>x.title,
       routerLink: x.path,
+      status: x.data?.['status']
     }));
   }
 }
