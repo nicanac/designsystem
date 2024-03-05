@@ -1,7 +1,7 @@
 <section class="section">
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box --large">
+  <div class="section-box">
     <p-dropdown [options]="cities" [(ngModel)]="selectedCity1" placeholder="Select a City"
       optionLabel="name"></p-dropdown>
 
@@ -15,15 +15,13 @@
     <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" placeholder="Select a Country">
       <ng-template pTemplate="selectedItem">
         <div class="flex align-items-center gap-2" *ngIf="selectedCountry">
-          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + selectedCountry.code.toLowerCase()"
-            style="width: 18px" />
+          <img src="assets/images/flag_placeholder.png" [class]="'mr-s flag --square flag-' + selectedCountry.code.toLowerCase()" />
           <div>{{ selectedCountry.name }}</div>
         </div>
       </ng-template>
       <ng-template let-country pTemplate="item">
         <div class="flex align-items-center gap-2">
-          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()"
-            style="width: 18px" />
+          <img src="assets/images/flag_placeholder.png" [class]="'mr-s flag --square flag-' + country.code.toLowerCase()" />
           <div>{{ country.name }}</div>
         </div>
       </ng-template>
@@ -31,25 +29,24 @@
   </div>
   
   <div class="section-box">
-    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [showClear]="true" placeholder="Select a Country">
+    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" placeholder="Select a Country">
       <ng-template pTemplate="selectedItem">
         <div class="flex align-items-center gap-2" *ngIf="selectedCountry">
-          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + selectedCountry.code.toLowerCase()"
-            style="width: 18px" />
+          <img src="assets/images/flag_placeholder.png" [class]="'mr-s flag --square flag-' + selectedCountry.code.toLowerCase()"  />
           <div>{{ selectedCountry.name }}</div>
         </div>
       </ng-template>
       <ng-template let-country pTemplate="item">
         <div class="flex align-items-center gap-2">
-          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()"
-            style="width: 18px" />
+          <img src="assets/images/flag_placeholder.png" [class]="'mr-s flag --square flag-' + country.code.toLowerCase()" />
           <div>{{ country.name }}</div>
         </div>
       </ng-template>
     </p-dropdown>
-
-
   </div>
+
+  <h3 class="section-title --subtitle">Multiselect Drodpdown</h3>
+
   <div class="section-box">
     <p-multiSelect [options]="cities" [(ngModel)]="selectedItem1" defaultLabel="Select a City" optionLabel="name" [showHeader]="false">
     </p-multiSelect>
