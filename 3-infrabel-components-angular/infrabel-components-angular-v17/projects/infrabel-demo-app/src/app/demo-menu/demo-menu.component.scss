@@ -2,7 +2,7 @@
   width: var(--side-navigation-width);
   padding-left: calc(4rem - #{var(--spacing-m)});
   padding-right: calc(4rem - #{var(--spacing-m)});
-  padding-top: 3.2rem;
+  padding-top: 2rem;
   padding-bottom: 3.2rem;
   background: var(--theme-bg-page-lvl-100);
   border-right: var(--theme-border-divider) solid 1px;
@@ -12,7 +12,10 @@
   left: 0;
   overflow-y: auto;
   
-
+  .appname-logo {
+    margin-bottom: 1.2rem;
+    margin-left: var(--spacing-m);
+  }
   // Hide scrollbar
   &::-webkit-scrollbar {
     display: none;
