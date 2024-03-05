@@ -25,4 +25,3 @@ export class AppComponent {
   title = 'Infrabel Library demo app';
 
 }
-

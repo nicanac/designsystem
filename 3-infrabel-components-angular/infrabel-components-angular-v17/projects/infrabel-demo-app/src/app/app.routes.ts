@@ -15,7 +15,7 @@ import {
   TimePickerComponent,
 } from './demo-pages';
 import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
-
+import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
 
 export const visualsMediaRoutes: Routes = [
   { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo' },
@@ -59,6 +59,8 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
+
 ];
 
 export const routes: Routes = [
