@@ -15,6 +15,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
 import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
 
 export const visualsMediaRoutes: Routes = [
@@ -25,6 +26,8 @@ export const actionRoutes: Routes = [
   { path: '', component: ButtonComponent, title: 'Button' },
   { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
   { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
+  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',
+  },
   { path: 'action-menu', component: ActionMenuComponent, title: 'Action menu' },
 ];
 
