@@ -1,19 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ButtonsComponent } from './buttons.component';
+import { AppnameLogoComponent } from './appname-logo.component';
 
-
-describe('ButtonsComponent', () => {
-  let component: ButtonsComponent;
-  let fixture: ComponentFixture<ButtonsComponent>;
+describe('AppnameLogoComponent', () => {
+  let component: AppnameLogoComponent;
+  let fixture: ComponentFixture<AppnameLogoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ButtonsComponent]
+      imports: [AppnameLogoComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(ButtonsComponent);
+    fixture = TestBed.createComponent(AppnameLogoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
