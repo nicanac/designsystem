@@ -2,9 +2,14 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SelectItemGroup, SelectItem } from 'primeng/api';
+import { Router } from '@angular/router';
+import { SelectItemGroup, SelectItem, MenuItem } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputSwitchModule } from 'primeng/inputswitch';
 import { SkeletonModule } from 'primeng/skeleton';
+import { TieredMenuModule } from 'primeng/tieredmenu';
+import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { MultiSelectModule } from 'primeng/multiselect';
 
 interface City {
   name: string,
@@ -13,7 +18,7 @@ interface City {
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
-  imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule],
+  imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule,TieredMenuModule,InputSwitchModule, LabelTextDirective,MultiSelectModule ],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss'
 })
@@ -43,8 +48,8 @@ export class DropdownComponent {
   loading: boolean = false;
 
   loadLazyTimeout: any;
-
-  constructor( private http: HttpClient ) {
+  itemsm: MenuItem[] | undefined;
+  constructor( private http: HttpClient,private router: Router ) {
       this.items = [];
       for (let i = 0; i < 10000; i++) {
           this.items.push({label: 'Item ' + i, value: 'Item ' + i});
@@ -100,7 +105,34 @@ export class DropdownComponent {
           {name: 'Spain', code: 'ES'},
           {name: 'United States', code: 'US'}
       ];
-
+      this.itemsm = [
+        {
+          label: 'Router',
+          icon: 'pi pi-check',
+          items: [
+            {
+              label: 'Theming',
+              route: '/theming',
+            },
+            {
+              label: 'Colors',
+              route: '/colors',
+            },
+          ],
+        },
+        {
+          label: 'Input Switch',
+          icon: 'pi pi-home',
+          items: [
+            {
+              label: 'Input',
+            },
+            {
+              label: 'Input',
+            },
+          ],
+        },
+      ];
       this.lazyItems = Array.from({ length: 100000 });
   }
 
