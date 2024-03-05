@@ -4,15 +4,14 @@ import {
   EventEmitter,
   Inject,
   Input,
-  OnDestroy,
   OnInit,
   Output,
   Renderer2,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
-import { InfUtils } from '../inf-utils';
 import { fromEvent } from 'rxjs';
+import { InfUtils } from '../inf-utils';
 type Theme = 'dark' | 'light';
 
 @Component({
@@ -21,15 +20,14 @@ type Theme = 'dark' | 'light';
   imports: [CommonModule, InputSwitchModule, FormsModule],
   templateUrl: './p-theme-switch.component.html',
 })
-export class PThemeSwitchComponent implements OnInit, OnDestroy {
+export class PThemeSwitchComponent implements OnInit {
   @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();
-  themeKey = 'inf-theme';
-  isLightTheme = true;
-  isThemeForced = false;
-  defaultTheme: any;
+  localStorageThemeKey = 'inf-theme';
   window: Window;
   stylesheet: HTMLLinkElement;
-  mediaQuery: MediaQueryList;
+  isLightTheme = false;
+  isThemeForced = false;
+  defaultTheme: any;
   private destroy$ = InfUtils.destroy();
 
   constructor(
@@ -37,7 +35,6 @@ export class PThemeSwitchComponent implements OnInit, OnDestroy {
     private renderer: Renderer2,
   ) {
     this.window = document.defaultView;
-    this.mediaQuery = this.window.matchMedia('(prefers-color-scheme: light)');
   }
 
   @Input() set theme(val: Theme) {
@@ -50,12 +47,18 @@ export class PThemeSwitchComponent implements OnInit, OnDestroy {
       'style-mode',
     ) as HTMLLinkElement;
     if (!this.stylesheet) {
-      this.createStyleSheetTag();
+      this.createStyleSheetHTMLTag();
     }
     this.initTheme();
   }
 
-  initTheme(): void {
+  switchTheme() {
+    const theme = this.isLightTheme ? 'light' : 'dark';
+    this.setTheme(theme);
+    this.changeTheme.emit(theme);
+  }
+
+  private initTheme(): void {
     if (!this.isThemeForced) {
       fromEvent(
         this.window.matchMedia('(prefers-color-scheme: light)'),
@@ -63,11 +66,11 @@ export class PThemeSwitchComponent implements OnInit, OnDestroy {
       )
         .pipe(this.destroy$())
         .subscribe((e: MediaQueryListEvent) => {
-          this.listenMediaChanges(e);
+          this.listenOSModeChanges(e);
         });
 
       const localStorageThemePref = <Theme>(
-        this.window.localStorage.getItem(this.themeKey)
+        this.window.localStorage.getItem(this.localStorageThemeKey)
       );
       const themeMediaPreference = this.window.matchMedia(
         '(prefers-color-scheme: light)',
@@ -80,33 +83,23 @@ export class PThemeSwitchComponent implements OnInit, OnDestroy {
       } else if (!!themeMediaPreference) {
         this.setTheme(themeMediaPreference);
       } else {
+        this.isLightTheme = true;
         this.setStylesheet('light');
       }
     }
   }
 
-  listenMediaChanges(e: MediaQueryListEvent) {
+  private listenOSModeChanges(e: MediaQueryListEvent) {
     this.setTheme(e.matches ? 'light' : 'dark');
   }
 
-  setTheme(theme: Theme) {
+  private setTheme(theme: Theme) {
     this.isLightTheme = theme === 'light';
-    this.window.localStorage.setItem(this.themeKey, theme);
+    this.window.localStorage.setItem(this.localStorageThemeKey, theme);
     this.setStylesheet(theme);
   }
 
-  switchTheme() {
-    const theme = this.isLightTheme ? 'light' : 'dark';
-    this.setTheme(theme);
-    this.changeTheme.emit(theme);
-  }
-
-  ngOnDestroy(): void {
-    this.mediaQuery.removeEventListener('change', this.listenMediaChanges);
-  }
-
-  private createStyleSheetTag() {
-    this.isLightTheme = true;
+  private createStyleSheetHTMLTag() {
     this.stylesheet = this.document.createElement('link');
     this.stylesheet.id = 'style-mode';
     this.stylesheet.rel = 'stylesheet';
