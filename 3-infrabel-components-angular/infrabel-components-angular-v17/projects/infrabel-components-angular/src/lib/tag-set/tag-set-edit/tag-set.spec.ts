@@ -1,289 +1,292 @@
-import { TagSet } from './tag-set';
 import { Tag } from '../tag';
+import { TagSet } from './tag-set';
 
 function containsExactlyInAnyOrderElementsOf(actTags: Tag[], expTags: Tag[]) {
-    expect(actTags).toEqual(expTags);
+  expect(actTags).toEqual(expTags);
 }
 
-describe('add', () => {
-    it.each([
-        [[], {label: 'A', iconClass: null, disabled: true}, [{label: 'A', iconClass: null, disabled: true}]],
+const enabled: false = false;
+const disabled: true = true;
+const withIcon: true = true;
+const noIcon: false = false;
 
-    ])('when tag set contains \'%s\' and tag \'%s\' added, expect resulting tag set to be \'%s\'', (initTags: Tag[], tagToAdd: Tag, resultTags: Tag[]) => {
-        const tagSet = new TagSet(initTags);
-        tagSet.add(tagToAdd);
-        containsExactlyInAnyOrderElementsOf(tagSet.values(), resultTags);
+function tag(label: string, hasIcon: boolean, isDisabled: boolean): Tag {
+  return {
+    label: label,
+    iconClass: hasIcon ? 'far fa-icons' : null,
+    disabled: isDisabled,
+  } as Tag;
+}
+
+describe('delete', () => {
+  interface DeleteOpTestDataSet {
+    initTags: Tag[];
+    deleteLabel: string;
+    resultTags: Tag[];
+  }
+
+  const testData: DeleteOpTestDataSet[] = [
+    { initTags: [], deleteLabel: 'A', resultTags: [] },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      deleteLabel: 'A',
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      deleteLabel: 'B',
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    { initTags: [tag('A', noIcon, enabled)], deleteLabel: 'A', resultTags: [] },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      deleteLabel: 'B',
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      deleteLabel: 'A',
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      deleteLabel: 'B',
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      deleteLabel: 'A',
+      resultTags: [],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      deleteLabel: 'B',
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+  ];
+
+  for (let i = 0; i < testData.length; i++) {
+    it(`When tag set contains tags ${JSON.stringify(
+      testData[i].initTags,
+    )} and label '${
+      testData[i].deleteLabel
+    }' removed, expect resulting tag set to be ${JSON.stringify(
+      testData[i].resultTags,
+    )}`, () => {
+      const tagSet = new TagSet(testData[i].initTags);
+      tagSet.delete(testData[i].deleteLabel);
+      containsExactlyInAnyOrderElementsOf(
+        tagSet.values(),
+        testData[i].resultTags,
+      );
     });
+  }
 });
 
+describe('add', () => {
+  interface AddOpTestDataSet {
+    initTags: Tag[];
+    addTag: Tag;
+    resultTags: Tag[];
+  }
 
+  const testData: AddOpTestDataSet[] = [
+    {
+      initTags: [],
+      addTag: tag('A', noIcon, disabled),
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [],
+      addTag: tag('A', noIcon, enabled),
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [],
+      addTag: tag('A', withIcon, disabled),
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [],
+      addTag: tag('A', withIcon, enabled),
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('A', noIcon, disabled),
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('A', noIcon, enabled),
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('A', withIcon, disabled),
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('A', withIcon, enabled),
+      resultTags: [tag('A', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('B', noIcon, disabled),
+      resultTags: [tag('A', noIcon, disabled), tag('B', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('B', noIcon, enabled),
+      resultTags: [tag('A', noIcon, disabled), tag('B', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('B', withIcon, disabled),
+      resultTags: [tag('A', noIcon, disabled), tag('B', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, disabled)],
+      addTag: tag('B', withIcon, enabled),
+      resultTags: [tag('A', noIcon, disabled), tag('B', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('A', noIcon, disabled),
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('A', noIcon, enabled),
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('A', withIcon, disabled),
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('A', withIcon, enabled),
+      resultTags: [tag('A', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('B', noIcon, disabled),
+      resultTags: [tag('A', noIcon, enabled), tag('B', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('B', noIcon, enabled),
+      resultTags: [tag('A', noIcon, enabled), tag('B', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('B', withIcon, disabled),
+      resultTags: [tag('A', noIcon, enabled), tag('B', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', noIcon, enabled)],
+      addTag: tag('B', withIcon, enabled),
+      resultTags: [tag('A', noIcon, enabled), tag('B', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('A', noIcon, disabled),
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('A', noIcon, enabled),
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('A', withIcon, disabled),
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('A', withIcon, enabled),
+      resultTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('B', noIcon, disabled),
+      resultTags: [tag('A', withIcon, disabled), tag('B', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('B', noIcon, enabled),
+      resultTags: [tag('A', withIcon, disabled), tag('B', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('B', withIcon, disabled),
+      resultTags: [tag('A', withIcon, disabled), tag('B', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, disabled)],
+      addTag: tag('B', withIcon, enabled),
+      resultTags: [tag('A', withIcon, disabled), tag('B', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('A', noIcon, disabled),
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('A', noIcon, enabled),
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('A', withIcon, disabled),
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('A', withIcon, enabled),
+      resultTags: [tag('A', withIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('B', noIcon, disabled),
+      resultTags: [tag('A', withIcon, enabled), tag('B', noIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('B', noIcon, enabled),
+      resultTags: [tag('A', withIcon, enabled), tag('B', noIcon, enabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('B', withIcon, disabled),
+      resultTags: [tag('A', withIcon, enabled), tag('B', withIcon, disabled)],
+    },
+    {
+      initTags: [tag('A', withIcon, enabled)],
+      addTag: tag('B', withIcon, enabled),
+      resultTags: [tag('A', withIcon, enabled), tag('B', withIcon, enabled)],
+    },
+  ];
 
-test('when empty and tag (A, no icon, disabled) added, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet();
-    tagSet.add({label: 'A', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when empty and tag (A, no icon, enabled) added, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet();
-    tagSet.add({label: 'A', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when empty and tag (A, icon, disabled) added, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet();
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when empty and tag (A, icon, enabled) added, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet();
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when empty and label A removed, should contain nothing', () => {
-    const tagSet = new TagSet();
-    tagSet.delete('A');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), []);
-});
-
-test('when contains (A, no icon, disabled) and tag (A, no icon, disabled) added, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (A, no icon, enabled) added, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (A, icon, disabled) added, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (A, icon, enabled) added, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (B, no icon, disabled) added, should contain (A, no icon, disabled) and (B, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}, {label: 'B', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (B, no icon, enabled) added, should contain (A, no icon, disabled) and (B, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}, {label: 'B', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (B, icon, disabled) added, should contain (A, no icon, disabled) and (B, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}, {label: 'B', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and tag (B, icon, enabled) added, should contain (A, no icon, disabled) and (B, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}, {label: 'B', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, no icon, disabled) and label A removed, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.delete('A');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, disabled) and label B removed, should contain (A, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: true}]);
-    tagSet.delete('B');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (A, no icon, disabled) added, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (A, no icon, enabled) added, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (A, icon, disabled) added, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (A, icon, enabled) added, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (B, no icon, disabled) added, should contain (A, no icon, enabled) and (B, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}, {label: 'B', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (B, no icon, enabled) added, should contain (A, no icon, enabled) and (B, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}, {label: 'B', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (B, icon, disabled) added, should contain (A, no icon, enabled) and (B, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}, {label: 'B', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, no icon, enabled) and tag (B, icon, enabled) added, should contain (A, no icon, enabled) and (B, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}, {label: 'B', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, no icon, enabled) and label A removed, should contain nothing', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.delete('A');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), []);
-});
-
-test('when contains (A, no icon, enabled) and label B removed, should contain (A, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: null, disabled: false}]);
-    tagSet.delete('B');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, icon, disabled) and tag (A, no icon, disabled) added, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (A, no icon, enabled) added, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (A, icon, disabled) added, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (A, icon, enabled) added, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (B, no icon, disabled) added, should contain (A, icon, disabled) and (B, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}, {label: 'B', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (B, no icon, enabled) added, should contain (A, icon, disabled) and (B, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}, {label: 'B', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, icon, disabled) and tag (B, icon, disabled) added, should contain (A, icon, disabled) and (B, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}, {label: 'B', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, disabled) and tag (B, icon, enabled) added, should contain (A, icon, disabled) and (B, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}, {label: 'B', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, disabled) and label A removed, should contain nothing', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.delete('A');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), []);
-});
-
-test('when contains (A, icon, disabled) and label B removed, should contain (A, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-    tagSet.delete('B');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, enabled) and tag (A, no icon, disabled) added, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and tag (A, no icon, enabled) added, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'A', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and tag (A, icon, disabled) added, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and tag (A, icon, enabled) added, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'A', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and tag (B, no icon, disabled) added, should contain (A, icon, enabled) and (B, no icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}, {label: 'B', iconClass: null, disabled: true}]);
-});
-
-test('when contains (A, icon, enabled) and tag (B, no icon, enabled) added, should contain (A, icon, enabled) and (B, no icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'B', iconClass: null, disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}, {label: 'B', iconClass: null, disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and tag (B, icon, disabled) added, should contain (A, icon, enabled) and (B, icon, disabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: true});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}, {label: 'B', iconClass: 'far fa-icons', disabled: true}]);
-});
-
-test('when contains (A, icon, enabled) and tag (B, icon, enabled) added, should contain (A, icon, enabled) and (B, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.add({label: 'B', iconClass: 'far fa-icons', disabled: false});
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}, {label: 'B', iconClass: 'far fa-icons', disabled: false}]);
-});
-
-test('when contains (A, icon, enabled) and label A removed, should contain nothing', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.delete('A');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), []);
-});
-
-test('when contains (A, icon, enabled) and label B removed, should contain (A, icon, enabled)', () => {
-    const tagSet = new TagSet([{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
-    tagSet.delete('B');
-    containsExactlyInAnyOrderElementsOf(tagSet.values(), [{label: 'A', iconClass: 'far fa-icons', disabled: false}]);
+  for (let i = 0; i < testData.length; i++) {
+    it(`When tag set contains tags ${JSON.stringify(
+      testData[i].initTags,
+    )} and tag '${JSON.stringify(
+      testData[i].addTag,
+    )}' added, expect resulting tag set to be ${JSON.stringify(
+      testData[i].resultTags,
+    )}`, () => {
+      const tagSet = new TagSet(testData[i].initTags);
+      tagSet.add(testData[i].addTag);
+      containsExactlyInAnyOrderElementsOf(
+        tagSet.values(),
+        testData[i].resultTags,
+      );
+    });
+  }
 });
