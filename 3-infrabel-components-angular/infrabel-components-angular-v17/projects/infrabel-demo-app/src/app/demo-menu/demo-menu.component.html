@@ -40,11 +40,11 @@
 >
   {{ item.label }}
 
-  @if(item.status === 0) {
+  @if(item.status === status.work_in_progress) {
      work in progress // add your icon here
-  } @else if(item.status === 1) {
+  } @else if(item.status === status.waiting_for_validation) {
     Waiting_for_validation // add your icon here
-  } @else if(item.status === 2) {
+  } @else if(item.status === status.ui_validated) {
     Ui_validated // add your icon here
   }
   <!-- TODO: would like to use Enum instead of 0,1,2 -->
