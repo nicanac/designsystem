@@ -34,14 +34,21 @@
     //background-color: transparent !important;
 
     //starting the
-    ol li:nth-child(2n+5):not(:last-child) {
+    ol li:nth-child(2n+3):not(:last-child) {
       .p-menuitem-text {
         visibility: hidden;
         color: black;
         background-color: black;
-        width: 20px;
+        display: inline-block;
+        width: 1.2rem;
+        height: 1.2rem;
+        padding: 0;
+        margin: 0;
+
 
         &:before {
+          padding: 0;
+          margin: 0;
           visibility: visible;
           content: "...";
           color: black;
