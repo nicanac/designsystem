@@ -1,16 +1,16 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TagModule } from 'primeng/tag';
-import { Tag } from './tag';
-import { TagSet } from './tag-set';
+import { Tag } from '../tag';
+import { TagSet } from '../tag-set';
 
 @Component({
-  selector: 'inf-tag-set',
+  selector: 'inf-tag-set-edit',
   standalone: true,
   imports: [TagModule],
-  templateUrl: './tag-set.component.html',
-  styleUrl: './tag-set.component.scss',
+  templateUrl: './tag-set-edit.component.html',
+  styleUrl: './tag-set-edit.component.scss',
 })
-export class TagSetComponent implements OnInit {
+export class TagSetEditComponent implements OnInit {
   @Input() tags: Tag[];
   @Input() removable: boolean;
 
@@ -29,8 +29,12 @@ export class TagSetComponent implements OnInit {
   }
 
   onRemoveTag(tag: Tag) {
-    console.log('Remove ' + tag.label);
-    this.removeTag(tag);
+    if (!tag.disabled) {
+      console.log('Remove ' + tag.label);
+      this.removeTag(tag);
+    } else {
+      console.log('Could not remove disabled tag ' + tag.label);
+    }
   }
 
   removeTag(tag: Tag) {
@@ -41,3 +45,4 @@ export class TagSetComponent implements OnInit {
     console.log('Clicked on tag ' + tag.label);
   }
 }
+

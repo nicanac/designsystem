@@ -2,51 +2,8 @@
   <h2 class="section-title">Indicators</h2>
   <!-- Tag/Chip -->
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box">
-    <div>
-      <p-tag
-        value="Tag"
-        [rounded]="true"
-      />
-    </div>
-  </div>
-  <div class="section-box">
-    <div>
-      <p-tag
-        value="Tag disabled"
-        [rounded]="true"
-      />
-    </div>
-  </div>
-
-  <div class="section-box">
-    <p-tag [rounded]="true">
-      <span class="text-base">Tag with icon</span>
-      <i class="fa-regular fa-xmark"></i>
-    </p-tag>
-  </div>
-  <div class="section-box">
-    <p-tag [rounded]="true">
-      <span class="text-base">Tag with icon disabled</span>
-      <i class="fa-regular fa-xmark"></i>
-    </p-tag>
-  </div>
-
-  <div class="section-box">
-    <p-tag [rounded]="true">
-      <i class="fa-regular fa-icons"></i>
-      <span class="text-base">Tag with icons</span>
-      <i class="fa-regular fa-xmark"></i>
-    </p-tag>
-  </div>
-  <div class="section-box">
-    <p-tag [rounded]="true">
-      <i class="fa-regular fa-icons"></i>
-      <span class="text-base">Tag with icons disabled</span>
-      <i class="fa-regular fa-xmark"></i>
-    </p-tag>
-  </div>
-
+ 
+  <h6>Tag Set Edit</h6>
   <div class="section-box --large">
     <div style="display: inline">
       <input
@@ -55,9 +12,15 @@
       />
       <button (click)="addFruit(fruitInput.value)">Add</button>
     </div>
-    <inf-tag-set
+    <inf-tag-set-edit
       [tags]="fruits"
       [removable]="true"
-    ></inf-tag-set>
+    ></inf-tag-set-edit>
+  </div>
+
+  <h6>Tag Set Choice</h6>
+  <div class="section-box --large">
+    <inf-tag-set-choice
+    [tags]="furniture"></inf-tag-set-choice>
   </div>
 </section>
