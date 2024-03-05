@@ -10,17 +10,6 @@
   <div class="section-box">
     <p-dropdown [options]="cities" [(ngModel)]="cities[1]" [disabled]="true" optionLabel="name"></p-dropdown>
   </div>
-  <div class="section-box">
-    <p-dropdown [options]="groupedCities" [(ngModel)]="selectedCity3" placeholder="Select a City" [group]="true">
-      <ng-template let-group pTemplate="group">
-        <div class="flex align-items-center">
-          <img src="assets/images/flag_placeholder.png" [class]="'mr-2 flag flag-' + group.value" style="width: 20px" />
-          <span>{{group.label}}</span>
-        </div>
-      </ng-template>
-    </p-dropdown>
-  </div>
-
 
   <div class="section-box">
     <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" placeholder="Select a Country">
@@ -39,10 +28,6 @@
         </div>
       </ng-template>
     </p-dropdown>
-  </div>
-  <div class="section-box">
-    <p-dropdown [options]="items" [(ngModel)]="selectedItem1" placeholder="Select Item" [virtualScroll]="true"
-      [virtualScrollItemSize]="38"></p-dropdown>
   </div>
   <div class="section-box">
     <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [filter]="true" filterBy="name"
