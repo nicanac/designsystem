@@ -1,13 +1,26 @@
 .p-progressbar {
+    //display: inline-flex;
+    //display: flex;
+    flex-flow: row;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--8-px, 8px);
     border: $progressBarBorder;
     height: $progressBarHeight;
-    background: $progressBarBg;
+    //background: $progressBarBg;
+    background: #DFDFDF;
     border-radius: $borderRadius;
+    //color: #02BCF0;
+    //justify-content: space-between;
 
     .p-progressbar-value {
         border: 0 none;
         margin: 0;
-        background: $progressBarValueBg;
+        //background: $progressBarValueBg;
+        background: #02BCF0;
+        .p-progressbar-value-animate {
+            transition: none;
+        }
     }
 
     .p-progressbar-label {

@@ -8,6 +8,7 @@ import {
   InputSwitchComponent,
   InputSwitchLabeledComponent,
   InputTextComponent,
+  ProgressBarComponent,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
@@ -39,6 +40,11 @@ export const formRoutes: Routes = [
     path: 'input-switch-labeled',
     component: InputSwitchLabeledComponent,
     title: 'Input Switch - Labeled ',
+  },
+  {
+    path: 'progress-bar',
+    component: ProgressBarComponent,
+    title: 'Progress Bar',
   },
   {
     path: 'radio-button',
