@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SelectItemGroup, SelectItem } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
-import { SkeletonModule } from 'primeng/skeleton';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface City {
   name: string,
@@ -13,7 +13,7 @@ interface City {
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
-  imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule],
+  imports: [FormsModule,CommonModule ,DropdownModule, DemoPageTitleComponent],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss'
 })

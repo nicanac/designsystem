@@ -1,0 +1,88 @@
+p-dropdown {
+    display: block;
+    width: 100%;
+
+    chevrondownicon,
+    .p-dropdown-trigger {
+        display: none;
+    }
+
+    .p-dropdown:has(.p-dropdown-trigger) {
+        .p-inputtext::after {
+            content:"\f0dd";
+            font-family: 'Font Awesome 6 Pro';
+            font-weight: 800;
+            position: absolute;
+            top: calc(50% - .1em);
+            right: 1.2rem;
+            transform: translate(0, -50%);
+            color: var(--theme-text-subdued);
+            pointer-events: none;
+            font-weight: normal;
+        }
+
+        &:has(.p-inputtext:hover, .p-inputtext:focus, .p-inputtext:focus-visible) .p-inputtext::after {
+            color: var(--theme-text);
+        }
+    }
+
+    .p-dropdown-panel {
+        border-radius: var(--radius-l);
+        padding: var(--spacing-s);
+        overflow: visible;
+        overflow-y: auto;
+        box-shadow: var(--shadow-s);
+    }
+
+    .p-dropdown-items-wrapper {
+        overflow: visible;
+    }
+
+    .p-dropdown-items {
+        padding: 0;
+        overflow: visible;
+
+    }
+
+    p-dropdownitem {
+        overflow: visible;
+    }
+
+    .p-dropdown-item {
+        display: block;
+        position: relative;
+        margin: 0;
+        border-radius: var(--radius-s);
+        background-color: transparent;
+        overflow: visible;
+
+        &::before {
+            content:'';
+            position: absolute;
+            left: calc(var(--spacing-s) * -1);
+            top: .3rem;
+            bottom: .3rem;
+            display: block;
+            width: .4rem;
+            background-color: transparent;
+        }
+
+        &:hover {
+            background-color: var(--theme-bg-items-hover);
+        }
+        
+        &.p-highlight {
+            background-color: transparent;
+            color: var(--theme-text);
+            font-weight: 600;
+
+            &::before {
+                background-color: var(--color-cyan);
+            }
+
+            &.p-focus {
+                background-color: transparent;
+            }
+        }
+    }
+}

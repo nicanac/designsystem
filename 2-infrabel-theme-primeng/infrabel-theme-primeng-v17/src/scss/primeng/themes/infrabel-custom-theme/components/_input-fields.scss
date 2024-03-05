@@ -11,6 +11,9 @@
 // Styles
 // ----------------------------------------------------------------
 
+.p-inputwrapper {
+    width: 100%;
+}
 .p-inputtext {
     @include p-input-basefix;
 
