@@ -13,10 +13,6 @@
       routerLinkActive="--active"
       [routerLinkActiveOptions]="{ exact: true }"
     >
-
-
-
-    <!--&gt;>{{item.status}}<<-->
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
       ></ng-container>
