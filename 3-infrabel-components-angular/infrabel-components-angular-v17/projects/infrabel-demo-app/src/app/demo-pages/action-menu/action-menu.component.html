@@ -19,9 +19,58 @@
       [model]="items"
       [popup]="true"
     >
+      <ng-template
+        pTemplate="item"
+        let-item
+      >
+        @if(item.inputSwitch) {
+        <div class="p-menuitem-link">
+          <p-inputSwitch
+            inputId="inputId"
+            [infLabelText]="item.label"
+            infHasLabelRight
+          />
+        </div>
+        } @else {
+        <div class="p-menuitem">
+          <span
+            [class]="item.icon"
+            class="p-menuitem-icon"
+          ></span>
+          <span class="p-menuitem-text">{{ item.label }}</span>
+        </div>
+        }
+      </ng-template>
     </p-tieredMenu>
   </div>
   <div class="section-box">
+    <p-tieredMenu [model]="items">
+      <ng-template
+        pTemplate="item"
+        let-item
+      >
+        @if(item.inputSwitch) {
+        <div class="p-menuitem-link">
+          <p-inputSwitch
+            inputId="inputId"
+            [infLabelText]="item.label"
+            infHasLabelRight
+          />
+        </div>
+        } @else {
+        <div class="p-menuitem">
+          <span
+            [class]="item.icon"
+            class="p-menuitem-icon"
+          ></span>
+          <span class="p-menuitem-text">{{ item.label }}</span>
+        </div>
+        }
+      </ng-template></p-tieredMenu
+    >
+  </div>
+  <div class="section-box --large">
+    <h2 class="section-title">Actions menu without ng-template</h2>
     <p-tieredMenu [model]="items"> </p-tieredMenu>
   </div>
 </section>

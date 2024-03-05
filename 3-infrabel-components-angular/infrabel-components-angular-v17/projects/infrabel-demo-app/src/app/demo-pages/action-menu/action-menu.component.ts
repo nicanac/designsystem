@@ -3,11 +3,17 @@ import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
+import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
-  imports: [TieredMenuModule, InputSwitchModule, ButtonModule],
+  imports: [
+    TieredMenuModule,
+    InputSwitchModule,
+    ButtonModule,
+    LabelTextDirective,
+  ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
 })
@@ -48,6 +54,7 @@ export class ActionMenuComponent {
       { separator: true },
       {
         label: 'Activate an option',
+        inputSwitch: true,
       },
       { separator: true },
       {
