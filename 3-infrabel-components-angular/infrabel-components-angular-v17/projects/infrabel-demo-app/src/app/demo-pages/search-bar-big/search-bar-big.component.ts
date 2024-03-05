@@ -1,26 +1,25 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import {SearchBarComponent} from "@infrabel/infrabel-components-angular/src/lib/search-bar/search-bar.component";
+import { SearchBarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-search-bar-big',
   standalone: true,
   imports: [DemoPageTitleComponent, SearchBarComponent],
   templateUrl: './search-bar-big.component.html',
-  styleUrl: './search-bar-big.component.scss'
+  styleUrl: './search-bar-big.component.scss',
 })
 export class SearchBarBigComponent {
-
   country = ['Argentina', 'Belgium', 'France', 'Morocco', 'Portugal', 'Spain'];
 
-  textOutput= '';
+  textOutput = '';
 
-  newItemSelected(item: string){
+  newItemSelected(item: string) {
     this.textOutput = item;
   }
 
-  onClickAutoCompleteButton(event: any){
-    window.location.href= 'https://www.infrabel.be/nl';
+  onClickAutoCompleteButton(event: any) {
+    window.location.href = 'https://www.infrabel.be/nl';
   }
-
 }
+

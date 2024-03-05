@@ -1,46 +1,39 @@
-import {Component, EventEmitter, Input, OnInit, Output, SimpleChange} from '@angular/core';
-import {AutoCompleteCompleteEvent, AutoCompleteModule} from "primeng/autocomplete";
-import {FormsModule} from "@angular/forms";
-import {ButtonModule} from "primeng/button";
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  AutoCompleteCompleteEvent,
+  AutoCompleteModule,
+} from 'primeng/autocomplete';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'inf-search-bar',
   standalone: true,
-  imports: [
-    AutoCompleteModule,
-    FormsModule,
-    ButtonModule
-  ],
+  imports: [AutoCompleteModule, FormsModule, ButtonModule],
   templateUrl: './search-bar.component.html',
-  styleUrl: './search-bar.component.scss'
+  styleUrl: './search-bar.component.scss',
 })
-export class SearchBarComponent{
+export class SearchBarComponent {
+  @Output() newItemEvent = new EventEmitter<string>();
 
+  @Output() onClickEvent = new EventEmitter<any>();
+
+  items: any[];
+  selectedItem: string;
+  suggestions: string[];
+  dataToFilter: string[];
 
   @Input() set data(val: string[]) {
     this.dataToFilter = val;
   }
 
-  @Output() newItemEvent = new EventEmitter<string>();
-
-  @Output() onClickEvent = new EventEmitter<any>();
-
-
-  items: any[] | undefined;
-
-  selectedItem: string;
-
-  suggestions: string[];
-
-  dataToFilter: string[];
-
-  search(event: AutoCompleteCompleteEvent){
-    let filtered: any[] = [];
-    let query = event.query;
+  search(event: AutoCompleteCompleteEvent) {
+    const filtered: any[] = [];
+    const query = event.query;
 
     for (let i = 0; i < (this.dataToFilter as any[])?.length; i++) {
-      let country = (this.dataToFilter as any[])[i];
-      if (country.toLowerCase().indexOf(query.toLowerCase()) == 0) {
+      const country = (this.dataToFilter as any[])[i];
+      if (country.toLowerCase().indexOf(query.toLowerCase()) === 0) {
         filtered.push(country);
       }
     }
@@ -52,8 +45,8 @@ export class SearchBarComponent{
     this.newItemEvent.emit(this.selectedItem);
   }
 
-  onClick(){
+  onClick() {
     this.onClickEvent.emit();
   }
-
 }
+

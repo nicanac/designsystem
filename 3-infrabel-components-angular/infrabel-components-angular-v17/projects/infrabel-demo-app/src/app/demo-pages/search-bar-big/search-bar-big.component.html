@@ -6,11 +6,12 @@
     <inf-search-bar
       [data]="country"
       (newItemEvent)="newItemSelected($event)"
-      (onClickEvent)="onClickAutoCompleteButton($event)">
+      (onClickEvent)="onClickAutoCompleteButton($event)"
+    >
     </inf-search-bar>
-    <br>
+    <br />
     The selected item from the search bar auto-complete component is:
-    <div class="">{{textOutput}}</div>
+    <div class="">{{ textOutput }}</div>
   </div>
 </section>
 
