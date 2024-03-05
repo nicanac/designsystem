@@ -29,7 +29,7 @@
 
 
 /* Styles for smaller container width */
-@media (max-width: 2000px) {
+@container (max-width: 475px) {
   ::ng-deep .p-breadcrumb {
     //background-color: transparent !important;
 
