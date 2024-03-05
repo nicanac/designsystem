@@ -3,12 +3,13 @@
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --large">
-    <p-dropdown [options]="cities" [(ngModel)]="selectedCity1" placeholder="Select a City" optionLabel="name" [showClear]="true"></p-dropdown>
-
+    <p-dropdown [options]="cities" [(ngModel)]="selectedCity1" placeholder="Select a City" optionLabel="name"></p-dropdown>
   </div>
+  
   <div class="section-box">
-    <p-dropdown [options]="cities" [(ngModel)]="selectedCity2" [editable]="true" optionLabel="name"></p-dropdown>
+    <p-dropdown [options]="cities" [(ngModel)]="selectedCity2" [editable]="true" optionLabel="name" placeholder="Type something"></p-dropdown>
   </div>
+
   <div class="section-box">
     <p-dropdown [options]="groupedCities" [(ngModel)]="selectedCity3" placeholder="Select a City" [group]="true">
       <ng-template let-group pTemplate="group">
@@ -22,7 +23,7 @@
 
 
   <div class="section-box">
-    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [showClear]="true" placeholder="Select a Country">
+    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" placeholder="Select a Country">
       <ng-template pTemplate="selectedItem">
           <div class="flex align-items-center gap-2" *ngIf="selectedCountry">
               <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'mr-s flag --square flag-' + selectedCountry.code.toLowerCase()" />
@@ -37,6 +38,7 @@
       </ng-template>
   </p-dropdown>
   </div>
+  
   <div class="section-box">
     <p-dropdown [options]="items" [(ngModel)]="selectedItem1" placeholder="Select Item" [virtualScroll]="true" [virtualScrollItemSize]="38"></p-dropdown>
   </div>
