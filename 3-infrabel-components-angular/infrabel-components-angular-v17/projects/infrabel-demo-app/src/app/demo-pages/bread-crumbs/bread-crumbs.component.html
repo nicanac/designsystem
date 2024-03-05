@@ -7,11 +7,19 @@
   <demo-page-title subtitle></demo-page-title>
   <h3 class="section-title --subtitle">Default</h3>
   <div class="section-box --large">
-    <p-breadcrumb class="max-w-full" [model]="itemsView" ></p-breadcrumb>
+    <p-breadcrumb class="max-w-full" [model]="itemsView"  >
+      <ng-template pTemplate="separator">
+        /
+      </ng-template>
+    </p-breadcrumb>
   </div>
   <h3 class="section-title --subtitle">Responsive</h3>
   <div class="section-box ">
-    <p-breadcrumb [model]="itemsReponsive" ></p-breadcrumb>
+    <p-breadcrumb [model]="itemsReponsive" >
+      <ng-template pTemplate="separator">
+        /
+      </ng-template>
+    </p-breadcrumb>
   </div>
   <div class="section-box">
   </div>
