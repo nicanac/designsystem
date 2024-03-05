@@ -48,8 +48,8 @@ export class DropdownComponent {
   loading: boolean = false;
 
   loadLazyTimeout: any;
-  itemsm: MenuItem[] | undefined;
-  constructor( private http: HttpClient,private router: Router ) {
+
+  constructor( ) {
       this.items = [];
       for (let i = 0; i < 10000; i++) {
           this.items.push({label: 'Item ' + i, value: 'Item ' + i});
@@ -105,34 +105,7 @@ export class DropdownComponent {
           {name: 'Spain', code: 'ES'},
           {name: 'United States', code: 'US'}
       ];
-      this.itemsm = [
-        {
-          label: 'Router',
-          icon: 'pi pi-check',
-          items: [
-            {
-              label: 'Theming',
-              route: '/theming',
-            },
-            {
-              label: 'Colors',
-              route: '/colors',
-            },
-          ],
-        },
-        {
-          label: 'Input Switch',
-          icon: 'pi pi-home',
-          items: [
-            {
-              label: 'Input',
-            },
-            {
-              label: 'Input',
-            },
-          ],
-        },
-      ];
+
       this.lazyItems = Array.from({ length: 100000 });
   }
 
