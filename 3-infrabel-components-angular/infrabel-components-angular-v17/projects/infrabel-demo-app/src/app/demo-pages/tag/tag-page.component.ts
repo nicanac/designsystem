@@ -14,28 +14,30 @@ import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/ta
     imports: [DemoPageTitleComponent, TagModule, TagSetEditComponent, TagSetChoiceComponent]
 })
 export class TagPageComponent {
+
   @ViewChild(TagSetEditComponent) tagSetComponent: TagSetEditComponent;
 
   fruits: Tag[] = [
-    new Tag('Apple', 'far fa-icons'),
-    new Tag('Banana', 'far fa-icons'),
-    new Tag('Cherry', 'far fa-icons', true)
+    {label: 'Apple', iconClass: null, disabled: false},
+    {label: 'Banana', iconClass: null, disabled: true},
+    {label: 'Cherry', iconClass: 'far fa-icons', disabled: false},
+    {label: 'Strawberry', iconClass: 'far fa-icons', disabled: true},
   ];
 
   furniture: TagChoice[] = [
-    new TagChoice(new Tag('Armchair'), false),
-    new TagChoice(new Tag('Bed', 'far fa-icons'), false),
-    new TagChoice(new Tag('Carpet', 'far fa-icons'), false),
-    new TagChoice(new Tag('Chair'), true),
-    new TagChoice(new Tag('Cupboard'), false),
-    new TagChoice(new Tag('Lamp'), true),
-    new TagChoice(new Tag('Table', 'far fa-icons', true), false),
-    new TagChoice(new Tag('Workbench', '', true), true)
+    {label: 'Armchair', iconClass: null, selected: false, disabled: false},
+    {label: 'Bed', iconClass: null, selected: false, disabled: true},
+    {label: 'Carpet', iconClass: null, selected: true, disabled: false},
+    {label: 'Chair', iconClass: null, selected: true, disabled: true},
+    {label: 'Desk', iconClass: 'far fa-icons', selected: false, disabled: false},
+    {label: 'Lamp', iconClass: 'far fa-icons', selected: false, disabled: true},
+    {label: 'Mirror', iconClass: 'far fa-icons', selected: true, disabled: false},
+    {label: 'Workbench', iconClass: 'far fa-icons', selected: true, disabled: true}
   ];
 
-  addFruit(fruit: string) {
+  addFruit(fruit: string, iconClass: string, disabled: boolean) {
     if (!!fruit) {
-      this.tagSetComponent.addTag(new Tag(fruit));
+      this.tagSetComponent.addTag({label: fruit, iconClass: iconClass, disabled: disabled});
     }
   }
 }

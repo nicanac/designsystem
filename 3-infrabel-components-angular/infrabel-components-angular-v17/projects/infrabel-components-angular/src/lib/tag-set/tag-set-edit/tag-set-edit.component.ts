@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { TagModule } from 'primeng/tag';
 import { Tag } from '../tag';
-import { TagSet } from '../tag-set';
+import { TagSet } from './tag-set';
 
 @Component({
   selector: 'inf-tag-set-edit',
@@ -14,18 +14,18 @@ export class TagSetEditComponent implements OnInit {
   @Input() tags: Tag[];
   @Input() removable: boolean;
 
-  workingCopyOfTags: TagSet;
+  tagSet: TagSet;
 
   ngOnInit(): void {
-    this.workingCopyOfTags = new TagSet();
-    this.tags.forEach((tag) => this.addTag(tag));
+    this.tagSet = new TagSet();
+    this.tags?.forEach((tag) => this.addTag(tag));
     if (!this.removable) {
       this.removable = false;
     }
   }
 
   addTag(tag: Tag) {
-    this.workingCopyOfTags.add(tag);
+    this.tagSet.add(tag);
   }
 
   onRemoveTag(tag: Tag) {
@@ -34,7 +34,7 @@ export class TagSetEditComponent implements OnInit {
   }
 
   removeTag(tag: Tag) {
-    this.workingCopyOfTags.delete(tag);
+    this.tagSet.delete(tag.label);
   }
 
   onClickTag(tag: Tag) {
