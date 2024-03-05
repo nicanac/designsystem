@@ -17,19 +17,19 @@ export class TagPageComponent {
   @ViewChild(TagSetEditComponent) tagSetComponent: TagSetEditComponent;
 
   fruits: Tag[] = [
-    new Tag('Apple', 'fa-regular fa-apple-whole'),
-    new Tag('Banana', 'fa-regular fa-banana'),
-    new Tag('Cherry', 'fa-regular fa-cherries', true)
+    new Tag('Apple', 'far fa-icons'),
+    new Tag('Banana', 'far fa-icons'),
+    new Tag('Cherry', 'far fa-icons', true)
   ];
 
   furniture: TagChoice[] = [
     new TagChoice(new Tag('Armchair'), false),
-    new TagChoice(new Tag('Bed', 'fa-regular fa-bed'), false),
-    new TagChoice(new Tag('Carpet', 'fa-regular fa-rug'), false),
+    new TagChoice(new Tag('Bed', 'far fa-icons'), false),
+    new TagChoice(new Tag('Carpet', 'far fa-icons'), false),
     new TagChoice(new Tag('Chair'), true),
     new TagChoice(new Tag('Cupboard'), false),
     new TagChoice(new Tag('Lamp'), true),
-    new TagChoice(new Tag('Table', 'fa-regular fa-table-picnic', true), false),
+    new TagChoice(new Tag('Table', 'far fa-icons', true), false),
     new TagChoice(new Tag('Workbench', '', true), true)
   ];
 

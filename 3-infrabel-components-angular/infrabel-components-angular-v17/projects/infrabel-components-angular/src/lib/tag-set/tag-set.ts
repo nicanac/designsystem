@@ -14,9 +14,11 @@ export class TagSet implements Iterable<Tag> {
   }
 
   delete(tag: Tag) {
-    const index: number = this.findIndex(tag);
-    if (index > -1) {
-      this.tags.splice(index, 1);
+    if (!tag.disabled) {
+      const index: number = this.findIndex(tag);
+      if (index > -1) {
+        this.tags.splice(index, 1);
+      }
     }
   }
 
@@ -42,3 +44,4 @@ export class TagSet implements Iterable<Tag> {
     };
   }
 }
+
