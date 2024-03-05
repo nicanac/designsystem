@@ -41,12 +41,11 @@
   {{ item.label }}
 
   @if(item.status === status.work_in_progress) {
-     work in progress // add your icon here
+    
   } @else if(item.status === status.waiting_for_validation) {
-    Waiting_for_validation // add your icon here
+    <i class="circlebadge"></i>
   } @else if(item.status === status.ui_validated) {
-    Ui_validated // add your icon here
+    <i class="circlebadge --success"></i>
   }
-  <!-- TODO: would like to use Enum instead of 0,1,2 -->
 </ng-template>
 

@@ -26,24 +26,20 @@ export enum Status  {
 }
 
 export const visualsMediaRoutes: Routes = [
-  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo', data : {} },
+  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo', data : {status: Status.ui_validated} },
 ];
 
 export const actionRoutes: Routes = [
-  { path: '', component: ButtonComponent, title: 'Button',data : {status: Status.work_in_progress } },
-  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button',data : {status: Status.work_in_progress } },
-  { path: 'link-button', component: LinkButtonComponent, title: 'Link Button',data : {status: Status.work_in_progress } },
-  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',data : {status: Status.work_in_progress }
-  },
-  { path: '', component: ButtonComponent, title: 'Button',data : {status: Status.work_in_progress } },
-  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button',data : {status: Status.ui_validated } },
+  { path: '', component: ButtonComponent, title: 'Button',data : {status: Status.waiting_for_validation } },
+  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button',data : {status: Status.waiting_for_validation } },
   { path: 'link-button', component: LinkButtonComponent, title: 'Link Button',data : {status: Status.waiting_for_validation } },
+  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',data : {status: Status.waiting_for_validation }},
 ];
 
 
 
 export const formRoutes: Routes = [
-  { path: 'input-text', component: InputTextComponent, title: 'Input Text',data : {status: Status.work_in_progress } },
+  { path: 'input-text', component: InputTextComponent, title: 'Input Text',data : {status: Status.waiting_for_validation } },
   {
     path: 'input-labeled',
     component: InputLabeledComponent,
@@ -51,25 +47,25 @@ export const formRoutes: Routes = [
     data : {status: Status.work_in_progress }
 
   },
-  { path: 'text-area', component: TextAreaComponent, title: 'Text area',data : {status: Status.work_in_progress }},
+  { path: 'text-area', component: TextAreaComponent, title: 'Text area',data : {status: Status.waiting_for_validation }},
   {
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Input Switch',
-    data : {status: Status.work_in_progress }
+    data : {status: Status.waiting_for_validation }
   },
-  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox',data : {status: Status.work_in_progress } },
+  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox',data : {status: Status.waiting_for_validation } },
   {
     path: 'checkbox-3-state',
     component: Checkbox3StateComponent,
     title: 'Checkbox (3 states)',
-    data : {status: Status.work_in_progress }
+    data : {status: Status.waiting_for_validation }
   },
   {
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data : {status: Status.work_in_progress }
+    data : {status: Status.waiting_for_validation }
   },
   {
     path: 'date-picker',
