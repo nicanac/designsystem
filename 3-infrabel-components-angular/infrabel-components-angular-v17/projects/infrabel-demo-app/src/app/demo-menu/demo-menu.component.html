@@ -48,11 +48,9 @@
      work in progress // add your icon here
   } @else if(item.status === 1) {
     Waiting_for_validation // add your icon here
-  } @else {
+  } @else if(item.status === 2) {
     Ui_validated // add your icon here
   }
-  <!--<i class="far fa-check"></i>
-  <i class="far fa-check &#45;&#45;success"></i>-->
+  <!-- TODO: would like to use Enum instead of 0,1,2 -->
 </ng-template>
-<!-- TODO : could you add some spacing for the 2 level of items: buttons, input switch, ... -->
 

@@ -42,7 +42,7 @@ export class DemoMenuComponent implements OnInit {
     return routes.map((x) => ({
       label: <string>x.title,
       routerLink: x.path,
-      status: x.data?.['status']
+      status: x.data?.['status'] ?? -1
     }));
   }
 }
