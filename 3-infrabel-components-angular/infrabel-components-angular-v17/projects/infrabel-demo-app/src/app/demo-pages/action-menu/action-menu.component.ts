@@ -1,12 +1,61 @@
 import { Component } from '@angular/core';
+import { MenuItem } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { TieredMenuModule } from 'primeng/tieredmenu';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
-  imports: [],
+  imports: [TieredMenuModule, InputSwitchModule, ButtonModule],
   templateUrl: './action-menu.component.html',
-  styleUrl: './action-menu.component.scss'
+  styleUrl: './action-menu.component.scss',
 })
 export class ActionMenuComponent {
+  items: MenuItem[];
 
+  constructor() {
+    this.items = [
+      {
+        icon: 'far fa-arrow-down-to-bracket',
+        label: 'Download PDF',
+        routerLink: '/action-menu',
+      },
+      { separator: true },
+      {
+        icon: 'far fa-grid-2',
+        label: 'Action with submenu',
+        items: [
+          { icon: 'far fa-objects-align-left', label: 'Sub action 1' },
+          { icon: 'far fa-objects-align-right', label: 'Sub action 2' },
+          { separator: true },
+          {
+            icon: 'far fa-objects-align-top',
+            label: 'Sub action disabled',
+            disabled: true,
+          },
+        ],
+      },
+      { separator: true },
+      {
+        icon: 'far fa-pen',
+        label: 'Edit',
+      },
+      {
+        icon: 'far fa-paste',
+        label: 'Duplicate',
+      },
+      { separator: true },
+      {
+        label: 'Activate an option',
+      },
+      { separator: true },
+      {
+        icon: 'far fa-sparkles',
+        label: 'More actions',
+      },
+      { separator: true },
+      { label: 'Disabled', disabled: true },
+    ];
+  }
 }
