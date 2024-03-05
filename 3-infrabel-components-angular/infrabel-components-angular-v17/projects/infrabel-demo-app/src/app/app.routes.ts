@@ -51,14 +51,10 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-];
-
-export const paginationRoutes: Routes = [
   { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
 ];
 
 export const routes: Routes = [
-  ...paginationRoutes,
   ...actionRoutes,
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
