@@ -13,7 +13,6 @@ export class PaginatorDirective implements OnInit {
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any): void {
-    console.log(`${event}`);
     this.determinePageLinkSize();
   }
 
@@ -30,6 +29,5 @@ export class PaginatorDirective implements OnInit {
       this.paginator.pageLinkSize = this.desktopPageLinksSize;
       this.paginator.updatePageLinks();
     }
-    console.log(`SCREEN SIZE : ${screenWidth} - PAGE LINK : ${this.paginator.pageLinkSize}`);
   }
 }

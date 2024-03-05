@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Paginator, PaginatorModule,  } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
@@ -17,7 +17,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   templateUrl: './paginator.component.html',
   styleUrl: './paginator.component.scss'
 })
-export class PaginatorComponent implements OnInit, AfterViewInit {
+export class PaginatorComponent {
   @ViewChild('paginator1') paginator1: Paginator;
   @ViewChild('paginator2') paginator2: Paginator;
 
@@ -69,14 +69,6 @@ export class PaginatorComponent implements OnInit, AfterViewInit {
     { field: 'brand', header: 'Brand' },
     { field: 'color', header: 'Color' }
   ];
-
-  ngOnInit(): void {
-    console.log('INIT');
-  }
-
-  ngAfterViewInit(): void {
-    console.log('AFTERVIEWINIT');
-  }
 
   onPageChangeOnPaginator1(event: any): void {
     this.firstOnPaginator1 = event.page * this.rowsOnPaginator1;
