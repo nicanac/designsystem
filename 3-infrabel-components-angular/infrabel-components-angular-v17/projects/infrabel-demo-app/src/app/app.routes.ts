@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import {
+  AppnameLogoPageComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -12,13 +13,28 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarBigComponent
+  SearchBarBigComponent,
 } from './demo-pages';
+import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
+import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
+
+export const visualsMediaRoutes: Routes = [
+  {
+    path: 'appname-logo',
+    component: AppnameLogoPageComponent,
+    title: 'Appname Logo',
+  },
+];
 
 export const actionRoutes: Routes = [
   { path: '', component: ButtonComponent, title: 'Button' },
   { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
   { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
+  {
+    path: 'theme-switch',
+    component: ThemeSwitchComponent,
+    title: 'Theme switch',
+  },
 ];
 
 export const formRoutes: Routes = [
@@ -51,10 +67,16 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-  { path: 'search-bar-big', component: SearchBarBigComponent, title: 'Search Bar (Big)' },
+  {
+    path: 'search-bar-big',
+    component: SearchBarBigComponent,
+    title: 'Search Bar (Big)',
+  },
+  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
 ];
 
 export const routes: Routes = [
+  ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },

@@ -13,8 +13,7 @@
 }
 
 @each $hx, $value in $headings {
-  #{$hx},
-  .title-#{$hx} {
+  #{$hx} {
     @include title($hx);
   }
 }
