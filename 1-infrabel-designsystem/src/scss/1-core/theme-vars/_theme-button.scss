@@ -18,7 +18,6 @@ $theme-colors: map-extend(
             'light': var(--theme-primary),
             'dark': var(--theme-primary),
         ),
-
         "button-primary-surface-hover": (
             'light': var(--theme-primary-hover),
             'dark': var(--theme-primary-hover),
@@ -31,7 +30,6 @@ $theme-colors: map-extend(
             'light': var(--theme-primary-hover),
             'dark': var(--theme-primary-hover),
         ),
-
         "button-primary-surface-focus": (
             'light': var(--theme-primary-hover),
             'dark': var(--theme-primary-hover),
