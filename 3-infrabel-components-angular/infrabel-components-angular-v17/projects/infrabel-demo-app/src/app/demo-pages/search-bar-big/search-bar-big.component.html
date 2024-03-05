@@ -1,0 +1,16 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Radio Button -->
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <inf-search-bar
+      [data]="country"
+      (newItemEvent)="newItemSelected($event)"
+      (onClickEvent)="onClickAutoCompleteButton($event)">
+    </inf-search-bar>
+    <br>
+    The selected item from the search bar auto-complete component is:
+    <div class="">{{textOutput}}</div>
+  </div>
+</section>
+

@@ -12,6 +12,7 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
+  SearchBarBigComponent
 } from './demo-pages';
 
 export const actionRoutes: Routes = [
@@ -50,6 +51,7 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
+  { path: 'search-bar-big', component: SearchBarBigComponent, title: 'Search Bar (Big)' },
 ];
 
 export const routes: Routes = [
