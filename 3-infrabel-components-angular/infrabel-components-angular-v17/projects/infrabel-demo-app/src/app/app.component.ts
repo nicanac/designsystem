@@ -23,5 +23,4 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
-
 }
