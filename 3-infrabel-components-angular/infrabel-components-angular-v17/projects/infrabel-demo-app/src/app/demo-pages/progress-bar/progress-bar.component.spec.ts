@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProgressBarComponent } from './progress-bar.component';
+import { ProgressBarDemo } from './progress-bar.component';
 
 describe('InputTextComponent', () => {
-  let component: ProgressBarComponent;
-  let fixture: ComponentFixture<ProgressBarComponent>;
+  let component: ProgressBarDemo;
+  let fixture: ComponentFixture<ProgressBarDemo>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProgressBarComponent]
+      imports: [ProgressBarDemo]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(ProgressBarComponent);
+    fixture = TestBed.createComponent(ProgressBarDemo);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
