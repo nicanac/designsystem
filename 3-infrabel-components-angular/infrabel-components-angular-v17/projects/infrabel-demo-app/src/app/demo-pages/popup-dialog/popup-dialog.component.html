@@ -1,1 +1,34 @@
-<p>popup-dialog works!</p>
+<section class="section">
+  <h2 class="section-title">Popup dialog</h2>
+  <div class="section-box --large">
+    <p-button
+      (click)="visible = !visible"
+      icon="far fa-check"
+      label="Show"
+    ></p-button>
+    <p-dialog [(visible)]="visible">
+      <ng-template pTemplate="header">
+        <span class="far fa-check"></span>
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="visible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="visible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+</section>
