@@ -1,6 +1,6 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Paginator, PaginatorModule,  } from 'primeng/paginator';
+import { PaginatorModule,  } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';

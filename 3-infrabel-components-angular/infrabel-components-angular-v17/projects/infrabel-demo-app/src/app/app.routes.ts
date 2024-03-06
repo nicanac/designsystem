@@ -60,9 +60,8 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
   { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
 ];
 
 export const routes: Routes = [
