@@ -1,0 +1,5 @@
+@each $hx, $value in $headings {
+    .title-#{$hx} {
+      @include title($hx);
+    }
+  }
