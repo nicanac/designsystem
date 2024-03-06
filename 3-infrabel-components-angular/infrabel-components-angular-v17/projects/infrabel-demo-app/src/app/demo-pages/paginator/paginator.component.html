@@ -3,7 +3,6 @@
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --large">
     <p-paginator
-      #paginator1
       [first]="firstOnPaginator1"
       [rows]="rowsOnPaginator1"
       [showFirstLastIcon]="true"
@@ -14,7 +13,6 @@
 
   <div class="section-box --large">
     <p-paginator
-      #paginator2
       [first]="firstOnPaginator2"
       [rows]="rowsOnPaginator2"
       [showFirstLastIcon]="true"
@@ -22,6 +20,18 @@
       [totalRecords]="totalRecordsOnPaginator2"
       currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
       (onPageChange)="onPageChangeOnPaginator2($event)">
+    </p-paginator>
+  </div>
+
+  <div class="section-box --large">
+    <p-paginator
+      [first]="firstOnPaginator3"
+      [rows]="rowsOnPaginator3"
+      [showFirstLastIcon]="false"
+      [showCurrentPageReport]="true"
+      [totalRecords]="totalRecordsOnPaginator3"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      (onPageChange)="onPageChangeOnPaginator3($event)">
     </p-paginator>
   </div>
 

@@ -18,17 +18,17 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   styleUrl: './paginator.component.scss'
 })
 export class PaginatorComponent {
-  @ViewChild('paginator1') paginator1: Paginator;
-  @ViewChild('paginator2') paginator2: Paginator;
-
   firstOnPaginator1 = 0;
   firstOnPaginator2 = 0;
+  firstOnPaginator3 = 0;
 
   rowsOnPaginator1 = 10;
   rowsOnPaginator2 = 10;
+  rowsOnPaginator3 = 10;
 
   totalRecordsOnPaginator1 = 200;
   totalRecordsOnPaginator2 = 200;
+  totalRecordsOnPaginator3 = 200;
 
   cars = [
     { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
@@ -76,5 +76,9 @@ export class PaginatorComponent {
 
   onPageChangeOnPaginator2(event: any): void {
     this.firstOnPaginator2 = event.page * this.rowsOnPaginator2;
+  }
+
+  onPageChangeOnPaginator3(event: any): void {
+    this.firstOnPaginator3 = event.page * this.rowsOnPaginator3;
   }
 }

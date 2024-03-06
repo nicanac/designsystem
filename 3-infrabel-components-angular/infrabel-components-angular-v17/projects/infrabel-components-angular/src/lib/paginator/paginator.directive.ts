@@ -11,8 +11,8 @@ export class PaginatorDirective implements OnInit {
 
   constructor(private paginator: Paginator) {}
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: any): void {
+  @HostListener('window:resize')
+  onResize(): void {
     this.determinePageLinkSize();
   }
 
@@ -24,10 +24,9 @@ export class PaginatorDirective implements OnInit {
     const screenWidth = window.innerWidth;
     if (screenWidth < 640) {
       this.paginator.pageLinkSize = this.mobilePageLinksSize;
-      this.paginator.updatePageLinks();
     } else {
       this.paginator.pageLinkSize = this.desktopPageLinksSize;
-      this.paginator.updatePageLinks();
     }
+    this.paginator.updatePageLinks();
   }
 }

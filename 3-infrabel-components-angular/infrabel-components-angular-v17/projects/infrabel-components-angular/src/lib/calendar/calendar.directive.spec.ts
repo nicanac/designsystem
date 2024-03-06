@@ -1,27 +1,52 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarDirective } from './calendar.directive';
-import { Calendar } from 'primeng/calendar';
-/*
+import { Calendar, CalendarModule } from 'primeng/calendar';
+import { Component, ViewChild } from '@angular/core';
+
+@Component({
+  template: `
+    <div>
+      <p-calendar #calendar inputId="datepicker-test"></p-calendar>
+    </div>
+  `,
+  standalone: true,
+  imports: [CalendarModule, CalendarDirective],
+})
+class TestComponent  {
+  @ViewChild('calendar') calendar: Calendar;
+}
+
+
 describe('CalendarDirective', () => {
-  let directive: CalendarDirective;
-  let calendar: Calendar;
+  let fixture: ComponentFixture<TestComponent>;
 
-  beforeEach(() => {
-
-    calendar = new Calendar(); 
-
+  beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [
-        CalendarDirective,
-        { provide: Calendar, useValue: calendar }
-      ] 
-    });
+      imports: [CalendarDirective, TestComponent],
+      providers: [Calendar]
+    }).compileComponents();
 
-    directive = TestBed.inject(CalendarDirective); 
+    fixture = TestBed.createComponent(TestComponent);
+    fixture.detectChanges();
   });
 
-  it('should create an instance', () => {
-    expect(directive).toBeTruthy();
+  it('should create an test component instance', () => {
+    expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('show icon property of calendar should be true', () => {
+    expect(fixture.componentInstance.calendar.showIcon).toBeTruthy();
+  });
+
+  it('date format property of calendar should be dd-mm-yy', () => {
+    expect(fixture.componentInstance.calendar.dateFormat).toBe('dd-mm-yy');
+  });
+
+  it('first day of week property of calendar should be dd-mm-yy', () => {
+    expect(fixture.componentInstance.calendar.firstDayOfWeek).toBe(1);
+  });
+
+  it('show button bar property of calendar should be dd-mm-yy', () => {
+    expect(fixture.componentInstance.calendar.showButtonBar).toBeFalsy();
   });
 });
-*/
