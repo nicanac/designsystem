@@ -1,0 +1,57 @@
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { DropdownModule } from 'primeng/dropdown';
+import { MultiSelectModule } from 'primeng/multiselect';
+
+interface ListElement {
+  name: string,
+  code: string
+}
+
+@Component({
+  selector: 'demo-dropdown',
+  standalone: true,
+  imports: [FormsModule, CommonModule, DropdownModule, MultiSelectModule],
+  templateUrl: './dropdown.component.html',
+  styleUrl: './dropdown.component.scss'
+})
+export class DropdownComponent {
+  cities: ListElement[];
+
+  selectedCity1: ListElement;
+
+  selectedCountry: ListElement;
+
+  selectedCountry1: ListElement;
+
+  countries: ListElement[];
+
+  selectedItemMulti: string;
+
+
+  constructor() {
+    this.cities = [
+      { name: 'New York', code: 'NY' },
+      { name: 'Rome', code: 'RM' },
+      { name: 'London', code: 'LDN' },
+      { name: 'Istanbul', code: 'IST' },
+      { name: 'Paris', code: 'PRS' }
+    ];
+
+    this.countries = [
+      { name: 'Australia', code: 'AU' },
+      { name: 'Brazil', code: 'BR' },
+      { name: 'China', code: 'CN' },
+      { name: 'Egypt', code: 'EG' },
+      { name: 'France', code: 'FR' },
+      { name: 'Germany', code: 'DE' },
+      { name: 'India', code: 'IN' },
+      { name: 'Japan', code: 'JP' },
+      { name: 'Spain', code: 'ES' },
+      { name: 'United States', code: 'US' }
+    ];
+
+  }
+
+}
