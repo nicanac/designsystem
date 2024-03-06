@@ -4,13 +4,13 @@
     <!-- Time Picker -->
     <demo-page-title subtitle></demo-page-title>
     <div class="section-box">
-        <inf-form-element-wrapper [required]="false" tooltipText="This is a tooltip text test!" labelText="Label text" labelFor="Label1-input" ariaDescribedby="description-text">
+        <inf-form-element-wrapper [required]="false" tooltipText="This is a tooltip text test!" labelText="Label text" labelFor="normal-input" ariaDescribedby="normal-text">
             <input
-                id="Label1-input"
+                id="normal-input"
                 type="text"
                 pInputText
                 placeholder="Placeholder"
-                aria-describedby="description-text"
+                aria-describedby="normal-text"
             />
             
             <ng-template #descriptionContent>
@@ -74,12 +74,12 @@
         </inf-form-element-wrapper>
     </div>
     <div class="section-box">
-        <inf-form-element-wrapper labelText="Label text area" labelFor="text-area" ariaDescribedby="text-area description">
+        <inf-form-element-wrapper labelText="Label text area" labelFor="text-area" ariaDescribedby="text-area-description-text">
             <textarea 
                 id="text-area"
                 pInputTextarea 
                 placeholder="Placeholder"
-                aria-describedby="error-description-text"
+                aria-describedby="text-area-description-text"
                 [(ngModel)]="textAreaValue"
                 [maxlength]="textAreaMaxLength"
             ></textarea>
