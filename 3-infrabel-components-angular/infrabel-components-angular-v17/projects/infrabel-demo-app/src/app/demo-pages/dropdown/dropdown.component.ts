@@ -2,9 +2,14 @@ import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SelectItemGroup, SelectItem } from 'primeng/api';
+import { Router } from '@angular/router';
+import { SelectItemGroup, SelectItem, MenuItem } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
+import { InputSwitchModule } from 'primeng/inputswitch';
 import { SkeletonModule } from 'primeng/skeleton';
+import { TieredMenuModule } from 'primeng/tieredmenu';
+import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { MultiSelectModule } from 'primeng/multiselect';
 
 interface City {
   name: string,
@@ -13,7 +18,7 @@ interface City {
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
-  imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule],
+  imports: [FormsModule,CommonModule ,DropdownModule,SkeletonModule,TieredMenuModule,InputSwitchModule, LabelTextDirective,MultiSelectModule ],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss'
 })
@@ -44,7 +49,7 @@ export class DropdownComponent {
 
   loadLazyTimeout: any;
 
-  constructor( private http: HttpClient ) {
+  constructor( ) {
       this.items = [];
       for (let i = 0; i < 10000; i++) {
           this.items.push({label: 'Item ' + i, value: 'Item ' + i});

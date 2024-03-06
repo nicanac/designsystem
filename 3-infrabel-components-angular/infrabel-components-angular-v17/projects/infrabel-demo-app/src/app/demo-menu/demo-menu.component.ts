@@ -1,7 +1,7 @@
 import { Router, ActivatedRoute } from '@angular/router'; // Import Router and ActivatedRoute
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { MenuItem, PrimeTemplate, SharedModule } from 'primeng/api';
+import { MenuItem,  SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { visualsMediaRoutes, actionRoutes, formRoutes } from '../app.routes';
 import { Routes } from '@angular/router';
@@ -27,12 +27,12 @@ export class DemoMenuComponent implements OnInit {
       },
       {
         label: 'Actions',
-        items: this.mapRoutes(actionRoutes),
+        items: this.mapRoutes(actionRoutes)
       },
       {
         label: 'Form Elements',
-        items: this.mapRoutes(formRoutes),
-      },
+        items: this.mapRoutes(formRoutes)
+      }
     ];
   }
 

@@ -6,13 +6,8 @@
   <div class="section-box">
     <p-calendar
       #cal1
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
-      [showButtonBar]="false"
       inputId="datepicker-footer"
-    >
+      infCalendar>
       <p-footer>
         <p-button (click)="clear(cal1)" label="Cancel" [outlined]="true"></p-button>
         <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
@@ -20,18 +15,13 @@
     </p-calendar>
   </div>
 
-
   <div class="section-box">
     <p-calendar
       #cal2
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
       [ngModel]="selectedDate"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [disabled]="true"
       inputId="datepicker-disabled"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(cal2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
@@ -43,14 +33,10 @@
   <div class="section-box --large">
     <p-calendar
       #rangecal1
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="range"
       [readonlyInput]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       inputId="datepicker-range"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(rangecal1)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
@@ -62,14 +48,10 @@
   <div class="section-box --large">
     <p-calendar
       #multical1
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="multiple"
       [readonlyInput]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(multical1)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
@@ -81,15 +63,11 @@
   <div class="section-box --large">
     <p-calendar
       #multical2
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(multical2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
@@ -101,15 +79,11 @@
   <div class="section-box --large">
     <p-calendar
       #rangecal2
-      dateFormat="dd-mm-yy"
-      [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="range"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(rangecal2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
