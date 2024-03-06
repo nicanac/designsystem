@@ -11,3 +11,4 @@ export * from './link-button/link-button.component';
 export * from './radio-button/radio-button.component';
 export * from './text-area/text-area.component';
 export * from './time-picker/time-picker.component';
+export * from './paginator/paginator.component';
