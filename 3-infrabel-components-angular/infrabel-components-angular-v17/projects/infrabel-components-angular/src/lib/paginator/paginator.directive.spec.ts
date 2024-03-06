@@ -41,8 +41,8 @@ describe('PaginatorDirective', () => {
     expect(component).toBeTruthy();
   });
 
-  it('page link size of paginator should be 5 on window size >= 640', () => {
-    const screenWidth = 640;
+  it('page link size of paginator should be 5 on desktop', () => {
+    const screenWidth = 1025;
     Object.defineProperty(
       window,
       'innerWidth',
@@ -51,8 +51,18 @@ describe('PaginatorDirective', () => {
     expect(component.paginator.pageLinkSize).toEqual(5);
   });
 
-  it('page link size of paginator should be 3 on window size < 640', () => {
-    const screenWidth = 639;
+  it('page link size of paginator should be 3 on tablet', () => {
+    const screenWidth = 1024;
+    Object.defineProperty(
+      window,
+      'innerWidth',
+      { writable: true, configurable: true, value: screenWidth });
+    window.dispatchEvent(new Event('resize'));
+    expect(component.paginator.pageLinkSize).toEqual(3);
+  });
+
+  it('page link size of paginator should be 3 on mobile', () => {
+    const screenWidth = 767;
     Object.defineProperty(
       window,
       'innerWidth',

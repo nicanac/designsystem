@@ -6,8 +6,8 @@ import { Paginator } from 'primeng/paginator';
   standalone: true
 })
 export class PaginatorDirective implements OnInit {
-  mobilePageLinksSize = 3;
   desktopPageLinksSize = 5;
+  tabletMobilePageLinksSize = 3;
 
   constructor(private paginator: Paginator) {}
 
@@ -22,10 +22,10 @@ export class PaginatorDirective implements OnInit {
 
   private determinePageLinkSize(): void {
     const screenWidth = window.innerWidth;
-    if (screenWidth < 640) {
-      this.paginator.pageLinkSize = this.mobilePageLinksSize;
-    } else {
+    if (screenWidth > 1024) {
       this.paginator.pageLinkSize = this.desktopPageLinksSize;
+    } else {
+      this.paginator.pageLinkSize = this.tabletMobilePageLinksSize;
     }
     this.paginator.updatePageLinks();
   }
