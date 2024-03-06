@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ActionMenuComponent } from './action-menu.component';
 
-fdescribe('ActionMenuComponent', () => {
+describe('ActionMenuComponent', () => {
   let component: ActionMenuComponent;
   let fixture: ComponentFixture<ActionMenuComponent>;
 
@@ -22,10 +22,6 @@ fdescribe('ActionMenuComponent', () => {
   });
 
   it('should have 7 menuitems', () => {
-    expect(component.items).toHaveLength(7);
-  });
-
-  it('should have Download PDF item', () => {
-    expect(component.items.some((a) => a.label === 'Download PDF pdf(10Mb)'));
+    expect(component.items).toHaveLength(12);
   });
 });

@@ -24,7 +24,7 @@ export class ActionMenuComponent {
     this.items = [
       {
         icon: 'far fa-arrow-down-to-bracket',
-        label: 'Download PDF',
+        label: 'Download PDF (pdf 10Mb)',
         routerLink: '/action-menu',
       },
       { separator: true },
