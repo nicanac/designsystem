@@ -7,7 +7,7 @@
     <p-calendar
       #cal1
       inputId="datepicker-footer"
-    >
+      infCalendar>
       <p-footer>
         <p-button (click)="clear(cal1)" label="Cancel" [outlined]="true"></p-button>
         <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
@@ -21,7 +21,7 @@
       [ngModel]="selectedDate"
       [disabled]="true"
       inputId="datepicker-disabled"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(cal2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
@@ -36,7 +36,7 @@
       selectionMode="range"
       [readonlyInput]="true"
       inputId="datepicker-range"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(rangecal1)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
@@ -51,7 +51,7 @@
       selectionMode="multiple"
       [readonlyInput]="true"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(multical1)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
@@ -67,7 +67,7 @@
       [readonlyInput]="true"
       selectionMode="multiple"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(multical2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
@@ -83,7 +83,7 @@
       [readonlyInput]="true"
       selectionMode="range"
       inputId="datepicker-multiple"
-    >
+      infCalendar>
     <p-footer>
       <p-button (click)="clear(rangecal2)" label="Cancel" [outlined]="true"></p-button>
       <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>

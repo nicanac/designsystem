@@ -6,7 +6,7 @@ import { Component, ViewChild } from '@angular/core';
 @Component({
   template: `
     <div>
-      <p-calendar #calendar inputId="datepicker-test"></p-calendar>
+      <p-calendar #calendar inputId="datepicker-test" infCalendar></p-calendar>
     </div>
   `,
   standalone: true,

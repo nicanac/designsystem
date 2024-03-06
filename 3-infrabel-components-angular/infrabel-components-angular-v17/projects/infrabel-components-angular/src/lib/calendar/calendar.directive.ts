@@ -2,7 +2,7 @@ import { Directive } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 
 @Directive({
-  selector: 'p-calendar',
+  selector: '[infCalendar]',
   standalone: true
 })
 export class CalendarDirective {

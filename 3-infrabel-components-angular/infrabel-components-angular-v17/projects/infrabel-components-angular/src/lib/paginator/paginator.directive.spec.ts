@@ -11,7 +11,8 @@ import { Component, ViewChild } from '@angular/core';
       [first]="0"
       [rows]="10"
       [showFirstLastIcon]="true"
-      [totalRecords]="200">
+      [totalRecords]="200"
+      infPaginator>
     </p-paginator>
     </div>
   `,
@@ -42,7 +43,7 @@ describe('PaginatorDirective', () => {
   });
 
   it('page link size of paginator should be 5 on desktop', () => {
-    const screenWidth = 1025;
+    const screenWidth = 1024;
     Object.defineProperty(
       window,
       'innerWidth',
@@ -52,7 +53,7 @@ describe('PaginatorDirective', () => {
   });
 
   it('page link size of paginator should be 3 on tablet', () => {
-    const screenWidth = 1024;
+    const screenWidth = 1023;
     Object.defineProperty(
       window,
       'innerWidth',

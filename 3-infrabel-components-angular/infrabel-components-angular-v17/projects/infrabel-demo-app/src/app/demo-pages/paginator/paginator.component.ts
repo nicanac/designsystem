@@ -6,7 +6,7 @@ import { PaginatorDirective } from '../../../../../infrabel-components-angular/s
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
-  selector: 'inf-paginator',
+  selector: 'app-paginator',
   standalone: true,
   imports: [
     DemoPageTitleComponent,
