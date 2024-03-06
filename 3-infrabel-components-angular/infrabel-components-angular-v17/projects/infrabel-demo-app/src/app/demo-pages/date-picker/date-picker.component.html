@@ -4,79 +4,118 @@
   <demo-page-title subtitle></demo-page-title>
 
   <div class="section-box">
-    <h5 class="section-title --subtitle">With a p-footer</h5>
-    <label for="datepicker-footer">Date</label>
     <p-calendar
-      #cal
+      #cal1
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [iconDisplay]="'input'"
       [showIcon]="true"
       [showButtonBar]="false"
       inputId="datepicker-footer"
     >
       <p-footer>
-        <p-button (click)="clearDate()">Cancel</p-button>
-        <p-button (click)="cal.hideOverlay()">Done</p-button>
+        <p-button (click)="clear(cal1)" label="Cancel" [outlined]="true"></p-button>
+        <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
       </p-footer>
     </p-calendar>
   </div>
 
-  <div class="section-box">
-    <h5 class="section-title --subtitle">With show button bar</h5>
-    <label for="datepicker-showbuttonbar">Date</label>
-    <p-calendar
-      dateFormat="dd-mm-yy"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
-      [showButtonBar]="true"
-      inputId="datepicker-showbuttonbar"
-    >
-    </p-calendar>
-  </div>
 
   <div class="section-box">
-    <h5 class="section-title --subtitle">Disabled</h5>
-    <label for="datepicker-disabled">Date</label>
     <p-calendar
+      #cal2
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [ngModel]="selectedDate"
       [iconDisplay]="'input'"
       [showIcon]="true"
       [disabled]="true"
       inputId="datepicker-disabled"
     >
+    <p-footer>
+      <p-button (click)="clear(cal2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
 
-  <div class="section-box">
-    <h5 class="section-title --subtitle">Range</h5>
-    <label for="datepicker-range">Date</label>
+  <h3 class="section-title --subtitle">Range Dates</h3>
+  <div class="section-box --large">
     <p-calendar
+      #rangecal1
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       selectionMode="range"
       [readonlyInput]="true"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true"
       inputId="datepicker-range"
     >
+    <p-footer>
+      <p-button (click)="clear(rangecal1)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
 
-  <div class="section-box">
-    <h5 class="section-title --subtitle">Multiple Months</h5>
-    <label for="datepicker-multiple">Date</label>
+  <h3 class="section-title --subtitle">Multiple Dates</h3>
+  <div class="section-box --large">
     <p-calendar
+      #multical1
       dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
+      selectionMode="multiple"
+      [readonlyInput]="true"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      inputId="datepicker-multiple"
+    >
+    <p-footer>
+      <p-button (click)="clear(multical1)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
+    </p-footer>
+    </p-calendar>
+  </div>
+
+  <h3 class="section-title --subtitle">Multiple Months</h3>
+  <div class="section-box --large">
+    <p-calendar
+      #multical2
+      dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
       [iconDisplay]="'input'"
       [showIcon]="true"
-      [showButtonBar]="true"
       inputId="datepicker-multiple"
     >
+    <p-footer>
+      <p-button (click)="clear(multical2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
+    </p-footer>
     </p-calendar>
   </div>
+
+  <h3 class="section-title --subtitle">Multi Months Range Dates</h3>
+  <div class="section-box --large">
+    <p-calendar
+      #rangecal2
+      dateFormat="dd-mm-yy"
+      [firstDayOfWeek]="firstDayOfWeek"
+      [numberOfMonths]="2"
+      [readonlyInput]="true"
+      selectionMode="range"
+      [iconDisplay]="'input'"
+      [showIcon]="true"
+      inputId="datepicker-multiple"
+    >
+    <p-footer>
+      <p-button (click)="clear(rangecal2)" label="Cancel" [outlined]="true"></p-button>
+      <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
+    </p-footer>
+    </p-calendar>
+  </div>
+
 </section>
 

@@ -1,17 +1,11 @@
-<button
-  (click)="toggleTheme()"
-  class="theme-switcher"
->
-  @if(theme === 'light'){
-  <span><i class="far fa-moon"></i></span>
-  }@else {
-  <span><i class="far fa-sun"></i></span>
-  }
-</button>
+ <!--theme switch  -->
+<div class="theme-switcher-fixed">
+  <inf-p-theme-switch></inf-p-theme-switch>
+</div>
 
 <div class="container">
   <demo-menu></demo-menu>
-  <div class="content">
+  <div class="page-content">
     <main class="main">
       <router-outlet />
 

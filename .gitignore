@@ -118,7 +118,7 @@ out
 .tern-port
 
 # VSCode
-.vscode
+.vscode/settings.json
 .vs
 
 # Stores VSCode versions used for testing VSCode extensions

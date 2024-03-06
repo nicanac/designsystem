@@ -1,0 +1,57 @@
+<section class="section">
+  <h2 class="section-title">
+    Dropdown
+  </h2>
+  <div class="section-box --large">
+    <p-dropdown [options]="cities" [(ngModel)]="selectedCity1" placeholder="Select a City"
+      optionLabel="name"></p-dropdown>
+
+  </div>
+  <div class="section-box">
+    <p-dropdown [options]="cities" [(ngModel)]="cities[1]" [disabled]="true" optionLabel="name"></p-dropdown>
+  </div>
+
+  <div class="section-box">
+    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" placeholder="Select a Country">
+      <ng-template pTemplate="selectedItem">
+        <div class="flex align-items-center gap-2" *ngIf="selectedCountry">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + selectedCountry.code.toLowerCase()"
+            style="width: 18px" />
+          <div>{{ selectedCountry.name }}</div>
+        </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()"
+            style="width: 18px" />
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-dropdown>
+  </div>
+  <div class="section-box">
+    <p-dropdown [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [filter]="true" filterBy="name"
+      placeholder="Select a Country">
+      <ng-template pTemplate="selectedItem" let-selectedOption>
+        <div class="flex align-items-center gap-2">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + selectedCountry.code.toLowerCase()"
+            style="width: 18px" />
+          <div>{{ selectedOption.name }}</div>
+        </div>
+      </ng-template>
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()"
+            style="width: 18px" />
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-dropdown>
+
+
+  </div>
+  <div class="section-box">
+    <p-multiSelect [options]="cities" [(ngModel)]="selectedItem1" defaultLabel="Select a City" optionLabel="name" [showHeader]="false">
+    </p-multiSelect>
+  </div>
+</section>
