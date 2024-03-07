@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {
   AppnameLogoPageComponent,
+  ActionMenuComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -13,6 +14,7 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
+  PaginatorComponent
 } from './demo-pages';
 import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
 import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
@@ -34,6 +36,7 @@ export const actionRoutes: Routes = [
   { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button',data : {status: Status.waiting_for_validation } },
   { path: 'link-button', component: LinkButtonComponent, title: 'Link Button',data : {status: Status.waiting_for_validation } },
   {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',data : {status: Status.waiting_for_validation }},
+  { path: 'action-menu', component: ActionMenuComponent, title: 'Action menu', data : {status: Status.work_in_progress }},
 ];
 
 
@@ -73,9 +76,9 @@ export const formRoutes: Routes = [
     title: 'Date Picker',
     data : {status: Status.work_in_progress }
   },
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker', data : {status: Status.work_in_progress } },
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress }  },
-
+  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' , data : {status: Status.work_in_progress }},
+  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress } },
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator', data : {status: Status.work_in_progress } }
 ];
 
 export const routes: Routes = [
@@ -84,4 +87,3 @@ export const routes: Routes = [
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-

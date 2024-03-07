@@ -1,7 +1,8 @@
 export * from './appname-logo-page/appname-logo-page.component';
+export * from './action-menu/action-menu.component';
 export * from './button/button.component';
-export * from './checkbox/checkbox.component';
 export * from './checkbox-3-state/checkbox-3-state.component';
+export * from './checkbox/checkbox.component';
 export * from './date-picker/date-picker.component';
 export * from './icon-button/icon-button.component';
 export * from './input-labeled/input-labeled.component';
@@ -11,3 +12,4 @@ export * from './link-button/link-button.component';
 export * from './radio-button/radio-button.component';
 export * from './text-area/text-area.component';
 export * from './time-picker/time-picker.component';
+export * from './paginator/paginator.component';
