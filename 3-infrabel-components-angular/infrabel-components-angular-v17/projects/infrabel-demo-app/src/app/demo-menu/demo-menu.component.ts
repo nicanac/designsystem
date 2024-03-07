@@ -1,37 +1,59 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
-import { ActivatedRoute, Router, Routes } from '@angular/router'; // Import Router and ActivatedRoute
+import { Routes } from '@angular/router';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { Menu, MenuModule } from 'primeng/menu';
-import { actionRoutes, formRoutes } from '../app.routes';
+import { MenuModule } from 'primeng/menu';
+import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
+import { actionRoutes, formRoutes, visualsMediaRoutes } from '../app.routes';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'demo-menu',
   standalone: true,
-  imports: [CommonModule, MenuModule, ButtonModule, SharedModule],
+  imports: [
+    CommonModule,
+    MenuModule,
+    SharedModule,
+    ButtonModule,
+    AppnameLogoComponent,
+    TranslateModule,
+  ],
   templateUrl: './demo-menu.component.html',
   styleUrls: ['./demo-menu.component.scss'],
 })
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
 
-  constructor(private renderer: Renderer2, private el: ElementRef) {} // Inject Router and ActivatedRoute
+  constructor(
+    private el: ElementRef,
+    private renderer: Renderer2,
+    private translate: TranslateService,
+  ) {
+    // Primeng bug: no possibility to translate submenu headers
+    this.translate.onLangChange.subscribe(() => {
+      this.ngOnInit();
+    });
+  }
 
   ngOnInit() {
     this.items = [
       {
-        label: 'Actions',
+        label: this.translate.instant('app.visuals'),
+        items: this.mapRoutes(visualsMediaRoutes),
+      },
+      {
+        label: this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
-        label: 'Form Elements',
+        label: this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
       },
     ];
   }
 
-  openMenu() {
+  toggleMenu() {
     if (!this.el.nativeElement.classList.value.includes('--full-height'))
       this.renderer.addClass(this.el.nativeElement, '--full-height');
     else this.renderer.removeClass(this.el.nativeElement, '--full-height');
@@ -41,6 +63,7 @@ export class DemoMenuComponent implements OnInit {
     return routes.map((x) => ({
       label: <string>x.title,
       routerLink: x.path,
+      statusClass: x.data?.['statusClass'] ?? '',
     }));
   }
 }

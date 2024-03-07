@@ -291,6 +291,7 @@ p-calendar {
                         left: 0;
                         right: 0;
                         border-radius: var(--radius-m);
+                        box-shadow: none;
                     }
                 }
             }
@@ -381,5 +382,26 @@ p-calendar {
             width: 100%;
         }
     }
+
+    calendaricon {
+        display: none;
+    }
+
+    .p-calendar:has(calendaricon) {
+        &::after {
+            content:"\f133";
+            font-family: 'Font Awesome 6 Pro';
+            position: absolute;
+            top: 50%;
+            right: 1.2rem;
+            transform: translate(0, -50%);
+            color: var(--theme-text-subdued);
+            pointer-events: none;
+        }
+        &:has(input:hover, input:focus, input:focus-visible) .p-calendar::after {
+            color: var(--theme-text);
+        }
+    }
 }
+  
 

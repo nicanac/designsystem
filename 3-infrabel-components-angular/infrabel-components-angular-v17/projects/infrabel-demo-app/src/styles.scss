@@ -68,20 +68,10 @@
   }
 }
 
-.theme-switcher {
+.theme-switcher-fixed {
   position: fixed;
   top: 1rem;
   right: 1rem;
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-
-  background-color: var(--theme-bg-page-lvl-100);
-  font-size: 2rem;
 }
 
 .language-switcher {
