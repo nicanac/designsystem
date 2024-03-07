@@ -13,7 +13,8 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  PaginatorComponent
+  PaginatorComponent,
+  TablePaginatorComponent
 } from './demo-pages';
 import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
 import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
@@ -61,7 +62,7 @@ export const formRoutes: Routes = [
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
   { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
+  { path: 'paginator', component: TablePaginatorComponent, title: 'Paginator' }
 ];
 
 export const routes: Routes = [
