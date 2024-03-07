@@ -20,64 +20,68 @@ function tag(label: string, hasIcon: boolean, isDisabled: boolean): Tag {
 
 describe('delete', () => {
   interface DeleteOpTestDataSet {
-    initTags: Tag[];
-    deleteLabel: string;
-    resultTags: Tag[];
+    givenTags: Tag[];
+    whenDeleteByLabel: string;
+    thenTags: Tag[];
   }
 
   const testData: DeleteOpTestDataSet[] = [
-    { initTags: [], deleteLabel: 'A', resultTags: [] },
+    { givenTags: [], whenDeleteByLabel: 'A', thenTags: [] },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      deleteLabel: 'A',
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenDeleteByLabel: 'A',
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      deleteLabel: 'B',
-      resultTags: [tag('A', noIcon, disabled)],
-    },
-    { initTags: [tag('A', noIcon, enabled)], deleteLabel: 'A', resultTags: [] },
-    {
-      initTags: [tag('A', noIcon, enabled)],
-      deleteLabel: 'B',
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenDeleteByLabel: 'B',
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      deleteLabel: 'A',
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenDeleteByLabel: 'A',
+      thenTags: [],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      deleteLabel: 'B',
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenDeleteByLabel: 'B',
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      deleteLabel: 'A',
-      resultTags: [],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenDeleteByLabel: 'A',
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      deleteLabel: 'B',
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenDeleteByLabel: 'B',
+      thenTags: [tag('A', withIcon, disabled)],
+    },
+    {
+      givenTags: [tag('A', withIcon, enabled)],
+      whenDeleteByLabel: 'A',
+      thenTags: [],
+    },
+    {
+      givenTags: [tag('A', withIcon, enabled)],
+      whenDeleteByLabel: 'B',
+      thenTags: [tag('A', withIcon, enabled)],
     },
   ];
 
   for (let i = 0; i < testData.length; i++) {
     it(`When tag set contains tags ${JSON.stringify(
-      testData[i].initTags,
+      testData[i].givenTags,
     )} and label '${
-      testData[i].deleteLabel
+      testData[i].whenDeleteByLabel
     }' removed, expect resulting tag set to be ${JSON.stringify(
-      testData[i].resultTags,
+      testData[i].thenTags,
     )}`, () => {
-      const tagSet = new TagSet(testData[i].initTags);
-      tagSet.delete(testData[i].deleteLabel);
+      const tagSet = new TagSet(testData[i].givenTags);
+      tagSet.delete(testData[i].whenDeleteByLabel);
       containsExactlyInAnyOrderElementsOf(
         tagSet.values(),
-        testData[i].resultTags,
+        testData[i].thenTags,
       );
     });
   }
@@ -85,207 +89,207 @@ describe('delete', () => {
 
 describe('add', () => {
   interface AddOpTestDataSet {
-    initTags: Tag[];
-    addTag: Tag;
-    resultTags: Tag[];
+    givenTags: Tag[];
+    whenAddTag: Tag;
+    thenTags: Tag[];
   }
 
   const testData: AddOpTestDataSet[] = [
     {
-      initTags: [],
-      addTag: tag('A', noIcon, disabled),
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [],
+      whenAddTag: tag('A', noIcon, disabled),
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [],
-      addTag: tag('A', noIcon, enabled),
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [],
+      whenAddTag: tag('A', noIcon, enabled),
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [],
-      addTag: tag('A', withIcon, disabled),
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [],
+      whenAddTag: tag('A', withIcon, disabled),
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [],
-      addTag: tag('A', withIcon, enabled),
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [],
+      whenAddTag: tag('A', withIcon, enabled),
+      thenTags: [tag('A', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('A', noIcon, disabled),
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('A', noIcon, disabled),
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('A', noIcon, enabled),
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('A', noIcon, enabled),
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('A', withIcon, disabled),
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('A', withIcon, disabled),
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('A', withIcon, enabled),
-      resultTags: [tag('A', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('A', withIcon, enabled),
+      thenTags: [tag('A', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('B', noIcon, disabled),
-      resultTags: [tag('A', noIcon, disabled), tag('B', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('B', noIcon, disabled),
+      thenTags: [tag('A', noIcon, disabled), tag('B', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('B', noIcon, enabled),
-      resultTags: [tag('A', noIcon, disabled), tag('B', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('B', noIcon, enabled),
+      thenTags: [tag('A', noIcon, disabled), tag('B', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('B', withIcon, disabled),
-      resultTags: [tag('A', noIcon, disabled), tag('B', withIcon, disabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('B', withIcon, disabled),
+      thenTags: [tag('A', noIcon, disabled), tag('B', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, disabled)],
-      addTag: tag('B', withIcon, enabled),
-      resultTags: [tag('A', noIcon, disabled), tag('B', withIcon, enabled)],
+      givenTags: [tag('A', noIcon, disabled)],
+      whenAddTag: tag('B', withIcon, enabled),
+      thenTags: [tag('A', noIcon, disabled), tag('B', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('A', noIcon, disabled),
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('A', noIcon, disabled),
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('A', noIcon, enabled),
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('A', noIcon, enabled),
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('A', withIcon, disabled),
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('A', withIcon, disabled),
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('A', withIcon, enabled),
-      resultTags: [tag('A', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('A', withIcon, enabled),
+      thenTags: [tag('A', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('B', noIcon, disabled),
-      resultTags: [tag('A', noIcon, enabled), tag('B', noIcon, disabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('B', noIcon, disabled),
+      thenTags: [tag('A', noIcon, enabled), tag('B', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('B', noIcon, enabled),
-      resultTags: [tag('A', noIcon, enabled), tag('B', noIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('B', noIcon, enabled),
+      thenTags: [tag('A', noIcon, enabled), tag('B', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('B', withIcon, disabled),
-      resultTags: [tag('A', noIcon, enabled), tag('B', withIcon, disabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('B', withIcon, disabled),
+      thenTags: [tag('A', noIcon, enabled), tag('B', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', noIcon, enabled)],
-      addTag: tag('B', withIcon, enabled),
-      resultTags: [tag('A', noIcon, enabled), tag('B', withIcon, enabled)],
+      givenTags: [tag('A', noIcon, enabled)],
+      whenAddTag: tag('B', withIcon, enabled),
+      thenTags: [tag('A', noIcon, enabled), tag('B', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('A', noIcon, disabled),
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('A', noIcon, disabled),
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('A', noIcon, enabled),
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('A', noIcon, enabled),
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('A', withIcon, disabled),
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('A', withIcon, disabled),
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('A', withIcon, enabled),
-      resultTags: [tag('A', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('A', withIcon, enabled),
+      thenTags: [tag('A', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('B', noIcon, disabled),
-      resultTags: [tag('A', withIcon, disabled), tag('B', noIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('B', noIcon, disabled),
+      thenTags: [tag('A', withIcon, disabled), tag('B', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('B', noIcon, enabled),
-      resultTags: [tag('A', withIcon, disabled), tag('B', noIcon, enabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('B', noIcon, enabled),
+      thenTags: [tag('A', withIcon, disabled), tag('B', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('B', withIcon, disabled),
-      resultTags: [tag('A', withIcon, disabled), tag('B', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('B', withIcon, disabled),
+      thenTags: [tag('A', withIcon, disabled), tag('B', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, disabled)],
-      addTag: tag('B', withIcon, enabled),
-      resultTags: [tag('A', withIcon, disabled), tag('B', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, disabled)],
+      whenAddTag: tag('B', withIcon, enabled),
+      thenTags: [tag('A', withIcon, disabled), tag('B', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('A', noIcon, disabled),
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('A', noIcon, disabled),
+      thenTags: [tag('A', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('A', noIcon, enabled),
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('A', noIcon, enabled),
+      thenTags: [tag('A', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('A', withIcon, disabled),
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('A', withIcon, disabled),
+      thenTags: [tag('A', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('A', withIcon, enabled),
-      resultTags: [tag('A', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('A', withIcon, enabled),
+      thenTags: [tag('A', withIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('B', noIcon, disabled),
-      resultTags: [tag('A', withIcon, enabled), tag('B', noIcon, disabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('B', noIcon, disabled),
+      thenTags: [tag('A', withIcon, enabled), tag('B', noIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('B', noIcon, enabled),
-      resultTags: [tag('A', withIcon, enabled), tag('B', noIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('B', noIcon, enabled),
+      thenTags: [tag('A', withIcon, enabled), tag('B', noIcon, enabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('B', withIcon, disabled),
-      resultTags: [tag('A', withIcon, enabled), tag('B', withIcon, disabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('B', withIcon, disabled),
+      thenTags: [tag('A', withIcon, enabled), tag('B', withIcon, disabled)],
     },
     {
-      initTags: [tag('A', withIcon, enabled)],
-      addTag: tag('B', withIcon, enabled),
-      resultTags: [tag('A', withIcon, enabled), tag('B', withIcon, enabled)],
+      givenTags: [tag('A', withIcon, enabled)],
+      whenAddTag: tag('B', withIcon, enabled),
+      thenTags: [tag('A', withIcon, enabled), tag('B', withIcon, enabled)],
     },
   ];
 
   for (let i = 0; i < testData.length; i++) {
     it(`When tag set contains tags ${JSON.stringify(
-      testData[i].initTags,
+      testData[i].givenTags,
     )} and tag '${JSON.stringify(
-      testData[i].addTag,
+      testData[i].whenAddTag,
     )}' added, expect resulting tag set to be ${JSON.stringify(
-      testData[i].resultTags,
+      testData[i].thenTags,
     )}`, () => {
-      const tagSet = new TagSet(testData[i].initTags);
-      tagSet.add(testData[i].addTag);
+      const tagSet = new TagSet(testData[i].givenTags);
+      tagSet.add(testData[i].whenAddTag);
       containsExactlyInAnyOrderElementsOf(
         tagSet.values(),
-        testData[i].resultTags,
+        testData[i].thenTags,
       );
     });
   }

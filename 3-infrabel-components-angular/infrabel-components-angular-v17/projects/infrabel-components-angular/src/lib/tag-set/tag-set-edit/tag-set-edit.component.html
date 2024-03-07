@@ -2,7 +2,7 @@
   <!-- tag-set-edit -->
   <div>
     <!-- tag-scroller -->
-    @for(tag of workingCopyOfTags; track tag) {
+    @for(tag of tagSet; track tag) {
     <p-tag (click)="onClickTag(tag)" [rounded]="true" [style.background]="tag.disabled ? 'gray' : 'blue'">
       @if(tag.iconClass) {
       <i [class]="tag.iconClass"></i>
