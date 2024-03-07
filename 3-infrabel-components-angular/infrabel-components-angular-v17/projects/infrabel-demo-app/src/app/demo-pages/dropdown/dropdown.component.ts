@@ -29,6 +29,8 @@ export class DropdownComponent {
 
   countries: ListElement[];
 
+  countriesDisabledItem: ListElement[];
+
   selectedItemMulti: string;
 
   selectedItemMulti1: string;
@@ -43,7 +45,7 @@ export class DropdownComponent {
     ];
 
     this.countries = [
-      { name: 'Australia', code: 'AU',disabled:true },
+      { name: 'Belgium', code: 'BE' },
       { name: 'Brazil', code: 'BR' },
       { name: 'China', code: 'CN' },
       { name: 'Egypt', code: 'EG' },
@@ -54,7 +56,13 @@ export class DropdownComponent {
       { name: 'Spain', code: 'ES' },
       { name: 'United States', code: 'US' }
     ];
-    this.selectedItemMulti1  = this.countries[0].name;
+
+    this.countriesDisabledItem = [
+      { name: 'Australia', code: 'AU', disabled: true },
+      ...this.countries
+    ];
+    
+    this.selectedItemMulti1 = this.countries[0].name;
   }
 
 }
