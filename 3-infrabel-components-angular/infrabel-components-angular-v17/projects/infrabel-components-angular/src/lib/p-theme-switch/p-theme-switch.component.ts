@@ -81,12 +81,14 @@ export class PThemeSwitchComponent implements OnInit {
 
     if (!!localStorageThemePref) {
       this.setTheme(localStorageThemePref);
-    } else if (!!themeMediaPreference) {
-      this.setTheme(themeMediaPreference);
-    } else {
-      this.isLightTheme = true;
-      this.setStylesheet('light');
+      return;
     }
+    if (!!themeMediaPreference) {
+      this.setTheme(themeMediaPreference);
+      return;
+    }
+    this.isLightTheme = true;
+    this.setStylesheet('light');
   }
 
   private listenOSModeChanges(e: MediaQueryListEvent) {
