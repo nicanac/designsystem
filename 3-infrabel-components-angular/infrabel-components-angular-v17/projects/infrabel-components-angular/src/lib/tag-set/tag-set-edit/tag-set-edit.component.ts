@@ -29,7 +29,6 @@ export class TagSetEditComponent implements OnInit {
   }
 
   onRemoveTag(tag: Tag) {
-    console.log('Try to remove ' + tag.label);
     this.removeTag(tag);
   }
 
@@ -37,12 +36,5 @@ export class TagSetEditComponent implements OnInit {
     this.tagSet.delete(tag.label);
   }
 
-  onClickTag(tag: Tag) {
-    if(!tag.disabled) {
-      console.log('Clicked on tag ' + tag.label);
-    } else {
-      console.log('Clicked on disabled tag ' + tag.label + '. Ignore!');
-    }
-  }
 }
 

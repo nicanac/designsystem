@@ -3,7 +3,7 @@
   <div>
     <!-- tag-scroller -->
     @for(tag of tagSet; track tag) {
-    <p-tag (click)="onClickTag(tag)" [rounded]="true" [style.background]="tag.disabled ? 'gray' : 'blue'">
+    <p-tag [rounded]="true" [style.background]="tag.disabled ? 'gray' : 'blue'">
       @if(tag.iconClass) {
       <i [class]="tag.iconClass"></i>
       }
