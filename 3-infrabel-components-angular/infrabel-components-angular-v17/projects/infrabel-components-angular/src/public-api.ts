@@ -7,4 +7,4 @@ export * from './lib/example/example.component';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/p-theme-switch/p-theme-switch.component';
 export * from './lib/paginator/paginator.directive';
-export * from './lib/popup-dialog-warning/popup-dialog-warning.directive';
+export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';

@@ -10,11 +10,6 @@
       <ng-template pTemplate="header">
         <span>Title comes here</span>
       </ng-template>
-      <p>
-        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
-        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
-        nunc ac.
-      </p>
       <ng-template pTemplate="footer">
         <p-button
           (click)="withoutIconVisible = false"
@@ -28,6 +23,11 @@
           [autofocus]="true"
         ></p-button>
       </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
     </p-dialog>
   </div>
   <div class="section-box">
@@ -66,13 +66,13 @@
   </div>
   <div class="section-box">
     <p-button
-      (click)="warningColorVisible = !warningColorVisible"
+      (click)="warningVisible = !warningVisible"
       icon="far fa-check"
-      label="Warning color"
+      label="Warning popup"
     ></p-button>
     <p-dialog
-      [(visible)]="warningColorVisible"
-      infPopupDialogWarning
+      [(visible)]="warningVisible"
+      infPopupDialogSeverity="warning"
       closeIcon="false"
     >
       <ng-template pTemplate="header">
@@ -86,12 +86,47 @@
       </p>
       <ng-template pTemplate="footer">
         <p-button
-          (click)="warningColorVisible = false"
+          (click)="warningVisible = false"
           label="Button"
           [outlined]="true"
         ></p-button>
         <p-button
-          (click)="warningColorVisible = false"
+          (click)="warningVisible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="errorVisible = !errorVisible"
+      icon="far fa-check"
+      label="Error popup"
+    ></p-button>
+    <p-dialog
+      [(visible)]="errorVisible"
+      infPopupDialogSeverity="error"
+      closeIcon="false"
+    >
+      <ng-template pTemplate="header">
+        <span class="far fa-check"></span>
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="errorVisible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="errorVisible = false"
           label="Button"
           pAutoFocus
           [autofocus]="true"
