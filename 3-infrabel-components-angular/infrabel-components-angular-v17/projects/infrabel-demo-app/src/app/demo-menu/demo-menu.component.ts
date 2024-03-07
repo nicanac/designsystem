@@ -21,6 +21,8 @@ import {
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
 
+  status = Status;
+
   constructor(private router: Router, private route: ActivatedRoute) {} // Inject Router and ActivatedRoute
 
   ngOnInit() {
@@ -42,12 +44,15 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(overlaysRoutes),
       },
     ];
+
+    console.log("items ", this.items);
   }
 
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({
       label: <string>x.title,
       routerLink: x.path,
+      status: x.data?.['status'] ?? -1
     }));
   }
 }
