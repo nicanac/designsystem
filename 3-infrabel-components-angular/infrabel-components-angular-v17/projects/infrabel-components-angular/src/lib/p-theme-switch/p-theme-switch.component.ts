@@ -62,11 +62,6 @@ export class PThemeSwitchComponent implements OnInit {
     if (this.isThemeForced) {
       return;
     }
-    fromEvent(this.window.matchMedia('(prefers-color-scheme: light)'), 'change')
-      .pipe(this.destroy$())
-      .subscribe((e: MediaQueryListEvent) => {
-        this.listenOSModeChanges(e);
-      });
 
     const localStorageThemePref = <Theme>(
       this.window.localStorage.getItem(this.localStorageThemeKey)
@@ -76,6 +71,12 @@ export class PThemeSwitchComponent implements OnInit {
     ).matches
       ? 'light'
       : 'dark';
+
+    fromEvent(this.window.matchMedia('(prefers-color-scheme: light)'), 'change')
+      .pipe(this.destroy$())
+      .subscribe((e: MediaQueryListEvent) => {
+        this.listenOSModeChanges(e);
+      });
 
     if (!!localStorageThemePref) {
       this.setTheme(localStorageThemePref);
