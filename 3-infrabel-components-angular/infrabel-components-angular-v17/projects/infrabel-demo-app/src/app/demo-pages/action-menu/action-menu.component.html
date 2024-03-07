@@ -1,0 +1,72 @@
+<!-- 
+  * Must find a solution for HelperText (pdf(10Mb) in Download PDF)
+  * Aware responsiveness. Menu must be in the flow
+  * <Activate an option> should have an inputSwitch
+ -->
+
+<!-- Button -->
+<section class="section">
+  <h2 class="section-title">Actions menu</h2>
+  <div class="section-box">
+    <p-button
+      type="button"
+      label="Toggle"
+      icon="far fa-eye-slash"
+      (click)="menu.toggle($event)"
+    ></p-button>
+    <p-tieredMenu
+      #menu
+      [model]="items"
+      [popup]="true"
+    >
+      <ng-template
+        pTemplate="item"
+        let-item
+      >
+        @if(item.inputSwitch) {
+        <div class="p-menuitem-link">
+          <p-inputSwitch
+            inputId="inputId"
+            [infLabelText]="item.label"
+            infHasLabelRight
+          />
+        </div>
+        } @else {
+        <div class="p-menuitem">
+          <span
+            [class]="item.icon"
+            class="p-menuitem-icon"
+          ></span>
+          <span class="p-menuitem-text">{{ item.label }}</span>
+        </div>
+        }
+      </ng-template>
+    </p-tieredMenu>
+  </div>
+  <div class="section-box">
+    <p-tieredMenu [model]="items">
+      <ng-template
+        pTemplate="item"
+        let-item
+      >
+        @if(item.inputSwitch) {
+        <div class="p-menuitem-link">
+          <p-inputSwitch
+            inputId="inputId"
+            [infLabelText]="item.label"
+            infHasLabelRight
+          />
+        </div>
+        } @else {
+        <div class="p-menuitem">
+          <span
+            [class]="item.icon"
+            class="p-menuitem-icon"
+          ></span>
+          <span class="p-menuitem-text">{{ item.label }}</span>
+        </div>
+        }
+      </ng-template></p-tieredMenu
+    >
+  </div>
+</section>
