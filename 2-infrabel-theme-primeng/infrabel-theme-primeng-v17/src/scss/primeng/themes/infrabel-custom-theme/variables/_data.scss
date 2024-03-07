@@ -1,14 +1,14 @@
 /// Background of a paginator
 /// @group data
-$paginatorBg: #ffffff;
+$paginatorBg: transparent;
 
 /// Text color of a paginator
 /// @group data
-$paginatorTextColor: $textSecondaryColor;
+$paginatorTextColor: var(--theme-text);
 
 /// Border of a paginator
 /// @group data
-$paginatorBorder: solid #e9ecef;
+$paginatorBorder: solid transparent;
 
 /// Border width of a paginator
 /// @group data
@@ -16,15 +16,15 @@ $paginatorBorderWidth: 0;
 
 /// Padding of a paginator
 /// @group data
-$paginatorPadding: 0.5rem 1rem;
+$paginatorPadding: 0;
 
 /// Width of a paginator element
 /// @group data
-$paginatorElementWidth: $buttonIconOnlyWidth;
+$paginatorElementWidth: 4.8rem;
 
 /// Height of a paginator element
 /// @group data
-$paginatorElementHeight: $buttonIconOnlyWidth;
+$paginatorElementHeight: 4.8rem;
 
 /// Background of a paginator element
 /// @group data
@@ -32,15 +32,15 @@ $paginatorElementBg: transparent;
 
 /// Border of a paginator element
 /// @group data
-$paginatorElementBorder: 0 none;
+$paginatorElementBorder: solid transparent 1px;
 
 /// Icon color of a paginator element
 /// @group data
-$paginatorElementIconColor: $textSecondaryColor;
+$paginatorElementIconColor: var(--theme-text);
 
 /// Background of a paginator element in hover state
 /// @group data
-$paginatorElementHoverBg: #e9ecef;
+$paginatorElementHoverBg: var(--theme-bg-items-hover);
 
 /// Border color of a paginator element in hover state
 /// @group data
@@ -48,15 +48,15 @@ $paginatorElementHoverBorderColor: transparent;
 
 /// Icon color of a paginator element in hover state
 /// @group data
-$paginatorElementIconHoverColor: $textSecondaryColor;
+$paginatorElementIconHoverColor: var(--theme-text);
 
 /// Border radius of a paginator element
 /// @group data
-$paginatorElementBorderRadius: $borderRadius;
+$paginatorElementBorderRadius: 50%;
 
 /// Margin of a paginator element
 /// @group data
-$paginatorElementMargin: 0.143rem;
+$paginatorElementMargin: var(--spacing-xs);
 
 /// Padding of a paginator element
 /// @group data

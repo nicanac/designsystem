@@ -1,0 +1,12 @@
+// Paginator Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'paginator-item-active-surface': (
+        'light': var(--color-white),
+        'dark': var(--color-disabled),
+    )
+  ),
+  $theme-colors
+);
+
