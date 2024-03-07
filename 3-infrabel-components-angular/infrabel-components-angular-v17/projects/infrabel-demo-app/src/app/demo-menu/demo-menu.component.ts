@@ -5,6 +5,7 @@ import { MenuItem, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
 import {
+  Status,
   actionRoutes,
   formRoutes,
   overlaysRoutes,
@@ -45,14 +46,15 @@ export class DemoMenuComponent implements OnInit {
       },
     ];
 
-    console.log("items ", this.items);
+    console.log('items ', this.items);
   }
 
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({
       label: <string>x.title,
       routerLink: x.path,
-      status: x.data?.['status'] ?? -1
+      status: x.data?.['status'] ?? -1,
     }));
   }
 }
+
