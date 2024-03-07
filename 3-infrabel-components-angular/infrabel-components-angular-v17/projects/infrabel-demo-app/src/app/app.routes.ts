@@ -62,7 +62,8 @@ export const formRoutes: Routes = [
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
   { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-  { path: 'paginator', component: TablePaginatorComponent, title: 'Paginator' }
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' },
+  { path: 'table-paginator', component: TablePaginatorComponent, title: 'Table Paginator' }
 ];
 
 export const routes: Routes = [

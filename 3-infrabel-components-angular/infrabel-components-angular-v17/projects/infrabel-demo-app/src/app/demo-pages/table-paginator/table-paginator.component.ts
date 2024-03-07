@@ -1,9 +1,9 @@
-import { AfterViewInit, Component, ElementRef } from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TableModule } from 'primeng/table';
 import { PaginatorDirective, TableDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { Paginator, PaginatorModule } from 'primeng/paginator';
+import { PaginatorModule } from 'primeng/paginator';
 
 @Component({
   selector: 'demo-table-paginator',
@@ -19,7 +19,7 @@ import { Paginator, PaginatorModule } from 'primeng/paginator';
   templateUrl: './table-paginator.component.html',
   styleUrl: './table-paginator.component.scss'
 })
-export class TablePaginatorComponent implements AfterViewInit {
+export class TablePaginatorComponent  {
 
   cars = [
     { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
@@ -60,28 +60,4 @@ export class TablePaginatorComponent implements AfterViewInit {
     { field: 'brand', header: 'Brand' },
     { field: 'color', header: 'Color' }
   ];
-
-  constructor(private elementRef: ElementRef) {}
-
-  ngAfterViewInit() {
-    const paginatorElement = this.elementRef.nativeElement.querySelector(
-      'p-paginator'
-    ) as HTMLElement;
-
-    if (paginatorElement) {
-      paginatorElement.setAttribute('infPaginator', '');
-    }
-  }
-
-  /*
-  ngAfterViewInit(): void {
-    const paginator = this.elementRef.nativeElement.querySelector(
-      '.p-paginator',
-    ) as HTMLElement;
-    if (paginator) {
-      this.renderer.setAttribute(paginator, 'infPaginator', '');
-      console.log('Paginator');
-    }
-  }
-  */
 }
