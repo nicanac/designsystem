@@ -34,6 +34,14 @@ export const visualsMediaRoutes: Routes = [
     data: { statusClass: StatusClass.UI_VALIDATED },
   },
 ];
+export const navigationRoutes: Routes = [
+  {
+    path: 'language-switch',
+    component: DemoLanguageSwitchComponent,
+    title: 'Language Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+];
 
 export const actionRoutes: Routes = [
   {
@@ -65,12 +73,6 @@ export const actionRoutes: Routes = [
     component: ActionMenuComponent,
     title: 'Action menu',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'language-switch',
-    component: DemoLanguageSwitchComponent,
-    title: 'Language Switch',
-    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
 ];
 
@@ -144,6 +146,7 @@ export const formRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
