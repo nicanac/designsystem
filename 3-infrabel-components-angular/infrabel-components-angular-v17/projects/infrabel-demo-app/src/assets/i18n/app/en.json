@@ -1,5 +1,8 @@
 {
   "app": {
-    "test": "Test EN"
+    "test": "Test EN",
+    "visuals": "Visuals & Media",
+    "actions": "Actions",
+    "formElements": "Form Elements"
   }
 }
