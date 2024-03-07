@@ -22,12 +22,13 @@ type Theme = 'dark' | 'light';
 })
 export class PThemeSwitchComponent implements OnInit {
   @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();
-  localStorageThemeKey = 'inf-theme';
-  window: Window;
-  stylesheet: HTMLLinkElement;
+
   isLightTheme = false;
-  isThemeForced = false;
-  defaultTheme: any;
+
+  private localStorageThemeKey = 'inf-theme';
+  private window: Window;
+  private stylesheet: HTMLLinkElement;
+  private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
 
   constructor(
