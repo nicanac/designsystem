@@ -7,7 +7,8 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
 
 interface ListElement {
   name: string,
-  code: string
+  code: string,
+  disabled?: boolean
 }
 
 @Component({
@@ -30,6 +31,7 @@ export class DropdownComponent {
 
   selectedItemMulti: string;
 
+  selectedItemMulti1: string;
 
   constructor() {
     this.cities = [
@@ -41,7 +43,7 @@ export class DropdownComponent {
     ];
 
     this.countries = [
-      { name: 'Australia', code: 'AU' },
+      { name: 'Australia', code: 'AU',disabled:true },
       { name: 'Brazil', code: 'BR' },
       { name: 'China', code: 'CN' },
       { name: 'Egypt', code: 'EG' },
@@ -52,7 +54,7 @@ export class DropdownComponent {
       { name: 'Spain', code: 'ES' },
       { name: 'United States', code: 'US' }
     ];
-
+    this.selectedItemMulti1  = this.countries[0].name;
   }
 
 }

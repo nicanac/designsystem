@@ -58,4 +58,28 @@
       </ng-template>
     </p-multiSelect>
   </div>
+  <h3>Check list disabled:</h3>
+  <div class="section-box --large">
+    <p-multiSelect [options]="countries" [(ngModel)]="selectedItemMulti1" defaultLabel="Select a City" [disabled]="true" optionLabel="name"
+      [showHeader]="false">
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()" />
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-multiSelect>
+  </div>
+  <h3>Check list disabled checkbox:</h3>
+  <div class="section-box --large">
+    <p-multiSelect [options]="countries" [(ngModel)]="selectedItemMulti" defaultLabel="Select a City"  optionLabel="name"
+      [showHeader]="false">
+      <ng-template let-country pTemplate="item">
+        <div class="flex align-items-center gap-2">
+          <img src="assets/images/flag_placeholder.png" [class]="'flag flag-' + country.code.toLowerCase()" />
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-multiSelect>
+  </div>
 </section>
