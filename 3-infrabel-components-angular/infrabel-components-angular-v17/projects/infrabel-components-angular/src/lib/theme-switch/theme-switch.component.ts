@@ -15,12 +15,12 @@ import { InfUtils } from '../inf-utils';
 type Theme = 'dark' | 'light';
 
 @Component({
-  selector: 'inf-p-theme-switch',
+  selector: 'inf-theme-switch',
   standalone: true,
   imports: [CommonModule, InputSwitchModule, FormsModule],
-  templateUrl: './p-theme-switch.component.html',
+  templateUrl: './theme-switch.component.html',
 })
-export class PThemeSwitchComponent implements OnInit {
+export class ThemeSwitchComponent implements OnInit {
   @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();
 
   isLightTheme = false;

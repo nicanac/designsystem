@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PThemeSwitchComponent } from './p-theme-switch.component';
+import { ThemeSwitchComponent } from './theme-switch.component';
 
-describe('PThemeSwitchComponent', () => {
-  let component: PThemeSwitchComponent;
-  let fixture: ComponentFixture<PThemeSwitchComponent>;
+describe('ThemeSwitchComponent', () => {
+  let component: ThemeSwitchComponent;
+  let fixture: ComponentFixture<ThemeSwitchComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PThemeSwitchComponent],
+      imports: [ThemeSwitchComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PThemeSwitchComponent);
+    fixture = TestBed.createComponent(ThemeSwitchComponent);
     component = fixture.componentInstance;
     // @ts-ignore
     component.document = document;
