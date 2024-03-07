@@ -124,15 +124,15 @@ $inputListItemFocusShadow: inset 0 0 0 0.15rem $focusOutlineColor;
 
 /// Padding for a header of an input list
 /// @group form
-$inputListHeaderPadding: .5rem 1rem;
+$inputListHeaderPadding: 0 0;
 
 /// Margin for a header of an input list
 /// @group form
-$inputListHeaderMargin: 0;
+$inputListHeaderMargin: var(--spacing-s) 0;
 
 /// Background for a header of an input list
 /// @group form
-$inputListHeaderBg: #f8f9fa;
+$inputListHeaderBg: transparent;
 
 /// Text color for a header of an input list
 /// @group form

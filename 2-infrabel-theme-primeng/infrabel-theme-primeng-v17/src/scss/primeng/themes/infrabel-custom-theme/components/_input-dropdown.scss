@@ -58,28 +58,7 @@ p-dropdown  {
         box-shadow: none;
         padding: var(--spacing-s);
 
-
-        /* width */
-        &::-webkit-scrollbar {
-            width: 6px;
-        }
-        
-        /* Track */
-        &::-webkit-scrollbar-track {
-            border-radius: 10rem;
-            background: var(--theme-border-divider);
-        }
-        
-        /* Handle */
-        &::-webkit-scrollbar-thumb {
-            background: var(--theme-primary);
-            border-radius: 10rem;
-        }
-        
-        /* Handle on hover */
-        &::-webkit-scrollbar-thumb:hover {
-            background: var(--theme-primary);
-        }
+        @include make-custom-scrollbar;
     }
 
     .p-dropdown-items-wrapper {
@@ -137,6 +116,36 @@ p-dropdown  {
                 background-color: transparent;
             }
         }
+    }
+
+    .p-dropdown .p-dropdown-filter-container {
+
+        searchicon.p-icon-wrapper {
+            display: none;
+        }
+
+        &:has(searchicon) {
+
+            &::after {
+                content:"\f002";
+                font-family: 'Font Awesome 6 Pro';
+                position: absolute;
+                top: calc(50% - .08em);
+                left: 1.2rem;
+                transform: translate(0, -50%);
+                color: var(--theme-text-subdued);
+                pointer-events: none;
+            }
+            
+            .p-inputtext {
+                padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+            }
+        }
+    }
+
+    .p-dropdown-empty-message {
+        pointer-events: none;
+        color: var(--theme-text-subdued)
     }
 
 }

@@ -16,6 +16,11 @@ p-multiselect {
             box-shadow: none;
             padding: var(--spacing-s);
         }
+
+        .p-multiselect-items-wrapper {
+            @include make-custom-scrollbar;
+            padding-right: var(--spacing-s);
+        }
     }
 
     p-multiselectitem {
@@ -25,7 +30,7 @@ p-multiselect {
             width: 100%;
 
             .p-checkbox {
-                margin-top: 0.1em;
+                align-self: center;
             }
 
             &.p-highlight {
@@ -34,6 +39,10 @@ p-multiselect {
             }
 
             &:hover {
+                background-color: var(--theme-bg-items-hover);
+            }
+
+            &:not(.p-highlight):not(.p-disabled).p-focus {
                 background-color: var(--theme-bg-items-hover);
             }
         }
