@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface ListElement {
   name: string,
@@ -12,7 +13,7 @@ interface ListElement {
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
-  imports: [FormsModule, CommonModule, DropdownModule, MultiSelectModule],
+  imports: [FormsModule, CommonModule, DropdownModule, MultiSelectModule, DemoPageTitleComponent],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss'
 })
