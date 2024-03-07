@@ -27,7 +27,7 @@ export class DemoMenuComponent implements OnInit {
       },
       {
         label: 'Actions',
-        items: this.mapRoutes(actionRoutes),
+        items: this.mapRoutes(actionRoutes)
       },
       {
         label: 'Form Elements',
