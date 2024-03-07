@@ -18,7 +18,7 @@
     "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
     "lint": "ng lint",
-    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-concat/files"
+    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
   },
   "private": false,
   "peerDependencies": {
@@ -62,6 +62,7 @@
     "@typescript-eslint/eslint-plugin": "6.19.0",
     "@typescript-eslint/parser": "6.19.0",
     "copy-webpack-plugin": "^12.0.2",
+    "deepmerge-ts": "^5.1.0",
     "eslint": "^8.56.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jsdoc": "^48.1.0",
