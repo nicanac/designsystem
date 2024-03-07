@@ -18,10 +18,7 @@ describe('ThemeSwitchComponent', () => {
     component.ngOnInit();
     fixture.detectChanges();
   });
-  // not working when OS has a mode preference
-  // it('should have default theme', () => {
-  //   expect(component.stylesheet.href).toContain('light');
-  // });
+
   it('should create a stylesheet tag', async () => {
     fixture.whenStable();
     fixture.whenRenderingDone();
