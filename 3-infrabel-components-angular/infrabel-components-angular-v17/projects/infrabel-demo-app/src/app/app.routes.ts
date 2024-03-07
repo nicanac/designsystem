@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {
   AppnameLogoPageComponent,
+  ActionMenuComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -13,56 +14,72 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerPageComponent,
+  PaginatorComponent
 } from './demo-pages';
 import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
 import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
 import { TimePickerWrapperComponent } from './demo-pages/time-picker-wrapper/time-picker-wrapper.component';
 
+
+
+export enum Status  {
+  work_in_progress = 0,
+  waiting_for_validation = 1,
+  ui_validated = 2
+}
+
 export const visualsMediaRoutes: Routes = [
-  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo' },
+  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo', data : {status: Status.ui_validated} },
 ];
 
 export const actionRoutes: Routes = [
-  { path: '', component: ButtonComponent, title: 'Button' },
-  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
-  { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
-  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',
-  },
+  { path: '', component: ButtonComponent, title: 'Button',data : {status: Status.waiting_for_validation } },
+  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button',data : {status: Status.waiting_for_validation } },
+  { path: 'link-button', component: LinkButtonComponent, title: 'Link Button',data : {status: Status.waiting_for_validation } },
+  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',data : {status: Status.waiting_for_validation }},
+  { path: 'action-menu', component: ActionMenuComponent, title: 'Action menu', data : {status: Status.work_in_progress }},
 ];
 
+
+
 export const formRoutes: Routes = [
-  { path: 'input-text', component: InputTextComponent, title: 'Input Text' },
+  { path: 'input-text', component: InputTextComponent, title: 'Input Text',data : {status: Status.waiting_for_validation } },
   {
     path: 'input-labeled',
     component: InputLabeledComponent,
     title: 'Input - Labeled',
+    data : {status: Status.work_in_progress }
+
   },
-  { path: 'text-area', component: TextAreaComponent, title: 'Text area' },
+  { path: 'text-area', component: TextAreaComponent, title: 'Text area',data : {status: Status.waiting_for_validation }},
   {
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Input Switch',
+    data : {status: Status.waiting_for_validation }
   },
-  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox' },
+  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox',data : {status: Status.waiting_for_validation } },
   {
     path: 'checkbox-3-state',
     component: Checkbox3StateComponent,
     title: 'Checkbox (3 states)',
+    data : {status: Status.waiting_for_validation }
   },
   {
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
+    data : {status: Status.waiting_for_validation }
   },
   {
     path: 'date-picker',
     component: DatePickerComponent,
     title: 'Date Picker',
+    data : {status: Status.work_in_progress }
   },
-  { path: 'time-picker', component: TimePickerPageComponent, title: 'Time picker' },
-  { path: 'time-picker-wrapper', component: TimePickerWrapperComponent, title: 'Time picker wrapper' },
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-
+  { path: 'time-picker', component: TimePickerPageComponent, title: 'Time picker' , data : {status: Status.work_in_progress }},
+  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress } },
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator', data : {status: Status.work_in_progress } }
 ];
 
 export const routes: Routes = [
@@ -71,4 +88,3 @@ export const routes: Routes = [
   ...formRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
