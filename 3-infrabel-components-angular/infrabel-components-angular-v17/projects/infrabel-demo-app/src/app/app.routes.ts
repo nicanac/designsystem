@@ -18,7 +18,7 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TablePaginatorComponent
+  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -140,8 +140,8 @@ export const formRoutes: Routes = [
     path: 'table-paginator',
     component: TablePaginatorComponent,
     title: 'Table Paginator',
-    data : { statusClass: StatusClass.WORK_IN_PROGRESS }
-  }
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const overlaysRoutes: Routes = [

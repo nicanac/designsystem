@@ -23,7 +23,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit, OnDestroy {
     this.resize$.next();
   }
 
-  ngOnInit() {
+  ngOnInit(): void  {
     this.determinePageLinkSize();
 
     this.resize$.pipe(debounceTime(100)).subscribe(
@@ -38,7 +38,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit, OnDestroy {
     if (referenceElement) {
 
       const divElement = this.renderer.createElement('div');
-      this.renderer.addClass(divElement, 'p-paginator-new-div');
+      this.renderer.addClass(divElement, 'p-paginator-element-list');
 
       let nextElement = referenceElement.nextElementSibling;
       while (nextElement) {
@@ -65,4 +65,5 @@ export class PaginatorDirective implements OnInit, AfterViewInit, OnDestroy {
     }
     this.paginator.updatePageLinks();
   }
+
 }
