@@ -139,3 +139,5 @@ dist
 1-infrabel-designsystem-v3/test
 
 .vscode/settings.json
+
+3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/assets/i18n-ds3
