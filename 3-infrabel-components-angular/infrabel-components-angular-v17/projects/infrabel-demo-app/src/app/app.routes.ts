@@ -1,23 +1,24 @@
 import { Routes } from '@angular/router';
 import {
-  AppnameLogoPageComponent,
   ActionMenuComponent,
+  AppnameLogoPageComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  DemoThemeSwitchComponent,
+  DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  PaginatorComponent,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  PaginatorComponent,
-  DemoThemeSwitchComponent,
-  DropdownComponent,
 } from './demo-pages';
+import { PopupDialogComponent } from './demo-pages/popup-dialog/popup-dialog.component';
 
 export enum Status {
   work_in_progress = 0,
@@ -136,10 +137,20 @@ export const formRoutes: Routes = [
   },
 ];
 
+export const overlaysRoutes: Routes = [
+  {
+    path: 'popup-dialog',
+    component: PopupDialogComponent,
+    title: 'Popup dialog',
+    data: { status: Status.work_in_progress },
+  },
+];
+
 export const routes: Routes = [
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
+  ...overlaysRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
