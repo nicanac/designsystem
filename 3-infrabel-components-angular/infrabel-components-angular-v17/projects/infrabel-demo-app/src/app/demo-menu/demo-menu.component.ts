@@ -5,10 +5,14 @@ import { MenuItem, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
 import {
+  visualsMediaRoutes,
   actionRoutes,
   formRoutes,
+  navigationRoutes,
+  listTablesRoutes,
+  contentBlocksRoutes,
   overlaysRoutes,
-  visualsMediaRoutes,
+  indicatorsRoutes,
 } from '../app.routes';
 
 @Component({
@@ -38,8 +42,24 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(formRoutes),
       },
       {
+        label: 'Navigation',
+        items: this.mapRoutes(navigationRoutes),
+      },
+      {
+        label: 'List & Tables',
+        items: this.mapRoutes(listTablesRoutes),
+      },
+      {
+        label: 'Content Blocks',
+        items: this.mapRoutes(contentBlocksRoutes),
+      },
+      {
         label: 'Overlays',
         items: this.mapRoutes(overlaysRoutes),
+      },
+      {
+        label: 'Indicators',
+        items: this.mapRoutes(indicatorsRoutes),
       },
     ];
   }

@@ -129,7 +129,12 @@ export const formRoutes: Routes = [
     component: DropdownComponent,
     title: 'Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
+  }
+];
+
+
+
+export const navigationRoutes: Routes = [
   {
     path: 'paginator',
     component: PaginatorComponent,
@@ -143,7 +148,12 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
+export const listTablesRoutes: Routes = [
 
+];
+export const contentBlocksRoutes: Routes = [
+
+];
 export const overlaysRoutes: Routes = [
   {
     path: 'popup-dialog',
@@ -152,12 +162,19 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
+export const indicatorsRoutes: Routes = [
+
+];
 
 export const routes: Routes = [
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
+  ...navigationRoutes,
+  ...listTablesRoutes,
+  ...contentBlocksRoutes,
   ...overlaysRoutes,
+  ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
