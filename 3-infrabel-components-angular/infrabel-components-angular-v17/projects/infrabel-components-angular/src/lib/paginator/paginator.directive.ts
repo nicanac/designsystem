@@ -1,11 +1,9 @@
-import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectorRef,
   Directive,
   ElementRef,
   HostListener,
-  Inject,
   Input,
   OnInit,
   Renderer2,
@@ -34,8 +32,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     private elementRef: ElementRef,
     private renderer: Renderer2,
     private translate: TranslateService,
-    private changeDetectorRef: ChangeDetectorRef,
-    @Inject(DOCUMENT) private document: any,
+    private changeDetectorRef: ChangeDetectorRef
   ) {
     this.window = document.defaultView;
     this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
@@ -122,9 +119,6 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   }
 
   private addInfrabelAttributes() {
-    this.paginator.showFirstLastIcon = true;
-    this.paginator.showCurrentPageReport = true;
-    this.paginator.showFirstLastIcon = true;
     this.paginator.currentPageReportTemplate = this.translate.instant(
       'infrabel.pageReport',
       {
