@@ -9,17 +9,17 @@ import { ProgressBarModule } from 'primeng/progressbar';
   styleUrl: './progress-bar.component.scss'
 })
 export class ProgressBarComponent {
-  @Input() set data_value(val: number) {
+  @Input() set dataValue(val: number) {
     this.value = val;
   }
   value: number;
 
-  @Input() set data_mode(val: string) {
+  @Input() set dataMode(val: string) {
     this.mode = val;
   }
   mode: string="determinate";
 
-  @Input() set data_unit(val: string) {
+  @Input() set dataUnit(val: string) {
     this.unit = val;
   }
   unit: string="%";
