@@ -17,7 +17,6 @@ import {
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  PaginatorComponent,
   TablePaginatorComponent
 } from './demo-pages';
 import { PopupDialogComponent } from './demo-pages/popup-dialog/popup-dialog.component';
@@ -137,6 +136,12 @@ export const formRoutes: Routes = [
     title: 'Paginator',
     data: { status: Status.work_in_progress },
   },
+  {
+    path: 'table-paginator',
+    component: TablePaginatorComponent,
+    title: 'Table Paginator',
+    data : {status: Status.work_in_progress }
+  }
 ];
 
 export const overlaysRoutes: Routes = [
@@ -145,11 +150,7 @@ export const overlaysRoutes: Routes = [
     component: PopupDialogComponent,
     title: 'Popup dialog',
     data: { status: Status.work_in_progress },
-  },
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' , data : {status: Status.work_in_progress }},
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress }},
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator', data : {status: Status.work_in_progress }},
-  { path: 'table-paginator', component: TablePaginatorComponent, title: 'Table Paginator', data : {status: Status.work_in_progress }}
+  }
 ];
 
 export const routes: Routes = [
