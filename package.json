@@ -4,6 +4,11 @@
     "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 &&  ng lint",
     "test": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib",
     "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib:coverage"
+  },
+  "dependencies": {
+    "@ngx-translate/core": "^15.0.0",
+    "@ngx-translate/http-loader": "^8.0.0",
+    "ngx-i18n-combine": "^1.2.0",
+    "ngx-translate-multi-http-loader": "^17.0.0"
   }
 }
-
