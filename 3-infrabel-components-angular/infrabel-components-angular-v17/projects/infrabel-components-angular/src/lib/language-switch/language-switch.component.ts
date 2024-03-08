@@ -51,8 +51,6 @@ export const defaultConfig: AppLanguages = {
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
 
-  // private transMetaTitle = 'meta.title';
-  // private transMetaDesc = 'meta.description';
   private _langs: Array<LanguageOption>;
   private _selectedLang: string;
   private destroy$ = InfUtils.destroy();
