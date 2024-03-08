@@ -25,6 +25,8 @@
       class="p-menuitem-link"
       [attr.href]="item.url"
     >
+
+    >>item.status<<
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
       ></ng-container>
@@ -37,6 +39,13 @@
   let-item
 >
   {{ item.label }}
+
+  @if(item.status === status.work_in_progress) {
+    
+  } @else if(item.status === status.waiting_for_validation) {
+    <i class="circlebadge"></i>
+  } @else if(item.status === status.ui_validated) {
+    <i class="circlebadge --success"></i>
+  }
 </ng-template>
-<!-- TODO : could you add some spacing for the 2 level of items: buttons, input switch, ... -->
 
