@@ -78,12 +78,9 @@ export const formRoutes: Routes = [
     data : {status: Status.work_in_progress }
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' , data : {status: Status.work_in_progress }},
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress } },
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator', data : {status: Status.work_in_progress } }
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' },
-  { path: 'table-paginator', component: TablePaginatorComponent, title: 'Table Paginator' }
+  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown', data : {status: Status.work_in_progress }},
+  { path: 'paginator', component: PaginatorComponent, title: 'Paginator', data : {status: Status.work_in_progress }},
+  { path: 'table-paginator', component: TablePaginatorComponent, title: 'Table Paginator', data : {status: Status.work_in_progress }}
 ];
 
 export const routes: Routes = [
