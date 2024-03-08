@@ -13,6 +13,7 @@ import {
   overlaysRoutes,
   visualsMediaRoutes,
 } from '../app.routes';
+import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-menu',
@@ -30,6 +31,7 @@ import {
 })
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
+  private destroy$ = InfUtils.destroy();
 
   constructor(
     private el: ElementRef,
@@ -37,7 +39,7 @@ export class DemoMenuComponent implements OnInit {
     private translate: TranslateService,
   ) {
     // Primeng bug: no possibility to translate submenu headers
-    this.translate.onLangChange.subscribe(() => {
+    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
       this.ngOnInit();
     });
   }
