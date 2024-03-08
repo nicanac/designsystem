@@ -13,7 +13,6 @@ export class TagSetChoiceComponent {
   @Input() tags: TagChoice[];
 
   onClickTag(tag: TagChoice) {
-    console.log('Disabled? ' + tag.disabled);
     if (!tag.disabled) {
       tag.selected = !tag.selected;
     }

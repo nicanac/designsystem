@@ -7,6 +7,7 @@ import { TagSetChoiceComponent } from '../../../../../infrabel-components-angula
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { FormsModule } from '@angular/forms';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'inf-tag-page',
