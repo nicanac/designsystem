@@ -7,6 +7,7 @@ import {
   CheckboxComponent,
   DatePickerComponent,
   DemoThemeSwitchComponent,
+  DemoLanguageSwitchComponent,
   DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
@@ -16,6 +17,7 @@ import {
   PaginatorComponent,
   PopupDialogComponent,
   RadioButtonComponent,
+  TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
   TablePaginatorComponent
@@ -136,6 +138,12 @@ export const formRoutes: Routes = [
 
 export const navigationRoutes: Routes = [
   {
+    path: 'language-switch',
+    component: DemoLanguageSwitchComponent,
+    title: 'Language Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+  {
     path: 'paginator',
     component: PaginatorComponent,
     title: 'Paginator',
@@ -162,11 +170,18 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
-export const indicatorsRoutes: Routes = [
 
+export const indicatorsRoutes: Routes = [
+  {
+    path: 'tag',
+    component: TagPageComponent,
+    title: 'Tag/Chip',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
 ];
 
 export const routes: Routes = [
+  ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,

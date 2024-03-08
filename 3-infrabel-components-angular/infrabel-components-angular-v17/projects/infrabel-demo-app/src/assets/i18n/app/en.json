@@ -1,0 +1,9 @@
+{
+  "app": {
+    "test": "Test EN",
+    "visuals": "Visuals & Media",
+    "navigation": "Navigation",
+    "actions": "Actions",
+    "formElements": "Form Elements"
+  }
+}
