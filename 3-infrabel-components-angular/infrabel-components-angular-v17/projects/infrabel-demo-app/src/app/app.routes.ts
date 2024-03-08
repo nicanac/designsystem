@@ -7,6 +7,7 @@ import {
   CheckboxComponent,
   DatePickerComponent,
   DemoThemeSwitchComponent,
+  DemoLanguageSwitchComponent,
   DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
@@ -19,6 +20,7 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
+  TablePaginatorComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -33,6 +35,14 @@ export const visualsMediaRoutes: Routes = [
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
     data: { statusClass: StatusClass.UI_VALIDATED },
+  },
+];
+export const navigationRoutes: Routes = [
+  {
+    path: 'language-switch',
+    component: DemoLanguageSwitchComponent,
+    title: 'Language Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
 ];
 
@@ -136,6 +146,12 @@ export const formRoutes: Routes = [
     title: 'Paginator',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
+  {
+    path: 'table-paginator',
+    component: TablePaginatorComponent,
+    title: 'Table Paginator',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const overlaysRoutes: Routes = [
@@ -157,6 +173,7 @@ export const indicatorRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
