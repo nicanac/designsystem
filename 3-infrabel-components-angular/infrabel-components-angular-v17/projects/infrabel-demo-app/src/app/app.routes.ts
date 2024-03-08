@@ -140,7 +140,7 @@ export const formRoutes: Routes = [
     path: 'table-paginator',
     component: TablePaginatorComponent,
     title: 'Table Paginator',
-    data : {status: Status.work_in_progress }
+    data : { statusClass: StatusClass.WORK_IN_PROGRESS }
   }
 ];
 
