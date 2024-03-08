@@ -4,7 +4,13 @@ import { ActivatedRoute, Router, Routes } from '@angular/router'; // Import Rout
 import { MenuItem, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
-import { actionRoutes, formRoutes, visualsMediaRoutes } from '../app.routes';
+import {
+  Status,
+  actionRoutes,
+  formRoutes,
+  overlaysRoutes,
+  visualsMediaRoutes,
+} from '../app.routes';
 
 @Component({
   selector: 'demo-menu',
@@ -31,6 +37,10 @@ export class DemoMenuComponent implements OnInit {
       {
         label: 'Form Elements',
         items: this.mapRoutes(formRoutes),
+      },
+      {
+        label: 'Overlays',
+        items: this.mapRoutes(overlaysRoutes),
       },
     ];
   }

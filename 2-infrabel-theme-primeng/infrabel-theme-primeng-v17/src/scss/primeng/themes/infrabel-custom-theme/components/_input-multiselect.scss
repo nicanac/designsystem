@@ -1,0 +1,82 @@
+p-multiselect {
+
+    .p-overlay {
+        background: var(--theme-bg-page-lvl-100);
+        box-shadow: var(--shadow-s);
+        border-radius: var(--radius-l);
+        padding: 0;
+        // padding: var(--spacing-s);
+
+        .p-multiselect-panel {
+            border-radius: 0;
+            padding: 0;
+            overflow-x: visible;
+            overflow-y: auto;
+            background-color: transparent;
+            box-shadow: none;
+            padding: var(--spacing-s);
+        }
+
+        .p-multiselect-items-wrapper {
+            @include make-custom-scrollbar;
+            padding-right: var(--spacing-s);
+        }
+    }
+
+    p-multiselectitem {
+        width: 100%;
+
+        .p-multiselect-item {
+            width: 100%;
+
+            .p-checkbox {
+                align-self: center;
+            }
+
+            &.p-highlight {
+                color: var(--theme-text);
+                background-color: transparent;
+            }
+
+            &:hover {
+                background-color: var(--theme-bg-items-hover);
+            }
+
+            &:not(.p-highlight):not(.p-disabled).p-focus {
+                background-color: var(--theme-bg-items-hover);
+            }
+        }
+    }
+
+    
+    .p-multiselect:has(.p-multiselect-trigger) {
+        .p-multiselect-trigger {
+            display: none;
+        }
+
+        &::after {
+            content:"\f0d7";
+            font-family: 'Font Awesome 6 Pro';
+            font-weight: 900;
+            position: absolute;
+            top: calc(50% - .08em);
+            right: 1.2rem;
+            transform: translate(0, -50%);
+            color: var(--theme-text-subdued);
+            pointer-events: none;
+        }
+
+        &:hover, &:focus, &:focus-visible {
+            &::after {
+                color: var(--theme-text);
+            }
+        }
+
+        &:has(.p-overlay) {
+            &::after {
+                top: calc(50% + .08em);
+                transform: translate(0, -50%) scaleY(-1) ;
+            }
+        }
+    }
+}
