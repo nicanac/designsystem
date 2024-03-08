@@ -5,11 +5,12 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
-import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
+import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/public-api';
 import {
   actionRoutes,
-  navigationRoutes,
   formRoutes,
+  indicatorRoutes,
+  navigationRoutes,
   overlaysRoutes,
   visualsMediaRoutes,
 } from '../app.routes';
@@ -59,6 +60,10 @@ export class DemoMenuComponent implements OnInit {
       {
         label: this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
+      },
+      {
+        label: 'Indicators',
+        items: this.mapRoutes(indicatorRoutes),
       },
       {
         label: 'Overlays',
