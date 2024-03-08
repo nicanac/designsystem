@@ -49,7 +49,8 @@
       [showCurrentPageReport]="true"
       [pageLinks]="5"
       [showFirstLastIcon]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      >
       <ng-template pTemplate="header" let-columns>
         <tr>
           <th *ngFor="let col of columns">{{ col.header }}</th>
