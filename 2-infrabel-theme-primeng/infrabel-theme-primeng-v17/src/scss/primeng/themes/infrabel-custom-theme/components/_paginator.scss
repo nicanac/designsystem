@@ -1,9 +1,43 @@
+p-paginator {
+    container-type: inline-size;
+    container-name: paginator;
+    width: 100%;
+    display: block;
+    
+    * + & {
+        margin-top: var(--spacing-xl);
+    }
+}
+
 .p-paginator {
+ 
     @include text-small;
     display: flex;
-    align-items: center;
     justify-content: center;
-    margin-top: var(--spacing-xxl);
+    align-items: center;
+
+
+    // text before paginator
+    span.p-paginator-current {
+        display: block;
+        min-width: auto;
+        height: auto;
+        padding: 0;
+        margin: 0;
+
+        @container paginator (max-width: 709px) {
+            width: 100%;
+            flex-shrink:0;
+            text-align: center;
+            margin-bottom: var(--spacing-l);
+        } 
+        @container paginator (min-width: 710px) {
+            margin-right: auto;
+        }
+    }
+    
+    .p-paginator-element-list {
+    }
 
     .p-paginator-element {
         width: $paginatorElementWidth;
@@ -28,19 +62,14 @@
         &:disabled {
             color: var(--theme-disabled-text);
         }
+
+        @container paginator (max-width: 510px) {
+
+            &.p-paginator-first,
+            &.p-paginator-last {
+                display: none;
+            }
+        }
     }
 
-    // text before paginator
-    span.p-paginator-current {
-        padding: 0;
-        margin: 0;
-        text-align: left;
-        flex-shrink: 1;
-    }
 }
-
-
-
-  .p-paginator-element-list {
-    background-color: red;
-  }

@@ -38,7 +38,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit, OnDestroy {
     if (referenceElement) {
 
       const divElement = this.renderer.createElement('div');
-      this.renderer.addClass(divElement, 'p-paginator-new-div');
+      this.renderer.addClass(divElement, 'p-paginator-element-list');
 
       let nextElement = referenceElement.nextElementSibling;
       while (nextElement) {
@@ -66,22 +66,4 @@ export class PaginatorDirective implements OnInit, AfterViewInit, OnDestroy {
     this.paginator.updatePageLinks();
   }
 
-  private wrapPaginatorContent(): void {
-    const paginatorElement = this.el.nativeElement;
-    const currentElement = paginatorElement.querySelector('.p-paginator-current'); // Detect if has label
-
-    if (currentElement) {
-      const paginatorElements: any[] = Array.from(paginatorElement.querySelector('.p-paginator').children);
-      const newDiv = document.createElement('div');
-      newDiv.classList.add('p-paginator-element-list');
-
-      paginatorElements.forEach(element => {
-        if (element.classList.contains('p-paginator-pages') || element.classList.contains('p-paginator-element')) {
-          newDiv.appendChild(element);
-        }
-      });
-
-      paginatorElement.querySelector('.p-paginator').appendChild(newDiv);
-    }
-  }
 }
