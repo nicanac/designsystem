@@ -14,8 +14,9 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     FormsModule,
     lib.ExampleComponent,
     lib.LabelTextDirective,
+    lib.LanguageSwitchComponent,
+    lib.ThemeSwitchComponent,
     DemoMenuComponent,
-    lib.PThemeSwitchComponent,
     ...primeNGModules,
   ],
   templateUrl: './app.component.html',
@@ -23,5 +24,5 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
-
 }
+
