@@ -6,6 +6,8 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  DemoThemeSwitchComponent,
+  DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
   InputSwitchComponent,
@@ -16,9 +18,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
-import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
 import { PopupDialogComponent } from './demo-pages/popup-dialog/popup-dialog.component';
-import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
 
 export enum Status {
   work_in_progress = 0,
@@ -56,7 +56,7 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'theme-switch',
-    component: ThemeSwitchComponent,
+    component: DemoThemeSwitchComponent,
     title: 'Theme switch',
     data: { status: Status.waiting_for_validation },
   },
