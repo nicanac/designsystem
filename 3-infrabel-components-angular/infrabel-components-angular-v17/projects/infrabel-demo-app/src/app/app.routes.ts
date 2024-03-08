@@ -19,6 +19,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { SheetDialogComponent } from './demo-pages/sheet-dialog/sheet-dialog.component';
 
 export enum StatusClass {
   WORK_IN_PROGRESS = '',
@@ -144,6 +145,12 @@ export const overlaysRoutes: Routes = [
     title: 'Popup dialog',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
+  {
+    path: 'sheet-dialog',
+    component: SheetDialogComponent,
+    title: 'Sheet dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const routes: Routes = [
@@ -153,4 +160,3 @@ export const routes: Routes = [
   ...overlaysRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
