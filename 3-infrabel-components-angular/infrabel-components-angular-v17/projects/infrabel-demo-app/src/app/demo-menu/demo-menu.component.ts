@@ -5,7 +5,6 @@ import { MenuItem, SharedModule } from 'primeng/api';
 import { MenuModule } from 'primeng/menu';
 import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
 import {
-  Status,
   actionRoutes,
   formRoutes,
   overlaysRoutes,
