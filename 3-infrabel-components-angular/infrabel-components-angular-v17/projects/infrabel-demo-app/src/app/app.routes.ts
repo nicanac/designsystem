@@ -14,17 +14,17 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   PaginatorComponent,
+  PopupDialogComponent,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
   TablePaginatorComponent
 } from './demo-pages';
-import { PopupDialogComponent } from './demo-pages/popup-dialog/popup-dialog.component';
 
-export enum Status {
-  work_in_progress = 0,
-  waiting_for_validation = 1,
-  ui_validated = 2,
+export enum StatusClass {
+  WORK_IN_PROGRESS = '',
+  WAITING_FOR_VALIDATION = '--warning',
+  UI_VALIDATED = '--success',
 }
 
 export const visualsMediaRoutes: Routes = [
@@ -32,7 +32,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'appname-logo',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { status: Status.ui_validated },
+    data: { statusClass: StatusClass.UI_VALIDATED },
   },
 ];
 
@@ -41,31 +41,31 @@ export const actionRoutes: Routes = [
     path: '',
     component: ButtonComponent,
     title: 'Button',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Icon Button',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'link-button',
     component: LinkButtonComponent,
     title: 'Link Button',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'theme-switch',
     component: DemoThemeSwitchComponent,
     title: 'Theme switch',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'action-menu',
     component: ActionMenuComponent,
     title: 'Action menu',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -74,67 +74,67 @@ export const formRoutes: Routes = [
     path: 'input-text',
     component: InputTextComponent,
     title: 'Input Text',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'input-labeled',
     component: InputLabeledComponent,
     title: 'Input - Labeled',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'text-area',
     component: TextAreaComponent,
     title: 'Text area',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Input Switch',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'checkbox',
     component: CheckboxComponent,
     title: 'Checkbox',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'checkbox-3-state',
     component: Checkbox3StateComponent,
     title: 'Checkbox (3 states)',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data: { status: Status.waiting_for_validation },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'date-picker',
     component: DatePickerComponent,
     title: 'Date Picker',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'time-picker',
     component: TimePickerComponent,
     title: 'Time picker',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'paginator',
     component: PaginatorComponent,
     title: 'Paginator',
-    data: { status: Status.work_in_progress },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'table-paginator',
@@ -149,8 +149,8 @@ export const overlaysRoutes: Routes = [
     path: 'popup-dialog',
     component: PopupDialogComponent,
     title: 'Popup dialog',
-    data: { status: Status.work_in_progress },
-  }
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const routes: Routes = [
