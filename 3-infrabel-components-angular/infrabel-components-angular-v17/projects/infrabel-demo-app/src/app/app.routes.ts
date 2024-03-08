@@ -1,24 +1,25 @@
+import { Routes } from '@angular/router';
 import {
-  AppnameLogoPageComponent,
   ActionMenuComponent,
+  AppnameLogoPageComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  DemoThemeSwitchComponent,
+  DemoLanguageSwitchComponent,
+  DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  PaginatorComponent,
+  PopupDialogComponent,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  DemoLanguageSwitchComponent,
-  PaginatorComponent,
 } from './demo-pages';
-import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
-import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
-import { Routes } from '@angular/router';
 
 export enum StatusClass {
   WORK_IN_PROGRESS = '',
@@ -64,7 +65,7 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'theme-switch',
-    component: ThemeSwitchComponent,
+    component: DemoThemeSwitchComponent,
     title: 'Theme switch',
     data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
@@ -145,11 +146,21 @@ export const formRoutes: Routes = [
   },
 ];
 
+export const overlaysRoutes: Routes = [
+  {
+    path: 'popup-dialog',
+    component: PopupDialogComponent,
+    title: 'Popup dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
+
 export const routes: Routes = [
   ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
+  ...overlaysRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 

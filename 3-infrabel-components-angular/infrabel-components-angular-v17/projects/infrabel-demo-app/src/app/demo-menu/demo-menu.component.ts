@@ -1,12 +1,18 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
 import { Routes } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
 import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/lib/appname-logo/appname-logo.component';
-import { actionRoutes, formRoutes, visualsMediaRoutes } from '../app.routes';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import {
+  actionRoutes,
+  navigationRoutes,
+  formRoutes,
+  overlaysRoutes,
+  visualsMediaRoutes,
+} from '../app.routes';
 
 @Component({
   selector: 'demo-menu',
@@ -43,12 +49,20 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
+        label: this.translate.instant('app.navigation'),
+        items: this.mapRoutes(navigationRoutes),
+      },
+      {
         label: this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
         label: this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
+      },
+      {
+        label: 'Overlays',
+        items: this.mapRoutes(overlaysRoutes),
       },
     ];
   }

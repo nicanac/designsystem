@@ -2,6 +2,7 @@
   "app": {
     "test": "Test FR",
     "visuals": "Visuels & Media",
+    "navigation": "Navigation",
     "actions": "Actions",
     "formElements": "Éléments de formulaire"
   }

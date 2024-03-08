@@ -3,16 +3,18 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface ListElement {
   name: string,
-  code: string
+  code: string,
+  disabled?: boolean
 }
 
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
-  imports: [FormsModule, CommonModule, DropdownModule, MultiSelectModule],
+  imports: [FormsModule, CommonModule, DropdownModule, MultiSelectModule, DemoPageTitleComponent],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss'
 })
@@ -27,8 +29,11 @@ export class DropdownComponent {
 
   countries: ListElement[];
 
+  countriesDisabledItem: ListElement[];
+
   selectedItemMulti: string;
 
+  selectedItemMulti1: string;
 
   constructor() {
     this.cities = [
@@ -40,7 +45,7 @@ export class DropdownComponent {
     ];
 
     this.countries = [
-      { name: 'Australia', code: 'AU' },
+      { name: 'Belgium', code: 'BE' },
       { name: 'Brazil', code: 'BR' },
       { name: 'China', code: 'CN' },
       { name: 'Egypt', code: 'EG' },
@@ -52,6 +57,12 @@ export class DropdownComponent {
       { name: 'United States', code: 'US' }
     ];
 
+    this.countriesDisabledItem = [
+      { name: 'Australia', code: 'AU', disabled: true },
+      ...this.countries
+    ];
+    
+    this.selectedItemMulti1 = this.countries[0].name;
   }
 
 }

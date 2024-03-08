@@ -14,3 +14,6 @@ export * from './text-area/text-area.component';
 export * from './time-picker/time-picker.component';
 export * from './demo-language-switch/demo-language-switch.component';
 export * from './paginator/paginator.component';
+export * from './theme-switch/theme-switch.component';
+export * from './dropdown/dropdown.component';
+export * from './popup-dialog/popup-dialog.component';
