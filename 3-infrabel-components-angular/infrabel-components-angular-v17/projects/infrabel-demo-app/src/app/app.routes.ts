@@ -38,14 +38,6 @@ export const visualsMediaRoutes: Routes = [
     data: { statusClass: StatusClass.UI_VALIDATED },
   },
 ];
-export const navigationRoutes: Routes = [
-  {
-    path: 'language-switch',
-    component: DemoLanguageSwitchComponent,
-    title: 'Language Switch',
-    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
-  },
-];
 
 export const actionRoutes: Routes = [
   {
@@ -140,6 +132,17 @@ export const formRoutes: Routes = [
     component: DropdownComponent,
     title: 'Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
+];
+
+
+
+export const navigationRoutes: Routes = [
+  {
+    path: 'language-switch',
+    component: DemoLanguageSwitchComponent,
+    title: 'Language Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'paginator',
@@ -154,7 +157,12 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
+export const listTablesRoutes: Routes = [
 
+];
+export const contentBlocksRoutes: Routes = [
+
+];
 export const overlaysRoutes: Routes = [
   {
     path: 'popup-dialog',
@@ -164,7 +172,7 @@ export const overlaysRoutes: Routes = [
   },
 ];
 
-export const indicatorRoutes: Routes = [
+export const indicatorsRoutes: Routes = [
   {
     path: 'tag',
     component: TagPageComponent,
@@ -178,8 +186,11 @@ export const routes: Routes = [
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
-  ...indicatorRoutes,
+  ...navigationRoutes,
+  ...listTablesRoutes,
+  ...contentBlocksRoutes,
   ...overlaysRoutes,
+  ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
