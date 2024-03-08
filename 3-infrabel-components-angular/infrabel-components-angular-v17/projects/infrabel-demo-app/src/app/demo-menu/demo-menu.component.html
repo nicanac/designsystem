@@ -38,9 +38,8 @@
   #linkContent
   let-item
 >
-  {{ item.label | translate }}
-
-  @if(item.statusClass !== '') {
+  {{ item.label }}
+  @if (item?.statusClass && item?.statusClass !== '') {
   <i
     class="circlebadge"
     [ngClass]="item.statusClass"
