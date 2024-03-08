@@ -1,0 +1,20 @@
+import { Component, Input } from '@angular/core';
+import { TagModule } from 'primeng/tag';
+import { TagChoice } from './tag-choice';
+
+@Component({
+  selector: 'inf-tag-set-choice',
+  standalone: true,
+  imports: [TagModule],
+  templateUrl: './tag-set-choice.component.html',
+  styleUrl: './tag-set-choice.component.scss',
+})
+export class TagSetChoiceComponent {
+  @Input() tags: TagChoice[];
+
+  onClickTag(tag: TagChoice) {
+    if (!tag.disabled) {
+      tag.selected = !tag.selected;
+    }
+  }
+}

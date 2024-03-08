@@ -17,6 +17,7 @@ import {
   PaginatorComponent,
   PopupDialogComponent,
   RadioButtonComponent,
+  TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
   TablePaginatorComponent
@@ -162,11 +163,21 @@ export const overlaysRoutes: Routes = [
   },
 ];
 
+export const indicatorRoutes: Routes = [
+  {
+    path: 'tag',
+    component: TagPageComponent,
+    title: 'Tag/Chip',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+];
+
 export const routes: Routes = [
   ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
+  ...indicatorRoutes,
   ...overlaysRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
