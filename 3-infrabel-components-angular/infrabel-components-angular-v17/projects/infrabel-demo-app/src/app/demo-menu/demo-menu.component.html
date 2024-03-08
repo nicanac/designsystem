@@ -37,6 +37,11 @@
   let-item
 >
   {{ item.label }}
+  @if (item?.statusClass && item?.statusClass !== '') {
+  <i
+    class="circlebadge"
+    [ngClass]="item.statusClass"
+  ></i>
+  }
 </ng-template>
-<!-- TODO : could you add some spacing for the 2 level of items: buttons, input switch, ... -->
 

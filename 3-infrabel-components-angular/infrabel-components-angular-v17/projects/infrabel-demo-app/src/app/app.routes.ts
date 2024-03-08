@@ -1,80 +1,167 @@
 import { Routes } from '@angular/router';
 import {
-  AppnameLogoPageComponent,
   ActionMenuComponent,
+  AppnameLogoPageComponent,
   ButtonComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  DemoThemeSwitchComponent,
+  DropdownComponent,
   IconButtonComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  PaginatorComponent,
+  PopupDialogComponent,
   ProgressBarDemo,
   RadioButtonComponent,
   TextAreaComponent,
   TimePickerComponent,
-  PaginatorComponent
 } from './demo-pages';
-import { ThemeSwitchComponent } from './demo-pages/theme-switch/theme-switch.component';
-import { DropdownComponent } from './demo-pages/dropdown/dropdown.component';
+
+export enum StatusClass {
+  WORK_IN_PROGRESS = '',
+  WAITING_FOR_VALIDATION = '--warning',
+  UI_VALIDATED = '--success',
+}
 
 export const visualsMediaRoutes: Routes = [
-  { path: 'appname-logo', component: AppnameLogoPageComponent, title: 'Appname Logo' },
+  {
+    path: 'appname-logo',
+    component: AppnameLogoPageComponent,
+    title: 'Appname Logo',
+    data: { statusClass: StatusClass.UI_VALIDATED },
+  },
 ];
 
 export const actionRoutes: Routes = [
-  { path: '', component: ButtonComponent, title: 'Button' },
-  { path: 'icon-button', component: IconButtonComponent, title: 'Icon Button' },
-  { path: 'link-button', component: LinkButtonComponent, title: 'Link Button' },
-  {path: 'theme-switch', component: ThemeSwitchComponent,title: 'Theme switch',
+  {
+    path: '',
+    component: ButtonComponent,
+    title: 'Button',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
-  { path: 'action-menu', component: ActionMenuComponent, title: 'Action menu' },
+  {
+    path: 'icon-button',
+    component: IconButtonComponent,
+    title: 'Icon Button',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+  {
+    path: 'link-button',
+    component: LinkButtonComponent,
+    title: 'Link Button',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+  {
+    path: 'theme-switch',
+    component: DemoThemeSwitchComponent,
+    title: 'Theme switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+  {
+    path: 'action-menu',
+    component: ActionMenuComponent,
+    title: 'Action menu',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const formRoutes: Routes = [
-  { path: 'input-text', component: InputTextComponent, title: 'Input Text' },
+  {
+    path: 'input-text',
+    component: InputTextComponent,
+    title: 'Input Text',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
   {
     path: 'input-labeled',
     component: InputLabeledComponent,
     title: 'Input - Labeled',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
-  { path: 'text-area', component: TextAreaComponent, title: 'Text area' },
+  {
+    path: 'text-area',
+    component: TextAreaComponent,
+    title: 'Text area',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
   {
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Input Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
-  { path: 'checkbox', component: CheckboxComponent, title: 'Checkbox' },
+  {
+    path: 'checkbox',
+    component: CheckboxComponent,
+    title: 'Checkbox',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
   {
     path: 'checkbox-3-state',
     component: Checkbox3StateComponent,
     title: 'Checkbox (3 states)',
-  },
-  {
-    path: 'progress-bar',
-    component: ProgressBarDemo,
-    title: 'Progress Bar',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'date-picker',
     component: DatePickerComponent,
     title: 'Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
-  { path: 'paginator', component: PaginatorComponent, title: 'Paginator' }
+  {
+    path: 'time-picker',
+    component: TimePickerComponent,
+    title: 'Time picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Dropdown',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'paginator',
+    component: PaginatorComponent,
+    title: 'Paginator',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
+
+export const overlaysRoutes: Routes = [
+  {
+    path: 'popup-dialog',
+    component: PopupDialogComponent,
+    title: 'Popup dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
+
+export const indicatorsRoutes: Routes = [
+  {
+    path: 'progress-bar',
+    component: ProgressBarDemo,
+    title: 'Progress Bar',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
 ];
 
 export const routes: Routes = [
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,
+  ...overlaysRoutes,
+  ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
