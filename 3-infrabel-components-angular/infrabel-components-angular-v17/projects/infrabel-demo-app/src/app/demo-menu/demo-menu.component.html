@@ -25,8 +25,6 @@
       class="p-menuitem-link"
       [attr.href]="item.url"
     >
-
-    >>item.status<<
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
       ></ng-container>
@@ -39,13 +37,11 @@
   let-item
 >
   {{ item.label }}
-
-  @if(item.status === status.work_in_progress) {
-    
-  } @else if(item.status === status.waiting_for_validation) {
-    <i class="circlebadge"></i>
-  } @else if(item.status === status.ui_validated) {
-    <i class="circlebadge --success"></i>
+  @if (item?.statusClass && item?.statusClass !== '') {
+  <i
+    class="circlebadge"
+    [ngClass]="item.statusClass"
+  ></i>
   }
 </ng-template>
 
