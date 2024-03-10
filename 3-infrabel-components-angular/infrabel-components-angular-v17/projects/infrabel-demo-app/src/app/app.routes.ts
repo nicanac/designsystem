@@ -132,7 +132,6 @@ export const formRoutes: Routes = [
     component: SearchBarBigComponent,
     title: 'Search Bar (Big)',
   },
-  { path: 'dropdown', component: DropdownComponent, title: 'Dropdown' },
   {
     path: 'dropdown',
     component: DropdownComponent,
