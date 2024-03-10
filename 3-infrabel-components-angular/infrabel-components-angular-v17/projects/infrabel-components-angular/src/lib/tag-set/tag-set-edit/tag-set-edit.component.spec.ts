@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PThemeSwitchComponent } from './p-theme-switch.component';
+import { TagSetEditComponent } from './tag-set-edit.component';
 
-describe('PThemeSwitchComponent', () => {
-  let component: PThemeSwitchComponent;
-  let fixture: ComponentFixture<PThemeSwitchComponent>;
+describe('TagSetComponent', () => {
+  let component: TagSetEditComponent;
+  let fixture: ComponentFixture<TagSetEditComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PThemeSwitchComponent]
+      imports: [TagSetEditComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(PThemeSwitchComponent);
+    fixture = TestBed.createComponent(TagSetEditComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
