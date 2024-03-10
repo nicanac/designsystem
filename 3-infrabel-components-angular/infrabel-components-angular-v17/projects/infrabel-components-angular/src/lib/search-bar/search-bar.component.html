@@ -1,3 +1,5 @@
 <p-autoComplete [(ngModel)]="selectedItem" [suggestions]="suggestions" (completeMethod)="search($event)" (onSelect)="onSelectItem()"></p-autoComplete>
-<p-button label="Search" (onClick)="onClick()"></p-button>
+@if(!isSmallSearchBar){
+  <p-button label="Search" (onClick)="onClick()"></p-button>
+}
 

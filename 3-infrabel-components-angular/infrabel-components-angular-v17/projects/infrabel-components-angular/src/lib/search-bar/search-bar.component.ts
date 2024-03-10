@@ -22,9 +22,14 @@ export class SearchBarComponent {
   selectedItem: string;
   suggestions: string[];
   dataToFilter: string[];
+  isSmallSearchBar: boolean = false;
 
   @Input() set data(val: string[]) {
     this.dataToFilter = val;
+  }
+
+  @Input() set isSmall(val: boolean) {
+    this.isSmallSearchBar = val;
   }
 
   search(event: AutoCompleteCompleteEvent) {

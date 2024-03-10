@@ -10,7 +10,11 @@ import { SearchBarComponent } from '../../../../../infrabel-components-angular/s
   styleUrl: './search-bar-big.component.scss',
 })
 export class SearchBarBigComponent {
-  country = ['Argentina', 'Belgium', 'France', 'Morocco', 'Portugal', 'Spain'];
+  country = ['Argentina', 'Belgium', 'China', 'Djibouti',
+    'Ethiopia', 'France', 'Gibraltar', 'Honduras', 'Isle of Man',
+    'Jordan', 'Korea', 'Lebanon', 'Morocco', 'Namibia', 'Oman',
+    'Portugal', 'Qatar', 'Reunion', 'Spain', 'Thailand', 'Uruguay',
+     'Vanuatu', 'Wallis and Futuna', 'Yemen', 'Zimbabwe'];
 
   textOutput = '';
 
