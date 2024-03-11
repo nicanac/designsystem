@@ -1,14 +1,14 @@
 /// Background of a paginator
 /// @group data
-$paginatorBg: #ffffff;
+$paginatorBg: transparent;
 
 /// Text color of a paginator
 /// @group data
-$paginatorTextColor: $textSecondaryColor;
+$paginatorTextColor: var(--theme-text);
 
 /// Border of a paginator
 /// @group data
-$paginatorBorder: solid #e9ecef;
+$paginatorBorder: solid transparent;
 
 /// Border width of a paginator
 /// @group data
@@ -16,15 +16,15 @@ $paginatorBorderWidth: 0;
 
 /// Padding of a paginator
 /// @group data
-$paginatorPadding: 0.5rem 1rem;
+$paginatorPadding: 0;
 
 /// Width of a paginator element
 /// @group data
-$paginatorElementWidth: $buttonIconOnlyWidth;
+$paginatorElementWidth: 4.8rem;
 
 /// Height of a paginator element
 /// @group data
-$paginatorElementHeight: $buttonIconOnlyWidth;
+$paginatorElementHeight: 4.8rem;
 
 /// Background of a paginator element
 /// @group data
@@ -32,15 +32,15 @@ $paginatorElementBg: transparent;
 
 /// Border of a paginator element
 /// @group data
-$paginatorElementBorder: 0 none;
+$paginatorElementBorder: solid transparent 1px;
 
 /// Icon color of a paginator element
 /// @group data
-$paginatorElementIconColor: $textSecondaryColor;
+$paginatorElementIconColor: var(--theme-text);
 
 /// Background of a paginator element in hover state
 /// @group data
-$paginatorElementHoverBg: #e9ecef;
+$paginatorElementHoverBg: var(--theme-bg-items-hover);
 
 /// Border color of a paginator element in hover state
 /// @group data
@@ -48,15 +48,15 @@ $paginatorElementHoverBorderColor: transparent;
 
 /// Icon color of a paginator element in hover state
 /// @group data
-$paginatorElementIconHoverColor: $textSecondaryColor;
+$paginatorElementIconHoverColor: var(--theme-text);
 
 /// Border radius of a paginator element
 /// @group data
-$paginatorElementBorderRadius: $borderRadius;
+$paginatorElementBorderRadius: 50%;
 
 /// Margin of a paginator element
 /// @group data
-$paginatorElementMargin: 0.143rem;
+$paginatorElementMargin: var(--spacing-xs);
 
 /// Padding of a paginator element
 /// @group data
@@ -92,11 +92,11 @@ $tableHeaderCellPadding: 1rem 1rem;
 
 /// Background of a table header cell
 /// @group data
-$tableHeaderCellBg: #f8f9fa;
+$tableHeaderCellBg: transparent;
 
 /// Text color of a table header cell
 /// @group data
-$tableHeaderCellTextColor: $textColor;
+$tableHeaderCellTextColor: var(--theme-text);
 
 /// Font weight of a table header cell
 /// @group data
@@ -104,7 +104,7 @@ $tableHeaderCellFontWeight: 600;
 
 /// Border of a table header cell
 /// @group data
-$tableHeaderCellBorder: 1px solid #e9ecef;
+$tableHeaderCellBorder: 1px solid var(--theme-border-divider);
 
 /// Border width of a table header cell
 /// @group data
@@ -112,7 +112,7 @@ $tableHeaderCellBorderWidth: 0 0 1px 0;
 
 /// Background of a table header cell in hover state
 /// @group data
-$tableHeaderCellHoverBg: #e9ecef;
+$tableHeaderCellHoverBg: var(--theme-bg-items-hover);
 
 /// Text color of a table header cell in hover state
 /// @group data
@@ -148,27 +148,27 @@ $tableSortableColumnBadgeSize: 1.143rem;
 
 /// Background of a table body row
 /// @group data
-$tableBodyRowBg: #ffffff;
+$tableBodyRowBg: transparent;
 
 /// Text color of a table body row
 /// @group data
-$tableBodyRowTextColor: $textColor;
+$tableBodyRowTextColor: var(--theme-text);
 
 /// Background of an even table body row
 /// @group data
-$tableBodyRowEvenBg: #ffffff;
+$tableBodyRowEvenBg: transparent;
 
 /// Background of a table body row in hover state
 /// @group data
-$tableBodyRowHoverBg: #e9ecef;
+$tableBodyRowHoverBg: var(--theme-bg-items-hover);
 
 /// Text color of a table body row in hover state
 /// @group data
-$tableBodyRowTextHoverColor: $textColor;
+$tableBodyRowTextHoverColor: var(--theme-text);
 
 /// Border for a cell of a table toby row
 /// @group data
-$tableBodyCellBorder: 1px solid rgba(0, 0, 0, 0.08);
+$tableBodyCellBorder: 1px solid var(--theme-border-divider);
 
 /// Border width for a cell of a table toby row
 /// @group data

@@ -1,6 +1,7 @@
 p-checkbox,
 p-radiobutton,
-p-tristatecheckbox {
+p-tristatecheckbox,
+p-multiselectitem .p-multiselect-item {
 
     display: flex;
     align-items: center;
@@ -75,7 +76,8 @@ p-tristatecheckbox {
 
     // Disabled state
     .p-radiobutton.p-radiobutton-disabled,
-    .p-checkbox.p-checkbox-disabled {
+    .p-checkbox.p-checkbox-disabled,
+    &.p-disabled .p-checkbox {
         pointer-events: none;
         
         .p-radiobutton-box,
@@ -92,12 +94,17 @@ p-tristatecheckbox {
          }
     }
 
-    &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
+    &:has(.p-checkbox-disabled, .p-radiobutton-disabled, .p-disabled) {
         pointer-events: none;
         
         & + label {
             color: var(--theme-text-disabled);
         }
+    }
+
+    &.p-disabled label {
+        pointer-events: none;
+        color: var(--theme-text-disabled);
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {

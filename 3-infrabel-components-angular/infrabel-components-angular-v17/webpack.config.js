@@ -1,33 +1,33 @@
-const path = require("path");
-const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const ReplaceInFileWebpackPlugin = require("replace-in-file-webpack-plugin");
-const RemovePlugin = require("remove-files-webpack-plugin");
-const CopyPlugin = require("copy-webpack-plugin");
+const path = require('path');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const ReplaceInFileWebpackPlugin = require('replace-in-file-webpack-plugin');
+const RemovePlugin = require('remove-files-webpack-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
   entry: path.resolve(
     __dirname,
-    "./projects/infrabel-components-angular/styles.scss"
+    './projects/infrabel-components-angular/src/styles.scss',
   ),
   output: {
-    path: path.resolve(__dirname, "./projects/infrabel-components-angular/src"),
+    path: path.resolve(
+      __dirname,
+      './projects/infrabel-components-angular/src/extract',
+    ),
   },
   devServer: {
     static: path.resolve(
       __dirname,
-      "./projects/infrabel-components-angular/src"
+      './projects/infrabel-components-angular/src',
     ),
   },
   plugins: [
     new MiniCssExtractPlugin({
-      filename: "styles.min.css",
+      filename: '../styles.min.css',
     }),
     new RemovePlugin({
       after: {
-        include: [
-          "./projects/infrabel-components-angular/src/main.js",
-          "./projects/infrabel-components-angular/src/styles.scss",
-        ],
+        include: ['./projects/infrabel-components-angular/src/extract'],
       },
     }),
   ],
@@ -38,9 +38,9 @@ module.exports = {
         test: /.scss$/,
         use: [
           {
-            loader: "file-loader",
+            loader: 'file-loader',
             options: {
-              name: "[name].[ext]",
+              name: '[name].[ext]',
             },
           },
         ],
@@ -50,14 +50,14 @@ module.exports = {
         use: [
           MiniCssExtractPlugin.loader,
           {
-            loader: "css-loader",
+            loader: 'css-loader',
             options: {
               url: false,
             },
           },
 
           {
-            loader: "sass-loader",
+            loader: 'sass-loader',
             options: {
               sourceMap: true, // <-- !!IMPORTANT!!
             },
