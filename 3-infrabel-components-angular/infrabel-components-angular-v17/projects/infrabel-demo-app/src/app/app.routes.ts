@@ -21,6 +21,7 @@ import {
   TimePickerComponent,
   TablePaginatorComponent
 } from './demo-pages';
+import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   WORK_IN_PROGRESS = '',
@@ -41,6 +42,12 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+  },
+  {
+    path: 'footer',
+    component: FooterComponent,
+    title: 'Footer',
     data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
 ];

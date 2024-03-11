@@ -1,0 +1,36 @@
+<section class="section">
+  <h2 class="section-title">Navigation</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+
+    <footer>
+      <div class="footer-legal-notice">
+        <div class="footer-legal-logo">
+          <img src="assets/images/infrabel-logo-white.svg" alt="Infrabel Logo">
+        </div>
+        <div class="footer-legal-content">
+          @for (legal of legals; track $index) {
+          <ng-container [ngTemplateOutlet]="legal.link ?complexLink : simpleLink"
+            [ngTemplateOutletContext]="{legal:legal}">
+          </ng-container>
+          }
+        </div>
+      </div>
+      <div class="footer-general-information">
+        @for (legal of generals; track $index) {
+        <ng-container [ngTemplateOutlet]="legal.link ?complexLink : simpleLink"
+          [ngTemplateOutletContext]="{legal:legal}">
+        </ng-container>
+        }
+      </div>
+    </footer>
+  </div>
+</section>
+
+<ng-template #complexLink let-legal='legal'>
+  <a [href]="legal.link">{{legal.label}}</a>
+</ng-template>
+
+<ng-template #simpleLink let-legal='legal'>
+  <a>{{legal.label}}</a>
+</ng-template>
