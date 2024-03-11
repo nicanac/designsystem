@@ -156,6 +156,7 @@ export const navigationRoutes: Routes = [
     title: 'Table Paginator',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
+  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs',data: { statusClass: StatusClass.WORK_IN_PROGRESS } },
 ];
 export const listTablesRoutes: Routes = [
 
@@ -180,7 +181,7 @@ export const indicatorsRoutes: Routes = [
     data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs' },
+
 ];
 
 export const routes: Routes = [
