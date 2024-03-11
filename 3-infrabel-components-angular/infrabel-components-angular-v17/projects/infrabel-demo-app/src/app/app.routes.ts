@@ -3,6 +3,7 @@ import {
   ActionMenuComponent,
   AppnameLogoPageComponent,
   ButtonComponent,
+  CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
@@ -21,7 +22,7 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TablePaginatorComponent
+  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -56,7 +57,6 @@ export const visualsMediaRoutes: Routes = [
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
-
 ];
 
 export const actionRoutes: Routes = [
@@ -255,7 +255,7 @@ export const listTablesRoutes: Routes = [
     title: 'Filters',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
-    {
+  {
     path: 'table-sorting',
     component: EmptyPageComponent,
     title: 'Table Sorting',
@@ -284,9 +284,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'card',
-    component: EmptyPageComponent,
+    component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.NOT_STARTED },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'accordion',
