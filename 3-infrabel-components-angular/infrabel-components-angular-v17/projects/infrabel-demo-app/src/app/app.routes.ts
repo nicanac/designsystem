@@ -138,6 +138,7 @@ export const formRoutes: Routes = [
 
 
 export const navigationRoutes: Routes = [
+  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs',data: { statusClass: StatusClass.WORK_IN_PROGRESS } },
   {
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
@@ -156,7 +157,6 @@ export const navigationRoutes: Routes = [
     title: 'Table Paginator',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
-  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs',data: { statusClass: StatusClass.WORK_IN_PROGRESS } },
 ];
 export const listTablesRoutes: Routes = [
 
@@ -180,8 +180,6 @@ export const indicatorsRoutes: Routes = [
     title: 'Tag/Chip',
     data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
-  { path: 'time-picker', component: TimePickerComponent, title: 'Time picker' },
-
 ];
 
 export const routes: Routes = [
