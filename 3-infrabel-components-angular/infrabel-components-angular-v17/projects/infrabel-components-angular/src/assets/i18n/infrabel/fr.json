@@ -1,3 +1,5 @@
 {
-  "infrabel": {}
+  "infrabel": {
+    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}"
+  }
 }
