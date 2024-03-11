@@ -18,7 +18,7 @@
     }
   }
   .p-hour-picker::after {
-    content: attr(data-unit);
+    content: var(--hour-unit);
     display: inline-block;
   }
   .p-minute-picker::after {
