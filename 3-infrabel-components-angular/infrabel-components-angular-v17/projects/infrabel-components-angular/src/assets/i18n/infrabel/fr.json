@@ -1,3 +1,10 @@
 {
-  "infrabel": {}
+  "infrabel": {
+    "units": {
+      "hour": {
+        "long": "heure",
+        "short": "h"
+      }
+    }
+  }
 }

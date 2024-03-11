@@ -1,0 +1,32 @@
+[infTimePicker] {
+  .p-hour-picker,
+  .p-minute-picker,
+  .p-second-picker {
+    position: relative;
+    padding-right: 1.2rem;
+
+    &::after {
+      // TODO: to be improved by Gaëtan
+      display: block;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 2.3rem;
+      font-size: 1.2rem;
+      height: 1.4rem;
+      line-height: 1;
+    }
+  }
+  .p-hour-picker::after {
+    content: attr(data-unit);
+    display: inline-block;
+  }
+  .p-minute-picker::after {
+    content: "m";
+    display: inline-block;
+  }
+  .p-second-picker::after {
+    content: "s";
+    display: inline-block;
+  }
+}
