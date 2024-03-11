@@ -21,7 +21,6 @@
 
     } @if (item?.url) {
     <a
-      *ngIf="item?.url"
       [attr.tabindex]="-1"
       class="p-menuitem-link"
       [attr.href]="item.url"
@@ -38,8 +37,9 @@
   #linkContent
   let-item
 >
-  {{ item.label }}
-  @if (item?.statusClass && item?.statusClass !== '') {
+  <span [ngClass]="{ '--subdued': item?.statusClass === '--subdued' }">{{ item.label }}</span>
+
+  @if (item?.statusClass && item?.statusClass !== '' && item?.statusClass !== '--subdued') {
   <i
     class="circlebadge"
     [ngClass]="item.statusClass"
