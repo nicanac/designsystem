@@ -20,7 +20,7 @@
   }
 
   .appname-logo {
-    margin-bottom: 1.2rem;
+    margin-bottom: 2rem;
     margin-left: var(--spacing-m);
   }
   
@@ -94,6 +94,12 @@
         }
       }
 
+      &:not(:hover)  {
+        span.--subdued {
+          color: var(--theme-disabled-text);
+        }
+      }
+
       &.--active {
         background-color: transparent;
         font-weight: 600;
@@ -101,12 +107,16 @@
         &::before {
           background-color: var(--theme-menu-item-active-surface);
         }
+
+        span.--subdued {
+          color: var(--theme-menu-item-active-text);
+        }
       }
     }
 
     .p-submenu-header {
       &:not(:first-child) {
-        margin-top: var(--spacing-s);
+        margin-top: var(--spacing-l);
       }
     }
   }

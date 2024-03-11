@@ -38,8 +38,9 @@
   #linkContent
   let-item
 >
-  {{ item.label }}
-  @if (item?.statusClass && item?.statusClass !== '') {
+  <span [ngClass]="{ '--subdued': item?.statusClass === '--subdued' }">{{ item.label }}</span>
+
+  @if (item?.statusClass && item?.statusClass !== '' && item?.statusClass !== '--subdued') {
   <i
     class="circlebadge"
     [ngClass]="item.statusClass"
