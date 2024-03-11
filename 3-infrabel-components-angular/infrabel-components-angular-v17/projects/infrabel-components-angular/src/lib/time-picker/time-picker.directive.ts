@@ -19,7 +19,6 @@ export class TimePickerDirective {
       .pipe(
         this.destroy$(),
         tap((e) => {
-          console.log(e);
           this.renderer.setAttribute(
             e.element.querySelector('.p-hour-picker'),
             'data-unit',
