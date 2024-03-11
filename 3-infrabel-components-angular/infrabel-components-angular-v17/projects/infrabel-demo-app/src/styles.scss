@@ -27,6 +27,18 @@
   grid-template-columns: 1fr 1fr;
   grid-gap: 1rem;
 
+  &.--full {
+    display: flex;
+    min-height: 100vh;
+    
+    &.--center {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
   .section-title {
     grid-column: 1 / -1;
     margin-top: 3rem;

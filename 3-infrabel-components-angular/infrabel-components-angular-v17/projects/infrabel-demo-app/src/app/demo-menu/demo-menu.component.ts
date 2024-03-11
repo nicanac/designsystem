@@ -48,39 +48,35 @@ export class DemoMenuComponent implements OnInit {
   ngOnInit() {
     this.items = [
       {
-        label: this.translate.instant('app.visuals'),
+        label: '📷 ' + this.translate.instant('app.visuals'),
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
-        label: this.translate.instant('app.navigation'),
-        items: this.mapRoutes(navigationRoutes),
-      },
-      {
-        label: this.translate.instant('app.actions'),
+        label: '🔔 ' + this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
-        label: this.translate.instant('app.formElements'),
+        label: '✍ ' + this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
       },
       {
-        label: 'Navigation',
+        label: '🧭 ' + this.translate.instant('app.navigation'),
         items: this.mapRoutes(navigationRoutes),
       },
       {
-        label: 'List & Tables',
+        label: '📂 ' + 'List & Tables',
         items: this.mapRoutes(listTablesRoutes),
       },
       {
-        label: 'Content Blocks',
+        label: '📰 ' + 'Content Blocks',
         items: this.mapRoutes(contentBlocksRoutes),
       },
       {
-        label: 'Overlays',
+        label: '🚡 ' + 'Overlays',
         items: this.mapRoutes(overlaysRoutes),
       },
       {
-        label: 'Indicators',
+        label: '📌 ' + 'Indicators',
         items: this.mapRoutes(indicatorsRoutes),
       },
     ];
