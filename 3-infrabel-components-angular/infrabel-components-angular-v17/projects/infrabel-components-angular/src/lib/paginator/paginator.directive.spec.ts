@@ -21,7 +21,6 @@ import { Table, TableModule } from 'primeng/table';
       [first]="0"
       [showFirstLastIcon]="true"
       [showCurrentPageReport]="true"
-      [show]
       [table]="dt"
       infPaginator>
     </p-paginator>
