@@ -4,6 +4,7 @@ import {
   Directive,
   ElementRef,
   HostListener,
+  Inject,
   Input,
   OnInit,
   Renderer2,
@@ -13,6 +14,7 @@ import { Paginator, PaginatorState } from 'primeng/paginator';
 import { Table } from 'primeng/table';
 import { Subject, debounceTime, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
+import { DOCUMENT } from '@angular/common';
 
 @Directive({
   selector: '[infPaginator]',
@@ -28,11 +30,12 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   private _table: Table;
 
   constructor(
+    public translate: TranslateService,
     private paginator: Paginator,
     private elementRef: ElementRef,
     private renderer: Renderer2,
-    private translate: TranslateService,
-    private changeDetectorRef: ChangeDetectorRef
+    private changeDetectorRef: ChangeDetectorRef,
+    @Inject(DOCUMENT) private document: any
   ) {
     this.window = document.defaultView;
     this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
@@ -96,6 +99,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
 
   private addTablePaginatorAttributes() {
     this.renderer.addClass(this.elementRef.nativeElement, 'p-paginator-bottom');
+    this.paginator.first = this.table.first;
     this.paginator.rows = this.table.rows;
     this.paginator.totalRecords = this.table.totalRecords;
     this.paginator.rowsPerPageOptions = this.table.rowsPerPageOptions;
