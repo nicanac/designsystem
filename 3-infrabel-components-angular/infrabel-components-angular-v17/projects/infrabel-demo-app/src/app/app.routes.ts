@@ -21,7 +21,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
   SearchBarBigComponent,
-  TablePaginatorComponent
+  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -137,10 +137,8 @@ export const formRoutes: Routes = [
     component: DropdownComponent,
     title: 'Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  }
+  },
 ];
-
-
 
 export const navigationRoutes: Routes = [
   {
@@ -162,12 +160,8 @@ export const navigationRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
-export const listTablesRoutes: Routes = [
-
-];
-export const contentBlocksRoutes: Routes = [
-
-];
+export const listTablesRoutes: Routes = [];
+export const contentBlocksRoutes: Routes = [];
 export const overlaysRoutes: Routes = [
   {
     path: 'popup-dialog',
@@ -187,7 +181,6 @@ export const indicatorsRoutes: Routes = [
 ];
 
 export const routes: Routes = [
-  ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,

@@ -52,10 +52,6 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
-        label: this.translate.instant('app.navigation'),
-        items: this.mapRoutes(navigationRoutes),
-      },
-      {
         label: this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
@@ -64,7 +60,7 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(formRoutes),
       },
       {
-        label: 'Navigation',
+        label: this.translate.instant('app.navigation'),
         items: this.mapRoutes(navigationRoutes),
       },
       {
