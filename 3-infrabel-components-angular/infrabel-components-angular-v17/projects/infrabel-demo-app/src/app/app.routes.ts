@@ -27,6 +27,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -221,9 +222,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'footer-navigation',
-    component: EmptyPageComponent,
+    component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'stepper',
