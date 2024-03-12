@@ -4,6 +4,7 @@ export * from './button/button.component';
 export * from './card/card.component';
 export * from './checkbox-3-state/checkbox-3-state.component';
 export * from './checkbox/checkbox.component';
+export * from './custom-date-picker/custom-date-picker.component';
 export * from './date-picker/date-picker.component';
 export * from './demo-language-switch/demo-language-switch.component';
 export * from './dropdown/dropdown.component';

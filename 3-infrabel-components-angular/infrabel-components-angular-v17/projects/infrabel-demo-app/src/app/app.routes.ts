@@ -6,6 +6,7 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
+  CustomDatePickerComponent,
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
@@ -186,6 +187,12 @@ export const formRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
+    path: 'custom-date-picker',
+    component: CustomDatePickerComponent,
+    title: 'Custom Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 

@@ -1,0 +1,30 @@
+<span class="p-input-icon-right">
+  <i class="fa fa-calendar"></i>
+  <input type="text" pInputText
+    [readOnly]="true"
+    [value]="dateRange | formatDateRange"
+    (click)="showDialog()" />
+</span>
+<p-dialog
+  [(visible)]="visible"
+  [showHeader]="false"
+  [modal]="true">
+  <ng-template pTemplate>
+    <p-calendar
+      #refrangecalendar
+      [inline]="true"
+      [readonlyInput]="true"
+      selectionMode="range"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [numberOfMonths]="numberOfMonths"
+      [(ngModel)]="dateRange"
+      inputId="rangecalendarid"
+      infCalendar>
+    </p-calendar>
+  </ng-template>
+  <ng-template pTemplate="footer">
+    <p-button (click)="cancel()" label="Cancel" [outlined]="true"></p-button>
+    <p-button (click)="done()" label="Done" pAutoFocus [autofocus]="true"></p-button>
+  </ng-template>
+</p-dialog>

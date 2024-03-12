@@ -2,29 +2,9 @@
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box">
-    <span class="p-input-icon-right">
-      <i class="fa fa-calendar"></i>
-      <input type="text" pInputText [(ngModel)]="dateRange" (click)="showDialog()" />
-    </span>
-    <p-dialog
-      [(visible)]="displayDialog"
-      [showHeader]="false"
-      [modal]="true">
-      <ng-template pTemplate>
-        <p-calendar
-          #calendar
-          [inline]="true"
-          [readonlyInput]="true"
-          selectionMode="range"
-          inputId="datepicker-range"
-          [(ngModel)]="dateRange"
-          infCalendar>
-        </p-calendar>
-      </ng-template>
-      <ng-template pTemplate="footer">
-        <p-button (click)="cancel()" label="Cancel" [outlined]="true"></p-button>
-        <p-button (click)="done()" label="Done" pAutoFocus [autofocus]="true"></p-button>
-      </ng-template>
-    </p-dialog>
+    <inf-range-calendar
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [numberOfMonths]="2"></inf-range-calendar>
   </div>
 </section>
