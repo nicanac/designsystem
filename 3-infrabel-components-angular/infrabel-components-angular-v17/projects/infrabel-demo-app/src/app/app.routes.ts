@@ -373,7 +373,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemo,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'loader',
