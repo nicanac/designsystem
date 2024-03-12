@@ -1,7 +1,6 @@
 <section class="section">
-  <h2 class="section-title">Pagination On Table</h2>
+  <h2 class="section-title">Navigation</h2>
   <demo-page-title subtitle></demo-page-title>
-
 
   <div class="section-box --large">
     <p-table
@@ -11,21 +10,32 @@
       [tableStyle]="{ 'min-width': '50rem' }"
       [paginator]="true"
       [rows]="5"
-      [showCurrentPageReport]="false"
-      [showFirstLastIcon]="true"
-      [showCurrentPageReport]="true"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
-      infTable>
-      <ng-template pTemplate="header" let-columns>
+    >
+      <ng-template
+        pTemplate="header"
+        let-columns
+      >
         <tr>
           <th *ngFor="let col of columns">{{ col.header }}</th>
         </tr>
       </ng-template>
-      <ng-template pTemplate="body" let-car let-columns="columns">
+      <ng-template
+        pTemplate="body"
+        let-car
+        let-columns="columns"
+      >
         <tr>
           <td *ngFor="let col of columns">{{ car[col.field] }}</td>
         </tr>
       </ng-template>
     </p-table>
+    <p-paginator
+      [showFirstLastIcon]="true"
+      [showCurrentPageReport]="true"
+      infPaginator
+      [table]="dt"
+    >
+    </p-paginator>
   </div>
 </section>
+

@@ -16,6 +16,7 @@ import {
   overlaysRoutes,
   indicatorsRoutes,
 } from '../app.routes';
+import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-menu',
@@ -33,6 +34,7 @@ import {
 })
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
+  private destroy$ = InfUtils.destroy();
 
   constructor(
     private el: ElementRef,
@@ -40,7 +42,7 @@ export class DemoMenuComponent implements OnInit {
     private translate: TranslateService,
   ) {
     // Primeng bug: no possibility to translate submenu headers
-    this.translate.onLangChange.subscribe(() => {
+    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
       this.ngOnInit();
     });
   }
@@ -48,35 +50,35 @@ export class DemoMenuComponent implements OnInit {
   ngOnInit() {
     this.items = [
       {
-        label: this.translate.instant('app.visuals'),
+        label: '📷 ' + this.translate.instant('app.visuals'),
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
-        label: this.translate.instant('app.actions'),
+        label: '🔔 ' + this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
-        label: this.translate.instant('app.formElements'),
+        label: '✍ ' + this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
       },
       {
-        label: this.translate.instant('app.navigation'),
+        label: '🧭 ' + this.translate.instant('app.navigation'),
         items: this.mapRoutes(navigationRoutes),
       },
       {
-        label: 'List & Tables',
+        label: '📂 ' + 'List & Tables',
         items: this.mapRoutes(listTablesRoutes),
       },
       {
-        label: 'Content Blocks',
+        label: '📰 ' + 'Content Blocks',
         items: this.mapRoutes(contentBlocksRoutes),
       },
       {
-        label: 'Overlays',
+        label: '🚡 ' + 'Overlays',
         items: this.mapRoutes(overlaysRoutes),
       },
       {
-        label: 'Indicators',
+        label: '📌 ' + 'Indicators',
         items: this.mapRoutes(indicatorsRoutes),
       },
     ];

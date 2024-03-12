@@ -1,4 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TagModule } from 'primeng/tag';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
@@ -6,7 +8,6 @@ import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/ta
 import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'inf-tag-page',
@@ -19,7 +20,8 @@ import { FormsModule } from '@angular/forms';
     TagSetEditComponent,
     TagSetChoiceComponent,
     CheckboxModule,
-    FormsModule
+    FormsModule,
+    ButtonModule,
   ],
 })
 export class TagPageComponent {
@@ -28,48 +30,48 @@ export class TagPageComponent {
   disabledCheckBoxChecked = true;
 
   fruits: Tag[] = [
-    { label: 'Apple', iconClass: null, disabled: false },
-    { label: 'Banana', iconClass: null, disabled: true },
-    { label: 'Cherry', iconClass: 'far fa-icons', disabled: false },
-    { label: 'Strawberry', iconClass: 'far fa-icons', disabled: true },
+    { label: 'Apple', icon: null, disabled: false },
+    { label: 'Banana', icon: null, disabled: true },
+    { label: 'Cherry', icon: 'far fa-icons', disabled: false },
+    { label: 'Strawberry', icon: 'far fa-icons', disabled: true },
   ];
 
   furniture: TagChoice[] = [
-    { label: 'Armchair', iconClass: null, selected: false, disabled: false },
-    { label: 'Bed', iconClass: null, selected: false, disabled: true },
-    { label: 'Carpet', iconClass: null, selected: true, disabled: false },
-    { label: 'Chair', iconClass: null, selected: true, disabled: true },
+    { label: 'Armchair', icon: null, selected: false, disabled: false },
+    { label: 'Bed', icon: null, selected: false, disabled: true },
+    { label: 'Carpet', icon: null, selected: true, disabled: false },
+    { label: 'Chair', icon: null, selected: true, disabled: true },
     {
       label: 'Desk',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: false,
       disabled: false,
     },
     {
       label: 'Lamp',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: false,
       disabled: true,
     },
     {
       label: 'Mirror',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: true,
       disabled: false,
     },
     {
       label: 'Workbench',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: true,
       disabled: true,
     },
   ];
 
-  addFruit(fruit: string, iconClass: string, disabled: boolean) {
+  addFruit(fruit: string, icon: string, disabled: boolean) {
     if (!!fruit) {
       this.tagSetComponent.addTag({
         label: fruit,
-        iconClass: iconClass,
+        icon: icon,
         disabled: disabled,
       });
     }

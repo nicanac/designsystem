@@ -13,7 +13,7 @@ const noIcon: false = false;
 function tag(label: string, hasIcon: boolean, isDisabled: boolean): Tag {
   return {
     label: label,
-    iconClass: hasIcon ? 'far fa-icons' : null,
+    icon: hasIcon ? 'far fa-icons' : null,
     disabled: isDisabled,
   } as Tag;
 }
@@ -294,3 +294,4 @@ describe('add', () => {
     });
   }
 });
+
