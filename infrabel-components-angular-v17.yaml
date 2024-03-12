@@ -6,25 +6,40 @@
 trigger:
   - main
 
-pool:
-  vmImage: "windows-latest"
 
 variables:
+  nodejsVersion: 18.19.x
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
 
-steps:
-  - task: Npm@1
-    displayName: "Build the library"
-    inputs:
-      command: "custom"
-      customCommand: run buildPackage
-      workingDir: $(projectFolder)
+pool:
+  vmImage: "windows-latest"
 
-  - task: Npm@1
-    displayName: "publish the package"
-    inputs:
-      command: publishPackage
-      workingDir: $(resultFolder)
-      publishRegistry: useFeed
-      publishFeed: designsystem-v3
+steps:
+- task: NodeTool@0
+  displayName: 'Installing Node.js version $(nodejsVersion)'
+  inputs:
+    versionSpec: '$(nodejsVersion)'
+    
+
+- task: Npm@1
+  displayName: 'Installing website packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(websiteFolder)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the library"
+  inputs:
+    command: "custom"
+    customCommand: run buildPackage
+    workingDir: $(projectFolder)
+
+- task: Npm@1
+  displayName: "publish the package"
+  inputs:
+    command: "publishPackage"
+    workingDir: $(resultFolder)
+    publishRegistry: useFeed
+    publishFeed: designsystem-v3
