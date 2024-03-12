@@ -51,7 +51,7 @@
           *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
         ></ng-container
       ></p-button>
-      } }
+      }}
 
       <ng-template pTemplate="footer">
         <p-button
@@ -66,7 +66,50 @@
       </ng-template>
     </p-card>
   </div>
+
   <h3 class="section-title --subtitle">Card List</h3>
+  <div class="section-box --large">
+    <div class="p-card-list">
+      @for(i of [1,2,3,4,5,6,7,8]; track i) {
+      <p-card
+        header="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque.' | slice:0:getRandomInt(5, 15)}}"
+        subheader="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque.' | slice:0:getRandomInt(5, 15)}}"
+      >
+        <ng-template pTemplate="header">
+          @if(isNew) {
+            <p-chip
+              label="New"
+              class="--unthemed"
+            ></p-chip>
+          }
+          <img
+            alt="Card"
+            class="p-card-img"
+            src="../../../assets/images/infrabel-worker.jpg"
+          />
+        </ng-template>
+
+        <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+
+        <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis. Phasellus ex turpis, accumsan vel egestas at, ultricies vitae elit. In feugiat volutpat nunc, a lacinia felis placerat id. Nunc laoreet vestibulum eros, a feugiat enim ultrices eu. Donec sodales erat lectus, quis tempor ligula congue at. Sed quis elit at orci elementum finibus vitae eget ante. Donec eleifend lacus vitae leo fringilla maximus. Donec non fermentum lorem. In hac habitasse platea dictumst. Fusce est tellus, pellentesque eget commodo vel, viverra consequat augue. Morbi eget dui efficitur, mattis enim quis, aliquet lorem. Ut efficitur dui neque, sodales iaculis sapien vehicula in. Nunc non quam et ex accumsan dapibus. Sed cursus sem sem. Cras ut orci tortor.' | slice:0:getRandomInt(100, 200) }}</p>
+
+        <ng-template pTemplate="footer">
+          <p-button
+            label="Action 2"
+            [outlined]="true"
+            (click)="clickBtn()"
+          ></p-button>
+          <p-button
+            label="Action 1"
+            (click)="clickBtn()"
+          ></p-button>
+      </ng-template>
+    </p-card>
+      }
+    </div>
+  </div>
+
+
 
 </section>
 <ng-template
