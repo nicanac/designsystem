@@ -1,4 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TagModule } from 'primeng/tag';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
@@ -6,7 +8,6 @@ import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/ta
 import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'inf-tag-page',
@@ -20,6 +21,7 @@ import { FormsModule } from '@angular/forms';
     TagSetChoiceComponent,
     CheckboxModule,
     FormsModule,
+    ButtonModule,
   ],
 })
 export class TagPageComponent {
