@@ -9,17 +9,17 @@
           <img src="assets/images/infrabel-logo-white.svg" alt="Infrabel Logo">
         </div>
         <div class="footer-legal-content">
-          @for (legal of legals; track $index) {
-          <ng-container [ngTemplateOutlet]="legal.link ?complexLink : simpleLink"
-            [ngTemplateOutletContext]="{legal:legal}">
+          @for (item of legals; track $index) {
+          <ng-container [ngTemplateOutlet]="item.link ?withLink : withoutLink"
+            [ngTemplateOutletContext]="{item:item}">
           </ng-container>
           }
         </div>
       </div>
       <div class="footer-general-information">
-        @for (legal of generals; track $index) {
-        <ng-container [ngTemplateOutlet]="legal.link ?complexLink : simpleLink"
-          [ngTemplateOutletContext]="{legal:legal}">
+        @for (item of generals; track $index) {
+        <ng-container [ngTemplateOutlet]="item.link ?withLink : withoutLink"
+          [ngTemplateOutletContext]="{item:item}">
         </ng-container>
         }
       </div>
@@ -27,10 +27,10 @@
   </div>
 </section>
 
-<ng-template #complexLink let-legal='legal'>
-  <a [href]="legal.link">{{legal.label}}</a>
+<ng-template #withLink let-item='item'>
+  <a [href]="item.link">{{item.label}}</a>
 </ng-template>
 
-<ng-template #simpleLink let-legal='legal'>
-  <a>{{legal.label}}</a>
+<ng-template #withoutLink let-item='item'>
+  <a>{{item.label}}</a>
 </ng-template>
