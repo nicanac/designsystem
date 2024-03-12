@@ -57,13 +57,7 @@ export const visualsMediaRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.NOT_STARTED },
-  },
-  {
-    path: 'footer',
-    component: FooterComponent,
-    title: 'Footer',
-    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
-  },
+  }
 ];
 
 export const actionRoutes: Routes = [
@@ -225,9 +219,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'footer-navigation',
-    component: EmptyPageComponent,
+    component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.NOT_STARTED },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'stepper',
