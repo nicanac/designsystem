@@ -2,17 +2,26 @@ import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CalendarDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-date-picker',
   standalone: true,
-  imports: [CalendarModule, DemoPageTitleComponent, FormsModule],
+  imports: [
+    CalendarModule,
+    DemoPageTitleComponent,
+    FormsModule,
+    CalendarDirective],
   templateUrl: './date-picker.component.html',
   styleUrl: './date-picker.component.scss',
 })
 export class DatePickerComponent implements AfterViewInit {
-  @ViewChild('cal') cal: Calendar;
-  @ViewChild('multical') multical: Calendar;
+  @ViewChild('cal1') cal1: Calendar;
+  @ViewChild('cal2') cal2: Calendar;
+  @ViewChild('multical1') multical1: Calendar;
+  @ViewChild('multical2') multical2: Calendar;
+  @ViewChild('rangecal1') rangecal1: Calendar;
+  @ViewChild('rangecal2') rangecal2: Calendar;
   selectedDate: Date;
   firstDayOfWeek = 1;
 
@@ -21,18 +30,16 @@ export class DatePickerComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.cal.hideOnDateTimeSelect = false;
-    this.multical.hideOnDateTimeSelect = false;
+    this.cal1.hideOnDateTimeSelect = false;
+    this.cal2.hideOnDateTimeSelect = false;
+    this.multical1.hideOnDateTimeSelect = false;
+    this.multical2.hideOnDateTimeSelect = false;
+    this.rangecal1.hideOnDateTimeSelect = false;
+    this.rangecal2.hideOnDateTimeSelect = false;
   }
 
-  clearDate(): void {
-    this.cal.clear();
-    this.cal.hideOverlay();
-  }
-
-  clearMultiDates(): void {
-    this.multical.clear();
-    this.multical.hideOverlay();
+  clear(calendar: Calendar): void {
+    calendar.clear();
+    calendar.hideOverlay();
   }
 }
-

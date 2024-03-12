@@ -1,0 +1,985 @@
+.flag {
+    --flag-sprite-x-offset: 0;
+    display: block;
+    width: 2.4rem;
+    height: 1.6rem;
+    background: url('../../assets/flags_responsive.png') no-repeat;
+    background-size: 100%;
+    vertical-align: middle;
+
+    &.--square {
+        --flag-sprite-x-offset: 50%;
+
+        width: 2.4rem;
+        height: 2.4rem;
+        background-size: 150%;
+    }
+}
+
+.flag-ad {
+    background-position: var(--flag-sprite-x-offset) .413223%
+}
+
+.flag-ae {
+    background-position: var(--flag-sprite-x-offset) .826446%
+}
+
+.flag-af {
+    background-position: var(--flag-sprite-x-offset) 1.239669%
+}
+
+.flag-ag {
+    background-position: var(--flag-sprite-x-offset) 1.652893%
+}
+
+.flag-ai {
+    background-position: var(--flag-sprite-x-offset) 2.066116%
+}
+
+.flag-al {
+    background-position: var(--flag-sprite-x-offset) 2.479339%
+}
+
+.flag-am {
+    background-position: var(--flag-sprite-x-offset) 2.892562%
+}
+
+.flag-an {
+    background-position: var(--flag-sprite-x-offset) 3.305785%
+}
+
+.flag-ao {
+    background-position: var(--flag-sprite-x-offset) 3.719008%
+}
+
+.flag-aq {
+    background-position: var(--flag-sprite-x-offset) 4.132231%
+}
+
+.flag-ar {
+    background-position: var(--flag-sprite-x-offset) 4.545455%
+}
+
+.flag-as {
+    background-position: var(--flag-sprite-x-offset) 4.958678%
+}
+
+.flag-at {
+    background-position: var(--flag-sprite-x-offset) 5.371901%
+}
+
+.flag-au {
+    background-position: var(--flag-sprite-x-offset) 5.785124%
+}
+
+.flag-aw {
+    background-position: var(--flag-sprite-x-offset) 6.198347%
+}
+
+.flag-az {
+    background-position: var(--flag-sprite-x-offset) 6.61157%
+}
+
+.flag-ba {
+    background-position: var(--flag-sprite-x-offset) 7.024793%
+}
+
+.flag-bb {
+    background-position: var(--flag-sprite-x-offset) 7.438017%
+}
+
+.flag-bd {
+    background-position: var(--flag-sprite-x-offset) 7.85124%
+}
+
+.flag-be {
+    background-position: var(--flag-sprite-x-offset) 8.264463%
+}
+
+.flag-bf {
+    background-position: var(--flag-sprite-x-offset) 8.677686%
+}
+
+.flag-bg {
+    background-position: var(--flag-sprite-x-offset) 9.090909%
+}
+
+.flag-bh {
+    background-position: var(--flag-sprite-x-offset) 9.504132%
+}
+
+.flag-bi {
+    background-position: var(--flag-sprite-x-offset) 9.917355%
+}
+
+.flag-bj {
+    background-position: var(--flag-sprite-x-offset) 10.330579%
+}
+
+.flag-bm {
+    background-position: var(--flag-sprite-x-offset) 10.743802%
+}
+
+.flag-bn {
+    background-position: var(--flag-sprite-x-offset) 11.157025%
+}
+
+.flag-bo {
+    background-position: var(--flag-sprite-x-offset) 11.570248%
+}
+
+.flag-br {
+    background-position: var(--flag-sprite-x-offset) 11.983471%
+}
+
+.flag-bs {
+    background-position: var(--flag-sprite-x-offset) 12.396694%
+}
+
+.flag-bt {
+    background-position: var(--flag-sprite-x-offset) 12.809917%
+}
+
+.flag-bv {
+    background-position: var(--flag-sprite-x-offset) 13.22314%
+}
+
+.flag-bw {
+    background-position: var(--flag-sprite-x-offset) 13.636364%
+}
+
+.flag-by {
+    background-position: var(--flag-sprite-x-offset) 14.049587%
+}
+
+.flag-bz {
+    background-position: var(--flag-sprite-x-offset) 14.46281%
+}
+
+.flag-ca {
+    background-position: var(--flag-sprite-x-offset) 14.876033%
+}
+
+.flag-cc {
+    background-position: var(--flag-sprite-x-offset) 15.289256%
+}
+
+.flag-cd {
+    background-position: var(--flag-sprite-x-offset) 15.702479%
+}
+
+.flag-cf {
+    background-position: var(--flag-sprite-x-offset) 16.115702%
+}
+
+.flag-cg {
+    background-position: var(--flag-sprite-x-offset) 16.528926%
+}
+
+.flag-ch {
+    background-position: var(--flag-sprite-x-offset) 16.942149%
+}
+
+.flag-ci {
+    background-position: var(--flag-sprite-x-offset) 17.355372%
+}
+
+.flag-ck {
+    background-position: var(--flag-sprite-x-offset) 17.768595%
+}
+
+.flag-cl {
+    background-position: var(--flag-sprite-x-offset) 18.181818%
+}
+
+.flag-cm {
+    background-position: var(--flag-sprite-x-offset) 18.595041%
+}
+
+.flag-cn {
+    background-position: var(--flag-sprite-x-offset) 19.008264%
+}
+
+.flag-co {
+    background-position: var(--flag-sprite-x-offset) 19.421488%
+}
+
+.flag-cr {
+    background-position: var(--flag-sprite-x-offset) 19.834711%
+}
+
+.flag-cu {
+    background-position: var(--flag-sprite-x-offset) 20.247934%
+}
+
+.flag-cv {
+    background-position: var(--flag-sprite-x-offset) 20.661157%
+}
+
+.flag-cx {
+    background-position: var(--flag-sprite-x-offset) 21.07438%
+}
+
+.flag-cy {
+    background-position: var(--flag-sprite-x-offset) 21.487603%
+}
+
+.flag-cz {
+    background-position: var(--flag-sprite-x-offset) 21.900826%
+}
+
+.flag-de {
+    background-position: var(--flag-sprite-x-offset) 22.31405%
+}
+
+.flag-dj {
+    background-position: var(--flag-sprite-x-offset) 22.727273%
+}
+
+.flag-dk {
+    background-position: var(--flag-sprite-x-offset) 23.140496%
+}
+
+.flag-dm {
+    background-position: var(--flag-sprite-x-offset) 23.553719%
+}
+
+.flag-do {
+    background-position: var(--flag-sprite-x-offset) 23.966942%
+}
+
+.flag-dz {
+    background-position: var(--flag-sprite-x-offset) 24.380165%
+}
+
+.flag-ec {
+    background-position: var(--flag-sprite-x-offset) 24.793388%
+}
+
+.flag-ee {
+    background-position: var(--flag-sprite-x-offset) 25.206612%
+}
+
+.flag-eg {
+    background-position: var(--flag-sprite-x-offset) 25.619835%
+}
+
+.flag-eh {
+    background-position: var(--flag-sprite-x-offset) 26.033058%
+}
+
+.flag-er {
+    background-position: var(--flag-sprite-x-offset) 26.446281%
+}
+
+.flag-es {
+    background-position: var(--flag-sprite-x-offset) 26.859504%
+}
+
+.flag-et {
+    background-position: var(--flag-sprite-x-offset) 27.272727%
+}
+
+.flag-fi {
+    background-position: var(--flag-sprite-x-offset) 27.68595%
+}
+
+.flag-fj {
+    background-position: var(--flag-sprite-x-offset) 28.099174%
+}
+
+.flag-fk {
+    background-position: var(--flag-sprite-x-offset) 28.512397%
+}
+
+.flag-fm {
+    background-position: var(--flag-sprite-x-offset) 28.92562%
+}
+
+.flag-fo {
+    background-position: var(--flag-sprite-x-offset) 29.338843%
+}
+
+.flag-fr {
+    background-position: var(--flag-sprite-x-offset) 29.752066%
+}
+
+.flag-ga {
+    background-position: var(--flag-sprite-x-offset) 30.165289%
+}
+
+.flag-gd {
+    background-position: var(--flag-sprite-x-offset) 30.578512%
+}
+
+.flag-ge {
+    background-position: var(--flag-sprite-x-offset) 30.991736%
+}
+
+.flag-gf {
+    background-position: var(--flag-sprite-x-offset) 31.404959%
+}
+
+.flag-gh {
+    background-position: var(--flag-sprite-x-offset) 31.818182%
+}
+
+.flag-gi {
+    background-position: var(--flag-sprite-x-offset) 32.231405%
+}
+
+.flag-gl {
+    background-position: var(--flag-sprite-x-offset) 32.644628%
+}
+
+.flag-gm {
+    background-position: var(--flag-sprite-x-offset) 33.057851%
+}
+
+.flag-gn {
+    background-position: var(--flag-sprite-x-offset) 33.471074%
+}
+
+.flag-gp {
+    background-position: var(--flag-sprite-x-offset) 33.884298%
+}
+
+.flag-gq {
+    background-position: var(--flag-sprite-x-offset) 34.297521%
+}
+
+.flag-gr {
+    background-position: var(--flag-sprite-x-offset) 34.710744%
+}
+
+.flag-gs {
+    background-position: var(--flag-sprite-x-offset) 35.123967%
+}
+
+.flag-gt {
+    background-position: var(--flag-sprite-x-offset) 35.53719%
+}
+
+.flag-gu {
+    background-position: var(--flag-sprite-x-offset) 35.950413%
+}
+
+.flag-gw {
+    background-position: var(--flag-sprite-x-offset) 36.363636%
+}
+
+.flag-gy {
+    background-position: var(--flag-sprite-x-offset) 36.77686%
+}
+
+.flag-hk {
+    background-position: var(--flag-sprite-x-offset) 37.190083%
+}
+
+.flag-hm {
+    background-position: var(--flag-sprite-x-offset) 37.603306%
+}
+
+.flag-hn {
+    background-position: var(--flag-sprite-x-offset) 38.016529%
+}
+
+.flag-hr {
+    background-position: var(--flag-sprite-x-offset) 38.429752%
+}
+
+.flag-ht {
+    background-position: var(--flag-sprite-x-offset) 38.842975%
+}
+
+.flag-hu {
+    background-position: var(--flag-sprite-x-offset) 39.256198%
+}
+
+.flag-id {
+    background-position: var(--flag-sprite-x-offset) 39.669421%
+}
+
+.flag-ie {
+    background-position: var(--flag-sprite-x-offset) 40.082645%
+}
+
+.flag-il {
+    background-position: var(--flag-sprite-x-offset) 40.495868%
+}
+
+.flag-in {
+    background-position: var(--flag-sprite-x-offset) 40.909091%
+}
+
+.flag-io {
+    background-position: var(--flag-sprite-x-offset) 41.322314%
+}
+
+.flag-iq {
+    background-position: var(--flag-sprite-x-offset) 41.735537%
+}
+
+.flag-ir {
+    background-position: var(--flag-sprite-x-offset) 42.14876%
+}
+
+.flag-is {
+    background-position: var(--flag-sprite-x-offset) 42.561983%
+}
+
+.flag-it {
+    background-position: var(--flag-sprite-x-offset) 42.975207%
+}
+
+.flag-jm {
+    background-position: var(--flag-sprite-x-offset) 43.38843%
+}
+
+.flag-jo {
+    background-position: var(--flag-sprite-x-offset) 43.801653%
+}
+
+.flag-jp {
+    background-position: var(--flag-sprite-x-offset) 44.214876%
+}
+
+.flag-ke {
+    background-position: var(--flag-sprite-x-offset) 44.628099%
+}
+
+.flag-kg {
+    background-position: var(--flag-sprite-x-offset) 45.041322%
+}
+
+.flag-kh {
+    background-position: var(--flag-sprite-x-offset) 45.454545%
+}
+
+.flag-ki {
+    background-position: var(--flag-sprite-x-offset) 45.867769%
+}
+
+.flag-km {
+    background-position: var(--flag-sprite-x-offset) 46.280992%
+}
+
+.flag-kn {
+    background-position: var(--flag-sprite-x-offset) 46.694215%
+}
+
+.flag-kp {
+    background-position: var(--flag-sprite-x-offset) 47.107438%
+}
+
+.flag-kr {
+    background-position: var(--flag-sprite-x-offset) 47.520661%
+}
+
+.flag-kw {
+    background-position: var(--flag-sprite-x-offset) 47.933884%
+}
+
+.flag-ky {
+    background-position: var(--flag-sprite-x-offset) 48.347107%
+}
+
+.flag-kz {
+    background-position: var(--flag-sprite-x-offset) 48.760331%
+}
+
+.flag-la {
+    background-position: var(--flag-sprite-x-offset) 49.173554%
+}
+
+.flag-lb {
+    background-position: var(--flag-sprite-x-offset) 49.586777%
+}
+
+.flag-lc {
+    background-position: var(--flag-sprite-x-offset) 50%
+}
+
+.flag-li {
+    background-position: var(--flag-sprite-x-offset) 50.413223%
+}
+
+.flag-lk {
+    background-position: var(--flag-sprite-x-offset) 50.826446%
+}
+
+.flag-lr {
+    background-position: var(--flag-sprite-x-offset) 51.239669%
+}
+
+.flag-ls {
+    background-position: var(--flag-sprite-x-offset) 51.652893%
+}
+
+.flag-lt {
+    background-position: var(--flag-sprite-x-offset) 52.066116%
+}
+
+.flag-lu {
+    background-position: var(--flag-sprite-x-offset) 52.479339%
+}
+
+.flag-lv {
+    background-position: var(--flag-sprite-x-offset) 52.892562%
+}
+
+.flag-ly {
+    background-position: var(--flag-sprite-x-offset) 53.305785%
+}
+
+.flag-ma {
+    background-position: var(--flag-sprite-x-offset) 53.719008%
+}
+
+.flag-mc {
+    background-position: var(--flag-sprite-x-offset) 54.132231%
+}
+
+.flag-md {
+    background-position: var(--flag-sprite-x-offset) 54.545455%
+}
+
+.flag-me {
+    background-position: var(--flag-sprite-x-offset) 54.958678%
+}
+
+.flag-mg {
+    background-position: var(--flag-sprite-x-offset) 55.371901%
+}
+
+.flag-mh {
+    background-position: var(--flag-sprite-x-offset) 55.785124%
+}
+
+.flag-mk {
+    background-position: var(--flag-sprite-x-offset) 56.198347%
+}
+
+.flag-ml {
+    background-position: var(--flag-sprite-x-offset) 56.61157%
+}
+
+.flag-mm {
+    background-position: var(--flag-sprite-x-offset) 57.024793%
+}
+
+.flag-mn {
+    background-position: var(--flag-sprite-x-offset) 57.438017%
+}
+
+.flag-mo {
+    background-position: var(--flag-sprite-x-offset) 57.85124%
+}
+
+.flag-mp {
+    background-position: var(--flag-sprite-x-offset) 58.264463%
+}
+
+.flag-mq {
+    background-position: var(--flag-sprite-x-offset) 58.677686%
+}
+
+.flag-mr {
+    background-position: var(--flag-sprite-x-offset) 59.090909%
+}
+
+.flag-ms {
+    background-position: var(--flag-sprite-x-offset) 59.504132%
+}
+
+.flag-mt {
+    background-position: var(--flag-sprite-x-offset) 59.917355%
+}
+
+.flag-mu {
+    background-position: var(--flag-sprite-x-offset) 60.330579%
+}
+
+.flag-mv {
+    background-position: var(--flag-sprite-x-offset) 60.743802%
+}
+
+.flag-mw {
+    background-position: var(--flag-sprite-x-offset) 61.157025%
+}
+
+.flag-mx {
+    background-position: var(--flag-sprite-x-offset) 61.570248%
+}
+
+.flag-my {
+    background-position: var(--flag-sprite-x-offset) 61.983471%
+}
+
+.flag-mz {
+    background-position: var(--flag-sprite-x-offset) 62.396694%
+}
+
+.flag-na {
+    background-position: var(--flag-sprite-x-offset) 62.809917%
+}
+
+.flag-nc {
+    background-position: var(--flag-sprite-x-offset) 63.22314%
+}
+
+.flag-ne {
+    background-position: var(--flag-sprite-x-offset) 63.636364%
+}
+
+.flag-nf {
+    background-position: var(--flag-sprite-x-offset) 64.049587%
+}
+
+.flag-ng {
+    background-position: var(--flag-sprite-x-offset) 64.46281%
+}
+
+.flag-ni {
+    background-position: var(--flag-sprite-x-offset) 64.876033%
+}
+
+.flag-nl {
+    background-position: var(--flag-sprite-x-offset) 65.289256%
+}
+
+.flag-no {
+    background-position: var(--flag-sprite-x-offset) 65.702479%
+}
+
+.flag-np {
+    background-position: var(--flag-sprite-x-offset) 66.115702%
+}
+
+.flag-nr {
+    background-position: var(--flag-sprite-x-offset) 66.528926%
+}
+
+.flag-nu {
+    background-position: var(--flag-sprite-x-offset) 66.942149%
+}
+
+.flag-nz {
+    background-position: var(--flag-sprite-x-offset) 67.355372%
+}
+
+.flag-om {
+    background-position: var(--flag-sprite-x-offset) 67.768595%
+}
+
+.flag-pa {
+    background-position: var(--flag-sprite-x-offset) 68.181818%
+}
+
+.flag-pe {
+    background-position: var(--flag-sprite-x-offset) 68.595041%
+}
+
+.flag-pf {
+    background-position: var(--flag-sprite-x-offset) 69.008264%
+}
+
+.flag-pg {
+    background-position: var(--flag-sprite-x-offset) 69.421488%
+}
+
+.flag-ph {
+    background-position: var(--flag-sprite-x-offset) 69.834711%
+}
+
+.flag-pk {
+    background-position: var(--flag-sprite-x-offset) 70.247934%
+}
+
+.flag-pl {
+    background-position: var(--flag-sprite-x-offset) 70.661157%
+}
+
+.flag-pm {
+    background-position: var(--flag-sprite-x-offset) 71.07438%
+}
+
+.flag-pn {
+    background-position: var(--flag-sprite-x-offset) 71.487603%
+}
+
+.flag-pr {
+    background-position: var(--flag-sprite-x-offset) 71.900826%
+}
+
+.flag-pt {
+    background-position: var(--flag-sprite-x-offset) 72.31405%
+}
+
+.flag-pw {
+    background-position: var(--flag-sprite-x-offset) 72.727273%
+}
+
+.flag-py {
+    background-position: var(--flag-sprite-x-offset) 73.140496%
+}
+
+.flag-qa {
+    background-position: var(--flag-sprite-x-offset) 73.553719%
+}
+
+.flag-re {
+    background-position: var(--flag-sprite-x-offset) 73.966942%
+}
+
+.flag-ro {
+    background-position: var(--flag-sprite-x-offset) 74.380165%
+}
+
+.flag-rs {
+    background-position: var(--flag-sprite-x-offset) 74.793388%
+}
+
+.flag-ru {
+    background-position: var(--flag-sprite-x-offset) 75.206612%
+}
+
+.flag-rw {
+    background-position: var(--flag-sprite-x-offset) 75.619835%
+}
+
+.flag-sa {
+    background-position: var(--flag-sprite-x-offset) 76.033058%
+}
+
+.flag-sb {
+    background-position: var(--flag-sprite-x-offset) 76.446281%
+}
+
+.flag-sc {
+    background-position: var(--flag-sprite-x-offset) 76.859504%
+}
+
+.flag-sd {
+    background-position: var(--flag-sprite-x-offset) 77.272727%
+}
+
+.flag-se {
+    background-position: var(--flag-sprite-x-offset) 77.68595%
+}
+
+.flag-sg {
+    background-position: var(--flag-sprite-x-offset) 78.099174%
+}
+
+.flag-sh {
+    background-position: var(--flag-sprite-x-offset) 78.512397%
+}
+
+.flag-si {
+    background-position: var(--flag-sprite-x-offset) 78.92562%
+}
+
+.flag-sj {
+    background-position: var(--flag-sprite-x-offset) 79.338843%
+}
+
+.flag-sk {
+    background-position: var(--flag-sprite-x-offset) 79.752066%
+}
+
+.flag-sl {
+    background-position: var(--flag-sprite-x-offset) 80.165289%
+}
+
+.flag-sm {
+    background-position: var(--flag-sprite-x-offset) 80.578512%
+}
+
+.flag-sn {
+    background-position: var(--flag-sprite-x-offset) 80.991736%
+}
+
+.flag-so {
+    background-position: var(--flag-sprite-x-offset) 81.404959%
+}
+
+.flag-sr {
+    background-position: var(--flag-sprite-x-offset) 81.818182%
+}
+
+.flag-ss {
+    background-position: var(--flag-sprite-x-offset) 82.231405%
+}
+
+.flag-st {
+    background-position: var(--flag-sprite-x-offset) 82.644628%
+}
+
+.flag-sv {
+    background-position: var(--flag-sprite-x-offset) 83.057851%
+}
+
+.flag-sy {
+    background-position: var(--flag-sprite-x-offset) 83.471074%
+}
+
+.flag-sz {
+    background-position: var(--flag-sprite-x-offset) 83.884298%
+}
+
+.flag-tc {
+    background-position: var(--flag-sprite-x-offset) 84.297521%
+}
+
+.flag-td {
+    background-position: var(--flag-sprite-x-offset) 84.710744%
+}
+
+.flag-tf {
+    background-position: var(--flag-sprite-x-offset) 85.123967%
+}
+
+.flag-tg {
+    background-position: var(--flag-sprite-x-offset) 85.53719%
+}
+
+.flag-th {
+    background-position: var(--flag-sprite-x-offset) 85.950413%
+}
+
+.flag-tj {
+    background-position: var(--flag-sprite-x-offset) 86.363636%
+}
+
+.flag-tk {
+    background-position: var(--flag-sprite-x-offset) 86.77686%
+}
+
+.flag-tl {
+    background-position: var(--flag-sprite-x-offset) 87.190083%
+}
+
+.flag-tm {
+    background-position: var(--flag-sprite-x-offset) 87.603306%
+}
+
+.flag-tn {
+    background-position: var(--flag-sprite-x-offset) 88.016529%
+}
+
+.flag-to {
+    background-position: var(--flag-sprite-x-offset) 88.429752%
+}
+
+.flag-tp {
+    background-position: var(--flag-sprite-x-offset) 88.842975%
+}
+
+.flag-tr {
+    background-position: var(--flag-sprite-x-offset) 89.256198%
+}
+
+.flag-tt {
+    background-position: var(--flag-sprite-x-offset) 89.669421%
+}
+
+.flag-tv {
+    background-position: var(--flag-sprite-x-offset) 90.082645%
+}
+
+.flag-tw {
+    background-position: var(--flag-sprite-x-offset) 90.495868%
+}
+
+.flag-ty {
+    background-position: var(--flag-sprite-x-offset) 90.909091%
+}
+
+.flag-tz {
+    background-position: var(--flag-sprite-x-offset) 91.322314%
+}
+
+.flag-ua {
+    background-position: var(--flag-sprite-x-offset) 91.735537%
+}
+
+.flag-ug {
+    background-position: var(--flag-sprite-x-offset) 92.14876%
+}
+
+.flag-gb,.flag-uk {
+    background-position: var(--flag-sprite-x-offset) 92.561983%
+}
+
+.flag-um {
+    background-position: var(--flag-sprite-x-offset) 92.975207%
+}
+
+.flag-us {
+    background-position: var(--flag-sprite-x-offset) 93.38843%
+}
+
+.flag-uy {
+    background-position: var(--flag-sprite-x-offset) 93.801653%
+}
+
+.flag-uz {
+    background-position: var(--flag-sprite-x-offset) 94.214876%
+}
+
+.flag-va {
+    background-position: var(--flag-sprite-x-offset) 94.628099%
+}
+
+.flag-vc {
+    background-position: var(--flag-sprite-x-offset) 95.041322%
+}
+
+.flag-ve {
+    background-position: var(--flag-sprite-x-offset) 95.454545%
+}
+
+.flag-vg {
+    background-position: var(--flag-sprite-x-offset) 95.867769%
+}
+
+.flag-vi {
+    background-position: var(--flag-sprite-x-offset) 96.280992%
+}
+
+.flag-vn {
+    background-position: var(--flag-sprite-x-offset) 96.694215%
+}
+
+.flag-vu {
+    background-position: var(--flag-sprite-x-offset) 97.107438%
+}
+
+.flag-wf {
+    background-position: var(--flag-sprite-x-offset) 97.520661%
+}
+
+.flag-ws {
+    background-position: var(--flag-sprite-x-offset) 97.933884%
+}
+
+.flag-ye {
+    background-position: var(--flag-sprite-x-offset) 98.347107%
+}
+
+.flag-za {
+    background-position: var(--flag-sprite-x-offset) 98.760331%
+}
+
+.flag-zm {
+    background-position: var(--flag-sprite-x-offset) 99.173554%
+}
+
+.flag-zr {
+    background-position: var(--flag-sprite-x-offset) 99.586777%
+}
+
+.flag-zw {
+    background-position: var(--flag-sprite-x-offset) 100%
+}

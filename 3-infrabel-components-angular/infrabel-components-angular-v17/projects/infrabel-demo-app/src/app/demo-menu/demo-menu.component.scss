@@ -1,25 +1,36 @@
 :host {
-  width: var(--side-navigation-width);
-  padding-left: calc(4rem - #{var(--spacing-m)});
-  padding-right: calc(4rem - #{var(--spacing-m)});
-  padding-top: 3.2rem;
-  padding-bottom: 3.2rem;
   background: var(--theme-bg-page-lvl-100);
   border-right: var(--theme-border-divider) solid 1px;
-  position: fixed;
   top: 0;
   bottom: 0;
   left: 0;
   overflow-y: auto;
-  
+  max-height: 0;
+  display: block;
+  &.--full-height {
+    padding: 3.2rem calc(4rem - #{var(--spacing-m)});
+    max-height: none;
+  }
 
+  @media (min-width: 768px) {
+    padding: 3.2rem calc(4rem - #{var(--spacing-m)});
+    width: var(--side-navigation-width);
+    position: fixed;
+    max-height: none;
+  }
+
+  .appname-logo {
+    margin-bottom: 2rem;
+    margin-left: var(--spacing-m);
+  }
+  
   // Hide scrollbar
   &::-webkit-scrollbar {
     display: none;
   }
   & {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 
   ::ng-deep .p-menu {
@@ -52,7 +63,6 @@
       .p-menuitem-content {
         background-color: transparent;
         color: var(--theme-menu-item-active-text);
-
       }
     }
 
@@ -65,7 +75,7 @@
       font-size: 1.4rem;
 
       &::before {
-        content:'';
+        content: "";
         width: 100%;
         height: 100%;
         position: absolute;
@@ -78,9 +88,15 @@
 
       &:hover {
         background-color: transparent;
-        
+
         &::before {
           background-color: var(--theme-menu-item-hover-surface);
+        }
+      }
+
+      &:not(:hover)  {
+        span.--subdued {
+          color: var(--theme-disabled-text);
         }
       }
 
@@ -91,13 +107,45 @@
         &::before {
           background-color: var(--theme-menu-item-active-surface);
         }
+
+        span.--subdued {
+          color: var(--theme-menu-item-active-text);
+        }
       }
     }
 
     .p-submenu-header {
       &:not(:first-child) {
-        margin-top: var(--spacing-s);
+        margin-top: var(--spacing-l);
       }
     }
+  }
+
+  .circlebadge {
+    display: block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background-color: var(--theme-disabled-text);
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-m);
+    transform: translate(0, -50%);
+    opacity: 0.5;
+    border: solid 2px var(--theme-bg-page-lvl-100);
+
+    &.--success {
+      background-color: var(--theme-functional-success);
+      opacity: 1;
+    }
+  }
+}
+
+.--floating-action-button {
+  position: fixed;
+  bottom: var(--spacing-s);
+  right: var(--spacing-s);
+  @media (min-width: 768px) {
+    display: none;
   }
 }

@@ -32,7 +32,7 @@ $inputFocusBorderColor:  var(--theme-text);
 
 /// Color of an input field in invalid state
 /// @group form
-$inputErrorBorderColor: #ced4da #ced4da #ced4da $errorColor;
+$inputErrorBorderColor: var(--theme-functional-error);
 
 /// Text color of a placeholder
 /// @group form
@@ -64,7 +64,7 @@ $inputGroupAddOnMinWidth: 2.357rem;
 
 /// Background of an input list such as dropdown, listbox, multiselect
 /// @group form
-$inputListBg: #ffffff;
+$inputListBg:  var(--theme-bg-page-lvl-100);
 
 /// Text color of an input list
 /// @group form
@@ -80,7 +80,7 @@ $inputListPadding: .5rem 0;
 
 /// Padding for an individual itrem of an input list
 /// @group form
-$inputListItemPadding: .5rem 1rem;
+$inputListItemPadding: .8rem .8rem;
 
 /// Background for an individual itrem of an input list
 /// @group form
@@ -124,15 +124,15 @@ $inputListItemFocusShadow: inset 0 0 0 0.15rem $focusOutlineColor;
 
 /// Padding for a header of an input list
 /// @group form
-$inputListHeaderPadding: .5rem 1rem;
+$inputListHeaderPadding: 0 0;
 
 /// Margin for a header of an input list
 /// @group form
-$inputListHeaderMargin: 0;
+$inputListHeaderMargin: var(--spacing-s) 0;
 
 /// Background for a header of an input list
 /// @group form
-$inputListHeaderBg: #f8f9fa;
+$inputListHeaderBg: transparent;
 
 /// Text color for a header of an input list
 /// @group form
@@ -405,7 +405,7 @@ $calendarCellDateHeight: 3.8rem;
 
 /// Border radius of a calendar date cell
 /// @group form
-$calendarCellDateBorderRadius: var(--radius-m);
+$calendarCellDateBorderRadius: 0;
 
 /// Border of a calendar date cell
 /// @group form
@@ -421,7 +421,7 @@ $calendarCellDateTodayBg: transparent;
 
 /// Border color of a calendar date cell indicating today
 /// @group form
-$calendarCellDateTodayBorderColor: var(--theme-text);
+$calendarCellDateTodayBorderColor: transparent;
 
 /// Text color of a calendar date cell indicating today
 /// @group form
