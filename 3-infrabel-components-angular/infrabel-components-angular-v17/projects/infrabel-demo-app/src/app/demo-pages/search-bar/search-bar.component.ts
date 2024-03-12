@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { SearchBarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import {AutoCompleteCompleteEvent, AutoCompleteModule} from "primeng/autocomplete";
 import {FormsModule} from "@angular/forms";
 import {ButtonModule} from "primeng/button";
@@ -8,11 +7,11 @@ import {ButtonModule} from "primeng/button";
 @Component({
   selector: 'demo-search-bar-big',
   standalone: true,
-  imports: [DemoPageTitleComponent, SearchBarComponent, AutoCompleteModule, FormsModule, ButtonModule],
-  templateUrl: './search-bar-big.component.html',
-  styleUrl: './search-bar-big.component.scss',
+  imports: [DemoPageTitleComponent, AutoCompleteModule, FormsModule, ButtonModule],
+  templateUrl: './search-bar.component.html',
+  styleUrl: './search-bar.component.scss',
 })
-export class SearchBarBigComponent {
+export class SearchBarComponent {
   dataToFilter = ['Argentina', 'Belgium', 'China', 'Djibouti',
     'Ethiopia', 'France', 'Gibraltar', 'Honduras', 'Isle of Man',
     'Jordan', 'Korea', 'Lebanon', 'Morocco', 'Namibia', 'Oman',

@@ -20,7 +20,7 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarBigComponent,
+  SearchBarComponent,
   TablePaginatorComponent,
 } from './demo-pages';
 
@@ -128,9 +128,9 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'search-bar-big',
-    component: SearchBarBigComponent,
-    title: 'Search Bar (Big)',
+    path: 'search-bar',
+    component: SearchBarComponent,
+    title: 'Search Bar',
   },
   {
     path: 'dropdown',

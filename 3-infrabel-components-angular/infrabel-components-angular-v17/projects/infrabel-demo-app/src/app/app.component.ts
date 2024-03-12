@@ -16,7 +16,6 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     lib.LabelTextDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
-    lib.SearchBarComponent,
     DemoMenuComponent,
     ...primeNGModules,
   ],

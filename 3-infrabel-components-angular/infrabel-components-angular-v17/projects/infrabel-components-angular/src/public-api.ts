@@ -13,6 +13,5 @@ export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/table/table.directive';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
-export * from './lib/search-bar/search-bar.component';
 export * from './lib/theme-switch/theme-switch.component';
 
