@@ -21,7 +21,10 @@ steps:
   inputs:
     versionSpec: '$(nodejsVersion)'
     
-
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder)/.npmrc'
 - task: Npm@1
   displayName: 'Installing website packages'
   inputs:
