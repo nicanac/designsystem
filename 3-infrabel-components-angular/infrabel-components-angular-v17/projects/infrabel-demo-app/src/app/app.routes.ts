@@ -335,6 +335,12 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
+    path: 'sheet-dialog',
+    component: SheetDialogComponent,
+    title: 'Sheet dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
     path: 'toaster',
     component: EmptyPageComponent,
     title: 'Toaster',
@@ -378,10 +384,6 @@ export const indicatorsRoutes: Routes = [
     component: TagPageComponent,
     title: 'Scrollbar',
     data: { statusClass: StatusClass.NOT_STARTED },
-    path: 'sheet-dialog',
-    component: SheetDialogComponent,
-    title: 'Sheet dialog',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -397,3 +399,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
