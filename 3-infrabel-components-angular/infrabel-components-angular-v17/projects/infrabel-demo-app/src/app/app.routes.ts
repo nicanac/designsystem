@@ -7,8 +7,8 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
-  DemoThemeSwitchComponent,
   DemoLanguageSwitchComponent,
+  DemoThemeSwitchComponent,
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
@@ -19,10 +19,10 @@ import {
   PaginatorComponent,
   PopupDialogComponent,
   RadioButtonComponent,
+  TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -335,7 +335,7 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'toaster',
-    component: PopupDialogComponent,
+    component: EmptyPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
@@ -344,7 +344,7 @@ export const overlaysRoutes: Routes = [
 export const indicatorsRoutes: Routes = [
   {
     path: 'badge',
-    component: PopupDialogComponent,
+    component: EmptyPageComponent,
     title: 'Badge',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
@@ -392,4 +392,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
