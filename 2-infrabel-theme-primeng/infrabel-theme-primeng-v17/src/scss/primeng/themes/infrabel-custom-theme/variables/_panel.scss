@@ -288,7 +288,7 @@ $cardContentPadding: 1rem 0;
 
 /// Padding of a card footer
 /// @group panel
-$cardFooterPadding: 1rem 0 0 0;
+$cardFooterPadding: var(--spacing-l) 0 0 0;
 
 /// Box shadow of a card
 /// @group panel

@@ -30,6 +30,12 @@
   font-size: var(--fz-default);
 }
 
+
+@mixin text-xs {
+  @include text-base();
+  font-size: var(--fz-text-xs);
+}
+
 @mixin text-small {
   @include text-base();
   font-size: var(--fz-text-s);
@@ -39,7 +45,6 @@
   @include text-base();
   font-size: var(--fz-text-l);
 }
-
 
 // Labels
 // ----------------------------------------------------------------

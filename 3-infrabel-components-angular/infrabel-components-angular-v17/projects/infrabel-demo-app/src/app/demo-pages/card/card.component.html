@@ -14,11 +14,15 @@
         }
         <img
           alt="Card"
+          class="p-card-img"
           src="../../../assets/images/infrabel-worker.jpg"
         />
       </ng-template>
-      <div>{{ date | date : 'dd-MM-YYYY' }}</div>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+
+      <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+
       @for(tag of tags; track tag) { @if(tag.url) {
       <a
         [attr.href]="tag.url"
@@ -39,7 +43,9 @@
         ></ng-container>
       </a>
       } @else {
-      <p-button (click)="clickBtn()">
+      <p-button (click)="clickBtn()"
+      [link]="true"
+      >
         <ng-container
           *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
         ></ng-container
@@ -48,12 +54,12 @@
 
       <ng-template pTemplate="footer">
         <p-button
-          label="Button 1"
+          label="Action 2"
+          [outlined]="true"
           (click)="clickBtn()"
-          styleClass="p-button-secondary"
         ></p-button>
         <p-button
-          label="Button 2"
+          label="Action 1"
           (click)="clickBtn()"
         ></p-button>
       </ng-template>

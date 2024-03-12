@@ -8,6 +8,7 @@ p-card {
     overflow: hidden;
     border: solid 1px var(--theme-borders);
     width: 450px;
+    background-color: var(--theme-bg-page-lvl-100);
 
     img {
         display: block;
@@ -21,6 +22,39 @@ p-card {
         left: var(--spacing-s);
     }
 
+    .p-card-title {
+        margin-bottom: .145em;
+    }
+
     .p-card-subtitle {
+        @include text-large;
+    }
+
+    .p-card-body {
+        position: relative;
+        @include text-small;
+    }
+
+    .p-card-content {
+        margin: 0;
+        margin-top: var(--spacing-s);
+        padding: 0;
+
+        p {
+            margin: 0;
+        }
+    }
+
+    .p-card-date {
+        position: absolute;
+        top: var(--spacing-s);
+        right: var(--spacing-xl);
+        @include text-xs;
+        color: var(--theme-text-subdued);
+    }
+
+    .p-card-footer {
+        @include make-btn-group;
+        justify-content: flex-end;
     }
 }
