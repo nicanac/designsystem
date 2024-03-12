@@ -350,15 +350,27 @@ export const overlaysRoutes: Routes = [
 
 export const indicatorsRoutes: Routes = [
   {
+    path: 'avatar',
+    component: EmptyPageComponent,
+    title: 'Avatar',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'badge',
     component: EmptyPageComponent,
     title: 'Badge',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
+    path: 'status-chip',
+    component: EmptyPageComponent,
+    title: 'Status/Chip',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'tag',
     component: TagPageComponent,
-    title: 'Tag/Chip',
+    title: 'Tag',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
