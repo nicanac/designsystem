@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { ProgressBarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-progress-bar',
   standalone: true,
-  imports: [ProgressBarModule, DemoPageTitleComponent, ProgressBarComponent],
+  imports: [ProgressBarModule, DemoPageTitleComponent],
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.scss',
 })

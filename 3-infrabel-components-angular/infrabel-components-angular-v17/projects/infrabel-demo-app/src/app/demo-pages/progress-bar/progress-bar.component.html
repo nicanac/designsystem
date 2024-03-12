@@ -5,14 +5,18 @@
     <demo-page-title subtitle></demo-page-title>
     
 
-    <div class="section-box">
-        <h5>Progress Bar:</h5>
-        <inf-progress-bar [dataValue]="50"></inf-progress-bar>
+    <div class="section-box --large">
+        <div class="contents">
+            <h5>Progress Bar</h5>
+            <p-progressBar [value]="50"></p-progressBar>
+        </div>
     </div>
 
-    <div class="section-box">
-        <h5>Dynamic Progress Bar</h5>
-        <inf-progress-bar dataMode="indeterminate" [dataValue]="50"></inf-progress-bar>
+    <div class="section-box --large">
+        <div class="contents">
+            <h5>Dynamic Progress Bar</h5>
+            <p-progressBar mode="indeterminate" [value]="50"></p-progressBar>
+        </div>
     </div>
 
 

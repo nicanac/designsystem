@@ -349,11 +349,7 @@ export const indicatorsRoutes: Routes = [
     title: 'Badge',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
-  {
-    path: 'progress-bar',
-    component: ProgressBarDemo,
-    title: 'Progress Bar',
-  },
+  
   {
     path: 'tag',
     component: TagPageComponent,
@@ -368,9 +364,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'progress-bar',
-    component: TagPageComponent,
+    component: ProgressBarDemo,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.NOT_STARTED },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'loader',
