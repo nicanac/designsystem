@@ -1,0 +1,43 @@
+<section class="section">
+  <h2 class="section-title">Indicators</h2>
+  <!-- Tag/Chip -->
+  <demo-page-title subtitle></demo-page-title>
+
+  <h6>Tag Set Edit</h6>
+  <div class="section-box --large">
+    <div style="display: inline">
+      <input
+        #fruitInput
+        placeholder="Fruit"
+        type="text"
+      />
+      <input
+        #iconInput
+        placeholder="Icon Class e. g. far fa-icons"
+        type="text"
+      />
+      <p-checkbox
+        [(ngModel)]="disabledCheckBoxChecked"
+        [binary]="true"
+        label="Disabled"
+      ></p-checkbox>
+      <button
+        (click)="
+          addFruit(fruitInput.value, iconInput.value, disabledCheckBoxChecked)
+        "
+      >
+        Add
+      </button>
+    </div>
+    <inf-tag-set-edit
+      [tags]="fruits"
+      [removable]="true"
+    ></inf-tag-set-edit>
+  </div>
+
+  <h6>Tag Set Choice</h6>
+  <div class="section-box --large">
+    <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
+  </div>
+</section>
+

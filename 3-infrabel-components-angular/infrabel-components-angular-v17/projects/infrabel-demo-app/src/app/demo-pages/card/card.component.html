@@ -1,0 +1,75 @@
+<section class="section">
+  <h2 class="section-title">Card</h2>
+  <h3 class="section-title --subtitle">Default state</h3>
+  <div class="section-box --large">
+    <p-card
+      header="Title section"
+      subheader="Secondary text"
+      [style]="{ width: '360px' }"
+    >
+      <ng-template pTemplate="header">
+        @if(isNew) {
+        <p-chip
+          label="New"
+          [style]="{ position: 'absolute' }"
+        ></p-chip>
+        }
+        <img
+          alt="Card"
+          src="../../../assets/images/infrabel-worker.jpg"
+        />
+      </ng-template>
+      <div>{{ date | date : 'dd-MM-YYYY' }}</div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
+      @for(tag of tags; track tag) { @if(tag.url) {
+      <a
+        [attr.href]="tag.url"
+        target="_blank"
+      >
+        <ng-container
+          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
+        ></ng-container>
+      </a>
+      } @else if(tag.routerLink) {
+      <a
+        [routerLink]="tag.routerLink"
+        routerLinkActive="--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <ng-container
+          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
+        ></ng-container>
+      </a>
+      } @else {
+      <p-button (click)="clickBtn()">
+        <ng-container
+          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
+        ></ng-container
+      ></p-button>
+      } }
+
+      <ng-template pTemplate="footer">
+        <p-button
+          label="Button 1"
+          (click)="clickBtn()"
+          styleClass="p-button-secondary"
+        ></p-button>
+        <p-button
+          label="Button 2"
+          (click)="clickBtn()"
+        ></p-button>
+      </ng-template>
+    </p-card>
+  </div>
+</section>
+<ng-template
+  #tagContent
+  let-tag
+  ><p-tag>
+    @if(tag.icon) {
+    <i [class]="tag.icon"></i>
+    }
+    <span class="tag-label">{{ tag.label }}</span>
+  </p-tag></ng-template
+>
+

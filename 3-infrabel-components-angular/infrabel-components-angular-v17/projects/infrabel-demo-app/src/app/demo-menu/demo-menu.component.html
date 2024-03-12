@@ -12,6 +12,7 @@
       [routerLink]="item.routerLink"
       routerLinkActive="--active"
       [routerLinkActiveOptions]="{ exact: true }"
+      (click)="toggleMenu()"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -20,10 +21,10 @@
 
     } @if (item?.url) {
     <a
-      *ngIf="item?.url"
       [attr.tabindex]="-1"
       class="p-menuitem-link"
       [attr.href]="item.url"
+      (click)="toggleMenu()"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -36,12 +37,19 @@
   #linkContent
   let-item
 >
-  {{ item.label }}
-  @if (item?.statusClass && item?.statusClass !== '') {
+  <span [ngClass]="{ '--subdued': item?.statusClass === '--subdued' }">{{ item.label }}</span>
+
+  @if (item?.statusClass && item?.statusClass !== '' && item?.statusClass !== '--subdued') {
   <i
     class="circlebadge"
     [ngClass]="item.statusClass"
   ></i>
   }
 </ng-template>
+
+<p-button
+  icon="far fa-list-radio"
+  (click)="toggleMenu()"
+  class="--floating-action-button"
+></p-button>
 
