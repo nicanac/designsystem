@@ -20,7 +20,6 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
-  SheetDialogComponent,
   TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
@@ -344,7 +343,7 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'sheet-dialog',
-    component: SheetDialogComponent,
+    component: EmptyPageComponent,
     title: 'Sheet dialog',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -408,4 +407,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
