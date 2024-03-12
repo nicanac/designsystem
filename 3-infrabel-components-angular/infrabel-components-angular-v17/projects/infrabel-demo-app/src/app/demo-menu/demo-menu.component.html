@@ -37,12 +37,14 @@
   #linkContent
   let-item
 >
-  <span [ngClass]="{ '--subdued': item?.statusClass === '--subdued' }">{{ item.label }}</span>
+  <span [ngClass]="{ '--subdued': item?.statusClass === 0 }">{{
+    item.label
+  }}</span>
 
-  @if (item?.statusClass && item?.statusClass !== '' && item?.statusClass !== '--subdued') {
+  @if (item?.statusClass >= 2) {
   <i
     class="circlebadge"
-    [ngClass]="item.statusClass"
+    [ngClass]="{ '--success': item?.statusClass === 3 }"
   ></i>
   }
 </ng-template>

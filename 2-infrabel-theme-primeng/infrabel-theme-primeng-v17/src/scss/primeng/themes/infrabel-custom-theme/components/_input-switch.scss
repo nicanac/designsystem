@@ -13,6 +13,7 @@
 }
 
 .p-inputswitch {
+    display: block;
     // width: 4rem;
     &:has(input:focus-visible) {
         outline: dashed var(--theme-focus-outline) 1.5px;
