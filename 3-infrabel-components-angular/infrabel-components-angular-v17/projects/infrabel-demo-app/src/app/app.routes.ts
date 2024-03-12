@@ -32,14 +32,7 @@ export enum StatusClass {
   TO_VALIDATE,
   VALIDATED,
 }
-// export enum StatusClass {
-//   TO_DEVELOP = '--subdued',
-//   STARTED = '', // When you start developping
-//   SUBMITTED = '', // When it looks perfect
-//   VALIDATED = '--success', // When UI Figma Team validate
 
-//   REJECTED = '--error', // When UI Figma Team reject
-// }
 export const visualsMediaRoutes: Routes = [
   {
     path: 'appname-logo',
