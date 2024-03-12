@@ -40,11 +40,11 @@ $menuWidth: 12.5rem;
 
 /// Background of a menu
 /// @group menu
-$menuBg: #ffffff;
+$menuBg: var(--theme-bg-page-lvl-100);
 
 /// Border of a menu
 /// @group menu
-$menuBorder: 1px solid #dee2e6;
+$menuBorder: 1px solid transparent;
 
 /// Text color of a menu
 /// @group menu
@@ -76,7 +76,7 @@ $menuitemIconHoverColor: $textSecondaryColor;
 
 /// Background of a menuitrem in hover state
 /// @group menu
-$menuitemHoverBg: #e9ecef;
+$menuitemHoverBg: transparent;
 
 /// Text color of a menuitem in focus state
 /// @group menu
@@ -88,7 +88,7 @@ $menuitemIconFocusColor: $textColor;
 
 /// Background of a menuitem in focus state
 /// @group menu
-$menuitemFocusBg: #f8f9fa;
+$menuitemFocusBg: transparent;
 
 /// Text color of a menuitrem in active state
 /// @group menu
