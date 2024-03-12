@@ -8,26 +8,28 @@
     <div style="display: inline">
       <input
         #fruitInput
-        placeholder="Fruit"
         type="text"
+        pInputText
+        placeholder="Fruit"
       />
       <input
         #iconInput
-        placeholder="Icon Class e. g. far fa-icons"
         type="text"
+        pInputText
+        placeholder="Icon Class e. g. far fa-icons"
       />
       <p-checkbox
         [(ngModel)]="disabledCheckBoxChecked"
         [binary]="true"
         label="Disabled"
       ></p-checkbox>
-      <button
+      <p-button
+        label="Add"
         (click)="
           addFruit(fruitInput.value, iconInput.value, disabledCheckBoxChecked)
         "
       >
-        Add
-      </button>
+      </p-button>
     </div>
     <inf-tag-set-edit
       [tags]="fruits"
