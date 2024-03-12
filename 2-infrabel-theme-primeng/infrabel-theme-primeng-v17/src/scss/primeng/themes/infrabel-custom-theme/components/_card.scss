@@ -1,0 +1,26 @@
+p-card {
+
+}
+
+.p-card {
+    position: relative;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    border: solid 1px var(--theme-borders);
+    width: 450px;
+
+    img {
+        display: block;
+        aspect-ratio: 456/256;
+        object-fit: cover;
+    }
+
+    .p-chip {
+        position: absolute;
+        top: var(--spacing-s);
+        left: var(--spacing-s);
+    }
+
+    .p-card-subtitle {
+    }
+}
