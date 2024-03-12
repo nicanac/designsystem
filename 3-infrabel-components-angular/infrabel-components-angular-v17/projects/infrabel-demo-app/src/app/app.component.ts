@@ -12,8 +12,6 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
   imports: [
     RouterOutlet,
     FormsModule,
-    lib.ExampleComponent,
-    lib.LabelTextDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     DemoMenuComponent,

@@ -37,8 +37,6 @@ describe('LanguageSwitchComponent', () => {
     fixture.detectChanges();
   });
 
-  const fqs = (selector: string) =>
-    fixture.nativeElement.querySelector(selector);
   it('should have English as default', () => {
     expect(component.selectedLang).toEqual('en');
   });
