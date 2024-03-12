@@ -1,6 +1,6 @@
 footer {
   background-color: var(--color-blue-dark);
-  padding: var(--spacing-m);
+  padding: var(--spacing-m) var(--spacing-big);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -12,6 +12,7 @@ footer {
     height: 30px;
   }
   & .footer-legal-notice:has(~ *) {
+    padding: 0 0 16px 0;
     border-bottom: 1px solid var(--color-grey-200);
   }
   & .footer-legal-notice,
@@ -33,7 +34,7 @@ footer {
     }
   }
   & .footer-legal-notice {
-    padding: 16px 0;
+
     justify-content: space-between;
   }
   & .footer-general-information {
@@ -50,6 +51,8 @@ footer {
       border-right: none;
     }
   }
+
+
 
   @media (max-width: 1000px) {
     & .footer-legal-notice {
