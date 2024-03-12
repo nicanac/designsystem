@@ -9,5 +9,5 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.scss',
 })
-export class ProgressBarDemo {}
+export class ProgressBarDemoComponent {}
 

@@ -18,7 +18,7 @@ import {
   LinkButtonComponent,
   PaginatorComponent,
   PopupDialogComponent,
-  ProgressBarDemo,
+  ProgressBarDemoComponent,
   RadioButtonComponent,
   TablePaginatorComponent,
   TagPageComponent,
@@ -33,7 +33,7 @@ export enum StatusClass {
   VALIDATED,
 }
 // export enum StatusClass {
-//   TO_DEVELOP = '--subdued', 
+//   TO_DEVELOP = '--subdued',
 //   STARTED = '', // When you start developping
 //   SUBMITTED = '', // When it looks perfect
 //   VALIDATED = '--success', // When UI Figma Team validate
@@ -356,7 +356,7 @@ export const indicatorsRoutes: Routes = [
     title: 'Badge',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-  
+
   {
     path: 'tag',
     component: TagPageComponent,
@@ -371,7 +371,7 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'progress-bar',
-    component: ProgressBarDemo,
+    component: ProgressBarDemoComponent,
     title: 'Progress Bar',
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
@@ -401,3 +401,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
