@@ -1,3 +1,5 @@
 {
-  "infrabel": {}
+  "infrabel": {
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}"
+  }
 }

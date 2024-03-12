@@ -3,11 +3,12 @@ import {
   ActionMenuComponent,
   AppnameLogoPageComponent,
   ButtonComponent,
+  CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
-  DemoThemeSwitchComponent,
   DemoLanguageSwitchComponent,
+  DemoThemeSwitchComponent,
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
@@ -19,10 +20,10 @@ import {
   PopupDialogComponent,
   ProgressBarDemo,
   RadioButtonComponent,
+  TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -57,7 +58,6 @@ export const visualsMediaRoutes: Routes = [
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
-
 ];
 
 export const actionRoutes: Routes = [
@@ -256,7 +256,7 @@ export const listTablesRoutes: Routes = [
     title: 'Filters',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
-    {
+  {
     path: 'table-sorting',
     component: EmptyPageComponent,
     title: 'Table Sorting',
@@ -285,9 +285,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'card',
-    component: EmptyPageComponent,
+    component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.NOT_STARTED },
+    data: { statusClass: StatusClass.WAITING_FOR_VALIDATION },
   },
   {
     path: 'accordion',
@@ -336,7 +336,7 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'toaster',
-    component: PopupDialogComponent,
+    component: EmptyPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
@@ -345,7 +345,7 @@ export const overlaysRoutes: Routes = [
 export const indicatorsRoutes: Routes = [
   {
     path: 'badge',
-    component: PopupDialogComponent,
+    component: EmptyPageComponent,
     title: 'Badge',
     data: { statusClass: StatusClass.NOT_STARTED },
   },
@@ -394,4 +394,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
