@@ -7,8 +7,8 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
-  DemoThemeSwitchComponent,
   DemoLanguageSwitchComponent,
+  DemoThemeSwitchComponent,
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
@@ -19,10 +19,10 @@ import {
   PaginatorComponent,
   PopupDialogComponent,
   RadioButtonComponent,
+  TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TablePaginatorComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -399,4 +399,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
