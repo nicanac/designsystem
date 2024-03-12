@@ -19,12 +19,12 @@ import {
   PaginatorComponent,
   PopupDialogComponent,
   RadioButtonComponent,
+  SheetDialogComponent,
   TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
-import { SheetDialogComponent } from './demo-pages/sheet-dialog/sheet-dialog.component';
 
 export enum StatusClass {
   NOT_STARTED = '--subdued',
