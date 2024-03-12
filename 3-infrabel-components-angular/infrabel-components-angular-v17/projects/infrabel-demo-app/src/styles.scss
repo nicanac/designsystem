@@ -34,13 +34,17 @@
   &.--full {
     display: flex;
     min-height: 100vh;
-    
+
     &.--center {
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
     }
+  }
+
+  &.--icons {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   }
 
   .section-title {
@@ -84,6 +88,11 @@
 
   &.--row {
     flex-direction: row;
+  }
+  &.--icon {
+    padding: 2rem;
+    min-height: 12rem;
+    gap: var(--spacing-m);
   }
 }
 

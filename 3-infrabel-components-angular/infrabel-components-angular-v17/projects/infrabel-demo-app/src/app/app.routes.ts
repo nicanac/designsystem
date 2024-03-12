@@ -12,6 +12,7 @@ import {
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
+  IconsComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
@@ -55,9 +56,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'icons',
-    component: EmptyPageComponent,
+    component: IconsComponent,
     title: 'Icons',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'illustrative-icons',
