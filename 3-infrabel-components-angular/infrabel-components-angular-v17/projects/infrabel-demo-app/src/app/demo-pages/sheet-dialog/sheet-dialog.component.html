@@ -1,1 +1,17 @@
-<p>sheet-dialog works!</p>
+<section class="section">
+  <h2 class="section-title">Sheets</h2>
+  <!-- Radio Button -->
+  <div class="section-box --large">
+    <p-sidebar
+      [(visible)]="sidebarVisible"
+      position="right"
+    >
+      <h3>Right Sidebar</h3>
+    </p-sidebar>
+    <p-button
+      type="button"
+      (click)="sidebarVisible = true"
+      icon="far fa-plus"
+    ></p-button>
+  </div>
+</section>
