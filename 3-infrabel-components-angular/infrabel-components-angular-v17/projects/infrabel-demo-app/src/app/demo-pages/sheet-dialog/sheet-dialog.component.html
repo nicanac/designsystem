@@ -6,7 +6,71 @@
       [(visible)]="sidebarVisible"
       position="right"
     >
-      <h3>Right Sidebar</h3>
+      <ng-template pTemplate="header">
+        <span class="far fa-icons"></span>
+        <h2>Filters</h2>
+      </ng-template>
+      <ng-template pTemplate="content">
+        <p-fieldset legend="Optional Label">
+          <p-divider></p-divider>
+          <label for="text1">Label</label>
+          <input
+            [(ngModel)]="textInput1"
+            id="text1"
+            pInputText
+            placeholder="PlaceHolder"
+          />
+          <label for="text2">Label</label>
+          <input
+            [(ngModel)]="textInput2"
+            id="text2"
+            pInputText
+            placeholder="PlaceHolder"
+          />
+          <label for="text3">Label</label>
+          <input
+            [(ngModel)]="textInput3"
+            id="text3"
+            pInputText
+            placeholder="PlaceHolder"
+          />
+          <label for="text4">Label</label>
+          <input
+            [(ngModel)]="textInput4"
+            id="text4"
+            pInputText
+            placeholder="PlaceHolder"
+          />
+        </p-fieldset>
+        <p-fieldset legend="Optional Label">
+          <p-divider></p-divider>
+          <label>Filter</label>
+          <div class="p-checkbox-list">
+            <p-checkbox
+              [(ngModel)]="checkbox1"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox2"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+          </div>
+        </p-fieldset>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <p-button label="Filter"></p-button>
+        <p-button
+          label="Cancel"
+          [text]="true"
+        ></p-button>
+      </ng-template>
     </p-sidebar>
     <p-button
       type="button"

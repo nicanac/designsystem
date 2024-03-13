@@ -7,6 +7,7 @@ export * from './checkbox/checkbox.component';
 export * from './custom-date-picker/custom-date-picker.component';
 export * from './date-picker/date-picker.component';
 export * from './demo-language-switch/demo-language-switch.component';
+export * from './divider/divider.component';
 export * from './dropdown/dropdown.component';
 export * from './empty-page/empty-page.component';
 export * from './icon-button/icon-button.component';

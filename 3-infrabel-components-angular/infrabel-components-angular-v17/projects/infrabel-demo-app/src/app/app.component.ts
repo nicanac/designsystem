@@ -14,6 +14,7 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     FormsModule,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
+    lib.AppnameLogoComponent,
     DemoMenuComponent,
     ...primeNGModules,
   ],
