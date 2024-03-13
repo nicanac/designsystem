@@ -37,7 +37,7 @@ steps:
   displayName: "Build the website"
   inputs:
     command: "custom"
-    customCommand: 'ng build infrabel-demo-app'
+    customCommand: run buildWebsite
     workingDir: $(projectFolder)
 
 - task: PublishPipelineArtifact@1
