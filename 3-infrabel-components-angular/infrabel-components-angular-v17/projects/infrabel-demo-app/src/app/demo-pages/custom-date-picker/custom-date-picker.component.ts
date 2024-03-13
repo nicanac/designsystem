@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { RangeCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
@@ -14,41 +14,39 @@ import { RangeCalendarComponent } from '../../../../../infrabel-components-angul
   templateUrl: './custom-date-picker.component.html',
   styleUrl: './custom-date-picker.component.scss'
 })
-export class CustomDatePickerComponent implements OnInit, AfterViewInit {
+export class CustomDatePickerComponent implements OnInit {
   minDate = new Date(2024, 2, 1);
   maxDate = new Date(2025, 2, 1);
 
   datesRangeForm: FormGroup;
 
-  selectedDatesRange: Date[];
+  selectedDatesRange1: Date[];
+  selectedDatesRange2: Date[];
 
   constructor(private formBuilder: FormBuilder) {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    this.selectedDatesRange = [ new Date(), tomorrow ];
+    this.selectedDatesRange1 = [ new Date(), this.tomorrow() ];
+    this.selectedDatesRange2 = [ this.yesterday(), new Date() ];
   }
 
-  get datesRangeArray(): FormArray {
-    return this.datesRangeForm.get('datesRange') as FormArray;
-  }
-
-  getDateControl(index: number): FormGroup {
-    return this.datesRangeArray.at(index) as FormGroup;
+  get datesFormControl(): FormControl {
+    return this.datesRangeForm.get('dates') as FormControl;
   }
 
   ngOnInit(): void {
     this.datesRangeForm = this.formBuilder.group({
-      datesRange: this.formBuilder.array([])
+      dates: [[ this.yesterday(), this.tomorrow() ]]
     });
   }
 
-  ngAfterViewInit(): void {
-    console.log('ngAfterInit');
-  }
-
-  /* private tomorrow(): Date {
+  private tomorrow(): Date {
     const d = new Date();
     d.setDate(d.getDate() + 1);
     return d;
-  } */
+  }
+
+  private yesterday(): Date {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d;
+  }
 }
