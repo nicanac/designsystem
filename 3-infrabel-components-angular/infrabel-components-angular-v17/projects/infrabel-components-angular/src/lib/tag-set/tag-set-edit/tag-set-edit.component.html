@@ -1,0 +1,22 @@
+<div>
+  <!-- tag-set-edit -->
+  <div>
+    <!-- tag-scroller -->
+    @for(tag of tagSet; track tag) {
+    <p-tag
+      [rounded]="true"
+      [style.background]="tag.disabled ? 'gray' : 'blue'"
+    >
+      @if(tag.icon) {
+      <i [class]="tag.icon"></i>
+      }
+      <span class="tag-label">{{ tag.label }}</span>
+      @if(removable) {
+      <button (click)="onRemoveTag(tag)">X</button
+      ><!-- Cross icon injected by css -->
+      }
+    </p-tag>
+    }
+  </div>
+</div>
+

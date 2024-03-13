@@ -96,6 +96,11 @@
             }
         }
 
+        &.p-button-outlined {
+            color: var(--theme-text);
+            border-color: var(--theme-text);
+        }
+
         &:active {
             border-color: transparent;
 

@@ -1,0 +1,9 @@
+{
+  "app": {
+    "test": "Test NL",
+    "visuals": "Visueel & Media",
+    "navigation": "Navigatie",
+    "actions": "Acties",
+    "formElements": "Vormelementen"
+  }
+}
