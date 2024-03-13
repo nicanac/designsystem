@@ -49,8 +49,8 @@
     <div class="p-card-list">
       @for(i of [1,2,3,4,5,6,7]; track i) {
       <p-card
-        header="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque.' | slice:0:getRandomInt(5, 15)}}"
-        subheader="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque.' | slice:0:getRandomInt(5, 15)}}"
+        header="{{'Lorem ipsum dolor sit'}}"
+        subheader="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}}"
       >
         <ng-template pTemplate="header">
           @if(isNew) {
@@ -68,7 +68,7 @@
 
         <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
 
-        <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis. Phasellus ex turpis, accumsan vel egestas at, ultricies vitae elit. In feugiat volutpat nunc, a lacinia felis placerat id. Nunc laoreet vestibulum eros, a feugiat enim ultrices eu. Donec sodales erat lectus, quis tempor ligula congue at. Sed quis elit at orci elementum finibus vitae eget ante. Donec eleifend lacus vitae leo fringilla maximus. Donec non fermentum lorem. In hac habitasse platea dictumst. Fusce est tellus, pellentesque eget commodo vel, viverra consequat augue. Morbi eget dui efficitur, mattis enim quis, aliquet lorem. Ut efficitur dui neque, sodales iaculis sapien vehicula in. Nunc non quam et ex accumsan dapibus. Sed cursus sem sem. Cras ut orci tortor.' | slice:0:getRandomInt(100, 200) }}</p>
+        <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis.' }}</p>
 
         @for(tag of tags; track tag) {
           <p-tag>

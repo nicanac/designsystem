@@ -44,10 +44,5 @@ export class CardComponent {
   public clickBtn() {
     console.log('click');
   }
-
-  // TODO: For design purposes, remove after design phase is done
-  public getRandomInt(min: number, max: number): number {
-    return min + Math.floor(Math.random() * 100);
-  }
 }
 
