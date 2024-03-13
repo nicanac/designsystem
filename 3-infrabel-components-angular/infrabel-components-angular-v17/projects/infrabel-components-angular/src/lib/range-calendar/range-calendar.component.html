@@ -12,13 +12,17 @@
   <ng-template pTemplate>
     <p-calendar
       #refrangecalendar
+      [(ngModel)]="dateRange"
       [inline]="true"
       [readonlyInput]="true"
       selectionMode="range"
       [minDate]="minDate"
       [maxDate]="maxDate"
       [numberOfMonths]="numberOfMonths"
-      [(ngModel)]="dateRange"
+      [disabledDates]="disabledDates"
+      [disabledDays]="disabledDays"
+      [defaultDate]="defaultDate"
+      [yearRange]="yearRange"
       inputId="rangecalendarid"
       infCalendar>
     </p-calendar>

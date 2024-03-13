@@ -1,3 +1,4 @@
+/* eslint-disable no-use-before-define */
 import { Component, Input, OnInit, ViewChild, forwardRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
@@ -8,6 +9,13 @@ import { CalendarDirective } from '../calendar/calendar.directive';
 import { FormatDateRangePipe } from '../pipes/format-date-range.pipe';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+
+/*
+export const RANGE_CALENDAR_VALUE_ACCESSOR: any = {
+  provide: NG_VALUE_ACCESSOR,
+  useExisting: forwardRef(() => RangeCalendarComponent),
+  multi: true
+}; */
 
 @Component({
   selector: 'inf-range-calendar',
@@ -23,33 +31,55 @@ import { DatePipe } from '@angular/common';
   ],
   providers: [
     DatePipe,
-    FormatDateRangePipe
+    FormatDateRangePipe,
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RangeCalendarComponent),
+      multi: true, }
   ],
   templateUrl: './range-calendar.component.html',
   styleUrl: './range-calendar.component.scss'
 })
-export class RangeCalendarComponent implements OnInit/* , ControlValueAccessor*/ {
+export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refrangecalendar') calendar!: Calendar;
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths: number;
-
-  dateRange: Date[];
+  @Input() disabledDates: Date[];
+  @Input() disabledDays: number[];
+  @Input() yearRange: string;
+  @Input() defaultDate: Date;
+  @Input() formControlName: string;
 
   visible = false;
+
+  dateRange: Date[] | undefined;
+
+  onChange: (dates: Date[] | undefined) => void = () => {};
+  onTouched: (dates: Date[] | undefined) => void = () => {};
+
+  writeValue(value: Date[] | undefined): void {
+    this.dateRange = [...value];
+    if (this.calendar) {
+      this.calendar.writeValue(value);
+    }
+  }
+
+  registerOnChange(fn: (value: Date[] | undefined) => void): void {
+    this.onChange = fn;
+  }
+
+  registerOnTouched(fn: (value: Date[] | undefined) => void): void {
+    this.onTouched = fn;
+  }
+
+  setDisabledState(isDisabled: boolean): void {
+    this.calendar.setDisabledState(isDisabled);
+  }
 
   /*
   value: Date[] | undefined;
 
   onChange: any = () => {};
   onTouched: any = () => {};
-
-  writeValue(value: any): void {
-    this.value = value;
-    if (this.calendar) {
-      this.calendar.writeValue(value);
-    }
-  }
 
   registerOnChange(fn: any): void {
     this.onChange = fn;
@@ -69,7 +99,6 @@ export class RangeCalendarComponent implements OnInit/* , ControlValueAccessor*/
   }
 
   (ngModelChange)="onValueChange($event)"
-
   */
 
   ngOnInit() {
@@ -91,10 +120,3 @@ export class RangeCalendarComponent implements OnInit/* , ControlValueAccessor*/
   }
 
 }
-/*
-export const RANGE_CALENDAR_VALUE_ACCESSOR: any = {
-  provide: NG_VALUE_ACCESSOR,
-  useExisting: forwardRef(() => RangeCalendarComponent),
-  multi: true
-};
-*/
