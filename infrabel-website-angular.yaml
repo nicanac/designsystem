@@ -11,6 +11,7 @@ variables:
   nodejsVersion: 18.19.x
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
+  artifactName: "designsystemv3_snippets_website"
 
 pool:
   vmImage: "windows-latest"
@@ -33,16 +34,15 @@ steps:
     verbose: true    
 
 - task: Npm@1
-  displayName: "Build the library"
+  displayName: "Build the website"
   inputs:
     command: "custom"
     customCommand: run buildWebsite
     workingDir: $(projectFolder)
 
-- task: Npm@1
-  displayName: "publish the package"
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish artifacts'
   inputs:
-    command: "publishPackage"
-    workingDir: $(resultFolder)
-    publishRegistry: useFeed
-    publishFeed: designsystem-v3
+    targetPath: '$(Build.SourcesDirectory)/3-infrabel-components-angular/dist/infrabel-components-angular-v17'
+    artifactName: '$(artifactName)'
+  condition:  succeededOrFailed()
