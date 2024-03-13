@@ -6,6 +6,7 @@ export * from './checkbox-3-state/checkbox-3-state.component';
 export * from './checkbox/checkbox.component';
 export * from './date-picker/date-picker.component';
 export * from './demo-language-switch/demo-language-switch.component';
+export * from './divider/divider.component';
 export * from './dropdown/dropdown.component';
 export * from './empty-page/empty-page.component';
 export * from './icon-button/icon-button.component';
