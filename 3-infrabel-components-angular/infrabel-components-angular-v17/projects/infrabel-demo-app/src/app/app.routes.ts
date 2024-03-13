@@ -200,7 +200,7 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'pagination',
@@ -375,7 +375,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'loader',
