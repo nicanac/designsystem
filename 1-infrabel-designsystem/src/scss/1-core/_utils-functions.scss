@@ -1,0 +1,12 @@
+// Set up z-index folowing z-index map defined in _variables.scss
+@function zindex($name, $subZ : 0) {
+    $z-indexes-list: get-in-map($vars, "z-indexes");
+    
+    @if index($z-indexes-list, $name) {
+    @return (((length($z-indexes-list) - index($z-indexes-list, $name)) + 1) * 100) + $subZ;
+    } @else {
+    @warn 'There is no item "#{$name}" in this list; choose one of: #{$z-indexes-list}';
+    
+    @return null;
+    }
+   }
