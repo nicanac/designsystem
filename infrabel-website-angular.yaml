@@ -43,6 +43,6 @@ steps:
 - task: PublishPipelineArtifact@1
   displayName: 'Publish artifacts'
   inputs:
-    targetPath: '$(Build.SourcesDirectory)/3-infrabel-components-angular/dist/infrabel-components-angular-v17'
+    targetPath: $(resultFolder)
     artifactName: '$(artifactName)'
   condition:  succeededOrFailed()
