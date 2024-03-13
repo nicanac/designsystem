@@ -26,7 +26,7 @@
             @if (descriptionRightContent) {
                 <small class="input-helper --right"><ng-container [ngTemplateOutlet]="descriptionRightContent" ></ng-container></small>
             } @else if (descriptionRightText) {
-                <small class="input-helper"><p>{{descriptionRightText}}</p></small>
+                <small class="input-helper --right"><p>{{descriptionRightText}}</p></small>
             }
 
             @if (descriptionLeftContent) {
@@ -38,14 +38,14 @@
             @if (successContent) {
                 <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="successContent" ></ng-container></small>
             }@else if (successText) {
-                <small class="input-helper"><p>{{successText}}</p></small>
+                <small class="input-helper"><i class="fa-regular fa-check --success"></i><p>{{successText}}</p></small>
             }
 
             @if (errorContent) {
                 <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="errorContent" ></ng-container></small>
             }
             @else if (errorText) {
-                <small class="input-helper"><p>{{errorText}}</p></small>
+                <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><p>{{errorText}}</p></small>
             }
         </div>
     }
