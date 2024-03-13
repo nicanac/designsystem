@@ -1,5 +1,6 @@
 p-card {
-
+    max-width: 450px;
+    width: 100%;
 }
 
 .p-card {
@@ -9,7 +10,7 @@ p-card {
     border-radius: var(--radius-l);
     overflow: hidden;
     border: solid 1px var(--theme-borders);
-    width: 450px;
+    width: 100%;
     background-color: var(--theme-bg-page-lvl-100);
 
     img {
