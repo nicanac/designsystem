@@ -6,7 +6,7 @@ import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
-import { FormatDateRangePipe } from '../pipes/format-date-range.pipe';
+import { FormatDatesRangePipe } from '../pipes/format-dates-range.pipe';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 
@@ -21,11 +21,11 @@ import { DatePipe } from '@angular/common';
     ReactiveFormsModule,
     InputTextModule,
     CalendarDirective,
-    FormatDateRangePipe
+    FormatDatesRangePipe
   ],
   providers: [
     DatePipe,
-    FormatDateRangePipe,
+    FormatDatesRangePipe,
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RangeCalendarComponent),
       multi: true }
   ],

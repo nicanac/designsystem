@@ -2,11 +2,11 @@ import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'formatDateRange',
+  name: 'formatDatesRange',
   standalone: true,
 })
 
-export class FormatDateRangePipe implements PipeTransform {
+export class FormatDatesRangePipe implements PipeTransform {
   dateFormat = 'dd-MM-yyyy';
 
   constructor(private datePipe: DatePipe) {}
