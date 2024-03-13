@@ -21,7 +21,8 @@ p-chip {
         margin-bottom: var(--spacing-xs);
     }
 
-    .--unthemed {
-        
+    .--unthemed & {
+        background-color: get-in-map($theme-colors, 'bg-page-lvl-100', 'light');
+        color: get-in-map($theme-colors, 'primary', 'light');
     }
 }

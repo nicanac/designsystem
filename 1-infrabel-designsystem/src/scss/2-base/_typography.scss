@@ -1,7 +1,7 @@
 // Headings
 // ----------------------------------------------------------------
 @mixin title-base {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   font-weight: 500;
   margin-top: 0;
   margin-bottom: 0.5em;
@@ -21,7 +21,7 @@
 // Texts
 // ----------------------------------------------------------------
 @mixin text-base {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   font-weight: 400;
 }
 

@@ -1,0 +1,10 @@
+@mixin make-card-list {
+    display: grid;
+    grid-gap: var(--grid-gap);
+    grid-template-columns: 1fr 1fr;
+
+    & > * {
+        width: 100%;
+        height: 100%;
+    }
+}
