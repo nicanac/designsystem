@@ -7,6 +7,7 @@ import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { FormatDateRangePipe } from '../pipes/format-date-range.pipe';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'inf-range-calendar',
@@ -18,6 +19,10 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     FormsModule,
     InputTextModule,
     CalendarDirective,
+    FormatDateRangePipe
+  ],
+  providers: [
+    DatePipe,
     FormatDateRangePipe
   ],
   templateUrl: './range-calendar.component.html',
