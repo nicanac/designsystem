@@ -1,0 +1,48 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  - main
+
+
+variables:
+  nodejsVersion: 18.19.x
+  projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
+  resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
+
+pool:
+  vmImage: "windows-latest"
+
+steps:
+- task: NodeTool@0
+  displayName: 'Installing Node.js version $(nodejsVersion)'
+  inputs:
+    versionSpec: '$(nodejsVersion)'
+    
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder)/.npmrc'
+- task: Npm@1
+  displayName: 'Installing website packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the library"
+  inputs:
+    command: "custom"
+    customCommand: run buildWebsite
+    workingDir: $(projectFolder)
+
+- task: Npm@1
+  displayName: "publish the package"
+  inputs:
+    command: "publishPackage"
+    workingDir: $(resultFolder)
+    publishRegistry: useFeed
+    publishFeed: designsystem-v3
