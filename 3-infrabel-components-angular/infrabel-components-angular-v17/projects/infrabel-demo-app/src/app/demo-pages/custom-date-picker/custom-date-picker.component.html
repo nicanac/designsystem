@@ -2,9 +2,12 @@
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box">
-    <inf-range-calendar
-      [minDate]="minDate"
-      [maxDate]="maxDate"
-      [numberOfMonths]="2"></inf-range-calendar>
+    <form [formGroup]="datesRangeForm">
+      <inf-range-calendar
+        [minDate]="minDate"
+        [maxDate]="maxDate"
+        [numberOfMonths]="2"
+        formControlName="datesRange"></inf-range-calendar>
+    </form>
   </div>
 </section>

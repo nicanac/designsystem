@@ -141,3 +141,6 @@ dist
 .vscode/settings.json
 
 3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/assets/i18n-ds3
+3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/form-test-page/form-test-page.component.html
+3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/form-test-page/form-test-page.component.scss
+3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-demo-app/src/app/form-test-page/form-test-page.component.ts
