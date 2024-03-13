@@ -3,13 +3,33 @@
 //@import "../../../../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/infrabel-common.scss"; // @import "../../infrabel-components-angular/scss/index";
 
 :root {
-  --side-navigation-width: 32rem;
+  --side-navigation-width: 28rem;
+
+  @include media ('max', 'tablet') {
+
+  }
+}
+
+body:has(demo-menu.--is-hidden) {
+  --side-navigation-width: 5.6rem;
+}
+
+.container {
+  position: relative;
+  display: flex;
+
+  &:has(demo-menu) {
+    padding-left: var(--side-navigation-width);
+
+    @include media ('max', 800 ) {
+      padding-left: 5.6rem;
+    }
+  }
 }
 
 .page-content {
-  @media (min-width: 768px) {
-    margin-left: var(--side-navigation-width);
-  }
+  flex-grow: 1;
+
 }
 
 .main {
@@ -47,22 +67,25 @@
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   }
 
-  .section-title {
+  .section-title,
+  demo-page-title {
     grid-column: 1 / -1;
+  }
+
+  .section-title {
+    @include title('h2');
     margin-top: 3rem;
     margin-bottom: 1rem;
 
     &.--subtitle {
-      font-size: 1.3em;
+      @include title('h4');
     }
 
-    & + .section-title {
-      margin-top: 0;
-    }
   }
 
-  demo-page-title + .section-title {
-    margin-top: 0;
+  .section-box + .section-title,
+  .section-box + demo-page-title {
+    margin-top: 3rem;
   }
 }
 
@@ -96,18 +119,16 @@
   }
 }
 
-.theme-switcher-fixed {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-}
 
 .language-switcher {
-  position: fixed;
-  top: 1rem;
   width: 40%;
-  right: 6rem;
   @media (min-width: 576px) {
     width: 7.2rem;
   }
+}
+
+    
+p-button.menu-trigger button.p-button {
+  background-color: var(--theme-bg-page-lvl-100);
+  border-color: var(--theme-border-divider);
 }

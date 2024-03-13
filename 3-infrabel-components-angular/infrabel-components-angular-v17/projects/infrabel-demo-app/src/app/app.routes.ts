@@ -9,6 +9,7 @@ import {
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
+  DividerComponent,
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
@@ -61,6 +62,12 @@ export const visualsMediaRoutes: Routes = [
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
+  {
+    path: 'divider',
+    component: DividerComponent,
+    title: 'Divider',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
 ];
 
 export const actionRoutes: Routes = [
@@ -200,7 +207,7 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'pagination',
@@ -375,7 +382,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'loader',
