@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "17.0.8",
+  "version": "17.0.10",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
@@ -22,11 +22,7 @@
     "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
   },
   "private": false,
-  "peerDependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.6",
-    "@infrabel/infrabel-theme-primeng": "^17.0.8",
-    "primeng": "^17.6.0"
-  },
+  "peerDependencies": {},
   "dependencies": {
     "@angular/animations": "^17.1.0",
     "@angular/cdk": "^17.1.2",
@@ -47,6 +43,9 @@
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
+    "@infrabel/infrabel-designsystem": "^3.0.6",
+    "@infrabel/infrabel-theme-primeng": "^17.0.8",
+    "primeng": "^17.6.0",
     "@angular-builders/jest": "^17.0.1",
     "@angular-devkit/build-angular": "^17.1.1",
     "@angular-eslint/builder": "17.2.1",
@@ -82,4 +81,3 @@
     "webpack-cli": "^5.1.4"
   }
 }
-
