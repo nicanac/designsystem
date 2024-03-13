@@ -4,9 +4,11 @@ import { FormElementWrapperComponent } from '../../../../../infrabel-components-
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { FormsModule } from '@angular/forms';
+import { TooltipModule } from 'primeng/tooltip';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
-    selector: 'inf-wrapper-test-page',
+    selector: 'demo-wrapper-test-page',
     standalone: true,
     templateUrl: './wrapper-test-page.component.html',
     styleUrl: './wrapper-test-page.component.scss',
@@ -15,7 +17,9 @@ import { FormsModule } from '@angular/forms';
         InputTextModule,
         InputTextareaModule,
         FormElementWrapperComponent,
-        FormsModule
+        FormsModule,
+        TooltipModule,
+        ButtonModule
     ]
 })
 export class WrapperTestPageComponent {

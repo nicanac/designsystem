@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ContentChild, ContentChildren, Directive, Input, NgModule, QueryList, TemplateRef } from '@angular/core';
+import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
@@ -17,15 +17,18 @@ export class FormElementWrapperModule { }
   styleUrl: './form-element-wrapper.component.scss'
 })
 export class FormElementWrapperComponent {
-  @Input() labelText: string;
-  @Input() labelFor: string;
-  @Input() ariaDescribedby: string;
+  @Input() labelText?: string;
+  @Input() labelFor?: string;
+  @Input() ariaDescribedby?: string;
   @Input() required = true;
-  @Input() tooltipText: string;
+  @Input() tooltipText?: string;
+  @Input() descriptionRightText?: string;
+  @Input() descriptionLeftText?: string;
+  @Input() successText?: string;
+  @Input() errorText?: string;
 
-  @ContentChild('descriptionRightContent') descriptionRightContent: TemplateRef<any>;
-  @ContentChild('descriptionContent') descriptionContent: TemplateRef<any>;
-  @ContentChild('successContent') successContent: TemplateRef<any>;
-  @ContentChild('errorContent') errorContent: TemplateRef<any>;
-
+  @ContentChild('descriptionRightContent') descriptionRightContent?: TemplateRef<any>;
+  @ContentChild('descriptionLeftContent') descriptionLeftContent?: TemplateRef<any>;
+  @ContentChild('successContent') successContent?: TemplateRef<any>;
+  @ContentChild('errorContent') errorContent?: TemplateRef<any>;
 }
