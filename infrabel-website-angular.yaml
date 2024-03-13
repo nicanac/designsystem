@@ -10,7 +10,7 @@ trigger:
 variables:
   nodejsVersion: 18.19.x
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
-  resultFolder: "./3-infrabel-components-angular/dist/infrabel-demo-app"
+  resultFolder: "./3-infrabel-components-angular"
   artifactName: "designsystemv3_snippets_website"
 
 pool:
