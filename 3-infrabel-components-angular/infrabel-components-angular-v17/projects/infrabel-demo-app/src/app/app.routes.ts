@@ -12,18 +12,22 @@ import {
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
+  IconsComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
   PaginatorComponent,
   PopupDialogComponent,
+  ProgressBarDemoComponent,
   RadioButtonComponent,
+  SheetDialogComponent,
   TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
 } from './demo-pages';
+import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -31,14 +35,7 @@ export enum StatusClass {
   TO_VALIDATE,
   VALIDATED,
 }
-// export enum StatusClass {
-//   TO_DEVELOP = '--subdued', 
-//   STARTED = '', // When you start developping
-//   SUBMITTED = '', // When it looks perfect
-//   VALIDATED = '--success', // When UI Figma Team validate
 
-//   REJECTED = '--error', // When UI Figma Team reject
-// }
 export const visualsMediaRoutes: Routes = [
   {
     path: 'appname-logo',
@@ -54,9 +51,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'icons',
-    component: EmptyPageComponent,
+    component: IconsComponent,
     title: 'Icons',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'illustrative-icons',
@@ -225,9 +222,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'footer-navigation',
-    component: EmptyPageComponent,
+    component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'stepper',
@@ -341,6 +338,12 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
+    path: 'sheet-dialog',
+    component: SheetDialogComponent,
+    title: 'Sheet dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
     path: 'toaster',
     component: EmptyPageComponent,
     title: 'Toaster',
@@ -361,6 +364,7 @@ export const indicatorsRoutes: Routes = [
     title: 'Badge',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
+
   {
     path: 'status-chip',
     component: EmptyPageComponent,
@@ -381,9 +385,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'progress-bar',
-    component: EmptyPageComponent,
+    component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'loader',

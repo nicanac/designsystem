@@ -25,7 +25,6 @@ import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/
 })
 export class CardComponent {
   isNew = true;
-
   date = new Date();
   tags: Tag[] = [
     {
