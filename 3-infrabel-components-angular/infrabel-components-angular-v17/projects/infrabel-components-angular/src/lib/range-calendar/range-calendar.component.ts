@@ -1,6 +1,6 @@
 /* eslint-disable no-use-before-define */
-import { Component, Input, OnInit, ViewChild, forwardRef } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { AfterViewInit, Component, Injector, Input, OnInit, ViewChild, forwardRef } from '@angular/core';
+import { AbstractControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DialogModule } from 'primeng/dialog';
@@ -10,13 +10,6 @@ import { FormatDateRangePipe } from '../pipes/format-date-range.pipe';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 
-/*
-export const RANGE_CALENDAR_VALUE_ACCESSOR: any = {
-  provide: NG_VALUE_ACCESSOR,
-  useExisting: forwardRef(() => RangeCalendarComponent),
-  multi: true
-}; */
-
 @Component({
   selector: 'inf-range-calendar',
   standalone: true,
@@ -25,6 +18,7 @@ export const RANGE_CALENDAR_VALUE_ACCESSOR: any = {
     CalendarModule,
     DialogModule,
     FormsModule,
+    ReactiveFormsModule,
     InputTextModule,
     CalendarDirective,
     FormatDateRangePipe
@@ -38,7 +32,7 @@ export const RANGE_CALENDAR_VALUE_ACCESSOR: any = {
   templateUrl: './range-calendar.component.html',
   styleUrl: './range-calendar.component.scss'
 })
-export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
+export class RangeCalendarComponent implements OnInit, AfterViewInit, ControlValueAccessor {
   @ViewChild('refrangecalendar') calendar!: Calendar;
   @Input() minDate: Date;
   @Input() maxDate: Date;
@@ -47,19 +41,26 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabledDays: number[];
   @Input() yearRange: string;
   @Input() defaultDate: Date;
+  @Input() disabled: boolean;
   @Input() formControlName: string;
+
+  public control: AbstractControl;
 
   visible = false;
 
-  dateRange: Date[] | undefined;
+  datesRange: Date[] | undefined;
+
+  // [formControlName]="formControlName"
+
+  constructor(private injector: Injector) {}
 
   onChange: (dates: Date[] | undefined) => void = () => {};
   onTouched: (dates: Date[] | undefined) => void = () => {};
 
   writeValue(value: Date[] | undefined): void {
-    this.dateRange = [...value];
-    if (this.calendar) {
-      this.calendar.writeValue(value);
+    console.log('write value range calendar', value);
+    if (!!value) {
+      this.datesRange = [...value];
     }
   }
 
@@ -72,42 +73,33 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   setDisabledState(isDisabled: boolean): void {
-    this.calendar.setDisabledState(isDisabled);
-  }
-
-  /*
-  value: Date[] | undefined;
-
-  onChange: any = () => {};
-  onTouched: any = () => {};
-
-  registerOnChange(fn: any): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: any): void {
-    this.onTouched = fn;
+    console.log('set disabled state range calendar');
+    this.disabled = isDisabled;
   }
 
   onValueChange(value: Date[]) {
-    this.value = value;
-    this.onChange(this.value);
+    console.log('value changed range calendar', value);
+    this.datesRange = [...value];
+    this.onChange(this.datesRange);
+    this.onTouched(this.datesRange);
   }
-
-  onValueChange(event: any) {
-    console.log('value change on range calendar', event);
-  }
-
-  (ngModelChange)="onValueChange($event)"
-  */
 
   ngOnInit() {
-    console.log('init range calendar');
+    // console.log('init range calendar');
+  }
+
+  ngAfterViewInit() {
+    // console.log('after view init range calendar');
+    /* const ngControl = this.injector.get(NgControl, null);
+    if (ngControl) {
+      setTimeout(() => {
+        this.control = Object.assign(new FormControl(), ngControl.control) as FormControl;
+      });
+    } */
   }
 
   cancel() {
-    this.calendar.clear();
-    this.dateRange = null;
+    this.datesRange = null;
     this.visible = false;
   }
 
@@ -116,7 +108,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   showDialog() {
-    this.visible = true;
+    this.visible = !this.disabled;
   }
 
 }

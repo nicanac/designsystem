@@ -11,12 +11,12 @@ export class FormatDateRangePipe implements PipeTransform {
 
   constructor(private datePipe: DatePipe) {}
 
-  transform(dateRange: Date[] | null): string {
-    if (!dateRange || (dateRange.length < 2) || !dateRange[1]) {
+  transform(datesRange: Date[] | null): string {
+    if (!datesRange || (datesRange.length < 2) || !datesRange[1]) {
       return '';
     }
-    const startDate = this.datePipe.transform(dateRange[0], this.dateFormat);
-    const endDate = this.datePipe.transform(dateRange[1], this.dateFormat);
+    const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);
+    const endDate = this.datePipe.transform(datesRange[1], this.dateFormat);
     return `${startDate} - ${endDate}`;
   }
 }

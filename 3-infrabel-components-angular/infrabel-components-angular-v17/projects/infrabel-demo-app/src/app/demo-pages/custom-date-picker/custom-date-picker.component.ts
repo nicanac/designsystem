@@ -20,26 +20,25 @@ export class CustomDatePickerComponent implements OnInit, AfterViewInit {
 
   datesRangeForm: FormGroup;
 
-  // dateRange: Date[];
+  selectedDatesRange: Date[];
 
-  constructor(private formBuilder: FormBuilder) {}
-
-  get datesArray(): FormArray {
-    return this.datesRangeForm.get('dates') as FormArray;
+  constructor(private formBuilder: FormBuilder) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    this.selectedDatesRange = [ new Date(), tomorrow ];
   }
 
-  getControl(index: number): FormGroup {
-    return this.datesArray.at(index) as FormGroup;
+  get datesRangeArray(): FormArray {
+    return this.datesRangeForm.get('datesRange') as FormArray;
+  }
+
+  getDateControl(index: number): FormGroup {
+    return this.datesRangeArray.at(index) as FormGroup;
   }
 
   ngOnInit(): void {
-    console.log('ngOnInit');
-
     this.datesRangeForm = this.formBuilder.group({
-      datesRange: this.formBuilder.array([
-        this.createDateControl(new Date()),
-        this.createDateControl(this.tommorow())
-      ])
+      datesRange: this.formBuilder.array([])
     });
   }
 
@@ -47,15 +46,9 @@ export class CustomDatePickerComponent implements OnInit, AfterViewInit {
     console.log('ngAfterInit');
   }
 
-  private tommorow(): Date {
+  /* private tomorrow(): Date {
     const d = new Date();
     d.setDate(d.getDate() + 1);
     return d;
-  }
-
-  private createDateControl(date: Date): FormGroup {
-    return this.formBuilder.group({
-      date: [date, [Validators.required]]
-    });
-  }
+  } */
 }

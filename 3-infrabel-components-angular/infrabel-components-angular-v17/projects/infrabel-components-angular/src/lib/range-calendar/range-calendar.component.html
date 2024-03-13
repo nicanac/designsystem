@@ -2,7 +2,8 @@
   <i class="fa fa-calendar"></i>
   <input type="text" pInputText
     [readOnly]="true"
-    [value]="dateRange | formatDateRange"
+    [disabled]="disabled"
+    [value]="datesRange | formatDateRange"
     (click)="showDialog()" />
 </span>
 <p-dialog
@@ -12,7 +13,9 @@
   <ng-template pTemplate>
     <p-calendar
       #refrangecalendar
-      [(ngModel)]="dateRange"
+      [ngModel]="datesRange"
+      (ngModelChange)="onValueChange($event)"
+      [disabled]="disabled"
       [inline]="true"
       [readonlyInput]="true"
       selectionMode="range"

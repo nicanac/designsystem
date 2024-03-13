@@ -1,13 +1,22 @@
 <section class="section">
   <h2 class="section-title">Form elements</h2>
-  <demo-page-title subtitle></demo-page-title>
+  <demo-page-title subtitle>Date Range Custom Component</demo-page-title>
   <div class="section-box">
-    <form [formGroup]="datesRangeForm">
-      <inf-range-calendar
-        [minDate]="minDate"
-        [maxDate]="maxDate"
-        [numberOfMonths]="2"
-        formControlName="datesRange"></inf-range-calendar>
-    </form>
+    <h5>With ngModel</h5>
+    <inf-range-calendar
+      [(ngModel)]="selectedDatesRange"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [numberOfMonths]="2">
+    </inf-range-calendar>
   </div>
+  <div class="section-box">
+    <h5>Disabled</h5>
+    <inf-range-calendar
+      [(ngModel)]="selectedDatesRange"
+      [disabled]="true"
+      [numberOfMonths]="2">
+    </inf-range-calendar>
+  </div>
+
 </section>
