@@ -25,20 +25,16 @@
         <div [id]="ariaDescribedby">
             @if (descriptionRightContent) {
                 <small class="input-helper --right"><ng-container [ngTemplateOutlet]="descriptionRightContent" ></ng-container></small>
-            } @else if (descriptionRightText) {
+            } 
+            @else if (descriptionRightText) {
                 <small class="input-helper --right"><p>{{descriptionRightText}}</p></small>
             }
 
             @if (descriptionLeftContent) {
                 <small class="input-helper"><ng-container [ngTemplateOutlet]="descriptionLeftContent" ></ng-container></small>
-            } @else if (descriptionLeftText) {
+            } 
+            @else if (descriptionLeftText) {
                 <small class="input-helper"><p>{{descriptionLeftText}}</p></small>
-            }
-
-            @if (successContent) {
-                <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="successContent" ></ng-container></small>
-            }@else if (successText) {
-                <small class="input-helper"><i class="fa-regular fa-check --success"></i><p>{{successText}}</p></small>
             }
 
             @if (errorContent) {
@@ -46,6 +42,12 @@
             }
             @else if (errorText) {
                 <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><p>{{errorText}}</p></small>
+            }
+            @else if (successContent) {
+                <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="successContent" ></ng-container></small>
+            }
+            @else if (successText) {
+                <small class="input-helper"><i class="fa-regular fa-check --success"></i><p>{{successText}}</p></small>
             }
         </div>
     }
