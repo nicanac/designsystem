@@ -8,6 +8,7 @@ import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/ta
 import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'inf-tag-page',
@@ -22,6 +23,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     CheckboxModule,
     FormsModule,
     ButtonModule,
+    InputTextModule
   ],
 })
 export class TagPageComponent {
@@ -33,14 +35,14 @@ export class TagPageComponent {
     { label: 'Apple', icon: null, disabled: false },
     { label: 'Banana', icon: null, disabled: true },
     { label: 'Cherry', icon: 'far fa-icons', disabled: false },
-    { label: 'Strawberry', icon: 'far fa-icons', disabled: true },
+    { label: 'Strawberry', icon: 'far fa-icons', disabled: false },
   ];
 
   furniture: TagChoice[] = [
     { label: 'Armchair', icon: null, selected: false, disabled: false },
-    { label: 'Bed', icon: null, selected: false, disabled: true },
-    { label: 'Carpet', icon: null, selected: true, disabled: false },
-    { label: 'Chair', icon: null, selected: true, disabled: true },
+    { label: 'Bed', icon: null, selected: false, disabled: false },
+    { label: 'Carpet', icon: null, selected: false, disabled: false },
+    { label: 'Chair', icon: null, selected: false, disabled: false },
     {
       label: 'Desk',
       icon: 'far fa-icons',
@@ -51,13 +53,13 @@ export class TagPageComponent {
       label: 'Lamp',
       icon: 'far fa-icons',
       selected: false,
-      disabled: true,
+      disabled: false,
     },
     {
       label: 'Mirror',
       icon: 'far fa-icons',
-      selected: true,
-      disabled: false,
+      selected: false,
+      disabled: true,
     },
     {
       label: 'Workbench',
@@ -67,12 +69,11 @@ export class TagPageComponent {
     },
   ];
 
-  addFruit(fruit: string, icon: string, disabled: boolean) {
+  addFruit(fruit: string ) {
     if (!!fruit) {
       this.tagSetComponent.addTag({
         label: fruit,
-        icon: icon,
-        disabled: disabled,
+        icon: 'far fa-icons',
       });
     }
   }

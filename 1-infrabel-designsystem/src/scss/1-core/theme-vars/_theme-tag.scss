@@ -1,0 +1,33 @@
+// Tag Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'tag-text': (
+        'light': var(--color-blue),
+        'dark': var(--color-white),
+    ),
+    'tag-surface': (
+        'light': transparent,
+        'dark': transparent,
+    ),
+    'tag-hover-text': (
+        'light': var(--color-blue-600),
+        'dark': #B4B3B3,
+        ),
+    'tag-active-surface': (
+        'light': var(--color-bluish-300),
+        'dark': var(--color-disabled),
+    ),
+    'tag-active-hover-surface': (
+        'light': var(--color-bluish-100),
+        'dark': var(--color-grey-800),
+    ),
+    'tag-disabled-surface': (
+        'light': var(--color-grey-100),
+        'dark': var(--color-grey-500),
+    ),
+
+  ),
+  $theme-colors
+);
+
