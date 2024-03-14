@@ -3,7 +3,8 @@
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box">
     <p-dropdown
-      infPositionDropdown
+      #host1
+      [infPositionDropdown]="host1"
       [options]="cities"
       [(ngModel)]="selectedCity1"
       placeholder="Select a City"
@@ -12,7 +13,8 @@
   </div>
   <div class="section-box">
     <p-dropdown
-      infPositionDropdown
+      #host2
+      [infPositionDropdown]="host2"
       [options]="cities"
       [(ngModel)]="cities[1]"
       [disabled]="true"
@@ -23,7 +25,8 @@
   <h3 class="section-title --subtitle">Country</h3>
   <div class="section-box --large">
     <p-dropdown
-      infPositionDropdown
+      #host3
+      [infPositionDropdown]="host3"
       [options]="countries"
       [(ngModel)]="selectedCountry"
       optionLabel="name"
@@ -56,7 +59,8 @@
   <h3 class="section-title --subtitle">Search list</h3>
   <div class="section-box --large">
     <p-dropdown
-      infPositionDropdown
+      #host4
+      [infPositionDropdown]="host4"
       [options]="countries"
       [(ngModel)]="selectedCountry1"
       optionLabel="name"
@@ -94,6 +98,8 @@
   <h3 class="section-title --subtitle">Multiselect dropdown</h3>
   <div class="section-box">
     <p-multiSelect
+      #host5
+      [infPositionDropdown]="host5"
       [options]="countriesDisabledItem"
       [(ngModel)]="selectedItemMulti"
       placeholder="Select a City"
@@ -113,6 +119,8 @@
 
   <div class="section-box">
     <p-multiSelect
+      #host6
+      [infPositionDropdown]="host6"
       [options]="countries"
       [(ngModel)]="selectedItemMulti1"
       placeholder="Select a City"
