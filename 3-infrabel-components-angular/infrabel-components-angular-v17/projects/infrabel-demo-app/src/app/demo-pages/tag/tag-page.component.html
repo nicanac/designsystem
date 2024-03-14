@@ -3,16 +3,16 @@
   <!-- Tag/Chip -->
   <demo-page-title subtitle></demo-page-title>
 
-  <h6>Tag Set Edit</h6>
-  <div class="section-box --large">
-    <div style="display: inline">
+  <h4>Tag Set Edit</h4>
+  <div class="section-box --large --transparent">
+    <form class="form-inline-wrapper">
       <input
         #fruitInput
         type="text"
         pInputText
         placeholder="Fruit"
       />
-      <input
+      <!-- <input
         #iconInput
         type="text"
         pInputText
@@ -22,23 +22,25 @@
         [(ngModel)]="disabledCheckBoxChecked"
         [binary]="true"
         label="Disabled"
-      ></p-checkbox>
+      ></p-checkbox> -->
       <p-button
         label="Add"
+        type="input"
         (click)="
-          addFruit(fruitInput.value, iconInput.value, disabledCheckBoxChecked)
+          addFruit(fruitInput.value)
         "
       >
       </p-button>
-    </div>
+    </form>
+    <br><br>
     <inf-tag-set-edit
       [tags]="fruits"
       [removable]="true"
     ></inf-tag-set-edit>
   </div>
 
-  <h6>Tag Set Choice</h6>
-  <div class="section-box --large">
+  <h4>Tag Set Choice</h4>
+  <div class="section-box --large --transparent">
     <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
   </div>
 </section>
