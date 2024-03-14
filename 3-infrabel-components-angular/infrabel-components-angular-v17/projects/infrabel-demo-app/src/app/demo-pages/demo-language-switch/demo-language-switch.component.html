@@ -1,9 +1,12 @@
 <section class="section">
   <h2 class="section-title">Navigation</h2>
-  <demo-page-title subtitle></demo-page-title>
+  <h3 class="section-title --subtitle">Language switch</h3>
   <div class="section-box --large">
     <inf-language-switch />
-    <hr />
-    {{ 'app.test' | translate }}
+  </div>
+  
+  <h3 class="section-title --subtitle">Language switch Header</h3>
+  <div class="section-box --large">
+    <inf-language-switch [context]="'header'" />
   </div>
 </section>

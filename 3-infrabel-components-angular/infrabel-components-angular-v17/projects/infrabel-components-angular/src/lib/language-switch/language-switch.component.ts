@@ -50,6 +50,7 @@ export const defaultConfig: AppLanguages = {
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
+  @Input() context: any = null;
 
   private _langs: Array<LanguageOption>;
   private _selectedLang: string;

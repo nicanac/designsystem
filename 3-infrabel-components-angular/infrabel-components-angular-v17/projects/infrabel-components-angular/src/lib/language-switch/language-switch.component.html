@@ -2,21 +2,35 @@
   [options]="langs"
   [(ngModel)]="selectedLang"
   (onChange)="changeLang()"
-  class="dropdown--language"
+  [ngClass]="{
+    '--input-small': context === 'header',
+    '--dropdown-language-header': context === 'header',
+    '--input-grey': context === null
+  }"
 >
   <ng-template
     pTemplate="selectedItem"
     let-selected
-    ><span [attr.data-acronym]="selected.label">{{
-      selected.value
-    }}</span></ng-template
+    ><span [attr.data-acronym]="selected.label">
+      @if(context === 'header'){
+        {{ selected.value }}
+      } @else {
+        {{ selected.label }}
+      }
+    </span></ng-template
   >
   <ng-template
     pTemplate="item"
     let-option
   >
-    @if(option !== selectedLang){
-    <span [attr.data-acronym]="option.label">{{ option.value }}</span>
+  @if(option !== selectedLang){
+    <span [attr.data-acronym]="option.label">
+      @if(context === 'header'){
+        {{ option.value }}
+      } @else {
+        {{ option.label }}
+      }
+    </span>
     }
   </ng-template>
 </p-dropdown>
