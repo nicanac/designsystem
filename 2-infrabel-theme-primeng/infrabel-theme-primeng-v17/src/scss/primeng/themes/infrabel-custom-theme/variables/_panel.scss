@@ -296,19 +296,19 @@ $cardShadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 
 
 /// Margin of divider in horizontal layout
 /// @group panel
-$dividerHorizontalMargin:1rem 0;
+$dividerHorizontalMargin:0 0;
 
 /// Padding of divider in horizontal layout
 /// @group panel
-$dividerHorizontalPadding:0 1rem;
+$dividerHorizontalPadding:0 0;
 
 /// Margin of divider in vertical layout
 /// @group panel
-$dividerVerticalMargin:0 1rem;
+$dividerVerticalMargin:0 0;
 
 /// Padding of divider in vertical layout
 /// @group panel
-$dividerVerticalPadding:1rem 0;
+$dividerVerticalPadding:0 0;
 
 /// Border width of the divider
 /// @group panel
@@ -316,12 +316,12 @@ $dividerSize:1px;
 
 /// Color of the divider border
 /// @group panel
-$dividerColor:#dee2e6;
+$dividerColor:var(--theme-border-divider);
 
 /// Background of the splitter gutter
 /// @group panel
-$splitterGutterBg:#f8f9fa;
+$splitterGutterBg:transparent;
 
 /// Background of the splitter gutter handle
 /// @group panel
-$splitterGutterHandleBg:#dee2e6;
+$splitterGutterHandleBg:transparent;
