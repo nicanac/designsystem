@@ -66,6 +66,10 @@ p-card {
         @include make-btn-group;
         justify-content: flex-end;
     }
+
+    .p-tag-list {
+        margin-top: var(--spacing-l);
+    }
 }
 
 .p-card-list {

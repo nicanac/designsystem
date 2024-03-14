@@ -24,11 +24,12 @@
 
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
 
-      @for(tag of tags; track tag) {
-      <p-tag>
-        <span class="tag-label">{{ tag.label }}</span>
-      </p-tag>
-      }
+      <div class="p-tag-list">
+        @for(tag of tags; track tag) {
+          <p-tag [value]="tag.label">
+          </p-tag>
+        }
+      </div>
 
       <ng-template pTemplate="footer">
         <p-button
@@ -69,12 +70,12 @@
         <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
 
         <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis.' }}</p>
-
-        @for(tag of tags; track tag) {
-          <p-tag>
-            <span class="tag-label">{{ tag.label }}</span>
-          </p-tag>
-        }
+        <div class="p-tag-list">
+          @for(tag of tags; track tag) {
+            <p-tag [value]="tag.label">
+            </p-tag>
+          }
+        </div>
 
         <ng-template pTemplate="footer">
           <p-button
