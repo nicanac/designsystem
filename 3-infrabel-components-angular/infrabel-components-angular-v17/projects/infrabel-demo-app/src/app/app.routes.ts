@@ -297,7 +297,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'card',
     component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordion',
