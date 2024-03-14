@@ -1,10 +1,8 @@
 import { Directive, EventEmitter, Input, Renderer2 } from '@angular/core';
-import { MultiSelect } from 'primeng/multiselect';
+import { Calendar } from 'primeng/calendar';
+import { TieredMenu } from 'primeng/tieredmenu';
 import { tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { TieredMenu } from 'primeng/tieredmenu';
-import { Dropdown } from 'primeng/dropdown';
-import { Calendar } from 'primeng/calendar';
 
 @Directive({
   selector: '[infPosition]',
@@ -31,14 +29,7 @@ export class PositionDirective {
     this._host = val;
     this.el = this._host.el.nativeElement;
     this.triggerEvent = this.host.onShow;
-    if (this.host instanceof Dropdown) {
-      this.handleDropDown();
-      return;
-    }
-    if (this.host instanceof MultiSelect) {
-      this.handleMultiSelect();
-      return;
-    }
+
     if (this.host instanceof TieredMenu) {
       setTimeout(() => {
         if (!this.triggerEl)
@@ -49,34 +40,21 @@ export class PositionDirective {
       });
       return;
     }
-    if (this.host instanceof TieredMenu) {
-      setTimeout(() => {
-        if (!this.triggerEl)
-          console.error(
-            'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
-          );
-        this.handleTieredMenu();
-      });
-      return;
-    }
+
     if (this.host instanceof Calendar) {
       this.handleCalendar();
       return;
     }
+    this.handleDefaultOverlay();
   }
-  private handleDropDown() {
+
+  private handleDefaultOverlay() {
     this.subscribeToShowEvent(() => {
       this.overlay = this.el.querySelector('.p-overlay');
       this.getPositionAndAddClass();
     });
   }
-  private handleMultiSelect() {
-    this.triggerEvent = this.host.onPanelShow;
-    this.subscribeToShowEvent(() => {
-      this.overlay = this.el.querySelector('.p-overlay');
-      this.getPositionAndAddClass();
-    });
-  }
+
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
       this.overlay = this.el.querySelector('.p-tieredmenu-overlay');
@@ -96,8 +74,10 @@ export class PositionDirective {
   }
 
   private getPositionAndAddClass() {
-    if (this.triggerEl) this.getPositionRelativeToTrigger();
-    else this.getPositionDefault();
+    setTimeout(() => {
+      if (this.triggerEl) this.getPositionRelativeToTrigger();
+      else this.getPositionDefault();
+    });
   }
 
   private getPositionRelativeToTrigger() {
