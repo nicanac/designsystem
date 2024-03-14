@@ -134,13 +134,6 @@ body:has(demo-menu.--is-hidden) {
 }
 
 
-.language-switcher {
-  width: 40%;
-  @media (min-width: 576px) {
-    width: 7.2rem;
-  }
-}
-
     
 p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);

@@ -2,7 +2,29 @@ p-dropdown  {
     display: block;
     width: 100%;
 
-    
+
+    .p-dropdown {
+        background-color: transparent;
+        border: none;
+        border-radius: 0;
+
+        .p-inputtext {
+            @extend .p-inputtext;
+        }
+
+        &.p-disabled:has(.p-dropdown-trigger) .p-inputtext {
+                @extend :disabled;
+
+                &::after {
+                    color: currentColor;
+                }
+        }
+
+        &:has(.p-overlay) .p-inputtext {
+            border-color: currentColor;
+        }
+    }
+
     .p-overlay {
         background: var(--theme-bg-page-lvl-100);
         box-shadow: var(--shadow-s);
@@ -22,16 +44,20 @@ p-dropdown  {
     }
 
     .p-dropdown:has(.p-dropdown-trigger) {
-        .p-inputtext::after {
-            content:"\f0d7";
-            font-family: 'Font Awesome 6 Pro';
-            font-weight: 900;
-            position: absolute;
-            top: calc(50% - .08em);
-            right: 1.2rem;
-            transform: translate(0, -50%);
-            color: var(--theme-text-subdued);
-            pointer-events: none;
+        .p-inputtext {
+            padding-right: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+
+            &::after {
+                content:"\f0d7";
+                font-family: 'Font Awesome 6 Pro';
+                font-weight: 900;
+                position: absolute;
+                top: calc(50% - .08em);
+                right: 1.2rem;
+                transform: translate(0, -50%);
+                color: var(--theme-text);
+                pointer-events: none;
+            }
         }
 
         &:has(.p-inputtext:hover, .p-inputtext:focus, .p-inputtext:focus-visible) .p-inputtext::after {
@@ -132,7 +158,7 @@ p-dropdown  {
                 top: calc(50% - .08em);
                 left: 1.2rem;
                 transform: translate(0, -50%);
-                color: var(--theme-text-subdued);
+                color: currentColor;
                 pointer-events: none;
             }
             
@@ -146,5 +172,36 @@ p-dropdown  {
         pointer-events: none;
         color: var(--theme-text-subdued)
     }
+    &.--selected-hidden .p-dropdown {
+        p-dropdownitem:has(.p-dropdown-item.p-highlight) {
+            display: none;
+        }
+    }
 
+    &.--input-small .p-dropdown .p-inputtext {
+        min-width: auto;
+        padding-right: calc(var(--spacing-m) + .6rem + var(--spacing-m));
+    }
+    
+    &.--dropdown-language-header .p-dropdown {
+        .p-inputtext {
+            border-color: transparent;
+            background: transparent;
+            font-weight: 600;
+            text-transform: uppercase;
+
+            &:hover {
+                border-color: transparent;
+                background-color: var(--theme-bg-items-hover);
+            }
+        }
+        .p-overlay-content, .p-dropdown-items {
+            padding: 0;
+            text-transform: uppercase;
+        }
+
+        &:has(.p-overlay) .p-inputtext {
+            background-color: var(--theme-button-action-active-surface);
+        }
+    }
 }
