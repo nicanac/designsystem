@@ -29,6 +29,7 @@ import {
   WrapperTestPageComponent,
 } from './demo-pages';
 import { FooterComponent } from './demo-pages/footer/footer.component';
+import { FormTestPageComponent } from './demo-pages/form-test-page/form-test-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -397,6 +398,15 @@ export const indicatorsRoutes: Routes = [
   },
 ];
 
+export const exampleRoutes: Routes = [
+  {
+    path: 'form-test',
+    component: FormTestPageComponent,
+    title: 'Form test page',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
+
 export const routes: Routes = [
   ...navigationRoutes,
   ...visualsMediaRoutes,
@@ -407,5 +417,6 @@ export const routes: Routes = [
   ...contentBlocksRoutes,
   ...overlaysRoutes,
   ...indicatorsRoutes,
+  ...exampleRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

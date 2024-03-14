@@ -1,0 +1,3 @@
+<input #inputField type="text" placeholder="Placeholder" [(ngModel)]="inputValue"/>
+<p>From child: {{inputValue}}</p>
+<button (click)="onButton(inputField.value)">Submit</button>

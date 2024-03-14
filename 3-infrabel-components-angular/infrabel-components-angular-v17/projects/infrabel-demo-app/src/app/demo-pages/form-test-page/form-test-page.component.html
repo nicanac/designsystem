@@ -1,0 +1,107 @@
+<section class="section">
+    <h2 class="section-title">Test page</h2>
+    <h3>CUSTOM COMPONENT</h3>
+    <br/>
+    <div class="section-box">
+        <h3>No form</h3>
+        <input name="input1" #inputName1="ngModel" type="text" placeholder="Placeholder" required [(ngModel)]="noFormValue" />
+        <div [hidden]="inputName1.valid || inputName1.pristine" class="alert alert-danger">
+            Name is required
+        </div>
+    </div>
+    <div class="section-box">
+        <p>{{noFormValue}}</p>
+    </div>
+
+    <div class="section-box">
+        <h3>Template driven Form</h3>
+        <form #testForm="ngForm" (ngSubmit)="onSubmit(testForm)">
+            <input name="input2" #inputName2="ngModel" type="text" placeholder="Placeholder" required [(ngModel)]="formValue" />
+            <div [hidden]="inputName2.valid || inputName2.pristine" class="alert alert-danger">
+                Name is required
+            </div>
+            <button type="submit" class="btn btn-success">Submit</button>
+        </form>
+    </div>
+    <div class="section-box">
+        <p>{{formValue}}</p>
+    </div>
+
+    <div class="section-box">
+        <h3>Reactive Form</h3>
+        <form [formGroup]="reactiveForm" (ngSubmit)="onSubmitReactive()">
+            <input formControlName="reactiveFormValue1" type="text" placeholder="Placeholder"/>
+            <div [hidden]="reactiveForm.get('reactiveFormValue1').valid || reactiveForm.get('reactiveFormValue1').pristine" class="alert alert-danger">
+                Name is required
+            </div>
+            <input formControlName="reactiveFormValue2" type="text" placeholder="Placeholder"/>
+            <div [hidden]="reactiveForm.get('reactiveFormValue2').valid || reactiveForm.get('reactiveFormValue2').pristine" class="alert alert-danger">
+                Name is required
+            </div>
+            <button type="submit" class="btn btn-success">Submit</button>
+        </form>
+    </div>
+    <div class="section-box">
+        <p>{{reactiveFormValue1}}</p>
+        <p>{{reactiveFormValue1}}</p>
+        <p>{{reactiveForm.value | json}}</p>
+    </div>
+
+    <div class="section-box">
+        <h3>Template driven no form ControlValueAccessor</h3>
+        <custom-component [(ngModel)]="cvaNoFormValue"></custom-component>
+    </div>
+    <div class="section-box">
+        <p>From Parent: {{cvaNoFormValue}}</p>
+    </div>
+
+    <h3>CUSTOM PROXY</h3>
+    <br/>
+    <div class="section-box">
+        <h3>Template driven no form ControlValueAccessor</h3>
+        <form [formGroup]="proxyForm">
+            <custom-proxy formControlName="cvaNoFormProxyValue"></custom-proxy>
+        </form>
+    </div>
+    <div class="section-box">
+        <!-- <form [formGroup]="proxyForm">
+            <input formControlName="cvaNoFormProxyValue" />
+        </form> -->
+        <p>From Parent: {{proxyForm.get('cvaNoFormProxyValue').value}}</p>
+        <button (click)="click()">SET VALUE</button>
+
+    </div>
+
+    <!-- <div class="section-box">
+        <h3>No form proxy component</h3>
+        <custom-proxy name="input2" #inputName3="ngModel" type="text" placeholder="Placeholder" required [(ngModel)]="noFormProxyValue" />
+        <div [hidden]="inputName3.valid || inputName3.pristine" class="alert alert-danger">
+            Name is required
+        </div>
+    </div>
+    <div class="section-box">
+        <p>{{noFormProxyValue}}</p>
+    </div> -->
+
+    <h3>CUSTOM PROXY TEMPLATE</h3>
+    <br/>
+    <div class="section-box">
+        <h3>Template NgModel</h3>
+        <custom-proxy-template name="cvaNoFormProxyTemplateField" ngDefaultControl [(ngModel)]="cvaNoFormProxyTemplateValue" />
+    </div>
+    <div class="section-box">
+        <input type="text" [(ngModel)]="cvaNoFormProxyTemplateValue"/>
+        <p>From Parent: {{cvaNoFormProxyTemplateValue}}</p>
+    </div>
+
+    <div class="section-box">
+        <h3>Reactive Form</h3>
+        <form [formGroup]="proxyTemplateForm">
+            <custom-proxy formControlName="cvaNoFormProxyTemplateValue"></custom-proxy>
+        </form>
+    </div>
+    <div class="section-box">
+        <p>From Parent: {{proxyTemplateForm.get('cvaNoFormProxyTemplateValue').value}}</p>
+        <button (click)="clickTemplate()">SET VALUE</button>
+    </div>
+</section>

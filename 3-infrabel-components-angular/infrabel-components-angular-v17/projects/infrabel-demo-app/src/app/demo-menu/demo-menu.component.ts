@@ -15,6 +15,7 @@ import {
   contentBlocksRoutes,
   overlaysRoutes,
   indicatorsRoutes,
+  exampleRoutes,
 } from '../app.routes';
 import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
@@ -80,6 +81,10 @@ export class DemoMenuComponent implements OnInit {
       {
         label: '📌 ' + 'Indicators',
         items: this.mapRoutes(indicatorsRoutes),
+      },
+      {
+        label: '🎬 ' + 'Examples',
+        items: this.mapRoutes(exampleRoutes),
       },
     ];
   }
