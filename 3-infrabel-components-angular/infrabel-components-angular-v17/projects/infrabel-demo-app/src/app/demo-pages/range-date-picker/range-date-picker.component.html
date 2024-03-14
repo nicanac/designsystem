@@ -5,6 +5,7 @@
     <h5>Template Driven Forms</h5>
     <inf-range-calendar
       [(ngModel)]="selectedDatesRange1"
+      [required]="true"
       [minDate]="minDate"
       [maxDate]="maxDate"
       [numberOfMonths]="2">
@@ -24,8 +25,12 @@
         [formControl]="datesFormControl">
       </inf-range-calendar>
     </form>
-    <!--<div class="section-box">
-      {{ datesFormControl.value }}
+    <div>
+      <p>Form Values: {{ datesFormControl.value | json }}</p>
+      <p>Form Valid: {{ datesFormControl.valid }}</p>
+    </div>
+    <!--<div [hidden]="datesFormControl.valid || datesFormControl.pristine">
+      Dates are required
     </div>-->
   </div>
 </section>

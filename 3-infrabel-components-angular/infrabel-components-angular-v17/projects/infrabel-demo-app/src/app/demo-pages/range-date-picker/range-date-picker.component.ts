@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule, JsonPipe } from '@angular/common';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { RangeCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
@@ -9,8 +10,12 @@ import { RangeCalendarComponent } from '../../../../../infrabel-components-angul
   imports: [
     FormsModule,
     ReactiveFormsModule,
+    CommonModule,
     DemoPageTitleComponent,
     RangeCalendarComponent],
+  providers: [
+    JsonPipe
+  ],
   templateUrl: './range-date-picker.component.html',
   styleUrl: './range-date-picker.component.scss'
 })
@@ -34,7 +39,7 @@ export class RangeDatePickerComponent implements OnInit {
 
   ngOnInit(): void {
     this.datesRangeForm = this.formBuilder.group({
-      dates: [[ this.yesterday(), this.tomorrow() ]]
+      dates: [[ this.yesterday(), this.tomorrow() ], Validators.required]
     });
   }
 

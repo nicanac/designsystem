@@ -1,3 +1,4 @@
+<!--<span class="p-input-icon-right" [ngClass]="{ 'is-invalid-ranges-dates': !isValid }">-->
 <span class="p-input-icon-right">
   <i class="fa fa-calendar" (click)="showDialog()"></i>
   <input type="text" pInputText
@@ -15,18 +16,20 @@
       #refrangecalendar
       [ngModel]="datesRange"
       (ngModelChange)="onValueChange($event)"
-      [disabled]="disabled"
-      [inline]="true"
       [readonlyInput]="true"
       selectionMode="range"
+      [disabled]="disabled"
+      [inline]="true"
+      [inputId]="inputId"
       [minDate]="minDate"
       [maxDate]="maxDate"
+      [name]="name"
       [numberOfMonths]="numberOfMonths"
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
       [yearRange]="yearRange"
-      inputId="rangecalendarid"
+      [required]="required"
       infCalendar>
     </p-calendar>
   </ng-template>
