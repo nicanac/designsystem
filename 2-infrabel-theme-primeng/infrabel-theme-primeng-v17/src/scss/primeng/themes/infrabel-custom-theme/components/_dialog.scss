@@ -1,0 +1,43 @@
+.p-dialog {
+    width: 35rem;
+    background-color: var(--theme-bg-page-lvl-100);
+    padding: var(--spacing-xxl);
+    border-radius: var(--radius-l);
+
+    .p-dialog-header {
+        @include title(h5);
+        padding: 0;
+        margin-bottom: 0;
+        border: none;
+        background-color: transparent;
+    }
+
+    .p-dialog-content {
+        @include text-small;
+        margin-top: var(--spacing-m);
+        background-color: transparent;
+        padding: 0;
+
+        p {
+          margin-top: 0;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+    }
+
+    .p-dialog-footer {
+        @include make-btn-group;
+        justify-content: flex-end;
+        background-color: transparent;
+        padding: 0;
+        padding-top: var(--spacing-xxl);
+        margin-top: var(--spacing-xxl);
+        border-top: solid 1px var(--theme-border-divider);
+
+        button, a {
+          margin: 0;
+        }
+    }
+}

@@ -8,7 +8,7 @@ $overlayContentBg:$panelContentBg;
 
 /// Box shadow of an overlay container element such as dialog or overlaypanel
 /// @group overlay
-$overlayContainerShadow: 0 0 14px 0 rgba(0, 0, 0, 0.1);
+$overlayContainerShadow: var(--shadow-l);
 
 /// Background of a dialog header
 /// @group overlay
@@ -24,27 +24,27 @@ $dialogHeaderTextColor: $panelHeaderTextColor;
 
 /// Font weight of a dialog header
 /// @group overlay
-$dialogHeaderFontWeight: 600;
+$dialogHeaderFontWeight: 500;
 
 /// Font size of a dialog header
 /// @group overlay
-$dialogHeaderFontSize: 1.25rem;
+$dialogHeaderFontSize: var(--fz-heading-h5);
 
 /// Padding of a dialog header
 /// @group overlay
-$dialogHeaderPadding: 1.5rem;
+$dialogHeaderPadding: var(--spacing-xxl);
 
 /// Padding of a dialog content
 /// @group overlay
-$dialogContentPadding: 0 1.5rem;
+$dialogContentPadding: 0 var(--spacing-xxl);
 
 /// Border of a dialog footer
 /// @group overlay
-$dialogFooterBorder: 1px solid #dee2e6;
+$dialogFooterBorder: 1px solid transparent;
 
 /// Padding of a dialog footer
 /// @group overlay
-$dialogFooterPadding: 1.5rem;
+$dialogFooterPadding: var(--spacing-xxl);
 
 /// Background of a tooltip
 /// @group overlay
