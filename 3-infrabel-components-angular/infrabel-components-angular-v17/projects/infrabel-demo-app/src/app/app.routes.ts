@@ -6,7 +6,6 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
-  CustomDatePickerComponent,
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
@@ -23,6 +22,7 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
+  RangeDatePickerComponent,
   SheetDialogComponent,
   TablePaginatorComponent,
   TagPageComponent,
@@ -196,9 +196,9 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
-    path: 'custom-date-picker',
-    component: CustomDatePickerComponent,
-    title: 'Custom Date Picker',
+    path: 'range-date-picker',
+    component: RangeDatePickerComponent,
+    title: 'Range Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
