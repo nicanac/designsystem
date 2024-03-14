@@ -107,6 +107,8 @@ export class LanguageSwitchComponent implements OnInit {
       .subscribe((translation) => {
         this.primengConfig.setTranslation(translation);
       });
+
+    // If multiple language switchs on the app, they should be updated each time one of them changes the lang
     this.translate.onLangChange
       .pipe(this.destroy$())
       .subscribe(({ lang }: LangChangeEvent) => {
