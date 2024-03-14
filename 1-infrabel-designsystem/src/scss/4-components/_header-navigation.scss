@@ -1,0 +1,19 @@
+.header-navigation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-m);
+    width: 100%;
+    height: var(--header-height);
+    z-index: zindex('header');
+    background-color: var(--theme-menu-surface);
+    padding: 0 var(--spacing-xxl);
+    border-bottom: var(--theme-border-divider) solid 1px;
+
+    .appname-logo {
+        margin-right: auto;
+    }
+}

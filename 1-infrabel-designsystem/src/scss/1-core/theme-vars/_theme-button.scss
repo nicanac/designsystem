@@ -20,7 +20,7 @@ $theme-colors: map-extend(
         ),
         "button-primary-surface-hover": (
             'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover), 
         ),
         "button-primary-text-hover": (
             'light': var(--color-white),
@@ -52,7 +52,7 @@ $theme-colors: map-extend(
         ),
         "button-primary-text-pressed": (
             'light': var(--color-white),
-            'dark': var(--color-white),
+            'dark': var(--color-blue-dark)
         ),
         "button-primary-border-pressed": (
             'light': var(--theme-primary-pressed),
@@ -172,6 +172,17 @@ $theme-colors: map-extend(
         "button-floating-surface-disabled": (
             'light': var(--color-grey-100),
             'dark': var(--color-grey-700),
+        ),
+
+        // Button Action
+        // ...................
+        "button-action-surface": (
+            'light': var(--color-bluish-200),
+            'dark': var(--color-grey-700),
+        ),
+        "button-action-active-surface": (
+            'light': var(--color-bluish-300),
+            'dark': var(--color-grey-800),
         ),
   
     ),
