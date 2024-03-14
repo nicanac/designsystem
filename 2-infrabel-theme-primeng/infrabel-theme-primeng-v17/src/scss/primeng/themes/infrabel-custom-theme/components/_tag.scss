@@ -24,16 +24,10 @@ p-tag {
     border: solid currentColor 1px;
     line-height: 1;
     padding: var(--spacing-xs) var(--spacing-s);
-    cursor: pointer;
-    user-select: none;
-
+    border-radius: 10rem;
     // & > * + *:not(:empty) {
     //     margin-left: var(--spacing-s);
     // }
-
-    &:hover {
-        color: var(--theme-tag-hover-text);
-    }
 
 
     .p-highlight & {
@@ -66,6 +60,17 @@ p-tag {
         @include btn-reset;
         color: inherit;
         order: 10;
+    }
+}
+
+.p-tag-set {
+    .p-tag {
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+            color: var(--theme-tag-hover-text);
+        }
     }
 }
 
