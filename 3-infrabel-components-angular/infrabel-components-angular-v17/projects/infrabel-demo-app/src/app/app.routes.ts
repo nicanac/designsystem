@@ -62,12 +62,6 @@ export const visualsMediaRoutes: Routes = [
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-  {
-    path: 'divider',
-    component: DividerComponent,
-    title: 'Divider',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  }
 ];
 
 export const actionRoutes: Routes = [
@@ -396,6 +390,12 @@ export const indicatorsRoutes: Routes = [
     title: 'Scrollbar',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
+  {
+    path: 'divider',
+    component: DividerComponent,
+    title: 'Divider',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  }
 ];
 
 export const routes: Routes = [
