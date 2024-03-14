@@ -208,7 +208,7 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'pagination',
@@ -298,7 +298,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'card',
     component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordion',
@@ -361,6 +361,12 @@ export const overlaysRoutes: Routes = [
 
 export const indicatorsRoutes: Routes = [
   {
+    path: 'avatar',
+    component: EmptyPageComponent,
+    title: 'Avatar',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'badge',
     component: EmptyPageComponent,
     title: 'Badge',
@@ -368,9 +374,15 @@ export const indicatorsRoutes: Routes = [
   },
 
   {
+    path: 'status-chip',
+    component: EmptyPageComponent,
+    title: 'Status/Chip',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'tag',
     component: TagPageComponent,
-    title: 'Tag/Chip',
+    title: 'Tag',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {

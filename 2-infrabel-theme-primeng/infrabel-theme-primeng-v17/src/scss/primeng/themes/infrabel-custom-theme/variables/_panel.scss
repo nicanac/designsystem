@@ -264,23 +264,23 @@ $scrollPanelTrackBg: #f8f9fa;
 
 /// Padding of a card body
 /// @group panel
-$cardBodyPadding: 1rem;
+$cardBodyPadding: var(--spacing-xxl);
 
 /// Font size of a card title
 /// @group panel
-$cardTitleFontSize: 1.5rem;
+$cardTitleFontSize: var(--fz-heading-3);
 
 /// Font weight of a card title
 /// @group panel
-$cardTitleFontWeight: 700;
+$cardTitleFontWeight: 500;
 
 /// Font size of a card subtitle
 /// @group panel
-$cardSubTitleFontWeight: 700;
+$cardSubTitleFontWeight: 400;
 
 /// Text color of a card subtitle
 /// @group panel
-$cardSubTitleColor: $textSecondaryColor;
+$cardSubTitleColor: var(--theme-text);
 
 /// Padding of a card content
 /// @group panel
@@ -288,11 +288,11 @@ $cardContentPadding: 1rem 0;
 
 /// Padding of a card footer
 /// @group panel
-$cardFooterPadding: 1rem 0 0 0;
+$cardFooterPadding: var(--spacing-l) 0 0 0;
 
 /// Box shadow of a card
 /// @group panel
-$cardShadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0,0,0,.12);
+$cardShadow: none;
 
 /// Margin of divider in horizontal layout
 /// @group panel

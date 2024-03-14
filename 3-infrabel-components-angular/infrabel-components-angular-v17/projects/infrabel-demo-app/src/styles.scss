@@ -4,6 +4,7 @@
 
 :root {
   --side-navigation-width: 28rem;
+  --demo-content-width: 840px;
 
   @include media ('max', 'tablet') {
 
@@ -33,7 +34,7 @@ body:has(demo-menu.--is-hidden) {
 }
 
 .main {
-  max-width: 840px;
+  max-width: var(--demo-content-width);
   margin-left: auto;
   margin-right: auto;
   /* margin-top: 50px;*/
@@ -104,9 +105,22 @@ body:has(demo-menu.--is-hidden) {
   &.--transparent {
     background-color: transparent;
   }
+  
   &.--large {
     grid-column: 1 / -1;
     min-height: 300px;
+  }
+
+  &.--extended {
+    grid-column: 1 / -1;
+    min-height: 300px;
+    
+    --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--side-navigation-width)}) / -2);
+
+    @include media('min', 1124) {
+      margin-left: var(--extended-box-offset);
+      margin-right: var(--extended-box-offset);
+    }
   }
 
   &.--row {
@@ -119,13 +133,6 @@ body:has(demo-menu.--is-hidden) {
   }
 }
 
-
-.language-switcher {
-  width: 40%;
-  @media (min-width: 576px) {
-    width: 7.2rem;
-  }
-}
 
     
 p-button.menu-trigger button.p-button {

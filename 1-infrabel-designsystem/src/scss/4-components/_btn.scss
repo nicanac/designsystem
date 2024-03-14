@@ -22,3 +22,10 @@
     border-radius: 8px;
     border: solid 1px transparent;
 }
+
+
+@mixin make-btn-group {
+  display: flex;
+  gap: var(--spacing-l);
+
+}
