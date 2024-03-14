@@ -9,8 +9,13 @@ trigger:
 
 variables:
   nodejsVersion: 18.19.x
-  projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
-  resultFolder: "./"
+  projectFolder1: "./1-infrabel-designsystem"
+  projectFolder2: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
+  projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v17"
+  resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17/dist/infrabel-demo-app/browser"
+  artifactName: "designsystemv3_snippets_website"
+pool:
+
   artifactName: "designsystemv3_snippets_website"
 
 pool:
@@ -25,20 +30,59 @@ steps:
 - task: npmAuthenticate@0
   displayName: 'Authenticating the .npmrc file'
   inputs:
-    workingFile: './$(projectFolder)/.npmrc'
+    workingFile: './$(projectFolder1)/.npmrc'
+
 - task: Npm@1
-  displayName: 'Installing website packages'
+  displayName: 'Installing project 1 packages'
   inputs:
     command: 'install'
-    workingDir: '$(projectFolder)'
+    workingDir: '$(projectFolder1)'
     verbose: true    
 
 - task: Npm@1
-  displayName: "Build the website"
+  displayName: "Build the project 1"
+  inputs:
+    command: "custom"
+    customCommand: run buildForWebsite
+    workingDir: $(projectFolder1)
+
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder2)/.npmrc'
+
+- task: Npm@1
+  displayName: 'Installing project 2 packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder2)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the project 2"
+  inputs:
+    command: "custom"
+    customCommand: run buildForWebsite
+    workingDir: $(projectFolder2)
+
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder3)/.npmrc'
+
+- task: Npm@1
+  displayName: 'Installing project 2 packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder2)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the project 3"
   inputs:
     command: "custom"
     customCommand: run buildWebsite
-    workingDir: $(projectFolder)
+    workingDir: $(projectFolder2)
 
 - task: PublishPipelineArtifact@1
   displayName: 'Publish artifacts'
