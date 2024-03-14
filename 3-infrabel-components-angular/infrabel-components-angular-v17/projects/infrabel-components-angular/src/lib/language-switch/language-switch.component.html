@@ -11,26 +11,21 @@
   <ng-template
     pTemplate="selectedItem"
     let-selected
-    ><span [attr.data-acronym]="selected.label">
-      @if(context === 'header'){
-        {{ selected.value }}
-      } @else {
-        {{ selected.label }}
-      }
-    </span></ng-template
   >
+    @if(context === 'header'){
+    {{ selected.value }}
+    } @else {
+    {{ selected.label }}
+    }
+  </ng-template>
   <ng-template
     pTemplate="item"
     let-option
   >
-  @if(option !== selectedLang){
-    <span [attr.data-acronym]="option.label">
-      @if(context === 'header'){
-        {{ option.value }}
-      } @else {
-        {{ option.label }}
-      }
-    </span>
-    }
+    @if(option !== selectedLang){ @if(context === 'header'){
+    {{ option.value }}
+    } @else {
+    {{ option.label }}
+    } }
   </ng-template>
 </p-dropdown>

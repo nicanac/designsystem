@@ -10,7 +10,7 @@ import {
   Renderer2,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
 import { InfUtils } from './../inf-utils';
@@ -89,6 +89,7 @@ export class LanguageSwitchComponent implements OnInit {
     this.initTranslateService();
     this.changeLang();
   }
+
   changeLang() {
     this.translate.use(this.selectedLang);
     this.translate.setDefaultLang(this.selectedLang);
@@ -105,6 +106,13 @@ export class LanguageSwitchComponent implements OnInit {
       .pipe(this.destroy$())
       .subscribe((translation) => {
         this.primengConfig.setTranslation(translation);
+      });
+    this.translate.onLangChange
+      .pipe(this.destroy$())
+      .subscribe(({ lang }: LangChangeEvent) => {
+        if (this._selectedLang !== lang) {
+          this._selectedLang = lang;
+        }
       });
   }
 
