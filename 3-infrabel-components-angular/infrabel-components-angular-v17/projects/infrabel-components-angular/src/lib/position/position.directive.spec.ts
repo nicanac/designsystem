@@ -7,18 +7,18 @@ import {
 } from '@angular/platform-browser/animations';
 import { Dropdown, DropdownModule } from 'primeng/dropdown';
 import { OverlayModule } from 'primeng/overlay';
-import { PositionDropdownDirective } from './position-dropdown.directive';
+import { PositionDirective } from './position.directive';
 
 @Component({
   template: `
     <p-dropdown
       #dd
-      infPositionDropdown
+      infPosition
       [options]="[1, 2, 3, 4]"
     ></p-dropdown>
   `,
   standalone: true,
-  imports: [DropdownModule, PositionDropdownDirective],
+  imports: [DropdownModule, PositionDirective],
 
   providers: [provideAnimations()],
 })
@@ -35,7 +35,7 @@ describe('PaginatorDirective', () => {
       imports: [
         NoopAnimationsModule,
         OverlayModule,
-        PositionDropdownDirective,
+        PositionDirective,
         TestComponent,
       ],
       providers: [Dropdown],

@@ -4,7 +4,7 @@
   <div class="section-box">
     <p-dropdown
       #host1
-      [infPositionDropdown]="host1"
+      [infPosition]="host1"
       [options]="cities"
       [(ngModel)]="selectedCity1"
       placeholder="Select a City"
@@ -14,7 +14,7 @@
   <div class="section-box">
     <p-dropdown
       #host2
-      [infPositionDropdown]="host2"
+      [infPosition]="host2"
       [options]="cities"
       [(ngModel)]="cities[1]"
       [disabled]="true"
@@ -26,7 +26,7 @@
   <div class="section-box --large">
     <p-dropdown
       #host3
-      [infPositionDropdown]="host3"
+      [infPosition]="host3"
       [options]="countries"
       [(ngModel)]="selectedCountry"
       optionLabel="name"
@@ -60,7 +60,7 @@
   <div class="section-box --large">
     <p-dropdown
       #host4
-      [infPositionDropdown]="host4"
+      [infPosition]="host4"
       [options]="countries"
       [(ngModel)]="selectedCountry1"
       optionLabel="name"
@@ -99,7 +99,7 @@
   <div class="section-box">
     <p-multiSelect
       #host5
-      [infPositionDropdown]="host5"
+      [infPosition]="host5"
       [options]="countriesDisabledItem"
       [(ngModel)]="selectedItemMulti"
       placeholder="Select a City"
@@ -120,7 +120,7 @@
   <div class="section-box">
     <p-multiSelect
       #host6
-      [infPositionDropdown]="host6"
+      [infPosition]="host6"
       [options]="countries"
       [(ngModel)]="selectedItemMulti1"
       placeholder="Select a City"

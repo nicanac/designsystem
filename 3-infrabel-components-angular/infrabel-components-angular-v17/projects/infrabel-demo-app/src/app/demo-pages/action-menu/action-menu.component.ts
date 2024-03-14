@@ -3,7 +3,10 @@ import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
-import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  LabelTextDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
@@ -13,6 +16,7 @@ import { LabelTextDirective } from '../../../../../infrabel-components-angular/s
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
+    PositionDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
@@ -67,3 +71,4 @@ export class ActionMenuComponent {
     ];
   }
 }
+
