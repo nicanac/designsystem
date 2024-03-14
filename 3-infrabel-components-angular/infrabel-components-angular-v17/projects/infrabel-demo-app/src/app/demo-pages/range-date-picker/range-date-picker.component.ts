@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, forwardRef } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
-import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { RangeCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { Calendar, CalendarModule } from 'primeng/calendar';
 
 @Component({
   selector: 'demo-range-date-picker',
@@ -11,36 +12,70 @@ import { RangeCalendarComponent } from '../../../../../infrabel-components-angul
     FormsModule,
     ReactiveFormsModule,
     CommonModule,
+    CalendarModule,
     DemoPageTitleComponent,
     RangeCalendarComponent],
   providers: [
-    JsonPipe
+    JsonPipe,
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => Calendar),
+      multi: true,
+    }
   ],
   templateUrl: './range-date-picker.component.html',
   styleUrl: './range-date-picker.component.scss'
 })
 export class RangeDatePickerComponent implements OnInit {
+  @ViewChild('testRangeForm') TestRangeForm: NgForm;
+
   minDate = new Date(2024, 2, 1);
   maxDate = new Date(2025, 2, 1);
 
-  datesRangeForm: FormGroup;
+  datesRangeFormGroup1: FormGroup;
+  datesRangeFormGroup2: FormGroup;
 
   selectedDatesRange1: Date[];
   selectedDatesRange2: Date[];
+  selectedDatesRange3: Date[];
+  selectedDatesRange4: Date[];
 
   constructor(private formBuilder: FormBuilder) {
     this.selectedDatesRange1 = [ new Date(), this.tomorrow() ];
     this.selectedDatesRange2 = [ this.yesterday(), new Date() ];
   }
 
-  get datesFormControl(): FormControl {
-    return this.datesRangeForm.get('dates') as FormControl;
+  get datesFormControl1(): FormControl {
+    return this.datesRangeFormGroup1.get('dates') as FormControl;
+  }
+
+  get datesFormControl2(): FormControl {
+    return this.datesRangeFormGroup2.get('dates') as FormControl;
   }
 
   ngOnInit(): void {
-    this.datesRangeForm = this.formBuilder.group({
+    this.datesRangeFormGroup1 = this.formBuilder.group({
+      dates: [[ this.yesterday(), this.tomorrow() ]]
+    });
+    this.datesRangeFormGroup2 = this.formBuilder.group({
       dates: [[ this.yesterday(), this.tomorrow() ], Validators.required]
     });
+  }
+
+  onSubmit(f: NgForm) {
+    if (f.valid) {
+      console.log('form valid:', this.selectedDatesRange3);
+    } else {
+      console.log('form invalid');
+    }
+  }
+
+  onSubmitReactive() {
+    if (this.datesRangeFormGroup2.valid) {
+      console.log('reactive form valid:', this.datesFormControl2.value);
+    } else {
+      console.log('reactive form invalid');
+    }
   }
 
   private tomorrow(): Date {

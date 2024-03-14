@@ -5,7 +5,6 @@
     <h5>Template Driven Forms</h5>
     <inf-range-calendar
       [(ngModel)]="selectedDatesRange1"
-      [required]="true"
       [minDate]="minDate"
       [maxDate]="maxDate"
       [numberOfMonths]="2">
@@ -20,17 +19,39 @@
   </div>
   <div class="section-box">
     <h5>Reactive Forms</h5>
-    <form [formGroup]="datesRangeForm">
+    <form [formGroup]="datesRangeFormGroup1">
       <inf-range-calendar
-        [formControl]="datesFormControl">
+        [formControl]="datesFormControl1">
       </inf-range-calendar>
     </form>
+  </div>
+  <div class="section-box">
+    <h5>Template Driven Forms Required</h5>
+    <form #testRangeForm="ngForm" (ngSubmit)="onSubmit(testRangeForm)" novalidate>
+      <inf-range-calendar
+        [(ngModel)]="selectedDatesRange3"
+        name="selectedDatesRange3"
+        [required]="true">
+      </inf-range-calendar>
+      <button type="submit">Submit</button>
+    </form>
     <div>
-      <p>Form Values: {{ datesFormControl.value | json }}</p>
-      <p>Form Valid: {{ datesFormControl.valid }}</p>
+      <p>{{ selectedDatesRange3 }}</p>
+      <p>Form Values: {{ testRangeForm.value | json }}</p>
+      <p>Form Valid: {{ testRangeForm.valid }}</p>
     </div>
-    <!--<div [hidden]="datesFormControl.valid || datesFormControl.pristine">
-      Dates are required
-    </div>-->
+  </div>
+  <div class="section-box">
+    <h5>Reactive Forms Required</h5>
+    <form [formGroup]="datesRangeFormGroup2" (ngSubmit)="onSubmitReactive()" novalidate>
+      <inf-range-calendar
+        [formControl]="datesFormControl2">
+      </inf-range-calendar>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <p>Form Values: {{ datesFormControl2.value | json }}</p>
+      <p>Form Valid: {{ datesFormControl2.valid }}</p>
+    </div>
   </div>
 </section>
