@@ -14,9 +14,6 @@ variables:
   projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17/dist/infrabel-demo-app/browser"
   artifactName: "designsystemv3_snippets_website"
-pool:
-
-  artifactName: "designsystemv3_snippets_website"
 
 pool:
   vmImage: "windows-latest"
