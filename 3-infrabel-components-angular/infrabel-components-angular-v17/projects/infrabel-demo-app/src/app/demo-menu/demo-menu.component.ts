@@ -5,7 +5,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
-import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/public-api';
 import {
   visualsMediaRoutes,
   actionRoutes,
@@ -26,7 +25,6 @@ import { InfUtils } from '../../../../infrabel-components-angular/src/public-api
     MenuModule,
     SharedModule,
     ButtonModule,
-    AppnameLogoComponent,
     TranslateModule,
   ],
   templateUrl: './demo-menu.component.html',
@@ -85,9 +83,9 @@ export class DemoMenuComponent implements OnInit {
   }
 
   toggleMenu() {
-    if (!this.el.nativeElement.classList.value.includes('--full-height'))
-      this.renderer.addClass(this.el.nativeElement, '--full-height');
-    else this.renderer.removeClass(this.el.nativeElement, '--full-height');
+    if (!this.el.nativeElement.classList.value.includes('--is-hidden'))
+      this.renderer.addClass(this.el.nativeElement, '--is-hidden');
+    else this.renderer.removeClass(this.el.nativeElement, '--is-hidden');
   }
 
   private mapRoutes(routes: Routes) {

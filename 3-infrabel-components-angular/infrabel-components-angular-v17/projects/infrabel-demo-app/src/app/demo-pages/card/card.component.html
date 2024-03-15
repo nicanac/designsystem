@@ -5,71 +5,92 @@
     <p-card
       header="Title section"
       subheader="Secondary text"
-      [style]="{ width: '360px' }"
     >
       <ng-template pTemplate="header">
         @if(isNew) {
         <p-chip
           label="New"
-          [style]="{ position: 'absolute' }"
+          class="--unthemed"
         ></p-chip>
         }
         <img
           alt="Card"
+          class="p-card-img"
           src="../../../assets/images/infrabel-worker.jpg"
         />
       </ng-template>
-      <div>{{ date | date : 'dd-MM-YYYY' }}</div>
-      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit.</p>
-      @for(tag of tags; track tag) { @if(tag.url) {
-      <a
-        [attr.href]="tag.url"
-        target="_blank"
-      >
-        <ng-container
-          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
-        ></ng-container>
-      </a>
-      } @else if(tag.routerLink) {
-      <a
-        [routerLink]="tag.routerLink"
-        routerLinkActive="--active"
-        [routerLinkActiveOptions]="{ exact: true }"
-      >
-        <ng-container
-          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
-        ></ng-container>
-      </a>
-      } @else {
-      <p-button (click)="clickBtn()">
-        <ng-container
-          *ngTemplateOutlet="tagContent; context: { $implicit: tag }"
-        ></ng-container
-      ></p-button>
-      } }
+
+      <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+
+      <div class="p-tag-list">
+        @for(tag of tags; track tag) {
+          <p-tag [value]="tag.label">
+          </p-tag>
+        }
+      </div>
 
       <ng-template pTemplate="footer">
         <p-button
-          label="Button 1"
+          label="Action 2"
+          [outlined]="true"
           (click)="clickBtn()"
-          styleClass="p-button-secondary"
         ></p-button>
         <p-button
-          label="Button 2"
+          label="Action 1"
           (click)="clickBtn()"
         ></p-button>
       </ng-template>
     </p-card>
   </div>
+
+  <h3 class="section-title --subtitle">Card List</h3>
+  <div class="section-box --extended">
+    <div class="p-card-list">
+      @for(i of [1,2,3,4,5,6,7]; track i) {
+      <p-card
+        header="{{'Lorem ipsum dolor sit'}}"
+        subheader="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}}"
+      >
+        <ng-template pTemplate="header">
+          @if(isNew) {
+            <p-chip
+              label="New"
+              class="--unthemed"
+            ></p-chip>
+          }
+          <img
+            alt="Card"
+            class="p-card-img"
+            src="../../../assets/images/infrabel-worker.jpg"
+          />
+        </ng-template>
+
+        <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+
+        <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis.' }}</p>
+        <div class="p-tag-list">
+          @for(tag of tags; track tag) {
+            <p-tag [value]="tag.label">
+            </p-tag>
+          }
+        </div>
+
+        <ng-template pTemplate="footer">
+          <p-button
+            label="Action 2"
+            [outlined]="true"
+            (click)="clickBtn()"
+          ></p-button>
+          <p-button
+            label="Action 1"
+            (click)="clickBtn()"
+          ></p-button>
+      </ng-template>
+    </p-card>
+      }
+    </div>
+  </div>
 </section>
-<ng-template
-  #tagContent
-  let-tag
-  ><p-tag>
-    @if(tag.icon) {
-    <i [class]="tag.icon"></i>
-    }
-    <span class="tag-label">{{ tag.label }}</span>
-  </p-tag></ng-template
->
 

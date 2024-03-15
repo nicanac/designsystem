@@ -9,9 +9,11 @@ import {
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
+  DividerComponent,
   DropdownComponent,
   EmptyPageComponent,
   IconButtonComponent,
+  IconsComponent,
   InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
@@ -20,12 +22,14 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
+  SheetDialogComponent,
   TablePaginatorComponent,
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
   SearchBarComponent
 } from './demo-pages';
+import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -33,14 +37,7 @@ export enum StatusClass {
   TO_VALIDATE,
   VALIDATED,
 }
-// export enum StatusClass {
-//   TO_DEVELOP = '--subdued',
-//   STARTED = '', // When you start developping
-//   SUBMITTED = '', // When it looks perfect
-//   VALIDATED = '--success', // When UI Figma Team validate
 
-//   REJECTED = '--error', // When UI Figma Team reject
-// }
 export const visualsMediaRoutes: Routes = [
   {
     path: 'appname-logo',
@@ -56,9 +53,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'icons',
-    component: EmptyPageComponent,
+    component: IconsComponent,
     title: 'Icons',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'illustrative-icons',
@@ -234,9 +231,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'footer-navigation',
-    component: EmptyPageComponent,
+    component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'stepper',
@@ -302,7 +299,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'card',
     component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordion',
@@ -350,6 +347,12 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
+    path: 'sheet-dialog',
+    component: SheetDialogComponent,
+    title: 'Sheet dialog',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
     path: 'toaster',
     component: EmptyPageComponent,
     title: 'Toaster',
@@ -359,6 +362,12 @@ export const overlaysRoutes: Routes = [
 
 export const indicatorsRoutes: Routes = [
   {
+    path: 'avatar',
+    component: EmptyPageComponent,
+    title: 'Avatar',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'badge',
     component: EmptyPageComponent,
     title: 'Badge',
@@ -366,9 +375,15 @@ export const indicatorsRoutes: Routes = [
   },
 
   {
+    path: 'status-chip',
+    component: EmptyPageComponent,
+    title: 'Status/Chip',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
     path: 'tag',
     component: TagPageComponent,
-    title: 'Tag/Chip',
+    title: 'Tag',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -381,7 +396,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'loader',
@@ -395,6 +410,12 @@ export const indicatorsRoutes: Routes = [
     title: 'Scrollbar',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
+  {
+    path: 'divider',
+    component: DividerComponent,
+    title: 'Divider',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  }
 ];
 
 export const routes: Routes = [
@@ -409,4 +430,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-

@@ -1,0 +1,82 @@
+p-card {
+    max-width: 450px;
+    width: 100%;
+}
+
+.p-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    border: solid 1px var(--theme-borders);
+    width: 100%;
+    background-color: var(--theme-bg-page-lvl-100);
+
+    img {
+        display: block;
+        aspect-ratio: 456/256;
+        object-fit: cover;
+    }
+
+    .p-chip {
+        position: absolute;
+        top: var(--spacing-s);
+        left: var(--spacing-s);
+    }
+
+    .p-card-title {
+        margin-bottom: var(--spacing-xs);
+        @include line-clamp(2);
+    }
+
+    .p-card-subtitle {
+        @include text-large;
+    }
+
+    .p-card-body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        @include text-small;
+    }
+
+    .p-card-content {
+        margin: 0;
+        margin-top: var(--spacing-s);
+        padding: 0;
+        flex-grow: 1;
+
+        p {
+            margin: 0;
+            @include line-clamp(3);
+        }
+    }
+
+    .p-card-date {
+        position: absolute;
+        top: var(--spacing-s);
+        right: var(--spacing-xl);
+        @include text-xs;
+        color: var(--theme-text-subdued);
+    }
+
+    .p-card-footer {
+        @include make-btn-group;
+        justify-content: flex-end;
+    }
+
+    .p-tag-list {
+        margin-top: var(--spacing-l);
+    }
+}
+
+.p-card-list {
+    @include make-card-list;
+
+    .p-card {
+        width: 100%;
+        height: 100%;
+    }
+}
