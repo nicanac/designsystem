@@ -10,24 +10,34 @@ export class TagSet implements Iterable<Tag> {
     }
   }
 
-  add(tag: Tag): void {
+  /**
+   * @returns true, if the tag was added to the set, else false.
+  */
+  add(tag: Tag): boolean {
     if (!this.has(tag.label)) {
       this.tags.push(tag);
+      return true;
     }
+    return false;
   }
 
   has(label: string): boolean {
     return this.findIndex(label) >= 0;
   }
 
-  delete(label: string) {
+  /**
+   * @returns true, if the tag was removed from the set, else false.
+  */
+  remove(label: string): boolean {
     const index: number = this.findIndex(label);
     if (index > -1) {
       const existingTag = this.tags[index];
       if (!existingTag.disabled) {
         this.tags.splice(index, 1);
+        return true;
       }
     }
+    return false;
   }
 
   values(): Tag[] {

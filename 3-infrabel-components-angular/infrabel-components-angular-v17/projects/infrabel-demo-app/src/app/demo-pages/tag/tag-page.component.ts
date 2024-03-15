@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TagModule } from 'primeng/tag';
@@ -23,13 +23,19 @@ import { InputTextModule } from 'primeng/inputtext';
     CheckboxModule,
     FormsModule,
     ButtonModule,
-    InputTextModule
+    InputTextModule,
+    ReactiveFormsModule
   ],
 })
 export class TagPageComponent {
   @ViewChild(TagSetEditComponent) tagSetComponent: TagSetEditComponent;
 
   disabledCheckBoxChecked = true;
+  
+  fruitInputValue = '';
+  tagSetForm = new FormGroup({
+    fruitInput: new FormControl<string>(this.fruitInputValue)
+  });
 
   fruits: Tag[] = [
     { label: 'Apple', icon: null, disabled: false },
@@ -69,12 +75,19 @@ export class TagPageComponent {
     },
   ];
 
-  addFruit(fruit: string ) {
-    if (!!fruit) {
-      this.tagSetComponent.addTag({
-        label: fruit,
+  onAddFruit() {
+    this.addFruit();
+  }
+
+  private addFruit() {
+    if (!!this.fruitInputValue) {
+      const added = this.tagSetComponent.addTag({
+        label: this.fruitInputValue,
         icon: 'far fa-icons',
       });
+      if(added) {
+          this.fruitInputValue = '';
+      }
     }
   }
 }

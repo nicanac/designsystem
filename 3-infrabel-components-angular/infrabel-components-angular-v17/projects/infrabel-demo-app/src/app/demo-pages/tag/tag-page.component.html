@@ -5,12 +5,13 @@
 
   <h4>Tag Set Edit</h4>
   <div class="section-box --large --transparent">
-    <form class="form-inline-wrapper">
+    <form [formGroup]="tagSetForm" (ngSubmit)="onAddFruit()" class="form-inline-wrapper">
       <input
-        #fruitInput
+        [formControl]="tagSetForm.controls.fruitInput"
         type="text"
         pInputText
         placeholder="Fruit"
+        [(ngModel)]="fruitInputValue"
       />
       <!-- <input
         #iconInput
@@ -25,10 +26,7 @@
       ></p-checkbox> -->
       <p-button
         label="Add"
-        type="input"
-        (click)="
-          addFruit(fruitInput.value)
-        "
+        type="ngSubmit"
       >
       </p-button>
     </form>
