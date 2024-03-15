@@ -1,7 +1,0 @@
-:root {
-    --grid-gap : var(--spacing-l);
-
-    @include media('min', 1400) {
-        --grid-gap : var(--spacing-xl);
-    }
-}
