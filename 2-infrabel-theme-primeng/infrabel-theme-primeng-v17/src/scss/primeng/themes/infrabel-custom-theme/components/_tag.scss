@@ -48,7 +48,8 @@ p-tag {
         }
     }
 
-    p-tag:focus-visible & {
+    p-tag:focus-visible &,
+    p-tag:focus-within & {
         outline: dashed var(--theme-focus-outline) 1.5px;
         outline-offset: 0.2rem;
         color: var(--theme-tag-hover-text);
