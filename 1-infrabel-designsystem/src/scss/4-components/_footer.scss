@@ -12,7 +12,8 @@
         padding-bottom: var(--spacing-m);
     }
 
-    a {
+    a { 
+        position: relative;
         color: currentColor;
         text-decoration: none;
     }
@@ -71,6 +72,41 @@
             flex-shrink: 0;
         }
         
+        a {
+            position: relative;
+            border-radius: var(--radius-xs);
+            
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: calc(100% + 2px);
+                    left: 0;
+                    right: 0;
+                    display: block;
+                    height: 1px;
+                    background-color: currentColor;
+                    opacity: 0;
+                }
+
+                &:hover {
+                    &::before {
+                        opacity: 1;
+                    }
+                }
+                &:active {
+                    &::before {
+                        opacity: 1;
+                        height: 2px;
+
+                    }
+                }
+
+                &:focus-visible {
+                    outline: dashed var(--color-white) 1.5px;
+                    outline-offset: 0.2rem;
+                    border-color: transparent; 
+                }
+        }
     }
     
     .footer-information {
