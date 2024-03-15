@@ -3,3 +3,19 @@
       @include title($hx);
     }
   }
+
+  .text-xs {
+    @include text-xs;
+  }
+
+  .text-s {
+    @include text-small;
+  }
+
+  .text-m {
+    @include text-default;
+  }
+
+  .text-l {
+    @include text-large;
+  }

@@ -6,7 +6,11 @@
       icon="far fa-icons"
       label="With close icon"
     ></p-button>
-    <p-dialog [(visible)]="withoutIconVisible">
+    <p-dialog 
+      [(visible)]="withoutIconVisible" 
+      [draggable]="false" 
+      [resizable]="false"
+    >
       <ng-template pTemplate="header">
         <span>Title comes here</span>
       </ng-template>
@@ -38,6 +42,8 @@
     ></p-button>
     <p-dialog
       [(visible)]="withIconVisible"
+      [draggable]="false" 
+      [resizable]="false"
       closeIcon="false"
     >
       <ng-template pTemplate="header">
@@ -72,6 +78,8 @@
     ></p-button>
     <p-dialog
       [(visible)]="warningVisible"
+      [draggable]="false" 
+      [resizable]="false"
       infPopupDialogSeverity="warning"
       closeIcon="false"
     >
@@ -107,6 +115,8 @@
     ></p-button>
     <p-dialog
       [(visible)]="errorVisible"
+      [draggable]="false" 
+      [resizable]="false"
       infPopupDialogSeverity="error"
       closeIcon="false"
     >
@@ -140,7 +150,11 @@
       icon="far fa-icons"
       label="No action"
     ></p-button>
-    <p-dialog [(visible)]="withoutActionVisible">
+    <p-dialog 
+      [(visible)]="withoutActionVisible"
+      [draggable]="false" 
+      [resizable]="false"
+    >
       <ng-template pTemplate="header">
         <span>Title comes here</span>
       </ng-template>
