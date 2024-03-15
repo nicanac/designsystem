@@ -172,6 +172,11 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
+    path: 'search-bar',
+    component: SearchBarComponent,
+    title: 'Search Bar',
+  },
+  {
     path: 'input-search',
     component: EmptyPageComponent,
     title: 'Search',
@@ -188,11 +193,6 @@ export const formRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.TO_DEVELOP },
-  },
-  {
-    path: 'search-bar',
-    component: SearchBarComponent,
-    title: 'Search Bar',
   }
 ];
 

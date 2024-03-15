@@ -15,15 +15,28 @@ export class SearchBarComponent {
   dataToFilter = ['Argentina', 'Belgium', 'China', 'Djibouti',
     'Ethiopia', 'France', 'Gibraltar', 'Honduras', 'Isle of Man',
     'Jordan', 'Korea', 'Lebanon', 'Morocco', 'Namibia', 'Oman',
-    'Portugal', 'Qatar', 'Reunion', 'Spain', 'Thailand', 'Uruguay',
+    'Portugal', 'Qatar', 'Reunion', 'Spain', 'Switzerland', 'Serbia', 'Slovenia', 'Thailand', 'Uruguay',
      'Vanuatu', 'Wallis and Futuna', 'Yemen', 'Zimbabwe'];
 
-  textOutput = '';
-  selectedItem: string;
+  textOutput1 = '';
+  textOutput2 = '';
+  textOutput3 = '';
+  textOutput4 = '';
+  selectedItem1: string;
+  selectedItem2: string;
+  selectedItem3: string;
+  selectedItem4: string;
   suggestions: string[];
 
   select(item: any) {
-    this.textOutput = item;
+    if(item === this.selectedItem1)
+      this.textOutput1 = item;
+    if(item === this.selectedItem2)
+      this.textOutput2 = item;
+    if(item === this.selectedItem3)
+      this.textOutput3 = item;
+    if(item === this.selectedItem4)
+      this.textOutput4 = item;
   }
 
   click(event: any) {
