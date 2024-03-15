@@ -37,6 +37,10 @@ export class TagPageComponent {
     fruitInput: new FormControl<string>(this.fruitInputValue)
   });
 
+  singleDemo: Tag[] = [
+    { label: 'Technician', icon: null, disabled: false },
+  ];
+  
   fruits: Tag[] = [
     { label: 'Apple', icon: null, disabled: false },
     { label: 'Banana', icon: null, disabled: true },
