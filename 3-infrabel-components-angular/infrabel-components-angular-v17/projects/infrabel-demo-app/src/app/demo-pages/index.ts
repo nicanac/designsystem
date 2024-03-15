@@ -26,3 +26,4 @@ export * from './theme-switch/theme-switch.component';
 export * from './time-picker/time-picker.component';
 export * from './search-bar/search-bar.component';
 export * from './icons/icons.component';
+export * from './avatar/avatar.component';

@@ -27,7 +27,8 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarComponent
+  SearchBarComponent,
+  AvatarComponent
 } from './demo-pages';
 import { FooterComponent } from './demo-pages/footer/footer.component';
 
@@ -363,7 +364,7 @@ export const overlaysRoutes: Routes = [
 export const indicatorsRoutes: Routes = [
   {
     path: 'avatar',
-    component: EmptyPageComponent,
+    component: AvatarComponent,
     title: 'Avatar',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
