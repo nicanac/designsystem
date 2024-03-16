@@ -11,13 +11,6 @@
     </inf-range-calendar>
   </div>
   <div class="section-box">
-    <h5>Disabled</h5>
-    <inf-range-calendar
-      [(ngModel)]="selectedDatesRange2"
-      [disabled]="true">
-    </inf-range-calendar>
-  </div>
-  <div class="section-box">
     <h5>Reactive Forms</h5>
     <form [formGroup]="datesRangeFormGroup1">
       <inf-range-calendar
@@ -26,6 +19,19 @@
     </form>
   </div>
   <div class="section-box">
+    <h5>Disabled</h5>
+    <inf-range-calendar
+      [(ngModel)]="selectedDatesRange2"
+      [disabled]="true">
+    </inf-range-calendar>
+  </div>
+  <div class="section-box">
+    <h5>With Place Holder</h5>
+    <inf-range-calendar
+      placeholder="Please enter a dates range">
+    </inf-range-calendar>
+  </div>
+  <div class="section-box --large">
     <h5>Template Driven Forms Required</h5>
     <form #testRangeForm="ngForm" (ngSubmit)="onSubmit(testRangeForm)" novalidate>
       <inf-range-calendar
@@ -36,12 +42,11 @@
       <button type="submit">Submit</button>
     </form>
     <div>
-      <p>{{ selectedDatesRange3 }}</p>
       <p>Form Values: {{ testRangeForm.value | json }}</p>
       <p>Form Valid: {{ testRangeForm.valid }}</p>
     </div>
   </div>
-  <div class="section-box">
+  <div class="section-box --large">
     <h5>Reactive Forms Required</h5>
     <form [formGroup]="datesRangeFormGroup2" (ngSubmit)="onSubmitReactive()" novalidate>
       <inf-range-calendar

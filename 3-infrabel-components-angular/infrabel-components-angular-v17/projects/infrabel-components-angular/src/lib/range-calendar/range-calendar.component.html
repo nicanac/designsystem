@@ -1,16 +1,20 @@
-<!--<span class="p-input-icon-right" [ngClass]="{ 'is-invalid-ranges-dates': !isValid }">-->
-<span class="p-input-icon-right">
+<span class="p-input-icon-right" [ngClass]="{ 'ng-dirty ng-invalid': valid === false }">
   <i class="fa fa-calendar" (click)="showDialog()"></i>
   <input type="text" pInputText
+    #refinputfield
     [readOnly]="true"
     [disabled]="disabled"
     [value]="datesRange | formatDatesRange"
-    (click)="showDialog()" />
+    [placeholder]="placeholder || ''"
+    (click)="showDialog()"
+    (blur)="onInputBlur($event)"
+    (focus)="onInputFocus($event)"/>
 </span>
 <p-dialog
   [(visible)]="visible"
   [showHeader]="false"
-  [modal]="true">
+  [modal]="true"
+  (onHide)="onHide($event)">
   <ng-template pTemplate>
     <p-calendar
       #refrangecalendar
@@ -20,7 +24,6 @@
       selectionMode="range"
       [disabled]="disabled"
       [inline]="true"
-      [inputId]="inputId"
       [minDate]="minDate"
       [maxDate]="maxDate"
       [name]="name"
@@ -28,7 +31,7 @@
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
-      [yearRange]="yearRange"
+      [appendTo]="appendTo"
       [required]="required"
       infCalendar>
     </p-calendar>

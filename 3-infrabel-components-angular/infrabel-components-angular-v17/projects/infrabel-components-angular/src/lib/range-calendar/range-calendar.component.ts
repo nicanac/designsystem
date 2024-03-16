@@ -1,7 +1,7 @@
 /* eslint-disable no-use-before-define */
-import { AfterViewInit, Component, Injector, Input, OnInit, ViewChild, forwardRef } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild, forwardRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
-import { AbstractControl, FormControl, FormsModule, NgControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DialogModule } from 'primeng/dialog';
@@ -33,33 +33,40 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   templateUrl: './range-calendar.component.html',
   styleUrl: './range-calendar.component.scss'
 })
-export class RangeCalendarComponent implements OnInit, AfterViewInit, ControlValueAccessor {
+export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
+  @ViewChild('refinputfield') inputfield: ElementRef;
   @ViewChild('refrangecalendar') calendar!: Calendar;
-  @Input() inputId: string | undefined;
-  @Input() inputStyleClass: string | undefined;
+
   @Input() name: string | undefined;
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths = 1;
   @Input() disabledDates: Date[];
   @Input() disabledDays: number[];
-  @Input() yearRange: string;
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
+  @Input() placeholder: string | undefined;
+  @Input() appendTo: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
   @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
+  @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
+  @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
+  @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
 
-  public control: AbstractControl;
+  focus: boolean | null;
 
   visible = false;
 
   datesRange: Date[] | undefined;
 
-  constructor(private injector: Injector) {}
+  constructor() {}
 
-  get isValid(): boolean {
+  get valid(): boolean {
     if (!!this.formControl) {
       return this.formControl.valid;
+    }
+    if (this.required) {
+      return (this.datesRange?.length === 2) && !!this.datesRange[1];
     }
     return true;
   }
@@ -87,11 +94,20 @@ export class RangeCalendarComponent implements OnInit, AfterViewInit, ControlVal
 
   onValueChange(value: Date[]) {
     this.datesRange = [...value];
-    this.onChange(this.datesRange);
-    this.onTouched(this.datesRange);
-    if (!!this.formControl) {
-      this.formControl.setValue(this.datesRange);
-    }
+  }
+
+  onHide(event: Event) {
+    this.onClose.emit(event);
+  }
+
+  onInputBlur(event: Event) {
+    this.focus = false;
+    this.onBlur.emit(event);
+  }
+
+  onInputFocus(event: Event) {
+    this.focus = true;
+    this.onFocus.emit(event);
   }
 
   ngOnInit() {
@@ -100,26 +116,22 @@ export class RangeCalendarComponent implements OnInit, AfterViewInit, ControlVal
     }
   }
 
-  ngAfterViewInit() {
-    const ngControl = this.injector.get(NgControl, null);
-    if (ngControl) {
-      setTimeout(() => {
-        this.control = Object.assign(new FormControl(), ngControl.control) as FormControl;
-      });
-    }
-  }
-
   cancel() {
     this.datesRange = null;
-    this.onChange(this.datesRange);
-    this.onTouched(this.datesRange);
     if (!!this.formControl) {
       this.formControl.setValue(this.datesRange);
     }
+    this.onChange(this.datesRange);
+    this.onTouched(this.datesRange);
     this.visible = false;
   }
 
   done() {
+    if (!!this.formControl) {
+      this.formControl.setValue(this.datesRange);
+    }
+    this.onChange(this.datesRange);
+    this.onTouched(this.datesRange);
     this.visible = false;
   }
 

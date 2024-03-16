@@ -199,8 +199,7 @@ export const formRoutes: Routes = [
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS }
   }
 ];
 
