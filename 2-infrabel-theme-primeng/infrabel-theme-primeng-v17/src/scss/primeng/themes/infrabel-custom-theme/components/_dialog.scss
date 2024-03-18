@@ -82,6 +82,7 @@
       justify-content: center;
       width: 2.4rem;
       height: 2.4rem;
+      transform: translateX(.5rem);
 
       &, &:hover, &:focus, &:focus-visible {
         background-color: transparent;
