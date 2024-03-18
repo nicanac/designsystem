@@ -364,7 +364,7 @@ export const indicatorsRoutes: Routes = [
     path: 'badge',
     component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 
   {
