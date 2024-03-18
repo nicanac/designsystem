@@ -24,17 +24,22 @@ export class TagSetEditComponent implements OnInit {
     }
   }
 
-  addTag(tag: Tag) {
-    this.tagSet.add(tag);
+  /**
+   * @returns true, if the tag was added to the set, else false.
+   */
+  addTag(tag: Tag): boolean {
+    return this.tagSet.add(tag);
   }
 
   onRemoveTag(tag: Tag) {
     this.removeTag(tag);
   }
 
+  /**
+   * @returns true, if the tag was removed from the set, else false.
+  */
   removeTag(tag: Tag) {
-    this.tagSet.delete(tag.label);
+    this.tagSet.remove(tag.label);
   }
-
 }
 
