@@ -1,23 +1,30 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
-import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  DismissAutoCloseDirective,
+  LabelTextDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
+    FormsModule,
     TieredMenuModule,
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
+    DismissAutoCloseDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
 })
 export class ActionMenuComponent {
+  inputSwitchChecked: false;
   items: MenuItem[];
 
   constructor() {

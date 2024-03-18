@@ -2,13 +2,12 @@
  * Public API Surface of infrabel-library
  */
 
-export * from './lib/inf-utils';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/calendar/calendar.directive';
+export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
+export * from './lib/inf-utils';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
-export * from './lib/label-text/label-text.directive';
-export * from './lib/calendar/calendar.directive';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/format-dates-range.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
