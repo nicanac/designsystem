@@ -1,3 +1,8 @@
+inf-tag-set-choice,
+inf-tag-set-edit {
+    max-width: 100%;
+}
+
 p-tag {
     display: inline-block;
 
@@ -34,8 +39,10 @@ p-tag {
         background-color: var(--theme-tag-active-surface);
         border-color: transparent;
 
-        &:hover {
-            background-color: var(--theme-tag-active-hover-surface);
+        @include no-touch-device {
+            &:hover {
+                background-color: var(--theme-tag-active-hover-surface);
+            }
         }
     }
 
@@ -65,6 +72,10 @@ p-tag {
 }
 
 .p-tag-set {
+    @include touch-device {
+        width: 100%;
+    }
+
     .p-tag {
         cursor: pointer;
         user-select: none;
@@ -77,5 +88,16 @@ p-tag {
 
 .p-tag-list {
     display: flex;
-    gap: var(--spacing-m)
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+
+    @include touch-device {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scroll-snap-align: start;
+        @include hide-scrollbar;
+    }
 }
