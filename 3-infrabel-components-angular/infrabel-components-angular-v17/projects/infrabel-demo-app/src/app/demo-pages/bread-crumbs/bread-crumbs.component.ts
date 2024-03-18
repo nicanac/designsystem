@@ -2,11 +2,15 @@ import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
 import { MenuItem, SharedModule } from 'primeng/api';
+import { BreadCrumbC2Component, BreadCrumbsDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  BreadCrumbsCComponent
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-bread-crumbs',
   standalone: true,
-  imports: [BreadcrumbModule, SharedModule , DemoPageTitleComponent],
+  imports: [BreadcrumbModule, SharedModule, DemoPageTitleComponent, BreadCrumbsDirective, BreadCrumbsCComponent, BreadCrumbC2Component],
   templateUrl: './bread-crumbs.component.html',
   styleUrl: './bread-crumbs.component.scss'
 })
