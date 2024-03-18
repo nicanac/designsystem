@@ -17,18 +17,5 @@ export class BadgeComponent {
 
   amount = (this.notifications < 99) ? this.notifications.toString() : '99+';
   biggerAmount = (this.moreNotifications < 99) ? this.moreNotifications.toString() : '99+';
-
-  index = 0;
-  hide = false;
-  
-  makeChange(){
-
-    if(this.index === 2)
-    {
-      this.notifications = this.notifications>1 ? this.notifications-1 : 0;
-      this.amount = (this.notifications < 99) ? this.notifications.toString() : '99+';
-      this.hide = this.notifications===0 ? true : false;
-    }
-    
+   
   }
-}
