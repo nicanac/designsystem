@@ -28,9 +28,11 @@
   <div class="section-box">
     <h5>With Place Holder</h5>
     <inf-range-calendar
+      inputStyleClass="test"
       placeholder="Please enter a dates range">
     </inf-range-calendar>
   </div>
+
   <div class="section-box --large">
     <h5>Template Driven Forms Required</h5>
     <form #testRangeForm="ngForm" (ngSubmit)="onSubmit(testRangeForm)" novalidate>
@@ -44,6 +46,7 @@
     <div>
       <p>Form Values: {{ testRangeForm.value | json }}</p>
       <p>Form Valid: {{ testRangeForm.valid }}</p>
+      <p>{{ submitResultForm }}</p>
     </div>
   </div>
   <div class="section-box --large">
@@ -57,6 +60,7 @@
     <div>
       <p>Form Values: {{ datesFormControl2.value | json }}</p>
       <p>Form Valid: {{ datesFormControl2.valid }}</p>
+      <p>{{ submitResultReactiveForm }}</p>
     </div>
   </div>
 </section>

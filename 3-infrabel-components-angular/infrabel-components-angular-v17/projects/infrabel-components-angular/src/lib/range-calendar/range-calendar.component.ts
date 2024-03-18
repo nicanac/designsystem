@@ -46,6 +46,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
   @Input() placeholder: string | undefined;
+  @Input() inputStyleClass: string | undefined;
   @Input() appendTo: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
   @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
@@ -69,6 +70,16 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
       return (this.datesRange?.length === 2) && !!this.datesRange[1];
     }
     return true;
+  }
+
+  determineSpanInputStyleClass(): string {
+    if (!!this.inputStyleClass) {
+      return this.inputStyleClass;
+    }
+    if (!this.valid) {
+      return 'ng-dirty ng-invalid';
+    }
+    return '';
   }
 
   onChange: (dates: Date[] | undefined) => void = () => {};

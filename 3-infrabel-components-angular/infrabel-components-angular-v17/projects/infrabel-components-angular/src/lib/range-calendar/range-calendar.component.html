@@ -1,4 +1,4 @@
-<span class="p-input-icon-right" [ngClass]="{ 'ng-dirty ng-invalid': valid === false }">
+<span class="p-input-icon-right" [ngClass]="determineSpanInputStyleClass()">
   <i class="fa fa-calendar" (click)="showDialog()"></i>
   <input type="text" pInputText
     #refinputfield

@@ -40,6 +40,9 @@ export class RangeDatePickerComponent implements OnInit {
   selectedDatesRange3: Date[];
   selectedDatesRange4: Date[];
 
+  submitResultForm = '';
+  submitResultReactiveForm = '';
+
   constructor(private formBuilder: FormBuilder) {
     this.selectedDatesRange1 = [ new Date(), this.tomorrow() ];
     this.selectedDatesRange2 = [ this.yesterday(), new Date() ];
@@ -64,17 +67,17 @@ export class RangeDatePickerComponent implements OnInit {
 
   onSubmit(f: NgForm) {
     if (f.valid) {
-      console.log('form valid:', this.selectedDatesRange3);
+      this.submitResultForm = `submit form valid: ${this.selectedDatesRange3}`;
     } else {
-      console.log('form invalid');
+      this.submitResultForm = 'submit form invalid';
     }
   }
 
   onSubmitReactive() {
     if (this.datesRangeFormGroup2.valid) {
-      console.log('reactive form valid:', this.datesFormControl2.value);
+      this.submitResultReactiveForm = `submit reactive form valid: ${this.datesFormControl2.value}`;
     } else {
-      console.log('reactive form invalid');
+      this.submitResultReactiveForm = 'submit reactive form invalid';
     }
   }
 
