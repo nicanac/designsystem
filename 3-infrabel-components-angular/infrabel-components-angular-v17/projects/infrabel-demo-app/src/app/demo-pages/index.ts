@@ -25,3 +25,4 @@ export * from './text-area/text-area.component';
 export * from './theme-switch/theme-switch.component';
 export * from './time-picker/time-picker.component';
 export * from './icons/icons.component';
+export * from './badge/badge.component';

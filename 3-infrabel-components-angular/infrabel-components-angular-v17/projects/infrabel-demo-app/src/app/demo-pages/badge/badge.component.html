@@ -1,0 +1,54 @@
+<section class="section">
+    <h2 class="section-title">Indicators</h2>
+    <!-- Badge -->
+    <demo-page-title subtitle></demo-page-title>
+
+    <div class="section-box">
+        <p-badge [value]="amount"></p-badge>
+    </div>
+
+    <div class="section-box">
+        <i class="fa-regular fa-bell" pBadge [value]="amount"></i>
+    </div>
+
+    <div class="section-box">
+        <i class="fa-regular fa-bell" pBadge [value]="smallerAmount"></i>
+    </div>
+
+    <div class="section-box --large" > 
+        
+        <p-tabView [(activeIndex)]="index" (onChange)="makeChange()">
+
+            <p-tabPanel header="Header I" >
+                <ng-template pTemplate="header">
+                    <span>Header I</span>
+                </ng-template>
+                <p>
+                    This is Tab 1
+                </p>
+            </p-tabPanel>
+
+            <p-tabPanel header="Header II">
+                <ng-template pTemplate="header">
+                    <span>Header II</span>
+                </ng-template>
+                <p>
+                    This is tab 2
+                </p>
+            </p-tabPanel>
+
+
+            <p-tabPanel header="Header III">
+                <ng-template pTemplate="header">
+                    <span>Tab III</span>
+                    <div [hidden]="hide">
+                        <p-badge [value]="amount"></p-badge>
+                    </div>
+                </ng-template>
+                <p>
+                    This is Tab 3
+                </p>
+            </p-tabPanel>
+            
+        </p-tabView>
+    </div>

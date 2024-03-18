@@ -27,6 +27,7 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TimePickerComponent,
+  BadgeComponent,
 } from './demo-pages';
 import { FooterComponent } from './demo-pages/footer/footer.component';
 
@@ -361,7 +362,7 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'badge',
-    component: EmptyPageComponent,
+    component: BadgeComponent,
     title: 'Badge',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
