@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { BadgeModule } from 'primeng/badge';
-import { TabViewModule } from 'primeng/tabview';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-badge',
   standalone: true,
-  imports: [BadgeModule,DemoPageTitleComponent, TabViewModule],
+  imports: [BadgeModule,DemoPageTitleComponent],
   templateUrl: './badge.component.html',
   styleUrl: './badge.component.scss'
 })
