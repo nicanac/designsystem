@@ -384,7 +384,7 @@ export const indicatorsRoutes: Routes = [
     path: 'tag',
     component: TagPageComponent,
     title: 'Tag',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'skeleton-loading',
