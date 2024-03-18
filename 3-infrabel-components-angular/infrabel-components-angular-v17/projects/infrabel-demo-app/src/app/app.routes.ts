@@ -329,15 +329,21 @@ export const contentBlocksRoutes: Routes = [
 
 export const overlaysRoutes: Routes = [
   {
-    path: 'notification',
+    path: 'tooltip',
     component: EmptyPageComponent,
-    title: 'Notification',
+    title: 'Tooltip',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
-    path: 'basket',
+    path: 'notification-dropdown',
     component: EmptyPageComponent,
-    title: 'Basket',
+    title: 'Notification dropdown',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
+    path: 'basket-dropdown',
+    component: EmptyPageComponent,
+    title: 'Basket Dropdown',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
