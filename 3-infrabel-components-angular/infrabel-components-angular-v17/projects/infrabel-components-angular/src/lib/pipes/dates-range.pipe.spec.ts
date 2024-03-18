@@ -1,21 +1,25 @@
 import { DatePipe } from '@angular/common';
-import { FormatDatesRangePipe } from './format-dates-range.pipe';
+import { DatesRangePipe } from './dates-range.pipe';
 
-describe('FormatDatesRangePipe', () => {
+describe('DatesRangePipe', () => {
   let datePipe: DatePipe;
-  let pipe: FormatDatesRangePipe;
+  let pipe: DatesRangePipe;
 
   beforeEach(() => {
     datePipe = new DatePipe('en-US');
-    pipe = new FormatDatesRangePipe(datePipe);
+    pipe = new DatesRangePipe(datePipe);
   });
 
   it('should return empty if range of dates null', () => {
     expect(pipe.transform(null)).toEqual('');
   });
 
-  it('should return empty if range of dates array length < 2', () => {
+  it('should return empty if only one date', () => {
     expect([new Date(2024, 2, 18)]).toEqual('');
+  });
+
+  it('should return empty if first date null', () => {
+    expect([null, new Date(2024, 2, 18)]).toEqual('');
   });
 
   it('should return empty if second date null', () => {

@@ -9,7 +9,7 @@ export * from './lib/inf-utils';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
 export * from './lib/paginator/paginator.directive';
-export * from './lib/pipes/format-dates-range.pipe';
+export * from './lib/pipes/dates-range.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position-dropdown/position-dropdown.directive';
 export * from './lib/range-calendar/range-calendar.component';

@@ -4,7 +4,7 @@
     #refinputfield
     [readOnly]="true"
     [disabled]="disabled"
-    [value]="datesRange | formatDatesRange"
+    [value]="selectedDatesRange | datesRange"
     [placeholder]="placeholder || ''"
     (click)="showDialog()"
     (blur)="onInputBlur($event)"
@@ -18,7 +18,7 @@
   <ng-template pTemplate>
     <p-calendar
       #refrangecalendar
-      [ngModel]="datesRange"
+      [ngModel]="selectedDatesRange"
       (ngModelChange)="onValueChange($event)"
       [readonlyInput]="true"
       selectionMode="range"

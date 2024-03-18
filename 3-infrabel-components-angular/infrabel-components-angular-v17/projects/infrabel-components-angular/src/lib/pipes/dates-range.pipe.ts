@@ -2,17 +2,17 @@ import { DatePipe } from '@angular/common';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'formatDatesRange',
+  name: 'datesRange',
   standalone: true,
 })
 
-export class FormatDatesRangePipe implements PipeTransform {
+export class DatesRangePipe implements PipeTransform {
   dateFormat = 'dd-MM-yyyy';
 
   constructor(private datePipe: DatePipe) {}
 
   transform(datesRange: Date[] | null): string {
-    if (!datesRange || (datesRange.length < 2) || !datesRange[1]) {
+    if (!datesRange || !datesRange[0] || !datesRange[1]) {
       return '';
     }
     const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);

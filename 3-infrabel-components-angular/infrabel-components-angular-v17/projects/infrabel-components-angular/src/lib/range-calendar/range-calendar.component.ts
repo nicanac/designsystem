@@ -7,7 +7,7 @@ import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DialogModule } from 'primeng/dialog';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
-import { FormatDatesRangePipe } from '../pipes/format-dates-range.pipe';
+import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
@@ -22,11 +22,11 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     ReactiveFormsModule,
     InputTextModule,
     CalendarDirective,
-    FormatDatesRangePipe
+    DatesRangePipe
   ],
   providers: [
     DatePipe,
-    FormatDatesRangePipe,
+    DatesRangePipe,
     { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RangeCalendarComponent),
       multi: true }
   ],
@@ -58,7 +58,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
 
   visible = false;
 
-  datesRange: Date[] | undefined;
+  selectedDatesRange: Date[] | undefined;
 
   constructor() {}
 
@@ -67,7 +67,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
       return this.formControl.valid;
     }
     if (this.required) {
-      return (this.datesRange?.length === 2) && !!this.datesRange[1];
+      return (this.selectedDatesRange?.length === 2) && !!this.selectedDatesRange[1];
     }
     return true;
   }
@@ -87,7 +87,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
 
   writeValue(value: Date[] | undefined): void {
     if (!!value) {
-      this.datesRange = [...value];
+      this.selectedDatesRange = [...value];
     }
   }
 
@@ -104,7 +104,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   onValueChange(value: Date[]) {
-    this.datesRange = [...value];
+    this.selectedDatesRange = [...value];
   }
 
   onHide(event: Event) {
@@ -123,26 +123,26 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
 
   ngOnInit() {
     if (!!this.formControl) {
-      this.datesRange = [...this.formControl.value];
+      this.selectedDatesRange = [...this.formControl.value];
     }
   }
 
   cancel() {
-    this.datesRange = null;
+    this.selectedDatesRange = null;
     if (!!this.formControl) {
-      this.formControl.setValue(this.datesRange);
+      this.formControl.setValue(this.selectedDatesRange);
     }
-    this.onChange(this.datesRange);
-    this.onTouched(this.datesRange);
+    this.onChange(this.selectedDatesRange);
+    this.onTouched(this.selectedDatesRange);
     this.visible = false;
   }
 
   done() {
     if (!!this.formControl) {
-      this.formControl.setValue(this.datesRange);
+      this.formControl.setValue(this.selectedDatesRange);
     }
-    this.onChange(this.datesRange);
-    this.onTouched(this.datesRange);
+    this.onChange(this.selectedDatesRange);
+    this.onTouched(this.selectedDatesRange);
     this.visible = false;
   }
 
