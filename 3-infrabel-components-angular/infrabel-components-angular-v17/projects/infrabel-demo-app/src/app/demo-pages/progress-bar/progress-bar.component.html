@@ -4,22 +4,57 @@
     <!-- Input Text -->
     <demo-page-title subtitle></demo-page-title>
     
-
-    <div class="section-box --large">
+    <h3 class="section-title --subtitle">Types of Progress Bar</h3>
+    <div class="section-box">
         <div class="contents">
-            <h5>Progress Bar</h5>
+            <h5>Static</h5>
             <p-progressBar [value]="50"></p-progressBar>
             <p>Loading in progress</p>
         </div>
     </div>
 
-    <div class="section-box --large">
+    <div class="section-box">
         <div class="contents">
-            <h5>Dynamic Progress Bar</h5>
+            <h5>No value + No label</h5>
+            <p-progressBar [showValue]="false" [value]="50"></p-progressBar>
+        </div>
+    </div>
+
+
+    <div class="section-box">
+        <div class="contents">
+            <h5>Dynamic</h5>
             <p-progressBar mode="indeterminate" [value]="50"></p-progressBar>
             <p>Loading in progress</p>
         </div>
     </div>
+
+    <h3 class="section-title --subtitle">Progress Bar from 0% to 100%</h3>
+
+    <div class="section-box">
+        <div class="contents">
+            <h5>With value</h5>
+            <p-progressBar [value]="number"></p-progressBar>
+        </div>
+        <p>Loading in progress</p>
+    </div>
+
+    <div class="section-box">
+        <div class="contents">
+            <h5>Without value</h5>
+            <p-progressBar [showValue]="false" [value]="number"></p-progressBar>
+        </div>
+        <p>Loading in progress</p>
+    </div>
+
+    <div class="section-box">
+        <div class="contents">
+            <h5>With no value + no label</h5>
+            <p-progressBar [showValue]="false" [value]="number"></p-progressBar>
+        </div>
+    </div>
+
+
 
 
 </section>
