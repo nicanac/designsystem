@@ -233,7 +233,7 @@ export const navigationRoutes: Routes = [
     path: 'footer-navigation',
     component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'stepper',
