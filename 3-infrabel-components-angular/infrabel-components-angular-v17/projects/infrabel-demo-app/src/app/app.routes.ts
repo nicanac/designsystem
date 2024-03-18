@@ -11,6 +11,7 @@ import {
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
+  FooterComponent,
   EmptyPageComponent,
   IconButtonComponent,
   IconsComponent,
@@ -23,13 +24,13 @@ import {
   ProgressBarDemoComponent,
   RadioButtonComponent,
   SheetDialogComponent,
-  TablePaginatorComponent,
   TagPageComponent,
+  TablePaginatorComponent,
+  TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
   SearchBarComponent
 } from './demo-pages';
-import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -243,9 +244,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'tabs',
-    component: EmptyPageComponent,
+    component: TabsComponent,
     title: 'Tabs',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -379,7 +380,6 @@ export const indicatorsRoutes: Routes = [
     title: 'Badge',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-
   {
     path: 'status-chip',
     component: EmptyPageComponent,
