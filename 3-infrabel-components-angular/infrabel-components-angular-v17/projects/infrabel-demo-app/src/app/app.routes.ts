@@ -23,6 +23,7 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
+  RangeDatePickerComponent,
   SheetDialogComponent,
   TagPageComponent,
   TablePaginatorComponent,
@@ -194,6 +195,12 @@ export const formRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
+    path: 'range-date-picker',
+    component: RangeDatePickerComponent,
+    title: 'Range Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS }
   }
 ];
 
