@@ -15,15 +15,15 @@ describe('DatesRangePipe', () => {
   });
 
   it('should return empty if only one date', () => {
-    expect([new Date(2024, 2, 18)]).toEqual('');
+    expect(pipe.transform([new Date(2024, 2, 18)])).toEqual('');
   });
 
   it('should return empty if first date null', () => {
-    expect([null, new Date(2024, 2, 18)]).toEqual('');
+    expect(pipe.transform([null, new Date(2024, 2, 18)])).toEqual('');
   });
 
   it('should return empty if second date null', () => {
-    expect([new Date(2024, 2, 18), null]).toEqual('');
+    expect(pipe.transform([new Date(2024, 2, 18), null])).toEqual('');
   });
 
   it('should transform input correctly if range of two dates not null', () => {
