@@ -8,3 +8,12 @@ label  {
     @include text-small;
 }
 
+fieldset {
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    
+    legend {
+        padding: 0;
+    }
+}
