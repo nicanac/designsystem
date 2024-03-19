@@ -501,7 +501,7 @@ $inputSwitchSliderOnHoverBg: var(--theme-primary-hover);
 
 /// Background color of an inputswitch handle when selected
 /// @group form
-$inputSwitchHandleOnBg: var(--color-white);
+$inputSwitchHandleOnBg: var(--theme-bg-page-lvl-100);
 
 /// Height for the progress bar of a fileupload
 /// @group input
