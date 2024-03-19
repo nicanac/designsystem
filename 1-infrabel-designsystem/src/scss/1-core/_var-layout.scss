@@ -1,3 +1,21 @@
 :root {
     --header-height : 6.5rem;
+    --main-grid-maxwidth : 1400px;
+    --main-grid-gap : var(--spacing-l);
+    --main-grid-margin: var(--spacing-l); //16px
+
+
+    @include media('min', 'tablet') {
+        --main-grid-margin: var(--spacing-section-s); //40px
+    }
+
+    @include media('min', 'desktop') {
+        --main-grid-margin: var(--spacing-xl); //20px
+    }
+
+    @include media('min', 'maxlayout') {
+        --main-grid-margin: 60px;
+        --main-grid-gap : var(--spacing-xl);
+    }
+
 }

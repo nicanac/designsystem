@@ -17,7 +17,7 @@ interface FooterLink {
 })
 
 export class FooterComponent {
-  legals: FooterLink[] = [{ label: 'Legal Notice', link: "legal" }, { label: 'Privacy', link: "privacy" }, { label: 'Legal Notice', link: "Cookies" }, { label: 'Help', link: "help" }];
+  legals: FooterLink[] = [{ label: 'Accessibility', link: "accessibility" },{ label: 'Legal Notice', link: "legal" }, { label: 'Privacy', link: "privacy" }, { label: 'Cookies', link: "Cookies" }, { label: 'Help', link: "help" }];
   generals: FooterLink[] = [{ label: '© Infrabel 2023' }, { label: 'Service catalog', link: "service-catalog" }, { label: '20230525.1' }]
   constructor() {
   }

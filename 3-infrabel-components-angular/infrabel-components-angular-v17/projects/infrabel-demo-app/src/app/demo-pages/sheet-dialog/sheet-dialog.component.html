@@ -1,5 +1,6 @@
 <section class="section">
-  <h2 class="section-title">Sheets</h2>
+  <h2 class="section-title">Overlays</h2>
+  <h3 class="section-title --subtitle">Sheets</h3>
   <!-- Radio Button -->
   <div class="section-box --large">
     <p-sidebar
@@ -7,12 +8,11 @@
       position="right"
     >
       <ng-template pTemplate="header">
-        <span class="far fa-icons"></span>
+        <span class="far fa-icons mr-s"></span>
         <h2>Filters</h2>
       </ng-template>
       <ng-template pTemplate="content">
         <p-fieldset legend="Optional Label">
-          <p-divider></p-divider>
           <label for="text1">Label</label>
           <input
             [(ngModel)]="textInput1"
@@ -43,7 +43,6 @@
           />
         </p-fieldset>
         <p-fieldset legend="Optional Label">
-          <p-divider></p-divider>
           <label>Filter</label>
           <div class="p-checkbox-list">
             <p-checkbox
