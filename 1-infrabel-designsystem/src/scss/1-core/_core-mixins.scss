@@ -81,13 +81,13 @@
 
 // Media Queries - Touch Screens
 // ----------------------------------------------------------------
-@mixin touch {
+@mixin touch-device {
   @media (hover: none) {
     @content;
   }
 }
 
-@mixin no-touch {
+@mixin no-touch-device {
   @media (hover: hover) {
     @content;
   }

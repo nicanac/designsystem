@@ -12,6 +12,7 @@ import {
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
+  FooterComponent,
   EmptyPageComponent,
   IconButtonComponent,
   IconsComponent,
@@ -24,13 +25,13 @@ import {
   ProgressBarDemoComponent,
   RadioButtonComponent,
   SheetDialogComponent,
-  TablePaginatorComponent,
   TagPageComponent,
+  TablePaginatorComponent,
+  TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
   SearchBarComponent
 } from './demo-pages';
-import { FooterComponent } from './demo-pages/footer/footer.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -244,9 +245,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'tabs',
-    component: EmptyPageComponent,
+    component: TabsComponent,
     title: 'Tabs',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -330,22 +331,28 @@ export const contentBlocksRoutes: Routes = [
 
 export const overlaysRoutes: Routes = [
   {
-    path: 'notification',
+    path: 'tooltip',
     component: EmptyPageComponent,
-    title: 'Notification',
+    title: 'Tooltip',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
-    path: 'basket',
+    path: 'notification-dropdown',
     component: EmptyPageComponent,
-    title: 'Basket',
+    title: 'Notification dropdown',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
+  {
+    path: 'basket-dropdown',
+    component: EmptyPageComponent,
+    title: 'Basket Dropdown',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
     path: 'popup-dialog',
     component: PopupDialogComponent,
     title: 'Popup dialog',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'sheet-dialog',
@@ -374,7 +381,6 @@ export const indicatorsRoutes: Routes = [
     title: 'Badge',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
-
   {
     path: 'status-chip',
     component: EmptyPageComponent,
@@ -385,7 +391,7 @@ export const indicatorsRoutes: Routes = [
     path: 'tag',
     component: TagPageComponent,
     title: 'Tag',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'skeleton-loading',
