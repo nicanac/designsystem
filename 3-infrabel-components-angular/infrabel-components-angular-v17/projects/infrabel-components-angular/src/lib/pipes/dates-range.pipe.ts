@@ -12,7 +12,7 @@ export class DatesRangePipe implements PipeTransform {
   constructor(private datePipe: DatePipe) {}
 
   transform(datesRange: Date[] | null): string {
-    if (!datesRange || !datesRange[0] || !datesRange[1]) {
+    if (!datesRange?.[0] || !datesRange?.[1]) {
       return '';
     }
     const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);
