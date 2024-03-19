@@ -1,14 +1,19 @@
 import { Component, ViewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule
+} from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
+import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
 import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-choice';
 import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'inf-tag-page',
@@ -23,13 +28,21 @@ import { InputTextModule } from 'primeng/inputtext';
     CheckboxModule,
     FormsModule,
     ButtonModule,
-    InputTextModule
+    InputTextModule,
+    ReactiveFormsModule,
   ],
 })
 export class TagPageComponent {
-  @ViewChild(TagSetEditComponent) tagSetComponent: TagSetEditComponent;
+  @ViewChild('tagSetFruits') tagSetFruits: TagSetEditComponent;
 
   disabledCheckBoxChecked = true;
+
+  fruitInputValue = '';
+  tagSetForm = new FormGroup({
+    fruitInput: new FormControl<string>(this.fruitInputValue),
+  });
+
+  singleDemo: Tag[] = [{ label: 'Technician', icon: null, disabled: false }];
 
   fruits: Tag[] = [
     { label: 'Apple', icon: null, disabled: false },
@@ -69,12 +82,19 @@ export class TagPageComponent {
     },
   ];
 
-  addFruit(fruit: string ) {
-    if (!!fruit) {
-      this.tagSetComponent.addTag({
-        label: fruit,
+  onAddFruit() {
+    this.addFruit();
+  }
+
+  private addFruit() {
+    if (!!this.fruitInputValue) {
+      const added = this.tagSetFruits.addTag({
+        label: this.fruitInputValue,
         icon: 'far fa-icons',
       });
+      if (added) {
+        this.fruitInputValue = '';
+      }
     }
   }
 }

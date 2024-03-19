@@ -78,7 +78,7 @@ describe('delete', () => {
       testData[i].thenTags,
     )}`, () => {
       const tagSet = new TagSet(testData[i].givenTags);
-      tagSet.delete(testData[i].whenDeleteByLabel);
+      tagSet.remove(testData[i].whenDeleteByLabel);
       containsExactlyInAnyOrderElementsOf(
         tagSet.values(),
         testData[i].thenTags,
