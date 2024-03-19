@@ -19,13 +19,16 @@ export class TimePickerDirective implements AfterViewInit {
     private renderer: Renderer2,
     private translate: TranslateService,
   ) {
+    // Create hour unit element
     this.hourUnit = this.renderer.createElement('span');
     this.renderer.addClass(this.hourUnit, 'time-picker-unit');
 
+    // Create minute unit element
     this.minuteUnit = this.renderer.createElement('span');
     this.minuteUnit.innerText = 'm';
     this.renderer.addClass(this.minuteUnit, 'time-picker-unit');
     
+    // Create second unit element
     this.secondUnit = this.renderer.createElement('span');
     this.secondUnit.innerText = 's';
     this.renderer.addClass(this.secondUnit, 'time-picker-unit');
@@ -47,7 +50,6 @@ export class TimePickerDirective implements AfterViewInit {
     );
 
     // Insert minute span
-    
     this.renderer.insertBefore(
       this.cal.el.nativeElement.querySelector('.p-minute-picker'),
       this.minuteUnit,
