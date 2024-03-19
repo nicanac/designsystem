@@ -3,7 +3,13 @@ import { Calendar } from 'primeng/calendar';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-
+import { MultiSelect } from 'primeng/multiselect';
+export enum overlayCls {
+  TOP = 'inf-position--top',
+  RIGHT = 'inf-position--right',
+  BOTTOM = 'inf-position--bottom',
+  LEFT = 'inf-position--left',
+}
 @Directive({
   selector: '[infPosition]',
   standalone: true,
@@ -29,6 +35,10 @@ export class PositionDirective {
     this._host = val;
     this.el = this._host.el.nativeElement;
     this.triggerEvent = this.host.onShow;
+
+    if (this.host instanceof MultiSelect) {
+      this.triggerEvent = this.host.onPanelShow;
+    }
 
     if (this.host instanceof TieredMenu) {
       setTimeout(() => {
@@ -81,34 +91,38 @@ export class PositionDirective {
   }
 
   private getPositionRelativeToTrigger() {
-    let cls = '';
     const refData = this.triggerEl.getBoundingClientRect();
     const overlayData = this.overlay.getBoundingClientRect();
-    cls =
-      overlayData.right >= refData.left
-        ? 'inf-position--right'
-        : 'inf-position--left';
-    this.renderer.addClass(this.overlay, cls);
-    cls =
-      overlayData.top >= refData.bottom
-        ? 'inf-position--bottom'
-        : 'inf-position--top';
-    this.renderer.addClass(this.overlay, cls);
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(overlayData.top < refData.bottom),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(overlayData.left < refData.left),
+    );
   }
 
   private getPositionDefault() {
-    let cls = '';
-    cls =
-      parseInt((<HTMLElement>this.overlay).style.top.replace('px', '')) < 0
-        ? 'inf-position--top'
-        : 'inf-position--bottom';
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(
+        parseInt((<HTMLElement>this.overlay).style.top.replace('px', '')) < 0,
+      ),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(
+        parseInt((<HTMLElement>this.overlay).style.left.replace('px', '')) < 0,
+      ),
+    );
+  }
 
-    this.renderer.addClass(this.overlay, cls);
-    cls =
-      parseInt((<HTMLElement>this.overlay).style.left.replace('px', '')) < 0
-        ? 'inf-position--left'
-        : 'inf-position--right';
+  private getVerticalClass(isAbove = false) {
+    return isAbove ? overlayCls.TOP : overlayCls.BOTTOM;
+  }
 
-    this.renderer.addClass(this.overlay, cls);
+  private getHorizontalClass(isLeft = false) {
+    return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
   }
 }
