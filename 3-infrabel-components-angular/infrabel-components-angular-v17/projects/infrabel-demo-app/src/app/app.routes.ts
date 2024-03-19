@@ -403,13 +403,13 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: EmptyPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'loader',

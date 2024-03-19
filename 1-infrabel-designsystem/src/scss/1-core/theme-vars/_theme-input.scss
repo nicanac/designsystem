@@ -26,6 +26,10 @@ $theme-colors: map-extend(
         'light': var(--color-grey-500),
         'dark': var(--color-grey-300),
     ),
+    'slider-surface': (
+        'light': var(--color-grey-200),
+        'dark': var(--color-grey-700),
+    ),
   ),
   $theme-colors
 );
