@@ -5,10 +5,10 @@ import { tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
 export enum overlayCls {
-  TOP = 'inf-position--top',
-  RIGHT = 'inf-position--right',
-  BOTTOM = 'inf-position--bottom',
-  LEFT = 'inf-position--left',
+  TOP = 'p-overlay--top',
+  RIGHT = 'p-overlay--right',
+  BOTTOM = 'p-overlay--bottom',
+  LEFT = 'p-overlay--left',
 }
 @Directive({
   selector: '[infPosition]',
