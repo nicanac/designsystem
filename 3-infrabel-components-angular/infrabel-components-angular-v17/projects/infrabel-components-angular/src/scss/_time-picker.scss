@@ -5,7 +5,7 @@
     position: relative;
     padding-right: 1.2rem;
 
-    &::after {
+    .time-picker-unit {
       // TODO: to be improved by Gaëtan
       display: block;
       position: absolute;
@@ -16,17 +16,5 @@
       height: 1.4rem;
       line-height: 1;
     }
-  }
-  .p-hour-picker::after {
-    content: var(--hour-unit);
-    display: inline-block;
-  }
-  .p-minute-picker::after {
-    content: "m";
-    display: inline-block;
-  }
-  .p-second-picker::after {
-    content: "s";
-    display: inline-block;
   }
 }
