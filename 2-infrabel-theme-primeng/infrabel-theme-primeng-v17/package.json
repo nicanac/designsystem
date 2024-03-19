@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "buildForDev": "webpack build --config webpack.config.js --mode development --watch",
+    "buildForWebsite": "webpack build --config webpack.config.js --mode production",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish"
   },
@@ -23,12 +24,13 @@
     "@angular/platform-browser-dynamic": "^17.1.0",
     "@angular/router": "^17.1.2",
     "@infrabel/infrabel-designsystem": "^3.0.6",
-    "primeng": "^17.6.0",
+
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
+    "primeng": "^17.6.0",
     "@angular-devkit/build-angular": "^17.1.2",
     "@angular/cli": "^17.1.2",
     "@angular/compiler-cli": "^17.1.2",

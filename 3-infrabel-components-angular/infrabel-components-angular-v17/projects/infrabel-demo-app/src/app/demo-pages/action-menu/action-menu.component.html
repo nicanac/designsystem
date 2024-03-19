@@ -23,6 +23,8 @@
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
+            [infDismissAutoClose]="menu"
+            [(ngModel)]="inputSwitchChecked"
           />
         </div>
         } @else {
@@ -33,13 +35,16 @@
             class="p-menuitem-icon"
           ></span>
           }
-          <span class="p-menuitem-text" [innerHTML]="item.label"></span>
+          <span
+            class="p-menuitem-text"
+            [innerHTML]="item.label"
+          ></span>
         </div>
         }
       </ng-template>
     </p-tieredMenu>
   </div>
-  
+
   <div class="section-box --large">
     <p-tieredMenu [model]="items">
       <ng-template
@@ -62,7 +67,10 @@
             class="p-menuitem-icon"
           ></span>
           }
-          <span class="p-menuitem-text" [innerHTML]="item.label"></span>
+          <span
+            class="p-menuitem-text"
+            [innerHTML]="item.label"
+          ></span>
         </div>
         }
       </ng-template></p-tieredMenu

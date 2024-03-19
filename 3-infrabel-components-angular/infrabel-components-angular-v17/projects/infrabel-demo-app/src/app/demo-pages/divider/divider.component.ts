@@ -3,7 +3,7 @@ import { DividerModule } from 'primeng/divider';
 
 
 @Component({
-  selector: 'demo-dropdown',
+  selector: 'demo-divider',
   standalone: true,
   imports: [DividerModule],
   templateUrl: './divider.component.html',
