@@ -1,16 +1,9 @@
 import { Directive } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
-import { PositionDirective } from '../position/position.directive';
 
 @Directive({
   selector: '[infCalendar]',
   standalone: true,
-  hostDirectives: [
-    {
-      directive: PositionDirective,
-      inputs: ['infPosition'],
-    },
-  ],
 })
 export class CalendarDirective {
   constructor(private calendar: Calendar) {
