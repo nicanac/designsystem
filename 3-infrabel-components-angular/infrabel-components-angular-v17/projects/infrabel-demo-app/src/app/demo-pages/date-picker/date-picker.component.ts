@@ -2,7 +2,7 @@ import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CalendarDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { CalendarDirective, PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-date-picker',
@@ -11,6 +11,7 @@ import { CalendarDirective } from '../../../../../infrabel-components-angular/sr
     CalendarModule,
     DemoPageTitleComponent,
     FormsModule,
+    PositionDirective,
     CalendarDirective],
   templateUrl: './date-picker.component.html',
   styleUrl: './date-picker.component.scss',
