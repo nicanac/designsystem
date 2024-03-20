@@ -1,0 +1,201 @@
+<section class="section">
+    <h2 class="section-title">Form elements</h2>
+
+    <!-- Input Text -->
+    <demo-page-title subtitle></demo-page-title>
+
+    <h3 class="section-title --subtitle">Basic List</h3>
+    <div class="section-box">
+        <p>Normal</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Remove icon</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-city pTemplate="item" pTemplate="inputicon">
+                    <div>{{ city.name }}</div>
+                    <span class="p-input-icon-right">
+                        <i class="fa fa-remove"></i>
+                    </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Icon</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="countries" formControlName="selectedCountry" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-country pTemplate="item" pTemplate="inputicon">
+                    <span>
+                        <i class="fa fa-face-laugh"></i>
+                        <span>{{ country.name }}</span>
+                    </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Avatar</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="countries" formControlName="selectedCountry" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-country pTemplate="item" pTemplate="inputicon">
+                        <span>
+                        <p-avatar label="{{ country.code }}" size="large" shape="circle"></p-avatar>
+                            <span>{{ country.name }}</span>
+                        </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <h3 class="section-title --subtitle">Multiple Clicks List</h3>
+    <div class="section-box">
+        <p>Normal</p>
+        <p-listbox [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" [style]="{'width':'30rem'}" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
+        </p-listbox>
+    </div>
+
+    <div class="section-box">
+        <p>With Remove icon</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-city pTemplate="item" pTemplate="inputicon" let-clickCallBack="clickCallBack">
+                    <div>{{ city.name }}</div>
+                    <span class="p-input-icon-right">
+                        <i class="fa fa-remove"></i>
+                    </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Icon</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="countries" formControlName="selectedCountry" optionLabel="name" [style]="{ width: '30rem' }" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-country pTemplate="item" pTemplate="inputicon">
+                    <span>
+                        <i class="fa fa-face-laugh"></i>
+                        <span>{{ country.name }}</span>
+                    </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Avatar</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="countries" formControlName="selectedCountry" optionLabel="name" [style]="{ width: '30rem' }" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
+                <ng-template let-country pTemplate="item" pTemplate="inputicon">
+                        <span>
+                        <p-avatar label="{{ country.code }}" size="large" shape="circle"></p-avatar>
+                            <span>{{ country.name }}</span>
+                        </span>
+                </ng-template>
+            </p-listbox>
+        </form>
+    </div>
+
+    <h3 class="section-title --subtitle">Filter List</h3>
+    <div class="section-box">
+        <p>Normal Elements Filter List</p>
+        <form [formGroup]="formGroup">
+            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [filter]="true" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+            </p-listbox>
+        </form>
+    </div>
+
+    <div class="section-box">
+        <p>Checkbox Elements Filter List</p>
+        <p-listbox
+            [options]="items"
+            [(ngModel)]="selectedItems"
+            [selectAll]="selectAll"
+            optionLabel="label"
+            [style]="{ width: '30rem' }"
+            [virtualScroll]="true"
+            [filter]="true"
+            [virtualScrollItemSize]="43"
+            [multiple]="true"
+            [checkbox]="true"
+            [showToggleAll]="false"
+            [metaKeySelection]="false"
+            [showToggleAll]="true"
+            (onSelectAllChange)="onSelectAllChange($event)"
+            (onChange)="onChange($event)"
+            [listStyle]="{ 'max-height': '220px' }"
+        >
+        <ng-template let-item pTemplate="item" pTemplate="inputicon">
+            <div>{{ item.label }}</div>
+            <span class="p-input-icon-right">
+                <i class="fa fa-comment-alt-captions"></i>
+            </span>
+        </ng-template>
+    </p-listbox>
+    </div>
+
+    <h3 class="section-title --subtitle">Disabled List</h3>
+    <div class="section-box">
+        <p-listbox [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" [disabled]="true" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+    </p-listbox>
+    </div>
+
+    <div class="section-box">
+        <p-listbox [options]="cities" [(ngModel)]="selectedCity" optionLabel="name" [disabled]="true" class="ng-invalid ng-dirty" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+            <ng-template let-city pTemplate="item" pTemplate="inputicon">
+                <div>{{ city.name }}</div>
+                <span class="p-input-icon-right">
+                    <i class="fa fa-remove"></i>
+                </span>
+            </ng-template>
+        </p-listbox>
+    </div>
+
+    <div class="section-box">
+        <p-listbox [options]="countries" [(ngModel)]="selectedCountry" optionLabel="name" [style]="{ width: '30rem' }" [disabled]="true" [listStyle]="{'max-height': '220px'}">
+            <ng-template let-country pTemplate="item" pTemplate="inputicon">
+                <span>
+                    <p-avatar label="{{ country.code }}" size="large" shape="circle"></p-avatar>
+                    <span>{{ country.name }}</span>
+                </span>
+            </ng-template>
+        </p-listbox>
+    </div>
+
+    <div class="section-box">
+        <p-listbox
+            [options]="items"
+            [(ngModel)]="selectedItems"
+            [selectAll]="selectAll"
+            optionLabel="label"
+            [style]="{ width: '30rem' }"
+            [virtualScroll]="true"
+            [filter]="true"
+            [disabled]="true"
+            [virtualScrollItemSize]="43"
+            [checkbox]="true"
+            class="ng-invalid ng-dirty"
+            [showToggleAll]="true"
+            (onSelectAllChange)="onSelectAllChange($event)"
+            (onChange)="onChange($event)"
+            [listStyle]="{ 'max-height': '220px' }"
+        >
+        <ng-template let-item pTemplate="item" pTemplate="inputicon">
+            <div>{{ item.label }}</div>
+            <span class="p-input-icon-right">
+                <i class="fa fa-comment-alt-captions"></i>
+            </span>
+        </ng-template>
+    </p-listbox>
+    </div>
+
+
+</section>

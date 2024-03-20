@@ -19,6 +19,8 @@ import {
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  ListComponent,
+  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -201,6 +203,12 @@ export const formRoutes: Routes = [
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS }
+  },
+  {
+    path: 'listbox',
+    component: ListboxComponent,
+    title: 'List(box)',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   }
 ];
 
@@ -260,9 +268,9 @@ export const navigationRoutes: Routes = [
 export const listTablesRoutes: Routes = [
   {
     path: 'list',
-    component: EmptyPageComponent,
+    component: ListComponent,
     title: 'List',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'table',
