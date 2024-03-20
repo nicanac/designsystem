@@ -7,6 +7,7 @@ import { DividerModule } from 'primeng/divider';
 import { FieldsetModule } from 'primeng/fieldset';
 import { InputTextModule } from 'primeng/inputtext';
 import { SidebarModule } from 'primeng/sidebar';
+import { ScrollDetectDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-sheet-dialog',
@@ -20,6 +21,7 @@ import { SidebarModule } from 'primeng/sidebar';
     FieldsetModule,
     InputTextModule,
     CheckboxModule,
+    ScrollDetectDirective,
   ],
   templateUrl: './sheet-dialog.component.html',
   styleUrl: './sheet-dialog.component.scss',

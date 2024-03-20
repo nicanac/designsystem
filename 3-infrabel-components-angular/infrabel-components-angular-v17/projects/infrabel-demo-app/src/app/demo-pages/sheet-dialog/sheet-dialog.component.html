@@ -6,6 +6,7 @@
     <p-sidebar
       [(visible)]="sidebarVisible"
       position="right"
+      infScrollDetect=".p-sidebar-content"
     >
       <ng-template pTemplate="header">
         <span class="far fa-icons mr-s"></span>
@@ -13,20 +14,24 @@
       </ng-template>
       <ng-template pTemplate="content">
         <p-fieldset legend="Optional Label">
-          <label for="text1">Label</label>
-          <input
-            [(ngModel)]="textInput1"
-            id="text1"
-            pInputText
-            placeholder="PlaceHolder"
-          />
-          <label for="text2">Label</label>
-          <input
-            [(ngModel)]="textInput2"
-            id="text2"
-            pInputText
-            placeholder="PlaceHolder"
-          />
+          <div>
+            <label for="text1">Label</label>
+            <input
+              [(ngModel)]="textInput1"
+              id="text1"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
+          <div>
+            <label for="text2">Label</label>
+            <input
+              [(ngModel)]="textInput2"
+              id="text2"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
           <label for="text3">Label</label>
           <input
             [(ngModel)]="textInput3"
@@ -52,6 +57,31 @@
             ></p-checkbox>
             <p-checkbox
               [(ngModel)]="checkbox2"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
               [binary]="true"
               label="Item uncheked"
             ></p-checkbox>
