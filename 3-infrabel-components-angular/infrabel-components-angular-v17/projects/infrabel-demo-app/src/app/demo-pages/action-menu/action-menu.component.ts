@@ -7,6 +7,7 @@ import { TieredMenuModule } from 'primeng/tieredmenu';
 import {
   DismissAutoCloseDirective,
   LabelTextDirective,
+  PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -18,6 +19,7 @@ import {
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
+    PositionDirective,
     DismissAutoCloseDirective,
   ],
   templateUrl: './action-menu.component.html',
@@ -74,3 +76,4 @@ export class ActionMenuComponent {
     ];
   }
 }
+
