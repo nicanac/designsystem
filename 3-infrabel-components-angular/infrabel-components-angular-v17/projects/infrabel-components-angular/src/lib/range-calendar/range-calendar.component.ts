@@ -2,13 +2,13 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild, forwardRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
-import { DialogModule } from 'primeng/dialog';
+import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 @Component({
   selector: 'inf-range-calendar',
@@ -17,7 +17,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     ButtonModule,
     CalendarModule,
     CommonModule,
-    DialogModule,
+    OverlayPanelModule,
     FormsModule,
     ReactiveFormsModule,
     InputTextModule,
@@ -34,7 +34,9 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   styleUrl: './range-calendar.component.scss'
 })
 export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
-  @ViewChild('refinputfield') inputfield: ElementRef;
+  @ViewChild('refspanelement') spanElement!: ElementRef;
+  @ViewChild('refinputfield') inputfield!: ElementRef;
+  @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
   @ViewChild('refrangecalendar') calendar!: Calendar;
 
   @Input() name: string | undefined;
@@ -55,8 +57,6 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
 
   focus: boolean | null;
-
-  visible = false;
 
   selectedDatesRange: Date[] | undefined;
 
@@ -134,7 +134,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
     }
     this.onChange(this.selectedDatesRange);
     this.onTouched(this.selectedDatesRange);
-    this.visible = false;
+    this.overlayPanel.hide();
   }
 
   done() {
@@ -143,10 +143,12 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
     }
     this.onChange(this.selectedDatesRange);
     this.onTouched(this.selectedDatesRange);
-    this.visible = false;
+    this.overlayPanel.hide();
   }
 
-  showDialog() {
-    this.visible = !this.disabled;
+  showPanel(event: Event) {
+    if (!this.disabled) {
+      this.overlayPanel.show(event);
+    }
   }
 }
