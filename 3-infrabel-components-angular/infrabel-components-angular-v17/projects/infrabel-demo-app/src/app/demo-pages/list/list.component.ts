@@ -20,6 +20,6 @@ import {AvatarModule} from 'primeng/avatar';
   styleUrl: './list.component.scss',
 })
 export class ListComponent {
-  items = Array.from({ length: 10 }, (_, i) => ({ label: 'Item', value: i }));
+  items = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
 }
 
