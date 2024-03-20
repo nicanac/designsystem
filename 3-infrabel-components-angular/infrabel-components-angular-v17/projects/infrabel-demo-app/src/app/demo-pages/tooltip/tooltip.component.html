@@ -1,0 +1,71 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Radio Button -->
+  <demo-page-title subtitle></demo-page-title>
+  <h3 class="section-title --subtitle">Tooltip - right position</h3>
+  <div class="section-box">
+    <i pTooltip="Plain Tooltip Text" class="fa fa-circle-question"></i>
+  </div>
+  <div class="section-box">
+    <button
+      pTooltip=
+        "<div><b>Title tooltip</b></div>
+        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+        <a href='http://google.com'>link</a>"
+      tooltipEvent="focus"
+      [escape]="false">
+      <i class="fa fa-circle-question"></i>
+    </button>
+  </div>
+
+  <h3 class="section-title --subtitle">Tooltip - top position</h3>
+  <div class="section-box">
+    <i pTooltip="Plain Tooltip Text" tooltipPosition="top" class="fa fa-circle-question"></i>
+  </div>
+  <div class="section-box">
+    <button
+      pTooltip=
+        "<div><b>Title tooltip</b></div>
+        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+        <a href='http://google.com'>link</a>"
+      tooltipPosition="top"
+      tooltipEvent="focus"
+      [escape]="false">
+      <i class="fa fa-circle-question"></i>
+    </button>
+  </div>
+
+  <h3 class="section-title --subtitle">Tooltip - left position</h3>
+  <div class="section-box">
+    <i pTooltip="Plain Tooltip Text" tooltipPosition="left" class="fa fa-circle-question"></i>
+  </div>
+  <div class="section-box">
+    <button
+      pTooltip=
+        "<div><b>Title tooltip</b></div>
+        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+        <a href='http://google.com'>link</a>"
+      tooltipPosition="left"
+      tooltipEvent="focus"
+      [escape]="false">
+      <i class="fa fa-circle-question"></i>
+    </button>
+  </div>
+
+  <h3 class="section-title --subtitle">Tooltip - bottom position</h3>
+  <div class="section-box">
+    <i pTooltip="Plain Tooltip Text" tooltipPosition="bottom" class="fa fa-circle-question"></i>
+  </div>
+  <div class="section-box">
+    <button
+      pTooltip=
+        "<div><b>Title tooltip</b></div>
+        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+        <a href='http://google.com'>link</a>"
+      tooltipPosition="bottom"
+      tooltipEvent="focus"
+      [escape]="false">
+      <i class="fa fa-circle-question"></i>
+    </button>
+  </div>
+</section>
