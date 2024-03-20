@@ -11,7 +11,7 @@ import {
   standalone: true,
 })
 export class ScrollDetectDirective implements AfterViewInit {
-  @Input('infScrollDetect') targetClass: string;
+  @Input({ alias: 'infScrollDetect', required: true }) targetClass: string;
 
   sidebarContent: HTMLElement;
   scrollingClass = '--scrolling';
