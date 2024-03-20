@@ -29,6 +29,11 @@
 
 .p-sidebar-header {
     padding: var(--spacing-xxl) var(--sidebar-padding);
+    border-bottom: solid transparent 1px;
+
+    .p-sidebar:has(.--scrolling) & {
+        border-color: var(--theme-border-divider);
+    }
     
     h2 {
         @include title('h5');
