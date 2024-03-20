@@ -14,7 +14,9 @@
   [(visible)]="visible"
   [showHeader]="false"
   [modal]="true"
-  (onHide)="onHide($event)">
+  [dismissableMask]="true"
+  (onHide)="onHide($event)"
+  styleClass="p-dialog--calendar">
   <ng-template pTemplate>
     <p-calendar
       #refrangecalendar
