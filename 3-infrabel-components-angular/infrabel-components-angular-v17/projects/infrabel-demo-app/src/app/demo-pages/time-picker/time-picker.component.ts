@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-time-picker',
@@ -12,6 +13,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     FormsModule,
     FieldsetModule,
     DemoPageTitleComponent,
+    PositionDirective,
   ],
   templateUrl: './time-picker.component.html',
   styleUrl: './time-picker.component.scss',
