@@ -22,6 +22,7 @@ export * from './progress-bar/progress-bar.component';
 export * from './radio-button/radio-button.component';
 export * from './range-date-picker/range-date-picker.component';
 export * from './sheet-dialog/sheet-dialog.component';
+export * from './table/table.component';
 export * from './table-paginator/table-paginator.component';
 export * from './tabs/tabs.component';
 export * from './tag/tag-page.component';
