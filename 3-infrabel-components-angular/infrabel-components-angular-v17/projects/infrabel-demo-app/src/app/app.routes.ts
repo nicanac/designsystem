@@ -208,7 +208,7 @@ export const formRoutes: Routes = [
     path: 'listbox',
     component: ListboxComponent,
     title: 'List(box)',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   }
 ];
 
