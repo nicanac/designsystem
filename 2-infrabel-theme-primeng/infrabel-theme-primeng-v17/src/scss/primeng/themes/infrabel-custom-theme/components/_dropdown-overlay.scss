@@ -7,6 +7,14 @@
     &:has(.p-autocomplete-items:empty) {
         display: none;
     }
+
+    &--bottom {
+        margin-top: var(--spacing-s);
+    }
+
+    &--top {
+        margin-top: calc(#{var(--spacing-s)} * -1);
+    }
 }
 
 .p-overlay-content {
