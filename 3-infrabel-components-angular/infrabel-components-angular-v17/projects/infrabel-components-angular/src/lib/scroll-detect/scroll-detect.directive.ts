@@ -15,9 +15,8 @@ import { InfUtils } from '../../public-api';
 export class ScrollDetectDirective implements AfterViewInit {
   @Input({ alias: 'infScrollDetect', required: true }) targetClass: string;
 
-  sidebarContent: HTMLElement;
-  scrollingClass = '--scrolling';
-
+  private sidebarContent: HTMLElement;
+  private scrollingClass = '--scrolling';
   private destroy$ = InfUtils.destroy();
 
   constructor(private renderer: Renderer2, private el: ElementRef) {}
