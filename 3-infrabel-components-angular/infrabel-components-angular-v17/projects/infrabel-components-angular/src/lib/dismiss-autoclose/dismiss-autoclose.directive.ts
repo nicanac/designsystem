@@ -21,3 +21,4 @@ export class DismissAutoCloseDirective {
     this._menu.popup = false;
   }
 }
+
