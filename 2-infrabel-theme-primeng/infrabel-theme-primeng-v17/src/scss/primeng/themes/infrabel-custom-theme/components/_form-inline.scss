@@ -1,0 +1,71 @@
+.p-form-inline {
+    position: relative;
+    display: flex;
+    width: 100%;
+
+    & > *:first-child:has(input) {
+        .p-inputtext {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+                border-right-color: transparent;
+        }
+    }
+
+    
+    p-button:last-child {
+        .p-button {
+            height: 100%;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+
+
+    // Autocomplete overlay
+    /////////////////////////////////////////////////
+    
+    p-autocomplete, .p-autocomplete {
+        position: unset;
+    }
+
+    p-overlay {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+    }
+
+    .p-overlay {
+        width: 100%;
+    }
+
+
+    // Large version
+    /////////////////////////////////////////////////
+
+    &.--large {
+        & > *:first-child:has(input) {
+            .p-inputtext {
+                    border-top-left-radius: var(--radius-l);
+                    border-bottom-left-radius: var(--radius-l);
+                    padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+                    padding-right: var(--spacing-l);
+            }
+
+            .p-autocomplete::after {
+                left: var(--spacing-l);
+            }
+        }
+
+        .p-inputtext {
+            height: 5.2rem;
+        }
+
+        .p-button {
+            padding-left: var(--spacing-xxl);
+            padding-right: var(--spacing-xxl);
+        }
+    }
+
+}
