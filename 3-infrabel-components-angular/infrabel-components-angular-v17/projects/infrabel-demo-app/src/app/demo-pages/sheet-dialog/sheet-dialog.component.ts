@@ -1,3 +1,4 @@
+import { SwipeComponent } from '../../../../../infrabel-components-angular/src/lib/swipe/swipe.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +13,7 @@ import { SidebarModule } from 'primeng/sidebar';
   selector: 'demo-sheet-dialog',
   standalone: true,
   imports: [
+    SwipeComponent,
     FormsModule,
     CommonModule,
     SidebarModule,
@@ -34,3 +36,4 @@ export class SheetDialogComponent {
   textInput3 = '';
   textInput4 = '';
 }
+

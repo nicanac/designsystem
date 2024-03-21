@@ -3,11 +3,14 @@
   <h3 class="section-title --subtitle">Sheets</h3>
   <!-- Radio Button -->
   <div class="section-box --large">
+    {{ sidebarVisible }}
     <p-sidebar
+      #sidebar
       [(visible)]="sidebarVisible"
       position="right"
     >
       <ng-template pTemplate="header">
+        <inf-swipe [target]="sidebar"></inf-swipe>
         <span class="far fa-icons mr-s"></span>
         <h2>Filters</h2>
       </ng-template>
@@ -78,3 +81,4 @@
     ></p-button>
   </div>
 </section>
+
