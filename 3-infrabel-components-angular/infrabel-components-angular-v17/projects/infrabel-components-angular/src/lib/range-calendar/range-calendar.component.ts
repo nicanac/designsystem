@@ -51,7 +51,6 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabled: boolean;
   @Input() placeholder: string | undefined;
   @Input() inputStyleClass: string | undefined;
-  @Input() appendTo: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
   @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();

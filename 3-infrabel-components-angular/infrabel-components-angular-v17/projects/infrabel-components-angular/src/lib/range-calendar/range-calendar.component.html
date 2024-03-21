@@ -14,6 +14,7 @@
   #refoverlaypanel
   [infPosition]="overlayPanel"
   [infPositionFrom]="spanElement"
+  appendTo="body"
   [dismissable]="true"
   (onHide)="onHide($event)"
   styleClass="p-dialog--calendar">
@@ -33,7 +34,6 @@
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
-      [appendTo]="appendTo"
       [required]="required"
       infCalendar>
     </p-calendar>
