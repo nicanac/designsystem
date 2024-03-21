@@ -4,6 +4,7 @@ import { TieredMenu } from 'primeng/tieredmenu';
 import { tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
+import { OverlayPanel } from 'primeng/overlaypanel';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -27,7 +28,7 @@ export class PositionDirective {
   }
 
   @Input() set infPositionFrom(val: any) {
-    this.triggerEl = val.el?.nativeElement || val;
+    this.triggerEl = val?.el?.nativeElement || val;
   }
 
   @Input({ alias: 'infPosition', required: true }) set host(val: any) {
@@ -51,6 +52,11 @@ export class PositionDirective {
       return;
     }
 
+    if (this.host instanceof OverlayPanel) {
+      this.handleOverlayPanel();
+      return;
+    }
+
     if (this.host instanceof Calendar) {
       this.handleCalendar();
       return;
@@ -61,6 +67,13 @@ export class PositionDirective {
   private handleDefaultOverlay() {
     this.subscribeToShowEvent(() => {
       this.overlay = this.el.querySelector('.p-overlay');
+      this.getPositionAndAddClass();
+    });
+  }
+
+  private handleOverlayPanel() {
+    this.subscribeToShowEvent(() => {
+      this.overlay = this.el.querySelector('.p-overlaypanel');
       this.getPositionAndAddClass();
     });
   }

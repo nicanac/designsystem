@@ -55,3 +55,4 @@ describe('DismissAutoCloseDirective', () => {
     expect(component.tieredMenu.visible).toBeUndefined();
   });
 });
+
