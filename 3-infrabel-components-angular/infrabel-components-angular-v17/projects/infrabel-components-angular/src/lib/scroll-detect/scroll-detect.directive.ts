@@ -5,6 +5,8 @@ import {
   Input,
   Renderer2,
 } from '@angular/core';
+import { debounceTime, fromEvent } from 'rxjs';
+import { InfUtils } from '../../public-api';
 
 @Directive({
   selector: '[infScrollDetect]',
@@ -16,6 +18,8 @@ export class ScrollDetectDirective implements AfterViewInit {
   sidebarContent: HTMLElement;
   scrollingClass = '--scrolling';
 
+  private destroy$ = InfUtils.destroy();
+
   constructor(private renderer: Renderer2, private el: ElementRef) {}
 
   ngAfterViewInit(): void {
@@ -24,7 +28,11 @@ export class ScrollDetectDirective implements AfterViewInit {
     ) as HTMLElement | null;
 
     if (this.sidebarContent) {
-      this.sidebarContent.addEventListener('scroll', () => {
+      const $scroll = fromEvent(this.sidebarContent, 'scroll').pipe(
+        debounceTime(50),
+        this.destroy$(),
+      );
+      $scroll.subscribe(() => {
         this.toggleScrollClass(this.sidebarContent.scrollTop === 0);
       });
     }
