@@ -1,17 +1,12 @@
 import { Component, ViewChild } from '@angular/core';
-import {
-  ComponentFixture,
-  TestBed,
-  discardPeriodicTasks,
-  fakeAsync,
-  flush,
-  tick,
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
   NoopAnimationsModule,
   provideAnimations,
 } from '@angular/platform-browser/animations';
+import { ActivatedRoute } from '@angular/router';
+import { MenuItem } from 'primeng/api';
 import { Button, ButtonModule } from 'primeng/button';
 import { Dropdown, DropdownModule } from 'primeng/dropdown';
 import { OverlayModule } from 'primeng/overlay';
@@ -21,8 +16,6 @@ import {
   TieredMenuSub,
 } from 'primeng/tieredmenu';
 import { PositionDirective, overlayCls } from './position.directive';
-import { MenuItem } from 'primeng/api';
-import { ActivatedRoute } from '@angular/router';
 const fakeActivatedRoute = {
   snapshot: { data: {} },
 } as ActivatedRoute;
@@ -118,6 +111,34 @@ describe('PositionDirective', () => {
     );
     expect(containerEl.querySelector('.p-overlay').classList).toContain(
       overlayCls.RIGHT,
+    );
+  });
+
+  it('should add top class to Dropdown component', async () => {
+    const fixture: ComponentFixture<TestDDComponent> =
+      TestBed.createComponent(TestDDComponent);
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+    const containerEl = fixture.debugElement.query(
+      By.css('.p-dropdown'),
+    ).nativeElement;
+
+    jest.useFakeTimers();
+    // 1. Force overlayEl to be displayed
+    containerEl.click();
+    fixture.detectChanges();
+    jest.advanceTimersByTime(100);
+    component.dropdown.overlayViewChild.overlayEl.style.top = '-1px';
+    fixture.detectChanges();
+    jest.advanceTimersByTime(100);
+    // 2. Retrigger onShow after artifical style
+    component.dropdown.onShow.emit();
+    fixture.detectChanges();
+    jest.advanceTimersByTime(100);
+    jest.useRealTimers();
+
+    expect(containerEl.querySelector('.p-overlay').classList).toContain(
+      overlayCls.TOP,
     );
   });
 
