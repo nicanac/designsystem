@@ -19,4 +19,5 @@
 
 .p-fieldset-content {
     padding: var(--spacing-l) 0 ;
+    @include make-form-list;
 }
