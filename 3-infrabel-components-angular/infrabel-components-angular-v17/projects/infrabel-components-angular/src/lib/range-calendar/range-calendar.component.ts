@@ -7,6 +7,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
+import { PositionDirective } from '../position/position.directive';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
 
@@ -21,6 +22,7 @@ import { DatesRangePipe } from '../pipes/dates-range.pipe';
     FormsModule,
     ReactiveFormsModule,
     InputTextModule,
+    PositionDirective,
     CalendarDirective,
     DatesRangePipe
   ],
