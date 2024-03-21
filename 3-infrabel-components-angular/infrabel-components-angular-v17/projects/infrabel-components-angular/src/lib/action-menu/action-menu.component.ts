@@ -44,18 +44,6 @@ export class ActionMenuComponent extends TieredMenu implements AfterViewInit {
   private destroy$ = InfUtils.destroy();
   private injector = inject(Injector);
 
-  // constructor(
-  //   @Inject(DOCUMENT) private override document: Document,
-  //   @Inject(PLATFORM_ID) private override platformId: any,
-  //   public override renderer: Renderer2,
-  //   public override el: ElementRef,
-  //   public override cd: ChangeDetectorRef,
-  //   public override config: PrimeNGConfig,
-  //   public override overlayService: OverlayService,
-  // ) {
-  //   super(document, platformId, el, renderer, cd, config, overlayService);
-  // }
-
   ngAfterViewInit() {
     effect(
       () => {
