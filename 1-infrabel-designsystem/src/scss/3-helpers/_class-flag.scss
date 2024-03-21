@@ -1,11 +1,12 @@
 .flag {
-    --flag-sprite-x-offset: 0;
+    --flag-sprite-x-offset: 50%;
     display: block;
     width: 2.4rem;
-    height: 1.6rem;
+    height: 1.8rem;
     background: url('../../assets/flags_responsive.png') no-repeat;
-    background-size: 100%;
+    background-size: 110%;
     vertical-align: middle;
+    border-radius:  var(--radius-xs);
 
     &.--square {
         --flag-sprite-x-offset: 50%;

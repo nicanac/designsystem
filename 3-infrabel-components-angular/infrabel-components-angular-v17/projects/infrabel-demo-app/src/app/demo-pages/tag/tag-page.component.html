@@ -2,24 +2,24 @@
   <h2 class="section-title">Indicators</h2>
   <!-- Tag/Chip -->
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box --transparent">
+  <div class="section-box">
 
     <inf-tag-set-choice [tags]="singleDemo"></inf-tag-set-choice>
 
   </div>
-  <div class="section-box --transparent">
+  <div class="section-box">
 
     <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
 
   </div>
 
   <h4 class="section-title --subtitle">Tag Set Choice</h4>
-  <div class="section-box --large --transparent">
+  <div class="section-box --large">
     <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
   </div>
 
   <h4 class="section-title --subtitle">Tag Set Edit</h4>
-  <div class="section-box --large --transparent">
+  <div class="section-box --large">
     <form [formGroup]="tagSetForm" (ngSubmit)="onAddFruit()" class="form-inline-wrapper">
       <input
         [formControl]="tagSetForm.controls.fruitInput"

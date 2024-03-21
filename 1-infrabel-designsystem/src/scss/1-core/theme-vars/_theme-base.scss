@@ -43,6 +43,14 @@ $theme-colors: map-extend(
         'light': var(--color-white),
         'dark': var(--color-grey-800),
         ),
+        'bg-page-lvl-50': (
+          'light': var(--color-bluish-100),
+          'dark': var(--color-grey-800),
+        ),
+        'bg-page-lvl-40': (
+          'light': var(--color-grey-200),
+          'dark': var(--color-grey-black),
+        ),
         'bg-decor': (
         'light': var(--color-cyan-light),
         'dark': var(--color-cyan-dark),
@@ -87,6 +95,10 @@ $theme-colors: map-extend(
         'light': var(--color-red),
         'dark': var(--color-red-light),
         ),
+        'functional-info': (
+        'light': var(--color-blue),
+        'dark': var(--color-white),
+        ),
         'shadow-close': (
         'light': rgba(0,0,0,.2),
         'dark': rgba(0, 0, 0, .6),
@@ -106,6 +118,10 @@ $theme-colors: map-extend(
         'transparent-hover': (
         'light': rgba(0,0,0, .04),
         'dark': rgba(255,255,255, .1),
+        ),
+        'overlay-transparent': (
+        'light': rgba(214, 233, 245, .6),
+        'dark': rgba(45, 46, 51, .6),
         ),
   ),
   $theme-colors
