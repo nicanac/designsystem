@@ -2,12 +2,14 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {AvatarModule} from 'primeng/avatar';
+import { CheckboxModule } from 'primeng/checkbox';
 
 @Component({
   selector: 'demo-list',
   standalone: true,
   imports: [CommonModule,
             DemoPageTitleComponent,
+            CheckboxModule,
             AvatarModule],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',

@@ -8,52 +8,45 @@
     <div class="section-box">
         <p>Normal</p>
         <ul>
-            <li *ngFor="let item of items">
-                <span>{{item.label}}</span> {{item.value}}
-            </li>
+            @for (item of items; track item){
+                <li>{{item.label}} {{item.value}}</li>
+            }
         </ul>
     </div>
 
     <div class="section-box">
         <p>Remove icon</p>
           <ul>
-            <li *ngFor="let item of items">
-                <span>{{item.label}}</span> {{item.value}} 
-                <button>
-                    <i class="fa fa-remove"></i>
-                </button>
-            </li>
+            @for (item of items; track item){
+                <li>{{item.label}} {{item.value}} <button><i class="fa fa-remove"></i></button></li>
+            }
           </ul> 
     </div>
 
     <div class="section-box">
         <p>Icon</p>
         <ul>
-            <li *ngFor="let item of items">
-                <i class="fa fa-face-laugh"></i>
-                <span>{{item.label}}</span> {{item.value}}
-            </li>
+            @for (item of items; track item){
+                <li><i class="fa fa-face-laugh"></i> {{item.label}} {{item.value}} </li>
+            }
         </ul>
     </div>
 
     <div class="section-box">
         <p>Avatar</p>
         <ul>
-            <li *ngFor="let item of items">
-                <p-avatar label="{{ item.value }}" size="large" shape="circle"></p-avatar>
-                <span>{{item.label}}</span> {{item.value}}
-            </li>
+            @for (item of items; track item){
+                <li><p-avatar label="{{ item.value }}" size="large" shape="circle"></p-avatar> {{item.label}} {{item.value}} </li>
+            }
         </ul>
     </div>
 
     <div class="section-box --large">
         <p>Checkbox</p>
         <ul>
-            <li *ngFor="let item of items">
-                <input type="checkbox">
-                <span>{{item.label}}</span> {{item.value}}
-                <i class="fa fa-comment-alt-captions"></i>
-            </li>
+            @for (item of items; track item){
+                <li><p-checkbox value="{{item.value}}" label="{{item.label}} {{item.value}}"></p-checkbox> <i class="fa fa-comment-alt-captions"></i> </li>
+            }
           </ul>
     </div>
 </section>
