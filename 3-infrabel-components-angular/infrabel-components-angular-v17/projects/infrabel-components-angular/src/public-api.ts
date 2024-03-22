@@ -9,6 +9,7 @@ export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/inf-utils';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
+export * from './lib/max-badge-value/max-badge-value.directive';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
