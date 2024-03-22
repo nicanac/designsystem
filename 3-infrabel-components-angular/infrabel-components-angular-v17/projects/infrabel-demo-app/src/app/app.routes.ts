@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import {
-  ActionMenuComponent,
+  DemoActionMenuComponent,
   AppnameLogoPageComponent,
+  BadgeComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -24,15 +25,16 @@ import {
   ProgressBarDemoComponent,
   RadioButtonComponent,
   RangeDatePickerComponent,
+  SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarComponent,
   AccordionComponent,
-  AccordionFAQComponent
+  AccordionFAQComponent,
+  TooltipComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -44,7 +46,7 @@ export enum StatusClass {
 
 export const visualsMediaRoutes: Routes = [
   {
-    path: 'appname-logo',
+    path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
     data: { statusClass: StatusClass.VALIDATED },
@@ -71,7 +73,7 @@ export const visualsMediaRoutes: Routes = [
 
 export const actionRoutes: Routes = [
   {
-    path: '',
+    path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
     data: { statusClass: StatusClass.TO_VALIDATE },
@@ -102,7 +104,7 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'action-menu',
-    component: ActionMenuComponent,
+    component: DemoActionMenuComponent,
     title: 'Action menu',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -202,11 +204,9 @@ export const formRoutes: Routes = [
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS }
-  }
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
-
-
 
 export const navigationRoutes: Routes = [
   {
@@ -230,8 +230,8 @@ export const navigationRoutes: Routes = [
   {
     path: 'table-pagination',
     component: TablePaginatorComponent,
-    title: 'Table Pagination',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    title: 'Pagination Table',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'header-navigation',
@@ -340,9 +340,9 @@ export const contentBlocksRoutes: Routes = [
 export const overlaysRoutes: Routes = [
   {
     path: 'tooltip',
-    component: EmptyPageComponent,
+    component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'notification-dropdown',
@@ -373,7 +373,7 @@ export const overlaysRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.TO_DEVELOP },
-  },
+  }
 ];
 
 export const indicatorsRoutes: Routes = [
@@ -385,9 +385,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'badge',
-    component: EmptyPageComponent,
+    component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'status-chip',
@@ -430,7 +430,7 @@ export const indicatorsRoutes: Routes = [
     component: DividerComponent,
     title: 'Divider',
     data: { statusClass: StatusClass.TO_VALIDATE },
-  }
+  },
 ];
 
 export const routes: Routes = [
@@ -445,3 +445,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
