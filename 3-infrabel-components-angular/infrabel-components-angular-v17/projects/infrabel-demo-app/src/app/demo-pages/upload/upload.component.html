@@ -1,0 +1,44 @@
+<section class="section">
+  <h2 class="section-title">Form elements</h2>
+  <demo-page-title subtitle></demo-page-title>
+
+  <div class="section-box --large">
+    <p-fileUpload
+      mode="basic"
+      chooseLabel="Choose"
+      name="files[]"
+      url="https://www.primefaces.org/cdn/api/upload.php"
+      accept="image/*"
+      [maxFileSize]=1000000
+      (onUpload)="onUpload($event)">
+      <ng-template pTemplate="chooseicon">
+        <i class="fa fa-cloud-rain"></i>
+      </ng-template>
+      <!--<ng-template pTemplate="chooseIcon">
+        <span class="p-input-icon-right">
+          <i class="fa fa-cloud-rain"></i>
+        </span>
+      </ng-template>-->
+    </p-fileUpload>
+  </div>
+  <div class="section-box --large">
+    <p-fileUpload
+      name="files[]"
+      [multiple]="true" accept="image/*"
+      [maxFileSize]=1000000>
+      <ng-template let-file pTemplate="file">
+          <div>Custom UI to display a file</div>
+      </ng-template>
+      <ng-template pTemplate="toolbar">
+        <div class="py-3">
+          <span class="p-input-icon-right">
+            <i class="fa-regular fa-cloud-arrow-up"></i>
+          </span>
+        </div>
+    </ng-template>
+      <ng-template pTemplate="content" let-files>
+          <div>Additional content.</div>
+      </ng-template>
+    </p-fileUpload>
+  </div>
+</section>

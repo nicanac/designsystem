@@ -31,6 +31,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
   SearchBarComponent,
+  UploadComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -191,17 +192,17 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
-    path: 'input-files',
-    component: EmptyPageComponent,
-    title: 'Upload',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
-  {
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
+  {
+    path: 'upload',
+    component: UploadComponent,
+    title: 'Upload',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
 ];
 
 export const navigationRoutes: Routes = [
