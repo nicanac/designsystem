@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import {
-  ActionMenuComponent,
+  DemoActionMenuComponent,
   AppnameLogoPageComponent,
   BadgeComponent,
   ButtonComponent,
@@ -24,13 +24,14 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
+  RangeDatePickerComponent,
   SheetDialogComponent,
   TagPageComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarComponent
+  SearchBarComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -42,7 +43,7 @@ export enum StatusClass {
 
 export const visualsMediaRoutes: Routes = [
   {
-    path: 'appname-logo',
+    path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
     data: { statusClass: StatusClass.VALIDATED },
@@ -69,7 +70,7 @@ export const visualsMediaRoutes: Routes = [
 
 export const actionRoutes: Routes = [
   {
-    path: '',
+    path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
     data: { statusClass: StatusClass.TO_VALIDATE },
@@ -100,7 +101,7 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'action-menu',
-    component: ActionMenuComponent,
+    component: DemoActionMenuComponent,
     title: 'Action menu',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -195,10 +196,14 @@ export const formRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.TO_DEVELOP },
-  }
+  },
+  {
+    path: 'range-date-picker',
+    component: RangeDatePickerComponent,
+    title: 'Range Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
-
-
 
 export const navigationRoutes: Routes = [
   {
@@ -222,8 +227,8 @@ export const navigationRoutes: Routes = [
   {
     path: 'table-pagination',
     component: TablePaginatorComponent,
-    title: 'Table Pagination',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    title: 'Pagination Table',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'header-navigation',
@@ -397,13 +402,13 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: EmptyPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'loader',
@@ -422,7 +427,7 @@ export const indicatorsRoutes: Routes = [
     component: DividerComponent,
     title: 'Divider',
     data: { statusClass: StatusClass.TO_VALIDATE },
-  }
+  },
 ];
 
 export const routes: Routes = [
@@ -437,3 +442,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+

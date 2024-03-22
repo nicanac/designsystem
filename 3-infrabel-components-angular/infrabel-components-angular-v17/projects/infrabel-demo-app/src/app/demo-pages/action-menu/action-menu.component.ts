@@ -5,25 +5,27 @@ import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
 import {
-  DismissAutoCloseDirective,
+  ActionMenuComponent,
   LabelTextDirective,
+  PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
+    ActionMenuComponent,
     FormsModule,
     TieredMenuModule,
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
-    DismissAutoCloseDirective,
+    PositionDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
 })
-export class ActionMenuComponent {
+export class DemoActionMenuComponent {
   inputSwitchChecked: false;
   items: MenuItem[];
 
@@ -74,3 +76,4 @@ export class ActionMenuComponent {
     ];
   }
 }
+

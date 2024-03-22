@@ -8,12 +8,11 @@ p-calendar {
         user-select: none;
     }
     .p-datepicker {
-        width: auto;
+        width: var(--p-calendar-width);
         min-width: auto;
         border-radius: var(--radius-l);
         border: solid 1px var(--theme-border-divider);
         box-shadow: var(--shadow-l);
-        width: var(--p-calendar-width);
 
         .p-datepicker-header {
             margin-bottom: var(--spacing-xxl);
@@ -58,8 +57,10 @@ p-calendar {
             td {
                 > span {
                     position: relative;
+                    margin: 0;
                     background-color: transparent;
                     overflow: visible;
+                    z-index: 0;
 
                     &::before {
                         content:'';
