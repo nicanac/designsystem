@@ -341,7 +341,7 @@ export const overlaysRoutes: Routes = [
     path: 'tooltip',
     component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'notification-dropdown',
