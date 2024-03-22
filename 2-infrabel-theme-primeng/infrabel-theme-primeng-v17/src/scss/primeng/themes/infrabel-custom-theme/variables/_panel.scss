@@ -156,15 +156,15 @@ $accordionContentPadding: $panelContentPadding;
 
 /// Border for a parent element containing all the headers of a tabview
 /// @group panel
-$tabviewNavBorder: 1px solid #dee2e6;
+$tabviewNavBorder: 1px solid var(--color-grey-300);
 
 /// Border width for a parent element containing all the headers of a tabview
 /// @group panel
-$tabviewNavBorderWidth: 0 0 2px 0;
+$tabviewNavBorderWidth: 0 0 1px 0;
 
 /// Background for a parent element containing all the headers of a tabview
 /// @group panel
-$tabviewNavBg: #ffffff;
+$tabviewNavBg: transparent;
 
 /// Spacing between tabview headers
 /// @group panel
@@ -172,23 +172,23 @@ $tabviewHeaderSpacing: 0;
 
 /// Border of a tabview header
 /// @group panel
-$tabviewHeaderBorder: solid #dee2e6;
+$tabviewHeaderBorder: solid var(--color-grey-300);
 
 /// Border width of a tabview header
 /// @group panel
-$tabviewHeaderBorderWidth: 0 0 2px 0;
+$tabviewHeaderBorderWidth: 0 0 1px 0;
 
 /// Border color of a tabview header
 /// @group panel
-$tabviewHeaderBorderColor: transparent transparent #dee2e6 transparent;
+$tabviewHeaderBorderColor: transparent transparent var(--color-grey-300) transparent;
 
 /// Background of a tabview header
 /// @group panel
-$tabviewHeaderBg: #ffffff;
+$tabviewHeaderBg: transparent;
 
 /// Text color of a tabview header
 /// @group panel
-$tabviewHeaderTextColor: $textSecondaryColor;
+$tabviewHeaderTextColor: var(--theme-text-subdued);
 
 /// Font weight of a tabview header
 /// @group panel
@@ -196,27 +196,27 @@ $tabviewHeaderFontWeight: $panelHeaderFontWeight;
 
 /// Padding of a tabview header
 /// @group panel
-$tabviewHeaderPadding: $panelHeaderPadding;
+$tabviewHeaderPadding: var(--spacing-l);
 
 /// Margin of a tabview header
 /// @group panel
-$tabviewHeaderMargin: 0 0 -2px 0;
+$tabviewHeaderMargin: 0 0 0px 0;
 
 /// Background of a tabview header in hover state
 /// @group panel
-$tabviewHeaderHoverBg: #ffffff;
+$tabviewHeaderHoverBg: transparent;
 
 /// Border of a tabview header in hover state
 /// @group panel
-$tabviewHeaderHoverBorderColor: #9ba2aa;
+$tabviewHeaderHoverBorderColor: var(--color-grey-300);
 
 /// Text color of a tabview header in hover state
 /// @group panel
-$tabviewHeaderTextHoverColor: $textSecondaryColor;
+$tabviewHeaderTextHoverColor: var(--theme-text-subdued);
 
 /// Background of a tabview header in selected state
 /// @group panel
-$tabviewHeaderActiveBg: #ffffff;
+$tabviewHeaderActiveBg: transparent;
 
 /// Border of a tabview header in selected state
 /// @group panel
@@ -232,7 +232,7 @@ $tabviewContentBorder: 0 none;
 
 /// Background for content section of a tabview tab
 /// @group panel
-$tabviewContentBg: $panelContentBg;
+$tabviewContentBg: transparent;
 
 /// Text color for a content section of a tabview tab
 /// @group panel
@@ -244,7 +244,7 @@ $tabviewContentPadding: $panelContentPadding;
 
 /// Background of a fieldset header in hover state
 /// @group panel
-$panelHeaderHoverBg: #e9ecef;
+$panelHeaderHoverBg: transparent;
 
 /// Border of a fieldset header in hover state
 /// @group panel
