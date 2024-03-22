@@ -1,3 +1,14 @@
+::ng-deep {
+    .p-accordion-header-link {
+      display: flex;
+      justify-content: space-between;
+    }
+    .p-accordion-toggle-icon {
+      order: 1;
+    }
+  }
+  
+
 .p-accordion-footer {
   box-sizing: border-box;
   display: flex;
