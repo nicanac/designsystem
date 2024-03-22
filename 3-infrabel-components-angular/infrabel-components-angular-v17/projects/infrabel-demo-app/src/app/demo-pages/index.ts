@@ -31,3 +31,5 @@ export * from './time-picker/time-picker.component';
 export * from './search-bar/search-bar.component';
 export * from './icons/icons.component';
 export * from './badge/badge.component';
+export * from './tooltip/tooltip.component';
+export * from './tabs/tabs.component';
