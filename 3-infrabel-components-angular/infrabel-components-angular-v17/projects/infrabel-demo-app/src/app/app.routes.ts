@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {
   DemoActionMenuComponent,
   AppnameLogoPageComponent,
+  BadgeComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -382,9 +383,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'badge',
-    component: EmptyPageComponent,
+    component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'status-chip',
