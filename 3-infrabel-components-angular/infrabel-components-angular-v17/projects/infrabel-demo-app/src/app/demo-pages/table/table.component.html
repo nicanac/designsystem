@@ -2,42 +2,128 @@
     <h2 class="section-title">List & Tables</h2>
     <demo-page-title subtitle></demo-page-title>
 
-    <h3 class="section-title --subtitle">Basic</h3>
-
-    <div class="section-box">
+    <h3 class="section-title --subtitle">Normal Tables</h3>
+    <div class="section-box --large">
         <p>Basic</p>
-    </div>
-
-    <div class="section-box">
-        <p>Dynamic</p>
-    </div>
-
-    <div class="section-box">
-        <p>Different size</p>
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
     <h3 class="section-title --subtitle">Grid</h3>
 
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Columns</p>
+        <p-table [value]="users" styleClass="p-datatable-gridlines" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Striped Rows</p>
+        <p-table [value]="users" styleClass="p-datatable-striped" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
 
     <h3 class="section-title --subtitle">Responsiveness (Scroll)</h3>
-
-    <div class="section-box">
-        <p>Scroll</p>
-    </div>
-
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Sort</p>
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '60rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th pSortableColumn="prod" style="width:20%">Product <p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat" style="width:20%">Status <p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc" style="width:20%">Location <p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time" style="width:20%">Time <p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user" style="width:20%">Participants <p-sortIcon field="user"></p-sortIcon></th>
+                    <th pSortableColumn="action" style="width:20%">Action <p-sortIcon field="action"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Filter</p>
     </div>
 
