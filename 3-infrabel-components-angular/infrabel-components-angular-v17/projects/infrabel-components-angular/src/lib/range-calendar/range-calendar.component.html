@@ -12,7 +12,8 @@
 </span>
 <p-overlayPanel
   #refoverlaypanel
-
+  [infPosition]="overlayPanel"
+  [infPositionFrom]="spanElement"
   appendTo="body"
   [dismissable]="true"
   (onHide)="onHide($event)"
