@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {
   DemoActionMenuComponent,
   AppnameLogoPageComponent,
+  BadgeComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -24,6 +25,7 @@ import {
   ProgressBarDemoComponent,
   RadioButtonComponent,
   RangeDatePickerComponent,
+  SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
   TableComponent,
@@ -31,7 +33,7 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarComponent,
+  TooltipComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -337,9 +339,9 @@ export const contentBlocksRoutes: Routes = [
 export const overlaysRoutes: Routes = [
   {
     path: 'tooltip',
-    component: EmptyPageComponent,
+    component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'notification-dropdown',
@@ -370,7 +372,7 @@ export const overlaysRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.TO_DEVELOP },
-  },
+  }
 ];
 
 export const indicatorsRoutes: Routes = [
@@ -382,9 +384,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'badge',
-    component: EmptyPageComponent,
+    component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'status-chip',
