@@ -1,5 +1,5 @@
 /* eslint-disable no-use-before-define */
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild, forwardRef } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, forwardRef } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -7,7 +7,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
-import { PositionDirective } from '../position/position.directive';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
 
@@ -22,7 +21,6 @@ import { DatesRangePipe } from '../pipes/dates-range.pipe';
     FormsModule,
     ReactiveFormsModule,
     InputTextModule,
-    PositionDirective,
     CalendarDirective,
     DatesRangePipe
   ],
