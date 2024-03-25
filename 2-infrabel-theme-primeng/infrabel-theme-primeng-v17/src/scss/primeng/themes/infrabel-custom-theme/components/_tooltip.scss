@@ -1,0 +1,59 @@
+.p-tooltip {
+    --tooltip-offset: var(--spacing-s);
+
+    max-width: 20rem;
+
+    &-left {
+        margin-left: calc(#{var(--tooltip-offset)} * -1);
+
+        .p-tooltip-arrow {
+            right: -1px;
+        }
+    }
+
+    &-right {
+        margin-left: var(--tooltip-offset);
+        
+        .p-tooltip-arrow {
+            right: -5px;
+        }
+    }
+
+    &-top {
+        margin-top: calc(#{var(--tooltip-offset)} * -1);
+    }
+
+    &-bottom {
+        margin-top: var(--tooltip-offset);
+
+        .p-tooltip-arrow {
+            // top: 1px;
+        }
+    }
+}
+
+.p-tooltip-arrow {
+    border: none;
+    transform: translate(0) scale(1);
+    scale: 1;
+
+    &::before {
+        content:"";
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        border-radius: var(--radius-xs) 0;
+        background-color: red;
+        transform: translate(-50%, -50%) rotate(-45deg);
+        transform-origin: center center;
+    }
+}
+
+.tooltip-icon {
+    @include make-circle-icon;
+    padding: 0;
+
+    p-button & {
+        display: flex;
+    }
+}
