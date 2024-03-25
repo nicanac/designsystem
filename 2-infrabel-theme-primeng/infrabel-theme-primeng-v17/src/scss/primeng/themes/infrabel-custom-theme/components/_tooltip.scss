@@ -20,6 +20,13 @@
     &-bottom {
         margin-top: var(--tooltip-offset);
     }
+
+
+    
+    &:has(.p-tooltip-text > *) {
+        --theme-tooltip-surface : var(--color-white);
+        --theme-tooltip-text : var(--color-blue-dark);
+    }
 }
 
 .p-tooltip-arrow {
@@ -50,6 +57,16 @@
         &::before {
             transform: translate(-50%, -50%) rotate(45deg);
         }
+    }
+}
+
+
+.p-tooltip-text {
+    @include text-small;
+
+    h2,h3,h4,h5 {
+        @include title('h5');
+        margin-bottom: 0em;
     }
 }
 
