@@ -3,7 +3,7 @@ import {
   Directive,
   ElementRef, EventEmitter,
   HostListener,
-  Inject,
+  Inject, Input,
   OnInit, Output,
   Renderer2,
 } from '@angular/core';
@@ -21,6 +21,8 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
   targetElement = 'targetElement';
 
   @Output() toggled: EventEmitter<string> = new EventEmitter<string>();
+
+  @Input() model: any;
 
   constructor(
     // private overlayPanel: OverlayPanel,
@@ -44,6 +46,11 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
 
   ngOnInit(): void {
 
+    console.log('models ', this.model);
+    this.resize();
+  }
+
+  ngAfterViewInit(): void {
     this.resize();
   }
 
@@ -91,22 +98,18 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
       } else {
         console.log('Text is not overflowing', this.b.model);
 
-        /* const liElements = this.elementRef.nativeElement.querySelectorAll('li');
-        liElements.forEach((li: any, index: number) => {
+        let i = 0;
 
+        const liElements = this.elementRef.nativeElement.querySelectorAll('li');
+        liElements.forEach((li: any) => {
           if (li.classList.contains('p-menuitem-separator')) {
             li.innerText = '/';
           } else {
-            console.log('index: ', index, this.b.model[index%2]?.label);
-            li.innerText = this.b.model[index%2]?.label;
+            li.innerText = this.model[i]?.label;
+            i+=1;
           }
-        });*/
+        });
       }
     }
-  }
-
-
-  ngAfterViewInit(): void {
-   this.resize();
   }
 }

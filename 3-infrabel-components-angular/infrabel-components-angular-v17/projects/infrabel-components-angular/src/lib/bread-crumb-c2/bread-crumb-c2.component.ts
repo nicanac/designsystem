@@ -24,27 +24,19 @@ export class BreadCrumbC2Component implements OnInit{
   i =0;
 
   ngOnInit() {
-    this.itemsReponsive = [{ label: 'Home ', index:1 }, { label: 'Software' }, { label: 'Project Management'}, { label: 'Microsoft Project' }];
-  }
-
-  counter() {
-    return this.i = this.i+1;
+    this.itemsReponsive = [{ label: 'Home Long Text ', index:1 }, { label: 'Software' }, { label: 'Project Management'}, { label: 'Microsoft Project' }];
   }
 
   toggleOverlayPanel(id: string) {
-
     const button = document.getElementById(id);
-
       this.overlayPanel.show({
         baseZIndex: 1000,
         target : button
       });
-
   }
 
-  onOverlayPanelToggled($event: string) {
-    console.log('toggle');
-    this.toggleOverlayPanel($event);
 
+  onOverlayPanelToggled($event: string) {
+        this.toggleOverlayPanel($event);
   }
 }
