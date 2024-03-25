@@ -73,16 +73,12 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
 
         const liElements = this.elementRef.nativeElement.querySelectorAll('li');
         liElements.forEach((li: any, index: number) => {
-          // Your code here
-          // console.log(`Index: ${index}, li element:`, li);
-          this.renderer.setStyle(li,'white-space','nowrap'); // text-wrap: nowrap;
-          // li.style.textWrap = 'nowrap';;
+          this.renderer.setStyle(li,'white-space','nowrap');
 
           if(index < liElements.length-2) {
             if (li.classList.contains('p-menuitem-separator') && index > 2) {
               li.innerText = '';
             }
-
 
             if(index === 2) {
               li.innerText = '...';
@@ -96,10 +92,9 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
         });
 
       } else {
-        console.log('Text is not overflowing', this.b.model);
+        console.log('Text is not overflowing');
 
         let i = 0;
-
         const liElements = this.elementRef.nativeElement.querySelectorAll('li');
         liElements.forEach((li: any) => {
           if (li.classList.contains('p-menuitem-separator')) {
