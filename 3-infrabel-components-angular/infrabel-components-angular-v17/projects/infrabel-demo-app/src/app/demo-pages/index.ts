@@ -16,6 +16,8 @@ export * from './input-labeled/input-labeled.component';
 export * from './input-switch/input-switch.component';
 export * from './input-text/input-text.component';
 export * from './link-button/link-button.component';
+export * from './list/list.component';
+export * from './listbox/listbox.component';
 export * from './paginator/paginator.component';
 export * from './popup-dialog/popup-dialog.component';
 export * from './progress-bar/progress-bar.component';
