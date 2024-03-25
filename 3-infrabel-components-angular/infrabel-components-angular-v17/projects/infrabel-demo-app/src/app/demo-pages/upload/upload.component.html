@@ -4,41 +4,98 @@
 
   <div class="section-box --large">
     <p-fileUpload
-      mode="basic"
-      chooseLabel="Choose"
-      name="files[]"
+      #fileupload
+      mode="advanced"
+      [auto]="true"
+      [multiple]="true"
+      [customUpload]="true"
+      [maxFileSize]=10000000
+      accept="image/*,application/pdf"
       url="https://www.primefaces.org/cdn/api/upload.php"
-      accept="image/*"
-      [maxFileSize]=1000000
-      (onUpload)="onUpload($event)">
-      <ng-template pTemplate="chooseicon">
-        <i class="fa fa-cloud-rain"></i>
-      </ng-template>
-      <!--<ng-template pTemplate="chooseIcon">
-        <span class="p-input-icon-right">
-          <i class="fa fa-cloud-rain"></i>
-        </span>
-      </ng-template>-->
-    </p-fileUpload>
-  </div>
-  <div class="section-box --large">
-    <p-fileUpload
-      name="files[]"
-      [multiple]="true" accept="image/*"
-      [maxFileSize]=1000000>
-      <ng-template let-file pTemplate="file">
-          <div>Custom UI to display a file</div>
-      </ng-template>
-      <ng-template pTemplate="toolbar">
-        <div class="py-3">
-          <span class="p-input-icon-right">
-            <i class="fa-regular fa-cloud-arrow-up"></i>
-          </span>
+      chooseLabel="Browse"
+      (onUpload)="onUpload($event)"
+      (onProgress)="onProgress($event)"
+      (onSelect)="onSelect($event)">
+      <ng-template pTemplate="content">
+        <div class="drag-and-drop-container">
+          <i class="pi pi-cloud-upload"></i>
+          <p>{{ 'Drag and drop one or more files to upload' | translate }}</p>
+          <p>
+            {{ 'or ' | translate }}
+            {{ 'browse' | translate }}
+          </p>
+          <p>{{ 'Supported files: PDF, SVG, ...' | translate }}</p>
         </div>
-    </ng-template>
-      <ng-template pTemplate="content" let-files>
-          <div>Additional content.</div>
+      </ng-template>
+      <ng-template let-file pTemplate="file">
+        <div class="file-item">
+          {{file.name}}
+        </div>
       </ng-template>
     </p-fileUpload>
   </div>
+
+  <!--<div class="section-box --large">
+    <p-fileUpload
+      #fileupload3
+      name="demo3[]"
+      url="https://www.primefaces.org/cdn/api/upload.php"
+      [multiple]="true"
+      accept="image/*,application/pdf"
+      [maxFileSize]=1000000>
+      <ng-template pTemplate="toolbar">
+        <div class="py-3">Upload 3 Files</div>
+      </ng-template>
+      <ng-template let-file pTemplate="file">
+        <div>Custom UI to display a file</div>
+      </ng-template>
+      <ng-template pTemplate="content" let-files>
+        <div>Additional content.</div>
+      </ng-template>
+    </p-fileUpload>
+  </div>
+
+  <div class="section-box --large">
+
+    <p-fileUpload
+      #fileupload4
+      name="demo4[]"
+      url="https://www.primefaces.org/cdn/api/upload.php"
+      (onUpload)="onUpload($event)"
+      (onProgress)="onProgress($event)"
+      dragDrop="true"
+      [multiple]="true"
+      accept="image/*,application/pdf"
+      [maxFileSize]=1000000>
+      <ng-template pTemplate="content">
+        @if(files.length > 0) {
+        <ul>
+          @for(file of files; track file) {
+          <li>
+            <p-chip (remove)="onRemoveFile(file)" [removable]="true">{{ file.name }}</p-chip>
+            @if(filesInProgress > 0) {
+            <div class="p-progressBar-wrapper">
+              <p-progressBar
+                [value]="progress"
+                [showValue]="true"></p-progressBar>
+              <label>Loading in progress</label>
+            </div>
+            }
+          </li>
+          }
+        </ul>
+        }
+      </ng-template>
+    </p-fileUpload>
+    @if(files.length) {
+    <div>
+      <h3>Fichiers téléchargés :</h3>
+      <ul>
+      @for(file of files; track file) {
+        <li>{{ file.name }}</li>
+      }
+      </ul>
+    </div>
+    }
+  </div>-->
 </section>
