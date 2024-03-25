@@ -1,23 +1,29 @@
 import {
   AfterViewInit,
   Directive,
-  ElementRef,
+  ElementRef, EventEmitter,
   HostListener,
   Inject,
-  Input,
-  OnInit,
+  OnInit, Output,
   Renderer2,
 } from '@angular/core';
 import { Breadcrumb } from 'primeng/breadcrumb';
 import { DOCUMENT } from '@angular/common';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Directive({
   selector: '[infBreadCrumbs]',
   standalone: true,
+  providers: [OverlayPanel],
 })
 export class BreadCrumbsDirective implements OnInit, AfterViewInit{
 
+  targetElement = 'targetElement';
+
+  @Output() toggled: EventEmitter<string> = new EventEmitter<string>();
+
   constructor(
+    // private overlayPanel: OverlayPanel,
     private renderer: Renderer2,
     public elementRef: ElementRef<any>,
     @Inject(DOCUMENT) private doc: any,
@@ -31,53 +37,21 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
     this.resize();
   }
 
-  @Input() set infDivText(val: string) {
-    // this.renderer.
-
-    // this.mobile = window.screen.width < 760;
-
-    /* const mediaQueryList = window.matchMedia('(max-width: 600px)');
-    console.log('mediaQueryList ', mediaQueryList);
-
-    mediaQueryList.addEventListener('change', (event) => {
-      if (event.matches) {
-        console.log('Matches ');
-      } else {
-        // Logique pour les écrans de plus de 600px de large
-        console.log('Not Matches ');
-      }
-    });*/
-
-
-    /* const windowSize = window.innerWidth;
-    console.log('windowSize ', windowSize);
-
-    const docSize = this.doc.innerWidth;
-    console.log('docSize ', docSize);
-
-    this.div = <HTMLDivElement>this.doc.createElement('div');
-    this.div.innerText = 'OK';
-    this.el.appendChild(this.div, this.el);
-
-
-    const nav = this.el.querySelectorAll('nav');
-
-    const ol = nav.querySelector('ol ');
-    console.log('ol ', ol);
-
-    const lis = this.el.querySelector('li');
-    console.log('lis ', lis);*/
+  @HostListener('click')
+  openOverlayPanel() {
+    this.toggled.emit(this.targetElement);
   }
 
   ngOnInit(): void {
 
-
-
     this.resize();
-
   }
 
   private resize() {
+
+
+
+    /* target: this.elementRef.nativeElement */
 
     const values = this.b?.model;
     console.log('values ', values);
@@ -85,28 +59,16 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
     console.log('resize ');
     this.renderer.setStyle(this.elementRef.nativeElement.parentElement, 'text-wrap', 'nowrap');
 
-
-
     const olElement = this.elementRef.nativeElement.querySelector('ol');
     if (olElement) {
-
-
-
       if (olElement.scrollWidth > this.elementRef.nativeElement.parentElement.clientWidth) {
         console.log('Text is overflowing');
-        // You can perform any additional actions here if the text is overflowing.
 
         const liElements = this.elementRef.nativeElement.querySelectorAll('li');
-        console.log('liElements : ', liElements);
-
         liElements.forEach((li: any, index: number) => {
           // Your code here
-          console.log(`Index: ${index}, li element:`, li);
-
-
+          // console.log(`Index: ${index}, li element:`, li);
           this.renderer.setStyle(li,'white-space','nowrap'); // text-wrap: nowrap;
-
-
           // li.style.textWrap = 'nowrap';;
 
           if(index < liElements.length-2) {
@@ -117,14 +79,13 @@ export class BreadCrumbsDirective implements OnInit, AfterViewInit{
 
             if(index === 2) {
               li.innerText = '...';
+              this.renderer.setAttribute(li,'id',this.targetElement);
             }
 
             if(index > 2) {
               li.innerText = '';
             }
           }
-
-          // You can perform actions on each li element here
         });
 
       } else {

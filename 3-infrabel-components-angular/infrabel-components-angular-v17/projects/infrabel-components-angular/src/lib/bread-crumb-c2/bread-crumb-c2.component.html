@@ -2,13 +2,8 @@
 <br>
 <br>
 <br>
-<br>
-<br>
-<br>
-<br>
-<br>
 <div>
-  <p-breadcrumb [model]="itemsReponsive" infBreadCrumbs >
+  <p-breadcrumb [model]="itemsReponsive" infBreadCrumbs (toggled)="onOverlayPanelToggled($event)">
     <ng-template pTemplate="separator"  >
       /
     </ng-template>
@@ -18,3 +13,10 @@
   </p-breadcrumb>
 
 </div>
+<p-overlayPanel #overlayPanel>
+  <ul>
+    @for (item of itemsReponsive;  track item.label) {
+      <li>{{item.label}}</li>
+    }
+  </ul>
+</p-overlayPanel>
