@@ -32,9 +32,12 @@ interface Country {
 export class ListboxComponent {
   cities!: City[];
 
+  citiesRemove!: City[];
+
   countries!: Country[];
 
-  items = Array.from({ length: 10 }, (_, i) => ({ label: `Item${i}`, value: i }))
+  items = Array.from({ length: 10 }, (_, i) => ({ label: `Item${i}`, value: i }));
+  remove = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
 
   selectedCity!: City;
 
@@ -48,6 +51,14 @@ export class ListboxComponent {
 
   constructor() {
     this.cities = [
+      { name: 'New York', code: 'NY' },
+      { name: 'Rome', code: 'RM' },
+      { name: 'London', code: 'LDN' },
+      { name: 'Istanbul', code: 'IST' },
+      { name: 'Paris', code: 'PRS' },
+    ];
+
+    this.citiesRemove = [
       { name: 'New York', code: 'NY' },
       { name: 'Rome', code: 'RM' },
       { name: 'London', code: 'LDN' },
@@ -85,6 +96,12 @@ export class ListboxComponent {
       const { originalEvent, value } = event;
       if(value) this.selectAll = value.length === this.items.length;
   }
+
+  deleteItem(item: any): void{
+    const index = this.citiesRemove.findIndex(i => i.name === item.name);
+    console.log(index);
+    this.citiesRemove.splice(index, 1);
+  };
 
 }
 

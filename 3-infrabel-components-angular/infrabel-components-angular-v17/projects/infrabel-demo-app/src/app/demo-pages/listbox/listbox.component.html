@@ -16,12 +16,12 @@
     <div class="section-box">
         <p>Remove icon</p>
         <form [formGroup]="formGroup">
-            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
+            <p-listbox [options]="citiesRemove" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [listStyle]="{'max-height': '220px'}">
                 <ng-template let-city pTemplate="item" pTemplate="inputicon">
                     <div>{{ city.name }}</div>
-                    <span class="p-input-icon-right">
+                    <button (click)="deleteItem(city)">
                         <i class="fa fa-remove"></i>
-                    </span>
+                    </button>
                 </ng-template>
             </p-listbox>
         </form>
@@ -65,12 +65,12 @@
     <div class="section-box">
         <p>With Remove icon</p>
         <form [formGroup]="formGroup">
-            <p-listbox [options]="cities" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
+            <p-listbox [options]="citiesRemove" formControlName="selectedCity" optionLabel="name" [style]="{ width: '30rem' }" [multiple]="true" [metaKeySelection]="false" [listStyle]="{'max-height': '220px'}">
                 <ng-template let-city pTemplate="item" pTemplate="inputicon" let-clickCallBack="clickCallBack">
                     <div>{{ city.name }}</div>
-                    <span class="p-input-icon-right">
+                    <button (click)="deleteItem(city)">
                         <i class="fa fa-remove"></i>
-                    </span>
+                    </button>
                 </ng-template>
             </p-listbox>
         </form>

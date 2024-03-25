@@ -17,8 +17,8 @@
     <div class="section-box">
         <p>Remove icon</p>
           <ul>
-            @for (item of remove; track item){
-                <li>{{item.label}} {{item.value}} <button (click)="deleteItem(item.value)"><i class="fa fa-remove"></i></button></li>
+            @for (item of removeItems; track item){
+                <li>{{item.label}} {{item.value}} <button (click)="deleteItem(item)"><i class="fa fa-remove"></i></button></li>
             }
           </ul> 
     </div>

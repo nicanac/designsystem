@@ -16,13 +16,11 @@ import { CheckboxModule } from 'primeng/checkbox';
 })
 export class ListComponent {
   items = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
-  remove = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
+  removeItems = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
 
-  deleteItem(nb: any){
-    for(let i = 0; i < this.remove.length; ++i){
-      if (this.remove[i].value === nb) {
-          this.remove.splice(i,1);
-      }
-    }
+  deleteItem(item: any): void{
+    const index = this.removeItems.findIndex(i => i.value === item.value);
+    console.log(index);
+    this.removeItems.splice(index, 1);
   };
 }
