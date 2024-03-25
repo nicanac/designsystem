@@ -80,12 +80,7 @@
     <input
       type="text"
       pInputText
-      [(ngModel)]="rangeValues[0]"
-    />
-    <input
-      type="text"
-      pInputText
-      [(ngModel)]="rangeValues[1]"
+      [value]="rangeValues | valuesSlider : unit"
     />
     <p-slider
       class="w-full"
