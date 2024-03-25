@@ -29,6 +29,8 @@ export * from './text-area/text-area.component';
 export * from './theme-switch/theme-switch.component';
 export * from './time-picker/time-picker.component';
 export * from './search-bar/search-bar.component';
+export * from './accordion/accordion.component';
+export * from './accordionfaq/accordionfaq.component';
 export * from './icons/icons.component';
 export * from './badge/badge.component';
 export * from './tooltip/tooltip.component';

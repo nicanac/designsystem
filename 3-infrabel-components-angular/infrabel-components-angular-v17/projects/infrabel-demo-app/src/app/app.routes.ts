@@ -32,6 +32,8 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
+  AccordionComponent,
+  AccordionFAQComponent,
   TooltipComponent
 } from './demo-pages';
 
@@ -311,15 +313,15 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'accordion',
-    component: EmptyPageComponent,
+    component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'accordionfaq',
-    component: EmptyPageComponent,
+    component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'carrousel',
