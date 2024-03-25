@@ -5,7 +5,17 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown'; 
 import { TagModule } from 'primeng/tag';
+import { MessageService } from 'primeng/api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+
+interface User {
+  prod: string;
+  stat: string;
+  loc: string;
+  user: string;
+  act: string;
+  time: string;
+}
 
 @Component({
   selector: 'demo-table',
@@ -19,11 +29,11 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     DropdownModule,
     CommonModule,
   ],
+  providers: [MessageService],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
 })
 export class TableComponent {
-
   loading: boolean;
 
   activityValues: number[] = [0, 100];
@@ -48,7 +58,9 @@ export class TableComponent {
       { field: 'act', header: 'Action' },
     ];
 
-    constructor() {
+    selectedUser!: User;
+
+    constructor(private messageService: MessageService) {
       this.loading = false;
     }
 
@@ -73,6 +85,14 @@ export class TableComponent {
         default :
           return null;
       }
+  }
+
+  onRowSelect(event: any) {
+      this.messageService.add({ severity: 'info', summary: 'Product Selected', detail: event.data.name });
+  }
+
+  onRowUnselect(event: any) {
+      this.messageService.add({ severity: 'info', summary: 'Product Unselected', detail: event.data.name });
   }
 }
 

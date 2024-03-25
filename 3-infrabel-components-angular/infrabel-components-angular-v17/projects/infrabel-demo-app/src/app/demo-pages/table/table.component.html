@@ -194,12 +194,62 @@
 
 
     <h3 class="section-title --subtitle">Selection</h3>
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Normal</p>
+        <p-table [value]="users" selectionMode="single" [(selection)]="selectedUser" dataKey="code" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr [pSelectableRow]="users">
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
-    <div class="section-box">
+    <div class="section-box --large">
         <p>Events</p>
+        <p-table [value]="users" selectionMode="single" [(selection)]="selectedUser" dataKey="code" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowUnselect($event)" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr [pSelectableRow]="users">
+                    <td>{{ users.prod }}</td>
+                    <td>{{ users.stat }}</td>
+                    <td>{{ users.loc }}</td>
+                    <td>11:27</td>
+                    <td>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Submit"></p-button> 
+                        <p-button label="Primary" [outlined]="true"></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
     </div>
 
 
