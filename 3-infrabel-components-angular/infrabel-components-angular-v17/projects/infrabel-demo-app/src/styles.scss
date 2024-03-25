@@ -105,7 +105,7 @@ body:has(demo-menu.--is-hidden) {
   &.--transparent {
     background-color: transparent;
   }
-  
+
   &.--large {
     grid-column: 1 / -1;
     min-height: 300px;
@@ -114,7 +114,7 @@ body:has(demo-menu.--is-hidden) {
   &.--extended {
     grid-column: 1 / -1;
     min-height: 300px;
-    
+
     --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--side-navigation-width)}) / -2);
 
     @include media('min', 1124) {
@@ -134,8 +134,17 @@ body:has(demo-menu.--is-hidden) {
 }
 
 
-    
+
 p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);
   border-color: var(--theme-border-divider);
 }
+
+.tooltip-slider {
+  width: 50px;
+  height: 50px;
+  background-color: black;
+  color: white;
+  margin: 10px;
+}
+

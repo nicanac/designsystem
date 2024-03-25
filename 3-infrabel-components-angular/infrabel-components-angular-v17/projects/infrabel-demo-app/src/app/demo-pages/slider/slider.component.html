@@ -19,6 +19,8 @@
     <p-slider
       class="w-full"
       [(ngModel)]="value1"
+      [value]="value1"
+      [unit]="unit"
       [min]="0"
       [max]="500"
       infTooltipSlider
@@ -46,11 +48,13 @@
     </label>
     <p-inputNumber
       [(ngModel)]="value2"
-      suffix="€"
+      suffix=" €"
     ></p-inputNumber>
     <p-slider
       class="w-full"
       [(ngModel)]="value2"
+      [value]="value2"
+      [unit]="unit"
       [min]="0"
       [max]="500"
       [step]="100"
@@ -85,6 +89,8 @@
     <p-slider
       class="w-full"
       [(ngModel)]="rangeValues"
+      [value]="rangeValues"
+      [unit]="unit"
       [min]="0"
       [max]="500"
       [range]="true"
