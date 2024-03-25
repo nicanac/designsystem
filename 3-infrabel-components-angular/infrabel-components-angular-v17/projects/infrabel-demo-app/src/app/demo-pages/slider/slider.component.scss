@@ -1,0 +1,43 @@
+.w-full {
+  width: 100%;
+}
+.p-slider-steps {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--spacing-m);
+}
+.step {
+  position: relative;
+  &:not(:empty) {
+    &::after {
+      content: '';
+      display: block;
+      height: 4px;
+      width: 1px;
+      background-color: black;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: -8px;
+    }
+  }
+
+  &.--step-icon {
+    &::before {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 1px;
+      background-color: black;
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: calc((#{var(--spacing-m)}* -1) - 1px);
+    }
+  }
+}
+.cursor:after {
+  content: attr(data-current-value);
+  display: contents;
+}

@@ -33,3 +33,4 @@ export * from './icons/icons.component';
 export * from './badge/badge.component';
 export * from './tooltip/tooltip.component';
 export * from './tabs/tabs.component';
+export * from './slider/slider.component'

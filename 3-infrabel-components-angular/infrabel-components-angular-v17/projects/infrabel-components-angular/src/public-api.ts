@@ -18,4 +18,5 @@ export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
+export * from './lib/slider/tooltip-slider.directive';
 

@@ -1,0 +1,29 @@
+import { Component } from '@angular/core';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { InputTextModule } from 'primeng/inputtext';
+import { SliderModule } from 'primeng/slider';
+import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
+import { TooltipSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/tooltip-slider.directive';
+import { FormsModule } from '@angular/forms';
+
+
+@Component({
+  selector: 'slider',
+  standalone: true,
+  imports: [
+    FormsModule,
+    SliderModule,
+    DemoPageTitleComponent,
+    InputNumberModule,
+    InputTextModule,
+    TooltipSliderDirective,
+    
+  ],
+  templateUrl: './slider.component.html',
+  styleUrl: './slider.component.scss',
+})
+export class SliderComponent {
+  value1: number = 0;
+  value2!: number;
+  rangeValues: number[] = [0, 500];
+}

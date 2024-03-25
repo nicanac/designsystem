@@ -32,7 +32,8 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TooltipComponent
+  TooltipComponent,
+  SliderComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -188,9 +189,9 @@ export const formRoutes: Routes = [
   },
   {
     path: 'input-slider',
-    component: EmptyPageComponent,
+    component: SliderComponent,
     title: 'Slider',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'input-files',
