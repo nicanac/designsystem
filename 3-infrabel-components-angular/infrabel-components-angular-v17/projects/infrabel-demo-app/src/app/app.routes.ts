@@ -29,6 +29,7 @@ import {
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
+  TileComponent,
   TimePickerComponent,
   SearchBarComponent,
 } from './demo-pages';
@@ -297,9 +298,9 @@ export const listTablesRoutes: Routes = [
 export const contentBlocksRoutes: Routes = [
   {
     path: 'tile',
-    component: EmptyPageComponent,
+    component: TileComponent,
     title: 'Tile',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'card',
