@@ -32,8 +32,7 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  TooltipComponent
-  SearchBarComponent,
+  TooltipComponent,
   UploadComponent
 } from './demo-pages';
 
