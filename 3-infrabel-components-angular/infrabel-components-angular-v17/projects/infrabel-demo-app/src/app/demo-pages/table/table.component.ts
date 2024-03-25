@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { TableModule } from 'primeng/table';
+import { TableModule, Table } from 'primeng/table';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
+import { DropdownModule } from 'primeng/dropdown'; 
+import { TagModule } from 'primeng/tag';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
@@ -13,13 +15,18 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     TableModule,
     FormsModule,
     ButtonModule,
+    TagModule,
+    DropdownModule,
     CommonModule,
   ],
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
 })
 export class TableComponent {
-  now: string;
+
+  loading: boolean;
+
+  activityValues: number[] = [0, 100];
 
   users = [
       { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User_1' },
@@ -42,9 +49,30 @@ export class TableComponent {
     ];
 
     constructor() {
-      setInterval(() => {
-        this.now = new Date().toString().split(' ')[4];
-      }, 1);
+      this.loading = false;
     }
+
+    clear(table: Table) {
+      table.clear();
+    }
+
+    getSeverity(status: string) {
+      switch (status) {
+        case 'Error':
+          return 'danger';
+
+        case 'Success':
+          return 'success';
+
+        case 'Pending':
+          return 'warning';
+
+        case 'New':
+          return null;
+
+        default :
+          return null;
+      }
+  }
 }
 
