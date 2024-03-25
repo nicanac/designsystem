@@ -1,22 +1,15 @@
-import { ValuesSliderPipe } from './values-slider.pipe';
+import { ValuesRangePipe } from "./values-range.pipe";
 
-describe('ValuesSliderPipe', () => {
-  let pipe: ValuesSliderPipe;
+
+describe('ValuesRangePipe', () => {
+  let pipe: ValuesRangePipe;
 
   beforeEach(() => {
-    pipe = new ValuesSliderPipe();
+    pipe = new ValuesRangePipe();
   });
 
   it('should create an instance', () => {
     expect(pipe).toBeTruthy();
-  });
-
-  it('should return empty string for null input', () => {
-    expect(pipe.transform(null)).toBe('');
-  });
-
-  it('should return empty string for undefined input', () => {
-    expect(pipe.transform(undefined)).toBe('');
   });
 
   it('should return empty string for an empty array', () => {

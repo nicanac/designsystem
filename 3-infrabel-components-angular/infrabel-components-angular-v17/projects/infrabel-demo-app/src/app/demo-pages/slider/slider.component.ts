@@ -5,7 +5,9 @@ import { SliderModule } from 'primeng/slider';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { TooltipSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/tooltip-slider.directive';
 import { FormsModule } from '@angular/forms';
-import { ValuesSliderPipe } from '../../../../../infrabel-components-angular/src/lib/slider/values-slider.pipe';
+import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/lib/slider/values-range.pipe';
+
+
 
 
 @Component({
@@ -18,10 +20,10 @@ import { ValuesSliderPipe } from '../../../../../infrabel-components-angular/src
     InputNumberModule,
     InputTextModule,
     TooltipSliderDirective,
-    ValuesSliderPipe,
-    
+    ValuesRangePipe,
+
   ],
-  providers: [ValuesSliderPipe],
+  providers: [ValuesRangePipe],
   templateUrl: './slider.component.html',
   styleUrl: './slider.component.scss',
 })
