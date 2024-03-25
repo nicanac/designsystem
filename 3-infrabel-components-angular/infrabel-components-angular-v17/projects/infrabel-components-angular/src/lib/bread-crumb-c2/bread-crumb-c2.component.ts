@@ -19,9 +19,7 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 export class BreadCrumbC2Component implements OnInit{
 
   @ViewChild('overlayPanel') overlayPanel: OverlayPanel;
-
   itemsReponsive: MenuItem[] | undefined;
-  i =0;
 
   ngOnInit() {
     this.itemsReponsive = [{ label: 'Home Long Text ', index:1 }, { label: 'Software' }, { label: 'Project Management'}, { label: 'Microsoft Project' }];
@@ -37,6 +35,6 @@ export class BreadCrumbC2Component implements OnInit{
 
 
   onOverlayPanelToggled($event: string) {
-        this.toggleOverlayPanel($event);
+    this.toggleOverlayPanel($event);
   }
 }
