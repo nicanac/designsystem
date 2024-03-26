@@ -1,0 +1,23 @@
+.p-fieldset {
+    border-radius: 0;
+    border: none;
+}
+
+.p-fieldset-legend {
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: var(--spacing-s);
+    width: 100%;
+    text-align: left;
+    color:  var(--theme-text-subdued);
+    border: none;
+    border-bottom: solid 1px currentColor;
+    border-radius: 0;
+    background-color: transparent;
+    @include text-default;
+}
+
+.p-fieldset-content {
+    padding: var(--spacing-l) 0 ;
+    @include make-form-list;
+}

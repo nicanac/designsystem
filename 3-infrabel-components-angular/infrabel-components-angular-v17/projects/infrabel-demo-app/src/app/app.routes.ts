@@ -1,7 +1,11 @@
 import { Routes } from '@angular/router';
 import {
-  ActionMenuComponent,
+  DemoActionMenuComponent,
   AppnameLogoPageComponent,
+  AccordionComponent,
+  AccordionFAQComponent,
+  AvatarComponent,
+  BadgeComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -19,19 +23,21 @@ import {
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  ListComponent,
+  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
   RangeDatePickerComponent,
+  SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
-  SearchBarComponent,
-  AvatarComponent,
+  TooltipComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -43,7 +49,7 @@ export enum StatusClass {
 
 export const visualsMediaRoutes: Routes = [
   {
-    path: 'appname-logo',
+    path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
     data: { statusClass: StatusClass.VALIDATED },
@@ -58,7 +64,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'icons',
     component: IconsComponent,
     title: 'Icons',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'illustrative-icons',
@@ -70,7 +76,7 @@ export const visualsMediaRoutes: Routes = [
 
 export const actionRoutes: Routes = [
   {
-    path: '',
+    path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
     data: { statusClass: StatusClass.TO_VALIDATE },
@@ -101,7 +107,7 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'action-menu',
-    component: ActionMenuComponent,
+    component: DemoActionMenuComponent,
     title: 'Action menu',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -203,6 +209,12 @@ export const formRoutes: Routes = [
     title: 'Range Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
+  {
+    path: 'listbox',
+    component: ListboxComponent,
+    title: 'List(box)',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
 
 export const navigationRoutes: Routes = [
@@ -227,8 +239,8 @@ export const navigationRoutes: Routes = [
   {
     path: 'table-pagination',
     component: TablePaginatorComponent,
-    title: 'Table Pagination',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    title: 'Pagination Table',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'header-navigation',
@@ -259,9 +271,9 @@ export const navigationRoutes: Routes = [
 export const listTablesRoutes: Routes = [
   {
     path: 'list',
-    component: EmptyPageComponent,
+    component: ListComponent,
     title: 'List',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'table',
@@ -310,15 +322,15 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'accordion',
-    component: EmptyPageComponent,
+    component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'accordionfaq',
-    component: EmptyPageComponent,
+    component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'carrousel',
@@ -337,9 +349,9 @@ export const contentBlocksRoutes: Routes = [
 export const overlaysRoutes: Routes = [
   {
     path: 'tooltip',
-    component: EmptyPageComponent,
+    component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'notification-dropdown',
@@ -382,9 +394,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'badge',
-    component: EmptyPageComponent,
+    component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'status-chip',

@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { PositionDropdownDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 interface ListElement {
   name: string;
@@ -21,7 +21,7 @@ interface ListElement {
     DropdownModule,
     MultiSelectModule,
     DemoPageTitleComponent,
-    PositionDropdownDirective,
+    PositionDirective,
   ],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',

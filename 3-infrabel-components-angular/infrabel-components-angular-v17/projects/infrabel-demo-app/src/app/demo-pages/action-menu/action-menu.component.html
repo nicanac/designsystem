@@ -3,12 +3,13 @@
   <h3 class="section-title --subtitle">Actions menu</h3>
   <div class="section-box --large">
     <p-button
+      #btn
       icon="far fa-plus"
       iconPos="right"
       [outlined]="true"
       (click)="menu.toggle($event)"
     ></p-button>
-    <p-tieredMenu
+    <inf-action-menu
       #menu
       [model]="items"
       [popup]="true"
@@ -23,12 +24,11 @@
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
-            [infDismissAutoClose]="menu"
             [(ngModel)]="inputSwitchChecked"
           />
         </div>
         } @else {
-        <div class="p-menuitem-link">
+        <a class="p-menuitem-link">
           @if(item.icon) {
           <span
             [class]="item.icon"
@@ -39,14 +39,14 @@
             class="p-menuitem-text"
             [innerHTML]="item.label"
           ></span>
-        </div>
+        </a>
         }
       </ng-template>
-    </p-tieredMenu>
+    </inf-action-menu>
   </div>
 
   <div class="section-box --large">
-    <p-tieredMenu [model]="items">
+    <inf-action-menu [model]="items">
       <ng-template
         pTemplate="item"
         let-item
@@ -60,7 +60,7 @@
           />
         </div>
         } @else {
-        <div class="p-menuitem-link">
+        <a class="p-menuitem-link">
           @if(item.icon) {
           <span
             [class]="item.icon"
@@ -71,9 +71,10 @@
             class="p-menuitem-text"
             [innerHTML]="item.label"
           ></span>
-        </div>
+        </a>
         }
-      </ng-template></p-tieredMenu
+      </ng-template></inf-action-menu
     >
   </div>
 </section>
+
