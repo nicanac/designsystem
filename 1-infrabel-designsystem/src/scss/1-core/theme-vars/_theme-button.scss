@@ -48,7 +48,7 @@ $theme-colors: map-extend(
         ),
         "button-primary-surface-pressed": (
             'light': var(--theme-primary-pressed),
-            'dark': #26CEFD,
+            'dark': var(--theme-primary-pressed),
         ),
         "button-primary-text-pressed": (
             'light': var(--color-white),
