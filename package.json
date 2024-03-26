@@ -6,4 +6,3 @@
     "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib:coverage"
   }
 }
-
