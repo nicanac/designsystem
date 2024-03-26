@@ -2,42 +2,55 @@
   <h2 class="section-title">Indicators</h2>
   <!-- Tag/Chip -->
   <demo-page-title subtitle></demo-page-title>
+  <div class="section-box">
 
-  <h6>Tag Set Edit</h6>
+    <inf-tag-set-choice [tags]="singleDemo"></inf-tag-set-choice>
+
+  </div>
+  <div class="section-box">
+
+    <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
+
+  </div>
+
+  <h4 class="section-title --subtitle">Tag Set Choice</h4>
   <div class="section-box --large">
-    <div style="display: inline">
+    <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
+  </div>
+
+  <h4 class="section-title --subtitle">Tag Set Edit</h4>
+  <div class="section-box --large">
+    <form [formGroup]="tagSetForm" (ngSubmit)="onAddFruit()" class="form-inline-wrapper">
       <input
-        #fruitInput
+        [formControl]="tagSetForm.controls.fruitInput"
+        type="text"
+        pInputText
         placeholder="Fruit"
-        type="text"
+        [(ngModel)]="fruitInputValue"
       />
-      <input
+      <!-- <input
         #iconInput
-        placeholder="Icon Class e. g. far fa-icons"
         type="text"
+        pInputText
+        placeholder="Icon Class e. g. far fa-icons"
       />
       <p-checkbox
         [(ngModel)]="disabledCheckBoxChecked"
         [binary]="true"
         label="Disabled"
-      ></p-checkbox>
-      <button
-        (click)="
-          addFruit(fruitInput.value, iconInput.value, disabledCheckBoxChecked)
-        "
+      ></p-checkbox> -->
+      <p-button
+        label="Add"
+        type="ngSubmit"
       >
-        Add
-      </button>
-    </div>
+      </p-button>
+    </form>
+    <br><br>
     <inf-tag-set-edit
+      #tagSetFruits
       [tags]="fruits"
       [removable]="true"
     ></inf-tag-set-edit>
-  </div>
-
-  <h6>Tag Set Choice</h6>
-  <div class="section-box --large">
-    <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
   </div>
 </section>
 

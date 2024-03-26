@@ -1,0 +1,141 @@
+import { Directive, EventEmitter, Input, Renderer2 } from '@angular/core';
+import { Calendar } from 'primeng/calendar';
+import { TieredMenu } from 'primeng/tieredmenu';
+import { tap } from 'rxjs';
+import { InfUtils } from '../inf-utils';
+import { MultiSelect } from 'primeng/multiselect';
+import { OverlayPanel } from 'primeng/overlaypanel';
+export enum overlayCls {
+  TOP = 'p-overlay--top',
+  RIGHT = 'p-overlay--right',
+  BOTTOM = 'p-overlay--bottom',
+  LEFT = 'p-overlay--left',
+}
+@Directive({
+  selector: '[infPosition]',
+  standalone: true,
+})
+export class PositionDirective {
+  private destroy$ = InfUtils.destroy();
+  private _host: any;
+  private el: HTMLElement;
+  private triggerEl: HTMLElement;
+  private triggerEvent: EventEmitter<any>;
+  private overlay: Element;
+  constructor(private renderer: Renderer2) {}
+  get host() {
+    return this._host;
+  }
+
+  @Input() set infPositionFrom(val: any) {
+    this.triggerEl = val?.el?.nativeElement || val;
+  }
+
+  @Input({ alias: 'infPosition', required: true }) set host(val: any) {
+    if (!val) return;
+    this._host = val;
+    this.el = this._host.el.nativeElement;
+    this.triggerEvent = this.host.onShow;
+
+    if (this.host instanceof MultiSelect) {
+      this.triggerEvent = this.host.onPanelShow;
+    }
+
+    if (this.host instanceof TieredMenu) {
+      setTimeout(() => {
+        if (!this.triggerEl)
+          console.error(
+            'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
+          );
+        this.handleTieredMenu();
+      });
+      return;
+    }
+
+    if (this.host instanceof OverlayPanel) {
+      this.handleOverlayPanel();
+      return;
+    }
+
+    if (this.host instanceof Calendar) {
+      this.handleCalendar();
+      return;
+    }
+    this.handleDefaultOverlay();
+  }
+
+  private handleDefaultOverlay() {
+    this.subscribeToShowEvent(() => {
+      this.overlay = this.el.querySelector('.p-overlay');
+      this.getPositionAndAddClass();
+    });
+  }
+
+  private handleOverlayPanel() {
+    this.subscribeToShowEvent(() => {
+      this.overlay = this.el.querySelector('.p-overlaypanel');
+      this.getPositionAndAddClass();
+    });
+  }
+
+  private handleTieredMenu() {
+    this.subscribeToShowEvent(() => {
+      this.overlay = this.el.querySelector('.p-tieredmenu-overlay');
+      this.getPositionRelativeToTrigger();
+    });
+  }
+
+  private handleCalendar() {
+    this.subscribeToShowEvent(() => {
+      this.overlay = this.el.querySelector('.p-datepicker');
+      this.getPositionAndAddClass();
+    });
+  }
+
+  private subscribeToShowEvent(callBackFn: () => void) {
+    this.triggerEvent.pipe(this.destroy$(), tap(callBackFn)).subscribe();
+  }
+
+  private getPositionAndAddClass() {
+    setTimeout(() => {
+      if (this.triggerEl) this.getPositionRelativeToTrigger();
+      else this.getPositionDefault();
+    });
+  }
+
+  private getPositionRelativeToTrigger() {
+    const refData = this.triggerEl.getBoundingClientRect();
+    const overlayData = this.overlay.getBoundingClientRect();
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(overlayData.top < refData.bottom),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(overlayData.left < refData.left),
+    );
+  }
+
+  private getPositionDefault() {
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(
+        parseInt((<HTMLElement>this.overlay).style.top.replace('px', '')) < 0,
+      ),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(
+        parseInt((<HTMLElement>this.overlay).style.left.replace('px', '')) < 0,
+      ),
+    );
+  }
+
+  private getVerticalClass(isAbove = false) {
+    return isAbove ? overlayCls.TOP : overlayCls.BOTTOM;
+  }
+
+  private getHorizontalClass(isLeft = false) {
+    return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
+  }
+}

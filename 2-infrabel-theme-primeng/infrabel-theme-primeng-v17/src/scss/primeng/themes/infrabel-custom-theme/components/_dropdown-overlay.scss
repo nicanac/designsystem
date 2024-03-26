@@ -1,0 +1,24 @@
+.p-overlay {
+    background: var(--theme-bg-page-lvl-100);
+    box-shadow: var(--shadow-s);
+    border-radius: var(--radius-l);
+    padding: 0;
+
+    &:has(.p-autocomplete-items:empty) {
+        display: none;
+    }
+
+    &--bottom {
+        margin-top: var(--spacing-s);
+    }
+
+    &--top {
+        margin-top: calc(#{var(--spacing-s)} * -1);
+    }
+}
+
+.p-overlay-content {
+    padding-right: var(--spacing-s);
+    padding-top: var(--spacing-s);
+    padding-bottom: var(--spacing-s);
+}

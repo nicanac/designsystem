@@ -5,6 +5,7 @@
         "long": "hour",
         "short": "h"
       }
-    }
+    },
+    "pageReport": "Showing {first} to {last} of {totalRecords} entries"
   }
 }

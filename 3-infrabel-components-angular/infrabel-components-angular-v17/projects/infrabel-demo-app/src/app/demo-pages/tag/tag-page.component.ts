@@ -1,12 +1,19 @@
 import { Component, ViewChild } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule
+} from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
+import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
 import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-choice';
 import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
 import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'inf-tag-page',
@@ -19,59 +26,75 @@ import { FormsModule } from '@angular/forms';
     TagSetEditComponent,
     TagSetChoiceComponent,
     CheckboxModule,
-    FormsModule
+    FormsModule,
+    ButtonModule,
+    InputTextModule,
+    ReactiveFormsModule,
   ],
 })
 export class TagPageComponent {
-  @ViewChild(TagSetEditComponent) tagSetComponent: TagSetEditComponent;
+  @ViewChild('tagSetFruits') tagSetFruits: TagSetEditComponent;
 
   disabledCheckBoxChecked = true;
 
+  fruitInputValue = '';
+  tagSetForm = new FormGroup({
+    fruitInput: new FormControl<string>(this.fruitInputValue),
+  });
+
+  singleDemo: Tag[] = [{ label: 'Technician', icon: null, disabled: false }];
+
   fruits: Tag[] = [
-    { label: 'Apple', iconClass: null, disabled: false },
-    { label: 'Banana', iconClass: null, disabled: true },
-    { label: 'Cherry', iconClass: 'far fa-icons', disabled: false },
-    { label: 'Strawberry', iconClass: 'far fa-icons', disabled: true },
+    { label: 'Apple', icon: null, disabled: false },
+    { label: 'Banana', icon: null, disabled: true },
+    { label: 'Cherry', icon: 'far fa-icons', disabled: false },
+    { label: 'Strawberry', icon: 'far fa-icons', disabled: false },
   ];
 
   furniture: TagChoice[] = [
-    { label: 'Armchair', iconClass: null, selected: false, disabled: false },
-    { label: 'Bed', iconClass: null, selected: false, disabled: true },
-    { label: 'Carpet', iconClass: null, selected: true, disabled: false },
-    { label: 'Chair', iconClass: null, selected: true, disabled: true },
+    { label: 'Armchair', icon: null, selected: false, disabled: false },
+    { label: 'Bed', icon: null, selected: false, disabled: false },
+    { label: 'Carpet', icon: null, selected: false, disabled: false },
+    { label: 'Chair', icon: null, selected: false, disabled: false },
     {
       label: 'Desk',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: false,
       disabled: false,
     },
     {
       label: 'Lamp',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
+      selected: false,
+      disabled: false,
+    },
+    {
+      label: 'Mirror',
+      icon: 'far fa-icons',
       selected: false,
       disabled: true,
     },
     {
-      label: 'Mirror',
-      iconClass: 'far fa-icons',
-      selected: true,
-      disabled: false,
-    },
-    {
       label: 'Workbench',
-      iconClass: 'far fa-icons',
+      icon: 'far fa-icons',
       selected: true,
       disabled: true,
     },
   ];
 
-  addFruit(fruit: string, iconClass: string, disabled: boolean) {
-    if (!!fruit) {
-      this.tagSetComponent.addTag({
-        label: fruit,
-        iconClass: iconClass,
-        disabled: disabled,
+  onAddFruit() {
+    this.addFruit();
+  }
+
+  private addFruit() {
+    if (!!this.fruitInputValue) {
+      const added = this.tagSetFruits.addTag({
+        label: this.fruitInputValue,
+        icon: 'far fa-icons',
       });
+      if (added) {
+        this.fruitInputValue = '';
+      }
     }
   }
 }

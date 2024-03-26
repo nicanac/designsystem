@@ -1,0 +1,103 @@
+inf-tag-set-choice,
+inf-tag-set-edit {
+    max-width: 100%;
+}
+
+p-tag {
+    display: inline-block;
+
+    &.p-disabled {
+        opacity: 1;
+    }
+
+    &:focus {
+        outline: none;
+    }
+    
+    &:focus-visible {
+        outline: none;
+    }
+}
+
+.p-tag {
+    display: inline-flex;
+    gap: var(--spacing-s);
+    height: 2.4rem;
+    @include text-xs;
+    color: var(--theme-tag-text);
+    background-color: var(--theme-tag-surface);
+    border: solid currentColor 1px;
+    line-height: 1;
+    padding: var(--spacing-xs) var(--spacing-s);
+    border-radius: 10rem;
+    // & > * + *:not(:empty) {
+    //     margin-left: var(--spacing-s);
+    // }
+
+
+    .p-highlight & {
+        background-color: var(--theme-tag-active-surface);
+        border-color: transparent;
+
+        @include no-touch-device {
+            &:hover {
+                background-color: var(--theme-tag-active-hover-surface);
+            }
+        }
+    }
+
+    .p-disabled & {
+        &,
+        &.p-highlight {
+            border-color: transparent;
+            color: var(--theme-text-disabled);
+            background-color: var(--theme-tag-disabled-surface);
+        }
+    }
+
+    p-tag:focus-visible &,
+    p-tag:has(button:focus-visible) & {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+        outline-offset: 0.2rem;
+        color: var(--theme-tag-hover-text);
+    }
+
+    button {
+        margin: 0;
+        padding: 0;
+        @include btn-reset;
+        color: inherit;
+        order: 10;
+    }
+}
+
+.p-tag-set {
+    @include touch-device {
+        width: 100%;
+    }
+
+    .p-tag {
+        cursor: pointer;
+        user-select: none;
+
+        &:hover {
+            color: var(--theme-tag-hover-text);
+        }
+    }
+}
+
+.p-tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+
+    @include touch-device {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scroll-snap-align: start;
+        @include hide-scrollbar;
+    }
+}

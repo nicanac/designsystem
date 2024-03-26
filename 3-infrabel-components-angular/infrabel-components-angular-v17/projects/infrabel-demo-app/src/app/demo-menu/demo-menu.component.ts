@@ -5,7 +5,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { MenuModule } from 'primeng/menu';
-import { AppnameLogoComponent } from '../../../../infrabel-components-angular/src/public-api';
 import {
   visualsMediaRoutes,
   actionRoutes,
@@ -16,6 +15,7 @@ import {
   overlaysRoutes,
   indicatorsRoutes,
 } from '../app.routes';
+import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-menu',
@@ -25,7 +25,6 @@ import {
     MenuModule,
     SharedModule,
     ButtonModule,
-    AppnameLogoComponent,
     TranslateModule,
   ],
   templateUrl: './demo-menu.component.html',
@@ -33,6 +32,7 @@ import {
 })
 export class DemoMenuComponent implements OnInit {
   items: MenuItem[] | undefined;
+  private destroy$ = InfUtils.destroy();
 
   constructor(
     private el: ElementRef,
@@ -40,7 +40,7 @@ export class DemoMenuComponent implements OnInit {
     private translate: TranslateService,
   ) {
     // Primeng bug: no possibility to translate submenu headers
-    this.translate.onLangChange.subscribe(() => {
+    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
       this.ngOnInit();
     });
   }
@@ -48,48 +48,44 @@ export class DemoMenuComponent implements OnInit {
   ngOnInit() {
     this.items = [
       {
-        label: this.translate.instant('app.visuals'),
+        label: '📷 ' + this.translate.instant('app.visuals'),
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
-        label: this.translate.instant('app.navigation'),
-        items: this.mapRoutes(navigationRoutes),
-      },
-      {
-        label: this.translate.instant('app.actions'),
+        label: '🔔 ' + this.translate.instant('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
-        label: this.translate.instant('app.formElements'),
+        label: '✍ ' + this.translate.instant('app.formElements'),
         items: this.mapRoutes(formRoutes),
       },
       {
-        label: 'Navigation',
+        label: '🧭 ' + this.translate.instant('app.navigation'),
         items: this.mapRoutes(navigationRoutes),
       },
       {
-        label: 'List & Tables',
+        label: '📂 ' + 'List & Tables',
         items: this.mapRoutes(listTablesRoutes),
       },
       {
-        label: 'Content Blocks',
+        label: '📰 ' + 'Content Blocks',
         items: this.mapRoutes(contentBlocksRoutes),
       },
       {
-        label: 'Overlays',
+        label: '🚡 ' + 'Overlays',
         items: this.mapRoutes(overlaysRoutes),
       },
       {
-        label: 'Indicators',
+        label: '📌 ' + 'Indicators',
         items: this.mapRoutes(indicatorsRoutes),
       },
     ];
   }
 
   toggleMenu() {
-    if (!this.el.nativeElement.classList.value.includes('--full-height'))
-      this.renderer.addClass(this.el.nativeElement, '--full-height');
-    else this.renderer.removeClass(this.el.nativeElement, '--full-height');
+    if (!this.el.nativeElement.classList.value.includes('--is-hidden'))
+      this.renderer.addClass(this.el.nativeElement, '--is-hidden');
+    else this.renderer.removeClass(this.el.nativeElement, '--is-hidden');
   }
 
   private mapRoutes(routes: Routes) {

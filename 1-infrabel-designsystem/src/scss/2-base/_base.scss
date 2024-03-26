@@ -14,6 +14,10 @@ body {
   font-family: var(--font-family-main);
   font-size: var(--fz-default);
   margin: 0;
+
+  &:has(header) {
+    padding-top: var(--header-height);
+  }
 }
 
 

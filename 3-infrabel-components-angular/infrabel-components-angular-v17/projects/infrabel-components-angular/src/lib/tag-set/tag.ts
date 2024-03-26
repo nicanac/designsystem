@@ -1,5 +1,8 @@
 export interface Tag {
   label: string;
-  iconClass?: string | null;
+  url?: string;
+  routerLink?: string;
+  icon?: string;
   disabled?: boolean;
 }
+

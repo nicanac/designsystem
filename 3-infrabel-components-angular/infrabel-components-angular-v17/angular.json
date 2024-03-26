@@ -95,6 +95,11 @@
               "projects/infrabel-demo-app/src/assets",
               {
                 "glob": "**/*",
+                "input": ".for_deploy",
+                "output": ""
+              },
+              {
+                "glob": "**/*",
                 "input": "./projects/infrabel-components-angular/src/assets/",
                 "output": "assets/"
               },

@@ -5,6 +5,7 @@
         "long": "uur",
         "short": "u"
       }
-    }
+    },
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}"
   }
 }
