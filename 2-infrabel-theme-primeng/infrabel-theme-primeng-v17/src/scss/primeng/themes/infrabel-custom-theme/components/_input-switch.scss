@@ -62,15 +62,5 @@
             animation: animateSwitchHandle .2s linear 0s 1 normal both ;
         }
     }
-
-    // .p-inputswitch.p-inputswitch-checked &::before {
-    //     // transform: none;
-    // }
-
    
-   
-}
-
-.p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
-    // transform: translateX(calc($inputSwitchHandleWidth - 0.1rem));
 }
