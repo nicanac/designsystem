@@ -21,6 +21,7 @@
 
   @include media("min", "phone") {
     --sidebar-padding: var(--spacing-xl);
+    max-width: 51rem;
   }
 
   @include media("min", "desktop") {
