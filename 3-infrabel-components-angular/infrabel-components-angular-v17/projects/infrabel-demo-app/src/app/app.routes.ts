@@ -31,7 +31,7 @@ import {
   TextAreaComponent,
   TimePickerComponent,
   SearchBarComponent,
-  AvatarComponent
+  AvatarComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -201,11 +201,9 @@ export const formRoutes: Routes = [
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS }
-  }
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
 ];
-
-
 
 export const navigationRoutes: Routes = [
   {
@@ -380,7 +378,7 @@ export const indicatorsRoutes: Routes = [
     path: 'avatar',
     component: AvatarComponent,
     title: 'Avatar',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'badge',
@@ -429,7 +427,7 @@ export const indicatorsRoutes: Routes = [
     component: DividerComponent,
     title: 'Divider',
     data: { statusClass: StatusClass.TO_VALIDATE },
-  }
+  },
 ];
 
 export const routes: Routes = [
@@ -444,3 +442,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
