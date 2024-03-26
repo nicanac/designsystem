@@ -1,10 +1,17 @@
-import { Directive, EventEmitter, Input, Renderer2 } from '@angular/core';
+import {
+  Directive,
+  EventEmitter,
+  Inject,
+  Input,
+  Renderer2,
+} from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { DOCUMENT } from '@angular/common';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -22,7 +29,10 @@ export class PositionDirective {
   private triggerEl: HTMLElement;
   private triggerEvent: EventEmitter<any>;
   private overlay: Element;
-  constructor(private renderer: Renderer2) {}
+  constructor(
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document,
+  ) {}
   get host() {
     return this._host;
   }
@@ -53,7 +63,13 @@ export class PositionDirective {
     }
 
     if (this.host instanceof OverlayPanel) {
-      this.handleOverlayPanel();
+      setTimeout(() => {
+        if (!this.triggerEl)
+          console.error(
+            'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
+          );
+        this.handleOverlayPanel();
+      });
       return;
     }
 
@@ -66,28 +82,36 @@ export class PositionDirective {
 
   private handleDefaultOverlay() {
     this.subscribeToShowEvent(() => {
-      this.overlay = this.el.querySelector('.p-overlay');
+      this.overlay =
+        this.el.querySelector('.p-overlay') ||
+        this.document.body.querySelector('.p-overlay');
       this.getPositionAndAddClass();
     });
   }
 
   private handleOverlayPanel() {
     this.subscribeToShowEvent(() => {
-      this.overlay = this.el.querySelector('.p-overlaypanel');
-      this.getPositionAndAddClass();
+      this.overlay =
+        this.el.querySelector('.p-overlaypanel') ||
+        this.document.body.querySelector('.p-overlaypanel');
+      this.getPositionRelativeToTrigger();
     });
   }
 
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
-      this.overlay = this.el.querySelector('.p-tieredmenu-overlay');
+      this.overlay =
+        this.el.querySelector('.p-tieredmenu-overlay') ||
+        this.document.body.querySelector('.p-tieredmenu-overlay');
       this.getPositionRelativeToTrigger();
     });
   }
 
   private handleCalendar() {
     this.subscribeToShowEvent(() => {
-      this.overlay = this.el.querySelector('.p-datepicker');
+      this.overlay =
+        this.el.querySelector('.p-datepicker') ||
+        this.document.body.querySelector('.p-datepicker');
       this.getPositionAndAddClass();
     });
   }
