@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { TableModule, Table } from 'primeng/table';
+import { TableModule } from 'primeng/table';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown'; 
+import { MultiSelectModule } from 'primeng/multiselect';
+import { ToastModule } from 'primeng/toast';
 import { TagModule } from 'primeng/tag';
 import { MessageService } from 'primeng/api';
+import {AvatarModule} from 'primeng/avatar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -15,6 +18,7 @@ interface User {
   user: string;
   act: string;
   time: string;
+  image: string;
 }
 
 @Component({
@@ -25,8 +29,11 @@ interface User {
     TableModule,
     FormsModule,
     ButtonModule,
+    ToastModule,
     TagModule,
+    MultiSelectModule,
     DropdownModule,
+    AvatarModule,
     CommonModule,
   ],
   providers: [MessageService],
@@ -36,17 +43,15 @@ interface User {
 export class TableComponent {
   loading: boolean;
 
-  activityValues: number[] = [0, 100];
-
   users = [
-      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User_1' },
-      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User_2' },
-      { prod: 'Brussels', stat: 'Pending', loc: 'Brussels', user: 'User_3' },
-      { prod: 'Johannesbourg', stat: 'Sucess', loc: 'Brussels', user: 'User_4' },
-      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User_5' },
-      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User_6' },
-      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User_7' },
-      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User_8' },
+      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'https://cdn2.iconfinder.com/data/icons/devices-148/512/Airpod-1024.png' },
+      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: 'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
+      { prod: 'Brussels', stat: 'Pending', loc: 'Brussels', user: 'User 3', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
+      { prod: 'Johannesbourg', stat: 'Sucess', loc: 'Brussels', user: 'User 4', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
+      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
+      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'https://a2i2.com/wp-content/uploads/2019/03/blue_books_icon.png' },
+      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
+      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
     ];
   
     cols = [
@@ -64,10 +69,6 @@ export class TableComponent {
       this.loading = false;
     }
 
-    clear(table: Table) {
-      table.clear();
-    }
-
     getSeverity(status: string) {
       switch (status) {
         case 'Error':
@@ -79,20 +80,17 @@ export class TableComponent {
         case 'Pending':
           return 'warning';
 
-        case 'New':
-          return null;
-
         default :
-          return null;
+          return 'info';
       }
   }
 
   onRowSelect(event: any) {
-      this.messageService.add({ severity: 'info', summary: 'Product Selected', detail: event.data.name });
+      this.messageService.add({ severity: 'info', summary: 'User Selected', detail: event.data.name });
   }
 
   onRowUnselect(event: any) {
-      this.messageService.add({ severity: 'info', summary: 'Product Unselected', detail: event.data.name });
+      this.messageService.add({ severity: 'info', summary: 'User Unselected', detail: event.data.name });
   }
 }
 
