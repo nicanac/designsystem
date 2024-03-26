@@ -127,12 +127,12 @@ p-multiselectitem .p-multiselect-item {
 // List of radio buttons / checkboxes
 .p-radiobutton-list,
 .p-checkbox-list {
-    margin-top: var(--spacing-l);
-    margin-bottom: var(--spacing-l);
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-m);
+    // margin-top: var(--spacing-l);
+    // margin-bottom: var(--spacing-l);
 
     &.--row {
         flex-direction: row;

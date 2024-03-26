@@ -1,0 +1,52 @@
+<section class="section">
+    <h2 class="section-title">Form elements</h2>
+
+    <!-- Input Text -->
+    <demo-page-title subtitle></demo-page-title>
+
+    <h3 class="section-title --subtitle">Basic List Elements</h3>
+    <div class="section-box">
+        <p>Normal</p>
+        <ul>
+            @for (item of items; track item){
+                <li>{{item.label}} {{item.value}}</li>
+            }
+        </ul>
+    </div>
+
+    <div class="section-box">
+        <p>Remove icon</p>
+          <ul>
+            @for (item of removeItems; track item){
+                <li>{{item.label}} {{item.value}} <button (click)="deleteItem(item)"><i class="fa fa-remove"></i></button></li>
+            }
+          </ul> 
+    </div>
+
+    <div class="section-box">
+        <p>Icon</p>
+        <ul>
+            @for (item of items; track item){
+                <li><i class="fa fa-face-laugh"></i> {{item.label}} {{item.value}} </li>
+            }
+        </ul>
+    </div>
+
+    <div class="section-box">
+        <p>Avatar</p>
+        <ul>
+            @for (item of items; track item){
+                <li><p-avatar label="{{ item.value }}" size="large" shape="circle"></p-avatar> {{item.label}} {{item.value}} </li>
+            }
+        </ul>
+    </div>
+
+    <div class="section-box --large">
+        <p>Checkbox</p>
+        <ul>
+            @for (item of items; track item){
+                <li><p-checkbox value="{{item.value}}" label="{{item.label}} {{item.value}}"></p-checkbox> <i class="fa fa-comment-alt-captions"></i> </li>
+            }
+          </ul>
+    </div>
+</section>

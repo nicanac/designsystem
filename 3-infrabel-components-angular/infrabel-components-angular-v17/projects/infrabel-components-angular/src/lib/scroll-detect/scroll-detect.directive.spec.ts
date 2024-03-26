@@ -1,0 +1,74 @@
+import { Component } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { SidebarModule } from 'primeng/sidebar';
+import { ScrollDetectDirective } from './scroll-detect.directive';
+
+@Component({
+  template: ` <p-sidebar
+    infScrollDetect=".p-sidebar-content"
+    visible="true"
+  >
+    <ng-template pTemplate="content"> </ng-template>
+  </p-sidebar>`,
+  standalone: true,
+  imports: [SidebarModule, ScrollDetectDirective],
+})
+class TestComponent {}
+
+describe('ScrollDetectDirective', () => {
+  let fixture: ComponentFixture<TestComponent>;
+  let component: TestComponent;
+  let sidebarContent: HTMLElement;
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [TestComponent, NoopAnimationsModule],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(TestComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+    sidebarContent = fixture.nativeElement.querySelector(
+      '.p-sidebar-content',
+    ) as HTMLElement;
+  });
+
+  it('should create an instance', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should not have scrolling class by default', () => {
+    expect(sidebarContent).toBeTruthy();
+    expect(sidebarContent.classList).not.toContain('--scrolling');
+  });
+
+  const scrollBottom = async () => {
+    jest.useFakeTimers();
+    sidebarContent.scrollTo({ left: 0, top: 24 }); // dispatchEvent(new Event('scroll'));
+    sidebarContent.dispatchEvent(new Event('scroll'));
+    jest.advanceTimersByTime(100);
+    await fixture.detectChanges();
+    jest.useRealTimers();
+  };
+
+  const scrollToTop = async () => {
+    jest.useFakeTimers();
+    sidebarContent.scrollTo({ left: 0, top: 0 });
+    sidebarContent.dispatchEvent(new Event('scroll'));
+    jest.advanceTimersByTime(100);
+    await fixture.detectChanges();
+    jest.useRealTimers();
+  };
+
+  it('should add scrolling class when scrolling', async () => {
+    await scrollBottom();
+    expect(sidebarContent.classList).toContain('--scrolling');
+  });
+
+  it('should remove scrolling class when back to top', async () => {
+    await scrollBottom();
+    await scrollToTop();
+    expect(sidebarContent.classList).not.toContain('--scrolling');
+  });
+});

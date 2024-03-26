@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild, forwardRef } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
-import { FormBuilder, FormControl, FormGroup, FormsModule, NG_VALUE_ACCESSOR, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { RangeCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
-import { Calendar, CalendarModule } from 'primeng/calendar';
+import { CalendarModule } from 'primeng/calendar';
 
 @Component({
   selector: 'demo-range-date-picker',
@@ -16,12 +16,7 @@ import { Calendar, CalendarModule } from 'primeng/calendar';
     DemoPageTitleComponent,
     RangeCalendarComponent],
   providers: [
-    JsonPipe,
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => Calendar),
-      multi: true,
-    }
+    JsonPipe
   ],
   templateUrl: './range-date-picker.component.html',
   styleUrl: './range-date-picker.component.scss'

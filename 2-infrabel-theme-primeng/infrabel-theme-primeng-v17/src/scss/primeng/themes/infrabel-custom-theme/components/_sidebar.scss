@@ -3,18 +3,20 @@
   width: 100%;
   background: var(--theme-bg-page-lvl-50);
   outline: solid 150vw var(--theme-overlay-transparent);
+  transition: all 0.4s ease;
 
   @include media("max", "phone") {
     @include touch-device {
       margin-top: 3.4rem;
       height: calc(100% - 3.4rem);
       border-radius: var(--radius-l) var(--radius-l) 0 0;
-    }
-  }
 
-  @include media("min", "phone") {
-    --sidebar-padding: var(--spacing-xl);
-    max-width: 51rem;
+      &:has(.--scrolling) {
+        margin-top: 0;
+        border-radius: 0;
+        height: 100%;
+      }
+    }
   }
 
   @include media("min", "phone") {
@@ -29,6 +31,11 @@
 .p-sidebar-header {
   flex-wrap: wrap;
   padding: var(--spacing-xxl) var(--sidebar-padding);
+  border-bottom: solid transparent 1px;
+
+  .p-sidebar:has(.--scrolling) & {
+    border-color: var(--theme-border-divider);
+  }
 
   h2 {
     @include title("h5");
