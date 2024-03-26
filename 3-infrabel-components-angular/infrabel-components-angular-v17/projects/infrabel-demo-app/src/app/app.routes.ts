@@ -10,6 +10,7 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
+  CounterComponent,
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
@@ -176,9 +177,9 @@ export const formRoutes: Routes = [
   },
   {
     path: 'input-counter',
-    component: EmptyPageComponent,
+    component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'search-bar',

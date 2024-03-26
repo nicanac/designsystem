@@ -1,0 +1,58 @@
+<section class="section">
+    <h2 class="section-title">Form elements</h2>
+
+    <!-- Input Text -->
+    <demo-page-title subtitle></demo-page-title>
+
+    <h3 class="section-title --subtitle">Counter Elements</h3>
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Horizontal with Step</label>
+        <p-inputNumber
+            [(ngModel)]="value3"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="horizontal"
+            spinnerMode="horizontal"
+            [step]="0.25"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+            mode="currency"
+            currency="EUR"
+        ></p-inputNumber>
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Vertical</label>
+        <p-inputNumber [(ngModel)]="value3" 
+            [style]="{'width': '4rem'}" 
+            [showButtons]="true" 
+            buttonLayout="vertical" 
+            spinnerMode="vertical" 
+            nputId="vertical" 
+            decrementButtonClass="p-button-secondary"
+            incrementButtonClass="p-button-secondary" 
+            incrementButtonIcon="fa fa-plus" 
+            decrementButtonIcon="fa fa-minus">
+        </p-inputNumber>
+        
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Dirty</label>
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Disable</label>
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Limit number</label>
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Step number</label>
+    </div>
+        
+</section>
