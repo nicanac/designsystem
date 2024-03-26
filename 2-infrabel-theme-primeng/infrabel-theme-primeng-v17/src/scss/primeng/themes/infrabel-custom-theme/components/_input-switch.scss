@@ -24,6 +24,53 @@
     } 
 }
 
+@keyframes animateSwitchHandle {
+    0% {
+        width: $inputSwitchHandleWidth;
+        left: .4rem;
+    }
+    33% {
+        width: 2.2rem;
+        left: .4rem;
+    }
+    66% {
+        width: 2.2rem;
+        left: 1.3rem;
+    }
+    100% {
+        width: $inputSwitchHandleWidth;
+        left: 1.9rem;
+    }
+}
+
+.p-inputswitch-slider {
+
+    &::before {
+        left: .4rem;
+        border-radius: 100rem;
+        transform: none;
+
+        .p-focus:not(.p-inputswitch-checked) & {
+            animation: animateSwitchHandle .2s linear 0s 1 reverse both ;
+        }
+
+        .p-inputswitch-checked:not(.p-focus) & {
+            left: 1.9rem;
+        }
+
+        .p-focus.p-inputswitch-checked & {
+            animation: animateSwitchHandle .2s linear 0s 1 normal both ;
+        }
+    }
+
+    // .p-inputswitch.p-inputswitch-checked &::before {
+    //     // transform: none;
+    // }
+
+   
+   
+}
+
 .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider:before {
-    transform: translateX(calc($inputSwitchHandleWidth - 0.1rem));
+    // transform: translateX(calc($inputSwitchHandleWidth - 0.1rem));
 }

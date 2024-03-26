@@ -30,6 +30,7 @@ inf-theme-switch p-inputSwitch {
         transition-timing-function: linear;
         transition-duration: 0.4s;
         margin-top: 0;
+        animation: none;
       }
 
       &::before {

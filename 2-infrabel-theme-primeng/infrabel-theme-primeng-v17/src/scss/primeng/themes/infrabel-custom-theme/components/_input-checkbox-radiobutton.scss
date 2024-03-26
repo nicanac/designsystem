@@ -70,6 +70,12 @@ p-multiselectitem .p-multiselect-item {
 
     .p-checkbox-icon {
         color: var(--theme-text-invert);
+
+        &.fa-hyphen::before {
+            display: block;
+            font-weight: 900;
+            transform: translate(0, -.24rem ) scale(2, 1.5);
+        }
     }
 
 
