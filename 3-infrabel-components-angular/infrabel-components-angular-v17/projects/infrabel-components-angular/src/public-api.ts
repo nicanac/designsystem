@@ -6,6 +6,7 @@ export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
+export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
 export * from './lib/inf-utils';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';

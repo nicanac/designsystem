@@ -1,39 +1,91 @@
 <section class="section">
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
-
   <div class="section-box --large">
     <p-fileUpload
       #fileupload
       mode="advanced"
       [auto]="true"
+      [files]="files"
       [multiple]="true"
-      [customUpload]="true"
       [maxFileSize]=10000000
       accept="image/*,application/pdf"
       url="https://www.primefaces.org/cdn/api/upload.php"
-      chooseLabel="Browse"
+      (onBeforeUpload)="onBeforeUpload()"
       (onUpload)="onUpload($event)"
       (onProgress)="onProgress($event)"
-      (onSelect)="onSelect($event)">
+      (onSelect)="onSelect($event)"
+      infFileUploadDragDrop>
       <ng-template pTemplate="content">
-        <div class="drag-and-drop-container">
+        <div class="drop-container">
           <i class="pi pi-cloud-upload"></i>
           <p>{{ 'Drag and drop one or more files to upload' | translate }}</p>
           <p>
             {{ 'or ' | translate }}
-            {{ 'browse' | translate }}
+            <p-button
+              pRipple
+              (focus)="onFocus()"
+              (blur)="onBlur()"
+              (click)="choose()"
+              (keydown.enter)="choose()">
+              {{ 'browse' | translate }}
+            </p-button>
           </p>
           <p>{{ 'Supported files: PDF, SVG, ...' | translate }}</p>
         </div>
-      </ng-template>
-      <ng-template let-file pTemplate="file">
-        <div class="file-item">
-          {{file.name}}
+        <div class="drag-container nodisplay">
+          <p>{{ 'Drop your files here' | translate }}</p>
+          <p>{{ 'And your files will be added to the upload list' | translate }}</p>
         </div>
       </ng-template>
+      <ng-template let-file pTemplate="file"></ng-template>
+    </p-fileUpload>
+
+    @if(hasFiles()) {
+      <div class="p-fileupload-files">
+        @if(filesInProgress?.length) {
+          <label>{{'Uploading' | translate}} - {{progressLabel}} {{'files' | translate}}</label>
+          @for(file of filesInProgress; track file; let i = $index) {
+            <div class="p-fileupload-row">
+              <label>{{ file.name }}</label>
+              <p-progressBar [value]="progress" [showValue]="false"></p-progressBar>
+            </div>
+          }
+        }
+        @if(filesUploaded.length) {
+          <label>Uploaded</label>
+          @for(file of filesUploaded; track file; let i = $index) {
+            <div class="p-fileupload-row">
+              <div class="p-fileupload-filename">{{ file.name }}</div>
+              <div>{{ formatSize(file.size) }}</div>
+              <div>
+                <button type="button" pButton
+                  (click)="remove($event, i)"
+                  icon="fa fa-xmark"
+                  [disabled]="uploading"
+                  class="p-button-icon-only">
+                </button>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+  </div>
+
+
+  <div class="section-box --large">
+    <h5>Advanced</h5>
+    <p-fileUpload name="demo[]" url="./upload.php" (onUpload)="onUpload($event)"
+            [multiple]="true" accept="image/*" [maxFileSize]=1000000>
+            <ng-template pTemplate="content">
+                <!--<ul *ngIf="filesUploaded.length">
+                    <li *ngFor="let file of filesUploaded">{{file.name}} - {{file.size}} bytes</li>
+                </ul>-->
+            </ng-template>
     </p-fileUpload>
   </div>
+
 
   <!--<div class="section-box --large">
     <p-fileUpload

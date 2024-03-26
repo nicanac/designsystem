@@ -1,54 +1,110 @@
+import { CommonModule, JsonPipe } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { Component, ViewChild } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { BadgeModule } from 'primeng/badge';
-import { ChipModule } from 'primeng/chip';
-import { FileUpload, FileUploadModule } from 'primeng/fileupload';
+import { FileProgressEvent, FileUpload, FileUploadEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { MessageService } from 'primeng/api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { FileUploadDragDropDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'upload',
   standalone: true,
   imports: [
-    BadgeModule,
-    ChipModule,
+    CommonModule,
+    HttpClientModule,
     FileUploadModule,
     ProgressBarModule,
     TranslateModule,
-    DemoPageTitleComponent
+    DemoPageTitleComponent,
+    FileUploadDragDropDirective,
+    JsonPipe
+  ],
+  providers: [
+    JsonPipe,
+    TranslateService,
+    MessageService
   ],
   templateUrl: './upload.component.html',
   styleUrl: './upload.component.scss'
 })
 export class UploadComponent {
-  @ViewChild('fileupload') fileUpload1: FileUpload;
+  @ViewChild('fileupload') fileUpload: FileUpload;
 
-  files: any[] = [];
+  files: File[] = [];
+  filesUploaded: File[] = [];
+  filesInProgress: File[] = [];
 
   progress = 0;
-  filesInProgress = 0;
 
-  constructor(private translate: TranslateService) {}
+  constructor(
+    private translate: TranslateService,
+    private messageService: MessageService,
+    private json: JsonPipe) {}
 
-  onUpload(event: any) {
-    this.filesInProgress += event.files.length;
-    console.log('onUpload', event);
+  get uploading(): boolean {
+    return this.fileUpload?.uploading ?? false;
   }
 
-  onProgress(event: any) {
-    this.progress = Math.round((event.progress * 100) / event.total);
-    if (event.progress === event.total) {
-      this.filesInProgress--;
-    }
-    console.log('onProgress', event);
+  get progressLabel(): string {
+    return `${this.filesUploaded.length}/${this.files.length}`;
+  }
+
+  hasFiles(): boolean {
+    return this.files && this.files.length > 0;
+  }
+
+  formatSize(bytes: number): string {
+    return this.fileUpload?.formatSize(bytes) ?? '';
+  }
+
+  choose() {
+    this.fileUpload.choose();
+  }
+
+  onFocus() {
+    this.fileUpload.onFocus();
+  }
+
+  onBlur() {
+    this.fileUpload.onBlur();
+  }
+
+  onBeforeUpload() {
+    this.filesInProgress = [...this.files];
+  }
+
+  onUpload(event: FileUploadEvent) {
+    event.files.forEach(file => {
+      this.filesUploaded.push(file);
+      const index = this.filesInProgress.findIndex(f => f.name === file.name);
+      if (index !== -1) {
+        this.filesInProgress.splice(index, 1);
+      }
+    });
+    this.messageService.add({severity: 'info', summary: 'File Uploaded', detail: ''});
+  }
+
+  onProgress(event: FileProgressEvent) {
+    // this.progress = event.progress;
+    this.progress = (this.filesUploaded.length / this.files.length) * 100;
   }
 
   onSelect(event: any) {
     this.files = event.files;
-    console.log('onSelect', this.files);
   }
 
-  onRemoveFile(file: any) {
-    console.log('remove', file);
+  remove(event: Event, index: number) {
+    console.log(event, index);
+    this.fileUpload.remove(event, index);
+  }
+
+  deleteFile(event: Event, index: number) {
+    console.log('delete', event, index);
+  }
+
+  saveFile(event: Event, index: number) {
+    console.log('save', event, index);
   }
 }
