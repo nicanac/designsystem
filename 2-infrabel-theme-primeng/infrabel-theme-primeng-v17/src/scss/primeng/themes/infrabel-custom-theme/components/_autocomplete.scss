@@ -1,0 +1,36 @@
+.p-autocomplete {
+    &::after {
+        content:"\f002";
+        font-family: 'Font Awesome 6 Pro';
+        position: absolute;
+        top: 50%;
+        left: var(--spacing-m);
+        transform: translate(0, -50%);
+        color: var(--theme-text-subdued);
+        pointer-events: none;
+    }
+    input {
+        padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+    }    
+    &:has(input:hover, input:focus, input:focus-visible)::after {
+        color: var(--theme-text);
+    }
+    
+    &.p-disabled::after {
+        color: var(--theme-disabled-text);
+    }
+
+}
+
+
+.p-autocomplete-panel {
+    @extend .p-dropdown-panel;
+}
+
+.p-autocomplete-items {
+    @extend .p-dropdown-items;
+}
+
+.p-autocomplete-item {
+    @extend .p-dropdown-item;
+}

@@ -120,6 +120,10 @@ display: none;
   border: solid 1px var(--theme-border-divider);
   box-shadow: var(--shadow-l);
 
+  &::before, &::after {
+    display: none;
+  }
+
   .p-datepicker {
     padding: 0;
     border: none;
@@ -143,5 +147,14 @@ display: none;
     margin-top: var(--spacing-xxl);
     padding-top: 0;
     border: none;
+  }
+
+  p-footer {
+    @include make-btn-group;
+    justify-content: flex-end;
+    margin-top: var(--spacing-xxl);
+  }
+  .p-overlaypanel-content {
+    padding: 0;
   }
 }
