@@ -69,21 +69,15 @@ export class TableComponent {
       this.loading = false;
     }
 
-    getSeverity(status: string) {
-      switch (status) {
-        case 'Error':
-          return 'danger';
-
-        case 'Success':
-          return 'success';
-
-        case 'Pending':
-          return 'warning';
-
-        default :
-          return 'info';
-      }
-  }
+    getSeverity(status: string): string {
+      const classMap: { [key: string]: string } = {
+        Error: 'danger',
+        Success: 'success',
+        Pending: 'warning',
+      };
+  
+      return classMap[status] || 'info';
+    }
 
   onRowSelect(event: any) {
       this.messageService.add({ severity: 'info', summary: 'User Selected', detail: event.data.name });
