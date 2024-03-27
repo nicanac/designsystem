@@ -24,6 +24,7 @@ p-paginator {
         height: auto;
         padding: 0;
         margin: 0;
+        overflow: visible;
 
         @container paginator (max-width: 709px) {
             width: 100%;
