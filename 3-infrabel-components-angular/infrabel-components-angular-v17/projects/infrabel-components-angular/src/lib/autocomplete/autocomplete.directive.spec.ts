@@ -4,11 +4,7 @@ import {
   NoopAnimationsModule,
   provideAnimations,
 } from '@angular/platform-browser/animations';
-import {
-  AutoComplete,
-  AutoCompleteCompleteEvent,
-  AutoCompleteModule,
-} from 'primeng/autocomplete';
+import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { AutocompleteDirective } from './autocomplete.directive';
 
 @Component({
@@ -43,8 +39,7 @@ class NoDirectiveComponent {
   template: `
     <p-autoComplete
       #ac
-      [infAutocomplete]="ac"
-      [infData]="dataToFilter"
+      [infAutocomplete]="dataToFilter"
       [(ngModel)]="selectedItem"
       [ngModelOptions]="{ standalone: true }"
     >

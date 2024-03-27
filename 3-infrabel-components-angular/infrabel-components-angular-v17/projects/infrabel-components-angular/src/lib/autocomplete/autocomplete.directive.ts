@@ -33,24 +33,14 @@ class ExternalComponent {
   standalone: true,
 })
 export class AutocompleteDirective implements AfterContentInit {
-  @Input() infData: string[];
+  @Input('infAutocomplete') dataToFilter: string[];
   @Input() suggestions: any;
-  private _host: AutoComplete;
   private externalComponent: ComponentRef<ExternalComponent>;
   private destroy$ = InfUtils.destroy();
-  constructor(private viewRef: ViewContainerRef) {}
-
-  get host() {
-    return this._host;
-  }
-
-  @Input('infAutocomplete') set host(val: AutoComplete) {
-    if (!val) return;
-    this._host = val;
-    this._host.showClear = true;
-
+  constructor(private viewRef: ViewContainerRef, private host: AutoComplete) {
     this.externalComponent = this.viewRef.createComponent(ExternalComponent);
-    this._host.completeMethod
+    this.host.showClear = true;
+    this.host.completeMethod
       .pipe(this.destroy$())
       .subscribe((e) => this.search(e));
   }
@@ -58,12 +48,12 @@ export class AutocompleteDirective implements AfterContentInit {
   search(event: AutoCompleteCompleteEvent) {
     const query = event.query.toLowerCase();
     this.externalComponent.instance.acValue = query;
-    this.host.suggestions = this.infData.filter((option) =>
+    this.host.suggestions = this.dataToFilter.filter((option) =>
       option.toLocaleLowerCase().includes(query),
     );
   }
 
   ngAfterContentInit() {
-    this._host.itemTemplate = this.externalComponent.instance.itemTemplate;
+    this.host.itemTemplate = this.externalComponent.instance.itemTemplate;
   }
 }
