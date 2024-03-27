@@ -33,8 +33,9 @@
         </ul>
     </div>
 
-    <!--Example with tamplate-->
+    <!--Example with template-->
     <div class="section-box">
+        <h4>Example with left description, with ng-template</h4>
         <inf-form-element-wrapper [required]="false" tooltipText="This is a tooltip text test!" labelText="Label text" labelFor="normal-input-template" ariaDescribedby="normal-text-template">
             <input
                 id="normal-input-template"
@@ -52,6 +53,7 @@
 
     <!--Example without tamplate-->
     <div class="section-box">
+        <h4>Example with left description, without ng-template</h4>
         <inf-form-element-wrapper [required]="false" descriptionLeftText="This is a field description" tooltipText="This is a tooltip text test!" labelText="Label text" labelFor="normal-input" ariaDescribedby="normal-text">
             <input
                 id="normal-input"
@@ -65,6 +67,7 @@
 
     <!--Example without wrapper-->
     <div class="section-box">
+        <h4>Example with left description, without wrapper</h4>
         <div class="input-wrapper">
             <label for="normal-input-manual">Label text
                 <span class="wrapper-label-optional">(Optional)</span>
@@ -90,6 +93,7 @@
     </div>
 
     <div class="section-box">
+        <h4>Example with success description</h4>
         <inf-form-element-wrapper labelText="Label text success" labelFor="success-input" ariaDescribedby="success-text">
             <input
                 id="success-input"
@@ -108,6 +112,7 @@
         </inf-form-element-wrapper>
     </div>
     <div class="section-box">
+        <h4>Example with error description</h4>
         <inf-form-element-wrapper labelText="Label text error" labelFor="error-input" ariaDescribedby="error-text">
             <input
                 id="error-input"
@@ -125,6 +130,7 @@
         </inf-form-element-wrapper>
     </div>
     <div class="section-box">
+        <h4>Example with success description or error description</h4>
         <inf-form-element-wrapper labelText="Label text description and error" labelFor="error-description-input" ariaDescribedby="error-description-text">
             <input
                 id="error-description-input"
@@ -134,20 +140,18 @@
                 aria-describedby="error-description-text"
                 [(ngModel)]="errorDescriptionValue"
             />
-            <ng-template #descriptionLeftContent>
-                <p>This is a field description</p>
-            </ng-template>
             @if (errorDescriptionValue){
                 <ng-template #errorContent>
                     <p>This is an error description</p>
                 </ng-template>
             }
             <ng-template #successContent>
-                <p>This is an error description</p>
+                <p>This is a success description</p>
             </ng-template>
         </inf-form-element-wrapper>
     </div>
     <div class="section-box">
+        <h4>Example with right description</h4>
         <inf-form-element-wrapper labelText="Label text area" labelFor="text-area" ariaDescribedby="text-area-description-text">
             <textarea 
                 id="text-area"
@@ -160,6 +164,16 @@
             <ng-template #descriptionRightContent>
                 <p>{{textAreaValue.length}}/{{textAreaMaxLength}}</p>
             </ng-template>
+        </inf-form-element-wrapper>
+    </div>
+    <div class="section-box --large">
+        <h4>Form example</h4>
+        <inf-form-element-wrapper descriptionLeftText="Fill in the first name" labelText="First Name" labelFor="first-name" ariaDescribedby="first-name-text">
+            <input id="first-name" type="text" pInputText placeholder="First Name" aria-describedby="first-name-text" />
+        </inf-form-element-wrapper>
+        <br/>
+        <inf-form-element-wrapper descriptionLeftText="Fill in the last name" labelText="Last Name" labelFor="last-name" ariaDescribedby="last-name-text">
+            <input id="last-name" type="text" pInputText placeholder="Last Name" aria-describedby="last-name-text" />
         </inf-form-element-wrapper>
     </div>
 </section>
