@@ -50,6 +50,13 @@ body:has(demo-menu.--is-hidden) {
 .section {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
+
+  @include media('max', 480) {
+    grid-template-columns: 1fr;
+
+  }
+
+
   grid-gap: 1rem;
 
   &.--full {
@@ -126,6 +133,7 @@ body:has(demo-menu.--is-hidden) {
   &.--row {
     flex-direction: row;
   }
+
   &.--icon {
     padding: 2rem;
     min-height: 12rem;
