@@ -33,13 +33,15 @@ export class UploadComponent {
   total = 0;
   progress = 0;
   uploadedFiles: { name: string; size: number }[] = [];
+  inProgressFiles: { name: string; size: number }[] = [];
 
   constructor(
     private translate: TranslateService,
     private httpClient: HttpClient) {}
 
-  get uploading(): boolean {
-    return this.progress > 0 && this.progress < 100;
+  get inProgress(): boolean {
+    // return this.progress > 0 && this.progress < 100;
+    return this.inProgressFiles?.length > 0;
   }
 
   get hasErrors(): boolean {
@@ -64,6 +66,7 @@ export class UploadComponent {
 
   uploadHandler(event: FileUploadHandlerEvent) {
     this.uploadedFiles = [];
+    this.inProgressFiles = [];
     const files = event.files;
     this.total = event.files.length + this.messages.length;
     let count = 0;
@@ -79,9 +82,11 @@ export class UploadComponent {
       .subscribe({
         next: (r) => {
           if (r.type === HttpEventType.UploadProgress) {
+            this.inProgressFiles.push({ name: file.name, size: file.size});
             this.progress = Math.round(100 * r.loaded / r.total);
           } else if (r.type === HttpEventType.Response) {
             this.uploadedFiles.push({ name: file.name, size: file.size });
+            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
             count++;
             if (count === this.total) {
               this.progress = 100;
@@ -113,8 +118,8 @@ export class UploadComponent {
   getErrorMessage(index: number) {
     const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
     const m = (s.length > 1) ?
-      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index].detail ?? ''}` :
-      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index].detail ?? ''}`;
+      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}` :
+      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`;
     return m.trim();
   }
 

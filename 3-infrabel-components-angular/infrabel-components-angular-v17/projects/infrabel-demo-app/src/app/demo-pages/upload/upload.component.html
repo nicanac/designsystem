@@ -37,39 +37,44 @@
       </ng-template>
     </p-fileUpload>
 
-    @if(uploading || hasErrors) {
+    @if(inProgress || hasErrors) {
       <label>
         {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
       </label>
-      <div class="progress">
-        <div class="progress-bar" role="progressbar" [style.width.%]="progress">
+      @if(inProgress) {
+        <div class="inprogress-files">
+          @for(file of inProgressFiles; track file; let i = $index) {
+            <div class="inprogress-row">
+              {{ file.name }}
+              <p-progressBar [value]="progress" [showValue]="false"></p-progressBar>
+            </div>
+          }
         </div>
-      </div>
+      }
       @if(hasErrors) {
-        <div class="fileuploaded-failed">
+        <div class="uploaded-failed-files">
           @for(message of messages; track message; let i = $index) {
-            <div class="fileuploaded-failed-row">
+            <div class="uploaded-failed-row">
               <div>
                 {{ getFailedFileName(i)}}
                 <button type="button" pButton
                   (click)="removeMessage(i)"
                   icon="fa fa-xmark"
-                  [disabled]="uploading"
                   class="p-button-icon-only">
                 </button>
               </div>
               <div>Stopped</div>
             </div>
-            <span class="fileupload-error">{{ getErrorMessage(i) | translate }}</span>
+            <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
           }
         </div>
       }
     }
     @if(uploadedFiles.length > 0) {
-      <div class="fileuploaded-files">
+      <div class="uploaded-success-files">
         <label>{{ 'Uploaded' | translate }}</label>
         @for(file of uploadedFiles; track file; let i = $index) {
-          <div class="fileuploaded-row">
+          <div class="uploaded-success-row">
             <div>
               <i class="fa fa-check"></i>
               {{ file.name }}
