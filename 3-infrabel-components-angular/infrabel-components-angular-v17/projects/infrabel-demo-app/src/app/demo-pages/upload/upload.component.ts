@@ -1,9 +1,10 @@
-import { CommonModule, JsonPipe } from '@angular/common';
-import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEventType, HttpResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Component, ViewChild } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FileSelectEvent, FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { Message } from 'primeng/api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { FileUploadDragDropDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
@@ -17,11 +18,9 @@ import { FileUploadDragDropDirective } from '../../../../../infrabel-components-
     ProgressBarModule,
     TranslateModule,
     DemoPageTitleComponent,
-    FileUploadDragDropDirective,
-    JsonPipe
+    FileUploadDragDropDirective
   ],
   providers: [
-    JsonPipe,
     HttpClient,
     TranslateService
   ],
@@ -33,16 +32,22 @@ export class UploadComponent {
 
   total = 0;
   progress = 0;
-  failedFiles: { name: string; error: string }[] = [];
   uploadedFiles: { name: string; size: number }[] = [];
 
   constructor(
     private translate: TranslateService,
-    private httpClient: HttpClient,
-    private json: JsonPipe) {}
+    private httpClient: HttpClient) {}
 
   get uploading(): boolean {
     return this.progress > 0 && this.progress < 100;
+  }
+
+  get hasErrors(): boolean {
+    return this.fileUpload?.msgs && this.fileUpload.msgs.length > 0;
+  }
+
+  get messages(): Message[] {
+    return this.fileUpload?.msgs ?? [];
   }
 
   choose() {
@@ -57,21 +62,11 @@ export class UploadComponent {
     this.fileUpload.onBlur();
   }
 
-  onSelect(event: FileSelectEvent) {
-    for (const file of event.files) {
-      console.log('select:', file?.name, (this.fileUpload.msgs) ? true : false);
-    }
-  }
-
   uploadHandler(event: FileUploadHandlerEvent) {
-    const files = event.files;
-    this.total = event.files.length;
-    let count = 0;
-
-    console.log('uploadHandler');
-
-    this.failedFiles = [];
     this.uploadedFiles = [];
+    const files = event.files;
+    this.total = event.files.length + this.messages.length;
+    let count = 0;
 
     files.forEach(file => {
       const formData: FormData = new FormData();
@@ -94,19 +89,37 @@ export class UploadComponent {
           }
         },
         error: (e: HttpErrorResponse) =>
-          this.failedFiles.push({ name: file.name, error: e.message })/* ,
+          this.fileUpload.msgs.push({
+            severity: 'error',
+            summary: `${file.name}: ${e.message}`,
+            detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
+          })
+        /* ,
         complete: () =>
           console.log('upload complete: ', file.name) */
       });
     });
   }
 
-  remove(index: number) {
-    this.uploadedFiles.splice(index, 1);
+  removeMessage(index: number) {
+    this.fileUpload.msgs.splice(index, 1);
   }
 
-  deleteFailedFile(index: number) {
-    this.failedFiles.splice(index, 1);
+  getFailedFileName(index: number) {
+    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
+    return (s.length > 1) ? s[0] : '';
+  }
+
+  getErrorMessage(index: number) {
+    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
+    const m = (s.length > 1) ?
+      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index].detail ?? ''}` :
+      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index].detail ?? ''}`;
+    return m.trim();
+  }
+
+  remove(index: number) {
+    this.uploadedFiles.splice(index, 1);
   }
 
   deleteUploadedFile(index: number) {

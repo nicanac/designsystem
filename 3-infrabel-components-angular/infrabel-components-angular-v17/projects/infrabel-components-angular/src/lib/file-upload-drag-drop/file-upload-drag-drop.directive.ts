@@ -32,11 +32,11 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
     const targetElement = this.fileUpload.content.nativeElement;
 
     this.draggedElement = this.elementRef.nativeElement.querySelector(
-      '.drag-container',
+      '.drag-container'
     ) as HTMLElement;
 
     this.droppedElement = this.elementRef.nativeElement.querySelector(
-      '.drop-container',
+      '.drop-container'
     ) as HTMLElement;
 
     if (targetElement && this.draggedElement && this.droppedElement) {

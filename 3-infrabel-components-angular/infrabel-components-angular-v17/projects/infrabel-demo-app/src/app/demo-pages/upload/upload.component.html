@@ -11,7 +11,6 @@
       accept="image/*,application/pdf"
       url="https://www.primefaces.org/cdn/api/upload.php"
       [customUpload]="true"
-      (onSelect)="onSelect($event)"
       (uploadHandler)="uploadHandler($event)"
       infFileUploadDragDrop>
       <ng-template pTemplate="content">
@@ -38,7 +37,7 @@
       </ng-template>
     </p-fileUpload>
 
-    @if(uploading || (failedFiles.length > 0)) {
+    @if(uploading || hasErrors) {
       <label>
         {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
       </label>
@@ -46,22 +45,22 @@
         <div class="progress-bar" role="progressbar" [style.width.%]="progress">
         </div>
       </div>
-      @if(failedFiles.length > 0) {
+      @if(hasErrors) {
         <div class="fileuploaded-failed">
-          @for(file of failedFiles; track file; let i = $index) {
+          @for(message of messages; track message; let i = $index) {
             <div class="fileuploaded-failed-row">
               <div>
-                {{ file.name }}
+                {{ getFailedFileName(i)}}
                 <button type="button" pButton
-                  (click)="deleteFailedFile(i)"
-                  icon="fa fa-trash"
+                  (click)="removeMessage(i)"
+                  icon="fa fa-xmark"
                   [disabled]="uploading"
                   class="p-button-icon-only">
                 </button>
               </div>
               <div>Stopped</div>
             </div>
-            <span class="fileupload-error">{{ file.error | translate }}</span>
+            <span class="fileupload-error">{{ getErrorMessage(i) | translate }}</span>
           }
         </div>
       }
