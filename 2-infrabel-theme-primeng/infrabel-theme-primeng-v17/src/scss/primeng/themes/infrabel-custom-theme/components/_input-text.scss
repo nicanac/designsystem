@@ -55,8 +55,18 @@
 }
 
 .p-inputtextarea {
-    resize: none;
+    position: relative;
+    resize: vertical;
+    min-height: 4.6rem;
     height: var(--spacing-section-xxl);
+    background-repeat: no-repeat;
+    background-position: calc(100% - .5rem) calc(100% - .5rem);
+    background-image: var(--theme-textarea-resizer-icon);
+
+    &::-webkit-resizer {
+        display: none;
+    }
+    
 }
 
 .p-input-icon-left,
