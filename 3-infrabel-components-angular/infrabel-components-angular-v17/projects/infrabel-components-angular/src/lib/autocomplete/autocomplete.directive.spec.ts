@@ -1,22 +1,49 @@
-import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
-import { AutocompleteDirective } from './autocomplete.directive';
+import { Component, ViewChild } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   NoopAnimationsModule,
   provideAnimations,
 } from '@angular/platform-browser/animations';
-import { Component, ViewChild } from '@angular/core';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
-import { Button } from 'primeng/button';
-import { Dropdown } from 'primeng/dropdown';
-import { OverlayModule } from 'primeng/overlay';
-import { TieredMenu, TieredMenuSub } from 'primeng/tieredmenu';
-import { PositionDirective } from '../position/position.directive';
+import {
+  AutoComplete,
+  AutoCompleteCompleteEvent,
+  AutoCompleteModule,
+} from 'primeng/autocomplete';
+import { AutocompleteDirective } from './autocomplete.directive';
+
 @Component({
   template: `
     <p-autoComplete
-      #ac1
-      [infAutocomplete]="ac1"
+      #ac
+      [suggestions]="dataToFilter"
+      [(ngModel)]="selectedItem"
+      [ngModelOptions]="{ standalone: true }"
+    >
+    </p-autoComplete>
+  `,
+  standalone: true,
+  imports: [AutoCompleteModule, AutocompleteDirective],
+
+  providers: [provideAnimations()],
+})
+class NoDirectiveComponent {
+  @ViewChild('ac') ac: AutoComplete;
+  selectedItem: string;
+  dataToFilter = [
+    'Afghanistan',
+    'Albania',
+    'Algeria',
+    'Andorra',
+    'Angola',
+    'Antigua and Barbuda',
+    'Argentina',
+  ];
+}
+@Component({
+  template: `
+    <p-autoComplete
+      #ac
+      [infAutocomplete]="ac"
       [infData]="dataToFilter"
       [(ngModel)]="selectedItem"
       [ngModelOptions]="{ standalone: true }"
@@ -28,8 +55,8 @@ import { PositionDirective } from '../position/position.directive';
 
   providers: [provideAnimations()],
 })
-class TestComponent {
-  @ViewChild('ac1') ac: AutoComplete;
+class DirectiveComponent {
+  @ViewChild('ac') ac: AutoComplete;
   selectedItem: string;
   dataToFilter = [
     'Afghanistan',
@@ -44,16 +71,25 @@ class TestComponent {
 describe('AutocompleteDirective', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, AutocompleteDirective, TestComponent],
+      imports: [NoopAnimationsModule, AutocompleteDirective],
       providers: [AutoComplete],
     }).compileComponents();
   });
 
-  it('should create a test component instance', () => {
-    const fixture: ComponentFixture<TestComponent> =
-      TestBed.createComponent(TestComponent);
+  it('should create a test component instance without itemTemplate', () => {
+    const fixture: ComponentFixture<NoDirectiveComponent> =
+      TestBed.createComponent(NoDirectiveComponent);
     const component = fixture.componentInstance;
     fixture.detectChanges();
     expect(component).toBeTruthy();
+    expect(component.ac.itemTemplate).toBeFalsy();
+  });
+
+  it('should add itemTemplate to Autocomplete', async () => {
+    const fixture: ComponentFixture<DirectiveComponent> =
+      TestBed.createComponent(DirectiveComponent);
+    const component = fixture.componentInstance;
+    fixture.detectChanges();
+    expect(component.ac.itemTemplate).toBeTruthy();
   });
 });
