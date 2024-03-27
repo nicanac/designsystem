@@ -5,12 +5,11 @@
   <div class="section-box">
     <p-calendar
       #cal1
+      infCalendar
       [infPosition]="cal1"
       [showTime]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [timeOnly]="true"
-      [hourFormat]="'12'"
+      hourFormat="12"
       inputId="timepicker-12"
     >
       <ng-template
@@ -28,12 +27,11 @@
   <div class="section-box">
     <p-calendar
       #cal2
+      infCalendar
       [infPosition]="cal2"
       [showTime]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [timeOnly]="true"
-      [hourFormat]="'24'"
+      hourFormat="24"
       inputId="timepicker-24"
     >
       <ng-template
@@ -51,12 +49,11 @@
   <div class="section-box">
     <p-calendar
       #cal3
+      infCalendar
       [infPosition]="cal3"
       [showTime]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [timeOnly]="true"
-      [hourFormat]="'24'"
+      hourFormat="24"
       inputId="timepicker-disabled"
       [disabled]="true"
       [(ngModel)]="timepickerDisabled"
@@ -77,13 +74,12 @@
   <div class="section-box">
     <p-calendar
       #cal4
+      infCalendar
       [infPosition]="cal4"
       [showTime]="true"
       [showSeconds]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [timeOnly]="true"
-      [hourFormat]="'12'"
+      hourFormat="12"
       inputId="timepicker-seconds-12"
     >
       <ng-template
@@ -101,13 +97,12 @@
   <div class="section-box">
     <p-calendar
       #cal5
+      infCalendar
       [infPosition]="cal5"
       [showTime]="true"
       [showSeconds]="true"
-      [iconDisplay]="'input'"
-      [showIcon]="true"
       [timeOnly]="true"
-      [hourFormat]="'24'"
+      hourFormat="24"
       inputId="timepicker-seconds-24"
     >
       <ng-template

@@ -17,9 +17,6 @@ import { InfUtils } from '../inf-utils';
 import { LabelTextDirective } from '../label-text/label-text.directive';
 import { PositionDirective, overlayCls } from '../position/position.directive';
 
-import { toObservable } from '@angular/core/rxjs-interop';
-import { pipe } from 'rxjs';
-
 @Component({
   selector: 'inf-action-menu',
   standalone: true,
