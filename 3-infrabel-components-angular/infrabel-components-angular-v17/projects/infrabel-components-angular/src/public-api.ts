@@ -16,6 +16,7 @@ export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position/position.directive';
 export * from './lib/range-calendar/range-calendar.component';
 export * from './lib/scroll-detect/scroll-detect.directive';
+export * from './lib/swipe/swipe.component';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
