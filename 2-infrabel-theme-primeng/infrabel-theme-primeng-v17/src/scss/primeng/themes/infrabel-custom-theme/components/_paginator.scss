@@ -47,8 +47,7 @@ p-paginator {
         flex-shrink: 0;
 
         &:focus-visible {
-            outline: dashed var(--theme-focus-outline) 1.5px;
-            outline-offset: 0.2rem;
+            @include button-focus;
             background-color:var(--theme-bg-items-hover);
             border-color: transparent;
         }

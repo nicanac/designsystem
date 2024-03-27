@@ -9,8 +9,7 @@ p-multiselectitem .p-multiselect-item {
 
 
     &:has(input:focus-visible) {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
+        @include button-focus;
 
         .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
             border-color: var(--theme-borders);
