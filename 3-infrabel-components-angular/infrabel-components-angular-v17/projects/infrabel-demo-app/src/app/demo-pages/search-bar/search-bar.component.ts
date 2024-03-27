@@ -1,12 +1,9 @@
 import { Component } from '@angular/core';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import {
-  AutoCompleteCompleteEvent,
-  AutoCompleteModule,
-} from 'primeng/autocomplete';
 import { FormsModule } from '@angular/forms';
+import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
 import { AutocompleteDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-search-bar-big',

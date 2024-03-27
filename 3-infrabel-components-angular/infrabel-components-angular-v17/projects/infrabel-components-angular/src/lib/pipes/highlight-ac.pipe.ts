@@ -1,6 +1,6 @@
 import { PipeTransform, Pipe } from '@angular/core';
 
-@Pipe({ name: 'highlightACPipe', standalone: true })
+@Pipe({ name: 'highlightAC', standalone: true })
 export class HighlightACPipe implements PipeTransform {
   transform(text: string, search: string): string {
     if (!text) return '';

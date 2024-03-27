@@ -18,7 +18,7 @@ import { HighlightACPipe } from '../pipes/highlight-ac.pipe';
     ptemplate="item"
     let-item
     #itemTemplate
-    ><span [innerHTML]="item | highlightACPipe : acValue"></span
+    ><span [innerHTML]="item | highlightAC : acValue"></span
   ></ng-template>`,
   imports: [HighlightACPipe],
 })
