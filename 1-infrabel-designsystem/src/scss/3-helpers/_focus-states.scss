@@ -1,0 +1,5 @@
+@mixin dropdown-item-focus {
+    background-color: var(--theme-bg-items-hover);
+    outline: dashed var(--theme-text) 1.5px;
+    outline-offset: -1px;
+}
