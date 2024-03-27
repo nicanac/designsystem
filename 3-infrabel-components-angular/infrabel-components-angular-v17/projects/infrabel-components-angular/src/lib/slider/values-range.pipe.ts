@@ -10,7 +10,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class ValuesRangePipe implements PipeTransform {
   transform(valuesRange: number[], unit?: string): string {
-    if (valuesRange.length == 2) {
+    if (valuesRange.length === 2) {
       return `${valuesRange[0]} - ${valuesRange[1]}${unit ? ' ' + unit : ''}`;
     }
     return '';
