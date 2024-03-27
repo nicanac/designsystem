@@ -28,6 +28,7 @@
         justify-content: space-between;
         align-items: center;
         gap: var(--spacing-l);
+        flex-wrap: wrap;
         width: 100%;
         max-width: var(--main-grid-maxwidth);
 
@@ -102,8 +103,7 @@
                 }
 
                 &:focus-visible {
-                    outline: dashed var(--color-white) 1.5px;
-                    outline-offset: 0.2rem;
+                    @include button-focus(var(--color-white));
                     border-color: transparent; 
                 }
         }

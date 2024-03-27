@@ -9,8 +9,7 @@ p-multiselectitem .p-multiselect-item {
 
 
     &:has(input:focus-visible) {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
+        @include button-focus;
 
         .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
             border-color: var(--theme-borders);
@@ -30,12 +29,14 @@ p-multiselectitem .p-multiselect-item {
         .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
             background-color: var(--theme-bg-page);
         }
-
+        
         .p-checkbox-box {
             background-color: var(--theme-bg-page);
-            
+            border-color: var(--theme-borders);
+
             &:has(.p-checkbox-icon) {
                 background-color: var(--theme-primary);
+                border-color: transparent;
             }
         }
     }
@@ -45,16 +46,14 @@ p-multiselectitem .p-multiselect-item {
     .p-radiobutton {
         align-self: flex-start;
     }
-
+    
     
     .p-checkbox-box {
-        border-radius: var(--radius-s)
-    }
+        border-radius: var(--radius-s);
+        border-color: var(--theme-borders);
 
-    .p-radiobutton-box,
-    .p-checkbox-box {
-        &:hover {
-            border-color: var(--theme-borders)
+        &:has(.p-checkbox-icon) {
+            border-color: transparent;
         }
     }
 
@@ -70,9 +69,14 @@ p-multiselectitem .p-multiselect-item {
 
     .p-checkbox-icon {
         color: var(--theme-text-invert);
+
+        &.fa-hyphen::before {
+            display: block;
+            font-weight: 900;
+            transform: translate(0, -.24rem ) scale(2, 1.5);
+        }
     }
 
-    
 
     // Disabled state
     .p-radiobutton.p-radiobutton-disabled,
@@ -116,7 +120,8 @@ p-multiselectitem .p-multiselect-item {
     label {
         margin-left: var(--spacing-s);
         @include text-small;
-
+        cursor: pointer;
+        
         &.p-disabled {
             color: var(--theme-disabled-text);
         }
