@@ -120,6 +120,12 @@ p-dropdownitem {
     &:hover {
         background-color: var(--theme-bg-items-hover);
     }
+
+    &.p-focus {
+        background-color: var(--theme-bg-items-hover);
+        outline: dashed var(--theme-text) 1.5px;
+        outline-offset: -1px;
+    }
     
     &.p-highlight {
         background-color: transparent;
@@ -131,7 +137,7 @@ p-dropdownitem {
         }
 
         &.p-focus {
-            background-color: transparent;
+            background-color: var(--theme-bg-items-hover);
         }
     }
 }
