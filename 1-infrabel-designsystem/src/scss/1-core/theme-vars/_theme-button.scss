@@ -100,7 +100,7 @@ $theme-colors: map-extend(
             'dark': transparent,
         ),
         "button-secondary-surface-pressed": (
-            'light': var(--color-bluish-300),
+            'light': var(--color-bluish-200),
             'dark': var(--color-grey-900),
         ),
         "button-secondary-text-pressed": (
@@ -163,7 +163,7 @@ $theme-colors: map-extend(
             'dark': var(--color-grey-100)
         ),
         "button-text-surface-pressed": (
-            'light': var(--color-bluish-400),
+            'light': var(--color-bluish-300),
             'dark': var(--color-disabled)
         ),
         "button-text-text-pressed": (
@@ -186,7 +186,7 @@ $theme-colors: map-extend(
             'dark': var(--color-grey-700),
         ),
         "button-action-active-surface": (
-            'light': var(--color-bluish-300),
+            'light': var(--color-bluish-200),
             'dark': var(--color-grey-800),
         ),
   
