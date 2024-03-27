@@ -53,7 +53,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'logo',
@@ -161,7 +161,7 @@ export const formRoutes: Routes = [
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'date-picker',
@@ -427,7 +427,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'loader',
@@ -445,7 +445,7 @@ export const indicatorsRoutes: Routes = [
     path: 'divider',
     component: DividerComponent,
     title: 'Divider',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
