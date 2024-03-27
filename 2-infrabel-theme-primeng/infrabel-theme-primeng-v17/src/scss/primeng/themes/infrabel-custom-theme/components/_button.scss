@@ -166,6 +166,11 @@ p-button {
     border-radius: 0;
     padding-bottom: 0.6rem;
 
+    &:is(a) {
+        color: var(--theme-primary);
+        text-decoration: none;
+    }
+
     &::before {
         content: "";
         position: absolute;
