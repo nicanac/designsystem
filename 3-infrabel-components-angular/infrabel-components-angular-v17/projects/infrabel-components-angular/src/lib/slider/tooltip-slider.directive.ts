@@ -18,37 +18,44 @@ export class TooltipSliderDirective implements OnChanges, AfterViewInit {
   constructor(private elementRef: ElementRef, private renderer: Renderer2) {}
 
   ngOnChanges(): void {
-    if (this.value !== undefined) this.updateTooltips();
+    if (this.value !== undefined) this.addTooltips();
   }
 
   ngAfterViewInit(): void {
-    if (this.value !== undefined) this.updateTooltips();
+    if (this.value !== undefined) this.addTooltips();
   }
 
-  private updateTooltips(): void {
+  private addTooltips(): void {
     const valueArray = Array.isArray(this.value) ? this.value : [this.value];
-    const spans =
-      this.elementRef.nativeElement.querySelectorAll('.p-slider-handle');
+    const spans = this.elementRef.nativeElement.querySelectorAll(
+      '.p-slider-handle',
+    ) as HTMLSpanElement[];
 
-    for (let i = 0; i < valueArray.length && i < spans.length; i++) {
-      this.updateTooltip(spans[i], valueArray[i], this.unit);
+    const spansArray = Array.from(spans);
+    spansArray.sort(
+      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
+    );
+
+    for (let i = 0; i < valueArray.length && i < spansArray.length; i++) {
+      this.addTooltip(spansArray[i], valueArray[i]);
     }
   }
 
-  private updateTooltip(span: Element, value: number, unit: string): void {
-    let tooltip = span.querySelector('.tooltip-slider');
+  private addTooltip(span: Element, value: number): void {
+    let tooltip = span?.querySelector('.tooltip-slider');
+
     if (!tooltip) {
       tooltip = this.renderer.createElement('div');
       this.renderer.addClass(tooltip, 'tooltip-slider');
       this.renderer.appendChild(span, tooltip);
     }
 
-    const textTooltip = `${value} ${unit}`;
+    const textTooltip = `${value}${this.unit ? ' ' + this.unit : ''}`;
     const textNode = this.renderer.createText(textTooltip.toString());
     this.renderer.setAttribute(tooltip, 'role', 'tooltip');
     this.renderer.setAttribute(tooltip, 'aria-label', textTooltip);
 
-    while (tooltip.firstChild) {
+    while (tooltip?.firstChild) {
       this.renderer.removeChild(tooltip, tooltip.firstChild);
     }
 

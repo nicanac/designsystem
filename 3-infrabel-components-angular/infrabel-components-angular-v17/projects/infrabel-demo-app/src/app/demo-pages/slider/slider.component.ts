@@ -28,8 +28,8 @@ import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/
   styleUrl: './slider.component.scss',
 })
 export class SliderComponent {
-  unit: string = '€';
-  value1: number = 0;
+  unit = '€';
+  value1 = 0;
   value2!: number;
   rangeValues: number[] = [0, 500];
 }
