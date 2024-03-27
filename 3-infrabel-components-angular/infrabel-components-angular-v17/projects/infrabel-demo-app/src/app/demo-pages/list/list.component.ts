@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {AvatarModule} from 'primeng/avatar';
 import { CheckboxModule } from 'primeng/checkbox';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'demo-list',
@@ -10,7 +11,8 @@ import { CheckboxModule } from 'primeng/checkbox';
   imports: [CommonModule,
             DemoPageTitleComponent,
             CheckboxModule,
-            AvatarModule],
+            AvatarModule,
+            ButtonModule],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })

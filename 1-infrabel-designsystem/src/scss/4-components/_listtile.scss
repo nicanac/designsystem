@@ -1,0 +1,82 @@
+.listtile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    list-style: none;
+}
+
+.listtile-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+    min-height: 7.2rem;
+    padding: var(--spacing-m) var(--spacing-xxl);
+    background-color: var(--theme-bg-page-lvl-100);
+    border: solid var(--theme-border-divider) 1px;
+    border-radius: var(--radius-l);
+
+    &:has(.p-avatar) {
+        padding-left: var(--spacing-m);
+    }
+    
+    &:has(.p-avatar.p-avatar-xl) {
+        padding-top: calc(#{var(--spacing-m)} - .1rem);
+        padding-bottom: calc(#{var(--spacing-m)} - .1rem);
+    }
+
+    &:has(.listtile-item-remove),
+    &:has(.listtile-item-meta) {
+        padding-right: calc(#{var(--spacing-xxl)} + $buttonIconOnlyWidth)
+    }
+
+    & > * {
+        &:is(i) {
+            font-size: 2rem;
+        }
+    }
+
+    .p-checkbox-label {
+        @include text-large;
+        font-weight: 500; 
+        margin-left: var(--spacing-xxl);
+    }
+}
+
+.listtile-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+
+    @include text-large;
+    font-weight: 500;
+}
+
+.listtile-item-remove {
+    position: absolute;
+    top: 50%;
+    right: calc(#{var(--spacing-xxl)} - 1.4rem);
+    transform: translateY(-50%);
+}
+
+.listtitle-item-meta {
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-xxl);
+    transform: translateY(-50%);
+
+    .fa, .far {
+        font-size: 2rem;
+    }
+}
+
+.listtile-item-description {
+    @include text-small;
+    font-style: italic;
+    color: var(--theme-text-subdued);
+}
+
+
