@@ -2,16 +2,21 @@
  * Public API Surface of infrabel-library
  */
 
-export * from './lib/inf-utils';
-export * from './lib/calendar/calendar.directive';
-export * from './lib/form-element-wrapper/form-element-wrapper.component';
+export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
+export * from './lib/calendar/calendar.directive';
+export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
+export * from './lib/inf-utils';
+export * from './lib/form-element-wrapper/form-element-wrapper.component';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
-export * from './lib/label-text/label-text.directive';
-export * from './lib/calendar/calendar.directive';
+export * from './lib/max-badge-value/max-badge-value.directive';
 export * from './lib/paginator/paginator.directive';
+export * from './lib/pipes/dates-range.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
+export * from './lib/position/position.directive';
+export * from './lib/range-calendar/range-calendar.component';
+export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';

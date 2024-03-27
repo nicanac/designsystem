@@ -12,9 +12,22 @@ import { TagChoice } from './tag-choice';
 export class TagSetChoiceComponent {
   @Input() tags: TagChoice[];
 
+  onKeyDown(event: KeyboardEvent, tag: TagChoice) {
+    console.log('Keydown ' + event.key);
+    if (event.key === ' ') {
+      event.preventDefault();
+      this.toggleTag(tag);
+    }
+  }
+
   onClickTag(tag: TagChoice) {
+    this.toggleTag(tag);
+  }
+
+  private toggleTag(tag: TagChoice) {
     if (!tag.disabled) {
       tag.selected = !tag.selected;
     }
   }
 }
+

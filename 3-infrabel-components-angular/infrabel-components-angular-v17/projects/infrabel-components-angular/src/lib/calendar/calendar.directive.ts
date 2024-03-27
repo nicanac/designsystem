@@ -3,10 +3,9 @@ import { Calendar } from 'primeng/calendar';
 
 @Directive({
   selector: '[infCalendar]',
-  standalone: true
+  standalone: true,
 })
 export class CalendarDirective {
-
   constructor(private calendar: Calendar) {
     this.calendar.dateFormat = 'dd-mm-yy';
     this.calendar.showIcon = true;
@@ -15,3 +14,4 @@ export class CalendarDirective {
     this.calendar.showButtonBar = false;
   }
 }
+

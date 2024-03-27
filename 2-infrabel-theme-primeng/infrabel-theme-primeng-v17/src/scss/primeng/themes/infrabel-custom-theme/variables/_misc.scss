@@ -28,11 +28,11 @@ $badgeHeight: 1.5rem;
 
 /// Font weight of a badge
 /// @group misc
-$badgeFontWeight: 700;
+$badgeFontWeight: 400;
 
 /// Font size of a badge
 /// @group misc
-$badgeFontSize: .75rem;
+$badgeFontSize: 1.2rem;
 
 /// Padding of a badge
 /// @group misc
@@ -40,7 +40,7 @@ $tagPadding: .25rem .4rem;
 
 /// Height of a progress bar
 /// @group misc
-$progressBarHeight: 1.5rem;
+$progressBarHeight: .4rem;
 
 /// Border of a progress bar
 /// @group misc
@@ -48,11 +48,11 @@ $progressBarBorder: 0 none;
 
 /// Background of a progress bar
 /// @group misc
-$progressBarBg: #dee2e6;
+$progressBarBg: var(--theme-slider-surface);
 
 /// Background of a progress bar value
 /// @group misc
-$progressBarValueBg: var(--theme-primary);
+$progressBarValueBg: var(--color-cyan);
 
 /// Text color of a progress bar value
 /// @group misc

@@ -1,5 +1,3 @@
-<inf-appname-logo [title]="'DS.V3'"></inf-appname-logo>
-
 <p-menu [model]="items">
   <ng-template
     pTemplate="item"
@@ -12,7 +10,6 @@
       [routerLink]="item.routerLink"
       routerLinkActive="--active"
       [routerLinkActiveOptions]="{ exact: true }"
-      (click)="toggleMenu()"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -24,7 +21,6 @@
       [attr.tabindex]="-1"
       class="p-menuitem-link"
       [attr.href]="item.url"
-      (click)="toggleMenu()"
     >
       <ng-container
         *ngTemplateOutlet="linkContent; context: { $implicit: item }"
@@ -50,8 +46,9 @@
 </ng-template>
 
 <p-button
-  icon="far fa-list-radio"
+  icon="far fa-chevron-left"
+  [text]="true"
   (click)="toggleMenu()"
-  class="--floating-action-button"
+  class="menu-trigger"
 ></p-button>
 

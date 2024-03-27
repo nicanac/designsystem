@@ -1,0 +1,57 @@
+p-tabview {
+    width: 100%;
+}
+
+.p-tabview {
+    z-index: 0;
+}
+
+.p-tabview-nav-content {
+    padding: 2px;
+    margin-left: -2px;
+    margin-right: -2px;
+    margin-top: -2px;
+}
+
+.p-tabview-nav {
+    &:has(.p-disabled:last-child) {
+        border: solid red;
+    }
+}
+
+.p-tabview-nav-link {
+    display: inline-flex;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-s) var(--spacing-l);
+    height: 4.4rem;
+    border: none;
+    overflow: visible;
+    border-radius: var(--radius-m) var(--radius-m) 0 0; 
+    @include text-small;
+
+    &:focus-visible {
+        outline: dashed var(--theme-focus-outline) 1.5px;
+    }
+
+    .p-disabled & {
+        color: var(--theme-disabled-text);
+    }
+
+    &::before {
+        content: '';
+        width: 100%;
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: transparent;
+        background-repeat: 100;
+    }
+
+    .p-highlight > & {
+        &::before {
+            background-color: var(--theme-primary);
+        }
+    }
+}

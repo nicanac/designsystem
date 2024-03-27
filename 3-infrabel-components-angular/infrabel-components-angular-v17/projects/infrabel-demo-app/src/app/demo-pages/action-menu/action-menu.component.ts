@@ -1,23 +1,32 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
-import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  ActionMenuComponent,
+  LabelTextDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
+    ActionMenuComponent,
+    FormsModule,
     TieredMenuModule,
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
+    PositionDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
 })
-export class ActionMenuComponent {
+export class DemoActionMenuComponent {
+  inputSwitchChecked: false;
   items: MenuItem[];
 
   constructor() {
@@ -67,3 +76,4 @@ export class ActionMenuComponent {
     ];
   }
 }
+

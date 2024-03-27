@@ -4,6 +4,7 @@ $vars: (
     'img': '../../assets/img',
   ),
   'breakpoints': (
+    'maxlayout': 1400px,
     'large': 1200px,
     'desktop': 992px,
     'tablet': 768px,
@@ -12,6 +13,7 @@ $vars: (
   'z-indexes': (
     'modal',
     'floating',
+    'header',
     'page',
   ),
 );

@@ -1,0 +1,28 @@
+p-chip {
+
+}
+
+.p-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    height: 2.4rem;
+    align-items: center;
+    color: var(--theme-primary);
+    @include text-xs;
+    border: solid currentColor 1px;
+    border-color: currentColor;
+    background-color: var(--theme-bg-page-lvl-100);
+    padding: 0 var(--spacing-s);
+
+    .p-chip-text {
+        line-height: 1;
+        margin-top: var(--spacing-xs);
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .--unthemed & {
+        background-color: get-in-map($theme-colors, 'bg-page-lvl-100', 'light');
+        color: get-in-map($theme-colors, 'primary', 'light');
+    }
+}

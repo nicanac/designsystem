@@ -1,0 +1,12 @@
+// Menu Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'menu-surface': (
+        'light': var(--color-white),
+        'dark': var(--color-grey-900),
+    ),
+  ),
+  $theme-colors
+);
+

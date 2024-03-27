@@ -1,0 +1,63 @@
+p-progressbar {
+    display: block;
+    position: relative;
+    width: 284px;
+
+    @include media('min', 'phone') {
+        &:has(.p-progressbar-label > div) {
+            padding-right: 4.4rem;
+        }
+    }
+
+    & + label {
+        @include text-small;
+        margin-top: var(--spacing-m);
+        color: var(--theme-text-subdued);
+
+        @include media('max', 'phone') {
+           display: none;
+        }
+    }
+}
+
+.p-progressBar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.p-progressbar {
+    &:has(.p-progressbar-label > div) {
+        position: unset;
+        overflow: visible;
+    }
+}
+
+.p-progressbar-value {
+    position: unset;
+    border-radius: 100rem;
+
+    &::before, 
+    &::after {
+        border-radius: 100rem;
+    }
+}
+
+.p-progressbar-label {
+    @include text-small;
+    color: var(--theme-text-subdued);
+    
+    @include media('max', 'phone') {
+        display: none;
+     }
+
+    & > * {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(0,-50%);
+        line-height: 1;
+
+      
+    }
+}
