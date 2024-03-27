@@ -53,10 +53,7 @@ export class PositionDirective {
 
     if (this.host instanceof TieredMenu) {
       setTimeout(() => {
-        if (!this.triggerEl)
-          console.error(
-            'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
-          );
+        this.checkTrigger();
         this.handleTieredMenu();
       });
       return;
@@ -64,10 +61,7 @@ export class PositionDirective {
 
     if (this.host instanceof OverlayPanel) {
       setTimeout(() => {
-        if (!this.triggerEl)
-          console.error(
-            'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
-          );
+        this.checkTrigger();
         this.handleOverlayPanel();
       });
       return;
@@ -78,6 +72,13 @@ export class PositionDirective {
       return;
     }
     this.handleDefaultOverlay();
+  }
+
+  private checkTrigger() {
+    if (!this.triggerEl)
+      console.error(
+        'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
+      );
   }
 
   private handleDefaultOverlay() {
