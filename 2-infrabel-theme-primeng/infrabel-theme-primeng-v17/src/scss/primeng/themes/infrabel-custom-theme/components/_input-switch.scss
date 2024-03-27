@@ -43,23 +43,25 @@
     }
 }
 
-.p-inputswitch-slider {
 
+.p-inputswitch-slider {
     &::before {
         left: .4rem;
+        height: 1.6rem;
+        width: 1.6rem;
         border-radius: 100rem;
         transform: none;
-
-        .p-focus:not(.p-inputswitch-checked) & {
-            animation: animateSwitchHandle .2s linear 0s 1 reverse both ;
+        padding-left: 0;
+        
+        .p-inputswitch:not(.p-inputswitch-checked) & {
+            transition: left .2s, width .2s,  padding-left .2s .1s;
         }
-
-        .p-inputswitch-checked:not(.p-focus) & {
+            
+        .p-inputswitch-checked & {
+            width: 1rem;
+            padding-left: .6rem;
             left: 1.9rem;
-        }
-
-        .p-focus.p-inputswitch-checked & {
-            animation: animateSwitchHandle .2s linear 0s 1 normal both ;
+            transition: padding-left .2s, left .2s .1s, width .2s .1s;
         }
     }
    

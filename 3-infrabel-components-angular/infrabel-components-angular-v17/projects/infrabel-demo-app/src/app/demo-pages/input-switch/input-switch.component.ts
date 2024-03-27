@@ -12,6 +12,8 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './input-switch.component.scss',
 })
 export class InputSwitchComponent {
-  valueExemple = true;
+  valueExemple1 = true;
+  valueExemple2 = true;
+  valueExemple3 = true;
 }
 
