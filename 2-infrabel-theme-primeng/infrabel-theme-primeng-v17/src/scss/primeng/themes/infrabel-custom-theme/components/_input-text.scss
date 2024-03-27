@@ -18,8 +18,7 @@
     @include p-input-basefix;
 
     &:focus-visible {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
+        @include button-focus;
     }
 
     &:hover {
@@ -56,9 +55,18 @@
 }
 
 .p-inputtextarea {
-    display: block;
+    position: relative;
+    resize: vertical;
+    min-height: 4.6rem;
     height: var(--spacing-section-xxl);
-    resize: none;
+    background-repeat: no-repeat;
+    background-position: calc(100% - .5rem) calc(100% - .5rem);
+    background-image: var(--theme-textarea-resizer-icon);
+
+    &::-webkit-resizer {
+        display: none;
+    }
+    
 }
 
 .p-input-icon-left,
