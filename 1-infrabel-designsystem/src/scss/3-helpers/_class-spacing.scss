@@ -1,15 +1,64 @@
-@each $key, $value in $spacers {
-    .mt-#{$key} {
-        margin-top: var(--spacing-#{$key}) ;
-    }
-    .mb-#{$key} {
-        margin-bottom: var(--spacing-#{$key}) ;
-    }
-    .ml-#{$key} {
-        margin-left: var(--spacing-#{$key}) ;
-    }
-    .mr-#{$key} {
-        margin-right: var(--spacing-#{$key}) ;
+/*===================================================================================*/
+/*  Utility Classes - Spacings
+/*===================================================================================*/
+
+
+// Variables
+// ----------------------------------------------------------------
+
+$propertyPrefix: (
+    m: margin,
+    p: padding,
+);
+
+$directions: (
+    x: (left, right),
+    y: (top, bottom),
+    t: (top),
+    r: (right),
+    b: (bottom),
+    l: (left),
+);
+
+
+// Style
+// ----------------------------------------------------------------
+@each $prefix, $property in $propertyPrefix {
+    @each $key, $value in $spacers {
+        .#{$prefix}-#{$key} {
+            #{$property}: var(--spacing-#{$key}) !important;
+        }
+
+        @each $directionKey, $directionMap in $directions {
+            .#{$prefix}#{$directionKey}-#{$key} {
+    
+                @each $direction in $directionMap {
+                    #{$property}-#{$direction}: var(--spacing-#{$key}) !important;
+                }
+            }
+        }
     }
 }
-    
+
+// Breakpoints
+@each $break, $value in get-in-map($vars, 'breakpoints') {
+    @include media('min', $break) {
+        @each $prefix, $property in $propertyPrefix {
+            @each $key, $value in $spacers {
+                .#{$break}\:-#{$prefix}-#{$key} {
+                    #{$property}: var(--spacing-#{$key}) !important;
+                }
+        
+                @each $directionKey, $directionMap in $directions {
+                    .#{$break}\:-#{$prefix}#{$directionKey}-#{$key} {
+            
+                        @each $direction in $directionMap {
+                            #{$property}-#{$direction}: var(--spacing-#{$key}) !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
