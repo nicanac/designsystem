@@ -1,17 +1,64 @@
-import { Directive } from '@angular/core';
+import { AfterViewInit, Directive, Renderer2 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
+import { InfUtils } from '../inf-utils';
+import { TranslateService } from '@ngx-translate/core';
 
 @Directive({
   selector: '[infCalendar]',
   standalone: true,
 })
-export class CalendarDirective {
-  constructor(private calendar: Calendar) {
-    this.calendar.dateFormat = 'dd-mm-yy';
+export class CalendarDirective implements AfterViewInit {
+  private hourSpanUnit: HTMLSpanElement;
+  private minuteSpanUnit: HTMLSpanElement;
+  private secondSpanUnit: HTMLSpanElement;
+  private destroy$ = InfUtils.destroy();
+
+  constructor(
+    private calendar: Calendar,
+    private renderer: Renderer2,
+    private translate: TranslateService,
+  ) {
     this.calendar.showIcon = true;
-    this.calendar.firstDayOfWeek = 1;
     this.calendar.iconDisplay = 'input';
     this.calendar.showButtonBar = false;
+    this.calendar.dateFormat = 'dd-mm-yy';
+    this.calendar.firstDayOfWeek = 1;
+  }
+  ngAfterViewInit(): void {
+    if (this.calendar.showTime) {
+      this.hourSpanUnit = this.createSpanUnit();
+      this.minuteSpanUnit = this.createSpanUnit();
+      this.secondSpanUnit = this.createSpanUnit();
+      this.minuteSpanUnit.innerText = 'm';
+      this.secondSpanUnit.innerText = 's';
+      this.calendar.onShow
+        .pipe(this.destroy$())
+        .subscribe(() => this.insertUnits());
+    }
+  }
+
+  private createSpanUnit() {
+    const span = this.renderer.createElement('span');
+    this.renderer.addClass(span, 'time-picker-unit');
+    return span;
+  }
+  private insertUnits() {
+    this.hourSpanUnit.innerText = this.translate.instant(
+      'infrabel.units.hour.short',
+    );
+    this.addSpanUnit('.p-hour-picker', this.hourSpanUnit);
+    this.addSpanUnit('.p-minute-picker', this.minuteSpanUnit);
+    this.addSpanUnit('.p-second-picker', this.secondSpanUnit);
+  }
+
+  private addSpanUnit(selector: string, spanUnit: HTMLSpanElement) {
+    this.renderer.insertBefore(
+      this.calendar.el.nativeElement.querySelector(selector),
+      spanUnit,
+      this.calendar.el.nativeElement.querySelector(
+        `${selector} > button:last-child`,
+      ),
+    );
   }
 }
 

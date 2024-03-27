@@ -2,28 +2,39 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarDirective } from './calendar.directive';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { Component, ViewChild } from '@angular/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @Component({
   template: `
     <div>
-      <p-calendar #calendar inputId="datepicker-test" infCalendar></p-calendar>
+      <p-calendar
+        #calendar
+        inputId="datepicker-test"
+        [showTime]="true"
+        infCalendar
+      ></p-calendar>
     </div>
   `,
   standalone: true,
   imports: [CalendarModule, CalendarDirective],
 })
-class TestComponent  {
+class TestComponent {
   @ViewChild('calendar') calendar: Calendar;
 }
-
 
 describe('CalendarDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [CalendarDirective, TestComponent],
-      providers: [Calendar]
+      imports: [
+        NoopAnimationsModule,
+        CalendarDirective,
+        TestComponent,
+        TranslateModule.forRoot(),
+      ],
+      providers: [Calendar, TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestComponent);
@@ -49,4 +60,20 @@ describe('CalendarDirective', () => {
   it('show button bar property of calendar should be dd-mm-yy', () => {
     expect(fixture.componentInstance.calendar.showButtonBar).toBeFalsy();
   });
+
+  it('should add units to timepicker', async () => {
+    jest.useFakeTimers();
+    fixture.componentInstance.calendar.el.nativeElement
+      .querySelector('.p-inputtext')
+      .click();
+    fixture.detectChanges();
+    jest.advanceTimersByTime(100);
+    jest.useRealTimers();
+    expect(
+      fixture.componentInstance.calendar.el.nativeElement.querySelector(
+        '.time-picker-unit',
+      ),
+    ).toBeTruthy();
+  });
 });
+

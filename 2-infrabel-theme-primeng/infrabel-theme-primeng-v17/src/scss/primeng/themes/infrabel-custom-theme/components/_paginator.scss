@@ -24,6 +24,7 @@ p-paginator {
         height: auto;
         padding: 0;
         margin: 0;
+        overflow: visible;
 
         @container paginator (max-width: 709px) {
             width: 100%;
@@ -46,8 +47,7 @@ p-paginator {
         flex-shrink: 0;
 
         &:focus-visible {
-            outline: dashed var(--theme-focus-outline) 1.5px;
-            outline-offset: 0.2rem;
+            @include button-focus;
             background-color:var(--theme-bg-items-hover);
             border-color: transparent;
         }

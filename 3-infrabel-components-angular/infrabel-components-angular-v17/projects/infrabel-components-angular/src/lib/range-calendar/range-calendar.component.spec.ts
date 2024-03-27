@@ -2,9 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { RangeCalendarComponent } from './range-calendar.component';
-import { FormGroup, FormBuilder, FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
+import {
+  FormGroup,
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  FormsModule,
+} from '@angular/forms';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { DatePipe } from '@angular/common';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('RangeCalendarComponent', () => {
   let component: RangeCalendarComponent;
@@ -19,9 +26,11 @@ describe('RangeCalendarComponent', () => {
         ReactiveFormsModule,
         FormsModule,
         OverlayPanelModule,
-        NoopAnimationsModule ]
-    })
-    .compileComponents();
+        NoopAnimationsModule,
+        TranslateModule.forRoot(),
+      ],
+      providers: [TranslateService],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RangeCalendarComponent);
     component = fixture.componentInstance;
@@ -39,13 +48,14 @@ describe('RangeCalendarComponent', () => {
 
   it('should initialize form model with initial form control dates', () => {
     const formGroup: FormGroup = formBuilder.group({
-      dates: [[ new Date(2024, 2, 10), new Date(2024, 2, 20) ]]
+      dates: [[new Date(2024, 2, 10), new Date(2024, 2, 20)]],
     });
     component.formControl = formGroup.get('dates') as FormControl;
     component.ngOnInit();
     fixture.detectChanges();
     expect(component.selectedDatesRange as Date[]).toEqual(
-      formGroup.get('dates').value as Date[]);
+      formGroup.get('dates').value as Date[],
+    );
   });
 
   it('should change inputStyleClass of span element', () => {
@@ -60,11 +70,13 @@ describe('RangeCalendarComponent', () => {
     const placeholder = 'PRIMENG';
     component.placeholder = placeholder;
     fixture.detectChanges();
-    expect(component.inputfield.nativeElement.placeholder).toContain(placeholder);
+    expect(component.inputfield.nativeElement.placeholder).toContain(
+      placeholder,
+    );
   });
 
   it('should change inputfield element value', () => {
-    const datesRange = [ new Date(2024, 2, 18), new Date(2024, 2, 20) ];
+    const datesRange = [new Date(2024, 2, 18), new Date(2024, 2, 20)];
     const expected = datesRangePipe.transform(datesRange);
     component.onValueChange(datesRange);
     fixture.detectChanges();
@@ -73,7 +85,7 @@ describe('RangeCalendarComponent', () => {
   });
 
   it('should change calendar ngmodel', () => {
-    const datesRange = [ new Date(2024, 2, 18), new Date(2024, 2, 20) ];
+    const datesRange = [new Date(2024, 2, 18), new Date(2024, 2, 20)];
     component.onValueChange(datesRange);
     fixture.detectChanges();
     expect(component.selectedDatesRange).toEqual(datesRange);
@@ -146,14 +158,14 @@ describe('RangeCalendarComponent', () => {
   });
 
   it('should copy dates range in ngmodel on writeValue', () => {
-    const datesRange = [ new Date(2024, 2, 18), new Date(2024, 2, 20) ];
+    const datesRange = [new Date(2024, 2, 18), new Date(2024, 2, 20)];
     component.writeValue(datesRange);
     fixture.detectChanges();
     expect(component.selectedDatesRange).toEqual(datesRange);
   });
 
   it('should to have a ngModel valid if range dates OK', () => {
-    const datesRange = [ new Date(2024, 2, 18), new Date(2024, 2, 20) ];
+    const datesRange = [new Date(2024, 2, 18), new Date(2024, 2, 20)];
     component.required = true;
     component.writeValue(datesRange);
     fixture.detectChanges();
@@ -161,7 +173,7 @@ describe('RangeCalendarComponent', () => {
   });
 
   it('should to have a ngModel invalid if only one date', () => {
-    const datesRange = [ new Date(2024, 2, 18) ];
+    const datesRange = [new Date(2024, 2, 18)];
     component.required = true;
     component.writeValue(datesRange);
     fixture.detectChanges();
@@ -169,10 +181,11 @@ describe('RangeCalendarComponent', () => {
   });
 
   it('should to have a ngModel invalid if range dates NOK', () => {
-    const datesRange = [ new Date(2024, 2, 18), null ];
+    const datesRange = [new Date(2024, 2, 18), null];
     component.required = true;
     component.writeValue(datesRange);
     fixture.detectChanges();
     expect(component.valid).toBeFalsy();
   });
 });
+

@@ -36,7 +36,7 @@ import {
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
-  TimePickerComponent,
+  TimePickerPageComponent,
   TooltipComponent,
   UploadComponent
 } from './demo-pages';
@@ -135,7 +135,7 @@ export const formRoutes: Routes = [
   },
   {
     path: 'time-picker',
-    component: TimePickerComponent,
+    component: TimePickerPageComponent,
     title: 'Time picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -143,7 +143,7 @@ export const formRoutes: Routes = [
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'checkbox',
