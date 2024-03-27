@@ -14,4 +14,9 @@
         font-size: inherit;
         font-weight: inherit;
     }
+
+    .p-overlay-badge & {
+        top: -.4rem;
+        right: -.3rem;
+    }
 }

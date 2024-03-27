@@ -20,6 +20,8 @@ import {
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  ListComponent,
+  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -32,6 +34,8 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerComponent,
+  AccordionComponent,
+  AccordionFAQComponent,
   TooltipComponent,
   SliderComponent
 } from './demo-pages';
@@ -203,8 +207,14 @@ export const formRoutes: Routes = [
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS }
   },
+  {
+    path: 'listbox',
+    component: ListboxComponent,
+    title: 'List(box)',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
 ];
 
 export const navigationRoutes: Routes = [
@@ -261,9 +271,9 @@ export const navigationRoutes: Routes = [
 export const listTablesRoutes: Routes = [
   {
     path: 'list',
-    component: EmptyPageComponent,
+    component: ListComponent,
     title: 'List',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'table',
@@ -312,15 +322,15 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'accordion',
-    component: EmptyPageComponent,
+    component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'accordionfaq',
-    component: EmptyPageComponent,
+    component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'carrousel',
