@@ -99,19 +99,25 @@ $theme-colors: map-extend(
             'light': transparent,
             'dark': transparent,
         ),
-
         "button-secondary-surface-pressed": (
-            'light': var(--color-bluish-300),
+            'light': var(--color-bluish-200),
             'dark': var(--color-grey-900),
         ),
         "button-secondary-text-pressed": (
             'light': var(--theme-text),
             'dark': var(--theme-text),
         ),
-
         "button-secondary-border-pressed": (
-            'light': transparent,
-            'dark': transparent,
+            'light': var(--color-grey-300), 
+            'dark': var(--color-grey-600),
+        ),
+        "button-secondary-surface-disabled": (
+            'light': transparent, 
+            'dark': var(--color-disabled),
+        ),
+        "button-secondary-border-disabled": (
+            'light': var(--color-grey-200), 
+            'dark': var(--color-grey-500),
         ),
 
         // Button Text
@@ -140,7 +146,6 @@ $theme-colors: map-extend(
             'light': transparent,
             'dark': transparent
         ),
-
         "button-text-surface-focus": (
             'light': var(--color-bluish-200),
             'dark': var(--color-grey-700)
@@ -181,7 +186,7 @@ $theme-colors: map-extend(
             'dark': var(--color-grey-700),
         ),
         "button-action-active-surface": (
-            'light': var(--color-bluish-300),
+            'light': var(--color-bluish-200),
             'dark': var(--color-grey-800),
         ),
   

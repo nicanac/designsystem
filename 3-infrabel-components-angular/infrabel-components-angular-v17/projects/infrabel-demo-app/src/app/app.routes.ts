@@ -34,10 +34,11 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
+  TableComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
-  TimePickerComponent,
+  TimePickerPageComponent,
   TooltipComponent,
 } from './demo-pages';
 
@@ -53,7 +54,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'logo',
@@ -135,7 +136,7 @@ export const formRoutes: Routes = [
   },
   {
     path: 'time-picker',
-    component: TimePickerComponent,
+    component: TimePickerPageComponent,
     title: 'Time picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -143,7 +144,7 @@ export const formRoutes: Routes = [
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'checkbox',
@@ -161,7 +162,7 @@ export const formRoutes: Routes = [
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'date-picker',
@@ -278,9 +279,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'table',
-    component: EmptyPageComponent,
+    component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'filters',
@@ -391,7 +392,7 @@ export const indicatorsRoutes: Routes = [
     path: 'avatar',
     component: AvatarComponent,
     title: 'Avatar',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'badge',
@@ -421,7 +422,7 @@ export const indicatorsRoutes: Routes = [
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'loader',
@@ -439,7 +440,7 @@ export const indicatorsRoutes: Routes = [
     path: 'divider',
     component: DividerComponent,
     title: 'Divider',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
