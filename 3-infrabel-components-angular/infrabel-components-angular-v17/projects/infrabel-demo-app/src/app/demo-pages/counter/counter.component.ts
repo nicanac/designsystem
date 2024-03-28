@@ -19,5 +19,4 @@ export class CounterComponent {
   valueLimit = 9;
   ValueStep = 0;
   valueBiggerStep = 0;
-
 }
