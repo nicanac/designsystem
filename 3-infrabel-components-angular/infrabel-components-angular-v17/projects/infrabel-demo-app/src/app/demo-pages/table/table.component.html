@@ -25,7 +25,7 @@
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
                     <td>
-                        <img src="{{ users.image }}" style="width:42px;height:42px;">
+                        <i class="fa fa-mobile-iphone"></i>
                         <p>{{ users.prod }} </p>
                         <small>{{ users.loc }}</small>
                     </td>
@@ -41,58 +41,7 @@
             </ng-template>
         </p-table>
     </div>
-    <!--
-    <div class="section-box --large">
-        <p>With Paginator</p>
-        <p-table 
-            #table
-            [value]="users" 
-            [paginator]="true" 
-            [rows]="3" 
-            [responsive]="true"
-            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries">
-            <ng-template pTemplate="header">
-                <tr>
-                    <th style="width: 4rem">
-                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-                    </th>
-                    <th style="width:25%">Product</th>
-                    <th style="width:25%">Status</th>
-                    <th style="width:25%">Location</th>
-                    <th style="width:25%">Time</th>
-                    <th style="width:25%">Participants</th>
-                    <th style="width:25%">Action</th>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="body" let-users>
-                <tr>
-                    <td>
-                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
-                    </td>
-                    <td>
-                        <img src="{{ users.image }}" style="width:42px;height:42px;">
-                        <p>{{ users.prod }} </p>
-                        <small>{{ users.loc }}</small>
-                    </td>
-                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
-                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
-                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
-                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
-                    <td>
-                        <p-button label="Button" [outlined]="true"></p-button>
-                        <p-button label="Button"></p-button> 
-                    </td>
-                </tr>
-            </ng-template>
-            <ng-template pTemplate="paginatorleft">
-                <p-button type="button" icon="pi pi-plus" styleClass="p-button-text"></p-button>
-            </ng-template>
-            <ng-template pTemplate="paginatorright">
-                <p-button type="button" icon="pi pi-cloud" styleClass="p-button-text"></p-button>
-            </ng-template>
-        </p-table>
-    </div>
--->
+
     <h3 class="section-title --subtitle">Responsiveness</h3>
     <div class="section-box --large">
         <p>Sort</p>
@@ -116,7 +65,7 @@
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
                     <td>
-                        <img src="{{ users.image }}" style="width:42px;height:42px;">
+                        <i class="fa fa-mobile-iphone"></i>
                         <p>{{ users.prod }} </p>
                         <small>{{ users.loc }}</small>
                     </td>
@@ -214,7 +163,7 @@
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
                     <td>
-                        <img src="{{ users.image }}" style="width:42px;height:42px;">
+                        <i class="fa fa-mobile-iphone"></i>
                         <p>{{ users.prod }} </p>
                         <small>{{ users.loc }}</small>
                     </td>
@@ -266,7 +215,7 @@
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
                     <td>
-                        <img src="{{ users.image }}" style="width:42px;height:42px;">
+                        <i class="fa fa-mobile-iphone"></i>
                         <p>{{ users.prod }} </p>
                         <small>{{ users.loc }}</small>
                     </td>
