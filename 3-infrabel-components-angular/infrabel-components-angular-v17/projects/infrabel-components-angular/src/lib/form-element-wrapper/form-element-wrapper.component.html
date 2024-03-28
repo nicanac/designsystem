@@ -40,7 +40,7 @@
             @if (errorContent) {
                 <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="errorContent" ></ng-container></small>
             }
-            @else if (errorText) {
+            @else if (errorText && !errorHidden) {
                 <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><p>{{errorText}}</p></small>
             }
             @else if (successContent) {

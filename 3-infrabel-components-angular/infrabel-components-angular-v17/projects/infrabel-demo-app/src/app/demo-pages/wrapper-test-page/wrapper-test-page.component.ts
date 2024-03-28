@@ -18,6 +18,7 @@ export class TemplateFormModel {
   constructor(
     public labeledInputFormValue?: string,
     public labeledDescriptionInputFormValue?: string,
+    public requiredLabeledInputFormValue?: string,
   ) {}
 }
 
@@ -46,11 +47,12 @@ export class WrapperTestPageComponent {
   // protected textAreaMaxLength= 20;
   // protected textAreaValue='';
 
-  templateFormModel = new TemplateFormModel(null, null);
+  templateFormModel = new TemplateFormModel(null, null, null);
 
   reactiveFormGroup = this.formBuilder.group({
     labeledInputFormValue: [null],
     labeledDescriptionInputFormValue: [null],
+    requiredLabeledInputFormValue: [null, Validators.required],
   });
 
   submittedReactive = false;

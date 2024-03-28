@@ -4,47 +4,13 @@
   <!-- Time Picker -->
   <demo-page-title subtitle></demo-page-title>
 
-  <div
-    class="section-box --large"
-    style="align-items: first baseline; justify-content: flex-start"
-  >
-    <ul>
-      <li>Should it be possible to have multiple descriptions?</li>
-      <li>
-        Should you be able to add a description without/with templates or both?
-      </li>
-      <li>
-        Naming of variables:
-        <ul>
-          <li>required</li>
-          <li>tooltipText</li>
-          <li>labelText</li>
-          <li>labelFor</li>
-          <li>ariaDescribedby</li>
-          <li>descriptionRightText</li>
-          <li>descriptionLeftText</li>
-          <li>successText</li>
-          <li>errorText</li>
-          <li>
-            Tags:
-            <ul>
-              <li>descriptionRightContent</li>
-              <li>descriptionLeftContent</li>
-              <li>successContent</li>
-              <li>errorContent</li>
-            </ul>
-          </li>
-        </ul>
-      </li>
-    </ul>
-  </div>
-
   <div class="section-box --large">
     <h4>No form</h4>
     <strong>Input with label</strong>
     <inf-form-element-wrapper
       labelText="Label"
       labelFor="label-input"
+      [required]="false"
     >
       <input
         id="label-input"
@@ -53,13 +19,16 @@
         placeholder="Placeholder"
       />
     </inf-form-element-wrapper>
+
     <p-divider />
+
     <strong>Input with label and description aligned to the left</strong>
     <inf-form-element-wrapper
       labelText="Label"
       descriptionLeftText="This is a description of the input"
       labelFor="label-description-input"
       ariaDescribedby="label-description-text"
+      [required]="false"
     >
       <input
         id="label-description-input"
@@ -67,6 +36,24 @@
         pInputText
         placeholder="Placeholder"
         aria-describedby="label-description-text"
+      />
+    </inf-form-element-wrapper>
+
+    <p-divider />
+
+    <strong>Required input with label</strong>
+    <inf-form-element-wrapper
+      labelText="Label"
+      labelFor="required-label-input"
+      errorText="This is required"
+      ariaDescribedby="required-label-text"
+    >
+      <input
+        id="required-label-input"
+        type="text"
+        pInputText
+        placeholder="Placeholder"
+        aria-describedby="required-label-text"
       />
     </inf-form-element-wrapper>
   </div>
@@ -114,6 +101,29 @@
       </inf-form-element-wrapper>
 
       <p-divider />
+
+      <!--Required input with label-->
+      <strong>Required input with label</strong>
+      <inf-form-element-wrapper
+        labelText="Label"
+        labelFor="required-label-input-form"
+        errorText="This field is required."
+        [errorHidden]="templateFormModel.requiredLabeledInputFormValue !== '' && templateFormModel.requiredLabeledInputFormValue !== undefined"
+        ariaDescribedby="required-label-text-form"
+      >
+        <input
+          required
+          name="required-label-input-form"
+          id="required-label-input-form"
+          type="text"
+          pInputText
+          placeholder="Placeholder"
+          aria-describedby="required-label-text-form"
+          [(ngModel)]="templateFormModel.requiredLabeledInputFormValue"
+        />
+      </inf-form-element-wrapper>
+
+      <p-divider />
       <p-button
         type="submit"
         [disabled]="!labelInputForm.form.valid"
@@ -140,11 +150,11 @@
       <strong>Input with label</strong>
       <inf-form-element-wrapper
         labelText="Label"
-        labelFor="label-input-form"
+        labelFor="label-input-form-reactive"
       >
         <input
-          name="label-input-form"
-          id="label-input-form"
+          name="label-input-form-reactive"
+          id="label-input-form-reactive"
           type="text"
           pInputText
           placeholder="Placeholder"
@@ -159,17 +169,36 @@
       <inf-form-element-wrapper
         labelText="Label"
         descriptionLeftText="This is a description of the input"
-        labelFor="label-description-input-form"
-        ariaDescribedby="label-description-text-form"
+        labelFor="label-description-input-form-reactive"
+        ariaDescribedby="label-description-text-form-reactive"
       >
         <input
-          name="label-description-input-form"
-          id="label-description-input-form"
+          name="label-description-input-form-reactive"
+          id="label-description-input-form-reactive"
           type="text"
           pInputText
           placeholder="Placeholder"
-          aria-describedby="label-description-text-form"
+          aria-describedby="label-description-text-form-reactive"
           formControlName="labeledDescriptionInputFormValue"
+        />
+      </inf-form-element-wrapper>
+
+      <p-divider />
+
+      <!--Required input with label-->
+      <strong>Required input with label</strong>
+      <inf-form-element-wrapper
+        labelText="Label"
+        labelFor="required-label-input-form-reactive"
+      >
+        <input
+          #input
+          name="required-label-input-form-reactive"
+          id="required-label-input-form-reactive"
+          type="text"
+          pInputText
+          placeholder="Placeholder"
+          formControlName="requiredLabeledInputFormValue"
         />
       </inf-form-element-wrapper>
 

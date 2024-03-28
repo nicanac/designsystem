@@ -26,9 +26,11 @@ export class FormElementWrapperComponent {
   @Input() descriptionLeftText?: string;
   @Input() successText?: string;
   @Input() errorText?: string;
+  @Input() errorHidden?: boolean;
 
   @ContentChild('descriptionRightContent') descriptionRightContent?: TemplateRef<any>;
   @ContentChild('descriptionLeftContent') descriptionLeftContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
+
 }
