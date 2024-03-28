@@ -1,0 +1,85 @@
+<div class="section-box --large">
+  <h4>Template driven form</h4>
+  <form
+    (ngSubmit)="onSubmit()"
+    #labelInputForm="ngForm"
+  >
+    <!--Input with label-->
+    <strong>Input with label</strong>
+    <inf-form-element-wrapper
+      labelText="Label"
+      labelFor="label-input-form"
+    >
+      <input
+        name="label-input-form"
+        id="label-input-form"
+        type="text"
+        pInputText
+        placeholder="Placeholder"
+        [(ngModel)]="templateFormModel.labeledInputFormValue"
+      />
+    </inf-form-element-wrapper>
+
+    <p-divider />
+
+    <!--Input with label and description aligned to the left-->
+    <strong>Input with label and description aligned to the left</strong>
+    <inf-form-element-wrapper
+      labelText="Label"
+      descriptionLeftText="This is a description of the input"
+      labelFor="label-description-input-form"
+      ariaDescribedby="label-description-text-form"
+    >
+      <input
+        name="label-description-input-form"
+        id="label-description-input-form"
+        type="text"
+        pInputText
+        placeholder="Placeholder"
+        aria-describedby="label-description-text-form"
+        [(ngModel)]="templateFormModel.labeledDescriptionInputFormValue"
+      />
+    </inf-form-element-wrapper>
+
+    <p-divider />
+
+    <!--Required input with label-->
+    <strong>Required input with label</strong>
+    <inf-form-element-wrapper
+      labelText="Label"
+      labelFor="required-label-input-form"
+      errorText="This field is required."
+      [errorHidden]="
+        templateFormModel.requiredLabeledInputFormValue !== '' &&
+        templateFormModel.requiredLabeledInputFormValue !== undefined
+      "
+      ariaDescribedby="required-label-text-form"
+    >
+      <input
+        required
+        name="required-label-input-form"
+        id="required-label-input-form"
+        type="text"
+        pInputText
+        placeholder="Placeholder"
+        aria-describedby="required-label-text-form"
+        [(ngModel)]="templateFormModel.requiredLabeledInputFormValue"
+      />
+    </inf-form-element-wrapper>
+
+    <p-divider />
+    <p-button
+      type="submit"
+      [disabled]="!labelInputForm.form.valid"
+    >
+      Submit
+    </p-button>
+    <p-button
+      type="button"
+      (click)="labelInputForm.reset()"
+      >Reset</p-button
+    >
+  </form>
+  <p>Value: {{ templateFormModel | json }}</p>
+  <p [hidden]="!labelInputForm.submitted">Form Submitted</p>
+</div>

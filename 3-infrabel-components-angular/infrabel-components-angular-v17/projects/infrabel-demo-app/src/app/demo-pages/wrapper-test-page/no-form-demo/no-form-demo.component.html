@@ -1,0 +1,53 @@
+<div class="section-box --large">
+  <h4>No form</h4>
+  <strong>Input with label</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="label-input"
+    [required]="false"
+  >
+    <input
+      id="label-input"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+    />
+  </inf-form-element-wrapper>
+
+  <p-divider />
+
+  <strong>Input with label and description aligned to the left</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    descriptionLeftText="This is a description of the input"
+    labelFor="label-description-input"
+    ariaDescribedby="label-description-text"
+    [required]="false"
+  >
+    <input
+      id="label-description-input"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      aria-describedby="label-description-text"
+    />
+  </inf-form-element-wrapper>
+
+  <p-divider />
+
+  <strong>Required input with label</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="required-label-input"
+    errorText="This is required"
+    ariaDescribedby="required-label-text"
+  >
+    <input
+      id="required-label-input"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      aria-describedby="required-label-text"
+    />
+  </inf-form-element-wrapper>
+</div>

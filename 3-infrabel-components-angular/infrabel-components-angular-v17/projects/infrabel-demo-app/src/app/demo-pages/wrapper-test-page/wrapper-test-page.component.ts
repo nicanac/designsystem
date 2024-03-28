@@ -1,26 +1,8 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FormElementWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
-import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
-import {
-  FormBuilder,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-import { TooltipModule } from 'primeng/tooltip';
-import { ButtonModule } from 'primeng/button';
-import { DividerModule } from 'primeng/divider';
-import { JsonPipe } from '@angular/common';
-
-export class TemplateFormModel {
-  constructor(
-    public labeledInputFormValue?: string,
-    public labeledDescriptionInputFormValue?: string,
-    public requiredLabeledInputFormValue?: string,
-  ) {}
-}
+import { NoFormDemoComponent } from './no-form-demo/no-form-demo.component';
+import { ReactiveFormDemoComponent } from './reactive-form-demo/reactive-form-demo.component';
+import { TemplateDrivenFormDemoComponent } from './template-driven-form-demo/template-driven-form-demo.component';
 
 @Component({
   selector: 'demo-wrapper-test-page',
@@ -29,15 +11,9 @@ export class TemplateFormModel {
   styleUrl: './wrapper-test-page.component.scss',
   imports: [
     DemoPageTitleComponent,
-    InputTextModule,
-    InputTextareaModule,
-    FormElementWrapperComponent,
-    FormsModule,
-    TooltipModule,
-    ButtonModule,
-    DividerModule,
-    JsonPipe,
-    ReactiveFormsModule,
+    NoFormDemoComponent,
+    TemplateDrivenFormDemoComponent,
+    ReactiveFormDemoComponent,
   ],
 })
 export class WrapperTestPageComponent {
@@ -46,25 +22,4 @@ export class WrapperTestPageComponent {
   // protected errorDescriptionValue: string;
   // protected textAreaMaxLength= 20;
   // protected textAreaValue='';
-
-  templateFormModel = new TemplateFormModel(null, null, null);
-
-  reactiveFormGroup = this.formBuilder.group({
-    labeledInputFormValue: [null],
-    labeledDescriptionInputFormValue: [null],
-    requiredLabeledInputFormValue: [null, Validators.required],
-  });
-
-  submittedReactive = false;
-  constructor(private formBuilder: FormBuilder) {}
-
-  onSubmit() {}
-
-  onSubmitReactive() {
-    this.submittedReactive = true;
-  }
-
-  onResetReactive() {
-    this.submittedReactive = false;
-  }
 }
