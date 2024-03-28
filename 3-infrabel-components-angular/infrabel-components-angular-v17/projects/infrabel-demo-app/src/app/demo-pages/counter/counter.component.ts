@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { FormsModule } from '@angular/forms';
+import { FormsModule  } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
@@ -12,5 +12,12 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   styleUrl: './counter.component.scss',
 })
 export class CounterComponent {
-    value3 = 25;
+  value = 20;
+  valueFloat = 30;
+  valueDirty = 5;
+  valueDisable = 25;
+  valueLimit = 9;
+  ValueStep = 0;
+  valueBiggerStep = 0;
+
 }

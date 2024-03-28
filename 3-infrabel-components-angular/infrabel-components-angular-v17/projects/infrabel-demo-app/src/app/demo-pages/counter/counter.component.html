@@ -6,9 +6,25 @@
 
     <h3 class="section-title --subtitle">Counter Elements</h3>
     <div class="section-box">
-        <label class="mb-2 block font-bold" for="horizontal">Horizontal with Step</label>
-        <p-inputNumber
-            [(ngModel)]="value3"
+        <label class="mb-2 block font-bold" for="horizontal">Integers only</label>
+            <p-inputNumber
+            [(ngModel)]="value"
+            inputId="integeronly"
+            inputId="horizontal"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            spinnerMode="horizontal"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+        ></p-inputNumber>
+    </div>
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Floats</label>
+            <p-inputNumber
+            [(ngModel)]="valueFloat"
             [showButtons]="true"
             buttonLayout="horizontal"
             inputId="horizontal"
@@ -18,41 +34,95 @@
             incrementButtonClass="p-button-success"
             incrementButtonIcon="fa fa-plus"
             decrementButtonIcon="fa fa-minus"
-            mode="currency"
-            currency="EUR"
+        ></p-inputNumber>
+    </div>
+
+    <h3 class="section-title --subtitle">States</h3>
+
+
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">Dirty</label>
+            <p-inputNumber
+            [(ngModel)]="valueDirty"
+            class="ng-invalid ng-dirty"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="horizontal"
+            spinnerMode="horizontal"
+            [step]="0.25"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
         ></p-inputNumber>
     </div>
 
     <div class="section-box">
-        <label class="mb-2 block font-bold" for="horizontal">Vertical</label>
-        <p-inputNumber [(ngModel)]="value3" 
-            [style]="{'width': '4rem'}" 
-            [showButtons]="true" 
-            buttonLayout="vertical" 
-            spinnerMode="vertical" 
-            nputId="vertical" 
-            decrementButtonClass="p-button-secondary"
-            incrementButtonClass="p-button-secondary" 
-            incrementButtonIcon="fa fa-plus" 
-            decrementButtonIcon="fa fa-minus">
-        </p-inputNumber>
-        
-    </div>
-
-    <div class="section-box">
-        <label class="mb-2 block font-bold" for="horizontal">Dirty</label>
-    </div>
-
-    <div class="section-box">
         <label class="mb-2 block font-bold" for="horizontal">Disable</label>
+            <p-inputNumber
+            [(ngModel)]="valueDisable"
+            [showButtons]="true"
+            [disabled]="true"
+            buttonLayout="horizontal"
+            inputId="horizontal"
+            spinnerMode="horizontal"
+            [step]="0.25"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+        ></p-inputNumber>
     </div>
 
     <div class="section-box">
-        <label class="mb-2 block font-bold" for="horizontal">Limit number</label>
+        <label class="mb-2 block font-bold" for="horizontal">Limit number [0 - 50]</label>
+            <p-inputNumber
+            [(ngModel)]="valueLimit"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="horizontal"
+            spinnerMode="horizontal"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+            [min]="0"
+            [max]="50"
+        ></p-inputNumber>
+    </div>
+
+    <h3 class="section-title --subtitle">Step number</h3>
+    <div class="section-box">
+        <label class="mb-2 block font-bold" for="horizontal">1</label>
+            <p-inputNumber
+            [(ngModel)]="ValueStep"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="integeronly"
+            inputId="horizontal"
+            spinnerMode="horizontal"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+        ></p-inputNumber>
     </div>
 
     <div class="section-box">
-        <label class="mb-2 block font-bold" for="horizontal">Step number</label>
+        <label class="mb-2 block font-bold" for="horizontal">10</label>
+            <p-inputNumber
+            [(ngModel)]="valueBiggerStep"
+            [showButtons]="true"
+            buttonLayout="horizontal"
+            inputId="horizontal"
+            inputId="integeronly"
+            spinnerMode="horizontal"
+            [step]="10"
+            decrementButtonClass="p-button-danger"
+            incrementButtonClass="p-button-success"
+            incrementButtonIcon="fa fa-plus"
+            decrementButtonIcon="fa fa-minus"
+        ></p-inputNumber>
     </div>
         
 </section>
