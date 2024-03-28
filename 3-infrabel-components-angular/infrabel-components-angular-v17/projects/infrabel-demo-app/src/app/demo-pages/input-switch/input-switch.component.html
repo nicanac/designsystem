@@ -4,9 +4,10 @@
 
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --large">
-    <p-inputSwitch></p-inputSwitch>
-  </div>
-
+    <p-inputSwitch
+    [(ngModel)]="valueExemple1"
+    />
+    </div>
   
     <h3  class="section-title --subtitle">Labeled Input Switch</h3>
     <div class="section-box">
@@ -14,13 +15,15 @@
         inputId="input2"
         infLabelText="This is a right label"
         infHasLabelRight
+        [(ngModel)]="valueExemple2"
       />
     </div>
     <div class="section-box">
       <p-inputSwitch
-        inputId="input3"
-        infLabelText="This is a left label"
-        infHasLabelLeft
+      inputId="input3"
+      infLabelText="This is a left label"
+      infHasLabelLeft
+      [(ngModel)]="valueExemple3"
       />
     </div>
 </section>
