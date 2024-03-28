@@ -33,6 +33,7 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
+  TableComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
@@ -277,9 +278,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'table',
-    component: EmptyPageComponent,
+    component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'filters',
