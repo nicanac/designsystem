@@ -7,9 +7,6 @@ import { TooltipSliderDirective } from '../../../../../infrabel-components-angul
 import { FormsModule } from '@angular/forms';
 import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/lib/slider/values-range.pipe';
 
-
-
-
 @Component({
   selector: 'slider',
   standalone: true,
@@ -21,7 +18,6 @@ import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/
     InputTextModule,
     TooltipSliderDirective,
     ValuesRangePipe,
-
   ],
   providers: [ValuesRangePipe],
   templateUrl: './slider.component.html',
@@ -32,4 +28,20 @@ export class SliderComponent {
   value1 = 0;
   value2!: number;
   rangeValues: number[] = [0, 500];
+  onSliderChange(event: any) {
+    let [leftHandleValue, rightHandleValue] = event.values;
+
+    // Check if the right handle is trying to move past the left handle
+    if (rightHandleValue < leftHandleValue) {
+      rightHandleValue = leftHandleValue;
+    }
+
+    // Check if the left handle is trying to move past the right handle
+    if (leftHandleValue > rightHandleValue) {
+      leftHandleValue = rightHandleValue;
+    }
+
+    // Update the model with the corrected values to ensure handles do not cross
+    this.rangeValues = [leftHandleValue, rightHandleValue];
+  }
 }
