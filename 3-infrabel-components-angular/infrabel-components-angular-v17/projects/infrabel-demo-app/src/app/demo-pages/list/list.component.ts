@@ -19,6 +19,8 @@ import { ButtonModule } from 'primeng/button';
 export class ListComponent {
   items = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
   removeItems = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
+  removeItems2 = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
+  removeItems3 = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
 
   deleteItem(item: any): void{
     const index = this.removeItems.findIndex(i => i.value === item.value);
