@@ -1,0 +1,19 @@
+@if(!!label) {
+<svg
+  role="img"
+  preserveAspectRatio="xMinYMin meet"
+  [attr.aria-label]="label"
+  class="cr-icon"
+  [ngClass]="iconClass"
+>
+  <use [attr.href]="href"></use>
+</svg>
+} @else {
+<svg
+  aria-hidden="true"
+  class="cr-icon"
+  [ngClass]="iconClass"
+>
+  <use [attr.href]="href"></use>
+</svg>
+}

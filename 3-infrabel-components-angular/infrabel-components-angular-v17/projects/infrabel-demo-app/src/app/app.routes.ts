@@ -39,6 +39,7 @@ import {
   TimePickerComponent,
   TooltipComponent,
 } from './demo-pages';
+import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -68,9 +69,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'illustrative-icons',
-    component: EmptyPageComponent,
+    component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
