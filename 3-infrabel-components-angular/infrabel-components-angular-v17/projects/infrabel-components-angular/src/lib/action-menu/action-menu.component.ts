@@ -13,7 +13,6 @@ import { DomHandler } from 'primeng/dom';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { TieredMenu, TieredMenuModule } from 'primeng/tieredmenu';
-import { InfUtils } from '../inf-utils';
 import { LabelTextDirective } from '../label-text/label-text.directive';
 import { PositionDirective, overlayCls } from '../position/position.directive';
 
@@ -38,7 +37,6 @@ export class ActionMenuComponent extends TieredMenu implements AfterViewInit {
   @ViewChild('overlay')
   overlay: OverlayPanel;
 
-  private destroy$ = InfUtils.destroy();
   private injector = inject(Injector);
 
   ngAfterViewInit() {
