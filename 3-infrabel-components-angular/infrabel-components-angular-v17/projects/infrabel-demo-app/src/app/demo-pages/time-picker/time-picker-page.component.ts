@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CalendarDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -10,15 +11,16 @@ import { PositionDirective } from '../../../../../infrabel-components-angular/sr
   standalone: true,
   imports: [
     CalendarModule,
+    CalendarDirective,
     FormsModule,
     FieldsetModule,
     DemoPageTitleComponent,
     PositionDirective,
   ],
-  templateUrl: './time-picker.component.html',
-  styleUrl: './time-picker.component.scss',
+  templateUrl: './time-picker-page.component.html',
+  styleUrl: './time-picker-page.component.scss',
 })
-export class TimePickerComponent {
+export class TimePickerPageComponent {
   timepickerDisabled: Date = new Date(2017, 6, 20, 17, 23, 42, 72);
 }
 
