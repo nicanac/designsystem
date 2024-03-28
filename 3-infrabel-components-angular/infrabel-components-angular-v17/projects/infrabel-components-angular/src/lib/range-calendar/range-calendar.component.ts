@@ -1,5 +1,14 @@
 /* eslint-disable no-use-before-define */
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, forwardRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
@@ -9,6 +18,7 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
+import { PositionDirective } from '../position/position.directive';
 
 @Component({
   selector: 'inf-range-calendar',
@@ -22,16 +32,20 @@ import { DatesRangePipe } from '../pipes/dates-range.pipe';
     ReactiveFormsModule,
     InputTextModule,
     CalendarDirective,
-    DatesRangePipe
+    PositionDirective,
+    DatesRangePipe,
   ],
   providers: [
     DatePipe,
     DatesRangePipe,
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RangeCalendarComponent),
-      multi: true }
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => RangeCalendarComponent),
+      multi: true,
+    },
   ],
   templateUrl: './range-calendar.component.html',
-  styleUrl: './range-calendar.component.scss'
+  styleUrl: './range-calendar.component.scss',
 })
 export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
@@ -66,7 +80,9 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
       return this.formControl.valid;
     }
     if (this.required) {
-      return (this.selectedDatesRange?.length === 2) && !!this.selectedDatesRange[1];
+      return (
+        this.selectedDatesRange?.length === 2 && !!this.selectedDatesRange[1]
+      );
     }
     return true;
   }
@@ -151,3 +167,4 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 }
+
