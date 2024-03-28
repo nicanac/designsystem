@@ -16,12 +16,14 @@ p-button {
     }
 
     &:focus-visible {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
+        @include button-focus;
         background-color: var(--theme-button-primary-surface-focus);
         border-color: transparent;
     }
 
+    // Button Secondary
+    //////////////////////////////////////////////////////////////////
+    /// 
     &.p-button-outlined {
         background-color: var(--theme-button-secondary-surface);
         color: var(--theme-button-secondary-text);
@@ -41,21 +43,25 @@ p-button {
         &:focus-visible {
             background-color: var(--theme-button-secondary-surface-hover);
             color: var(--theme-button-secondary-text-hover);
-            border-color: transparent;
         }
         
         &.p-disabled {
-            background-color: transparent;
-            border-color: var(--theme-disabled-text);
+            background-color:  var(--theme-button-secondary-surface-disabled);
+            border-color: var(--theme-button-secondary-border-disabled);
         }
     }
 
+
+    
+    // Button Text
+    //////////////////////////////////////////////////////////////////
+    
     &.p-button-text {
         background-color: var(--theme-button-text-surface);
         color: var(--theme-button-text-text);
         border: solid 1px;
         border-color: var(--theme-button-text-border);
-
+        
         &:hover {
             background-color: var(--theme-button-text-surface-hover);
             color: var(--theme-button-text-text-hover);
@@ -64,22 +70,27 @@ p-button {
         &:active {
             background-color: var(--theme-button-text-surface-pressed);
             color: var(--theme-button-text-text-pressed);
-            border-color: var(--theme-button-text-border-pressed);
+            border-color: transparent;
         }
-
+        
         &:focus-visible {
             background-color: var(--theme-button-text-surface-hover);
             color: var(--theme-button-text-text-hover);
             border-color: transparent;
             outline-color: var(--theme-button-text-outline-focus);
         }
-
+        
         &.p-disabled {
             background-color: transparent;
             color: var(--theme-disabled-text);
         }
     }
+    
 
+    
+    // Button Icon Only
+    //////////////////////////////////////////////////////////////// 
+    /// 
     &.p-button-icon-only {
         height: $buttonIconOnlyWidth;
         width: $buttonIconOnlyWidth;
@@ -87,14 +98,23 @@ p-button {
         border-color: transparent;
         color: var(--theme-text-invert);
 
+  
         &.p-disabled {
             color: var(--theme-disabled-text);
             background-color: transparent;
         }
-
+        
         &.p-button-text {
             color: var(--theme-text);
-
+            
+            &:hover {
+                background-color: var(--theme-button-secondary-surface-hover);
+            }
+            
+            &:active {
+                background-color: var(--theme-button-secondary-surface-pressed);
+            }
+            
             &.p-disabled {
                 color: var(--theme-disabled-text);
             }
@@ -107,7 +127,6 @@ p-button {
 
         &:active {
             border-color: transparent;
-
             &.p-button-text {
                 color: var(--theme-text);
             }
@@ -151,20 +170,19 @@ p-button {
     }
 }
 
-.p-button-label {
-    transition: none;
-}
-
-.p-button-icon {
-    margin-left: 0;
-    margin-right: 0;
-}
-
+// Button Link
+////////////////////////////////////////////////////////////////
+/// 
 .p-button-link {
     position: relative;
     padding: 0;
     border-radius: 0;
     padding-bottom: 0.6rem;
+
+    &:is(a) {
+        color: var(--theme-primary);
+        text-decoration: none;
+    }
 
     &::before {
         content: "";
@@ -197,7 +215,7 @@ p-button {
         color: var(--theme-button-primary-surface-pressed);
 
         &::before {
-            height: 1px;
+            height: 2px;
         }
     }
 
@@ -205,4 +223,15 @@ p-button {
         background-color: transparent;
         color: var(--theme-disabled-text);
     }
+}
+
+
+
+.p-button-label {
+    transition: none;
+}
+
+.p-button-icon {
+    margin-left: 0;
+    margin-right: 0;
 }

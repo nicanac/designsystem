@@ -4,18 +4,25 @@
   <!-- Radio Button -->
   <div class="section-box --large">
     <p-sidebar
+      #sidebar
       [(visible)]="sidebarVisible"
       position="right"
       infScrollDetect=".p-sidebar-content"
     >
       <ng-template pTemplate="header">
+        <inf-swipe [target]="sidebar"></inf-swipe>
         <span class="far fa-icons mr-s"></span>
         <h2>Filters</h2>
       </ng-template>
       <ng-template pTemplate="content">
         <p-fieldset legend="Optional Label">
           <div>
-            <label for="text1" class="mb-s" style="display: block">Label</label>
+            <label
+              for="text1"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
             <input
               [(ngModel)]="textInput1"
               id="text1"
@@ -24,7 +31,12 @@
             />
           </div>
           <div>
-            <label for="text2" class="mb-s" style="display: block">Label</label>
+            <label
+              for="text2"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
             <input
               [(ngModel)]="textInput2"
               id="text2"
@@ -33,7 +45,12 @@
             />
           </div>
           <div>
-            <label for="text3" class="mb-s" style="display: block">Label</label>
+            <label
+              for="text3"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
             <input
               [(ngModel)]="textInput3"
               id="text3"
@@ -42,7 +59,12 @@
             />
           </div>
           <div>
-            <label for="text4" class="mb-s" style="display: block">Label</label>
+            <label
+              for="text4"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
             <input
               [(ngModel)]="textInput4"
               id="text4"
@@ -112,3 +134,4 @@
     ></p-button>
   </div>
 </section>
+

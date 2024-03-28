@@ -1,20 +1,23 @@
 p-multiselect {
 
-    .p-overlay {
-        background: var(--theme-bg-page-lvl-100);
-        box-shadow: var(--shadow-s);
-        border-radius: var(--radius-l);
-        padding: 0;
-        // padding: var(--spacing-s);
+    .p-multiselect {
+        &.p-disabled {
+            border-color: var(--theme-disabled-text);
+            background-color: var(--theme-input-disabled-surface);
+            color: var(--theme-disabled-text);
+            pointer-events: none;
+        }
+    }
 
+    .p-overlay {
         .p-multiselect-panel {
             border-radius: 0;
-            padding: 0;
+            padding: var(--spacing-s);
+            padding-right: 0;
             overflow-x: visible;
             overflow-y: auto;
             background-color: transparent;
             box-shadow: none;
-            padding: var(--spacing-s);
         }
 
         .p-multiselect-items-wrapper {
@@ -28,22 +31,24 @@ p-multiselect {
 
         .p-multiselect-item {
             width: 100%;
-
-            .p-checkbox {
-                align-self: center;
+            
+            &:hover,
+            &.p-highlight:hover {
+                background-color: var(--theme-bg-items-hover);
             }
 
             &.p-highlight {
                 color: var(--theme-text);
                 background-color: transparent;
             }
-
-            &:hover {
-                background-color: var(--theme-bg-items-hover);
+            
+            &.p-focus,
+            &.p-highlight.p-focus {
+                @include dropdown-item-focus;
             }
-
-            &:not(.p-highlight):not(.p-disabled).p-focus {
-                background-color: var(--theme-bg-items-hover);
+            
+            .p-checkbox {
+                align-self: center;
             }
         }
     }
@@ -77,6 +82,10 @@ p-multiselect {
                 top: calc(50% + .08em);
                 transform: translate(0, -50%) scaleY(-1) ;
             }
+        }
+
+        &.p-disabled::after {
+            color: var(--theme-disabled-text);
         }
     }
 }

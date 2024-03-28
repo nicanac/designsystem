@@ -48,12 +48,12 @@ $dialogFooterPadding: var(--spacing-xxl);
 
 /// Background of a tooltip
 /// @group overlay
-$tooltipBg: $textColor;
+$tooltipBg: var(--theme-tooltip-surface);
 
 /// Text color of a tooltip
 /// @group overlay
-$tooltipTextColor: #ffffff;
+$tooltipTextColor: var(--theme-tooltip-text);
 
 /// Padding of a tooltip
 /// @group overlay
-$tooltipPadding: $inputPadding;
+$tooltipPadding: var(--spacing-m);

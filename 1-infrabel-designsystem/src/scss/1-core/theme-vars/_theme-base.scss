@@ -13,7 +13,8 @@ $theme-colors: map-extend(
         ),
         'primary-pressed': (
         'light': var(--color-blue-800),
-        'dark': var(--color-blue-500),
+        // 'dark': var(--color-blue-500),
+        'dark': #26CEFD,
         ),
         'accent': (
         'light': var(--color-cyan),

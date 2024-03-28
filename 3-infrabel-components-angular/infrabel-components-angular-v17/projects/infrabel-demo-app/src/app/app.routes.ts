@@ -2,6 +2,9 @@ import { Routes } from '@angular/router';
 import {
   DemoActionMenuComponent,
   AppnameLogoPageComponent,
+  AccordionComponent,
+  AccordionFAQComponent,
+  AvatarComponent,
   BadgeComponent,
   ButtonComponent,
   CardComponent,
@@ -20,6 +23,8 @@ import {
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
+  ListComponent,
+  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -28,12 +33,13 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
+  TableComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
+  TimePickerPageComponent,
   TooltipComponent,
-  TimePickerComponent,
-  StatusComponent,
+  StatusComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -48,7 +54,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'logo',
@@ -130,7 +136,7 @@ export const formRoutes: Routes = [
   },
   {
     path: 'time-picker',
-    component: TimePickerComponent,
+    component: TimePickerPageComponent,
     title: 'Time picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
@@ -138,7 +144,7 @@ export const formRoutes: Routes = [
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'checkbox',
@@ -156,7 +162,7 @@ export const formRoutes: Routes = [
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'date-picker',
@@ -203,6 +209,12 @@ export const formRoutes: Routes = [
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'listbox',
+    component: ListboxComponent,
+    title: 'List(box)',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
@@ -261,15 +273,15 @@ export const navigationRoutes: Routes = [
 export const listTablesRoutes: Routes = [
   {
     path: 'list',
-    component: EmptyPageComponent,
+    component: ListComponent,
     title: 'List',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'table',
-    component: EmptyPageComponent,
+    component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'filters',
@@ -312,15 +324,15 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'accordion',
-    component: EmptyPageComponent,
+    component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'accordionfaq',
-    component: EmptyPageComponent,
+    component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'carrousel',
@@ -372,21 +384,21 @@ export const overlaysRoutes: Routes = [
     component: EmptyPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.TO_DEVELOP },
-  }
+  },
 ];
 
 export const indicatorsRoutes: Routes = [
   {
     path: 'avatar',
-    component: EmptyPageComponent,
+    component: AvatarComponent,
     title: 'Avatar',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'badge',
     component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'status-chip',
@@ -404,13 +416,13 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: EmptyPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
     path: 'progress-bar',
     component: ProgressBarDemoComponent,
     title: 'Progress Bar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'loader',
@@ -428,7 +440,7 @@ export const indicatorsRoutes: Routes = [
     path: 'divider',
     component: DividerComponent,
     title: 'Divider',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 

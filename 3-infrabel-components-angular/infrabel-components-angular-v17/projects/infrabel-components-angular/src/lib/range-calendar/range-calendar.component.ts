@@ -1,14 +1,24 @@
 /* eslint-disable no-use-before-define */
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, TemplateRef, ViewChild, forwardRef } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { Calendar, CalendarModule } from 'primeng/calendar';
-import { DialogModule } from 'primeng/dialog';
+import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { PositionDirective } from '../position/position.directive';
 
 @Component({
   selector: 'inf-range-calendar',
@@ -17,24 +27,30 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     ButtonModule,
     CalendarModule,
     CommonModule,
-    DialogModule,
+    OverlayPanelModule,
     FormsModule,
     ReactiveFormsModule,
     InputTextModule,
     CalendarDirective,
-    DatesRangePipe
+    PositionDirective,
+    DatesRangePipe,
   ],
   providers: [
     DatePipe,
     DatesRangePipe,
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => RangeCalendarComponent),
-      multi: true }
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => RangeCalendarComponent),
+      multi: true,
+    },
   ],
   templateUrl: './range-calendar.component.html',
-  styleUrl: './range-calendar.component.scss'
+  styleUrl: './range-calendar.component.scss',
 })
 export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
-  @ViewChild('refinputfield') inputfield: ElementRef;
+  @ViewChild('refspanelement') spanElement!: ElementRef;
+  @ViewChild('refinputfield') inputfield!: ElementRef;
+  @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
   @ViewChild('refrangecalendar') calendar!: Calendar;
 
   @Input() name: string | undefined;
@@ -47,7 +63,6 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabled: boolean;
   @Input() placeholder: string | undefined;
   @Input() inputStyleClass: string | undefined;
-  @Input() appendTo: HTMLElement | ElementRef | TemplateRef<any> | string | null | undefined | any;
   @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
@@ -55,8 +70,6 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
 
   focus: boolean | null;
-
-  visible = false;
 
   selectedDatesRange: Date[] | undefined;
 
@@ -67,7 +80,9 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
       return this.formControl.valid;
     }
     if (this.required) {
-      return (this.selectedDatesRange?.length === 2) && !!this.selectedDatesRange[1];
+      return (
+        this.selectedDatesRange?.length === 2 && !!this.selectedDatesRange[1]
+      );
     }
     return true;
   }
@@ -134,7 +149,7 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
     }
     this.onChange(this.selectedDatesRange);
     this.onTouched(this.selectedDatesRange);
-    this.visible = false;
+    this.overlayPanel.hide();
   }
 
   done() {
@@ -143,10 +158,13 @@ export class RangeCalendarComponent implements OnInit, ControlValueAccessor {
     }
     this.onChange(this.selectedDatesRange);
     this.onTouched(this.selectedDatesRange);
-    this.visible = false;
+    this.overlayPanel.hide();
   }
 
-  showDialog() {
-    this.visible = !this.disabled;
+  showPanel(event: Event) {
+    if (!this.disabled) {
+      this.overlayPanel.show(event);
+    }
   }
 }
+
