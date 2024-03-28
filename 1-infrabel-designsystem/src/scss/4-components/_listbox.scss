@@ -9,14 +9,12 @@
 }
 
 .listbox-item {
+    @include tile-base;
     position: relative;
     display: flex;
     align-items: center;
     min-height: 7.2rem;
     padding: var(--spacing-m) var(--spacing-xxl);
-    background-color: var(--theme-bg-items);
-    border: solid var(--theme-border-divider) 1px;
-    border-radius: var(--radius-l);
 
     &:has(.p-avatar) {
         padding-left: var(--spacing-m);
@@ -29,7 +27,7 @@
 
     &:has(.listbox-item-remove),
     &:has(.listbox-item-meta) {
-        padding-right: calc(#{var(--spacing-xxl)} + $buttonIconOnlyWidth)
+        padding-right: calc(#{var(--spacing-xxl)} + 4rem);
     }
 
     & > * {
@@ -43,13 +41,21 @@
     }
 
     &:has(.p-checkbox-box):hover {
-        border-color: var(--theme-listbox-hover-border);
-        background-color: var(--theme-bg-page-lvl-100);
+        @include tile-hover;
     }
 
-    &:has(input:checked),
+    &:has(input:checked) {
+        @include tile-selected;
+    }
+
     &:has(input:checked):hover {
-        border-color: var(--theme-listbox-active-border);
+        @include tile-selected-hover;
+    }
+
+
+    
+    &:has(input:focus-visible) {
+        @include tile-focus;
     }
 
     .p-checkbox {
