@@ -1,0 +1,12 @@
+// Accordion Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'accordion-hover': (
+        'light': var(--color-bluish-300),
+        'dark': var(--color-grey-900),
+    ),
+  ),
+  $theme-colors
+);
+
