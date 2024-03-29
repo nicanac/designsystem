@@ -1,0 +1,39 @@
+<div #container>
+  <p-button
+    type="button"
+    [text]="true"
+    [plain]="true"
+    (click)="menu.toggle($event)"
+  >
+    <div class="p-link">
+      <small>{{ btnSmallLabel }}</small>
+      <div>{{ btnLabel }}</div>
+    </div>
+    <i class="fas fa-caret-down"></i>
+  </p-button>
+  <p-menu
+    [model]="model"
+    #menu
+    [popup]="true"
+    appendTo="body"
+  >
+    @if(itemTemplate) {
+    <ng-template
+      pTemplate="item"
+      let-item
+    >
+      <ng-template
+        *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
+      ></ng-template>
+    </ng-template>
+    } @if(startTemplate) {
+    <ng-template pTemplate="start">
+      <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
+    </ng-template>
+    } @if(endTemplate) {
+    <ng-template pTemplate="end">
+      <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
+    </ng-template>
+    }
+  </p-menu>
+</div>

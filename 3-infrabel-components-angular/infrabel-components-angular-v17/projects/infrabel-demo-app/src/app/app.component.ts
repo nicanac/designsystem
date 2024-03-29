@@ -5,6 +5,8 @@ import { primeNGModules } from '../primeng-modules';
 import { FormsModule } from '@angular/forms';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
+import { TranslateModule } from '@ngx-translate/core';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-root',
@@ -15,13 +17,21 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
+    lib.CatalogComponent,
     DemoMenuComponent,
     ...primeNGModules,
+    TranslateModule,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
+  catalogItems: MenuItem[] = [
+    {
+      label: 'ICT',
+      url: 'https://servicecatalog.infrabel.be/web/',
+    },
+  ];
 }
 

@@ -1,6 +1,12 @@
 <!--theme switch  -->
 <header class="header-navigation">
   <inf-appname-logo [title]="'DS.V3'"></inf-appname-logo>
+  <inf-catalog
+    [btnLabel]="'app.itBackOffice' | translate"
+    [btnSmallLabel]="'app.catalog' | translate"
+    [model]="catalogItems"
+  >
+  </inf-catalog>
   <inf-language-switch [context]="'header'" />
   <inf-theme-switch></inf-theme-switch>
 </header>
