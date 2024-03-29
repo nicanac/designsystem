@@ -53,7 +53,6 @@ export class PositionDirective {
 
     if (this.host instanceof TieredMenu) {
       setTimeout(() => {
-        this.checkTrigger();
         this.handleTieredMenu();
       });
       return;
@@ -61,7 +60,6 @@ export class PositionDirective {
 
     if (this.host instanceof OverlayPanel) {
       setTimeout(() => {
-        this.checkTrigger();
         this.handleOverlayPanel();
       });
       return;
@@ -92,6 +90,7 @@ export class PositionDirective {
 
   private handleOverlayPanel() {
     this.subscribeToShowEvent(() => {
+      this.checkTrigger();
       this.overlay =
         this.el.querySelector('.p-overlaypanel') ||
         this.document.body.querySelector('.p-overlaypanel');
@@ -110,6 +109,7 @@ export class PositionDirective {
 
   private handleCalendar() {
     this.subscribeToShowEvent(() => {
+      this.checkTrigger();
       this.overlay =
         this.el.querySelector('.p-datepicker') ||
         this.document.body.querySelector('.p-datepicker');
