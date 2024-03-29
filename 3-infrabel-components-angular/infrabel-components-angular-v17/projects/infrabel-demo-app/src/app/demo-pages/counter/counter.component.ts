@@ -15,7 +15,7 @@ export class CounterComponent {
   value = 20;
   valueFloat = 30;
   valueDirty = 5;
-  valueDisable = 25;
+  valueDisable = 100;
   valueLimit = 9;
   ValueStep = 0;
   valueBiggerStep = 0;

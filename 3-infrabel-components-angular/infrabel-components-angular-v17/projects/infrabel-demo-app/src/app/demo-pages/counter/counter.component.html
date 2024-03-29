@@ -72,6 +72,7 @@
             incrementButtonIcon="fa fa-plus"
             decrementButtonIcon="fa fa-minus"
         ></p-inputNumber>
+        <label for="number-input"><i class="fa fa-warning"></i> Number should be between {{minValue}} and {{maxValue}}</label>
     </div>
 
     <div class="section-box">
@@ -89,9 +90,6 @@
             [min]="minValue"
             [max]="maxValue"
         ></p-inputNumber>
-        @if (number-input < {{minValue}} | number-input > {{maxValue}}) {
-            <label for="number-input">Number should be between {{minValue}} and {{maxValue}}</label>
-            }
     </div>
 
     <h3 class="section-title --subtitle">Step number</h3>
