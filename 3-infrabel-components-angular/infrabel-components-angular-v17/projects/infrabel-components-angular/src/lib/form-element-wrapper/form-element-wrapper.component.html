@@ -1,6 +1,6 @@
 <div class="input-wrapper">
   @if (labelText) {
-  <label [for]="labelFor"
+  <label [attr.for]="labelFor"
     >{{ labelText }}
     @if (!required) {
     <span class="wrapper-label-optional">(Optional)</span>
