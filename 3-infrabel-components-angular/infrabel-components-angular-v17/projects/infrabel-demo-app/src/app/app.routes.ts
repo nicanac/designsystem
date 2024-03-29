@@ -40,6 +40,7 @@ import {
   TextAreaComponent,
   TimePickerPageComponent,
   TooltipComponent,
+  StatusComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -402,9 +403,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'status-chip',
-    component: EmptyPageComponent,
+    component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'tag',
