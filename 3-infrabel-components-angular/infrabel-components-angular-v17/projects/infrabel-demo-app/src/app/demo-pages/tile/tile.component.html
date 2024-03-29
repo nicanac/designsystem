@@ -2,8 +2,40 @@
     <h2 class="section-title">Content Blocks</h2>
     <demo-page-title subtitle></demo-page-title>
     <div class="section-box --large">
-        <p-dataView #dv>
-            <p>test</p>
-        </p-dataView>
+        <p-card header="Title">
+            <div class="row" style="display: flex;">
+                <div class="icon" style="flex: 5%;"><i class="fa fa-house-blank"></i></div>
+                <div class="content" style="flex: 90%;"><p class="m-0">{{item.content}}</p></div>
+                <div class="icon" style="flex: 5%;"><i class="fa fa-arrow-right"></i></div>
+        </div>
+        </p-card>
+    </div>
+
+    <div class="section-box">
+        <p-card header="Title">
+            <div class="row" style="display: flex;">
+                <div class="icon" style="flex: 5%;"><i class="{{item.icon}}"></i></div>
+                <div class="content" style="flex: 90%;"><p class="m-0">{{item.content}}</p></div>
+                <div class="icon" style="flex: 5%;"><i class="fa fa-arrow-right"></i></div>
+        </div>
+        </p-card>
+    </div>
+
+    <div class="section-box">
+        <p-card header="{{item.title}}">
+            <div class="row" style="display: flex;">
+                <div class="icon" style="flex: 5%;"><i class="{{item.icon}}"></i></div>
+                <div class="content" style="flex: 95%;"><p class="m-0">{{item.content}}</p></div>
+        </div>
+        </p-card>
+    </div>
+
+    <div class="section-box">
+        <p-card header="{{item.title}}">
+            <div class="row" style="display: flex;">
+                <div class="content" style="flex: 95%;"><p class="m-0">{{item.content}}</p></div>
+                <div class="icon" style="flex: 5%;"><i class="fa fa-arrow-right"></i></div>
+        </div>
+        </p-card>
     </div>
 </section>
