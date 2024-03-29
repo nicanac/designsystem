@@ -1,53 +1,137 @@
-<div class="section-box --large">
-  <h4>No form</h4>
-  <strong>Input with label</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    labelFor="label-input"
-    [required]="false"
-  >
-    <input
-      id="label-input"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-    />
-  </inf-form-element-wrapper>
+<h4>No form</h4>
 
-  <p-divider />
+<!-- LABEL -->
+<strong>Input with label</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  labelFor="label-input"
+  [required]="false"
+>
+  <input
+    id="label-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-form-element-wrapper>
+<p-divider />
 
-  <strong>Input with label and description aligned to the left</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    descriptionLeftText="This is a description of the input"
-    labelFor="label-description-input"
-    ariaDescribedby="label-description-text"
-    [required]="false"
-  >
-    <input
-      id="label-description-input"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-      aria-describedby="label-description-text"
-    />
-  </inf-form-element-wrapper>
+<!-- DESCRIPTIONTEXT LEFT -->
+<strong>Input with descriptionText aligned to the left</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  descriptionText="This is a description of the input"
+  labelFor="label-description-input"
+  [required]="false"
+>
+  <input
+    id="label-description-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-form-element-wrapper>
+<p-divider />
 
-  <p-divider />
+<!-- DESCRIPTIONTEXT RIGHT -->
+<strong>Input with descriptionText aligned to the right</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  descriptionText="This is a description of the input"
+  [descriptionRight]="true"
+  labelFor="label-descriptionright-input"
+  [required]="false"
+>
+  <input
+    id="label-descriptionright-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-form-element-wrapper>
+<p-divider />
 
-  <strong>Required input with label</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    labelFor="required-label-input"
-    errorText="This is required"
-    ariaDescribedby="required-label-text"
-  >
-    <input
-      id="required-label-input"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-      aria-describedby="required-label-text"
-    />
-  </inf-form-element-wrapper>
-</div>
+<!-- DESCRIPTIONCONTENT LEFT -->
+<strong>Input with descriptionContent aligned to the left</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  labelFor="label-descriptioncontent-input"
+  [required]="false"
+>
+  <input
+    id="label-descriptioncontent-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+  <ng-template #descriptionContent>
+    <p>
+      <strong>This</strong> is a
+      <span style="color: blueviolet">field</span> description
+    </p>
+  </ng-template>
+</inf-form-element-wrapper>
+<p-divider />
+
+<!-- DESCRIPTIONCONTENT RIGHT -->
+<strong>Input with descriptionContent aligned to the Right</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  labelFor="label-descriptioncontent-input"
+  [descriptionRight]="true"
+  [required]="false"
+>
+  <input
+    id="label-descriptioncontent-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+  <ng-template #descriptionContent>
+    <p>
+      <strong>This</strong> is a
+      <span style="color: blueviolet">field</span> description
+    </p>
+  </ng-template>
+</inf-form-element-wrapper>
+<p-divider />
+
+<!-- ERRORTEXT -->
+<strong>Required input with errortext</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  labelFor="required-label-input"
+  errorText="Text must contains 2 letters minimum."
+  [isValid]="isValid"
+>
+  <input
+    id="required-label-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+    (input)="onInputChanged($event)"
+  />
+</inf-form-element-wrapper>
+<p-divider />
+
+<!-- ERRORCONTENT -->
+<strong>Required input with errorcontent</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  labelFor="required-label-input-errorcontent"
+  [isValid]="isValidContent"
+>
+  <input
+    id="required-label-input-errorcontent"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+    (input)="onInputTemplateContentChanged($event)"
+  />
+  <ng-template #errorContent>
+    <p>
+      <strong>Text </strong> must contains
+      <span style="color: red"> 2 letters</span> minimum.
+    </p>
+  </ng-template>
+</inf-form-element-wrapper>

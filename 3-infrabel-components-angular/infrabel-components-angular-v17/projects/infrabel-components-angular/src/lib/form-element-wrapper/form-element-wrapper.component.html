@@ -1,54 +1,68 @@
 <div class="input-wrapper">
-    @if (labelText) {
-        <label [for]="labelFor">{{labelText}}
-        @if (!required) {
-            <span class="wrapper-label-optional">(Optional)</span>
-        }
-        </label>
+  @if (labelText) {
+  <label [for]="labelFor"
+    >{{ labelText }}
+    @if (!required) {
+    <span class="wrapper-label-optional">(Optional)</span>
     }
+  </label>
+  } @if (tooltipText) {
+  <button
+    class="tooltip-icon"
+    pButton
+    [pTooltip]="tooltipContent"
+    tooltipPosition="right"
+    label="?"
+  ></button>
 
-    @if (tooltipText) {
-        <button class="tooltip-icon" pButton [pTooltip]="tooltipContent" tooltipPosition="right" label="?"></button>
-            
-        <ng-template #tooltipContent>
-            <div class="flex align-items-center">
-                <img src="https://primefaces.org/cdn/primeng/images/primeng.svg" height="20" class="mr-2" />
-                <span> {{tooltipText}} </span>
-            </div>
-        </ng-template>
+  <ng-template #tooltipContent>
+    <div class="flex align-items-center">
+      <img
+        src="https://primefaces.org/cdn/primeng/images/primeng.svg"
+        height="20"
+        class="mr-2"
+      />
+      <span> {{ tooltipText }} </span>
+    </div>
+  </ng-template>
+  }
+
+  <ng-content></ng-content>
+  @if (showDescribedBy()) {
+  <div [id]="ariaDescribedby">
+    @if (descriptionContent) {
+    <small
+      class="input-helper"
+      [ngClass]="{ '--right': descriptionRight }"
+      ><ng-container [ngTemplateOutlet]="descriptionContent"></ng-container
+    ></small>
+    } @else if (descriptionText) {
+    <small
+      class="input-helper"
+      [ngClass]="{ '--right': descriptionRight }"
+      ><p>{{ descriptionText }}</p></small
+    >
+    } @if (errorContent && !isValid) {
+    <small class="input-helper"
+      ><i class="fa-regular fa-exclamation --error"></i
+      ><ng-container [ngTemplateOutlet]="errorContent"></ng-container
+    ></small>
+    } @else if (errorText && !isValid) {
+    <small class="input-helper"
+      ><i class="fa-regular fa-exclamation --error"></i>
+      <p>{{ errorText }}</p></small
+    >
+    } @else if (successContent) {
+    <small class="input-helper"
+      ><i class="fa-regular fa-check --success"></i
+      ><ng-container [ngTemplateOutlet]="successContent"></ng-container
+    ></small>
+    } @else if (successText) {
+    <small class="input-helper"
+      ><i class="fa-regular fa-check --success"></i>
+      <p>{{ successText }}</p></small
+    >
     }
-
-    <!-- <div class="wrapper-input"> -->
-        <ng-content></ng-content>
-    <!-- </div> -->
-    @if (ariaDescribedby) {
-        <div [id]="ariaDescribedby">
-            @if (descriptionRightContent) {
-                <small class="input-helper --right"><ng-container [ngTemplateOutlet]="descriptionRightContent" ></ng-container></small>
-            } 
-            @else if (descriptionRightText) {
-                <small class="input-helper --right"><p>{{descriptionRightText}}</p></small>
-            }
-
-            @if (descriptionLeftContent) {
-                <small class="input-helper"><ng-container [ngTemplateOutlet]="descriptionLeftContent" ></ng-container></small>
-            } 
-            @else if (descriptionLeftText) {
-                <small class="input-helper"><p>{{descriptionLeftText}}</p></small>
-            }
-
-            @if (errorContent) {
-                <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><ng-container [ngTemplateOutlet]="errorContent" ></ng-container></small>
-            }
-            @else if (errorText && !errorHidden) {
-                <small class="input-helper"><i class="fa-regular fa-exclamation --error"></i><p>{{errorText}}</p></small>
-            }
-            @else if (successContent) {
-                <small class="input-helper"><i class="fa-regular fa-check --success"></i><ng-container [ngTemplateOutlet]="successContent" ></ng-container></small>
-            }
-            @else if (successText) {
-                <small class="input-helper"><i class="fa-regular fa-check --success"></i><p>{{successText}}</p></small>
-            }
-        </div>
-    }
+  </div>
+  }
 </div>

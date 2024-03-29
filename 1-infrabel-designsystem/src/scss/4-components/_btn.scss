@@ -2,27 +2,26 @@
 // ----------------------------------------------------------------
 
 @mixin btn-reset {
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    outline: none;
-    stroke: none;
-    border: none;
-    background-color: transparent;
-    @include text-default;
-  }
-
-@mixin btn-base {
-    @include btn-reset;
-    font-size: var(--fz-text-s);
-    line-height: 1.42;
-    font-weight: 500;
-    padding: var(--spacing-m) var(--spacing-l);
-    border-radius: 8px;
-    border: solid 1px transparent;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  outline: none;
+  stroke: none;
+  border: none;
+  background-color: transparent;
+  @include text-default;
 }
 
+@mixin btn-base {
+  @include btn-reset;
+  font-size: var(--fz-text-s);
+  line-height: 1.42;
+  font-weight: 500;
+  padding: var(--spacing-m) var(--spacing-l);
+  border-radius: 8px;
+  border: solid 1px transparent;
+}
 
 @mixin make-btn-group {
   display: flex;
@@ -39,4 +38,8 @@
       }
     }
   }
+}
+
+.btn-group {
+  @include make-btn-group;
 }

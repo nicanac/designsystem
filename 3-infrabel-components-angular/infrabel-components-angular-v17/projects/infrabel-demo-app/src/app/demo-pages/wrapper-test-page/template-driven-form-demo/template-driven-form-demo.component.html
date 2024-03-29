@@ -1,73 +1,115 @@
-<div class="section-box --large">
-  <h4>Template driven form</h4>
-  <form
-    (ngSubmit)="onSubmit()"
-    #labelInputForm="ngForm"
+<h4>Template driven form</h4>
+<form
+  (ngSubmit)="onSubmit()"
+  #labelInputForm="ngForm"
+>
+  <!--LABEL -->
+  <strong>Input with label</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="label-input-form"
   >
-    <!--Input with label-->
-    <strong>Input with label</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      labelFor="label-input-form"
-    >
-      <input
-        name="label-input-form"
-        id="label-input-form"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        [(ngModel)]="templateFormModel.labeledInputFormValue"
-      />
-    </inf-form-element-wrapper>
+    <input
+      name="label-input-form"
+      id="label-input-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.labeledInputValue"
+    />
+  </inf-form-element-wrapper>
+  <p-divider />
 
-    <p-divider />
+  <!--DESCRIPTION LEFT -->
+  <strong>Input with description aligned to the left</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    descriptionText="This is a description of the input"
+    labelFor="label-description-input-form"
+  >
+    <input
+      name="label-description-input-form"
+      id="label-description-input-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.descriptionInputValue"
+    />
+  </inf-form-element-wrapper>
+  <p-divider />
 
-    <!--Input with label and description aligned to the left-->
-    <strong>Input with label and description aligned to the left</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      descriptionLeftText="This is a description of the input"
-      labelFor="label-description-input-form"
-      ariaDescribedby="label-description-text-form"
-    >
-      <input
-        name="label-description-input-form"
-        id="label-description-input-form"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        aria-describedby="label-description-text-form"
-        [(ngModel)]="templateFormModel.labeledDescriptionInputFormValue"
-      />
-    </inf-form-element-wrapper>
+  <!-- DESCRIPTION RIGHT -->
+  <strong>Input with description aligned to the right</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    descriptionText="This is a description of the input"
+    [descriptionRight]="true"
+    labelFor="label-descriptionright-input-form"
+  >
+    <input
+      name="label-descriptionright-input-form"
+      id="label-descriptionright-input-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.descriptionRightInputValue"
+    />
+  </inf-form-element-wrapper>
+  <p-divider />
 
-    <p-divider />
+  <!-- ERRORTEXT -->
+  <strong>Required input with errorText</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="required-label-input-form"
+    errorText="This field is required."
+    [isValid]="requiredInputForm.valid || requiredInputForm.pristine"
+    [templateForm]="labelInputForm"
+  >
+    <input
+      #requiredInputForm="ngModel"
+      required
+      name="required-label-input-form"
+      id="required-label-input-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.requiredInputValue"
+    />
+  </inf-form-element-wrapper>
+  <p-divider />
 
-    <!--Required input with label-->
-    <strong>Required input with label</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      labelFor="required-label-input-form"
-      errorText="This field is required."
-      [errorHidden]="
-        templateFormModel.requiredLabeledInputFormValue !== '' &&
-        templateFormModel.requiredLabeledInputFormValue !== undefined
-      "
-      ariaDescribedby="required-label-text-form"
-    >
-      <input
-        required
-        name="required-label-input-form"
-        id="required-label-input-form"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        aria-describedby="required-label-text-form"
-        [(ngModel)]="templateFormModel.requiredLabeledInputFormValue"
-      />
-    </inf-form-element-wrapper>
+  <!-- ERRORTEXT -->
+  <strong>Required input with errorContent</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="required-input-content-form"
+    [isValid]="
+      requiredInputContentForm.valid || requiredInputContentForm.pristine
+    "
+    [templateForm]="labelInputForm"
+  >
+    <input
+      #requiredInputContentForm="ngModel"
+      required
+      name="required-input-content-form"
+      id="required-input-content-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.requiredInputContentValue"
+    />
+    <ng-template #errorContent>
+      <p>
+        <strong>This field </strong> is
+        <span style="color: red"> extremely</span> required.
+      </p>
+    </ng-template>
+  </inf-form-element-wrapper>
+  <p-divider />
 
-    <p-divider />
+  <!-- BUTTONS -->
+  <div class="btn-group">
     <p-button
       type="submit"
       [disabled]="!labelInputForm.form.valid"
@@ -79,7 +121,7 @@
       (click)="labelInputForm.reset()"
       >Reset</p-button
     >
-  </form>
-  <p>Value: {{ templateFormModel | json }}</p>
-  <p [hidden]="!labelInputForm.submitted">Form Submitted</p>
-</div>
+  </div>
+</form>
+<p>Value: {{ templateFormModel | json }}</p>
+<p [hidden]="!labelInputForm.submitted">Form Submitted</p>

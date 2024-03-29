@@ -1,36 +1,90 @@
-import { CommonModule } from '@angular/common';
-import { Component, ContentChild, Input, TemplateRef } from '@angular/core';
+import { CommonModule, DOCUMENT } from '@angular/common';
+import {
+  AfterContentInit,
+  Component,
+  ContentChild,
+  Inject,
+  Input,
+  Renderer2,
+  TemplateRef,
+} from '@angular/core';
+import { Form } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
-export class FormElementWrapperModule { }
+export class FormElementWrapperModule {}
 
 @Component({
   selector: 'inf-form-element-wrapper',
   standalone: true,
-  imports: [
-    CommonModule,
-    ButtonModule,
-    TooltipModule
-  ],
+  imports: [CommonModule, ButtonModule, TooltipModule],
   templateUrl: './form-element-wrapper.component.html',
-  styleUrl: './form-element-wrapper.component.scss'
+  styleUrl: './form-element-wrapper.component.scss',
 })
-export class FormElementWrapperComponent {
+export class FormElementWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
-  @Input() labelFor?: string;
-  @Input() ariaDescribedby?: string;
   @Input() required = true;
   @Input() tooltipText?: string;
-  @Input() descriptionRightText?: string;
-  @Input() descriptionLeftText?: string;
+  @Input() descriptionRight?: boolean;
+  @Input() descriptionText?: string;
   @Input() successText?: string;
   @Input() errorText?: string;
-  @Input() errorHidden?: boolean;
+  @Input() templateForm?: Form;
 
-  @ContentChild('descriptionRightContent') descriptionRightContent?: TemplateRef<any>;
-  @ContentChild('descriptionLeftContent') descriptionLeftContent?: TemplateRef<any>;
+  @ContentChild('descriptionContent')
+  descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
 
+  ariaDescribedby?: string;
+  private _labelFor: string;
+  private _isValid: boolean;
+
+  constructor(
+    @Inject(DOCUMENT) private doc: Document,
+    private renderer: Renderer2,
+  ) {}
+
+  get labelFor() {
+    return this._labelFor;
+  }
+  get isValid() {
+    return this._isValid;
+  }
+  @Input({ required: true }) set labelFor(val: string) {
+    this._labelFor = val;
+    this.ariaDescribedby = `${this._labelFor}-described-by`;
+  }
+  @Input() set isValid(val: boolean) {
+    this._isValid = val;
+    if (!!this.templateForm) return;
+    const inputElement = this.doc.querySelector(`#${this._labelFor}`);
+
+    if (this._isValid) {
+      this.renderer.removeClass(inputElement, 'ng-invalid');
+      this.renderer.addClass(inputElement, 'ng-valid');
+    } else {
+      this.renderer.removeClass(inputElement, 'ng-valid');
+      this.renderer.addClass(inputElement, 'ng-invalid');
+    }
+  }
+
+  showDescribedBy() {
+    return (
+      !!this.descriptionContent ||
+      !!this.descriptionText ||
+      !!this.errorText ||
+      !!this.errorContent ||
+      !!this.successText ||
+      !!this.successContent
+    );
+  }
+
+  ngAfterContentInit(): void {
+    this.renderer.setAttribute(
+      this.doc.querySelector(`#${this._labelFor}`),
+      'aria-describedby',
+      this.ariaDescribedby,
+    );
+  }
 }

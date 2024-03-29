@@ -1,78 +1,76 @@
-<div class="section-box --large">
-  <h4>Reactive form</h4>
-  <form
-    [formGroup]="reactiveFormGroup"
-    (ngSubmit)="onSubmitReactive()"
+<h4>Reactive form</h4>
+<form
+  [formGroup]="reactiveFormGroup"
+  (ngSubmit)="onSubmitReactive()"
+>
+  <!--Input with label-->
+  <strong>Input with label</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="label-input-form-reactive"
   >
-    <!--Input with label-->
-    <strong>Input with label</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      labelFor="label-input-form-reactive"
-    >
-      <input
-        name="label-input-form-reactive"
-        id="label-input-form-reactive"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        formControlName="labeledInputFormValue"
-      />
-    </inf-form-element-wrapper>
+    <input
+      name="label-input-form-reactive"
+      id="label-input-form-reactive"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      formControlName="labeledInputFormValue"
+    />
+  </inf-form-element-wrapper>
 
-    <p-divider />
+  <p-divider />
 
-    <!--Input with label and description aligned to the left-->
-    <strong>Input with label and description aligned to the left</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      descriptionLeftText="This is a description of the input"
-      labelFor="label-description-input-form-reactive"
-      ariaDescribedby="label-description-text-form-reactive"
-    >
-      <input
-        name="label-description-input-form-reactive"
-        id="label-description-input-form-reactive"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        aria-describedby="label-description-text-form-reactive"
-        formControlName="labeledDescriptionInputFormValue"
-      />
-    </inf-form-element-wrapper>
+  <!--Input with label and description aligned to the left-->
+  <strong>Input with label and description aligned to the left</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    descriptionLeftText="This is a description of the input"
+    labelFor="label-description-input-form-reactive"
+    ariaDescribedby="label-description-text-form-reactive"
+  >
+    <input
+      name="label-description-input-form-reactive"
+      id="label-description-input-form-reactive"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      aria-describedby="label-description-text-form-reactive"
+      formControlName="labeledDescriptionInputFormValue"
+    />
+  </inf-form-element-wrapper>
 
-    <p-divider />
+  <p-divider />
 
-    <!--Required input with label-->
-    <strong>Required input with label</strong>
-    <inf-form-element-wrapper
-      labelText="Label"
-      labelFor="required-label-input-form-reactive"
-    >
-      <input
-        #input
-        name="required-label-input-form-reactive"
-        id="required-label-input-form-reactive"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        formControlName="requiredLabeledInputFormValue"
-      />
-    </inf-form-element-wrapper>
+  <!--Required input with label-->
+  <strong>Required input with label</strong>
+  <inf-form-element-wrapper
+    labelText="Label"
+    labelFor="required-label-input-form-reactive"
+  >
+    <input
+      #input
+      name="required-label-input-form-reactive"
+      id="required-label-input-form-reactive"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      formControlName="requiredLabeledInputFormValue"
+    />
+  </inf-form-element-wrapper>
 
-    <p-divider />
-    <p-button
-      type="submit"
-      [disabled]="!reactiveFormGroup.valid"
-    >
-      Submit
-    </p-button>
-    <p-button
-      type="button"
-      (click)="onResetReactive(); reactiveFormGroup.reset()"
-      >Reset</p-button
-    >
-  </form>
-  <p>Value: {{ reactiveFormGroup.value | json }}</p>
-  <p [hidden]="!submittedReactive">Form Submitted</p>
-</div>
+  <p-divider />
+  <p-button
+    type="submit"
+    [disabled]="!reactiveFormGroup.valid"
+  >
+    Submit
+  </p-button>
+  <p-button
+    type="button"
+    (click)="onResetReactive(); reactiveFormGroup.reset()"
+    >Reset</p-button
+  >
+</form>
+<p>Value: {{ reactiveFormGroup.value | json }}</p>
+<p [hidden]="!submittedReactive">Form Submitted</p>
