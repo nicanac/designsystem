@@ -28,4 +28,15 @@
   display: flex;
   gap: var(--spacing-l);
 
+  @include media('max', 'phone') {
+    flex-direction: column;
+
+    & > * {
+      width: 100%;
+
+      &:is(p-button) > * {
+        width: 100%;
+      }
+    }
+  }
 }

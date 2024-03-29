@@ -2,69 +2,67 @@
   <h2 class="section-title">Form elements</h2>
   <!-- Radio Button -->
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box">
-    <div class="flex">
-      <p-autoComplete
-      [suggestions]="suggestions"
-      [(ngModel)]="selectedItem1"
-      (onSelect)="select(selectedItem1)"
-      (completeMethod)="search($event)"
-      [showClear]="true"
-      placeholder="Country"
-    >
-    </p-autoComplete>
-    <p-button label="Search" (onClick)="click($event)"></p-button>
+  <div class="section-box --large">
+    <div style="width: 100%; max-width: 642px">
+      <form class="p-form-inline --large">
+        <p-autoComplete
+          [infAutocomplete]="dataToFilter"
+          [(ngModel)]="selectedItem1"
+          [ngModelOptions]="{ standalone: true }"
+          (onSelect)="select(selectedItem1)"
+          placeholder="Country"
+        >
+        </p-autoComplete>
+        <p-button
+          label="Search"
+          (onClick)="click($event)"
+        ></p-button>
+      </form>
     </div>
-    <br>
-    <div class="">The selected item from the search bar auto-complete component is: {{textOutput1}}</div>
+    <!-- <br>
+    <div class="">The selected item from the search bar auto-complete component is: {{textOutput1}}</div> -->
   </div>
 
+  <h3 class="section-title --subtitle">Search Bar Small</h3>
+
+  <div class="section-box --large">
+    <div style="width: 100%; max-width: 314px">
+      <form class="p-form-inline">
+        <p-autoComplete
+          [infAutocomplete]="dataToFilter"
+          [(ngModel)]="selectedItem2"
+          [ngModelOptions]="{ standalone: true }"
+          (onSelect)="select(selectedItem2)"
+          placeholder="Country"
+        >
+        </p-autoComplete>
+        <p-button
+          label="Search"
+          (onClick)="click($event)"
+        ></p-button>
+      </form>
+    </div>
+  </div>
+
+  <h3 class="section-title --subtitle">Search Input</h3>
   <div class="section-box">
     <p-autoComplete
-      [suggestions]="suggestions"
-      [(ngModel)]="selectedItem2"
-      (onSelect)="select(selectedItem2)"
-      (completeMethod)="search($event)"
-      [showClear]="true"
+      [infAutocomplete]="dataToFilter"
+      [(ngModel)]="selectedItem3"
+      [ngModelOptions]="{ standalone: true }"
+      (onSelect)="select(selectedItem3)"
       placeholder="Country"
     ></p-autoComplete>
-    <br />
-    The selected item from the search bar auto-complete component is:
-    <div class="">{{ textOutput2 }}</div>
   </div>
-
-  <h3  class="section-title --subtitle">Search Bar - disabled</h3>
-  <div class="section-box">
-    <div class="flex">
-      <p-autoComplete
-        [suggestions]="suggestions"
-        [(ngModel)]="selectedItem3"
-        (onSelect)="select(selectedItem3)"
-        (completeMethod)="search($event)"
-        [showClear]="true"
-        placeholder="Country"
-        [disabled]="true"
-      >
-      </p-autoComplete>
-      <p-button label="Search" (onClick)="click($event)"></p-button>
-    </div>
-    <br>
-    <div class="">The selected item from the search bar auto-complete component is: {{textOutput3}}</div>
-  </div>
-
   <div class="section-box">
     <p-autoComplete
-      [suggestions]="suggestions"
-      [(ngModel)]="selectedItem3"
+      [infAutocomplete]="dataToFilter"
+      [(ngModel)]="selectedItem4"
+      [ngModelOptions]="{ standalone: true }"
       (onSelect)="select(selectedItem4)"
-      (completeMethod)="search($event)"
-      [showClear]="true"
       placeholder="Country"
       [disabled]="true"
     ></p-autoComplete>
-    <br />
-    The selected item from the search bar auto-complete component is:
-    <div class="">{{ textOutput4 }}</div>
   </div>
 </section>
 

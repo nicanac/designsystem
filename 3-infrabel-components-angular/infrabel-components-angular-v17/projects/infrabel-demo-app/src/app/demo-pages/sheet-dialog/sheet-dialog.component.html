@@ -4,47 +4,78 @@
   <!-- Radio Button -->
   <div class="section-box --large">
     <p-sidebar
+      #sidebar
       [(visible)]="sidebarVisible"
       position="right"
+      infScrollDetect=".p-sidebar-content"
     >
       <ng-template pTemplate="header">
+        <inf-swipe [target]="sidebar"></inf-swipe>
         <span class="far fa-icons mr-s"></span>
         <h2>Filters</h2>
       </ng-template>
       <ng-template pTemplate="content">
         <p-fieldset legend="Optional Label">
-          <label for="text1">Label</label>
-          <input
-            [(ngModel)]="textInput1"
-            id="text1"
-            pInputText
-            placeholder="PlaceHolder"
-          />
-          <label for="text2">Label</label>
-          <input
-            [(ngModel)]="textInput2"
-            id="text2"
-            pInputText
-            placeholder="PlaceHolder"
-          />
-          <label for="text3">Label</label>
-          <input
-            [(ngModel)]="textInput3"
-            id="text3"
-            pInputText
-            placeholder="PlaceHolder"
-          />
-          <label for="text4">Label</label>
-          <input
-            [(ngModel)]="textInput4"
-            id="text4"
-            pInputText
-            placeholder="PlaceHolder"
-          />
+          <div>
+            <label
+              for="text1"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
+            <input
+              [(ngModel)]="textInput1"
+              id="text1"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
+          <div>
+            <label
+              for="text2"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
+            <input
+              [(ngModel)]="textInput2"
+              id="text2"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
+          <div>
+            <label
+              for="text3"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
+            <input
+              [(ngModel)]="textInput3"
+              id="text3"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
+          <div>
+            <label
+              for="text4"
+              class="mb-s"
+              style="display: block"
+              >Label</label
+            >
+            <input
+              [(ngModel)]="textInput4"
+              id="text4"
+              pInputText
+              placeholder="PlaceHolder"
+            />
+          </div>
         </p-fieldset>
         <p-fieldset legend="Optional Label">
-          <label>Filter</label>
           <div class="p-checkbox-list">
+            <label>Filter</label>
             <p-checkbox
               [(ngModel)]="checkbox1"
               [binary]="true"
@@ -57,6 +88,31 @@
             ></p-checkbox>
             <p-checkbox
               [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox4"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox5"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox6"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox7"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox8"
               [binary]="true"
               label="Item uncheked"
             ></p-checkbox>
@@ -78,3 +134,4 @@
     ></p-button>
   </div>
 </section>
+

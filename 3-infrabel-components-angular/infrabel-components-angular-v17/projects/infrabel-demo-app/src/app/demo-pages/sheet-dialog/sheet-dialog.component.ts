@@ -1,3 +1,4 @@
+import { SwipeComponent } from '../../../../../infrabel-components-angular/src/lib/swipe/swipe.component';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -7,11 +8,13 @@ import { DividerModule } from 'primeng/divider';
 import { FieldsetModule } from 'primeng/fieldset';
 import { InputTextModule } from 'primeng/inputtext';
 import { SidebarModule } from 'primeng/sidebar';
+import { ScrollDetectDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-sheet-dialog',
   standalone: true,
   imports: [
+    SwipeComponent,
     FormsModule,
     CommonModule,
     SidebarModule,
@@ -20,6 +23,7 @@ import { SidebarModule } from 'primeng/sidebar';
     FieldsetModule,
     InputTextModule,
     CheckboxModule,
+    ScrollDetectDirective,
   ],
   templateUrl: './sheet-dialog.component.html',
   styleUrl: './sheet-dialog.component.scss',
@@ -29,8 +33,14 @@ export class SheetDialogComponent {
   checkbox1 = false;
   checkbox2 = false;
   checkbox3 = false;
+  checkbox4 = false;
+  checkbox5 = false;
+  checkbox6 = false;
+  checkbox7 = false;
+  checkbox8 = false;
   textInput1 = '';
   textInput2 = '';
   textInput3 = '';
   textInput4 = '';
 }
+

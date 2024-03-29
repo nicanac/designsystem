@@ -1,0 +1,236 @@
+<section class="section">
+    <h2 class="section-title">List & Tables</h2>
+    <demo-page-title subtitle></demo-page-title>
+
+    <h3 class="section-title --subtitle">Normal Tables</h3>
+    <div class="section-box --large">
+        <p>Basic</p>
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th style="width: 4rem">
+                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <i class="fa fa-mobile-iphone"></i>
+                        <p>{{ users.prod }} </p>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
+                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
+                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
+                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Button" [outlined]="true"></p-button>
+                        <p-button label="Button"></p-button> 
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <h3 class="section-title --subtitle">Responsiveness</h3>
+    <div class="section-box --large">
+        <p>Sort</p>
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '60rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <th pSortableColumn="prod" style="width:20%">Product <p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat" style="width:20%">Status <p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc" style="width:20%">Location <p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time" style="width:20%">Time <p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user" style="width:20%">Participants <p-sortIcon field="user"></p-sortIcon></th>
+                    <th pSortableColumn="action" style="width:20%">Action <p-sortIcon field="action"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <i class="fa fa-mobile-iphone"></i>
+                        <p>{{ users.prod }} </p>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
+                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
+                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
+                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Button" [outlined]="true"></p-button>
+                        <p-button label="Button"></p-button> 
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div class="section-box --large">
+        <p>Filter</p>
+        <p-table
+            #dt2
+            [value]="users"
+            dataKey="id"
+            [rows]="4"
+            [showCurrentPageReport]="true"
+            [loading]="loading"
+            [paginator]="true"
+            currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            [tableStyle]="{ 'min-width': '75rem' }"
+            >
+            <ng-template pTemplate="caption">
+                <div class="flex">
+                    <span class="p-input-icon-left ml-auto">
+                        <i class="pi pi-search"></i>
+                        <input pInputText type="text" (input)="dt2.filterGlobal($event, 'contains')" placeholder="Search keyword" />
+                    </span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header">
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <th style="width:22%">Product</th>
+                    <th style="width:22%">Status</th>
+                    <th style="width:22%">Location</th>
+                    <th style="width:22%">Time</th>
+                    <th style="width:12%">Participants</th>
+                    <th style="width:12%">Action</th>
+                </tr>
+                
+                
+                <tr>
+                    <th> </th>
+                    <th>
+                        <p-columnFilter type="text" field="prod"></p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter field="stat" matchMode="equals" [showMenu]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-dropdown [ngModel]="value" [options]="users" (onChange)="filter($event.value)" placeholder="Any" [showClear]="true">
+                                    <ng-template let-option pTemplate="item">
+                                        <p-tag [value]="option.stat" [severity]="getSeverity(option.stat)"></p-tag>
+                                    </ng-template>
+                                </p-dropdown>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                    
+                    <th>
+                        <p-columnFilter type="text" field="loc"></p-columnFilter>
+                    </th>
+                    <th>
+                        <p-columnFilter type="text" field="time"></p-columnFilter>
+                    </th>
+                    
+                    <th>
+                        <p-columnFilter field="user" matchMode="in" [showMenu]="false">
+                            <ng-template pTemplate="filter" let-value let-filter="filterCallback">
+                                <p-multiSelect [ngModel]="value" [options]="users" placeholder="Any" (onChange)="filter($event.value)" optionLabel="user">
+                                    <ng-template let-option pTemplate="item">
+                                        <div class="inline-block vertical-align-middle">
+                                            <span class="ml-1 mt-1">{{ option.user }}</span>
+                                        </div>
+                                    </ng-template>
+                                </p-multiSelect>
+                            </ng-template>
+                        </p-columnFilter>
+                    </th>
+                </tr>
+            </ng-template>
+            
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <i class="fa fa-mobile-iphone"></i>
+                        <p>{{ users.prod }} </p>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
+                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
+                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
+                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Button" [outlined]="true"></p-button>
+                        <p-button label="Button"></p-button> 
+                    </td>
+                </tr>
+            </ng-template>
+            
+            <ng-template pTemplate="emptymessage">
+                <tr>
+                    <td colspan="5">No users found.</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div class="section-box --large">
+        <p>Events (click on it)</p>
+        <p-toast></p-toast>
+        <p-table 
+            [value]="users" 
+            selectionMode="single" 
+            dataKey="user" 
+            [(selection)]="selectedUser"
+            (onRowSelect)="onRowSelect($event)" 
+            (onRowUnselect)="onRowUnselect($event)">
+            <ng-template pTemplate="header">
+                <tr>
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr [pSelectableRow]="users">
+                    <td>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <i class="fa fa-mobile-iphone"></i>
+                        <p>{{ users.prod }} </p>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
+                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
+                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
+                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
+                    <td>
+                        <p-button label="Button" [outlined]="true"></p-button>
+                        <p-button label="Button"></p-button> 
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</section>
+  
+  

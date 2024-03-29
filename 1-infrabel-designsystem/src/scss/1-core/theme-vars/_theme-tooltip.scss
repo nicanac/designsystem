@@ -1,0 +1,16 @@
+// Tooltop Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'tooltip-surface': (
+        'light': var(--color-grey-900),
+        'dark': var(--color-white),
+    ),
+    'tooltip-text': (
+        'light': var(--color-white),
+        'dark': var(--color-blue-dark),
+    ),
+  ),
+  $theme-colors
+);
+
