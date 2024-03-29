@@ -1,6 +1,15 @@
-<span #refspanelement class="p-input-icon-right" [ngClass]="determineSpanInputStyleClass()">
-  <i class="fa fa-calendar" (click)="showPanel($event)"></i>
-  <input type="text" pInputText
+<span
+  #refspanelement
+  class="p-input-icon-right"
+  [ngClass]="determineSpanInputStyleClass()"
+>
+  <i
+    class="fa fa-calendar"
+    (click)="showPanel($event)"
+  ></i>
+  <input
+    type="text"
+    pInputText
     #refinputfield
     [readOnly]="true"
     [disabled]="disabled"
@@ -8,14 +17,18 @@
     [placeholder]="placeholder || ''"
     (click)="showPanel($event)"
     (blur)="onInputBlur($event)"
-    (focus)="onInputFocus($event)"/>
+    (focus)="onInputFocus($event)"
+  />
 </span>
 <p-overlayPanel
   #refoverlaypanel
   appendTo="body"
+  [infPosition]="refoverlaypanel"
+  [infPositionFrom]="refinputfield"
   [dismissable]="true"
   (onHide)="onHide($event)"
-  styleClass="p-dialog--calendar">
+  styleClass="p-dialog--calendar"
+>
   <ng-template pTemplate="content">
     <p-calendar
       #refrangecalendar
@@ -33,11 +46,21 @@
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
       [required]="required"
-      infCalendar>
+      infCalendar
+    >
     </p-calendar>
     <p-footer>
-      <p-button (click)="cancel()" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="done()" label="Done" pAutoFocus></p-button>
+      <p-button
+        (click)="cancel()"
+        label="Cancel"
+        [outlined]="true"
+      ></p-button>
+      <p-button
+        (click)="done()"
+        label="Done"
+        pAutoFocus
+      ></p-button>
     </p-footer>
   </ng-template>
 </p-overlayPanel>
+

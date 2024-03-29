@@ -4,69 +4,115 @@
   <demo-page-title subtitle></demo-page-title>
   <h3 class="section-title --subtitle">Tooltip - right position</h3>
   <div class="section-box">
-    <p-button styleClass="tooltip-icon" pTooltip="Plain Tooltip Text Plain Tooltip Text"  tooltipPosition="right" label="?"></p-button>
+    <button
+      pButton
+      class="tooltip-icon"
+      infTooltip="Plain Tooltip Text"
+      tooltipPosition="right"
+      label="?"
+      tooltipEvent="hover|focus"
+    ></button>
   </div>
   <div class="section-box">
-
     <button
-      pTooltip=
-        "<div><b>Title tooltip</b></div>
+      pButton
+      class="tooltip-icon"
+      infTooltip="<div><b>Title tooltip</b></div>
         <div>This is a big tooltip, here you can add a title, a description and a link</div>
-        <a class='p-button-link' href='http://google.com' targer='_blank'>Link</a>"
+        <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipEvent="focus"
-      [escape]="false">
-      <i class="fa fa-circle-question"></i>
-    </button>
+      [hideDelay]="150"
+      [escape]="false"
+      label="?"
+    ></button>
   </div>
 
   <h3 class="section-title --subtitle">Tooltip - top position</h3>
   <div class="section-box">
-    <p-button styleClass="tooltip-icon" pTooltip="Plain Tooltip Text"  tooltipPosition="top" label="?"></p-button>
+    <button
+      pButton
+      class="tooltip-icon"
+      infTooltip="Plain Tooltip Text"
+      tooltipPosition="top"
+      tooltipEvent="hover|focus"
+      label="?"
+    ></button>
   </div>
   <div class="section-box">
     <button
-      pTooltip=
-        "<h5>Title tooltip</h5></div>
+      pButton
+      class="tooltip-icon"
+      infTooltip="<h5>Title tooltip</h5></div>
         <div>This is a big tooltip, here you can add a title, a description and a link</div>
-        <a class='p-button-link' href='http://google.com' targer='_blank'>Link</a>"
+        <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipPosition="top"
       tooltipEvent="focus"
-      [escape]="false">
-      <i class="fa fa-circle-question"></i>
-    </button>
+      [hideDelay]="150"
+      [escape]="false"
+      label="?"
+    ></button>
   </div>
 
   <h3 class="section-title --subtitle">Tooltip - left position</h3>
   <div class="section-box">
-    <p-button styleClass="tooltip-icon" pTooltip="Plain Tooltip Text"  tooltipPosition="left" label="?"></p-button>
+    <button
+      pButton
+      class="tooltip-icon"
+      infTooltip="Plain Tooltip Text"
+      tooltipEvent="hover|focus"
+      tooltipPosition="left"
+      label="?"
+    ></button>
   </div>
   <div class="section-box">
     <button
-      pTooltip=
-        "<div><b>Title tooltip</b></div>
+      pButton
+      class="tooltip-icon"
+      infTooltip="<div><b>Title tooltip</b></div>
         <div>This is a big tooltip, here you can add a title, a description and a link</div>
-        <a class='p-button-link' href='http://google.com' targer='_blank'>Link</a>"
+        <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipPosition="left"
       tooltipEvent="focus"
-      [escape]="false">
-      <i class="fa fa-circle-question"></i>
-    </button>
+      [hideDelay]="150"
+      [escape]="false"
+      label="?"
+    ></button>
   </div>
 
   <h3 class="section-title --subtitle">Tooltip - bottom position</h3>
   <div class="section-box">
-    <p-button styleClass="tooltip-icon" pTooltip="Plain Tooltip Text"  tooltipPosition="bottom" label="?"></p-button>
+    <button
+      pButton
+      class="tooltip-icon"
+      infTooltip="Plain Tooltip Text"
+      tooltipPosition="bottom"
+      tooltipEvent="hover|focus"
+      label="?"
+    ></button>
   </div>
   <div class="section-box">
     <button
-      pTooltip=
-        "<div><b>Title tooltip</b></div>
-        <div>This is a big tooltip, here you can add a title, a description and a link</div>
-        <a class='p-button-link' href='http://google.com' targer='_blank'>Link</a>"
+      pButton
+      class="tooltip-icon"
+      [infTooltip]="tooltipContent"
       tooltipPosition="bottom"
       tooltipEvent="focus"
-      [escape]="false">
-      <i class="fa fa-circle-question"></i>
-    </button>
+      [hideDelay]="150"
+      label="?"
+    ></button
+    ><ng-template #tooltipContent>
+      <div><b>Title tooltip</b></div>
+      <div>
+        This is a big tooltip, here you can add a title, a description and a
+        link
+      </div>
+      <a
+        class="p-button-link"
+        href="https://google.com"
+        target="_blank"
+        >Link</a
+      >
+    </ng-template>
   </div>
 </section>
+

@@ -60,15 +60,15 @@ $primeIconFontSize: 1.4rem;
 
 /// Separator border
 /// @group general
-$divider: 1px solid #dee2e6;
+$divider: 1px solid var(--theme-border-divider);
 
 /// Space between two inline items
 /// @group general
-$inlineSpacing: 0.5rem;
+$inlineSpacing: 0.4rem;
 
 /// Opacity of the disabled elements
 /// @group general
-$disabledOpacity: 0.8;
+$disabledOpacity: 1;
 
 /// Background of the modal layer
 /// @group general

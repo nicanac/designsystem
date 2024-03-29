@@ -3,11 +3,12 @@
     display: flex;
     width: 100%;
 
-    & > *:first-child:has(input) {
-        .p-inputtext {
-                border-top-right-radius: 0;
-                border-bottom-right-radius: 0;
-                border-right-color: transparent;
+    & > *:first-child {
+        &:has(input) .p-inputtext,
+        &:is(input) {
+                    border-top-right-radius: 0;
+                    border-bottom-right-radius: 0;
+                    border-right-color: transparent;
         }
     }
 
