@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 import {
-  DemoActionMenuComponent,
-  AppnameLogoPageComponent,
   AccordionComponent,
   AccordionFAQComponent,
+  AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
   ButtonComponent,
@@ -11,12 +10,13 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   DatePickerComponent,
+  DemoActionMenuComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
-  FooterComponent,
   EmptyPageComponent,
+  FooterComponent,
   IconButtonComponent,
   IconsComponent,
   InputLabeledComponent,
@@ -32,14 +32,14 @@ import {
   RangeDatePickerComponent,
   SearchBarComponent,
   SheetDialogComponent,
-  TagPageComponent,
+  StatusComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
+  TagPageComponent,
   TextAreaComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  StatusComponent
   WrapperTestPageComponent,
 } from './demo-pages';
 

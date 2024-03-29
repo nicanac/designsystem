@@ -96,12 +96,30 @@
 </inf-form-element-wrapper>
 <p-divider />
 
+<!-- TOOLTIPTEXT -->
+<strong>Input with tooltip text</strong>
+<inf-form-element-wrapper
+  labelText="Label"
+  tooltipText="This is a tooltip of the input"
+  labelFor="label-tooltip-input"
+  [required]="false"
+>
+  <input
+    id="label-tooltip-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-form-element-wrapper>
+<p-divider />
+
 <!-- ERRORTEXT -->
 <strong>Required input with errortext</strong>
 <inf-form-element-wrapper
   labelText="Label"
   labelFor="required-label-input"
   errorText="Text must contains 2 letters minimum."
+  successText="The field has a valid value."
   [isValid]="isValid"
 >
   <input
@@ -132,6 +150,12 @@
     <p>
       <strong>Text </strong> must contains
       <span style="color: red"> 2 letters</span> minimum.
+    </p>
+  </ng-template>
+  <ng-template #successContent>
+    <p>
+      <strong>The field </strong> has a
+      <span style="color: green"> valid</span> value.
     </p>
   </ng-template>
 </inf-form-element-wrapper>

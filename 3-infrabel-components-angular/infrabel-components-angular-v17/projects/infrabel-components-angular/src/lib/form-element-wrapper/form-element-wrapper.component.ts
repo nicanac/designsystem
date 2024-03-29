@@ -29,7 +29,7 @@ export class FormElementWrapperComponent implements AfterContentInit {
   @Input() descriptionText?: string;
   @Input() successText?: string;
   @Input() errorText?: string;
-  @Input() templateForm?: Form;
+  @Input() ngForm?: Form;
 
   @ContentChild('descriptionContent')
   descriptionContent?: TemplateRef<any>;
@@ -57,7 +57,7 @@ export class FormElementWrapperComponent implements AfterContentInit {
   }
   @Input() set isValid(val: boolean) {
     this._isValid = val;
-    if (!!this.templateForm) return;
+    if (!!this.ngForm) return;
     const inputElement = this.doc.querySelector(`#${this._labelFor}`);
 
     if (this._isValid) {

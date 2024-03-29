@@ -63,8 +63,9 @@
     labelText="Label"
     labelFor="required-label-input-form"
     errorText="This field is required."
+    successText="This field is valid."
     [isValid]="requiredInputForm.valid || requiredInputForm.pristine"
-    [templateForm]="labelInputForm"
+    [ngForm]="labelInputForm"
   >
     <input
       #requiredInputForm="ngModel"
@@ -87,7 +88,7 @@
     [isValid]="
       requiredInputContentForm.valid || requiredInputContentForm.pristine
     "
-    [templateForm]="labelInputForm"
+    [ngForm]="labelInputForm"
   >
     <input
       #requiredInputContentForm="ngModel"
@@ -103,6 +104,12 @@
       <p>
         <strong>This field </strong> is
         <span style="color: red"> extremely</span> required.
+      </p>
+    </ng-template>
+    <ng-template #successContent>
+      <p>
+        <strong>This field </strong> is
+        <span style="color: green"> extremely</span> valid.
       </p>
     </ng-template>
   </inf-form-element-wrapper>

@@ -12,9 +12,9 @@ import { FormElementWrapperComponent } from '../../../../../../infrabel-componen
   styleUrl: './no-form-demo.component.scss',
 })
 export class NoFormDemoComponent {
-  isValid = true;
+  isValid: boolean = null;
   $isInputValid: Subject<boolean> = new Subject<boolean>();
-  isValidContent = true;
+  isValidContent: boolean = null;
   $isInputValidErrorContent: Subject<boolean> = new Subject<boolean>();
 
   onInputChanged(e: Event) {
