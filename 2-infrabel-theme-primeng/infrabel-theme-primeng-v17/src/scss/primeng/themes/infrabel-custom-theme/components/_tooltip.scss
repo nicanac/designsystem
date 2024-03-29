@@ -3,14 +3,14 @@
 
     max-width: 20rem;
     padding: 0;
-
+    pointer-events: auto !important;
     &-left {
         margin-left: calc(#{var(--tooltip-offset)} * -1);
     }
 
     &-right {
         margin-left: var(--tooltip-offset);
-  
+
     }
 
     &-top {
@@ -22,7 +22,7 @@
     }
 
 
-    
+
     &:has(.p-tooltip-text > *) {
         --theme-tooltip-surface : var(--color-white);
         --theme-tooltip-text : var(--color-blue-dark);
@@ -49,7 +49,7 @@
 
     }
 
-    
+
     .p-tooltip-top &,
     .p-tooltip-bottom & {
         transform: translate(0) scaleX(.8);

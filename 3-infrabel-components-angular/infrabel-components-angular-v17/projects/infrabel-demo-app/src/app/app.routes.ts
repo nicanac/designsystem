@@ -33,11 +33,13 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   TagPageComponent,
+  TableComponent,
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
   TimePickerPageComponent,
   TooltipComponent,
+  StatusComponent
 } from './demo-pages';
 import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
@@ -278,9 +280,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'table',
-    component: EmptyPageComponent,
+    component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'filters',
@@ -401,9 +403,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'status-chip',
-    component: EmptyPageComponent,
+    component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'tag',
