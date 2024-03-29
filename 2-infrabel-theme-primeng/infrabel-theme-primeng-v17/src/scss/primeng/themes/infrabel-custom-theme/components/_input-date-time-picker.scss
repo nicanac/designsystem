@@ -451,6 +451,10 @@ p-calendar .p-datepicker.p-datepicker-timeonly {
       button.p-link {
           width: var(--spacing-xxl);
           height: var(--spacing-xxl);
+
+          &:hover {
+            background-color: transparent;
+          }
       }
 
       .p-separator {
