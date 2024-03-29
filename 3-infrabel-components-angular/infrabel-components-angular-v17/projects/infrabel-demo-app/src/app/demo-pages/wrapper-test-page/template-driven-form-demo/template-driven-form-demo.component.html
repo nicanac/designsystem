@@ -3,60 +3,6 @@
   (ngSubmit)="onSubmit()"
   #labelInputForm="ngForm"
 >
-  <!--LABEL -->
-  <strong>Input with label</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    labelFor="label-input-form"
-  >
-    <input
-      name="label-input-form"
-      id="label-input-form"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-      [(ngModel)]="templateFormModel.labeledInputValue"
-    />
-  </inf-form-element-wrapper>
-  <p-divider />
-
-  <!--DESCRIPTION LEFT -->
-  <strong>Input with description aligned to the left</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    descriptionText="This is a description of the input"
-    labelFor="label-description-input-form"
-  >
-    <input
-      name="label-description-input-form"
-      id="label-description-input-form"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-      [(ngModel)]="templateFormModel.descriptionInputValue"
-    />
-  </inf-form-element-wrapper>
-  <p-divider />
-
-  <!-- DESCRIPTION RIGHT -->
-  <strong>Input with description aligned to the right</strong>
-  <inf-form-element-wrapper
-    labelText="Label"
-    descriptionText="This is a description of the input"
-    [descriptionRight]="true"
-    labelFor="label-descriptionright-input-form"
-  >
-    <input
-      name="label-descriptionright-input-form"
-      id="label-descriptionright-input-form"
-      type="text"
-      pInputText
-      placeholder="Placeholder"
-      [(ngModel)]="templateFormModel.descriptionRightInputValue"
-    />
-  </inf-form-element-wrapper>
-  <p-divider />
-
   <!-- ERRORTEXT -->
   <strong>Required input with errorText</strong>
   <inf-form-element-wrapper
@@ -80,7 +26,7 @@
   </inf-form-element-wrapper>
   <p-divider />
 
-  <!-- ERRORTEXT -->
+  <!-- ERRORCONTENT -->
   <strong>Required input with errorContent</strong>
   <inf-form-element-wrapper
     labelText="Label"

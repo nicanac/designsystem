@@ -22,9 +22,8 @@ import { FormElementWrapperComponent } from '../../../../../../infrabel-componen
 })
 export class ReactiveFormDemoComponent {
   reactiveFormGroup = this.formBuilder.group({
-    labeledInputFormValue: [null],
-    labeledDescriptionInputFormValue: [null],
-    requiredLabeledInputFormValue: [null, Validators.required],
+    requiredInputFormValue: [null, Validators.required],
+    requiredInputContentFormValue: [null, Validators.required],
   });
 
   submittedReactive = false;

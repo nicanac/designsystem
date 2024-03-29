@@ -8,9 +8,6 @@ import { FormElementWrapperComponent } from '../../../../../../infrabel-componen
 
 export class TemplateFormModel {
   constructor(
-    public labeledInputValue?: string,
-    public descriptionInputValue?: string,
-    public descriptionRightInputValue?: string,
     public requiredInputValue?: string,
     public requiredInputContentValue?: string,
   ) {}
@@ -31,7 +28,7 @@ export class TemplateFormModel {
   styleUrl: './template-driven-form-demo.component.scss',
 })
 export class TemplateDrivenFormDemoComponent {
-  templateFormModel = new TemplateFormModel(null, null, null, null, null);
+  templateFormModel = new TemplateFormModel(null, null);
 
   onSubmit() {}
 }

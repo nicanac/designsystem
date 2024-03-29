@@ -8,7 +8,7 @@ import {
   Renderer2,
   TemplateRef,
 } from '@angular/core';
-import { Form } from '@angular/forms';
+import { Form, FormControl } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
@@ -30,6 +30,7 @@ export class FormElementWrapperComponent implements AfterContentInit {
   @Input() successText?: string;
   @Input() errorText?: string;
   @Input() ngForm?: Form;
+  @Input() formControl?: FormControl;
 
   @ContentChild('descriptionContent')
   descriptionContent?: TemplateRef<any>;
@@ -57,7 +58,7 @@ export class FormElementWrapperComponent implements AfterContentInit {
   }
   @Input() set isValid(val: boolean) {
     this._isValid = val;
-    if (!!this.ngForm) return;
+    if (!!this.ngForm || !!this.formControl) return;
     const inputElement = this.doc.querySelector(`#${this._labelFor}`);
 
     if (this._isValid) {
