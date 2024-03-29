@@ -94,7 +94,8 @@
       [min]="0"
       [max]="500"
       [range]="true"
-      (onChange)="onSliderChange($event)"
+      appNonOverlappingSlider
+      (valuesChange)="rangeValues = $event"
       infTooltipSlider
     ></p-slider>
     <label
