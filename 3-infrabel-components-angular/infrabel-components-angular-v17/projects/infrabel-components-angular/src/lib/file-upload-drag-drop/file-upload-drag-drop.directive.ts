@@ -29,6 +29,10 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    if (this.fileUpload.disabled) {
+      return;
+    }
+
     const targetElement = this.fileUpload.content.nativeElement;
 
     this.draggedElement = this.elementRef.nativeElement.querySelector(
@@ -52,7 +56,7 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
     }
   }
 
-  showDraggedElement(dragOver: boolean | undefined) {
+  private showDraggedElement(dragOver: boolean | undefined) {
     if (dragOver) {
       this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
       this.renderer.addClass(this.droppedElement, this.noDisplayClass);

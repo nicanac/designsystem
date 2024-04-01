@@ -15,6 +15,7 @@ import {
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
+  FileUploadComponent,
   FooterComponent,
   EmptyPageComponent,
   IconButtonComponent,
@@ -37,8 +38,7 @@ import {
   TabsComponent,
   TextAreaComponent,
   TimePickerPageComponent,
-  TooltipComponent,
-  UploadComponent
+  TooltipComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -218,7 +218,7 @@ export const formRoutes: Routes = [
   },
   {
     path: 'upload',
-    component: UploadComponent,
+    component: FileUploadComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   }

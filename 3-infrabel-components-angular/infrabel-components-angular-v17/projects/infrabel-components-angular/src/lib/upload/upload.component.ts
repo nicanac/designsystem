@@ -1,15 +1,15 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEventType } from '@angular/common/http';
-import { Component, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import { FileSelectEvent, FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { Message } from 'primeng/api';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { FileUploadDragDropDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
+import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'upload',
+  selector: 'inf-upload',
   standalone: true,
   imports: [
     CommonModule,
@@ -17,18 +17,25 @@ import { FileUploadDragDropDirective } from '../../../../../infrabel-components-
     FileUploadModule,
     ProgressBarModule,
     TranslateModule,
-    DemoPageTitleComponent,
     FileUploadDragDropDirective
-  ],
-  providers: [
-    HttpClient,
-    TranslateService
   ],
   templateUrl: './upload.component.html',
   styleUrl: './upload.component.scss'
 })
 export class UploadComponent {
   @ViewChild('fileupload') fileUpload: FileUpload;
+
+  @Input() name: string | undefined;
+  @Input() url: string | undefined = 'https://www.primefaces.org/cdn/api/upload.php';
+  @Input() method: 'post' | 'put' | undefined = 'post';
+  @Input() multiple: boolean | undefined = true;
+  @Input() accept: string | undefined = 'image/*,application/pdf';
+  @Input() disabled: boolean | undefined;
+  @Input() maxFileSize: number | undefined = 1000000;
+  @Input() fileLimit: number | undefined;
+
+  @Output() onSelect: EventEmitter<FileSelectEvent> = new EventEmitter<FileSelectEvent>();
+  @Output() onImageError: EventEmitter<Event> = new EventEmitter<Event>();
 
   total = 0;
   progress = 0;
@@ -40,7 +47,6 @@ export class UploadComponent {
     private httpClient: HttpClient) {}
 
   get inProgress(): boolean {
-    // return this.progress > 0 && this.progress < 100;
     return this.inProgressFiles?.length > 0;
   }
 
@@ -64,6 +70,10 @@ export class UploadComponent {
     this.fileUpload.onBlur();
   }
 
+  onFileUploadSelect(event: FileSelectEvent) {
+    this.onSelect.emit(event);
+  }
+
   uploadHandler(event: FileUploadHandlerEvent) {
     this.uploadedFiles = [];
     this.inProgressFiles = [];
@@ -75,11 +85,18 @@ export class UploadComponent {
       const formData: FormData = new FormData();
       formData.append('file', file);
 
-      this.httpClient.post('https://www.primefaces.org/cdn/api/upload.php', formData, {
-        reportProgress: true,
-        observe: 'events'
-      })
-      .subscribe({
+      const request =
+        (this.method && this.method.toLowerCase() === 'put') ?
+        this.httpClient.put(this.url, formData, {
+          reportProgress: true,
+          observe: 'events'
+        }) :
+        this.httpClient.post(this.url, formData, {
+          reportProgress: true,
+          observe: 'events'
+        });
+
+      const uploadSubscription = request.subscribe({
         next: (r) => {
           if (r.type === HttpEventType.UploadProgress) {
             this.inProgressFiles.push({ name: file.name, size: file.size});
@@ -99,9 +116,11 @@ export class UploadComponent {
             summary: `${file.name}: ${e.message}`,
             detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
           })
-        /* ,
-        complete: () =>
-          console.log('upload complete: ', file.name) */
+        ,
+        complete: () => {
+          console.log('upload complete: ', file.name);
+          uploadSubscription.unsubscribe();
+        }
       });
     });
   }
@@ -131,7 +150,11 @@ export class UploadComponent {
     this.uploadedFiles.splice(index, 1);
   }
 
-  saveUploadedFile(index: number) {
+  renameUploadedFile(index: number) {
+    console.log(this.uploadedFiles[index]?.name);
+  }
+
+  checkUploadedFile(index: number) {
     console.log(this.uploadedFiles[index]?.name);
   }
 
@@ -139,3 +162,4 @@ export class UploadComponent {
     return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
   }
 }
+
