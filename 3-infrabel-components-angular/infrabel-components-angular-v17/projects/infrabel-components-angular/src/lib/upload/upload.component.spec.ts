@@ -11,7 +11,7 @@ describe('UploadComponent', () => {
       imports: [UploadComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(UploadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

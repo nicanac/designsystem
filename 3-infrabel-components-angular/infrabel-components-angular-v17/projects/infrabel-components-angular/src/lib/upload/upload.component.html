@@ -3,7 +3,7 @@
 [name]="name"
 [url]="url"
 [method]="method"
-[multiple]="multiple"
+[multiple]="true"
 [accept]="accept"
 [maxFileSize]="maxFileSize"
 [disabled]="disabled"
@@ -48,7 +48,8 @@ infFileUploadDragDrop>
     @for(file of inProgressFiles; track file; let i = $index) {
       <div class="inprogress-row">
         {{ file.name }}
-        <p-progressBar [value]="progress" [showValue]="false"></p-progressBar>
+        <span>{{ file.progress }}% ({{ file.estimatedTimeRemaining }} {{ 'remaining' | translate }})</span>
+        <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
       </div>
     }
   </div>

@@ -6,7 +6,14 @@ import { FileSelectEvent, FileUpload, FileUploadHandlerEvent, FileUploadModule }
 import { ProgressBarModule } from 'primeng/progressbar';
 import { Message } from 'primeng/api';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
-import { Observable } from 'rxjs';
+
+interface InProgressFile {
+  name: string;
+  size: number;
+  progress: number;
+  previousTime: number;
+  estimatedTimeRemaining: string;
+}
 
 @Component({
   selector: 'inf-upload',
@@ -28,19 +35,17 @@ export class UploadComponent {
   @Input() name: string | undefined;
   @Input() url: string | undefined = 'https://www.primefaces.org/cdn/api/upload.php';
   @Input() method: 'post' | 'put' | undefined = 'post';
-  @Input() multiple: boolean | undefined = true;
   @Input() accept: string | undefined = 'image/*,application/pdf';
-  @Input() disabled: boolean | undefined;
+  @Input() disabled: boolean | undefined = false;
   @Input() maxFileSize: number | undefined = 1000000;
   @Input() fileLimit: number | undefined;
 
   @Output() onSelect: EventEmitter<FileSelectEvent> = new EventEmitter<FileSelectEvent>();
-  @Output() onImageError: EventEmitter<Event> = new EventEmitter<Event>();
 
   total = 0;
-  progress = 0;
+  estimatedTimeRemaining = '';
   uploadedFiles: { name: string; size: number }[] = [];
-  inProgressFiles: { name: string; size: number }[] = [];
+  inProgressFiles: InProgressFile[] = [];
 
   constructor(
     private translate: TranslateService,
@@ -76,12 +81,18 @@ export class UploadComponent {
 
   uploadHandler(event: FileUploadHandlerEvent) {
     this.uploadedFiles = [];
-    this.inProgressFiles = [];
-    const files = event.files;
-    this.total = event.files.length + this.messages.length;
-    let count = 0;
 
-    files.forEach(file => {
+    this.inProgressFiles = event.files.map(file => ({
+      name: file.name,
+      size: file.size,
+      progress: 0,
+      previousTime: Date.now(),
+      estimatedTimeRemaining: ''
+    }));
+
+    this.total = event.files.length + this.messages.length;
+
+    event.files.forEach(file => {
       const formData: FormData = new FormData();
       formData.append('file', file);
 
@@ -96,30 +107,30 @@ export class UploadComponent {
           observe: 'events'
         });
 
-      const uploadSubscription = request.subscribe({
+      request.subscribe({
         next: (r) => {
-          if (r.type === HttpEventType.UploadProgress) {
-            this.inProgressFiles.push({ name: file.name, size: file.size});
-            this.progress = Math.round(100 * r.loaded / r.total);
-          } else if (r.type === HttpEventType.Response) {
-            this.uploadedFiles.push({ name: file.name, size: file.size });
-            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-            count++;
-            if (count === this.total) {
-              this.progress = 100;
+          const inProgressFile = this.inProgressFiles.filter(p => p.name === file.name)?.[0];
+          // const inProgressFile = this.inProgressFiles?.[0];
+          if (inProgressFile) {
+            if (r.type === HttpEventType.UploadProgress) {
+              this.determineProgress(inProgressFile, r.loaded, r.total);
+            } else if (r.type === HttpEventType.Response) {
+              inProgressFile.progress = 100;
+              inProgressFile.estimatedTimeRemaining = '0s';
             }
           }
         },
-        error: (e: HttpErrorResponse) =>
+        error: (e: HttpErrorResponse) => {
           this.fileUpload.msgs.push({
             severity: 'error',
             summary: `${file.name}: ${e.message}`,
             detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
-          })
-        ,
+          });
+        },
         complete: () => {
-          console.log('upload complete: ', file.name);
-          uploadSubscription.unsubscribe();
+          this.uploadedFiles.push({ name: file.name, size: file.size });
+          this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
+          // this.inProgressFiles.splice(0, 1);
         }
       });
     });
@@ -160,6 +171,16 @@ export class UploadComponent {
 
   formatSize(bytes: number) {
     return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
+  }
+
+  private determineProgress(file: InProgressFile, bytesUploaded: number, totalBytes: number) {
+    file.progress = Math.round(100 * bytesUploaded / totalBytes);
+    const currentTime = Date.now();
+    const elapsedTimeInSeconds = (currentTime - file.previousTime) / 1000;
+    file.previousTime = currentTime;
+    const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
+    const totalBytesRemaining = totalBytes - bytesUploaded;
+    file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
   }
 }
 
