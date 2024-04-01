@@ -78,32 +78,37 @@ infFileUploadDragDrop>
   <label>{{ 'Uploaded' | translate }}</label>
   @for(file of uploadedFiles; track file; let i = $index) {
     <div class="uploaded-success-row">
-      <div>
-        <i class="fa fa-check"></i>
-        {{ file.name }}
-        <span class="p-buttonset">
-          <button
-            pButton pRipple
-            (click)="renameUploadedFile(i)"
-            icon="far fa-pen"
-            class="p-button-icon-only">
-          </button>
-          <button
-            pButton pRipple
-            (click)="deleteUploadedFile(i)"
-            icon="fa fa-trash"
-            class="p-button-icon-only">
-          </button>
-          <button
-            pButton pRipple
-            (click)="checkUploadedFile(i)"
-            icon="fa fa-check"
-            class="p-button-icon-only nodisplay">
-          </button>
-        </span>
-      </div>
+      <i class="fa fa-check"></i>
+      <input
+        type="text"
+        pInputText
+        [(ngModel)]="file.name"
+        [readOnly]="file.inputReadonly"/>
+      <span class="p-buttonset">
+        <button
+          pButton pRipple
+          [ngClass]="{'nodisplay': file.inputReadonly === false}"
+          (click)="editUploadedFile(i)"
+          icon="far fa-pen"
+          class="p-button-icon-only">
+        </button>
+        <button
+          pButton pRipple
+          [ngClass]="{'nodisplay': file.inputReadonly === false}"
+          (click)="deleteUploadedFile(i)"
+          icon="fa fa-trash"
+          class="p-button-icon-only">
+        </button>
+        <button
+          pButton pRipple
+          [ngClass]="{'nodisplay': file.inputReadonly === true}"
+          (click)="checkUploadedFile(i)"
+          icon="fa fa-check"
+          class="p-button-icon-only">
+        </button>
+      </span>
       <span>{{ formatSize(file.size) }} Ko</span>
-  </div>
+    </div>
   }
 </div>
 }

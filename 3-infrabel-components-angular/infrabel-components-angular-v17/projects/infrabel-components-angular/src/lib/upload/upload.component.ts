@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FileSelectEvent, FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { Message } from 'primeng/api';
+import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
+
 
 interface InProgressFile {
   name: string;
@@ -15,13 +18,21 @@ interface InProgressFile {
   estimatedTimeRemaining: string;
 }
 
+interface UploadFile {
+  name: string;
+  size: number;
+  inputReadonly: boolean;
+}
+
 @Component({
   selector: 'inf-upload',
   standalone: true,
   imports: [
     CommonModule,
     HttpClientModule,
+    InputTextModule,
     FileUploadModule,
+    FormsModule,
     ProgressBarModule,
     TranslateModule,
     FileUploadDragDropDirective
@@ -44,7 +55,7 @@ export class UploadComponent {
 
   total = 0;
   estimatedTimeRemaining = '';
-  uploadedFiles: { name: string; size: number }[] = [];
+  uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
 
   constructor(
@@ -128,7 +139,11 @@ export class UploadComponent {
           });
         },
         complete: () => {
-          this.uploadedFiles.push({ name: file.name, size: file.size });
+          this.uploadedFiles.push({
+            name: file.name,
+            size: file.size,
+            inputReadonly: true
+          });
           this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
           // this.inProgressFiles.splice(0, 1);
         }
@@ -158,15 +173,18 @@ export class UploadComponent {
   }
 
   deleteUploadedFile(index: number) {
+    console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
     this.uploadedFiles.splice(index, 1);
   }
 
-  renameUploadedFile(index: number) {
-    console.log(this.uploadedFiles[index]?.name);
+  editUploadedFile(index: number) {
+    this.uploadedFiles[index].inputReadonly = false;
+    console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
   }
 
   checkUploadedFile(index: number) {
-    console.log(this.uploadedFiles[index]?.name);
+    this.uploadedFiles[index].inputReadonly = true;
+    console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
   }
 
   formatSize(bytes: number) {
