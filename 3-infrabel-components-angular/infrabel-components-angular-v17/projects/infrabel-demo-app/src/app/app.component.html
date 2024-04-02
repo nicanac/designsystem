@@ -1,14 +1,17 @@
 <!--theme switch  -->
 <header class="header-navigation">
-  <inf-appname-logo [title]="'DS.V3'"></inf-appname-logo>
+  <inf-appname-logo title="DS.V3" />
   <inf-catalog
     [btnLabel]="'app.itBackOffice' | translate"
     [btnSmallLabel]="'app.catalog' | translate"
     [model]="catalogItems"
-  >
-  </inf-catalog>
-  <inf-language-switch [context]="'header'" />
-  <inf-theme-switch></inf-theme-switch>
+  />
+  <inf-shopping-basket-dropdown>
+    <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
+    {{ 'infrabel.shoppingBasket.empty' | translate }}
+  </inf-shopping-basket-dropdown>
+  <inf-language-switch context="header" />
+  <inf-theme-switch />
 </header>
 
 <div class="container">

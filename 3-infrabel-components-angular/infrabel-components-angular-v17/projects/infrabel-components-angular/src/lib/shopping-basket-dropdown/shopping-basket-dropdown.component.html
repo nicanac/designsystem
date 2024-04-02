@@ -1,0 +1,25 @@
+<p-overlayPanel
+  #overlay
+  [infPosition]="overlay"
+  [infPositionFrom]="btn"
+  [ariaLabel]="ariaLabel"
+  [ariaLabelledBy]="ariaLabelledBy"
+  [ariaCloseLabel]="ariaCloseLabel"
+  [dismissable]="true"
+  [appendTo]="appendTo"
+  [autoZIndex]="autoZIndex"
+  [baseZIndex]="baseZIndex"
+>
+  <ng-content></ng-content>
+  @if(contentTemplate) {
+  <ng-template pTemplate="content">
+    <ng-template *ngTemplateOutlet="contentTemplate"></ng-template>
+  </ng-template>
+  }
+</p-overlayPanel>
+<p-button
+  #btn
+  (click)="overlay.toggle($event)"
+  icon="far fa-cart-shopping"
+  [attr.aria-label]="'infrabel.showBasket' | translate"
+></p-button>

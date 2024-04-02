@@ -6,6 +6,9 @@
         "short": "h"
       }
     },
-    "pageReport": "Showing {first} to {last} of {totalRecords} entries"
+    "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "shoppingBasket": "Shopping Basket",
+    "shoppingBasket.empty": "Your shopping basket is empty",
+    "showBasket": "See Shopping basket"
   }
 }

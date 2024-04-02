@@ -6,6 +6,9 @@
         "short": "u"
       }
     },
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}"
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
+    "shoppingBasket": "Winkelmandje",
+    "shoppingBasket.empty": "Uw winkelmandje is leeg",
+    "showBasket": "Winkelmandje zien"
   }
 }

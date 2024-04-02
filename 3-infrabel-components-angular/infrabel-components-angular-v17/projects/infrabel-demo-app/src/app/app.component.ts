@@ -18,6 +18,8 @@ import { MenuItem } from 'primeng/api';
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
     lib.CatalogComponent,
+    lib.ShoppingBasketDropdownComponent,
+    lib.SwipeComponent,
     DemoMenuComponent,
     ...primeNGModules,
     TranslateModule,
@@ -27,6 +29,7 @@ import { MenuItem } from 'primeng/api';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
+  isBasketVisible = false;
   catalogItems: MenuItem[] = [
     {
       label: 'ICT',
