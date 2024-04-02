@@ -6,14 +6,21 @@
     [btnSmallLabel]="'app.catalog' | translate"
     [model]="catalogItems"
   />
+  <inf-search-bar
+    [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
+    (onSelect)="search($event)"
+    (onSubmit)="search($event)"
+  />
   <inf-shopping-basket-dropdown>
-    <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
-    {{ 'infrabel.shoppingBasket.empty' | translate }}
+    <ng-container *ngTemplateOutlet="shoppingBasket"></ng-container>
   </inf-shopping-basket-dropdown>
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>
-
+<ng-template #shoppingBasket>
+  <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
+  {{ 'infrabel.shoppingBasket.empty' | translate }}
+</ng-template>
 <div class="container">
   <demo-menu></demo-menu>
   <div class="page-content">

@@ -1,0 +1,16 @@
+<p-button
+  #btn
+  (click)="toggleAutocomplete()"
+  icon="far fa-search"
+  [attr.aria-label]="'infrabel.showBasket' | translate"
+></p-button>
+<p-autoComplete
+  #ac
+  [ngClass]="{ 'd-block': isSearchVisible }"
+  [infAutocomplete]="dataToFilter"
+  [(ngModel)]="value"
+  [ngModelOptions]="{ standalone: true }"
+  [placeholder]="'infrabel.search' | translate"
+  (onSelect)="selectItem($event)"
+  (onKeyUp)="keyUp($event)"
+></p-autoComplete>

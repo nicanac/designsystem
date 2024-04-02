@@ -1,14 +1,15 @@
 {
   "infrabel": {
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
+    "search": "Zoeken..",
+    "shoppingBasket": "Winkelmandje",
+    "shoppingBasket.empty": "Uw winkelmandje is leeg",
+    "showBasket": "Winkelmandje zien",
     "units": {
       "hour": {
         "long": "uur",
         "short": "u"
       }
-    },
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
-    "shoppingBasket": "Winkelmandje",
-    "shoppingBasket.empty": "Uw winkelmandje is leeg",
-    "showBasket": "Winkelmandje zien"
+    }
   }
 }

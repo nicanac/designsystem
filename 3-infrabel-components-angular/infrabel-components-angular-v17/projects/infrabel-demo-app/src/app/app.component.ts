@@ -18,6 +18,7 @@ import { MenuItem } from 'primeng/api';
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
     lib.CatalogComponent,
+    lib.SearchBarComponent,
     lib.ShoppingBasketDropdownComponent,
     lib.SwipeComponent,
     DemoMenuComponent,
@@ -36,5 +37,9 @@ export class AppComponent {
       url: 'https://servicecatalog.infrabel.be/web/',
     },
   ];
+
+  search(e: any) {
+    console.log(e);
+  }
 }
 

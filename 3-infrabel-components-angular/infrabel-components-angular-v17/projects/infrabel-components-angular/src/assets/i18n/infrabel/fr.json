@@ -1,14 +1,15 @@
 {
   "infrabel": {
+    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+    "search": "Rechercher..",
+    "shoppingBasket": "Panier",
+    "shoppingBasket.empty": "Votre panier est vide",
+    "showBasket": "Voir le panier",
     "units": {
       "hour": {
         "long": "heure",
         "short": "h"
       }
-    },
-    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
-    "shoppingBasket": "Panier",
-    "shoppingBasket.empty": "Votre panier est vide",
-    "showBasket": "Voir le panier"
+    }
   }
 }
