@@ -1,82 +1,84 @@
 <p-fileUpload
-#fileupload
-[name]="name"
-[url]="url"
-[method]="method"
-[multiple]="true"
-[accept]="accept"
-[maxFileSize]="maxFileSize"
-[disabled]="disabled"
-[auto]="true"
-mode="advanced"
-[fileLimit]="fileLimit"
-[customUpload]="true"
-(onSelect)="onFileUploadSelect($event)"
-(uploadHandler)="uploadHandler($event)"
-infFileUploadDragDrop>
-<ng-template pTemplate="content">
-  <div class="drop-container">
-    <i class="pi pi-cloud-upload"></i>
-    <p>{{ 'Drag and drop one or more files to upload' | translate }}</p>
-    <p>
-      {{ 'or ' | translate }}
-      <p-button
-        [disabled]="disabled"
-        pRipple
-        (focus)="onFocus()"
-        (blur)="onBlur()"
-        (click)="choose()"
-        (keydown.enter)="choose()">
-        {{ 'browse' | translate }}
-      </p-button>
-    </p>
-    <p>{{ 'Supported files: PDF, SVG, ...' | translate }}</p>
-  </div>
-  <div class="drag-container nodisplay">
-    <p>{{ 'Drop your files here' | translate }}</p>
-    <p>{{ 'And your files will be added to the upload list' | translate }}</p>
-  </div>
-</ng-template>
+  #fileupload
+  [name]="name"
+  [url]="url"
+  [method]="method"
+  [multiple]="true"
+  [accept]="accept"
+  [maxFileSize]="maxFileSize"
+  [disabled]="disabled"
+  [auto]="auto"
+  mode="advanced"
+  [fileLimit]="fileLimit"
+  [customUpload]="true"
+  (onSelect)="onFileUploadSelect($event)"
+  (uploadHandler)="uploadHandler($event)"
+  infFileUploadDragDrop>
+  <ng-template pTemplate="content">
+    <div class="drop-container">
+      <i class="pi pi-cloud-upload"></i>
+      <p>{{ 'Drag and drop one or more files to upload' | translate }}</p>
+      <p>
+        {{ 'or ' | translate }}
+        <p-button
+          [disabled]="disabled"
+          pRipple
+          (focus)="onFocus()"
+          (blur)="onBlur()"
+          (click)="choose()"
+          (keydown.enter)="choose()">
+          {{ 'browse' | translate }}
+        </p-button>
+      </p>
+      <p>{{ 'Supported files: ' | translate }}{{ filesSupportedText }}</p>
+    </div>
+    <div class="drag-container nodisplay">
+      <p>{{ 'Drop your files here' | translate }}</p>
+      <p>{{ 'And your files will be added to the upload list' | translate }}</p>
+    </div>
+  </ng-template>
 </p-fileUpload>
-
-@if(inProgress || hasErrors) {
-<label>
-  {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
-</label>
-@if(inProgress) {
-  <div class="inprogress-files">
-    @for(file of inProgressFiles; track file; let i = $index) {
+<div class="upload-summary-files">
+  @if(inProgress || hasErrors) {
+  <label>
+    {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
+  </label>
+    @if(inProgress) {
+    <div class="inprogress-files">
+      @for(file of inProgressFiles; track file; let i = $index) {
       <div class="inprogress-row">
         {{ file.name }}
         <span>{{ file.progress }}% ({{ file.estimatedTimeRemaining }} {{ 'remaining' | translate }})</span>
         <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
       </div>
+      }
+    </div>
     }
-  </div>
-}
-@if(hasErrors) {
-  <div class="uploaded-failed-files">
-    @for(message of messages; track message; let i = $index) {
+    @if(hasErrors) {
+    <div class="uploaded-failed-files">
+      @for(message of messages; track message; let i = $index) {
       <div class="uploaded-failed-row">
-        <div>
-          {{ getFailedFileName(i)}}
-          <button type="button" pButton
-            (click)="removeMessage(i)"
-            icon="fa fa-xmark"
-            class="p-button-icon-only">
-          </button>
-        </div>
+        <input
+          type="text"
+          pInputText
+          [value]="getFailedFileName(i)"
+          [readOnly]="true"/>
+        <button type="button" pButton
+          (click)="removeMessage(i)"
+          icon="fa fa-xmark"
+          class="p-button-icon-only">
+        </button>
         <div>Stopped</div>
       </div>
       <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
+      }
+    </div>
     }
-  </div>
-}
-}
-@if(uploadedFiles.length > 0) {
-<div class="uploaded-success-files">
-  <label>{{ 'Uploaded' | translate }}</label>
-  @for(file of uploadedFiles; track file; let i = $index) {
+  }
+  @if(uploadedFiles.length > 0) {
+  <div class="uploaded-success-files">
+    <label>{{ 'Uploaded' | translate }}</label>
+    @for(file of uploadedFiles; track file; let i = $index) {
     <div class="uploaded-success-row">
       <i class="fa fa-check"></i>
       <input
@@ -95,20 +97,21 @@ infFileUploadDragDrop>
         <button
           pButton pRipple
           [ngClass]="{'nodisplay': file.inputReadonly === false}"
-          (click)="deleteUploadedFile(i)"
+          (click)="deleteUploadedFile($event, i)"
           icon="fa fa-trash"
           class="p-button-icon-only">
         </button>
         <button
           pButton pRipple
           [ngClass]="{'nodisplay': file.inputReadonly === true}"
-          (click)="checkUploadedFile(i)"
+          (click)="checkUploadedFile($event, i)"
           icon="fa fa-check"
           class="p-button-icon-only">
         </button>
       </span>
-      <span>{{ formatSize(file.size) }} Ko</span>
+      <span>{{ formatSize(file.fileUploaded.size) }} Ko</span>
     </div>
+    }
+  </div>
   }
 </div>
-}

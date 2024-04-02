@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEventType } from '@angular/common/http';
+import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEvent, HttpEventType, HttpHeaders } from '@angular/common/http';
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FileSelectEvent, FileUpload, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
+import { FileRenameEvent } from './upload.interface';
 
 
 interface InProgressFile {
@@ -20,7 +21,7 @@ interface InProgressFile {
 
 interface UploadFile {
   name: string;
-  size: number;
+  fileUploaded: File;
   inputReadonly: boolean;
 }
 
@@ -47,11 +48,23 @@ export class UploadComponent {
   @Input() url: string | undefined = 'https://www.primefaces.org/cdn/api/upload.php';
   @Input() method: 'post' | 'put' | undefined = 'post';
   @Input() accept: string | undefined = 'image/*,application/pdf';
+  @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
   @Input() disabled: boolean | undefined = false;
+  @Input() auto: boolean | undefined;
+  @Input() withCredentials: boolean | undefined;
   @Input() maxFileSize: number | undefined = 1000000;
+  @Input() headers: HttpHeaders | undefined;
   @Input() fileLimit: number | undefined;
 
   @Output() onSelect: EventEmitter<FileSelectEvent> = new EventEmitter<FileSelectEvent>();
+  @Output() onBeforeUpload: EventEmitter<FileBeforeUploadEvent> = new EventEmitter<FileBeforeUploadEvent>();
+  @Output() onSend: EventEmitter<FileSendEvent> = new EventEmitter<FileSendEvent>();
+  @Output() onProgress: EventEmitter<FileProgressEvent> = new EventEmitter<FileProgressEvent>();
+  @Output() onUpload: EventEmitter<FileUploadEvent> = new EventEmitter<FileUploadEvent>();
+  @Output() onError: EventEmitter<FileUploadErrorEvent> = new EventEmitter<FileUploadErrorEvent>();
+  @Output() onRemove: EventEmitter<FileRemoveEvent> = new EventEmitter<FileRemoveEvent>();
+  @Output() onRename: EventEmitter<FileRenameEvent> = new EventEmitter<FileRenameEvent>();
+  @Output() onClear: EventEmitter<Event> = new EventEmitter<Event>();
 
   total = 0;
   estimatedTimeRemaining = '';
@@ -103,52 +116,10 @@ export class UploadComponent {
 
     this.total = event.files.length + this.messages.length;
 
-    event.files.forEach(file => {
-      const formData: FormData = new FormData();
-      formData.append('file', file);
-
-      const request =
-        (this.method && this.method.toLowerCase() === 'put') ?
-        this.httpClient.put(this.url, formData, {
-          reportProgress: true,
-          observe: 'events'
-        }) :
-        this.httpClient.post(this.url, formData, {
-          reportProgress: true,
-          observe: 'events'
-        });
-
-      request.subscribe({
-        next: (r) => {
-          const inProgressFile = this.inProgressFiles.filter(p => p.name === file.name)?.[0];
-          // const inProgressFile = this.inProgressFiles?.[0];
-          if (inProgressFile) {
-            if (r.type === HttpEventType.UploadProgress) {
-              this.determineProgress(inProgressFile, r.loaded, r.total);
-            } else if (r.type === HttpEventType.Response) {
-              inProgressFile.progress = 100;
-              inProgressFile.estimatedTimeRemaining = '0s';
-            }
-          }
-        },
-        error: (e: HttpErrorResponse) => {
-          this.fileUpload.msgs.push({
-            severity: 'error',
-            summary: `${file.name}: ${e.message}`,
-            detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
-          });
-        },
-        complete: () => {
-          this.uploadedFiles.push({
-            name: file.name,
-            size: file.size,
-            inputReadonly: true
-          });
-          this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-          // this.inProgressFiles.splice(0, 1);
-        }
-      });
-    });
+    if (this.auto === true) {
+      event.files.forEach(file => { this.uploadFile(file); });
+      this.clear();
+    }
   }
 
   removeMessage(index: number) {
@@ -172,8 +143,9 @@ export class UploadComponent {
     this.uploadedFiles.splice(index, 1);
   }
 
-  deleteUploadedFile(index: number) {
+  deleteUploadedFile(event: Event, index: number) {
     console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
+    this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
     this.uploadedFiles.splice(index, 1);
   }
 
@@ -182,7 +154,12 @@ export class UploadComponent {
     console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
   }
 
-  checkUploadedFile(index: number) {
+  checkUploadedFile(event: Event, index: number) {
+    this.onRename.emit({
+      newFileName: this.uploadedFiles[index].name,
+      originalEvent: event,
+      file: this.uploadedFiles[index].fileUploaded
+    });
     this.uploadedFiles[index].inputReadonly = true;
     console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
   }
@@ -199,6 +176,92 @@ export class UploadComponent {
     const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
     const totalBytesRemaining = totalBytes - bytesUploaded;
     file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
+  }
+
+  private clear() {
+    this.fileUpload.clear();
+    this.onClear.emit();
+  }
+
+  private uploadFile(file: File) {
+    const formData: FormData = new FormData();
+    this.onBeforeUpload.emit({ formData: formData });
+
+    formData.append(this.name, file, file.name);
+
+    const inProgressFile = this.inProgressFiles.filter(p => p.name === file.name)?.[0];
+
+    if (!inProgressFile) {
+      return;
+    }
+
+    const request = this.httpClient.request(<string>this.method, this.url as string, {
+      body: formData,
+      headers: this.headers,
+      reportProgress: true,
+      observe: 'events',
+      withCredentials: this.withCredentials
+    });
+
+    request.subscribe({
+      next: (event: HttpEvent<any>) => {
+        switch (event.type) {
+          case HttpEventType.Sent: {
+            this.onSend.emit({ originalEvent: event, formData: formData });
+            break;
+          }
+          case HttpEventType.UploadProgress: {
+            if (event.loaded) {
+              this.determineProgress(inProgressFile, event.loaded, event.total);
+            }
+            this.onProgress.emit({ originalEvent: event, progress: inProgressFile.progress });
+            break;
+          }
+          case HttpEventType.Response: {
+            inProgressFile.progress = 100;
+            inProgressFile.estimatedTimeRemaining = '0s';
+            if (event.status >= 200 && event.status < 300) {
+              this.uploadedFiles.push({
+                name: file.name,
+                fileUploaded: file,
+                inputReadonly: true
+              });
+              this.onUpload.emit({ originalEvent: event, files: [ file ] });
+            } else {
+              this.fileUpload.msgs.push({
+                severity: 'error',
+                summary: `${file.name}: ${event.statusText}`,
+                detail: `code: ${event.status} - url: ${event.url} - type: ${event.type}`
+              });
+              this.onError.emit({ files: [ file ] });
+            }
+            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name)
+            break;
+          }
+        }
+      },
+      error: error => {
+        if (error instanceof HttpErrorResponse) {
+          const e = error as HttpErrorResponse;
+          this.fileUpload.msgs.push({
+            severity: 'error',
+            summary: `${file.name}: ${e.message}`,
+            detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
+          });
+          this.onError.emit({ files: [ file ] });
+        }
+        else if (error instanceof ErrorEvent) {
+          const e = error as ErrorEvent;
+          this.fileUpload.msgs.push({
+            severity: 'error',
+            summary: `${file.name}: ${e.message}`,
+            detail: `${e.filename} - line: ${e.lineno} - column: ${e.colno}`
+          });
+          this.onError.emit({ files: [ file ], error: e });
+        }
+        this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
+      }
+    });
   }
 }
 

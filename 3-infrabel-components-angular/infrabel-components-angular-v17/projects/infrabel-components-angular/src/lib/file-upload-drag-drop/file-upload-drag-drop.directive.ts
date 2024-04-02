@@ -24,38 +24,41 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
     private renderer: Renderer2) {}
 
   ngOnInit() {
-    if (this.fileUpload.disabled) {
-      return;
+    if (!this.fileUpload.disabled) {
+      this.dragOver$ = toObservable(this.dragOver, { injector: this.injector });
+      this.dragOver$.subscribe(value => this.showDraggedElement(value));
     }
-    this.dragOver$ = toObservable(this.dragOver, { injector: this.injector });
-    this.dragOver$.subscribe(value => this.showDraggedElement(value));
   }
 
   ngAfterViewInit(): void {
-    const targetElement = this.fileUpload.content.nativeElement;
 
-    this.draggedElement = this.elementRef.nativeElement.querySelector(
-      '.drag-container'
-    ) as HTMLElement;
+    if (!this.fileUpload.disabled) {
 
-    this.droppedElement = this.elementRef.nativeElement.querySelector(
-      '.drop-container'
-    ) as HTMLElement;
+      const targetElement = this.fileUpload.content.nativeElement;
 
-    if (targetElement && this.draggedElement && this.droppedElement) {
-      this.dragOver.set(false);
+      this.draggedElement = this.elementRef.nativeElement.querySelector(
+        '.drag-container'
+      ) as HTMLElement;
 
-      targetElement.addEventListener('dragover', () => {
-        this.dragOver.set(true);
-      });
+      this.droppedElement = this.elementRef.nativeElement.querySelector(
+        '.drop-container'
+      ) as HTMLElement;
 
-      targetElement.addEventListener('drop', () => {
+      if (targetElement && this.draggedElement && this.droppedElement) {
         this.dragOver.set(false);
-      });
-      /*
-      targetElement.addEventListener('blur', () => {
-        this.dragOver.set(false);
-      }); */
+
+        targetElement.addEventListener('dragover', () => {
+          this.dragOver.set(true);
+        });
+
+        targetElement.addEventListener('drop', () => {
+          this.dragOver.set(false);
+        });
+
+        targetElement.addEventListener('blur', () => {
+          this.dragOver.set(false);
+        });
+      }
     }
   }
 
