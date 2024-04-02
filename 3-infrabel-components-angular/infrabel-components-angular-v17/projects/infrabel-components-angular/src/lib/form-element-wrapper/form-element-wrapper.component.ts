@@ -63,8 +63,8 @@ export class FormElementWrapperComponent implements AfterContentInit {
     if (this.ngForm || this.formControl || !this._labelFor) return;
     const inputElement = this.doc.getElementById(this._labelFor);
     if (!inputElement) return;
-    inputElement.classList.toggle('ng-valid', val);
-    inputElement.classList.toggle('ng-invalid', !val);
+    this.renderer.addClass(inputElement, val ? 'ng-valid' : 'ng-invalid');
+    this.renderer.removeClass(inputElement, val ? 'ng-invalid' : 'ng-valid');
   }
 
   showDescribedBy(): boolean {
