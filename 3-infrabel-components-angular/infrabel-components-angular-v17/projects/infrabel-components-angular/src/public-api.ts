@@ -33,5 +33,6 @@ export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/user-menu/user-menu.component';
+export * from './lib/toaster/toast.types';
 export * from './lib/upload/upload.interface';
 export * from './lib/upload/upload.component';

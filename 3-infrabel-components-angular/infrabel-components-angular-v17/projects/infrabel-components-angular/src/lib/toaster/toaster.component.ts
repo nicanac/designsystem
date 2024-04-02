@@ -1,7 +1,5 @@
-
 import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
 import {
-  ChangeDetectorRef,
   Component,
   ElementRef,
   HostListener,
@@ -10,17 +8,9 @@ import {
 import { Message, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { Toast, ToastModule } from 'primeng/toast';
-import {
-  ToastService,
-  durationMS,
-} from './toast.service';
+import { ToastService, durationMS } from './toast.service';
+import { ToastType } from './toast.types';
 
-export enum ToastType {
-  Info,
-  Error,
-  Warning,
-  success
-}
 
 @Component({
   selector: 'inf-toaster',
@@ -28,7 +18,7 @@ export enum ToastType {
   imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, CommonModule],
   providers: [MessageService, ToastService],
   templateUrl: './toaster.component.html',
-  styleUrl: './toaster.component.css'
+  styleUrl: './toaster.component.scss',
 })
 export class ToasterComponent {
   @ViewChild('myToast') myToast!: Toast;
@@ -39,8 +29,8 @@ export class ToasterComponent {
   constructor(
     private readonly _messageService: MessageService,
     private readonly _elementRef: ElementRef,
-    private readonly _toastService: ToastService
-  ) { }
+    private readonly _toastService: ToastService,
+  ) {}
 
   @HostListener('touchstart', ['$event'])
   
@@ -51,44 +41,35 @@ export class ToasterComponent {
   }
 
 
-  public showToast(type: ToastType, title: string, text: string, link?: string): void {
-    const id = Math.random();
-    this._toastService.registerToast(id);
-    this._messageService.add({
-      severity: type.toString(),
-      summary: title,
-      detail: text,
-      data: link,
-      id,
-      life: this.durationMS,
-    });
+  public showToast(
+    type: ToastType,
+    title: string,
+    text: string,
+    link?: string,
+  ): void {
+    this._toastService.registerToast(type,title,text,link);
   }
   public delayToasts(messageid: number): void {
     const messages: Message[] | null | undefined = this.myToast.messages;
     if (messages !== null && messages !== undefined) {
       this._toastService.pauseToasts(messages);
-      this._elementRef.nativeElement.querySelectorAll(
-        'p-toastitem > div:not([id="' + messageid + '"])'
-      ).forEach((el: any) => {
-        el.dispatchEvent(new MouseEvent('mouseenter'));
-      });
+      this._elementRef.nativeElement
+        .querySelectorAll('p-toastitem > div:not([id="' + messageid + '"])')
+        .forEach((el: any) => {
+          el.dispatchEvent(new MouseEvent('mouseenter'));
+        });
     }
   }
   public closeToast(message: Message): void {
-    
     if (message) {
-      message.life = -1;
-      message.sticky = false;
       this._toastService.clearToast(message);
       const toastItem = this._elementRef.nativeElement.querySelector(
-        'p-toastitem > div[id="' + message.id + '"]'
+        'p-toastitem > div[id="' + message.id + '"]',
       );
       toastItem?.dispatchEvent(new MouseEvent('mouseleave'));
     }
-
   }
   public resumeToasts(messageid: number): void {
-    console.log('resuming toastas:');
     const msg: Message[] | null | undefined = this.myToast.messages;
     if (msg !== null && msg !== undefined) {
       this._toastService.resumeToasts(msg);
@@ -96,9 +77,6 @@ export class ToasterComponent {
     this._elementRef.nativeElement
       .querySelectorAll('p-toastitem > div:not([id="' + messageid + '"])')
       .forEach((el: any) => el.dispatchEvent(new MouseEvent('mouseleave')));
-
   }
-
-
-
 }
+
