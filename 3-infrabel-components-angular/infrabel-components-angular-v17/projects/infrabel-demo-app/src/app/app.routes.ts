@@ -324,7 +324,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordionfaq',
