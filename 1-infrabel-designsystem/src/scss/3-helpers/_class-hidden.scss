@@ -1,0 +1,9 @@
+.hidden {
+    display: none !important;
+}
+
+.absolute-hidden {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
