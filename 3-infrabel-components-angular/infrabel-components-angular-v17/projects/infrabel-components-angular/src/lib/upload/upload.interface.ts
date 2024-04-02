@@ -10,6 +10,7 @@ export interface InProgressFile {
   progress: number;
   previousTime: number;
   estimatedTimeRemaining: string;
+  start: boolean;
 }
 
 export interface UploadFile {

@@ -54,6 +54,7 @@ export class UploadComponent {
   @Output() onRename: EventEmitter<FileRenameEvent> = new EventEmitter<FileRenameEvent>();
   @Output() onClear: EventEmitter<Event> = new EventEmitter<Event>();
 
+  count = 0;
   total = 0;
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
@@ -98,81 +99,28 @@ export class UploadComponent {
       size: file.size,
       progress: 0,
       previousTime: Date.now(),
-      estimatedTimeRemaining: ''
+      estimatedTimeRemaining: '',
+      start: this.auto
     }));
 
+    this.count = 0;
     this.total = event.files.length + this.messages.length;
 
     if (this.auto) {
-      event.files.forEach(file => { this.uploadFile(file); });
-      this.clear();
+      event.files.forEach(file => { this.uploadFile(file.name); });
     }
   }
 
-  removeMessage(index: number) {
-    this.fileUpload.msgs.splice(index, 1);
-  }
-
-  getFailedFileName(index: number) {
-    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
-    return (s.length > 1) ? s[0] : '';
-  }
-
-  getErrorMessage(index: number) {
-    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
-    const m = (s.length > 1) ?
-      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}` :
-      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`;
-    return m.trim();
-  }
-
-  remove(index: number) {
-    this.uploadedFiles.splice(index, 1);
-  }
-
-  deleteUploadedFile(event: Event, index: number) {
-    console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
-    this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
-    this.uploadedFiles.splice(index, 1);
-  }
-
-  editUploadedFile(index: number) {
-    this.uploadedFiles[index].inputReadonly = false;
-    console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
-  }
-
-  checkUploadedFile(event: Event, index: number) {
-    this.onRename.emit({
-      newFileName: this.uploadedFiles[index].name,
-      originalEvent: event,
-      file: this.uploadedFiles[index].fileUploaded
-    });
-    this.uploadedFiles[index].inputReadonly = true;
-    console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
-  }
-
-  formatSize(bytes: number) {
-    return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
-  }
-
-  private determineProgress(file: InProgressFile, bytesUploaded: number, totalBytes: number) {
-    file.progress = Math.round(100 * bytesUploaded / totalBytes);
-    const currentTime = Date.now();
-    const elapsedTimeInSeconds = (currentTime - file.previousTime) / 1000;
-    file.previousTime = currentTime;
-    const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
-    const totalBytesRemaining = totalBytes - bytesUploaded;
-    file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
-  }
-
-  private clear() {
-    this.fileUpload.clear();
-    this.onClear.emit();
-  }
-
-  private uploadFile(file: File) {
+  uploadFile(name: string) {
     const formData: FormData = new FormData();
+
     this.onBeforeUpload.emit({ formData: formData });
+
+    const file = this.fileUpload.files.filter(f => f.name === name)?.[0];
+
+    if (!file) {
+      return;
+    }
 
     formData.append(this.name, file, file.name);
 
@@ -181,6 +129,9 @@ export class UploadComponent {
     if (!inProgressFile) {
       return;
     }
+
+    this.count++;
+    inProgressFile.start = true;
 
     const request = this.httpClient.request(<string>this.method, this.url as string, {
       body: formData,
@@ -249,6 +200,69 @@ export class UploadComponent {
         this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
       }
     });
+
+    if (this.count === this.fileUpload.files.length) {
+      this.fileUpload.clear();
+    }
+  }
+
+  clear() {
+    this.onClear.emit();
+  }
+
+  removeMessage(index: number) {
+    this.fileUpload.msgs.splice(index, 1);
+  }
+
+  getFailedFileName(index: number) {
+    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
+    return (s.length > 1) ? s[0] : '';
+  }
+
+  getErrorMessage(index: number) {
+    const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
+    const m = (s.length > 1) ?
+      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}` :
+      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`;
+    return m.trim();
+  }
+
+  remove(index: number) {
+    this.uploadedFiles.splice(index, 1);
+  }
+
+  deleteUploadedFile(event: Event, index: number) {
+    console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
+    this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
+    this.uploadedFiles.splice(index, 1);
+  }
+
+  editUploadedFile(index: number) {
+    this.uploadedFiles[index].inputReadonly = false;
+    console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
+  }
+
+  checkUploadedFile(event: Event, index: number) {
+    this.onRename.emit({
+      newFileName: this.uploadedFiles[index].name,
+      originalEvent: event,
+      file: this.uploadedFiles[index].fileUploaded
+    });
+    this.uploadedFiles[index].inputReadonly = true;
+    console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
+  }
+
+  formatSize(bytes: number) {
+    return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
+  }
+
+  private determineProgress(file: InProgressFile, bytesUploaded: number, totalBytes: number) {
+    file.progress = Math.round(100 * bytesUploaded / totalBytes);
+    const currentTime = Date.now();
+    const elapsedTimeInSeconds = (currentTime - file.previousTime) / 1000;
+    file.previousTime = currentTime;
+    const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
+    const totalBytesRemaining = totalBytes - bytesUploaded;
+    file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
   }
 }
-

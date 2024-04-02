@@ -7,16 +7,17 @@
   [accept]="accept"
   [maxFileSize]="maxFileSize"
   [disabled]="disabled"
-  [auto]="auto"
+  [auto]="true"
   mode="advanced"
   [fileLimit]="fileLimit"
   [customUpload]="true"
   (onSelect)="onFileUploadSelect($event)"
   (uploadHandler)="uploadHandler($event)"
+  (onClear)="clear()"
   infFileUploadDragDrop>
   <ng-template pTemplate="content">
     <div class="drop-container">
-      <i class="pi pi-cloud-upload"></i>
+      <i class="fa-regular fa-cloud-arrow-up"></i>
       <p>{{ 'Drag and drop one or more files to upload' | translate }}</p>
       <p>
         {{ 'or ' | translate }}
@@ -49,11 +50,22 @@
           <li class="inprogress-row listbox-item">
             <span class="listbox-item-content">
               {{ file.name }}
-              <small class="listbox-item-description">
+              <small
+                [ngClass]="{'nodisplay': file.start === false}"
+                class="listbox-item-description">
                 {{ file.progress }}% ({{ file.estimatedTimeRemaining }} {{ 'remaining' | translate }})
+                <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
               </small>
             </span>
-            <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
+            <!--<i class="fa-solid fa-upload"></i>-->
+            <p-button
+              pRipple
+              icon="fa fa-check"
+              [text]="true"
+              [ngClass]="{'nodisplay': auto === true}"
+              (click)="uploadFile(file.name)"
+              class="p-button-icon-only listbox-item-remove">
+            </p-button>
           </li>
         }
       </ul>
@@ -62,7 +74,7 @@
   @if(hasErrors) {
     <ul class="uploaded-failed-files listbox">
       @for(message of messages; track message; let i = $index) {
-        <li style="border-color: red;" class="uploaded-failed-row listbox-item">
+        <li class="uploaded-failed-row listbox-item">
           <span class="listbox-item-content">
             {{ getFailedFileName(i) }}
             <small class="listbox-item-description">{{ 'Stopped' | translate }}</small>
@@ -75,7 +87,7 @@
             class="p-button-icon-only listbox-item-remove">
           </p-button>
         </li>
-        <span style="color: red" class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
+        <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
       }
     </ul>
   }
@@ -87,9 +99,9 @@
           <p-avatar icon="fa fa-check" size="xlarge" shape="circle"></p-avatar>
           <span class="listbox-item-content">
             <input
-              style="border-width: 0;"
-              type="text"
               pInputText
+              class="input-success-file"
+              type="text"
               [(ngModel)]="file.name"
               [readOnly]="file.inputReadonly"/>
             <small class="listbox-item-description">

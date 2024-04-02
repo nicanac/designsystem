@@ -17,3 +17,15 @@
 .nodisplay {
   display: none;
 }
+
+.uploaded-failed-row {
+  border-color: red;
+}
+
+.upload-error-message {
+  color: red;
+}
+
+.input-success-file {
+  border-width: 0;
+}
