@@ -61,6 +61,7 @@
     "@babel/plugin-proposal-decorators": "^7.24.1",
     "@babel/preset-typescript": "^7.24.1",
     "@happy-dom/jest-environment": "^13.10.1",
+    "@infrabel/infrabel-designsystem": "^3.0.9",
     "@types/jest": "^29.5.12",
     "@typescript-eslint/eslint-plugin": "6.19.0",
     "@typescript-eslint/parser": "6.19.0",
