@@ -31,6 +31,7 @@ export class IconComponent {
       console.error('Icon value is required');
       return;
     }
+    this._icon = val;
     this.iconClass = `inf-icon--${this._icon}`;
     this.href = `./assets/images/inf-icons.svg#${this._icon}`;
   }
