@@ -45,7 +45,7 @@ export class PushNotificationsComponent extends OverlayPanel {
   @Input({ required: true }) set notifications(val: Notification[]) {
     this._notifications = val;
     this.unreadNumber = this._notifications
-      .filter((n) => !n.isRead)
+      ?.filter((n) => !n.isRead)
       .length.toString();
   }
   override show(event: any, target?: any) {

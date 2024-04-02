@@ -1,12 +1,17 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../primeng-modules';
+import { InfUtils } from './../../../infrabel-components-angular/src/lib/inf-utils';
 
 import { FormsModule } from '@angular/forms';
+import {
+  TranslateModule,
+  TranslatePipe,
+  TranslateService,
+} from '@ngx-translate/core';
+import { MenuItem } from 'primeng/api';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-root',
@@ -27,6 +32,7 @@ import { MenuItem } from 'primeng/api';
     ...primeNGModules,
     TranslateModule,
   ],
+  providers: [TranslateService],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -44,31 +50,41 @@ export class AppComponent {
     fullname: 'John Doe',
     picture: '../../../assets/images/avatar-picture.png',
   };
+  translatePipe: TranslatePipe;
 
-  userMenuItems: MenuItem[] = [
-    {
-      label: this.translate.instant('app.preferences'),
-      url: 'https://google.com',
-      icon: 'far fa-cog',
-    },
-  ];
+  userMenuItems: MenuItem[];
 
-  notifications: lib.Notification[] = [
-    {
-      id: '1',
-      isRead: true,
-      title: 'Notification',
-      text: 'Some text with <strong>HTML</strong>',
-    },
-    {
-      id: '2',
-      isRead: false,
-      title: 'Notification 2',
-      text: 'Some text with <strong>HTML</strong>',
-    },
-  ];
+  notifications: lib.Notification[];
+  private destroy$ = InfUtils.destroy();
 
-  constructor(private translate: TranslateService) {}
+  constructor(private translate: TranslateService) {
+    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
+      this.setTranslations();
+    });
+  }
+  setTranslations() {
+    this.userMenuItems = [
+      {
+        label: this.translate.instant('app.preferences'),
+        url: 'https://google.com',
+        icon: 'far fa-cog',
+      },
+    ];
+    this.notifications = [
+      {
+        id: '1',
+        isRead: true,
+        title: 'Notification',
+        text: 'Some text with <strong>HTML</strong>',
+      },
+      {
+        id: '2',
+        isRead: false,
+        title: 'Notification 2',
+        text: 'Some text with <strong>HTML</strong>',
+      },
+    ];
+  }
 
   search(e: any) {
     console.log(e);

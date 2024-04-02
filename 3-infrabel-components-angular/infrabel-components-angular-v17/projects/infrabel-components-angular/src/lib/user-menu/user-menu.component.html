@@ -1,5 +1,6 @@
-@if(model && model.length){
 <div #container>
+  @if(model && model.length){
+
   <p-button
     #btn
     type="button"
@@ -37,17 +38,17 @@
     </ng-template>
     }
   </p-menu>
+  } @else {
+  <div class="flex align-items-center">
+    <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
+  </div>
+  }
+  <ng-template #userTemplate>
+    <p-avatar
+      [icon]="!user.picture ? 'fa fa-user' : null"
+      [image]="user.picture"
+      shape="circle"
+    ></p-avatar>
+    {{ user.fullname }}
+  </ng-template>
 </div>
-} @else {
-<div class="flex align-items-center">
-  <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
-</div>
-}
-<ng-template #userTemplate>
-  <p-avatar
-    [icon]="!user.picture ? 'fa fa-user' : null"
-    [image]="user.picture"
-    shape="circle"
-  ></p-avatar>
-  {{ user.fullname }}
-</ng-template>
