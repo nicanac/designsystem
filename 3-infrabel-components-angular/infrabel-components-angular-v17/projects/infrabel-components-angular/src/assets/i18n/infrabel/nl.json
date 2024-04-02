@@ -1,5 +1,7 @@
 {
   "infrabel": {
+    "markAsRead": "Mark as read",
+    "noNotifications": "Je hebt geen meldingen",
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "search": "Zoeken..",
     "shoppingBasket": "Winkelmandje",

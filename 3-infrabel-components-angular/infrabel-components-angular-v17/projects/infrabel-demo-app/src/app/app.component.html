@@ -11,9 +11,15 @@
     (onSelect)="search($event)"
     (onSubmit)="search($event)"
   />
-  <inf-shopping-basket-dropdown>
+  <inf-shopping-basket-dropdown [items]="['test']">
     <ng-container *ngTemplateOutlet="shoppingBasket"></ng-container>
   </inf-shopping-basket-dropdown>
+
+  <inf-push-notifications
+    [notifications]="notifications"
+    (onMarkAsRead)="markAsRead($event)"
+  >
+  </inf-push-notifications>
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>

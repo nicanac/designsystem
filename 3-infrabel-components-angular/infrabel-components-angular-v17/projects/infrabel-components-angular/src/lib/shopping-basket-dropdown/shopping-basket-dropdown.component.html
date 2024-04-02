@@ -22,4 +22,7 @@
   (click)="overlay.toggle($event)"
   icon="far fa-cart-shopping"
   [attr.aria-label]="'infrabel.showBasket' | translate"
+  pBadge
+  infMaxBadgeValue
+  [value]="items.length.toString()"
 ></p-button>

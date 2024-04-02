@@ -18,6 +18,7 @@ import { MenuItem } from 'primeng/api';
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
     lib.CatalogComponent,
+    lib.PushNotificationsComponent,
     lib.SearchBarComponent,
     lib.ShoppingBasketDropdownComponent,
     lib.SwipeComponent,
@@ -38,7 +39,26 @@ export class AppComponent {
     },
   ];
 
+  notifications: lib.Notification[] = [
+    {
+      id: '1',
+      isRead: true,
+      title: 'Notification',
+      text: 'Some text with <strong>HTML</strong>',
+    },
+    {
+      id: '2',
+      isRead: false,
+      title: 'Notification 2',
+      text: 'Some text with <strong>HTML</strong>',
+    },
+  ];
+
   search(e: any) {
+    console.log(e);
+  }
+
+  markAsRead(e: any) {
     console.log(e);
   }
 }

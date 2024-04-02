@@ -28,3 +28,4 @@ export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/tooltip/tooltip.directive';
 
 export * from './lib/search-bar/search-bar.component';
+export * from './lib/push-notifications/push-notifications.component';
