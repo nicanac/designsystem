@@ -1,0 +1,29 @@
+@mixin tile-base {
+    background-color: var(--theme-bg-items);
+    border: solid var(--theme-border-divider) 1px;
+    border-radius: var(--radius-l);
+    color: var(--theme-text);
+}
+
+@mixin tile-hover {
+    background-color: var(--theme-bg-items-hover-100);
+    border-color: var(--theme-border-items-hover);
+}
+
+@mixin tile-focus {
+    @include button-focus;
+}
+
+@mixin tile-selected {
+    border-color: var(--theme-text);
+}
+
+@mixin tile-selected-hover {
+    background-color: var(--theme-bg-items-hover);
+    border-color: var(--theme-text);
+}
+
+@mixin tile-disabled {
+    background-color: var(--theme-button-floating-surface-disabled);
+    border-color:  var(--theme-text-disabled);
+}

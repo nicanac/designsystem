@@ -57,6 +57,15 @@ p-multiselectitem .p-multiselect-item {
         }
     }
 
+    &.checkbox-hidden .p-checkbox-box {
+        width: 0;
+        height: 0;
+        background-color: transparent;
+        border-color: transparent;
+        user-select: none;
+        opacity: 0;
+    }
+
     .p-checkbox-checked,
     .p-radiobutton-checked {
         .p-radiobutton-box,
