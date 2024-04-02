@@ -1,6 +1,7 @@
 {
   "infrabel": {
     "markAsRead": "Mark as read",
+    "notifications": "Notifications",
     "noNotifications": "You have no notifications",
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
     "search": "Search..",

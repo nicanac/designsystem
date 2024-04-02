@@ -11,7 +11,7 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
-import { MaxBadgeValueDirective } from '../max-badge-value/max-badge-value.directive';
+import { InfBadgeDirective } from '../badge/badge.directive';
 export interface Notification {
   id: string;
   isRead: boolean;
@@ -25,7 +25,7 @@ export interface Notification {
     BadgeModule,
     ButtonModule,
     CommonModule,
-    MaxBadgeValueDirective,
+    InfBadgeDirective,
     OverlayPanelModule,
     PositionDirective,
     TranslateModule,

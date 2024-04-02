@@ -1,5 +1,6 @@
 <div #container>
   <p-button
+    #btn
     type="button"
     [text]="true"
     [plain]="true"
@@ -12,8 +13,10 @@
     <i class="fas fa-caret-down"></i>
   </p-button>
   <p-menu
-    [model]="model"
     #menu
+    [infPosition]="menu"
+    [infPositionFrom]="btn"
+    [model]="model"
     [popup]="true"
     appendTo="body"
   >

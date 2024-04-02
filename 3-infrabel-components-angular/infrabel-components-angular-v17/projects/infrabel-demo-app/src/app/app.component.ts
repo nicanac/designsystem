@@ -5,7 +5,7 @@ import { primeNGModules } from '../primeng-modules';
 import { FormsModule } from '@angular/forms';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
 
 @Component({
@@ -22,6 +22,7 @@ import { MenuItem } from 'primeng/api';
     lib.SearchBarComponent,
     lib.ShoppingBasketDropdownComponent,
     lib.SwipeComponent,
+    lib.UserMenuComponent,
     DemoMenuComponent,
     ...primeNGModules,
     TranslateModule,
@@ -39,6 +40,19 @@ export class AppComponent {
     },
   ];
 
+  user: lib.User = {
+    fullname: 'John Doe',
+    picture: '../../../assets/images/avatar-picture.png',
+  };
+
+  userMenuItems: MenuItem[] = [
+    {
+      label: this.translate.instant('app.preferences'),
+      url: 'https://google.com',
+      icon: 'far fa-cog',
+    },
+  ];
+
   notifications: lib.Notification[] = [
     {
       id: '1',
@@ -53,6 +67,8 @@ export class AppComponent {
       text: 'Some text with <strong>HTML</strong>',
     },
   ];
+
+  constructor(private translate: TranslateService) {}
 
   search(e: any) {
     console.log(e);

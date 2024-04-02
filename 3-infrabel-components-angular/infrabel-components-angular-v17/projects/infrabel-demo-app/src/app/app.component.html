@@ -18,8 +18,16 @@
   <inf-push-notifications
     [notifications]="notifications"
     (onMarkAsRead)="markAsRead($event)"
-  >
-  </inf-push-notifications>
+  />
+  <inf-push-notifications
+    [notifications]="[]"
+    (onMarkAsRead)="markAsRead($event)"
+  />
+  <inf-user-menu
+    [user]="user"
+    [model]="userMenuItems"
+  />
+  <inf-user-menu [user]="user" />
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>

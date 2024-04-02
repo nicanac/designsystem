@@ -3,8 +3,8 @@ import { Component, Input, ViewChild } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
-import { MaxBadgeValueDirective } from '../max-badge-value/max-badge-value.directive';
 import { BadgeModule } from 'primeng/badge';
+import { InfBadgeDirective } from '../badge/badge.directive';
 
 @Component({
   selector: 'inf-shopping-basket-dropdown',
@@ -12,7 +12,7 @@ import { BadgeModule } from 'primeng/badge';
   imports: [
     BadgeModule,
     ButtonModule,
-    MaxBadgeValueDirective,
+    InfBadgeDirective,
     PositionDirective,
     OverlayPanelModule,
     TranslateModule,

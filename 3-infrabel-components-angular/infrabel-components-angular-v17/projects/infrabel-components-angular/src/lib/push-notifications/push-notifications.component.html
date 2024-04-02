@@ -10,7 +10,8 @@
   [autoZIndex]="autoZIndex"
   [baseZIndex]="baseZIndex"
 >
-  @if(notifications) {
+  <h3>{{ 'infrabel.notifications' | translate }}</h3>
+  @if(notifications && notifications.length) {
   <ul>
     @for (item of notifications; track item.id) {
     <li [ngClass]="{ 'is-read': item.isRead }">
@@ -30,12 +31,12 @@
   {{ 'infrabel.noNotifications' | translate }}
   }
 </p-overlayPanel>
+
 <p-button
   #btn
   (click)="overlay.toggle($event)"
   icon="far fa-bell"
   [attr.aria-label]="'infrabel.showNotifications' | translate"
-  pBadge
-  infMaxBadgeValue
+  infBadge
   [value]="unreadNumber"
 />
