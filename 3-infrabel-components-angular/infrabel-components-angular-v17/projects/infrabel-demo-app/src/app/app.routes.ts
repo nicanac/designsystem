@@ -26,6 +26,7 @@ import {
   LinkButtonComponent,
   ListComponent,
   ListboxComponent,
+  LogoComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -60,9 +61,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'logo',
-    component: EmptyPageComponent,
+    component: LogoComponent,
     title: 'Logo',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'icons',
