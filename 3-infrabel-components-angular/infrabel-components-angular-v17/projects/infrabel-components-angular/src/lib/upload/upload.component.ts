@@ -235,7 +235,7 @@ export class UploadComponent {
               });
               this.onError.emit({ files: [ file ] });
             }
-            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name)
+            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
             break;
           }
         }
