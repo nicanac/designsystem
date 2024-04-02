@@ -38,80 +38,91 @@
     </div>
   </ng-template>
 </p-fileUpload>
-<div class="upload-summary-files">
+<div class="upload-files-summary">
   @if(inProgress || hasErrors) {
-  <label>
-    {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
-  </label>
+    <h3 class="section-title">
+      {{ 'Uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'files' | translate }}
+    </h3>
     @if(inProgress) {
-    <div class="inprogress-files">
-      @for(file of inProgressFiles; track file; let i = $index) {
-      <div class="inprogress-row">
-        {{ file.name }}
-        <span>{{ file.progress }}% ({{ file.estimatedTimeRemaining }} {{ 'remaining' | translate }})</span>
-        <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
-      </div>
-      }
-    </div>
-    }
-    @if(hasErrors) {
-    <div class="uploaded-failed-files">
-      @for(message of messages; track message; let i = $index) {
-      <div class="uploaded-failed-row">
-        <input
-          type="text"
-          pInputText
-          [value]="getFailedFileName(i)"
-          [readOnly]="true"/>
-        <button type="button" pButton
-          (click)="removeMessage(i)"
-          icon="fa fa-xmark"
-          class="p-button-icon-only">
-        </button>
-        <div>Stopped</div>
-      </div>
-      <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
-      }
-    </div>
+      <ul class="inprogress-files listbox">
+        @for(file of inProgressFiles; track file; let i = $index) {
+          <li class="inprogress-row listbox-item">
+            <span class="listbox-item-content">
+              {{ file.name }}
+              <small class="listbox-item-description">
+                {{ file.progress }}% ({{ file.estimatedTimeRemaining }} {{ 'remaining' | translate }})
+              </small>
+            </span>
+            <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
+          </li>
+        }
+      </ul>
     }
   }
+  @if(hasErrors) {
+    <ul class="uploaded-failed-files listbox">
+      @for(message of messages; track message; let i = $index) {
+        <li class="uploaded-failed-row listbox-item">
+          <span class="listbox-item-content">
+            {{ getFailedFileName(i) }}
+            <small class="listbox-item-description">{{ 'Stopped' | translate }}</small>
+          </span>
+          <p-button
+            pRipple
+            icon="fa fa-remove"
+            [text]="true"
+            (click)="removeMessage(i)"
+            class="p-button-icon-only listbox-item-remove">
+          </p-button>
+        </li>
+        <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
+      }
+    </ul>
+  }
   @if(uploadedFiles.length > 0) {
-  <div class="uploaded-success-files">
-    <label>{{ 'Uploaded' | translate }}</label>
-    @for(file of uploadedFiles; track file; let i = $index) {
-    <div class="uploaded-success-row">
-      <i class="fa fa-check"></i>
-      <input
-        type="text"
-        pInputText
-        [(ngModel)]="file.name"
-        [readOnly]="file.inputReadonly"/>
-      <span class="p-buttonset">
-        <button
-          pButton pRipple
-          [ngClass]="{'nodisplay': file.inputReadonly === false}"
-          (click)="editUploadedFile(i)"
-          icon="far fa-pen"
-          class="p-button-icon-only">
-        </button>
-        <button
-          pButton pRipple
-          [ngClass]="{'nodisplay': file.inputReadonly === false}"
-          (click)="deleteUploadedFile($event, i)"
-          icon="fa fa-trash"
-          class="p-button-icon-only">
-        </button>
-        <button
-          pButton pRipple
-          [ngClass]="{'nodisplay': file.inputReadonly === true}"
-          (click)="checkUploadedFile($event, i)"
-          icon="fa fa-check"
-          class="p-button-icon-only">
-        </button>
-      </span>
-      <span>{{ formatSize(file.fileUploaded.size) }} Ko</span>
-    </div>
-    }
-  </div>
+    <h3 class="section-title">{{ 'Uploaded' | translate }}</h3>
+    <ul class="uploaded-success-files listbox">
+      @for(file of uploadedFiles; track file; let i = $index) {
+        <li class="uploaded-success-row listbox-item">
+          <p-avatar icon="fa fa-check" size="xlarge" shape="circle"></p-avatar>
+          <span class="listbox-item-content">
+            <input
+              type="text"
+              pInputText
+              [(ngModel)]="file.name"
+              [readOnly]="file.inputReadonly"/>
+            <small class="listbox-item-description">
+              {{ formatSize(file.fileUploaded.size) }} Ko
+            </small>
+          </span>
+          <span class="p-buttonset listbox-item-remove">
+            <p-button
+              pRipple
+              icon="far fa-pen"
+              [text]="true"
+              [ngClass]="{'nodisplay': file.inputReadonly === false}"
+              (click)="editUploadedFile(i)"
+              class="p-button-icon-only">
+            </p-button>
+            <p-button
+              pRipple
+              icon="fa fa-trash"
+              [text]="true"
+              [ngClass]="{'nodisplay': file.inputReadonly === false}"
+              (click)="deleteUploadedFile($event, i)"
+              class="p-button-icon-only">
+            </p-button>
+            <p-button
+              pRipple
+              icon="fa fa-check"
+              [text]="true"
+              [ngClass]="{'nodisplay': file.inputReadonly === true}"
+              (click)="checkUploadedFile($event, i)"
+              class="p-button-icon-only">
+            </p-button>
+          </span>
+        </li>
+      }
+    </ul>
   }
 </div>

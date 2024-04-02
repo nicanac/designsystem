@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { AvatarModule } from 'primeng/avatar';
 import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
@@ -35,6 +36,7 @@ interface UploadFile {
     FileUploadModule,
     FormsModule,
     ProgressBarModule,
+    AvatarModule,
     TranslateModule,
     FileUploadDragDropDirective
   ],
@@ -67,7 +69,6 @@ export class UploadComponent {
   @Output() onClear: EventEmitter<Event> = new EventEmitter<Event>();
 
   total = 0;
-  estimatedTimeRemaining = '';
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
 
