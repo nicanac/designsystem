@@ -3,3 +3,17 @@ export interface FileRenameEvent {
   originalEvent: Event;
   file: File;
 }
+
+export interface InProgressFile {
+  name: string;
+  size: number;
+  progress: number;
+  previousTime: number;
+  estimatedTimeRemaining: string;
+}
+
+export interface UploadFile {
+  name: string;
+  fileUploaded: File;
+  inputReadonly: boolean;
+}

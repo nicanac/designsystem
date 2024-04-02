@@ -62,7 +62,7 @@
   @if(hasErrors) {
     <ul class="uploaded-failed-files listbox">
       @for(message of messages; track message; let i = $index) {
-        <li class="uploaded-failed-row listbox-item">
+        <li style="border-color: red;" class="uploaded-failed-row listbox-item">
           <span class="listbox-item-content">
             {{ getFailedFileName(i) }}
             <small class="listbox-item-description">{{ 'Stopped' | translate }}</small>
@@ -75,7 +75,7 @@
             class="p-button-icon-only listbox-item-remove">
           </p-button>
         </li>
-        <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
+        <span style="color: red" class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
       }
     </ul>
   }
@@ -87,6 +87,7 @@
           <p-avatar icon="fa fa-check" size="xlarge" shape="circle"></p-avatar>
           <span class="listbox-item-content">
             <input
+              style="border-width: 0;"
               type="text"
               pInputText
               [(ngModel)]="file.name"

@@ -9,22 +9,8 @@ import { AvatarModule } from 'primeng/avatar';
 import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
-import { FileRenameEvent } from './upload.interface';
+import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface';
 
-
-interface InProgressFile {
-  name: string;
-  size: number;
-  progress: number;
-  previousTime: number;
-  estimatedTimeRemaining: string;
-}
-
-interface UploadFile {
-  name: string;
-  fileUploaded: File;
-  inputReadonly: boolean;
-}
 
 @Component({
   selector: 'inf-upload',
@@ -117,7 +103,7 @@ export class UploadComponent {
 
     this.total = event.files.length + this.messages.length;
 
-    if (this.auto === true) {
+    if (this.auto) {
       event.files.forEach(file => { this.uploadFile(file); });
       this.clear();
     }
