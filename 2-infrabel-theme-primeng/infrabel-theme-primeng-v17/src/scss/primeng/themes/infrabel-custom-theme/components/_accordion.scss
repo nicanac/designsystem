@@ -156,6 +156,23 @@ p-accordion {
 }
 
 
+// FAQ accordion
+// //////////////////
+
+.p-accordion--faq {
+    .p-accordion-header.p-highlight .p-accordion-header-link {
+        padding-top: var(--spacing-m);
+        padding-bottom: var(--spacing-m);
+    }
+
+    .p-accordion-content {
+        padding-left: var(--spacing-xxl);
+        padding-right: var(--spacing-xxl);
+    }
+}
+
+
+
 // Disabled Accordion
 // //////////////////
 .p-accordion-tab:has(.p-accordion-header.p-disabled) {

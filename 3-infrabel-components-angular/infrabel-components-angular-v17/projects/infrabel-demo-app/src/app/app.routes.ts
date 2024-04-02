@@ -330,7 +330,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'carrousel',
