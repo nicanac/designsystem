@@ -88,7 +88,7 @@ $accordionHeaderBorder: solid var(--theme-border-divider) 1px;
 
 /// Background of an accordion panel header
 /// @group panel
-$accordionHeaderBg: var(--theme-bg-page-lvl-100);
+$accordionHeaderBg: transparent;
 
 /// Text color of an accordion panel header
 /// @group panel
@@ -128,7 +128,7 @@ $accordionHeaderTextActiveColor: $textColor;
 
 /// Hover background of an accordion panel header in expanded state
 /// @group panel
-$accordionHeaderActiveHoverBg: var(--theme-bg-page);
+$accordionHeaderActiveHoverBg: var(--theme-accordion-hover);
 
 /// Hover border of an accordion panel header in expanded state
 /// @group panel

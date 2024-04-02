@@ -1,8 +1,35 @@
+p-accordion {
+    width: 100%;
+}
+
+.p-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    width: 100%;
+    container-type: inline-size;
+    container-name: accordion;
+    
+    & > * {
+        display: block;
+        width: 100%;
+    }
+
+    &.p-accordion--borderless {
+        gap: 0;
+    }
+}
+
 .p-accordion-tab {
-    border: solid var(--theme-border-divider) 1px;
+    @include tile-base;
+
     border-radius: var(--radius-l);
-    transition: all .4s ease;
+    transition: border-radius .4s ease;
     overflow: hidden;
+
+    .p-accordion & {
+        margin-bottom: 0;
+    }
 
     &:has(.p-accordion-header.p-highlight) {
         overflow: visible;
@@ -11,7 +38,17 @@
     .p-accordion-toggle-icon {
         display: none;
     }
+
+    &.p-accordion-tab-active {
+        @include tile-selected;
+    }
+
+    &:has( > .p-accordion-header .p-accordion-header-link:focus-visible)  {
+        @include tile-focus;
+    }
+
 }
+
 
 .p-accordion-header-link {
     display: flex;
@@ -20,7 +57,13 @@
     min-height: 7.2rem;
     border: none;
     border-radius: var(--radius-l);
-    transition: all .4s ease;
+    color: currentColor;
+    transition: border-radius .4s ease;
+
+    @container accordion (max-width: 480px) {
+        padding-left: var(--main-grid-margin);        
+        padding-right: var(--main-grid-margin);        
+    }
 
     .p-accordion-header.p-highlight & {
         border-bottom-left-radius: 0;
@@ -48,7 +91,13 @@
 .p-accordion-content {
     border: none;
     border-radius: 0;
+    background-color: transparent;
     // padding-top: 0;
+
+    @container accordion (max-width: 480px) {
+        padding-left: var(--main-grid-margin);        
+        padding-right: var(--main-grid-margin);        
+    }
 
     p {
         @include text-small;
@@ -60,4 +109,162 @@
     margin-right: auto;
     @include text-large;
     font-weight: 500;
+    color: currentColor;
+}
+
+.p-accordion-footer {
+    @include text-small;
+    margin-left: calc(#{var(--spacing-xl)} * -1);
+    margin-right: calc(#{var(--spacing-xl)} * -1);
+    margin-bottom: calc(#{var(--spacing-l)} * -1);
+    padding-top: var(--spacing-l);
+    padding-bottom: var(--spacing-l);
+    padding-left: var(--spacing-xxl);
+    width: calc(100% + (#{var(--spacing-xl)} * 2));
+    background-color: var(--theme-accordion-hover);
+    border-bottom-left-radius: var(--radius-l);
+    border-bottom-right-radius: var(--radius-l);
+
+}
+
+
+// Borderless accordion
+// //////////////////
+
+.p-accordion--borderless > p-accordiontab  {
+    & > .p-accordion-tab {
+        border-radius: 0;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        margin-bottom: 0;
+
+        & > .p-accordion-header .p-accordion-header-link {
+            border-radius: 0;
+        }
+
+        &.p-accordion-tab-active {
+            border-color: var(--theme-border-divider);
+
+            & > .p-accordion-header > .p-accordion-header-link {
+                background-color: var(--theme-bg-page);
+            }
+        }
+
+        
+    }
+}
+
+
+// Disabled Accordion
+// //////////////////
+.p-accordion-tab:has(.p-accordion-header.p-disabled) {
+    pointer-events: none;
+    // @include tile-disabled;
+    border-color: var(--theme-border-divider);
+
+    .p-chip {
+        color: currentColor;
+        background-color: transparent;
+    }
+    
+    .p-accordion--borderless & {
+        background-color: transparent;
+        border-color: var(--theme-border-divider);
+    }
+}
+.p-accordion-header.p-disabled {
+    color: var(--theme-text-disabled);
+
+}
+
+
+
+// Accordion 2nd level
+// //////////////////
+
+.p-accordion--level2 {
+    // border: solid lime; 
+    gap: 0;
+
+    & > p-accordiontab {
+        & > .p-accordion-tab {
+            border-radius: 0;
+            border-top: 0;
+            border-left: 0;
+            border-right: 0;
+            margin-bottom: 0;
+
+            & > .p-accordion-header {
+                .p-accordion-header-link {
+                    padding-left: var(--spacing-m);
+                    padding-top: var(--spacing-l);
+                    padding-bottom: var(--spacing-l);
+                    border-radius: 0;
+                    min-height: 5.6rem;
+
+                    .p-accordion-header-text {
+                        @include text-default;
+                        font-weight: 600;
+                    }
+                }
+
+                &.p-highlight .p-accordion-header-link {
+                    &::after {
+                        background-color: var(--theme-bg-page);
+                    }
+                }
+            }
+
+            & > .p-toggleable-content > .p-accordion-content {
+                @container accordion (max-width: 480px) {
+                    padding-left: 0;        
+                    padding-right: 0;        
+                }
+            }
+        }
+
+        &:last-child > .p-accordion-tab {
+                border-bottom:0;
+        } 
+    }
+}
+
+
+
+// Accordion 3nd level
+// //////////////////
+
+.p-accordion--level3 {
+
+    & > p-accordiontab {
+       .p-accordion-tab {
+            .p-accordion-header {
+                .p-accordion-header-link {
+                    padding-top: var(--spacing-l);
+                    padding-bottom: var(--spacing-l);
+                    min-height: 5.6rem;
+
+                    .p-accordion-header-text {
+                        @include text-default;
+                    }
+                }
+
+                &.p-highlight .p-accordion-header-link {
+                    &::after {
+                        background-color: var(--theme-bg-page-lvl-100);
+                    }
+                }
+            }
+
+            &.p-accordion-tab-active {
+                border-color: var(--theme-border-divider);
+    
+                & > .p-accordion-header > .p-accordion-header-link {
+                    background-color: var(--theme-accordion-hover);
+                }
+            }
+        }
+
+    }
 }
