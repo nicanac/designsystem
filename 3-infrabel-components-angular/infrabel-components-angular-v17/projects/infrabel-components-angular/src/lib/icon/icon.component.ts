@@ -20,14 +20,17 @@ export class IconComponent {
 
   private _icon: string;
 
-  constructor(@Attribute('label') public label: string) {}
+  constructor(@Attribute('ariaLabel') public ariaLabel: string) {}
 
   get icon(): string {
     return this._icon;
   }
 
   @Input({ required: true }) set icon(val: string) {
-    if (val) this._icon = val;
+    if (!val) {
+      console.error('Icon value is required');
+      return;
+    }
     this.iconClass = `inf-icon--${this._icon}`;
     this.href = `./assets/images/inf-icons.svg#${this._icon}`;
   }
