@@ -11,11 +11,8 @@
     "@angular/core": "^17.1.0"
   },
   "dependencies": {
-    "@ngx-translate/core": "^15.0.0",
-    "@ngx-translate/http-loader": "^8.0.0",
-    "ngx-i18n-combine": "^1.2.0",
-    "ngx-translate-multi-http-loader": "^17.0.0",
     "tslib": "^2.3.0"
   },
   "sideEffects": false
 }
+
