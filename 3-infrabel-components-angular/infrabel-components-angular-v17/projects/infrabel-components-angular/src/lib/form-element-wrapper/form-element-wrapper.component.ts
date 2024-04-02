@@ -7,6 +7,7 @@ import {
   Input,
   Renderer2,
   TemplateRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Form, FormControl } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -20,6 +21,7 @@ export class FormElementWrapperModule {}
   imports: [CommonModule, ButtonModule, TooltipModule],
   templateUrl: './form-element-wrapper.component.html',
   styleUrl: './form-element-wrapper.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
 export class FormElementWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
@@ -58,32 +60,31 @@ export class FormElementWrapperComponent implements AfterContentInit {
   }
   @Input() set isValid(val: boolean) {
     this._isValid = val;
-    if (!!this.ngForm || !!this.formControl) return;
-    const inputElement = this.doc.querySelector(`#${this._labelFor}`);
-
-    if (this._isValid) {
-      this.renderer.removeClass(inputElement, 'ng-invalid');
-      this.renderer.addClass(inputElement, 'ng-valid');
-    } else {
-      this.renderer.removeClass(inputElement, 'ng-valid');
-      this.renderer.addClass(inputElement, 'ng-invalid');
-    }
+    if (this.ngForm || this.formControl || !this._labelFor) return;
+    const inputElement = this.doc.getElementById(this._labelFor);
+    if (!inputElement) return;
+    inputElement.classList.toggle('ng-valid', val);
+    inputElement.classList.toggle('ng-invalid', !val);
   }
 
-  showDescribedBy() {
-    return (
-      !!this.descriptionContent ||
-      !!this.descriptionText ||
-      !!this.errorText ||
-      !!this.errorContent ||
-      !!this.successText ||
-      !!this.successContent
-    );
+  showDescribedBy(): boolean {
+    const describedByContent = [
+      this.descriptionContent,
+      this.descriptionText,
+      this.errorText,
+      this.errorContent,
+      this.successText,
+      this.successContent,
+    ];
+    return describedByContent.some((content) => !!content);
   }
 
   ngAfterContentInit(): void {
+    const inputElement = this.doc.querySelector(`#${this._labelFor}`);
+    if (!inputElement) return;
+
     this.renderer.setAttribute(
-      this.doc.querySelector(`#${this._labelFor}`),
+      inputElement,
       'aria-describedby',
       this.ariaDescribedby,
     );
