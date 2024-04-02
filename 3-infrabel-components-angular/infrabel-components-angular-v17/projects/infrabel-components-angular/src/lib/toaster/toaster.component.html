@@ -1,0 +1,17 @@
+<p-toast #myToast >
+    <ng-template let-message pTemplate="headless"  *ngIf="{
+        times: elementTimes$ | async
+    } as data">
+        <div (mouseenter)="delayToasts(message.id)" (mouseleave)="resumeToasts(message.id)" [id]="message.id">
+            <section class="toast-container">
+                <div class="toast-titlebar">{{message.summary}}
+                    <p-button icon="fa fa-close" (click)="closeToast(message)" [text]="true"></p-button>
+                </div>
+                <div class="toast-content">
+                    <p class="toast-text">{{ message.detail }}</p>
+                    <a class="toast-link" *ngIf="message.data!== undefined" href=message.data>{{message.data}}</a>
+                </div>
+            </section>
+        </div>
+    </ng-template>
+</p-toast>
