@@ -12,6 +12,7 @@ import {
   CounterComponent,
   DatePickerComponent,
   DemoActionMenuComponent,
+  DemoInputWrapperComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
   DividerComponent,
@@ -20,7 +21,6 @@ import {
   FooterComponent,
   IconButtonComponent,
   IconsComponent,
-  InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -41,7 +41,6 @@ import {
   TextAreaComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  WrapperTestPageComponent,
 } from './demo-pages';
 import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
@@ -119,9 +118,9 @@ export const actionRoutes: Routes = [
 ];
 export const formRoutes: Routes = [
   {
-    path: 'input-field',
-    component: InputLabeledComponent,
-    title: 'Input Field',
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input wrapper',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -140,12 +139,6 @@ export const formRoutes: Routes = [
     path: 'time-picker',
     component: TimePickerPageComponent,
     title: 'Time picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'form-element-wrapper',
-    component: WrapperTestPageComponent,
-    title: 'Form element wrapper',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -464,4 +457,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-

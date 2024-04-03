@@ -2,7 +2,7 @@
 
 <!-- LABEL -->
 <strong>Input with label</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   labelFor="label-input"
   [required]="false"
@@ -13,12 +13,12 @@
     pInputText
     placeholder="Placeholder"
   />
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- DESCRIPTIONTEXT LEFT -->
 <strong>Input with descriptionText aligned to the left</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   descriptionText="This is a description of the input"
   labelFor="label-description-input"
@@ -30,12 +30,12 @@
     pInputText
     placeholder="Placeholder"
   />
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- DESCRIPTIONTEXT RIGHT -->
 <strong>Input with descriptionText aligned to the right</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   descriptionText="This is a description of the input"
   [descriptionRight]="true"
@@ -48,12 +48,12 @@
     pInputText
     placeholder="Placeholder"
   />
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- DESCRIPTIONCONTENT LEFT -->
 <strong>Input with descriptionContent aligned to the left</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   labelFor="label-descriptioncontent-input"
   [required]="false"
@@ -70,12 +70,12 @@
       <span style="color: blueviolet">field</span> description
     </p>
   </ng-template>
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- DESCRIPTIONCONTENT RIGHT -->
 <strong>Input with descriptionContent aligned to the Right</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   labelFor="label-descriptioncontent-input"
   [descriptionRight]="true"
@@ -93,12 +93,12 @@
       <span style="color: blueviolet">field</span> description
     </p>
   </ng-template>
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- TOOLTIPTEXT -->
 <strong>Input with tooltip text</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   tooltipText="This is a tooltip of the input"
   labelFor="label-tooltip-input"
@@ -110,12 +110,12 @@
     pInputText
     placeholder="Placeholder"
   />
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- ERRORTEXT -->
 <strong>Required input with errortext</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   labelFor="required-label-input"
   errorText="Text must contains 2 letters minimum."
@@ -129,12 +129,12 @@
     placeholder="Placeholder"
     (input)="onInputChanged($event)"
   />
-</inf-form-element-wrapper>
+</inf-input-wrapper>
 <p-divider />
 
 <!-- ERRORCONTENT -->
 <strong>Required input with errorcontent</strong>
-<inf-form-element-wrapper
+<inf-input-wrapper
   labelText="Label"
   labelFor="required-label-input-errorcontent"
   [isValid]="isValidContent"
@@ -158,4 +158,4 @@
       <span style="color: green"> valid</span> value.
     </p>
   </ng-template>
-</inf-form-element-wrapper>
+</inf-input-wrapper>

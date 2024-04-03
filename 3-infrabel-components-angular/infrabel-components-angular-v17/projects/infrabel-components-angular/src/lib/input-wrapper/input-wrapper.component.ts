@@ -17,10 +17,8 @@ import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 
-export class FormElementWrapperModule {}
-
 @Component({
-  selector: 'inf-form-element-wrapper',
+  selector: 'inf-input-wrapper',
   standalone: true,
   imports: [
     CommonModule,
@@ -29,11 +27,11 @@ export class FormElementWrapperModule {}
     TooltipDirective,
     TranslateModule,
   ],
-  templateUrl: './form-element-wrapper.component.html',
-  styleUrl: './form-element-wrapper.component.scss',
+  templateUrl: './input-wrapper.component.html',
+  styleUrl: './input-wrapper.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
-export class FormElementWrapperComponent implements AfterContentInit {
+export class InputWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
   @Input() required = true;
   @Input() tooltipText?: string;

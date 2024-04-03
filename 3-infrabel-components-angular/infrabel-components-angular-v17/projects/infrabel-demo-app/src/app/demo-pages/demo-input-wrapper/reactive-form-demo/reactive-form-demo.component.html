@@ -5,7 +5,7 @@
 >
   <!-- ERRORTEXT -->
   <strong>Required input with errorText</strong>
-  <inf-form-element-wrapper
+  <inf-input-wrapper
     labelText="Label"
     labelFor="required-input-form-reactive"
     errorText="This field is required."
@@ -25,12 +25,12 @@
       placeholder="Placeholder"
       formControlName="requiredInputFormValue"
     />
-  </inf-form-element-wrapper>
+  </inf-input-wrapper>
   <p-divider />
 
   <!-- ERRORCONTENT -->
   <strong>Required input with errorContent</strong>
-  <inf-form-element-wrapper
+  <inf-input-wrapper
     labelText="Label"
     labelFor="required-inputcontent-form-reactive"
     [isValid]="
@@ -60,7 +60,7 @@
         <span style="color: green"> extremely</span> valid.
       </p>
     </ng-template>
-  </inf-form-element-wrapper>
+  </inf-input-wrapper>
   <p-divider />
 
   <!-- BUTTONS -->

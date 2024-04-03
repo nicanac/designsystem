@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CommonModule } from '@angular/common';
 import { Component, Renderer2, ViewChild } from '@angular/core';
-import { FormElementWrapperComponent } from './form-element-wrapper.component';
+import { FormElementWrapperComponent } from './input-wrapper.component';
 
 @Component({
   template: ` <inf-form-element-wrapper

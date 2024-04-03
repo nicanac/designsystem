@@ -7,8 +7,8 @@ import { TemplateDrivenFormDemoComponent } from './template-driven-form-demo/tem
 @Component({
   selector: 'demo-wrapper-test-page',
   standalone: true,
-  templateUrl: './wrapper-test-page.component.html',
-  styleUrl: './wrapper-test-page.component.scss',
+  templateUrl: './demo-input-wrapper.component.html',
+  styleUrl: './demo-input-wrapper.component.scss',
   imports: [
     DemoPageTitleComponent,
     NoFormDemoComponent,
@@ -16,10 +16,4 @@ import { TemplateDrivenFormDemoComponent } from './template-driven-form-demo/tem
     ReactiveFormDemoComponent,
   ],
 })
-export class WrapperTestPageComponent {
-  // protected successValue: string;
-  // protected errorValue: string;
-  // protected errorDescriptionValue: string;
-  // protected textAreaMaxLength= 20;
-  // protected textAreaValue='';
-}
+export class DemoInputWrapperComponent {}

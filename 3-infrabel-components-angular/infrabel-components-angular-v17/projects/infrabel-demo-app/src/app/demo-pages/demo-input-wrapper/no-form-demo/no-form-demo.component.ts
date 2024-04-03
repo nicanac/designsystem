@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { Subject } from 'rxjs';
-import { FormElementWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
+import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'no-form-demo',
   standalone: true,
-  imports: [FormElementWrapperComponent, DividerModule, InputTextModule],
+  imports: [InputWrapperComponent, DividerModule, InputTextModule],
   templateUrl: './no-form-demo.component.html',
   styleUrl: './no-form-demo.component.scss',
 })

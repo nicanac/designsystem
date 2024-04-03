@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormElementWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
+import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'reactive-form-demo',
@@ -12,7 +12,7 @@ import { FormElementWrapperComponent } from '../../../../../../infrabel-componen
   imports: [
     ButtonModule,
     DividerModule,
-    FormElementWrapperComponent,
+    InputWrapperComponent,
     JsonPipe,
     ReactiveFormsModule,
     InputTextModule,

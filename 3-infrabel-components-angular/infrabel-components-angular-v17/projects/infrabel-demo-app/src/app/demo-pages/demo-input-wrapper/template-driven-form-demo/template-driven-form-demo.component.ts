@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
-import { FormElementWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
+import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
 
 export class TemplateFormModel {
   constructor(
@@ -20,7 +20,7 @@ export class TemplateFormModel {
     ButtonModule,
     DividerModule,
     FormsModule,
-    FormElementWrapperComponent,
+    InputWrapperComponent,
     JsonPipe,
     InputTextModule,
   ],
