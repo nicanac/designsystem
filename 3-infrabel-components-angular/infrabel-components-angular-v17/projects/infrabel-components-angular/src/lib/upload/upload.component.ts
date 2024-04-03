@@ -37,7 +37,6 @@ export class UploadComponent implements OnInit {
   @Input() method: 'post' | 'put' | undefined = 'post';
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
-  @Input() fileNamePatternRegex = '[a-zA-Z0-9_-]*\.[a-zA-Z0-9]*';
   @Input() disabled: boolean | undefined = false;
   @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
@@ -60,6 +59,7 @@ export class UploadComponent implements OnInit {
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
+  defaultPatternRegex = '[a-zA-Z0-9_-]*';
 
   constructor(
     private translate: TranslateService,
@@ -175,8 +175,7 @@ export class UploadComponent implements OnInit {
                 fileUploaded: file,
                 inputReadonly: true
               });
-              const control = this.formBuilder.control(file.name, [Validators.required, Validators.pattern(this.fileNamePatternRegex)]);
-              this.namesFormArray.push(control);
+              this.addFormControl(file.name);
               this.onUpload.emit({ originalEvent: event, files: [ file ] });
             } else {
               this.fileUpload.msgs.push({
@@ -187,7 +186,7 @@ export class UploadComponent implements OnInit {
               this.onError.emit({ files: [ file ] });
             }
             this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-            console.log(this.inProgressFiles.map(t => t.name).join(','));
+            // console.log(this.inProgressFiles.map(t => t.name).join(','));
             break;
           }
         }
@@ -212,7 +211,7 @@ export class UploadComponent implements OnInit {
           this.onError.emit({ files: [ file ], error: e });
         }
         this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-        console.log(this.inProgressFiles.map(t => t.name).join(','));
+        // console.log(this.inProgressFiles.map(t => t.name).join(','));
       }
     });
 
@@ -244,6 +243,18 @@ export class UploadComponent implements OnInit {
 
   getNameControl(index: number) {
     return this.namesFormArray.at(index) as FormControl;
+  }
+
+  hasNameInErrors(index: number) {
+    return this.getNameControl(index).errors && this.getNameControl(index).touched;
+  }
+
+  hasNameRequired(index: number) {
+    return this.getNameControl(index).hasError('required');
+  }
+
+  hasInvalidName(index: number) {
+    return this.getNameControl(index).hasError('pattern');
   }
 
   deleteUploadedFile(event: Event, index: number) {
@@ -286,5 +297,17 @@ export class UploadComponent implements OnInit {
     const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
     const totalBytesRemaining = totalBytes - bytesUploaded;
     file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
+  }
+
+  private addFormControl(name: string) {
+    let patternRegex = '';
+    const extension = name.split('.')?.[1];
+    if (!!extension) {
+      patternRegex = `${this.defaultPatternRegex}\.${extension}`;
+    } else {
+      patternRegex = this.defaultPatternRegex;
+    }
+    const control = this.formBuilder.control(name, [Validators.required, Validators.pattern(patternRegex)]);
+    this.namesFormArray.push(control);
   }
 }
