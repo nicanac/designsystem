@@ -185,15 +185,10 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'search-bar',
-    component: SearchBarComponent,
-    title: 'Search Bar',
-  },
-  {
     path: 'input-search',
-    component: EmptyPageComponent,
+    component: SearchBarComponent,
     title: 'Search',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'input-slider',
