@@ -3,28 +3,20 @@
   <label [attr.for]="labelFor"
     >{{ labelText }}
     @if (!required) {
-    <span class="wrapper-label-optional">(Optional)</span>
+    <span class="wrapper-label-optional"
+      >({{ 'infrabel.optional' | translate }})</span
+    >
     }
   </label>
   } @if (tooltipText) {
   <button
-    class="tooltip-icon"
     pButton
-    [pTooltip]="tooltipContent"
+    class="tooltip-icon"
+    [infTooltip]="tooltipText"
     tooltipPosition="right"
     label="?"
+    tooltipEvent="hover|focus"
   ></button>
-
-  <ng-template #tooltipContent>
-    <div class="flex align-items-center">
-      <img
-        src="https://primefaces.org/cdn/primeng/images/primeng.svg"
-        height="20"
-        class="mr-2"
-      />
-      <span> {{ tooltipText }} </span>
-    </div>
-  </ng-template>
   }
 
   <ng-content></ng-content>

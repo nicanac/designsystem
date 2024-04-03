@@ -69,5 +69,19 @@ describe('FormElementWrapperComponent', () => {
     expect(label.getAttribute('for')).toBe(inputId);
   });
 
+  it('when label text specified and not required, should add (optional) text to the label', async () => {
+    component.wrapper.required = false;
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await fixture.whenRenderingDone();
+
+    const label = fixture.nativeElement.querySelector(
+      'label',
+    ) as HTMLLabelElement;
+
+    expect(component.wrapper.required).toBe(false);
+    expect(label.innerText).toBe(`${labelText} (Optional)`);
+  });
+
   it('should...', async () => {});
 });

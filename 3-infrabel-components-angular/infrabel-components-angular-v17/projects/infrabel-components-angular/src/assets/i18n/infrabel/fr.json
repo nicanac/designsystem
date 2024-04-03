@@ -6,6 +6,7 @@
         "short": "h"
       }
     },
-    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}"
+    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+    "optional": "Optionnel"
   }
 }

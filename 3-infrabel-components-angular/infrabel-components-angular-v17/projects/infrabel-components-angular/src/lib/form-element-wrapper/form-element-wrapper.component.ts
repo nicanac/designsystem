@@ -1,24 +1,34 @@
+// FormElementWrapper => InputWrapper
+
 import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   AfterContentInit,
+  ChangeDetectionStrategy,
   Component,
   ContentChild,
   Inject,
   Input,
   Renderer2,
   TemplateRef,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Form, FormControl } from '@angular/forms';
+import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
 
 export class FormElementWrapperModule {}
 
 @Component({
   selector: 'inf-form-element-wrapper',
   standalone: true,
-  imports: [CommonModule, ButtonModule, TooltipModule],
+  imports: [
+    CommonModule,
+    ButtonModule,
+    TooltipModule,
+    TooltipDirective,
+    TranslateModule,
+  ],
   templateUrl: './form-element-wrapper.component.html',
   styleUrl: './form-element-wrapper.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
