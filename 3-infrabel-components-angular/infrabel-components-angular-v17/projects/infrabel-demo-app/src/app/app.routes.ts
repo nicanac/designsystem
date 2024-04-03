@@ -277,7 +277,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'table',
