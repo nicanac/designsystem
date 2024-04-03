@@ -137,12 +137,6 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'time-picker',
-    component: TimePickerPageComponent,
-    title: 'Time picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
@@ -171,6 +165,12 @@ export const formRoutes: Routes = [
     component: DatePickerComponent,
     title: 'Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'time-picker',
+    component: TimePickerPageComponent,
+    title: 'Time picker',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-switch',
