@@ -7,7 +7,7 @@ p-accordion {
     flex-direction: column;
     gap: var(--spacing-s);
     width: 100%;
-    
+
     & > * {
         display: block;
         width: 100%;
@@ -175,7 +175,6 @@ p-accordion {
 // //////////////////
 .p-accordion-tab:has(.p-accordion-header.p-disabled) {
     pointer-events: none;
-    // @include tile-disabled;
     border-color: var(--theme-border-divider);
 
     .p-chip {
@@ -199,7 +198,6 @@ p-accordion {
 // //////////////////
 
 .p-accordion--level2 {
-    // border: solid lime; 
     gap: 0;
 
     & > p-accordiontab {
