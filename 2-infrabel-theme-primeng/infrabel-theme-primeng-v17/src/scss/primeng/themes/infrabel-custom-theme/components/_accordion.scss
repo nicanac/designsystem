@@ -186,8 +186,9 @@ p-accordion {
 // //////////////////
 p-accordion {
   p-accordion {
-    gap: 0;
-
+    & > .p-accordion {
+      gap: 0;
+    }
     p-accordiontab {
       & > .p-accordion-tab {
         border-radius: 0;
@@ -282,8 +283,12 @@ p-accordion {
 p-accordion {
   p-accordion {
     p-accordion {
+      & > .p-accordion {
+        gap: var(--spacing-s);
+      }
       p-accordiontab {
         .p-accordion-tab {
+          @include tile-base;
           .p-accordion-header {
             .p-accordion-header-link {
               padding-top: var(--spacing-l);
@@ -292,6 +297,7 @@ p-accordion {
 
               .p-accordion-header-text {
                 @include text-default;
+                font-weight: 400;
               }
             }
 
@@ -299,6 +305,11 @@ p-accordion {
               &::after {
                 background-color: var(--theme-bg-page-lvl-100);
               }
+            }
+          }
+          & > .p-toggleable-content > .p-accordion-content {
+            @include media('max', 'phone') {
+              padding: var(--spacing-l) var(--spacing-xl);
             }
           }
 
@@ -309,6 +320,9 @@ p-accordion {
               background-color: var(--theme-accordion-hover);
             }
           }
+        }
+        &:last-child > .p-accordion-tab {
+          border-bottom: solid var(--theme-border-divider) 1px;
         }
       }
     }
