@@ -406,7 +406,7 @@ export const indicatorsRoutes: Routes = [
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'tag',

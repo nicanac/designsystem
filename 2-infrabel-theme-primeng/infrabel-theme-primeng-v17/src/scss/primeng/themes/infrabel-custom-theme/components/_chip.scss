@@ -25,4 +25,21 @@ p-chip {
         background-color: get-in-map($theme-colors, 'bg-page-lvl-100', 'light');
         color: get-in-map($theme-colors, 'primary', 'light');
     }
+
+    &--pending {
+        color: var(--theme-text-subdued);
+    }
+    &--success {
+        color: var(--theme-functional-success);
+    }
+    &--warning {
+        color: var(--theme-functional-warning);
+    }
+    &--error {
+        color: var(--theme-functional-error);
+    }
+
+    .p-chip-icon {
+        margin: 0;
+    }
 }
