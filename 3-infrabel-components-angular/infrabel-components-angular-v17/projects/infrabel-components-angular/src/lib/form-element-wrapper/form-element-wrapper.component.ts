@@ -7,6 +7,7 @@ import {
   Input,
   Renderer2,
   TemplateRef,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Form, FormControl } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -20,6 +21,7 @@ export class FormElementWrapperModule {}
   imports: [CommonModule, ButtonModule, TooltipModule],
   templateUrl: './form-element-wrapper.component.html',
   styleUrl: './form-element-wrapper.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
 export class FormElementWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
@@ -59,39 +61,33 @@ export class FormElementWrapperComponent implements AfterContentInit {
   }
   @Input() set isValid(val: boolean) {
     this._isValid = val;
-    if (!!this.ngForm || !!this.formControl) return;
+    if (this.ngForm || this.formControl || !this._labelFor) return;
+    const inputElement = this.doc.getElementById(this._labelFor);
+    if (!inputElement) return;
+    this.renderer.addClass(inputElement, val ? 'ng-valid' : 'ng-invalid');
+    this.renderer.removeClass(inputElement, val ? 'ng-invalid' : 'ng-valid');
+  }
 
+  showDescribedBy(): boolean {
+    const describedByContent = [
+      this.descriptionContent,
+      this.descriptionText,
+      this.errorText,
+      this.errorContent,
+      this.successText,
+      this.successContent,
+    ];
+    return describedByContent.some((content) => !!content);
+  }
+
+  ngAfterContentInit(): void {
     const inputElement = this.doc.querySelector(`#${this._labelFor}`);
+    if (!inputElement) return;
 
-    this.renderer.removeClass(
+    this.renderer.setAttribute(
       inputElement,
-      this._isValid ? 'ng-invalid' : 'ng-valid',
+      'aria-describedby',
+      this.ariaDescribedby,
     );
-    this.renderer.addClass(
-      inputElement,
-      this._isValid ? 'ng-valid' : 'ng-invalid',
-    );
-  }
-
-  showDescribedBy() {
-    return (
-      !!this.descriptionContent ||
-      !!this.descriptionText ||
-      !!this.errorText ||
-      !!this.errorContent ||
-      !!this.successText ||
-      !!this.successContent
-    );
-  }
-
-  async ngAfterContentInit(): Promise<void> {
-    const input = this.doc.querySelector(`#${this._labelFor}`);
-    if (input) {
-      this.renderer.setAttribute(
-        input,
-        'aria-describedby',
-        this.ariaDescribedby,
-      );
-    }
   }
 }
