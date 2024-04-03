@@ -1,5 +1,3 @@
-// FormElementWrapper => InputWrapper
-
 import { CommonModule, DOCUMENT } from '@angular/common';
 import {
   AfterContentInit,

@@ -2,10 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CommonModule } from '@angular/common';
 import { Component, Renderer2, ViewChild } from '@angular/core';
-import { FormElementWrapperComponent } from './input-wrapper.component';
+import { InputWrapperComponent } from './input-wrapper.component';
 
 @Component({
-  template: ` <inf-form-element-wrapper
+  template: ` <inf-input-wrapper
     #wrapper
     labelText="Label Text"
     labelFor="label-input"
@@ -16,14 +16,14 @@ import { FormElementWrapperComponent } from './input-wrapper.component';
       pInputText
       placeholder="Placeholder"
     />
-  </inf-form-element-wrapper>`,
+  </inf-input-wrapper>`,
   standalone: true,
-  imports: [FormElementWrapperComponent],
+  imports: [InputWrapperComponent],
 })
 class TestComponent {
-  @ViewChild('wrapper') wrapper: FormElementWrapperComponent;
+  @ViewChild('wrapper') wrapper: InputWrapperComponent;
 }
-describe('FormElementWrapperComponent', () => {
+describe('InputWrapperComponent', () => {
   let component: TestComponent;
   let fixture: ComponentFixture<TestComponent>;
   let input: HTMLInputElement;
@@ -32,7 +32,7 @@ describe('FormElementWrapperComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CommonModule, FormElementWrapperComponent, TestComponent],
+      imports: [CommonModule, InputWrapperComponent, TestComponent],
       providers: [Renderer2],
     }).compileComponents();
 
