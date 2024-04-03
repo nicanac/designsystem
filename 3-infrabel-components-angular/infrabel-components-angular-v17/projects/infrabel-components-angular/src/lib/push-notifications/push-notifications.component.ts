@@ -12,6 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
 import { InfBadgeDirective } from '../badge/badge.directive';
+import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 export interface Notification {
   id: string;
   isRead: boolean;
@@ -33,10 +34,8 @@ export interface Notification {
   templateUrl: './push-notifications.component.html',
   styleUrl: './push-notifications.component.scss',
 })
-export class PushNotificationsComponent extends OverlayPanel {
+export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
   @Output() onMarkAsRead: EventEmitter<Notification> = new EventEmitter();
-  @ViewChild('overlay')
-  overlay: OverlayPanel;
   unreadNumber = '0';
   private _notifications: Notification[];
   get notifications() {
@@ -47,17 +46,6 @@ export class PushNotificationsComponent extends OverlayPanel {
     this.unreadNumber = this._notifications
       ?.filter((n) => !n.isRead)
       .length.toString();
-  }
-  override show(event: any, target?: any) {
-    this.target = target || event.currentTarget || event.target;
-    this.overlay?.show(event, target);
-  }
-  override hide() {
-    this.overlay?.hide();
-  }
-  override toggle(event: any, target?: any) {
-    this.target = target || event.currentTarget || event.target;
-    this.overlay?.toggle(event, target);
   }
 
   markAsRead(notification: Notification) {

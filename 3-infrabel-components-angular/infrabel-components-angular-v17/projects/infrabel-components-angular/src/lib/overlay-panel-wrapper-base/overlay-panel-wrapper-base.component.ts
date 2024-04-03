@@ -1,0 +1,25 @@
+import { Component, ViewChild } from '@angular/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
+
+@Component({
+  selector: 'inf-overlay-panel-wrapper-base',
+  standalone: true,
+  imports: [],
+  template: '',
+  styles: '',
+})
+export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
+  @ViewChild('overlay')
+  overlay: OverlayPanel;
+  override show(event: any, target?: any) {
+    this.target = target || event.currentTarget || event.target;
+    this.overlay?.show(event, target);
+  }
+  override hide() {
+    this.overlay?.hide();
+  }
+  override toggle(event: any, target?: any) {
+    this.target = target || event.currentTarget || event.target;
+    this.overlay?.toggle(event, target);
+  }
+}

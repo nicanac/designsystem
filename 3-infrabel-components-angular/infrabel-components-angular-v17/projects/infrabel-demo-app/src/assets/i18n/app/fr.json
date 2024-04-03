@@ -7,6 +7,14 @@
     "formElements": "Éléments de formulaire",
     "catalog": "Catalogue",
     "itBackOffice": "IT BackOffice",
-    "preferences": "Preferences"
+    "preferences": "Préférences",
+    "notification1": "Notification 1",
+    "notificationText1": "Texte traduit contenant du <strong>html</strong>",
+    "notification2": "Notification 2",
+    "notificationText2": "Texte traduit contenant du <strong>html</strong>",
+    "faq1": "Question 1",
+    "faqText1": "Texte traduit contenant du <strong>html</strong>",
+    "faq2": "Question 2",
+    "faqText2": "Texte traduit contenant du <strong>html</strong>"
   }
 }

@@ -1,6 +1,9 @@
 {
   "infrabel": {
     "markAsRead": "Mark as read",
+    "faq": "FAQ",
+    "showFaq": "Need help?",
+    "nofaq": "There is no FAQ",
     "notifications": "Notifications",
     "noNotifications": "Je hebt geen meldingen",
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",

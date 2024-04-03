@@ -39,7 +39,6 @@ import { Nullable, VoidListener } from 'primeng/ts-helpers';
 export class SearchBarComponent {
   @Input() dataToFilter: string[];
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
-  @Output() onSubmit: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('ac') ac: AutoComplete;
 
   isSearchVisible = false;

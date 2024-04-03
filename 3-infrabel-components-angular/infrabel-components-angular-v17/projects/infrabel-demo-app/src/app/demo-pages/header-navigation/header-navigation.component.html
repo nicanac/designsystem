@@ -1,0 +1,49 @@
+<header class="header-navigation">
+  <inf-appname-logo title="DS.V3" />
+  <inf-catalog
+    [btnLabel]="'app.itBackOffice' | translate"
+    [btnSmallLabel]="'app.catalog' | translate"
+    [model]="catalogItems"
+  />
+  <inf-search-bar
+    [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
+    (onSelect)="search($event)"
+  />
+  <inf-shopping-basket-dropdown [items]="shoppingBasketItems">
+    <ng-container
+      *ngTemplateOutlet="
+        shoppingBasket;
+        context: { $implicit: shoppingBasketItems }
+      "
+    ></ng-container>
+  </inf-shopping-basket-dropdown>
+  <inf-shopping-basket-dropdown [items]="">
+    <ng-container
+      *ngTemplateOutlet="shoppingBasket; context: { $implicit: null }"
+    ></ng-container>
+  </inf-shopping-basket-dropdown>
+  <inf-push-notifications
+    [notifications]="notifications"
+    (onMarkAsRead)="markAsRead($event)"
+  />
+  <inf-push-notifications
+    [notifications]="[]"
+    (onMarkAsRead)="markAsRead($event)"
+  />
+  <inf-user-menu
+    [user]="user"
+    [model]="userMenuItems"
+  />
+  <inf-user-menu [user]="user" />
+  <inf-faq [faqItems]="faqItems" />
+  <inf-language-switch context="header" />
+  <inf-theme-switch />
+</header>
+<ng-template
+  #shoppingBasket
+  let-items
+>
+  @if(items && items?.length) { Some template can be added here } @else{
+  {{ 'infrabel.shoppingBasket.empty' | translate }}
+  }
+</ng-template>

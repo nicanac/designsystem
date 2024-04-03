@@ -41,9 +41,10 @@ import {
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  StatusComponent
+  StatusComponent,
+  IllustrativeIconsComponent,
+  HeaderNavigationComponent,
 } from './demo-pages';
-import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -249,9 +250,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'header-navigation',
-    component: EmptyPageComponent,
+    component: HeaderNavigationComponent,
     title: 'Header navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'footer-navigation',

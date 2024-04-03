@@ -1,39 +1,9 @@
-<!--theme switch  -->
 <header class="header-navigation">
   <inf-appname-logo title="DS.V3" />
-  <inf-catalog
-    [btnLabel]="'app.itBackOffice' | translate"
-    [btnSmallLabel]="'app.catalog' | translate"
-    [model]="catalogItems"
-  />
-  <inf-search-bar
-    [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
-    (onSelect)="search($event)"
-    (onSubmit)="search($event)"
-  />
-  <inf-shopping-basket-dropdown [items]="['test']">
-    <ng-container *ngTemplateOutlet="shoppingBasket"></ng-container>
-  </inf-shopping-basket-dropdown>
-  <inf-push-notifications
-    [notifications]="notifications"
-    (onMarkAsRead)="markAsRead($event)"
-  />
-  <inf-push-notifications
-    [notifications]="[]"
-    (onMarkAsRead)="markAsRead($event)"
-  />
-  <inf-user-menu
-    [user]="user"
-    [model]="userMenuItems"
-  />
-  <inf-user-menu [user]="user" />
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>
-<ng-template #shoppingBasket>
-  <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
-  {{ 'infrabel.shoppingBasket.empty' | translate }}
-</ng-template>
+
 <div class="container">
   <demo-menu></demo-menu>
   <div class="page-content">

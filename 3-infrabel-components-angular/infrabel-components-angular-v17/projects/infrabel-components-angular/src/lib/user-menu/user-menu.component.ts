@@ -35,7 +35,5 @@ export interface User {
   styleUrl: './user-menu.component.scss',
 })
 export class UserMenuComponent extends Menu {
-  @Input() translate: TranslateService;
   @Input() user: User;
-  private destroy$ = InfUtils.destroy();
 }

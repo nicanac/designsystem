@@ -7,6 +7,14 @@
     "formElements": "Form Elements",
     "catalog": "Catalog",
     "itBackOffice": "IT BackOffice",
-    "preferences": "Preferences"
+    "preferences": "Preferences",
+    "notification1": "Notification 1",
+    "notificationText1": "Some translated text with <strong>html tags</strong>",
+    "notification2": "Notification 2",
+    "notificationText2": "Some translated text with <strong>html tags</strong>",
+    "faq1": "Question 1",
+    "faqText1": "Some translated text with <strong>html tags</strong>",
+    "faq2": "Question 2",
+    "faqText2": "Some translated text with <strong>html tags</strong>"
   }
 }

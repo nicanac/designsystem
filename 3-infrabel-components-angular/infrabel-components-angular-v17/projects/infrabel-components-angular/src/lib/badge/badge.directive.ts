@@ -8,8 +8,12 @@ import { DomHandler } from 'primeng/dom';
 })
 export class InfBadgeDirective extends BadgeDirective implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
+    console.log(changes['value']);
+
     if (changes['value']) {
-      const val = parseInt(changes['value'].currentValue);
+      const val = isNaN(parseInt(changes['value'].currentValue))
+        ? 0
+        : parseInt(changes['value'].currentValue);
       if (val > 99) {
         this.value = '99+';
       }
@@ -19,10 +23,7 @@ export class InfBadgeDirective extends BadgeDirective implements OnChanges {
           // @ts-ignore
           this.id,
         ) as HTMLElement;
-        if (
-          parseInt(this.value) <= 0 ||
-          this.el.nativeElement.tagName === 'P-BADGE'
-        ) {
+        if (val <= 0 || this.el.nativeElement.tagName === 'P-BADGE') {
           DomHandler.addClass(badge, 'hidden');
           return;
         } else {
