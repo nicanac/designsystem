@@ -6,6 +6,25 @@
         "short": "u"
       }
     },
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}"
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
+      "invalidFileSizeMessageDetail": "maximum upload size is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Invalid file type, ",
+      "invalidFileTypeMessageDetail": "allowed file types: {0}.",
+      "invalidFileLimitMessageDetail": "limit is {0} at most.",
+      "invalidFileLimitMessageSummary": "Maximum number of files exceeded, ",
+      "invalidFileNamePattern": "file name (or extension) is invalid",
+      "invalidFileNameRequired": "file name is required",
+      "dragLabel": "Drag and drop one or more files to upload",
+      "dropLabel1": "Drop your files here",
+      "dropLabel2": "And your files will be added to the upload list",
+      "supportedFiles": "Supported files: ",
+      "uploading": "Uploading",
+      "uploaded": "Uploaded",
+      "files": "files",
+      "remaining": "remaining",
+      "stopped": "Stopped"
+    }
   }
 }

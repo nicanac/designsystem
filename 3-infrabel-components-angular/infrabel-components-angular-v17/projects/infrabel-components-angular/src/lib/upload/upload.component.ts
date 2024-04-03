@@ -10,7 +10,7 @@ import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
 import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface';
-
+import { InfUtils } from '../inf-utils';
 
 @Component({
   selector: 'inf-upload',
@@ -59,12 +59,17 @@ export class UploadComponent implements OnInit {
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
-  defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
+
+  private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
+
+  private destroy$ = InfUtils.destroy();
 
   constructor(
-    private translate: TranslateService,
+    private translateService: TranslateService,
     private httpClient: HttpClient,
-    private formBuilder: FormBuilder) {}
+    private formBuilder: FormBuilder) {
+    this.translateService.onLangChange.pipe(this.destroy$()).subscribe(() => this.ngOnInit());
+  }
 
   get inProgress(): boolean {
     return this.inProgressFiles?.length > 0;
@@ -84,6 +89,15 @@ export class UploadComponent implements OnInit {
 
   ngOnInit() {
     this.uploadForm = this.formBuilder.group({ namesArray: this.formBuilder.array([]) });
+    if (!!this.fileUpload) {
+      this.fileUpload.invalidFileLimitMessageDetail = this.translateService.instant('infrabel.upload.invalidFileLimitMessageDetail');
+      this.fileUpload.invalidFileLimitMessageDetail = this.translateService.instant('infrabel.upload.invalidFileLimitMessageDetail');
+      this.fileUpload.invalidFileLimitMessageSummary = this.translateService.instant('infrabel.upload.invalidFileLimitMessageSummary');
+      this.fileUpload.invalidFileSizeMessageDetail = this.translateService.instant('infrabel.upload.invalidFileSizeMessageDetail');
+      this.fileUpload.invalidFileSizeMessageSummary = this.translateService.instant('infrabel.upload.invalidFileSizeMessageSummary');
+      this.fileUpload.invalidFileTypeMessageDetail = this.translateService.instant('infrabel.upload.invalidFileTypeMessageDetail');
+      this.fileUpload.invalidFileTypeMessageSummary = this.translateService.instant('infrabel.upload.invalidFileTypeMessageSummary');
+    }
   }
 
   choose() {
