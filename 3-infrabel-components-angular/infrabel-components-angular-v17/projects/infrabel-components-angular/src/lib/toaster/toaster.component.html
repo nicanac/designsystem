@@ -1,19 +1,27 @@
-<p-toast #myToast>
+<p-toast>
     <ng-template let-message pTemplate="headless" *ngIf="{
         times: elementTimes$ | async
     } as data">
         <div (mouseenter)="delayToasts(message.id)" (mouseleave)="resumeToasts(message.id)" [id]="message.id">
-            <section class="toast-container">
-                <div class="toast-titlebar">
+            <section [class]="'--toaster-'+message.severity">
+                <div [style.--circumference]="2*3.14*22" [style.--percentage]="2*3.14*22*data.times.get(message.id)/durationMS">
                     {{message.summary}}
+                    <svg class="progress-ring" width="60" height="60">
+                        <circle class="circle-bkg"  stroke-width="4" fill="transparent" r="22"
+                            cx="30" cy="30" />
+                        <circle class="circle"  stroke-width="4" fill="transparent" r="22"
+                            cx="30" cy="30" />
+                    </svg>
                     <p-button icon="fa fa-close" (click)="closeToast(message)" [text]="true"></p-button>
-                   
-                </div>
-                <div class="toast-content">
-                    <p class="toast-text">{{ message.detail }}</p>
-                    <a class="toast-link" *ngIf="message.data!== undefined" href=message.data>{{message.data}}</a>
                 </div>
             </section>
+            <section>
+                <div>
+                    <p>{{ message.detail }}</p>
+                    <a *ngIf="message.data!== undefined" href=message.data>{{message.data}}</a>
+                </div>
+            </section>
+
         </div>
     </ng-template>
 </p-toast>

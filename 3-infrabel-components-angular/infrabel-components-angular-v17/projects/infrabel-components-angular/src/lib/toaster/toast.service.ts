@@ -27,7 +27,7 @@ export class ToastService implements OnDestroy {
   private _toastContainer = new Map<number, number>();
 
   private _subscriptions = new Subscription();
-  private readonly _timeUpdateStepMs = 200;
+  private readonly _timeUpdateStepMs = 50;
 
   constructor(private readonly _messageService: MessageService) {}
 
@@ -81,7 +81,7 @@ export class ToastService implements OnDestroy {
   }
 
   private _startIncrement() {
-    console.log('starting increment');
+  
     this._subscriptions.add(
       interval(this._timeUpdateStepMs)
         .pipe(

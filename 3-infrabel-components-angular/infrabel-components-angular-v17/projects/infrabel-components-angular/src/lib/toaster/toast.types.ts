@@ -1,7 +1,7 @@
 export enum ToastType {
-    Info,
-    Error,
-    Warning,
-    Success,
+    Info = "Info",
+    Error = "Error",
+    Warning = "Warning",
+    Success = "Success"
   }
   

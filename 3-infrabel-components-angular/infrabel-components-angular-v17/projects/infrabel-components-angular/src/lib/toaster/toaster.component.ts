@@ -10,22 +10,24 @@ import { ButtonModule } from 'primeng/button';
 import { Toast, ToastModule } from 'primeng/toast';
 import { ToastService, durationMS } from './toast.service';
 import { ToastType } from './toast.types';
-
+import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
+import { ProgressBarModule } from 'primeng/progressbar';
 
 @Component({
   selector: 'inf-toaster',
   standalone: true,
-  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, CommonModule],
+  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, CommonModule, ProgressBarComponent, ProgressBarModule],
   providers: [MessageService, ToastService],
   templateUrl: './toaster.component.html',
   styleUrl: './toaster.component.scss',
 })
 export class ToasterComponent {
-  @ViewChild('myToast') myToast!: Toast;
+  @ViewChild(Toast) toastTemplate!: Toast;
 
+  
   public readonly durationMS = durationMS;
   public elementTimes$ = this._toastService.elements$;
-
+  
   constructor(
     private readonly _messageService: MessageService,
     private readonly _elementRef: ElementRef,
@@ -50,7 +52,7 @@ export class ToasterComponent {
     this._toastService.registerToast(type,title,text,link);
   }
   public delayToasts(messageid: number): void {
-    const messages: Message[] | null | undefined = this.myToast.messages;
+    const messages: Message[] | null | undefined = this.toastTemplate.messages;
     if (messages !== null && messages !== undefined) {
       this._toastService.pauseToasts(messages);
       this._elementRef.nativeElement
@@ -70,7 +72,7 @@ export class ToasterComponent {
     }
   }
   public resumeToasts(messageid: number): void {
-    const msg: Message[] | null | undefined = this.myToast.messages;
+    const msg: Message[] | null | undefined = this.toastTemplate.messages;
     if (msg !== null && msg !== undefined) {
       this._toastService.resumeToasts(msg);
     }
