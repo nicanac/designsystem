@@ -10,6 +10,7 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
+  CounterComponent,
   DatePickerComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
@@ -42,6 +43,7 @@ import {
   SliderComponent,
   StatusComponent,
 } from './demo-pages';
+import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -71,9 +73,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'illustrative-icons',
-    component: EmptyPageComponent,
+    component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -179,9 +181,9 @@ export const formRoutes: Routes = [
   },
   {
     path: 'input-counter',
-    component: EmptyPageComponent,
+    component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'search-bar',
@@ -213,9 +215,9 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'listbox',
+    path: 'list-select',
     component: ListboxComponent,
-    title: 'List(box)',
+    title: 'List select',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
@@ -273,9 +275,9 @@ export const navigationRoutes: Routes = [
 
 export const listTablesRoutes: Routes = [
   {
-    path: 'list',
+    path: 'listbox',
     component: ListComponent,
-    title: 'List',
+    title: 'Listbox',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {

@@ -1,0 +1,16 @@
+// Paginator Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'listbox-hover-border': (
+        'light': var(--color-grey-500),
+        'dark': var(--color-grey-600),
+    ),
+    'listbox-active-border': (
+        'light': var(--color-blue-dark),
+        'dark': var(--color-cyan),
+    )
+  ),
+  $theme-colors
+);
+
