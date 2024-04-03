@@ -37,11 +37,11 @@ export class InputWrapperComponent implements AfterContentInit {
   @Input() descriptionText?: string;
   @Input() successText?: string;
   @Input() errorText?: string;
+  @Input() pristine?: boolean = true;
   @Input() ngForm?: Form;
   @Input() formControl?: FormControl;
 
-  @ContentChild('descriptionContent')
-  descriptionContent?: TemplateRef<any>;
+  @ContentChild('descriptionContent') descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
 

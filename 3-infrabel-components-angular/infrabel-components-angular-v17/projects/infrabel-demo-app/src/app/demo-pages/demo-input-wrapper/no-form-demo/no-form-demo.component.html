@@ -121,6 +121,7 @@
   errorText="Text must contains 2 letters minimum."
   successText="The field has a valid value."
   [isValid]="isValid"
+  [pristine]="isInputPristine"
 >
   <input
     id="required-label-input"
@@ -138,6 +139,7 @@
   labelText="Label"
   labelFor="required-label-input-errorcontent"
   [isValid]="isValidContent"
+  [pristine]="isInputContentPristine"
 >
   <input
     id="required-label-input-errorcontent"
