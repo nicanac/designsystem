@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEvent, HttpEventType, HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
@@ -20,7 +20,7 @@ import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface'
     HttpClientModule,
     InputTextModule,
     FileUploadModule,
-    FormsModule,
+    ReactiveFormsModule,
     ProgressBarModule,
     AvatarModule,
     TranslateModule,
@@ -29,7 +29,7 @@ import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface'
   templateUrl: './upload.component.html',
   styleUrl: './upload.component.scss'
 })
-export class UploadComponent {
+export class UploadComponent implements OnInit {
   @ViewChild('fileupload') fileUpload: FileUpload;
 
   @Input() name: string | undefined;
@@ -37,6 +37,7 @@ export class UploadComponent {
   @Input() method: 'post' | 'put' | undefined = 'post';
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
+  @Input() fileNamePatternRegex = '[a-zA-Z0-9_-]*\.[a-zA-Z0-9]*';
   @Input() disabled: boolean | undefined = false;
   @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
@@ -58,10 +59,12 @@ export class UploadComponent {
   total = 0;
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
+  uploadForm: FormGroup;
 
   constructor(
     private translate: TranslateService,
-    private httpClient: HttpClient) {}
+    private httpClient: HttpClient,
+    private formBuilder: FormBuilder) {}
 
   get inProgress(): boolean {
     return this.inProgressFiles?.length > 0;
@@ -73,6 +76,14 @@ export class UploadComponent {
 
   get messages(): Message[] {
     return this.fileUpload?.msgs ?? [];
+  }
+
+  get namesFormArray() {
+    return this.uploadForm.get('namesArray') as FormArray;
+  }
+
+  ngOnInit() {
+    this.uploadForm = this.formBuilder.group({ namesArray: this.formBuilder.array([]) });
   }
 
   choose() {
@@ -164,6 +175,8 @@ export class UploadComponent {
                 fileUploaded: file,
                 inputReadonly: true
               });
+              const control = this.formBuilder.control(file.name, [Validators.required, Validators.pattern(this.fileNamePatternRegex)]);
+              this.namesFormArray.push(control);
               this.onUpload.emit({ originalEvent: event, files: [ file ] });
             } else {
               this.fileUpload.msgs.push({
@@ -174,6 +187,7 @@ export class UploadComponent {
               this.onError.emit({ files: [ file ] });
             }
             this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
+            console.log(this.inProgressFiles.map(t => t.name).join(','));
             break;
           }
         }
@@ -198,6 +212,7 @@ export class UploadComponent {
           this.onError.emit({ files: [ file ], error: e });
         }
         this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
+        console.log(this.inProgressFiles.map(t => t.name).join(','));
       }
     });
 
@@ -227,14 +242,15 @@ export class UploadComponent {
     return m.trim();
   }
 
-  remove(index: number) {
-    this.uploadedFiles.splice(index, 1);
+  getNameControl(index: number) {
+    return this.namesFormArray.at(index) as FormControl;
   }
 
   deleteUploadedFile(event: Event, index: number) {
     console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
     this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
     this.uploadedFiles.splice(index, 1);
+    this.namesFormArray.removeAt(index);
   }
 
   editUploadedFile(index: number) {
@@ -243,13 +259,19 @@ export class UploadComponent {
   }
 
   checkUploadedFile(event: Event, index: number) {
-    this.onRename.emit({
-      newFileName: this.uploadedFiles[index].name,
-      originalEvent: event,
-      file: this.uploadedFiles[index].fileUploaded
-    });
-    this.uploadedFiles[index].inputReadonly = true;
-    console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
+    const control = this.getNameControl(index);
+    if (control.invalid) {
+      control.markAsTouched();
+    } else {
+      this.uploadedFiles[index].name = control.value;
+      this.onRename.emit({
+        newFileName: this.uploadedFiles[index].name,
+        originalEvent: event,
+        file: this.uploadedFiles[index].fileUploaded
+      });
+      this.uploadedFiles[index].inputReadonly = true;
+      console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
+    }
   }
 
   formatSize(bytes: number) {
