@@ -203,12 +203,6 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
-    path: 'input-files',
-    component: EmptyPageComponent,
-    title: 'Upload',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
-  {
     path: 'range-date-picker',
     component: RangeDatePickerComponent,
     title: 'Range Date Picker',

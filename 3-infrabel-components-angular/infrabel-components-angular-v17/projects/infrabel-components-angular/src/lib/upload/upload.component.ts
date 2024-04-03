@@ -59,7 +59,7 @@ export class UploadComponent implements OnInit {
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
-  defaultPatternRegex = '[a-zA-Z0-9_-]*';
+  defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
 
   constructor(
     private translate: TranslateService,
@@ -258,7 +258,7 @@ export class UploadComponent implements OnInit {
   }
 
   deleteUploadedFile(event: Event, index: number) {
-    console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
+    // console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
     this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
     this.uploadedFiles.splice(index, 1);
     this.namesFormArray.removeAt(index);
@@ -266,7 +266,7 @@ export class UploadComponent implements OnInit {
 
   editUploadedFile(index: number) {
     this.uploadedFiles[index].inputReadonly = false;
-    console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
+    // console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
   }
 
   checkUploadedFile(event: Event, index: number) {
@@ -281,7 +281,7 @@ export class UploadComponent implements OnInit {
         file: this.uploadedFiles[index].fileUploaded
       });
       this.uploadedFiles[index].inputReadonly = true;
-      console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
+      // console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
     }
   }
 
@@ -303,7 +303,7 @@ export class UploadComponent implements OnInit {
     let patternRegex = '';
     const extension = name.split('.')?.[1];
     if (!!extension) {
-      patternRegex = `${this.defaultPatternRegex}\.${extension}`;
+      patternRegex = `${this.defaultPatternRegex}\\.${extension}`;
     } else {
       patternRegex = this.defaultPatternRegex;
     }

@@ -97,7 +97,8 @@
     <form [formGroup]="uploadForm">
       <div formArrayName="namesArray">
       @for(file of uploadedFiles; track file; let i = $index) {
-        <li class="uploaded-success-row listbox-item">
+        <li class="uploaded-success-row listbox-item"
+          [ngClass]="{'ng-invalid': hasNameInErrors(i)}">
           <p-avatar icon="fa fa-check" size="xlarge" shape="circle"></p-avatar>
           <span class="listbox-item-content">
             <input
