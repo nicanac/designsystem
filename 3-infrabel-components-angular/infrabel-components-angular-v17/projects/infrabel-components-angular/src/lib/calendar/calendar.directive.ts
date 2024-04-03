@@ -39,7 +39,7 @@ export class CalendarDirective implements AfterViewInit {
 
   private createSpanUnit() {
     const span = this.renderer.createElement('span');
-    this.renderer.addClass(span, 'time-picker-unit');
+    this.renderer.addClass(span, 'p-timepicker-unit');
     return span;
   }
   private insertUnits() {
