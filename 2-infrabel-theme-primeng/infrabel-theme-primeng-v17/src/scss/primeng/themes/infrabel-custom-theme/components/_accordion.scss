@@ -115,7 +115,7 @@ p-accordion {
   margin-bottom: calc(#{var(--spacing-l)} * -1);
   padding-top: var(--spacing-l);
   padding-bottom: var(--spacing-l);
-  padding-left: var(--spacing-xxl);
+  padding-left: var(--spacing-xl);
   width: calc(100% + (#{var(--spacing-xl)} * 2));
   background-color: var(--theme-accordion-hover);
   border-bottom-left-radius: var(--radius-l);
@@ -164,6 +164,7 @@ p-accordion {
 
 // Disabled Accordion
 // //////////////////
+
 .p-accordion-tab:has(.p-accordion-header.p-disabled) {
   pointer-events: none;
   border-color: var(--theme-border-divider);
@@ -184,6 +185,7 @@ p-accordion {
 
 // Accordion 2nd level
 // //////////////////
+
 p-accordion {
   p-accordion {
     & > .p-accordion {
@@ -232,54 +234,11 @@ p-accordion {
     }
   }
 }
-.p-accordion--level2 {
-  gap: 0;
 
-  & > p-accordiontab {
-    & > .p-accordion-tab {
-      border-radius: 0;
-      border-top: 0;
-      border-left: 0;
-      border-right: 0;
-      margin-bottom: 0;
-
-      & > .p-accordion-header {
-        .p-accordion-header-link {
-          padding-left: var(--spacing-m);
-          padding-top: var(--spacing-l);
-          padding-bottom: var(--spacing-l);
-          border-radius: 0;
-          min-height: 5.6rem;
-
-          .p-accordion-header-text {
-            @include text-default;
-            font-weight: 600;
-          }
-        }
-
-        &.p-highlight .p-accordion-header-link {
-          &::after {
-            background-color: var(--theme-bg-page);
-          }
-        }
-      }
-
-      & > .p-toggleable-content > .p-accordion-content {
-        @include media('max', 'phone') {
-          padding-left: 0;
-          padding-right: 0;
-        }
-      }
-    }
-
-    &:last-child > .p-accordion-tab {
-      border-bottom: 0;
-    }
-  }
-}
 
 // Accordion 3nd level
 // //////////////////
+
 p-accordion {
   p-accordion {
     p-accordion {
@@ -294,7 +253,10 @@ p-accordion {
               padding-top: var(--spacing-l);
               padding-bottom: var(--spacing-l);
               min-height: 5.6rem;
-
+              border-radius: var(--radius-l);
+              color: currentColor;
+              transition: border-radius 0.4s ease;
+   
               .p-accordion-header-text {
                 @include text-default;
                 font-weight: 400;
@@ -302,12 +264,18 @@ p-accordion {
             }
 
             &.p-highlight .p-accordion-header-link {
+              border-bottom-left-radius: 0;
+              border-bottom-right-radius: 0;
+              
               &::after {
                 background-color: var(--theme-bg-page-lvl-100);
               }
             }
           }
           & > .p-toggleable-content > .p-accordion-content {
+            padding-left: var(--spacing-xl);
+            padding-right: var(--spacing-xl);
+
             @include media('max', 'phone') {
               padding: var(--spacing-l) var(--spacing-xl);
             }
@@ -323,37 +291,6 @@ p-accordion {
         }
         &:last-child > .p-accordion-tab {
           border-bottom: solid var(--theme-border-divider) 1px;
-        }
-      }
-    }
-  }
-}
-.p-accordion--level3 {
-  & > p-accordiontab {
-    .p-accordion-tab {
-      .p-accordion-header {
-        .p-accordion-header-link {
-          padding-top: var(--spacing-l);
-          padding-bottom: var(--spacing-l);
-          min-height: 5.6rem;
-
-          .p-accordion-header-text {
-            @include text-default;
-          }
-        }
-
-        &.p-highlight .p-accordion-header-link {
-          &::after {
-            background-color: var(--theme-bg-page-lvl-100);
-          }
-        }
-      }
-
-      &.p-accordion-tab-active {
-        border-color: var(--theme-border-divider);
-
-        & > .p-accordion-header > .p-accordion-header-link {
-          background-color: var(--theme-accordion-hover);
         }
       }
     }
