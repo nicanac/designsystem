@@ -7,8 +7,6 @@ p-accordion {
     flex-direction: column;
     gap: var(--spacing-s);
     width: 100%;
-    container-type: inline-size;
-    container-name: accordion;
     
     & > * {
         display: block;
@@ -60,7 +58,7 @@ p-accordion {
     color: currentColor;
     transition: border-radius .4s ease;
 
-    @container accordion (max-width: 480px) {
+    @include media('max', 'phone') {
         padding-left: var(--main-grid-margin);        
         padding-right: var(--main-grid-margin);        
     }
@@ -94,7 +92,7 @@ p-accordion {
     background-color: transparent;
     // padding-top: 0;
 
-    @container accordion (max-width: 480px) {
+    @include media('max', 'phone') {
         padding-left: var(--main-grid-margin);        
         padding-right: var(--main-grid-margin);        
     }
@@ -234,7 +232,7 @@ p-accordion {
             }
 
             & > .p-toggleable-content > .p-accordion-content {
-                @container accordion (max-width: 480px) {
+                @include media('max', 'phone') {
                     padding-left: 0;        
                     padding-right: 0;        
                 }
