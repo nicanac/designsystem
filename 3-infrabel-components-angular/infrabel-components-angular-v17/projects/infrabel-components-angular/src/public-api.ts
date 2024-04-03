@@ -7,6 +7,7 @@ export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
+export * from './lib/icon/icon.component';
 export * from './lib/form-element-wrapper/form-element-wrapper.component';
 export * from './lib/inf-utils';
 export * from './lib/label-text/label-text.directive';
