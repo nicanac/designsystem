@@ -2,7 +2,7 @@
   @if (labelText) {
   <label [attr.for]="labelFor"
     >{{ labelText }}
-    @if (!required) {
+    @if (optional()) {
     <span class="wrapper-label-optional"
       >({{ 'infrabel.optional' | translate }})</span
     >

@@ -8,6 +8,7 @@ import {
   Input,
   Renderer2,
   TemplateRef,
+  input,
 } from '@angular/core';
 import { Form, FormControl } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -31,7 +32,6 @@ import { TooltipDirective } from '../tooltip/tooltip.directive';
 })
 export class InputWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
-  @Input() required = true;
   @Input() tooltipText?: string;
   @Input() descriptionRight?: boolean;
   @Input() descriptionText?: string;
@@ -44,6 +44,8 @@ export class InputWrapperComponent implements AfterContentInit {
   descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
+
+  optional = input<boolean>(false);
 
   ariaDescribedby?: string;
   private _labelFor: string;
