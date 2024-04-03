@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { Menu, MenuModule } from 'primeng/menu';
 import { PositionDirective } from '../position/position.directive';
@@ -10,6 +10,7 @@ import { PositionDirective } from '../position/position.directive';
   imports: [CommonModule, ButtonModule, MenuModule, PositionDirective],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CatalogComponent extends Menu {
   @Input({ required: true }) btnLabel: string;

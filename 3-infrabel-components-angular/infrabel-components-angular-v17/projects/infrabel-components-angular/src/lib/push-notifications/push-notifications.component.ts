@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -33,6 +34,7 @@ export interface Notification {
   ],
   templateUrl: './push-notifications.component.html',
   styleUrl: './push-notifications.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
   @Output() onMarkAsRead: EventEmitter<Notification> = new EventEmitter();

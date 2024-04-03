@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
@@ -20,6 +20,7 @@ import { PositionDirective } from '../position/position.directive';
   ],
   templateUrl: './shopping-basket-overlay.component.html',
   styleUrl: './shopping-basket-overlay.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingBasketOverlayComponent extends OverlayPanelWrapperBaseComponent {
   @Input({ required: true }) items: any[];

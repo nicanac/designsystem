@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PushNotificationsComponent } from './push-notifications.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('PushNotificationsComponent', () => {
   let component: PushNotificationsComponent;
@@ -8,10 +9,10 @@ describe('PushNotificationsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PushNotificationsComponent]
-    })
-    .compileComponents();
-    
+      imports: [PushNotificationsComponent, TranslateModule.forRoot()],
+      providers: [TranslateService],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(PushNotificationsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

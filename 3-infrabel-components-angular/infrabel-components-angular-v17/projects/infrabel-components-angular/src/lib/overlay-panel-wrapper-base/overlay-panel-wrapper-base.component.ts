@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
@@ -7,6 +7,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   imports: [],
   template: '',
   styles: '',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
   @ViewChild('overlay')

@@ -45,10 +45,10 @@
   }
   <ng-template #userTemplate>
     <p-avatar
-      [icon]="!user.picture ? 'fa fa-user' : null"
-      [image]="user.picture"
+      [icon]="!user?.picture ? 'fa fa-user' : null"
+      [image]="user?.picture"
       shape="circle"
     ></p-avatar>
-    {{ user.fullname }}
+    {{ user?.fullname }}
   </ng-template>
 </div>

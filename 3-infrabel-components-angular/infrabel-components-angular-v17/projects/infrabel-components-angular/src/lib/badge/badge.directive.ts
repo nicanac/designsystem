@@ -8,8 +8,6 @@ import { DomHandler } from 'primeng/dom';
 })
 export class InfBadgeDirective extends BadgeDirective implements OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
-    console.log(changes['value']);
-
     if (changes['value']) {
       const val = isNaN(parseInt(changes['value'].currentValue))
         ? 0

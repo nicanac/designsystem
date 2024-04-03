@@ -1,25 +1,24 @@
+import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ElementRef,
   EventEmitter,
   Inject,
   Input,
-  NgZone,
   Output,
   PLATFORM_ID,
   Renderer2,
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
-import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { TranslateModule } from '@ngx-translate/core';
+import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { PrimeNGConfig, OverlayService } from 'primeng/api';
 import { DomHandler } from 'primeng/dom';
-import { Nullable, VoidListener } from 'primeng/ts-helpers';
+import { VoidListener } from 'primeng/ts-helpers';
+import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 
 @Component({
   selector: 'inf-search-bar',
@@ -34,8 +33,8 @@ import { Nullable, VoidListener } from 'primeng/ts-helpers';
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-// @ts-ignore
 export class SearchBarComponent {
   @Input() dataToFilter: string[];
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();

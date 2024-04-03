@@ -8,12 +8,12 @@ describe('UserMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [UserMenuComponent]
-    })
-    .compileComponents();
-    
+      imports: [UserMenuComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(UserMenuComponent);
     component = fixture.componentInstance;
+    component.user = { fullname: 'John Doe' };
     fixture.detectChanges();
   });
 

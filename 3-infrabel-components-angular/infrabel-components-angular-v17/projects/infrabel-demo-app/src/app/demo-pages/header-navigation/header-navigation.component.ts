@@ -1,6 +1,9 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
-import { Component } from '@angular/core';
+import { ButtonModule } from 'primeng/button';
+import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   AppnameLogoComponent,
   CatalogComponent,
@@ -16,7 +19,6 @@ import {
   User,
   UserMenuComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'demo-header-navigation',
@@ -25,8 +27,10 @@ import { CommonModule } from '@angular/common';
   styleUrl: './header-navigation.component.scss',
   imports: [
     AppnameLogoComponent,
+    ButtonModule,
     CatalogComponent,
-    CommonModule,
+    DemoPageTitleComponent,
+    NgTemplateOutlet,
     FaqComponent,
     LanguageSwitchComponent,
     SearchBarComponent,
@@ -36,6 +40,7 @@ import { CommonModule } from '@angular/common';
     TranslateModule,
     UserMenuComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
   catalogItems: MenuItem[] = [
@@ -47,46 +52,37 @@ export class HeaderNavigationComponent {
 
   user: User = {
     fullname: 'John Doe',
-    picture: '../../../assets/images/avatar-picture.png',
   };
-  faqItems: FaqItem[];
-  userMenuItems: MenuItem[];
-  shoppingBasketItems = ['test'];
-
-  notifications: Notification[];
+  faqItems: FaqItem[] = [];
+  userMenuItems: MenuItem[] = [];
+  shoppingBasketItems: any[] = [];
+  notifications: Notification[] = [];
+  searchResult: string;
   private destroy$ = InfUtils.destroy();
 
-  constructor(private translate: TranslateService) {
+  constructor(private translate: TranslateService) {}
+
+  addNotification(isRead?: boolean) {
     this.notifications = [
+      ...this.notifications,
       {
-        id: '1',
-        isRead: true,
-        title: 'app.notification1',
-        text: 'app.notificationText1',
-      },
-      {
-        id: '2',
-        isRead: false,
-        title: 'app.notification2',
-        text: 'app.notificationText2',
+        id: Math.random().toString(36).substring(2),
+        isRead,
+        title: 'app.notification',
+        text: 'app.notificationText',
       },
     ];
-    this.faqItems = [
-      {
-        title: 'app.faq1',
-        text: 'app.faqText1',
-      },
-      {
-        title: 'app.faq2',
-        text: 'app.faqText2',
-      },
-    ];
-    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
-      this.setTranslations();
-    });
   }
-  setTranslations() {
+
+  toggleUserPicture() {
+    this.user.picture = !this.user.picture
+      ? '../../../assets/images/avatar-picture.png'
+      : undefined;
+  }
+
+  addUserMenu() {
     this.userMenuItems = [
+      ...this.userMenuItems,
       {
         label: this.translate.instant('app.preferences'),
         url: 'https://google.com',
@@ -94,13 +90,35 @@ export class HeaderNavigationComponent {
       },
     ];
   }
-
-  search(e: any) {
-    console.log(e);
+  addFaqItem() {
+    this.faqItems = [
+      ...this.faqItems,
+      {
+        title: 'app.faq',
+        text: 'app.faqText',
+      },
+    ];
   }
 
-  markAsRead(e: any) {
-    console.log(e);
+  addShopingBasketItem() {
+    this.shoppingBasketItems = [...this.shoppingBasketItems, 'test'];
+  }
+  reset() {
+    this.user.picture = undefined;
+    this.faqItems = [];
+    this.userMenuItems = [];
+    this.shoppingBasketItems = [];
+    this.notifications = [];
+  }
+
+  search(searchResult: any) {
+    this.searchResult = searchResult.value;
+  }
+
+  markAsRead(notification: Notification) {
+    this.notifications = this.notifications.map((n) =>
+      n.id === notification.id ? { ...n, isRead: true } : n,
+    );
   }
 }
 

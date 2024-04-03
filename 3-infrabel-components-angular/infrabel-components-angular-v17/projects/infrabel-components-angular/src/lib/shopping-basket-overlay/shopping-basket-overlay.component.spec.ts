@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ShoppingBasketOverlayComponent } from './shopping-basket-overlay.component';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ShoppingBasketOverlayComponent', () => {
   let component: ShoppingBasketOverlayComponent;
@@ -8,7 +9,8 @@ describe('ShoppingBasketOverlayComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ShoppingBasketOverlayComponent],
+      imports: [ShoppingBasketOverlayComponent, TranslateModule.forRoot()],
+      providers: [TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ShoppingBasketOverlayComponent);

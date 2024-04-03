@@ -17,24 +17,14 @@
       "
     ></ng-container>
   </inf-shopping-basket-dropdown>
-  <inf-shopping-basket-dropdown [items]="">
-    <ng-container
-      *ngTemplateOutlet="shoppingBasket; context: { $implicit: null }"
-    ></ng-container>
-  </inf-shopping-basket-dropdown>
   <inf-push-notifications
     [notifications]="notifications"
-    (onMarkAsRead)="markAsRead($event)"
-  />
-  <inf-push-notifications
-    [notifications]="[]"
     (onMarkAsRead)="markAsRead($event)"
   />
   <inf-user-menu
     [user]="user"
     [model]="userMenuItems"
   />
-  <inf-user-menu [user]="user" />
   <inf-faq [faqItems]="faqItems" />
   <inf-language-switch context="header" />
   <inf-theme-switch />
@@ -47,3 +37,39 @@
   {{ 'infrabel.shoppingBasket.empty' | translate }}
   }
 </ng-template>
+<section class="section">
+  <demo-page-title></demo-page-title>
+  <h3 class="section-title --subtitle">
+    Test the navigation states by using the buttons below
+  </h3>
+  <div class="section-box">
+    <p>Search result (onclick or onselect):</p>
+    {{ searchResult }}
+  </div>
+  <div class="section-box">
+    <p-button
+      class="mb-2"
+      (click)="addNotification(true)"
+      >Add a notification</p-button
+    >
+    <p-button (click)="addNotification()">Add an unread notification</p-button>
+  </div>
+  <div class="section-box">
+    <p-button (click)="addShopingBasketItem()"
+      >Add a shopping basket item</p-button
+    >
+  </div>
+  <div class="section-box">
+    <p-button (click)="addFaqItem()">Add a FAQ item</p-button>
+  </div>
+  <div class="section-box">
+    <p-button (click)="toggleUserPicture()">Toggle user picture</p-button>
+  </div>
+  <div class="section-box">
+    <p-button (click)="addUserMenu()">Add user menu</p-button>
+  </div>
+  <div class="section-box">
+    <p-button (click)="reset()">Reset</p-button>
+  </div>
+</section>
+

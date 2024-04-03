@@ -8,13 +8,9 @@
     "catalog": "Catalog",
     "itBackOffice": "IT BackOffice",
     "preferences": "Preferences",
-    "notification1": "Notificatie 1",
-    "notificationText1": "Vertaalde tekst met <strong>html-tags</strong>",
-    "notification2": "Notificatie 2",
-    "notificationText2": "Vertaalde tekst met <strong>html-tags</strong>",
-    "faq1": "Vraag 1",
-    "faqText1": "Vertaalde tekst met <strong>html-tags</strong>",
-    "faq2": "Vraag 2",
-    "faqText2": "Vertaalde tekst met <strong>html-tags</strong>"
+    "notification": "Notificatie ",
+    "notificationText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "faq": "Vraag ",
+    "faqText": "Vertaalde tekst met <strong>html-tags</strong>"
   }
 }

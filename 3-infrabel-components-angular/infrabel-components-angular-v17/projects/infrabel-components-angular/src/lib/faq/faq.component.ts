@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
@@ -21,6 +21,7 @@ export interface FaqItem {
   ],
   templateUrl: './faq.component.html',
   styleUrl: './faq.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FaqComponent extends OverlayPanelWrapperBaseComponent {
   private _faqItems: FaqItem[];
