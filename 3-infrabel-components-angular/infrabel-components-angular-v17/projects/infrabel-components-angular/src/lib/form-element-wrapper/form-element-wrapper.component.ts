@@ -52,6 +52,7 @@ export class FormElementWrapperComponent implements AfterContentInit {
   get isValid() {
     return this._isValid;
   }
+
   @Input({ required: true }) set labelFor(val: string) {
     this._labelFor = val;
     this.ariaDescribedby = `${this._labelFor}-described-by`;
@@ -59,15 +60,17 @@ export class FormElementWrapperComponent implements AfterContentInit {
   @Input() set isValid(val: boolean) {
     this._isValid = val;
     if (!!this.ngForm || !!this.formControl) return;
+
     const inputElement = this.doc.querySelector(`#${this._labelFor}`);
 
-    if (this._isValid) {
-      this.renderer.removeClass(inputElement, 'ng-invalid');
-      this.renderer.addClass(inputElement, 'ng-valid');
-    } else {
-      this.renderer.removeClass(inputElement, 'ng-valid');
-      this.renderer.addClass(inputElement, 'ng-invalid');
-    }
+    this.renderer.removeClass(
+      inputElement,
+      this._isValid ? 'ng-invalid' : 'ng-valid',
+    );
+    this.renderer.addClass(
+      inputElement,
+      this._isValid ? 'ng-valid' : 'ng-invalid',
+    );
   }
 
   showDescribedBy() {
@@ -81,11 +84,14 @@ export class FormElementWrapperComponent implements AfterContentInit {
     );
   }
 
-  ngAfterContentInit(): void {
-    this.renderer.setAttribute(
-      this.doc.querySelector(`#${this._labelFor}`),
-      'aria-describedby',
-      this.ariaDescribedby,
-    );
+  async ngAfterContentInit(): Promise<void> {
+    const input = this.doc.querySelector(`#${this._labelFor}`);
+    if (input) {
+      this.renderer.setAttribute(
+        input,
+        'aria-describedby',
+        this.ariaDescribedby,
+      );
+    }
   }
 }
