@@ -1,0 +1,40 @@
+
+p-sorticon {
+    sortalticon {
+        &::after {
+            content:"\f0dc";
+            font-family: 'Font Awesome 6 Pro';
+            font-weight: normal;
+        }
+
+        svg {
+            display: none;
+        }
+    }
+
+    sortamountupalticon {
+        &::after {
+            content:"\f0dd";
+            font-family: 'Font Awesome 6 Pro';
+            font-weight: normal;
+            display: inline-block;
+            transform: translateY(-.2em);
+        }
+        svg {
+            display: none;
+        }  
+    }
+
+    sortamountdownicon {
+        &::after {
+            content:"\f0de";
+            font-family: 'Font Awesome 6 Pro';
+            font-weight: normal;
+            display: inline-block;
+            transform: translateY(.3em);
+        }
+        svg {
+            display: none;
+        }   
+    }
+}

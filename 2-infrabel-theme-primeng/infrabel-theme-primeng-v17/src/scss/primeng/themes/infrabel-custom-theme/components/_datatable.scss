@@ -8,8 +8,33 @@
 
     th {
         vertical-align: bottom;
-        p-tableheadercheckbox {
+
+        p-tableheadercheckbox,
+        p-tablecheckbox {
             display: block;
+        }
+
+        &:first-child {
+            padding-left: var(--spacing-l);
+        }
+
+        &:last-child {
+            padding-right: var(--spacing-l);
+        }
+
+        &.p-highlight {
+            background-color: transparent;
+            color: var(--theme-text);
+        }
+
+        p-sorticon {
+            margin-left: calc(#{var(--spacing-s)} - .2rem);
+        }
+
+        &.p-sortable-column {
+            &:hover {
+                background-color: transparent;
+            }
         }
     }
 
@@ -54,6 +79,8 @@
         } 
             
         td {
+            position: relative;
+            z-index: 0;
             height: calc(#{var(--spacing-xs)} + 6rem);
 
             &:first-child {
@@ -67,6 +94,43 @@
             p-button + p-button {
                 margin-left: var(--spacing-l);
             }
+
+            &::before { // Cell background
+                content:'';
+                position: absolute;
+                top: calc((#{var(--spacing-xs)} / 2) + 1px);
+                left: 0;
+                right: 0;
+                bottom: calc((#{var(--spacing-xs)} / 2) + 1px);
+                z-index: -1;
+                background-color: transparent;
+            }
+            
+            &:first-child::before {
+                left: 1px;
+                border-top-left-radius: var(--radius-s);
+                border-bottom-left-radius: var(--radius-s);
+            }
+            
+            &:last-child::before {
+                right: 1px;
+                border-top-right-radius: var(--radius-s);
+                border-bottom-right-radius: var(--radius-s);
+            }
         }  
     }
+
+ // Highilight sorted column'cells.
+    @for $i from 1 through 20 {
+        &:has(th.p-sortable-column.p-highlight:nth-child(#{$i})) {
+            tbody tr td:nth-child(#{$i}) {
+                &::before {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+        }
+    }
+  
+  
+  
 }
