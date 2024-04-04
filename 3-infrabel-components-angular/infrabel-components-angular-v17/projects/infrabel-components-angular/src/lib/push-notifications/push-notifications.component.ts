@@ -1,19 +1,18 @@
+import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
   Output,
-  ViewChild,
 } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { PositionDirective } from '../position/position.directive';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { TranslateModule } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
+import { ButtonModule } from 'primeng/button';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
+import { PositionDirective } from '../position/position.directive';
 export interface Notification {
   id: string;
   isRead: boolean;
