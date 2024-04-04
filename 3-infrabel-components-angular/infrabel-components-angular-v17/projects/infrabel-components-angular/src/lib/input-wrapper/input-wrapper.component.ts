@@ -1,0 +1,108 @@
+import { CommonModule, DOCUMENT } from '@angular/common';
+import {
+  AfterContentInit,
+  ChangeDetectionStrategy,
+  Component,
+  ContentChild,
+  Inject,
+  Input,
+  Renderer2,
+  TemplateRef,
+  input,
+} from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import { ButtonModule } from 'primeng/button';
+import { TooltipModule } from 'primeng/tooltip';
+import { TooltipDirective } from '../tooltip/tooltip.directive';
+
+@Component({
+  selector: 'inf-input-wrapper',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ButtonModule,
+    TooltipModule,
+    TooltipDirective,
+    TranslateModule,
+  ],
+  templateUrl: './input-wrapper.component.html',
+  styleUrl: './input-wrapper.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
+})
+export class InputWrapperComponent implements AfterContentInit {
+  @Input() labelText?: string;
+  @Input() tooltipText?: string;
+  @Input() descriptionRight?: boolean;
+  @Input() descriptionText?: string;
+  @Input() successText?: string;
+  @Input() errorText?: string;
+
+  @ContentChild('descriptionContent') descriptionContent?: TemplateRef<any>;
+  @ContentChild('successContent') successContent?: TemplateRef<any>;
+  @ContentChild('errorContent') errorContent?: TemplateRef<any>;
+
+  optional = input<boolean>(false);
+
+  ariaDescribedby?: string;
+  private _labelFor: string;
+  private _isValid: boolean;
+  private _isDirty: boolean;
+
+  constructor(
+    @Inject(DOCUMENT) private doc: Document,
+    private renderer: Renderer2,
+  ) {}
+
+  get labelFor() {
+    return this._labelFor;
+  }
+  get isValid() {
+    return this._isValid;
+  }
+  get isDirty() {
+    return this._isDirty;
+  }
+
+  @Input({ required: true }) set labelFor(val: string) {
+    this._labelFor = val;
+    this.ariaDescribedby = `${this._labelFor}-described-by`;
+  }
+  @Input() set isDirty(val: boolean) {
+    this._isDirty = val;
+    this.switchInputClasses(this._isDirty, 'ng-dirty', 'ng-pristine');
+  }
+  @Input() set isValid(val: boolean) {
+    this._isValid = val;
+    this.switchInputClasses(this._isValid, 'ng-valid', 'ng-invalid');
+  }
+
+  switchInputClasses(predicate: boolean, toAdd: string, toRemove: string) {
+    const inputElement = this.doc.getElementById(this._labelFor);
+    if (!inputElement) return;
+    this.renderer.addClass(inputElement, predicate ? toAdd : toRemove);
+    this.renderer.removeClass(inputElement, predicate ? toRemove : toAdd);
+  }
+
+  showDescribedBy(): boolean {
+    const describedByContent = [
+      this.descriptionContent,
+      this.descriptionText,
+      this.errorText,
+      this.errorContent,
+      this.successText,
+      this.successContent,
+    ];
+    return describedByContent.some((content) => !!content);
+  }
+
+  ngAfterContentInit(): void {
+    const inputElement = this.doc.querySelector(`#${this._labelFor}`);
+    if (!inputElement) return;
+
+    this.renderer.setAttribute(
+      inputElement,
+      'aria-describedby',
+      this.ariaDescribedby,
+    );
+  }
+}

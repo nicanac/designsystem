@@ -1,0 +1,26 @@
+import { Component } from '@angular/core';
+import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
+import { CardModule } from 'primeng/card';
+
+interface Item{
+  title: string;
+  content: string;
+  icon?: string;
+  secondIcon: string;
+}
+@Component({
+  selector: 'demo-tile',
+  standalone: true,
+  imports: [DemoPageTitleComponent,CardModule],
+  templateUrl: './tile.component.html',
+  styleUrl: './tile.component.scss'
+})
+
+export class TileComponent {
+
+  item: Item= {title : 'This is a title',
+  content : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+  icon : 'fa fa-house-blank',
+  secondIcon : 'fa fa-arrow-right'};
+}
+
