@@ -33,4 +33,13 @@
 
 .p-autocomplete-item {
     @extend .p-dropdown-item;
+
+    &:has(strong) {
+        color: var(--theme-text-disabled);
+
+        strong {
+            color: var(--theme-text);
+            font-weight: normal;
+        }
+    }
 }
