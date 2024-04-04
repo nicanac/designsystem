@@ -38,6 +38,7 @@ import {
   TablePaginatorComponent,
   TabsComponent,
   TextAreaComponent,
+  TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
   StatusComponent,
@@ -278,7 +279,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'table',
@@ -315,9 +316,9 @@ export const listTablesRoutes: Routes = [
 export const contentBlocksRoutes: Routes = [
   {
     path: 'tile',
-    component: EmptyPageComponent,
+    component: TileComponent,
     title: 'Tile',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'card',
@@ -329,13 +330,13 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'carrousel',
@@ -407,7 +408,7 @@ export const indicatorsRoutes: Routes = [
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'tag',
