@@ -19,7 +19,9 @@
         let-columns
       >
         <tr>
-          <th *ngFor="let col of columns">{{ col.header }}</th>
+          @for(col of columns; track col) {
+          <th>{{ col.header }}</th>
+          }
         </tr>
       </ng-template>
       <ng-template
