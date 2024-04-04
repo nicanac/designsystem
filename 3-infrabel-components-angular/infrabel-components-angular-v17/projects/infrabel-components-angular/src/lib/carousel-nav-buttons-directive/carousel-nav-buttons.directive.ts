@@ -5,7 +5,7 @@ import { Directive, AfterViewInit, Input, ElementRef, Renderer2 } from "@angular
   standalone: true
 })
 export class CarouselNavButtonsDirective implements AfterViewInit {
-  inFooter: boolean = false
+  inFooter: boolean = false;
 
   @Input('infCarousel') set infNavigation(val: string) {
     if (val === 'footer')
@@ -33,7 +33,7 @@ export class CarouselNavButtonsDirective implements AfterViewInit {
       this.rn.appendChild(navWrapper, buttonNext);
       this.rn.addClass(navWrapper, 'p-carousel-footer');
       this.rn.appendChild(carousel, navWrapper);
-      return
+      return;
     }
     this.rn.appendChild(navWrapper, buttonsPrev);
     this.rn.appendChild(navWrapper, buttonNext);
