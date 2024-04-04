@@ -1,5 +1,7 @@
 {
   "infrabel": {
+    "optional": "Optioneel",
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "units": {
       "hour": {
         "long": "uur",
