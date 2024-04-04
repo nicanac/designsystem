@@ -40,3 +40,4 @@ export * from './time-picker/time-picker-page.component';
 export * from './tooltip/tooltip.component';
 export * from './icons/icons.component';
 export * from './status/status.component';
+export * from './carousel/carousel.component';

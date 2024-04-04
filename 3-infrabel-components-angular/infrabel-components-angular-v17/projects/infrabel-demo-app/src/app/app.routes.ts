@@ -40,7 +40,8 @@ import {
   TextAreaComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  StatusComponent
+  StatusComponent,
+  CarouselComponent
 } from './demo-pages';
 import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
@@ -338,9 +339,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'carrousel',
-    component: EmptyPageComponent,
+    component: CarouselComponent,
     title: 'Carrousel',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'content-layout',

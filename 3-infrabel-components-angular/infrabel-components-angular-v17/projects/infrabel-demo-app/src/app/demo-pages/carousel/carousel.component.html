@@ -1,0 +1,79 @@
+<section class="section">
+  <h2 class="section-title">Content Blocks</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <h5 class="section-title">Carousel navigation in header</h5>
+    <div class="carousel-container">
+      <p-carousel infNavigation [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
+        [responsiveOptions]="responsiveOptions">
+        <ng-template pTemplate="header">
+          <p>Title</p>
+        </ng-template>
+        <ng-template let-element pTemplate="item">
+          <p-card [header]="element.header" [subheader]="element.subheader">
+            <ng-template pTemplate="header">
+              @if(isNew) {
+              <p-chip label="New" class="--unthemed"></p-chip>
+              }
+              <img alt="Card" class="p-card-img" [src]="element.srcImage" />
+            </ng-template>
+
+            <div class="p-card-date">{{ element.date | date : 'dd-MM-YYYY' }}</div>
+
+            <p>{{element.text}}</p>
+
+            <div class="p-tag-list">
+              @for(tag of tags; track tag) {
+              <p-tag [value]="tag.label">
+              </p-tag>
+              }
+            </div>
+
+            <ng-template pTemplate="footer">
+              <p-button [label]="element.button1Label" [outlined]="true" (click)="clickBtn()"></p-button>
+              <p-button [label]="element.button2Label" (click)="clickBtn()"></p-button>
+            </ng-template>
+          </p-card>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </div>
+  <div class="section-box --large">
+    <h5 class="section-title">Carousel navigation in footer</h5>
+    <div class="carousel-container">
+      <p-carousel [infNavigation]="'footer'" [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
+        [responsiveOptions]="responsiveOptions">
+        <ng-template pTemplate="header">
+          <p>Title</p>
+        </ng-template>
+        <ng-template let-element pTemplate="item">
+          <p-card [header]="element.header" [subheader]="element.subheader">
+            <ng-template pTemplate="header">
+              @if(isNew) {
+              <p-chip label="New" class="--unthemed"></p-chip>
+              }
+              <img alt="Card" class="p-card-img" [src]="element.srcImage" />
+            </ng-template>
+
+            <div class="p-card-date">{{ element.date | date : 'dd-MM-YYYY' }}</div>
+
+            <p>{{element.text}}</p>
+
+            <div class="p-tag-list">
+              @for(tag of tags; track tag) {
+              <p-tag [value]="tag.label">
+              </p-tag>
+              }
+            </div>
+
+            <ng-template pTemplate="footer">
+              <p-button [label]="element.button1Label" [outlined]="true" (click)="clickBtn()"></p-button>
+              <p-button [label]="element.button2Label" (click)="clickBtn()"></p-button>
+            </ng-template>
+          </p-card>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </div>
+
+</section>
