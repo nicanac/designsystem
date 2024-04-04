@@ -26,7 +26,7 @@ class TestComponent {
   @ViewChild('dd') dropdown: Dropdown;
 }
 
-describe('PaginatorDirective', () => {
+describe('PositionDropdownDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
   let component: TestComponent;
 
