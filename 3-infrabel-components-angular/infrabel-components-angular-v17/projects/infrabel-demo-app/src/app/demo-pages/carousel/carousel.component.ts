@@ -85,7 +85,7 @@ export class CarouselComponent {
     console.log('click');
   }
 
-  public getElements() {
+  public getElements(): Element[] {
     const elem = {
       header: 'Title section',
       subheader: 'Secondary text',
@@ -96,19 +96,18 @@ export class CarouselComponent {
       button1Label: 'Action 1',
       button2Label: 'Action 2'
     };
+
     let elements = []
+
     for (let index = 0; index < 10; index++) {
       elements.push({
         ...elem,
         header: elem.header + (index + 1),
         subheader: elem.subheader + (index + 1),
-      })
-
+      });
     }
     return elements;
   }
-
-
 }
 
 

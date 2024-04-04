@@ -25,20 +25,15 @@ export class CarouselNavButtonsDirective implements AfterViewInit {
     const buttonNext = this.el.nativeElement.querySelector('.p-carousel-next');
     const buttonsPrev = this.el.nativeElement.querySelector('.p-carousel-prev');
     const navWrapper = this.rn.createElement('div');
+    navWrapper.className = this.inFooter ? 'p-carousel-footer' : 'p-header-navigation';
     if (this.inFooter) {
       const carousel = this.el.nativeElement.querySelector('.p-carousel');
-      const buttonWrapper = this.el.nativeElement.querySelector('.p-carousel-indicators');
-      this.rn.appendChild(navWrapper, buttonsPrev);
-      this.rn.appendChild(navWrapper, buttonWrapper);
-      this.rn.appendChild(navWrapper, buttonNext);
-      this.rn.addClass(navWrapper, 'p-carousel-footer');
-      this.rn.appendChild(carousel, navWrapper);
+      const indicators = this.el.nativeElement.querySelector('.p-carousel-indicators');
+      navWrapper.append(buttonsPrev, indicators, buttonNext)
+      carousel.append(navWrapper)
       return;
     }
-    this.rn.appendChild(navWrapper, buttonsPrev);
-    this.rn.appendChild(navWrapper, buttonNext);
-    this.rn.addClass(navWrapper, 'p-header-navigation');
-    const header = this.el.nativeElement.querySelector('.p-carousel-header');
-    this.rn.appendChild(header, navWrapper);
+    navWrapper.append(buttonsPrev, buttonNext);
+    this.el.nativeElement.querySelector('.p-carousel-header').append(navWrapper);
   }
 }
