@@ -37,7 +37,6 @@ describe('InputWrapperComponent', () => {
   let inputElement: HTMLInputElement;
   const inputId = 'label-input';
   const labelText = 'Label Text';
-  const descriptionErrorSuccessTextSelecctor = 'small p';
 
   const fqs = <T>(selector: string): T | null => {
     const foundElement = fixture.nativeElement.querySelector(selector);
@@ -78,6 +77,9 @@ describe('InputWrapperComponent', () => {
     expect(component.wrapper.optional()).toBe(false);
     expect(component.wrapper.labelFor).toBe(inputId);
     expect(inputElement).toBeTruthy(); // ngContent
+    expect(component.wrapper.isDirty).toBeUndefined();
+    expect(component.wrapper.isValid).toBeUndefined();
+    expect(component.wrapper.descriptionRight).toBeUndefined();
   });
 
   it('when instantiated, should create aria-describedby attribute on input with value based on labelFor', async () => {
@@ -131,10 +133,10 @@ describe('InputWrapperComponent', () => {
     const pElement = find_pInsmallIndiv();
 
     expect(pElement).toBeTruthy();
-    expect(pElement.innerText).toBe(component.wrapper.descriptionText);
+    expect(pElement.innerText).toBe('description of the input here.');
   });
 
-  it('should add a --right class in the small tag when descriptionText and descriptionRight is provided', async () => {
+  it('should add a --right class in the small tag when descriptionText and descriptionRight are provided', async () => {
     component.wrapper.descriptionText = 'description of the input here.';
     component.wrapper.descriptionRight = true;
     fixture.detectChanges();
@@ -196,9 +198,9 @@ describe('InputWrapperComponent', () => {
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
-    const smallSucessElement = find_pInsmallIndiv();
+    const smallSuccessElement = find_pInsmallIndiv();
 
-    expect(smallSucessElement).toBeFalsy();
+    expect(smallSuccessElement).toBeFalsy();
   });
 
   it('should show the sucessText when the control is dirty and valid outside of a form', async () => {
@@ -207,10 +209,10 @@ describe('InputWrapperComponent', () => {
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
-    const smallSucessElement = find_pInsmallIndiv();
+    const smallSuccessElement = find_pInsmallIndiv();
 
-    expect(smallSucessElement).toBeTruthy();
-    expect(smallSucessElement.innerText).toBe(component.wrapper.successText);
+    expect(smallSuccessElement).toBeTruthy();
+    expect(smallSuccessElement.innerText).toBe(component.wrapper.successText);
   });
 
   it('should add class ng-valid and remove class ng-invalid when the input is valid outside of a form', async () => {
