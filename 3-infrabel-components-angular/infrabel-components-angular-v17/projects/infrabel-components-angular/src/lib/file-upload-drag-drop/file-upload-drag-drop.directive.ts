@@ -64,11 +64,11 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
 
   private showDraggedElement(dragOver: boolean | undefined) {
     if (dragOver) {
-      this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
-      this.renderer.addClass(this.droppedElement, this.noDisplayClass);
-    } else {
       this.renderer.addClass(this.draggedElement, this.noDisplayClass);
       this.renderer.removeClass(this.droppedElement, this.noDisplayClass);
+    } else {
+      this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
+      this.renderer.addClass(this.droppedElement, this.noDisplayClass);
     }
   }
 }

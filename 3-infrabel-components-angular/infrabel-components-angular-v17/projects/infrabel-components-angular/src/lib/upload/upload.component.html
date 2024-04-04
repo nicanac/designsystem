@@ -22,13 +22,14 @@
   (onClear)="clear()"
   infFileUploadDragDrop>
   <ng-template pTemplate="content">
-    <div class="drop-container">
+    <div class="drag-container">
       <i class="fa-regular fa-cloud-arrow-up"></i>
       <p>{{ 'infrabel.upload.dragLabel' | translate }}</p>
       <p>
         {{ 'or ' | translate }}
         <p-button
           [disabled]="disabled"
+          [link]="true"
           pRipple
           (focus)="onFocus()"
           (blur)="onBlur()"
@@ -39,7 +40,7 @@
       </p>
       <p>{{ 'infrabel.upload.supportedFiles' | translate }}{{ filesSupportedText }}</p>
     </div>
-    <div class="drag-container nodisplay">
+    <div class="drop-container nodisplay">
       <p>{{ 'infrabel.upload.dropLabel1' | translate }}</p>
       <p>{{ 'infrabel.upload.dropLabel2' | translate }}</p>
     </div>
