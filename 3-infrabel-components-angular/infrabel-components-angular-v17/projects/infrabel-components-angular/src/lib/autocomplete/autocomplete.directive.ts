@@ -52,7 +52,6 @@ export class AutocompleteDirective implements AfterContentInit {
       option.toLocaleLowerCase().includes(query),
     );
   }
-
   ngAfterContentInit() {
     this.host.itemTemplate = this.externalComponent.instance.itemTemplate;
   }
