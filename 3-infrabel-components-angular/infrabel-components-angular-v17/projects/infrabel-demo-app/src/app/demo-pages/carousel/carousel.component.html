@@ -4,7 +4,7 @@
   <div class="section-box --large">
     <h5 class="section-title">Carousel navigation in header</h5>
     <div class="carousel-container">
-      <p-carousel infNavigation [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
+      <p-carousel infCarousel [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
         [responsiveOptions]="responsiveOptions">
         <ng-template pTemplate="header">
           <p>Title</p>
@@ -41,7 +41,7 @@
   <div class="section-box --large">
     <h5 class="section-title">Carousel navigation in footer</h5>
     <div class="carousel-container">
-      <p-carousel [infNavigation]="'footer'" [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
+      <p-carousel infCarousel="footer" [value]="elements" [numVisible]="3" [numScroll]="3" [circular]="true"
         [responsiveOptions]="responsiveOptions">
         <ng-template pTemplate="header">
           <p>Title</p>
