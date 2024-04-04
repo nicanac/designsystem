@@ -1,5 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 import {
   NoopAnimationsModule,
   provideAnimations,
@@ -18,7 +19,7 @@ import { AutocompleteDirective } from './autocomplete.directive';
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [AutoCompleteModule, AutocompleteDirective],
+  imports: [AutoCompleteModule, FormsModule, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })
@@ -46,7 +47,7 @@ class NoDirectiveComponent {
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [AutoCompleteModule, AutocompleteDirective],
+  imports: [AutoCompleteModule, FormsModule, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })
