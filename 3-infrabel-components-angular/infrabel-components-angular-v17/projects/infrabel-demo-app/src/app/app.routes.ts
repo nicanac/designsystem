@@ -75,7 +75,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'illustrative-icons',
     component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
