@@ -62,10 +62,11 @@ p-inputnumber {
         & > * {
             color: var(--theme-text-disabled);
             background-color: var(--theme-disabled-surface);
-            border-color: currentColor;
+            border: solid currentColor 1px;
         }
-
-
-       
+        .p-inputtext {
+            border-left: none;
+            border-right: none;
+        }
     }
 }
