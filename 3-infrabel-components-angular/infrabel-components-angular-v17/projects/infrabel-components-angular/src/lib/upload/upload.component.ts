@@ -38,7 +38,7 @@ export class UploadComponent implements OnInit {
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
   @Input() disabled: boolean | undefined = false;
-  @Input() auto: boolean | undefined;
+  // @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
   @Input() maxFileSize: number | undefined = 1000000;
   @Input() headers: HttpHeaders | undefined;
@@ -56,6 +56,7 @@ export class UploadComponent implements OnInit {
 
   count = 0;
   total = 0;
+  auto = true;
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;

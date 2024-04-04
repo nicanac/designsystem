@@ -24,7 +24,9 @@
       "uploaded": "Uploaded",
       "files": "files",
       "remaining": "remaining",
-      "stopped": "Stopped"
+      "stopped": "Stopped",
+      "urlDocument": "URL Document",
+      "addNewUrlDocument": "Add a new URL document"
     }
   }
 }

@@ -24,7 +24,9 @@
       "uploaded": "Téléchargé",
       "files": "fichiers",
       "remaining": "restant",
-      "stopped": "Arrêté"
+      "stopped": "Arrêté",
+      "urlDocument": "URL du document",
+      "addNewUrlDocument": "Ajout d'une nouvelle URL de document"
     }
   }
 }
