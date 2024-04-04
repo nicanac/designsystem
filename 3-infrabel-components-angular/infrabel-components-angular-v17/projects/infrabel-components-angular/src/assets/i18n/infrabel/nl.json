@@ -1,7 +1,5 @@
 {
   "infrabel": {
-    "optional": "Optioneel",
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "units": {
       "hour": {
         "long": "uur",
@@ -9,6 +7,7 @@
       }
     },
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
+    "optional": "Optioneel",
     "upload": {
       "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
       "invalidFileSizeMessageDetail": "maximum upload size is {0}.",

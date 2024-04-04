@@ -1,7 +1,5 @@
 {
   "infrabel": {
-    "optional": "Optional",
-    "pageReport": "Showing {first} to {last} of {totalRecords} entries",
     "units": {
       "hour": {
         "long": "hour",
@@ -9,6 +7,7 @@
       }
     },
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "optional": "Optional",
     "upload": {
       "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
       "invalidFileSizeMessageDetail": "maximum upload size is {0}.",

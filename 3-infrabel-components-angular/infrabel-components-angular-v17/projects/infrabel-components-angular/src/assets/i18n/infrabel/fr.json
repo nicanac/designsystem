@@ -7,27 +7,27 @@
       }
     },
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
-    "optional": "Optionnel"
+    "optional": "Optionnel",
     "upload": {
-      "invalidFileSizeMessageSummary": "{0}: Taille du fichier invalide, ",
-      "invalidFileSizeMessageDetail": "la taille maximum de téléchargement est {0}.",
-      "invalidFileTypeMessageSummary": "{0}: Type de fichier invalide, ",
-      "invalidFileTypeMessageDetail": "types de fichiers permis: {0}.",
-      "invalidFileLimitMessageDetail": "la limite est {0} au plus.",
-      "invalidFileLimitMessageSummary": "Nombre maximum de fichiers dépassé, ",
-      "invalidFileNamePattern": "le nom du fichier (ou son extension) est invalide",
-      "invalidFileNameRequired": "le nom du fichier est requis",
-      "dragLabel": "Glisser-déposer un ou plusieurs fichiers à télécharger",
-      "dropLabel1": "Déposez vos fichiers ici",
-      "dropLabel2": "Et vos fichiers seront ajoutés à la liste de téléchargement.",
-      "supportedFiles": "Fichiers pris en charge: ",
-      "uploading": "Téléchargement",
-      "uploaded": "Téléchargé",
-      "files": "fichiers",
-      "remaining": "restant",
-      "stopped": "Arrêté",
-      "urlDocument": "URL du document",
-      "addNewUrlDocument": "Ajout d'une nouvelle URL de document"
+      "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
+      "invalidFileSizeMessageDetail": "maximum upload size is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Invalid file type, ",
+      "invalidFileTypeMessageDetail": "allowed file types: {0}.",
+      "invalidFileLimitMessageDetail": "limit is {0} at most.",
+      "invalidFileLimitMessageSummary": "Maximum number of files exceeded, ",
+      "invalidFileNamePattern": "file name (or extension) is invalid",
+      "invalidFileNameRequired": "file name is required",
+      "dragLabel": "Drag and drop one or more files to upload",
+      "dropLabel1": "Drop your files here",
+      "dropLabel2": "And your files will be added to the upload list",
+      "supportedFiles": "Supported files: ",
+      "uploading": "Uploading",
+      "uploaded": "Uploaded",
+      "files": "files",
+      "remaining": "remaining",
+      "stopped": "Stopped",
+      "urlDocument": "URL Document",
+      "addNewUrlDocument": "Add a new URL document"
     }
   }
 }
