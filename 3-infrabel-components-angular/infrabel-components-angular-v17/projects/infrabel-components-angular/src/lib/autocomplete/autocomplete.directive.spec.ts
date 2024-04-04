@@ -6,6 +6,7 @@ import {
 } from '@angular/platform-browser/animations';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { AutocompleteDirective } from './autocomplete.directive';
+import { NgModel } from '@angular/forms';
 
 @Component({
   template: `
@@ -18,7 +19,7 @@ import { AutocompleteDirective } from './autocomplete.directive';
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [AutoCompleteModule, AutocompleteDirective],
+  imports: [AutoCompleteModule, NgModel, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })
@@ -46,7 +47,7 @@ class NoDirectiveComponent {
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [AutoCompleteModule, AutocompleteDirective],
+  imports: [NgModel, AutoCompleteModule, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })

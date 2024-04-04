@@ -6,31 +6,43 @@ import { Table, TableModule } from 'primeng/table';
 @Component({
   template: `
     <div>
-    <p-table
-      #dt
-      [columns]="cols"
-      [value]="cars"
-      [paginator]="true"
-      [rows]="5"
-      [showFirstLastIcon]="true"
-      infTable>
-      <ng-template pTemplate="header" let-columns>
-        <tr>
-          <th *ngFor="let col of columns">{{ col.header }}</th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-car let-columns="columns">
-        <tr>
-          <td *ngFor="let col of columns">{{ car[col.field] }}</td>
-        </tr>
-      </ng-template>
-    </p-table>
+      <p-table
+        #dt
+        [columns]="cols"
+        [value]="cars"
+        [paginator]="true"
+        [rows]="5"
+        [showFirstLastIcon]="true"
+        infTable
+      >
+        <ng-template
+          pTemplate="header"
+          let-columns
+        >
+          <tr>
+            @for( col of columns; track col){
+            <th>{{ col.header }}</th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template
+          pTemplate="body"
+          let-car
+          let-columns="columns"
+        >
+          <tr>
+            @for( col of columns; track col){
+            <td>{{ car[col.field] }}</td>
+            }
+          </tr>
+        </ng-template>
+      </p-table>
     </div>
   `,
   standalone: true,
-  imports: [TableModule, TableDirective]
+  imports: [TableModule, TableDirective],
 })
-class TestComponent  {
+class TestComponent {
   @ViewChild('table') table: Table;
 
   cars = [
@@ -63,14 +75,14 @@ class TestComponent  {
     { vin: '901234', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
     { vin: '1234', year: 2019, brand: 'Toyota', color: 'Gray' },
     { vin: '4567', year: 2020, brand: 'Ford', color: 'Purple' },
-    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' }
+    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' },
   ];
 
   cols = [
     { field: 'vin', header: 'VIN' },
     { field: 'year', header: 'Year' },
     { field: 'brand', header: 'Brand' },
-    { field: 'color', header: 'Color' }
+    { field: 'color', header: 'Color' },
   ];
 }
 
@@ -81,7 +93,7 @@ describe('TableDirective', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [TableDirective, TestComponent],
-      providers: [Table]
+      providers: [Table],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestComponent);
@@ -95,30 +107,33 @@ describe('TableDirective', () => {
 
   it('page link size of table paginator should be 5 on desktop', () => {
     const screenWidth = 1024;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     window.dispatchEvent(new Event('resize'));
     expect(component.table.pageLinks).toEqual(5);
   });
 
   it('page link size of table paginator should be 3 on tablet', () => {
     const screenWidth = 1023;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     window.dispatchEvent(new Event('resize'));
     expect(component.table.pageLinks).toEqual(3);
   });
 
   it('page link size of table paginator should be 3 on mobile', () => {
     const screenWidth = 767;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     window.dispatchEvent(new Event('resize'));
     expect(component.table.pageLinks).toEqual(3);
   });
