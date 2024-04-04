@@ -2,12 +2,13 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule  } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-counter',
   standalone: true,
-  imports: [CommonModule, DemoPageTitleComponent, FormsModule, InputNumberModule],
+  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, InputNumberModule],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',
 })
@@ -18,8 +19,34 @@ export class CounterComponent {
   valueDisable = 100;
   valueLimit1 = 0;
   valueLimit2 = 50;
+  valueLimit3 = 10;
   ValueStep = 0;
   valueBiggerStep = 0;
   minValue = 0;
   maxValue = 50;
+  isDisablePlus = false;
+  isDisableMinus = false;
+
+  increment(): number {
+    this.valueLimit3 = this.valueLimit3 + 1;
+    if (this.valueLimit3 < 15){
+      this.isDisablePlus = false;
+      this.isDisableMinus = false;
+    } else {
+      this.isDisablePlus = true;
+    }
+    return this.valueLimit3;
+  }
+
+  decrement(): number {
+    this.valueLimit3 = this.valueLimit3 - 1;
+    if (this.valueLimit3 > 5){
+      this.isDisableMinus = false;
+      this.isDisablePlus = false;
+    } else {
+      this.isDisableMinus = true ;
+    }
+    
+    return this.valueLimit3;
+  }
 }
