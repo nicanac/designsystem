@@ -4,6 +4,22 @@
     <div class="section-box --large">
       <inf-appname-logo [title]="'NameApp'"></inf-appname-logo>
     </div>
+
+    <h3 class="section-title --subtitle">Normal Logo</h3>
+    <div class="section-box --large">
+        <inf-appname-logo [title]="app.title"></inf-appname-logo>
+    </div>
+
+    <h3 class="section-title --subtitle">Short Logo</h3>
+    <div class="section-box --large">
+        <inf-appname-logo [title]="app.short"></inf-appname-logo>
+    </div>
+
+    <h3 class="section-title --subtitle">Acronym</h3>
+    <div class="section-box --large">
+        <inf-appname-logo [title]=""></inf-appname-logo>
+        <p>{{ app.code }}</p>
+    </div>
   </section>
   
   
