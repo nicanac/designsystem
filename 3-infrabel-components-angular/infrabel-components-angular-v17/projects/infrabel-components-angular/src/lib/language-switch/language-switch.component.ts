@@ -15,6 +15,7 @@ import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
 import { InfUtils } from './../inf-utils';
+import { PositionDirective } from '../position/position.directive';
 
 export interface LanguageOption {
   label: string;
@@ -44,7 +45,7 @@ export const defaultConfig: AppLanguages = {
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
-  imports: [DropdownModule, CommonModule, FormsModule],
+  imports: [DropdownModule, CommonModule, FormsModule, PositionDirective],
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',

@@ -25,7 +25,11 @@
     [user]="user"
     [model]="userMenuItems"
   />
-  <inf-faq [faqItems]="faqItems" />
+  <inf-faq
+    [faqItems]="faqItems"
+    icon="far fa-message-question"
+    btnLabel="app.showFaq"
+  />
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>

@@ -1,4 +1,6 @@
 <p-dropdown
+  #dd
+  [infPosition]="dd"
   [options]="langs"
   [(ngModel)]="selectedLang"
   (onChange)="changeLang()"

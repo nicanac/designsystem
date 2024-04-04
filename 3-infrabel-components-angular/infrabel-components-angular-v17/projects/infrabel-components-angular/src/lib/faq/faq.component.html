@@ -27,7 +27,7 @@
 <p-button
   #btn
   (click)="overlay.toggle($event)"
-  icon="far fa-message-question"
+  [icon]="icon"
   iconPos="right"
-  [label]="'infrabel.showFaq' | translate"
+  [label]="btnLabel | translate"
 ></p-button>

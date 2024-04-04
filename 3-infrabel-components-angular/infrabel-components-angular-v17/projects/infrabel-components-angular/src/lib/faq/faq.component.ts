@@ -24,6 +24,8 @@ export interface FaqItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FaqComponent extends OverlayPanelWrapperBaseComponent {
+  @Input() btnLabel: string;
+  @Input() icon: string;
   private _faqItems: FaqItem[];
   get faqItems() {
     return this._faqItems;

@@ -10,6 +10,7 @@
     "preferences": "Preferences",
     "notification": "Notification",
     "notificationText": "Some translated text with <strong>html tags</strong>",
+    "showFaq": "Need help?",
     "faq": "Question",
     "faqText": "Some translated text with <strong>html tags</strong>"
   }

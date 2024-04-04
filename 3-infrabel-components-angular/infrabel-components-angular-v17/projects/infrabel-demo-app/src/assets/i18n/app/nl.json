@@ -10,6 +10,7 @@
     "preferences": "Preferences",
     "notification": "Notificatie ",
     "notificationText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "showFaq": "Hulp nodig?",
     "faq": "Vraag ",
     "faqText": "Vertaalde tekst met <strong>html-tags</strong>"
   }
