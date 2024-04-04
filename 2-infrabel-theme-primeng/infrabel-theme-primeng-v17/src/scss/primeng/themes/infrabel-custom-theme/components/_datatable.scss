@@ -5,23 +5,6 @@
         margin-bottom: 2rem;
         padding-bottom: 2rem;
     }
-    // td {
-    //     border: solid 1px var(--theme-border-divider);
-    //     background-color: var(--theme-bg-page-lvl-100);
-    //     border-left-width: 0;
-    //     border-right-width: 0;
-
-    //     &:first-child {
-    //         border-left-width: 1px;
-    //         border-top-left-radius: var(--radius-s);
-    //         border-bottom-left-radius: var(--radius-s);
-    //     }
-    //     &:last-child {
-    //         border-top-right-radius: var(--radius-s);
-    //         border-bottom-right-radius: var(--radius-s);
-    //         border-right-width: 1px;
-    //     }
-    // }
 
     tbody {
         tr {
@@ -39,6 +22,27 @@
                 background-color: var(--theme-bg-page-lvl-100);
                 border: solid 1px var(--theme-border-divider);
                 border-radius: var(--radius-s);
+            }
+
+            &:hover {
+                &::after {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+
+            &:has(p-tablecheckbox input:focus-visible) {
+                p-tablecheckbox {
+                    outline: none;
+                }
+                &::after {
+                    @include dropdown-item-focus;
+                }
+            }
+
+            &:has(p-tablecheckbox input:checked) {
+                &::after {
+                    border-color: var(--theme-text); 
+                }
             }
         } 
             

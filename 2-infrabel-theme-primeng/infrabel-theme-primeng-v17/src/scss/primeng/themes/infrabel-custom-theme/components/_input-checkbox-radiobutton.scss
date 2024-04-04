@@ -157,3 +157,15 @@ p-multiselectitem .p-multiselect-item {
         gap: var(--spacing-l);
     }
 }
+
+
+// Bulk select checkboxes 
+
+table p-tableheadercheckbox,
+table p-tablecheckbox {
+    display: inline-flex;
+
+    .p-checkbox {
+        margin-top: 0;
+    }
+}
