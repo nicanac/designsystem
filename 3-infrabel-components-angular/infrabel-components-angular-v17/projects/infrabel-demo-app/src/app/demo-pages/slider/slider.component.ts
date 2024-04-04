@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
 import { NonOverlappingSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/non-overlapping-slider.directive';
 
 import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/lib/slider/values-range.pipe';
+import { GapSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/gap-slider.directive';
 
 @Component({
   selector: 'slider',
@@ -21,6 +22,8 @@ import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/
     TooltipSliderDirective,
     NonOverlappingSliderDirective,
     ValuesRangePipe,
+    GapSliderDirective,
+    
   ],
   providers: [ValuesRangePipe],
   templateUrl: './slider.component.html',
@@ -31,4 +34,5 @@ export class SliderComponent {
   value1 = 0;
   value2!: number;
   rangeValues: number[] = [0, 500];
+  rangeValues1: number[] = [0, 500];
 }

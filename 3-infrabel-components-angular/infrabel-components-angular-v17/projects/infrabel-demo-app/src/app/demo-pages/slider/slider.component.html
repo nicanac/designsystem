@@ -108,6 +108,40 @@
   </div>
 
   <div class="section-box">
+    <h6>Range slider with gap</h6>
+    <label
+      for="price"
+      class="p-float-label"
+    >
+      Price
+    </label>
+    <input
+      type="text"
+      pInputText
+      [value]="rangeValues1 | valuesRange : unit"
+    />
+    <p-slider
+      class="w-full"
+      [(ngModel)]="rangeValues1"
+      [value]="rangeValues1"
+      [unit]="unit"
+      [min]="0"
+      [max]="500"
+      [range]="true"
+      infGapSlider
+      (valuesChange)="rangeValues1 = $event"
+      infTooltipSlider
+    ></p-slider>
+    <label
+      for=""
+      class="p-slider-steps"
+    >
+      <span class="step --step-icon">0</span>
+      <span class="step --step-icon">500</span>
+    </label>
+  </div>
+
+  <div class="section-box">
     <h6>Disabled slider</h6>
     <label for="Disabled"></label>
     <p-slider
