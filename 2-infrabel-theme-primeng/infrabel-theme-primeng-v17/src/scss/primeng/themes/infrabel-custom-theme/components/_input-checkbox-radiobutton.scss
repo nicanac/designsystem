@@ -45,6 +45,7 @@ p-multiselectitem .p-multiselect-item {
     .p-checkbox,
     .p-radiobutton {
         align-self: flex-start;
+        margin-top: 0.15rem;
     }
     
     
@@ -129,6 +130,7 @@ p-multiselectitem .p-multiselect-item {
     label {
         margin-left: var(--spacing-s);
         @include text-small;
+        line-height: 1.4;
         cursor: pointer;
         
         &.p-disabled {
