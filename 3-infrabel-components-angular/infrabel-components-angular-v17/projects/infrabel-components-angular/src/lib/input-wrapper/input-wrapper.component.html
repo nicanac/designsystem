@@ -35,27 +35,27 @@
       [ngClass]="{ '--right': descriptionRight }"
       ><p>{{ descriptionText }}</p></small
     >
-    } @if (errorContent && !pristine && !isValid) {
+    } @if (isDirty) { @if (errorContent && !isValid) {
     <small class="input-helper"
       ><i class="fa-regular fa-exclamation --error"></i
       ><ng-container [ngTemplateOutlet]="errorContent"></ng-container
     ></small>
-    } @else if (errorText && !pristine && !isValid) {
+    } @else if (errorText && !isValid) {
     <small class="input-helper"
       ><i class="fa-regular fa-exclamation --error"></i>
       <p>{{ errorText }}</p></small
     >
-    } @else if (successContent && !pristine && isValid) {
+    } @else if (successContent && isValid) {
     <small class="input-helper"
       ><i class="fa-regular fa-check --success"></i
       ><ng-container [ngTemplateOutlet]="successContent"></ng-container
     ></small>
-    } @else if (successText && !pristine && isValid) {
+    } @else if (successText && isValid) {
     <small class="input-helper"
       ><i class="fa-regular fa-check --success"></i>
       <p>{{ successText }}</p></small
     >
-    }
+    } }
   </div>
   }
 </div>

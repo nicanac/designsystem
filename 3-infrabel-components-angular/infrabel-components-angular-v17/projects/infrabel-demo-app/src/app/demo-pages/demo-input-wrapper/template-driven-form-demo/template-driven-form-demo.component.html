@@ -10,8 +10,8 @@
     labelFor="required-label-input-form"
     errorText="This field is required."
     successText="This field is valid."
-    [isValid]="requiredInputForm.valid || requiredInputForm.pristine"
-    [ngForm]="labelInputForm"
+    [isValid]="requiredInputForm.valid"
+    [isDirty]="requiredInputForm.dirty"
   >
     <input
       #requiredInputForm="ngModel"
@@ -31,10 +31,8 @@
   <inf-input-wrapper
     labelText="Label"
     labelFor="required-input-content-form"
-    [isValid]="
-      requiredInputContentForm.valid || requiredInputContentForm.pristine
-    "
-    [ngForm]="labelInputForm"
+    [isDirty]="requiredInputContentForm.dirty"
+    [isValid]="requiredInputContentForm.valid"
   >
     <input
       #requiredInputContentForm="ngModel"

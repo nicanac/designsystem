@@ -147,7 +147,7 @@ describe('InputWrapperComponent', () => {
 
   it('should not show the errorText when the control is pristine outside of a form', async () => {
     component.wrapper.errorText = 'The field contains errors.';
-    component.wrapper.pristine = true;
+    component.wrapper.isDirty = false;
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
@@ -158,7 +158,7 @@ describe('InputWrapperComponent', () => {
 
   it('should not show the errorText when the control is dirty and valid outside of a form', async () => {
     component.wrapper.errorText = 'The field contains errors.';
-    component.wrapper.pristine = false;
+    component.wrapper.isDirty = true;
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
@@ -169,7 +169,7 @@ describe('InputWrapperComponent', () => {
 
   it('should show the errorText when the control is dirty and invalid outside of a form', async () => {
     component.wrapper.errorText = 'The field contains errors.';
-    component.wrapper.pristine = false;
+    component.wrapper.isDirty = true;
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
@@ -181,8 +181,8 @@ describe('InputWrapperComponent', () => {
 
   it('should not show the sucessText when the control is pristine outside of a form', async () => {
     component.wrapper.successText = 'The field is valid.';
-    component.wrapper.pristine = true;
-    component.wrapper.isValid = false;
+    component.wrapper.isDirty = false;
+    component.wrapper.isValid = true;
     fixture.detectChanges();
 
     const smallSuccessElement = find_pInsmallIndiv();
@@ -192,7 +192,7 @@ describe('InputWrapperComponent', () => {
 
   it('should not show the sucessText when the control is dirty and invalid outside of a form', async () => {
     component.wrapper.successText = 'The field is valid.';
-    component.wrapper.pristine = false;
+    component.wrapper.isDirty = true;
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
@@ -203,7 +203,7 @@ describe('InputWrapperComponent', () => {
 
   it('should show the sucessText when the control is dirty and valid outside of a form', async () => {
     component.wrapper.successText = 'The field is valid.';
-    component.wrapper.pristine = false;
+    component.wrapper.isDirty = true;
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
@@ -211,6 +211,30 @@ describe('InputWrapperComponent', () => {
 
     expect(smallSucessElement).toBeTruthy();
     expect(smallSucessElement.innerText).toBe(component.wrapper.successText);
+  });
+
+  it('should add class ng-valid and remove class ng-invalid when the input is valid outside of a form', async () => {
+    component.wrapper.isValid = true;
+    fixture.detectChanges();
+
+    expect(inputElement.classList).toContain('ng-valid');
+    expect(inputElement.classList).not.toContain('ng-invalid');
+  });
+
+  it('should add class ng-invalid and remove class ng-valid when the input is invalid outside of a form', async () => {
+    component.wrapper.isValid = false;
+    fixture.detectChanges();
+
+    expect(inputElement.classList).toContain('ng-invalid');
+    expect(inputElement.classList).not.toContain('ng-valid');
+  });
+
+  it('should add class ng-pristine and remove class ng-dirty when the input is pristine outside of a form', async () => {
+    component.wrapper.isDirty = false;
+    fixture.detectChanges();
+
+    expect(inputElement.classList).toContain('ng-pristine');
+    expect(inputElement.classList).not.toContain('ng-dirty');
   });
 
   it('should...', async () => {});

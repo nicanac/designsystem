@@ -37,7 +37,7 @@
 <strong>Input with descriptionText aligned to the right</strong>
 <inf-input-wrapper
   labelText="Label"
-  descriptionText="This is a description of the input"
+  descriptionText="0/10"
   [descriptionRight]="true"
   labelFor="label-descriptionright-input"
   [optional]="true"
@@ -88,10 +88,7 @@
     placeholder="Placeholder"
   />
   <ng-template #descriptionContent>
-    <p>
-      <strong>This</strong> is a
-      <span style="color: blueviolet">field</span> description
-    </p>
+    <p><strong style="color: red">101</strong>/100</p>
   </ng-template>
 </inf-input-wrapper>
 <p-divider />
@@ -121,7 +118,7 @@
   errorText="Text must contains 2 letters minimum."
   successText="The field has a valid value."
   [isValid]="isValid"
-  [pristine]="isInputPristine"
+  [isDirty]="isInputDirty"
 >
   <input
     id="required-label-input"
@@ -139,7 +136,7 @@
   labelText="Label"
   labelFor="required-label-input-errorcontent"
   [isValid]="isValidContent"
-  [pristine]="isInputContentPristine"
+  [isDirty]="isInputContentDirty"
 >
   <input
     id="required-label-input-errorcontent"

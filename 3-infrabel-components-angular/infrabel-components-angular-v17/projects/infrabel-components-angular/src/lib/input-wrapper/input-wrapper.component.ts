@@ -10,7 +10,6 @@ import {
   TemplateRef,
   input,
 } from '@angular/core';
-import { Form, FormControl } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
@@ -37,9 +36,6 @@ export class InputWrapperComponent implements AfterContentInit {
   @Input() descriptionText?: string;
   @Input() successText?: string;
   @Input() errorText?: string;
-  @Input() pristine?: boolean = true;
-  @Input() ngForm?: Form;
-  @Input() formControl?: FormControl;
 
   @ContentChild('descriptionContent') descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
@@ -50,6 +46,7 @@ export class InputWrapperComponent implements AfterContentInit {
   ariaDescribedby?: string;
   private _labelFor: string;
   private _isValid: boolean;
+  private _isDirty: boolean;
 
   constructor(
     @Inject(DOCUMENT) private doc: Document,
@@ -62,18 +59,28 @@ export class InputWrapperComponent implements AfterContentInit {
   get isValid() {
     return this._isValid;
   }
+  get isDirty() {
+    return this._isDirty;
+  }
 
   @Input({ required: true }) set labelFor(val: string) {
     this._labelFor = val;
     this.ariaDescribedby = `${this._labelFor}-described-by`;
   }
+  @Input() set isDirty(val: boolean) {
+    this._isDirty = val;
+    this.switchInputClasses(this._isDirty, 'ng-dirty', 'ng-pristine');
+  }
   @Input() set isValid(val: boolean) {
     this._isValid = val;
-    if (this.ngForm || this.formControl || !this._labelFor) return;
+    this.switchInputClasses(this._isValid, 'ng-valid', 'ng-invalid');
+  }
+
+  switchInputClasses(predicate: boolean, toAdd: string, toRemove: string) {
     const inputElement = this.doc.getElementById(this._labelFor);
     if (!inputElement) return;
-    this.renderer.addClass(inputElement, val ? 'ng-valid' : 'ng-invalid');
-    this.renderer.removeClass(inputElement, val ? 'ng-invalid' : 'ng-valid');
+    this.renderer.addClass(inputElement, predicate ? toAdd : toRemove);
+    this.renderer.removeClass(inputElement, predicate ? toRemove : toAdd);
   }
 
   showDescribedBy(): boolean {

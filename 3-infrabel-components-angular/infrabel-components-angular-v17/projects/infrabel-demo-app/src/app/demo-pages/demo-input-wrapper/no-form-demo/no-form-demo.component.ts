@@ -13,20 +13,20 @@ import { InputWrapperComponent } from '../../../../../../infrabel-components-ang
 })
 export class NoFormDemoComponent {
   isValid: boolean = null;
-  isInputPristine = true;
+  isInputDirty = false;
   $isInputValid: Subject<boolean> = new Subject<boolean>();
   isValidContent: boolean = null;
-  isInputContentPristine = true;
+  isInputContentDirty = false;
   $isInputValidErrorContent: Subject<boolean> = new Subject<boolean>();
 
   onInputChanged(e: Event) {
-    this.isInputPristine = false;
+    this.isInputDirty = true;
     const val = (e.target as HTMLInputElement).value;
     this.isValid = !!val && val.length > 1;
   }
 
   onInputTemplateContentChanged(e: Event) {
-    this.isInputContentPristine = false;
+    this.isInputContentDirty = true;
     const val = (e.target as HTMLInputElement).value;
     this.isValidContent = !!val && val.length > 1;
   }

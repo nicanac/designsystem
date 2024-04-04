@@ -10,11 +10,8 @@
     labelFor="required-input-form-reactive"
     errorText="This field is required."
     successText="This field is valid."
-    [isValid]="
-      reactiveFormGroup.controls['requiredInputFormValue'].valid ||
-      reactiveFormGroup.controls['requiredInputFormValue'].pristine
-    "
-    [formControl]="reactiveFormGroup.controls['requiredInputFormValue']"
+    [isDirty]="reactiveFormGroup.controls['requiredInputFormValue'].dirty"
+    [isValid]="reactiveFormGroup.controls['requiredInputFormValue'].valid"
   >
     <input
       #input
@@ -33,11 +30,12 @@
   <inf-input-wrapper
     labelText="Label"
     labelFor="required-inputcontent-form-reactive"
-    [isValid]="
-      reactiveFormGroup.controls['requiredInputContentFormValue'].valid ||
-      reactiveFormGroup.controls['requiredInputContentFormValue'].pristine
+    [isDirty]="
+      reactiveFormGroup.controls['requiredInputContentFormValue'].dirty
     "
-    [formControl]="reactiveFormGroup.controls['requiredInputContentFormValue']"
+    [isValid]="
+      reactiveFormGroup.controls['requiredInputContentFormValue'].valid
+    "
   >
     <input
       #input
