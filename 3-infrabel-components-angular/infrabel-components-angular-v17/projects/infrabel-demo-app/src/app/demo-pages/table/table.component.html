@@ -10,21 +10,20 @@
                     <th>
                         <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                     </th>
-                    <th pSortableColumn="prod">Product <p-sortIcon field="prod"></p-sortIcon></th>
-                    <th pSortableColumn="stat">Status <p-sortIcon field="stat"></p-sortIcon></th>
-                    <th pSortableColumn="loc">Location <p-sortIcon field="loc"></p-sortIcon></th>
-                    <th pSortableColumn="time">Time <p-sortIcon field="time"></p-sortIcon></th>
-                    <th pSortableColumn="user">Participants <p-sortIcon field="user"></p-sortIcon></th>
-                    <th pSortableColumn="action">Action <p-sortIcon field="action"></p-sortIcon></th>
-                    <th></th>
+                    <th pSortableColumn="prod">Product&nbsp;<p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat">Status&nbsp;<p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc">Location&nbsp;<p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time">Time&nbsp;<p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user">Participants&nbsp;<p-sortIcon field="user"></p-sortIcon></th>
+                    <th pSortableColumn="action">Action&nbsp;<p-sortIcon field="action"></p-sortIcon></th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users>
                 <tr>
-                    <td>
+                    <td  class="cell--shrink">
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
-                    <td>
+                    <td class="cell--grow">
                         <strong>{{ users.prod }}</strong> <br>
                         <small>{{ users.loc }}</small>
                     </td>
@@ -46,16 +45,16 @@
                     </td>
                     <td>
                         <div class="flex-align-center gap-s">
-                            <p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>
+                            <p-avatar [image]="users.image" shape="circle"></p-avatar>
                             {{ users.user }}
                         </div>
                     </td>
-                    <td>
-                        <p-button label="Button" [outlined]="true"></p-button>
-                        <p-button label="Button"></p-button> 
-                    </td>
-                    <td>
-                        <button
+                    <td class="cell--shrink">
+                        <div class="flex-align-center gap-l">
+                            <p-button label="Button" [outlined]="true"></p-button>
+                            <p-button label="Button"></p-button> 
+                        
+                            <button
                             pButton
                             class="tooltip-icon"
                             infTooltip="Plain Tooltip Text"
@@ -63,6 +62,7 @@
                             label="?"
                             tooltipEvent="hover|focus"
                             ></button>
+                        </div>
                     </td>
                 </tr>
             </ng-template>
@@ -70,42 +70,66 @@
     </div>
 
     <h3 class="section-title --subtitle">Responsiveness</h3>
-    <div class="section-box --large --extended">
-        <p>Sort</p>
-        <p-table [value]="users" [tableStyle]="{ 'min-width': '60rem' }">
+    <div class="section-box --large --extended --transparent">
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template pTemplate="header">
                 <tr>
-                    <th>
+                    <th class="cell--shrink cell--sticky">
                         <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
                     </th>
-                    <th pSortableColumn="prod" style="width: 20%;">Product <p-sortIcon field="prod"></p-sortIcon></th>
-                    <th pSortableColumn="stat" style="width: 20%;">Status <p-sortIcon field="stat"></p-sortIcon></th>
-                    <th pSortableColumn="loc" style="width: 20%;">Location <p-sortIcon field="loc"></p-sortIcon></th>
-                    <th pSortableColumn="time" style="width: 20%;">Time <p-sortIcon field="time"></p-sortIcon></th>
-                    <th pSortableColumn="user" style="width: 20%;">Participants <p-sortIcon field="user"></p-sortIcon></th>
-                    <th pSortableColumn="action" style="width: 20%;">Action <p-sortIcon field="action"></p-sortIcon></th>
+                    <th class="cell--shrink cell--sticky" pSortableColumn="prod">Product&nbsp;<p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat">Status&nbsp;<p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc">Location&nbsp;<p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time">Time&nbsp;<p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user">Participants&nbsp;<p-sortIcon field="user"></p-sortIcon></th>
+                    <th class="cell--shrink cell--sticky" pSortableColumn="action">Action&nbsp;<p-sortIcon field="action"></p-sortIcon></th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users>
                 <tr>
-                    <td>
+                    <td  class="cell--shrink cell--sticky">
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
-                    <td>
-                        <i class="fa fa-mobile-iphone"></i>
-                        <p>{{ users.prod }} </p>
+                    <td class="cell--sticky">
+                        <strong>{{ users.prod }}</strong> <br>
                         <small>{{ users.loc }}</small>
                     </td>
                     <td>
                         <p-chip [label]="users.stat" [styleClass]="'p-chip--'+getSeverity(users.stat)">
                         </p-chip>
                     </td>
-                    <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
-                    <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
-                    <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
                     <td>
-                        <p-button label="Button" [outlined]="true"></p-button>
-                        <p-button label="Button"></p-button> 
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-map-location"></i>
+                            {{ users.loc }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>
+                            11:27
+                        </div>
+                    </td>
+                    <td class="cell--shrink">
+                        <div class="flex-align-center gap-s">
+                            <p-avatar [image]="users.image" shape="circle"></p-avatar>
+                            {{ users.user }}
+                        </div>
+                    </td>
+                    <td class="cell--shrink cell--sticky">
+                        <div class="flex-align-center gap-l">
+                            <p-button label="Button" [outlined]="true"></p-button>
+                            <p-button label="Button"></p-button> 
+                        
+                            <button
+                            pButton
+                            class="tooltip-icon"
+                            infTooltip="Plain Tooltip Text"
+                            tooltipPosition="top"
+                            label="?"
+                            tooltipEvent="hover|focus"
+                            ></button>
+                        </div>
                     </td>
                 </tr>
             </ng-template>

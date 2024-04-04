@@ -48,14 +48,14 @@ export class TableComponent {
   loading: boolean;
 
   users = [
-      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'https://cdn2.iconfinder.com/data/icons/devices-148/512/Airpod-1024.png' },
-      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: 'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
-      { prod: 'Brussels', stat: 'Warning', loc: 'Brussels', user: 'User 3', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
-      { prod: 'Johannesbourg', stat: 'Success', loc: 'Brussels', user: 'User 4', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
-      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
-      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'https://a2i2.com/wp-content/uploads/2019/03/blue_books_icon.png' },
-      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
-      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
+      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'https://i.pravatar.cc/400?img=37' },
+      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: 'https://i.pravatar.cc/400?img=52' },
+      { prod: 'Brussels', stat: 'Warning', loc: 'Brussels', user: 'User 3', image:'https://i.pravatar.cc/400?img=62' },
+      { prod: 'Johannesbourg', stat: 'Success', loc: 'Brussels', user: 'User 4', image:'https://i.pravatar.cc/400?img=22' },
+      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'https://i.pravatar.cc/400?img=12' },
+      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'https://i.pravatar.cc/400?img=21' },
+      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'https://i.pravatar.cc/400?img=65' },
+      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'https://i.pravatar.cc/400?img=62' },
     ];
   
     cols = [

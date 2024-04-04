@@ -1,3 +1,8 @@
+.p-datatable-wrapper {
+    @include make-custom-scrollbar('x');
+    padding-bottom: var(--spacing-s);
+}
+
 .p-datatable {
     @include text-small;
 
@@ -76,6 +81,7 @@
                     border-color: var(--theme-text); 
                 }
             }
+
         } 
             
         td {
@@ -89,10 +95,6 @@
 
             &:last-child {
                 padding-right: var(--spacing-l);
-            }
-
-            p-button + p-button {
-                margin-left: var(--spacing-l);
             }
 
             &::before { // Cell background
@@ -117,10 +119,11 @@
                 border-top-right-radius: var(--radius-s);
                 border-bottom-right-radius: var(--radius-s);
             }
+
         }  
     }
 
- // Highilight sorted column'cells.
+    // Highilight sorted column'cells.
     @for $i from 1 through 20 {
         &:has(th.p-sortable-column.p-highlight:nth-child(#{$i})) {
             tbody tr td:nth-child(#{$i}) {
@@ -130,7 +133,40 @@
             }
         }
     }
-  
-  
-  
+
+
+    
+    //  Column sizing 
+    td, th {
+        &.cell--shrink {
+            width: 1%;
+        }
+    
+        &.cell--sticky {
+            z-index: 1;
+            position: sticky;
+
+            &:is(th) {
+                background-color: var(--theme-bg-page);
+            }
+            
+            &::before {
+                background-color: var(--theme-bg-page-lvl-100);
+            }
+            
+            &:first-child {
+                left: 0;
+            }
+    
+            &:first-child:has(p-tableheadercheckbox) +  .cell--sticky,
+            &:first-child:has(p-tablecheckbox) +  .cell--sticky {
+                left: 4.2rem;
+            }
+    
+            &:last-child {
+                right: 0;
+            }
+        }
+    }
 }
+
