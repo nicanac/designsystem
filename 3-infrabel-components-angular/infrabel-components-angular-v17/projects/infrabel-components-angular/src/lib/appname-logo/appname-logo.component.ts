@@ -12,4 +12,7 @@ import { Component, Input } from '@angular/core';
 })
 export class AppnameLogoComponent {
   @Input() title: string;
+  @Input() shortTitle: string;
+  @Input() code: string;
+  @Input() sidebar=false;
 }
