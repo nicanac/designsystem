@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { AccordionModule } from 'primeng/accordion';
-import { TagModule } from 'primeng/tag';
+import { ChipModule } from 'primeng/chip';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
 import { LabelTextDirective, PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
@@ -25,7 +25,7 @@ interface ListElement {
     CommonModule,
     DemoPageTitleComponent,
     AccordionModule,
-    TagModule,
+    ChipModule,
     BadgeModule,
     ButtonModule,
     LabelTextDirective,
