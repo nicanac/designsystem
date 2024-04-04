@@ -6,12 +6,19 @@
         padding-bottom: 2rem;
     }
 
+    th {
+        vertical-align: bottom;
+        p-tableheadercheckbox {
+            display: block;
+        }
+    }
+
     tbody {
         tr {
             position: relative;
             z-index: 0;
             
-            &::after {
+            &::after { // Table Row box style
                 content:'';
                 position: absolute;
                 top: calc(#{var(--spacing-xs)} / 2);

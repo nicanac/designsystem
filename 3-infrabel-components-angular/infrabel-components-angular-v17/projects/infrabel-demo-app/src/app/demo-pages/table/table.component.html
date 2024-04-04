@@ -17,6 +17,7 @@
                     <th>Time</th>
                     <th>Participants</th>
                     <th>Action</th>
+                    <th></th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users>
@@ -55,6 +56,16 @@
                         <p-button label="Button" [outlined]="true"></p-button>
                         <p-button label="Button"></p-button> 
                     </td>
+                    <td>
+                        <button
+                            pButton
+                            class="tooltip-icon"
+                            infTooltip="Plain Tooltip Text"
+                            tooltipPosition="top"
+                            label="?"
+                            tooltipEvent="hover|focus"
+                            ></button>
+                    </td>
                 </tr>
             </ng-template>
         </p-table>
@@ -66,19 +77,22 @@
         <p-table [value]="users" [tableStyle]="{ 'min-width': '60rem' }">
             <ng-template pTemplate="header">
                 <tr>
-                    <td>
+                    <th></th>
+                    <th>
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
-                    </td>
-                    <th pSortableColumn="prod" style="width:20%">Product <p-sortIcon field="prod"></p-sortIcon></th>
-                    <th pSortableColumn="stat" style="width:20%">Status <p-sortIcon field="stat"></p-sortIcon></th>
-                    <th pSortableColumn="loc" style="width:20%">Location <p-sortIcon field="loc"></p-sortIcon></th>
-                    <th pSortableColumn="time" style="width:20%">Time <p-sortIcon field="time"></p-sortIcon></th>
-                    <th pSortableColumn="user" style="width:20%">Participants <p-sortIcon field="user"></p-sortIcon></th>
-                    <th pSortableColumn="action" style="width:20%">Action <p-sortIcon field="action"></p-sortIcon></th>
+                    </th>
+                    <th pSortableColumn="prod">Product <p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat">Status <p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc">Location <p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time">Time <p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user">Participants <p-sortIcon field="user"></p-sortIcon></th>
+                    <th pSortableColumn="action">Action <p-sortIcon field="action"></p-sortIcon></th>
+                    <th></th>
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users>
                 <tr>
+                    <td><i class="fas fa-grip-vertical"></i></td>
                     <td>
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
@@ -87,7 +101,10 @@
                         <p>{{ users.prod }} </p>
                         <small>{{ users.loc }}</small>
                     </td>
-                    <td><p-tag [value]="users.stat" [severity]="getSeverity(users.stat)"></p-tag></td>
+                    <td>
+                        <p-chip [label]="users.stat" [styleClass]="'p-chip--'+getSeverity(users.stat)">
+                        </p-chip>
+                    </td>
                     <td><i class="fa fa-map-location"></i> {{ users.loc }}</td>
                     <td><i class="fa fa-clock-rotate-left"></i>11:27</td>
                     <td><p-avatar image="https://primefaces.org/cdn/primeng/images/demo/avatar/onyamalimba.png" shape="circle"></p-avatar>{{ users.user }}</td>
@@ -95,6 +112,7 @@
                         <p-button label="Button" [outlined]="true"></p-button>
                         <p-button label="Button"></p-button> 
                     </td>
+                    <td></td>
                 </tr>
             </ng-template>
         </p-table>

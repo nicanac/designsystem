@@ -11,6 +11,7 @@ import { MessageService } from 'primeng/api';
 import {AvatarModule} from 'primeng/avatar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { ChipModule } from 'primeng/chip';
+import { TooltipDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 interface User {
   prod: string;
@@ -36,7 +37,8 @@ interface User {
     DropdownModule,
     AvatarModule,
     CommonModule,
-    ChipModule
+    ChipModule,
+    TooltipDirective
   ],
   providers: [MessageService],
   templateUrl: './table.component.html',
