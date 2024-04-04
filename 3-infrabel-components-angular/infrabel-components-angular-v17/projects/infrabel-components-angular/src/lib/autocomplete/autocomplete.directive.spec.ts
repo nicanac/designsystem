@@ -1,12 +1,12 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 import {
   NoopAnimationsModule,
   provideAnimations,
 } from '@angular/platform-browser/animations';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { AutocompleteDirective } from './autocomplete.directive';
-import { NgModel } from '@angular/forms';
 
 @Component({
   template: `
@@ -19,7 +19,7 @@ import { NgModel } from '@angular/forms';
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [AutoCompleteModule, NgModel, AutocompleteDirective],
+  imports: [AutoCompleteModule, FormsModule, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })
@@ -47,7 +47,7 @@ class NoDirectiveComponent {
     </p-autoComplete>
   `,
   standalone: true,
-  imports: [NgModel, AutoCompleteModule, AutocompleteDirective],
+  imports: [AutoCompleteModule, FormsModule, AutocompleteDirective],
 
   providers: [provideAnimations()],
 })
