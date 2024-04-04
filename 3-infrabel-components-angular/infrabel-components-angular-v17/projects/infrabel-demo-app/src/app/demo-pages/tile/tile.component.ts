@@ -3,10 +3,10 @@ import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.
 import { CardModule } from 'primeng/card';
 
 interface Item{
-  title: String;
-  content: String;
-  icon?: String;
-  secondIcon: String;
+  title: string;
+  content: string;
+  icon?: string;
+  secondIcon: string;
 }
 @Component({
   selector: 'demo-tile',

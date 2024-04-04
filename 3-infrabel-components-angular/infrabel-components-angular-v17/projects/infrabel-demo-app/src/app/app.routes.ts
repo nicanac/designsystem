@@ -139,12 +139,6 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'time-picker',
-    component: TimePickerPageComponent,
-    title: 'Time picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
@@ -173,6 +167,12 @@ export const formRoutes: Routes = [
     component: DatePickerComponent,
     title: 'Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'time-picker',
+    component: TimePickerPageComponent,
+    title: 'Time picker',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-switch',
@@ -279,7 +279,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'table',
@@ -330,13 +330,13 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'carrousel',
@@ -408,7 +408,7 @@ export const indicatorsRoutes: Routes = [
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'tag',

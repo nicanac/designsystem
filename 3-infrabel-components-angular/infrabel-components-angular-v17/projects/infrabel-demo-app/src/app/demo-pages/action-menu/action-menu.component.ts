@@ -5,7 +5,7 @@ import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
 import {
-  ActionMenuComponent,
+  DismissAutoCloseDirective,
   LabelTextDirective,
   PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
@@ -14,7 +14,7 @@ import {
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
-    ActionMenuComponent,
+    DismissAutoCloseDirective,
     FormsModule,
     TieredMenuModule,
     InputSwitchModule,

@@ -2,7 +2,6 @@
  * Public API Surface of infrabel-library
  */
 
-export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';

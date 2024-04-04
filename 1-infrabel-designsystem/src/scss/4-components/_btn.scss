@@ -24,9 +24,19 @@
 }
 
 
-@mixin make-btn-group {
+@mixin make-btn-group($align:"left") {
   display: flex;
   gap: var(--spacing-l);
+  
+  @if($align == 'center') {
+    justify-content: center;
+  } 
+  @else if($align == 'right') {
+    justify-content: flex-end;
+  }
+  @else {
+    justify-content: flex-start;
+  }
 
   @include media('max', 'phone') {
     flex-direction: column;
@@ -38,5 +48,22 @@
         width: 100%;
       }
     }
+  }
+}
+
+// Styles
+// ----------------------------------------------------------------
+
+.button-group {
+  width: 100%;
+  @include make-btn-group;
+  margin-top: var(--spacing-xxl);
+
+  &--right {
+    justify-content: flex-end;
+  }
+
+  &--center {
+    justify-content: center;
   }
 }

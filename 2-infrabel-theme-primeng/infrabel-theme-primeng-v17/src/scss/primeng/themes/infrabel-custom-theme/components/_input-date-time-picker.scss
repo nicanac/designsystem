@@ -445,6 +445,11 @@ p-calendar .p-datepicker.p-datepicker-timeonly {
             display: inline-flex;
             align-items: center; 
             height: 2.4rem;
+
+            &.p-timepicker-unit {
+              margin-left: var(--spacing-xs);
+              @include text-xs;
+            }
           }
       }
       
@@ -468,10 +473,5 @@ p-calendar .p-datepicker.p-datepicker-timeonly {
           margin-left: var(--spacing-xxl);
       }
 
-    }
-
-    .p-timepicker-unit {
-      margin-left: var(--spacing-xs);
-      @include text-xs;
     }
 } 
