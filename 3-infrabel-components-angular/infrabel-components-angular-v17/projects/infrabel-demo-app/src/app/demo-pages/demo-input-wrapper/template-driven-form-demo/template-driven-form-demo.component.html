@@ -1,0 +1,78 @@
+<h4>Template driven form</h4>
+<form
+  (ngSubmit)="onSubmit()"
+  #labelInputForm="ngForm"
+>
+  <!-- ERRORTEXT -->
+  <strong>Required input with errorText</strong>
+  <inf-input-wrapper
+    labelText="Label"
+    labelFor="required-label-input-form"
+    errorText="This field is required."
+    successText="This field is valid."
+    [isValid]="requiredInputForm.valid"
+    [isDirty]="requiredInputForm.dirty"
+  >
+    <input
+      #requiredInputForm="ngModel"
+      required
+      name="required-label-input-form"
+      id="required-label-input-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.requiredInputValue"
+    />
+  </inf-input-wrapper>
+  <p-divider />
+
+  <!-- ERRORCONTENT -->
+  <strong>Required input with errorContent</strong>
+  <inf-input-wrapper
+    labelText="Label"
+    labelFor="required-input-content-form"
+    [isDirty]="requiredInputContentForm.dirty"
+    [isValid]="requiredInputContentForm.valid"
+  >
+    <input
+      #requiredInputContentForm="ngModel"
+      required
+      name="required-input-content-form"
+      id="required-input-content-form"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      [(ngModel)]="templateFormModel.requiredInputContentValue"
+    />
+    <ng-template #errorContent>
+      <p>
+        <strong>This field </strong> is
+        <span style="color: red"> extremely</span> required.
+      </p>
+    </ng-template>
+    <ng-template #successContent>
+      <p>
+        <strong>This field </strong> is
+        <span style="color: green"> extremely</span> valid.
+      </p>
+    </ng-template>
+  </inf-input-wrapper>
+  <p-divider />
+
+  <!-- BUTTONS -->
+  <div class="button-group">
+    <p-button
+      type="submit"
+      [disabled]="!labelInputForm.form.valid"
+    >
+      Submit
+    </p-button>
+    <p-button
+      type="button"
+      (click)="labelInputForm.reset()"
+      >Reset</p-button
+    >
+  </div>
+</form>
+<p>Value: {{ templateFormModel | json }}</p>
+<p [hidden]="!labelInputForm.submitted">Form Submitted</p>
