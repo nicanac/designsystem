@@ -11,6 +11,12 @@
   mode="advanced"
   [fileLimit]="fileLimit"
   [customUpload]="true"
+  [invalidFileLimitMessageDetail]="invalidFileLimitMessageDetail"
+  [invalidFileLimitMessageSummary]="invalidFileLimitMessageSummary"
+  [invalidFileSizeMessageDetail]="invalidFileSizeMessageDetail"
+  [invalidFileSizeMessageSummary]="invalidFileSizeMessageSummary"
+  [invalidFileTypeMessageDetail]="invalidFileTypeMessageDetail"
+  [invalidFileTypeMessageSummary]="invalidFileTypeMessageSummary"
   (onSelect)="onFileUploadSelect($event)"
   (uploadHandler)="uploadHandler($event)"
   (onClear)="clear()"
@@ -139,12 +145,7 @@
           </span>
         </li>
         @if(hasNameInErrors(i)) {
-          @if(hasNameRequired(i)) {
-            <span class="rename-file-error-message">{{ 'infrabel.upload.invalidFileNameRequired' | translate }}</span>
-          }
-          @else if(hasInvalidName(i)) {
-            <span class="rename-file-error-message">{{ 'infrabel.upload.invalidFileNamePattern' | translate }}</span>
-          }
+          <span class="rename-file-error-message">{{ getNameError(i) | translate }}</span>
         }
       }
       </div>
