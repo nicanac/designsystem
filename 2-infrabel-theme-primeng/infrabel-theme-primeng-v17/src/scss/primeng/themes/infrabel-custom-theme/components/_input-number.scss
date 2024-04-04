@@ -1,16 +1,30 @@
 p-inputnumber {
-    display: flex;
-    width: 100%;
+    &.p-inputwrapper {
+        width: auto;
+    }
 }
 
 .p-inputnumber {
+    display: flex;
     width: 100%;
 
     .p-inputtext {
         min-width: auto;
         border-radius: 0;
-        border-left-color: transparent;
-        border-right-color: transparent;
+        border-left: none;
+        border-right: none;
+    }
+
+    &--small {
+        width: auto;
+
+        .p-inputtext {
+            width: 4.6rem;
+            flex-grow: 0;
+            text-align: center;
+            padding-left: var(--spacing-xs);
+            padding-right: var(--spacing-xs);
+        } 
     }
 
     
@@ -20,8 +34,7 @@ p-inputnumber {
         flex-grow: 0;
         flex-shrink: 0;
         height: 100%;
-        width: auto;
-        aspect-ratio: 1 / 1;
+        width: 4.6rem;
         border-radius: var(--radius-m);
         background-color: var(--theme-button-primary-surface);
         color: var(--theme-button-primary-text);
@@ -43,5 +56,16 @@ p-inputnumber {
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
         }
+    }
+
+    &:has(input[disabled] ){
+        & > * {
+            color: var(--theme-text-disabled);
+            background-color: var(--theme-disabled-surface);
+            border-color: currentColor;
+        }
+
+
+       
     }
 }
