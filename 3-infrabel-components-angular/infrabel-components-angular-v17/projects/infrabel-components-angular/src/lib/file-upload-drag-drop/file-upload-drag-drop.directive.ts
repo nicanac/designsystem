@@ -10,7 +10,7 @@ import { FileUpload } from 'primeng/fileupload';
 export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
   private noDisplayClass = 'nodisplay';
 
-  private droppedElement: HTMLElement | undefined;
+  private defaultElement: HTMLElement | undefined;
   private draggedElement: HTMLElement | undefined;
 
   private injector = inject(Injector);
@@ -36,15 +36,15 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
 
       const targetElement = this.fileUpload.content.nativeElement;
 
+      this.defaultElement = this.elementRef.nativeElement.querySelector(
+        '.default-container'
+      ) as HTMLElement;
+
       this.draggedElement = this.elementRef.nativeElement.querySelector(
-        '.drag-container'
+        '.dragged-container'
       ) as HTMLElement;
 
-      this.droppedElement = this.elementRef.nativeElement.querySelector(
-        '.drop-container'
-      ) as HTMLElement;
-
-      if (targetElement && this.draggedElement && this.droppedElement) {
+      if (targetElement && this.defaultElement && this.draggedElement) {
         this.dragOver.set(false);
 
         targetElement.addEventListener('dragover', () => {
@@ -64,11 +64,11 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
 
   private showDraggedElement(dragOver: boolean | undefined) {
     if (dragOver) {
-      this.renderer.addClass(this.draggedElement, this.noDisplayClass);
-      this.renderer.removeClass(this.droppedElement, this.noDisplayClass);
-    } else {
+      this.renderer.addClass(this.defaultElement, this.noDisplayClass);
       this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
-      this.renderer.addClass(this.droppedElement, this.noDisplayClass);
+    } else {
+      this.renderer.removeClass(this.defaultElement, this.noDisplayClass);
+      this.renderer.addClass(this.draggedElement, this.noDisplayClass);
     }
   }
 }
