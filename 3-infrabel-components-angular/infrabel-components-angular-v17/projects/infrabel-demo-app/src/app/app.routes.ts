@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 import {
-  DemoActionMenuComponent,
-  AppnameLogoPageComponent,
   AccordionComponent,
   AccordionFAQComponent,
+  AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
   ButtonComponent,
@@ -12,15 +11,18 @@ import {
   CheckboxComponent,
   CounterComponent,
   DatePickerComponent,
+  DemoActionMenuComponent,
+  DemoInputWrapperComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
-  FooterComponent,
   EmptyPageComponent,
+  FooterComponent,
+  HeaderNavigationComponent,
   IconButtonComponent,
   IconsComponent,
-  InputLabeledComponent,
+  IllustrativeIconsComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -33,17 +35,15 @@ import {
   RangeDatePickerComponent,
   SearchBarComponent,
   SheetDialogComponent,
-  TagPageComponent,
+  StatusComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
+  TagPageComponent,
   TextAreaComponent,
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  StatusComponent,
-  IllustrativeIconsComponent,
-  HeaderNavigationComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -118,12 +118,11 @@ export const actionRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
-
 export const formRoutes: Routes = [
   {
-    path: 'input-field',
-    component: InputLabeledComponent,
-    title: 'Input Field',
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input wrapper',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
