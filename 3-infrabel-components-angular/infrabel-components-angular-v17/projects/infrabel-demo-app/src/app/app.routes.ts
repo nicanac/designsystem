@@ -278,7 +278,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'table',
@@ -407,7 +407,7 @@ export const indicatorsRoutes: Routes = [
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'tag',
