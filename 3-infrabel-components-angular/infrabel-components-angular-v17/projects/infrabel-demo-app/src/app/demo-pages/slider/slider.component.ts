@@ -23,7 +23,6 @@ import { GapSliderDirective } from '../../../../../infrabel-components-angular/s
     NonOverlappingSliderDirective,
     ValuesRangePipe,
     GapSliderDirective,
-    
   ],
   providers: [ValuesRangePipe],
   templateUrl: './slider.component.html',
