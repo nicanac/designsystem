@@ -1,8 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipSliderDirective } from './tooltip-slider.directive';
 import { SliderModule } from 'primeng/slider';
-import { Component } from '@angular/core';
-
+import { Component, DebugElement } from '@angular/core';
+import { By } from '@angular/platform-browser';
 
 @Component({
   template: `
@@ -38,7 +38,7 @@ class TestSingleValueSliderComponent {
   imports: [SliderModule, TooltipSliderDirective],
 })
 class TestRangeValuesSliderComponent {
-  value= [0,100];
+  value = [0, 100];
   unit = '%';
 }
 
@@ -57,7 +57,7 @@ describe('TooltipsSliderDirective', () => {
       fixture.detectChanges();
     });
 
-     it('should create an instance of slider when a value is single one', () => {
+    it('should create an instance of slider when a value is single one', () => {
       expect(testSingleValueSliderComponent).toBeTruthy();
     });
 
@@ -65,15 +65,17 @@ describe('TooltipsSliderDirective', () => {
       testSingleValueSliderComponent.value = [200];
       testSingleValueSliderComponent.unit = '%';
       fixture.detectChanges();
-      const slider = fixture.nativeElement.querySelector('.p-slider');
-      const cursorElementArray = slider.querySelectorAll(
-        '.p-slider-handle',
-      ) as HTMLSpanElement[];
 
-      expect(cursorElementArray.length).toBe(1);
+      const sliderHandles = fixture.debugElement.queryAll(
+        By.css('.p-slider-handle'),
+      );
+      expect(sliderHandles.length).toBe(
+        testSingleValueSliderComponent.value.length,
+      );
 
-      cursorElementArray.forEach((span: HTMLSpanElement, index: number) => {
-        const tooltip = span.querySelector('.tooltip-slider');
+      sliderHandles.forEach((handle: DebugElement, index: number) => {
+        const tooltip = handle.nativeElement.querySelector('.tooltip-slider');
+        expect(tooltip).toBeTruthy();
         const expectedText = `${testSingleValueSliderComponent.value[index]}${
           testSingleValueSliderComponent.unit
             ? ' ' + testSingleValueSliderComponent.unit
@@ -102,18 +104,19 @@ describe('TooltipsSliderDirective', () => {
     });
 
     it('should add 2 tooltips when the slider handles a range of value', () => {
-      testRangeValuesSliderComponent.value = [0,100];
+      testRangeValuesSliderComponent.value = [0, 100];
       testRangeValuesSliderComponent.unit = '%';
       fixture.detectChanges();
-      const slider = fixture.nativeElement.querySelector('.p-slider');
-      const cursorElementArray = slider.querySelectorAll(
-        '.p-slider-handle',
-      ) as HTMLSpanElement[];
+      const sliderHandles = fixture.debugElement.queryAll(
+        By.css('.p-slider-handle'),
+      );
+      expect(sliderHandles.length).toBe(
+        testRangeValuesSliderComponent.value.length,
+      );
 
-      expect(cursorElementArray.length).toBe(2);
-
-      cursorElementArray.forEach((span: HTMLSpanElement, index: any) => {
-        const tooltip = span.querySelector('.tooltip-slider');
+      sliderHandles.forEach((handle: DebugElement, index: number) => {
+        const tooltip = handle.nativeElement.querySelector('.tooltip-slider');
+        expect(tooltip).toBeTruthy();
         const expectedText = `${testRangeValuesSliderComponent.value[index]}${
           testRangeValuesSliderComponent.unit
             ? ' ' + testRangeValuesSliderComponent.unit
