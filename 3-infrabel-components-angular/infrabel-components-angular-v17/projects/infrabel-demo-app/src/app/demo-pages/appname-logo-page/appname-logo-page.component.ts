@@ -10,5 +10,5 @@ import { AppnameLogoComponent } from '../../../../../infrabel-components-angular
   styleUrl: './appname-logo-page.component.scss'
 })
 export class AppnameLogoPageComponent {
-
+  app = { title: 'Click & Ride', short: 'C&Ride', code: 'C & R' };
 }

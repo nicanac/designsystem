@@ -112,8 +112,8 @@ p-button {
             }
             
             &:active {
-                background-color: var(--theme-button-secondary-surface-pressed);
-            }
+                background-color: var(--theme-button-icon-surface-pressed);
+            }   
             
             &.p-disabled {
                 color: var(--theme-disabled-text);
@@ -177,7 +177,8 @@ p-button {
     position: relative;
     padding: 0;
     border-radius: 0;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.4rem;
+    font-weight: 400;
 
     &:is(a) {
         color: var(--theme-primary);

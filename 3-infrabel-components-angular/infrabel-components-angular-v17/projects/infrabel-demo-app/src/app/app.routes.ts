@@ -22,6 +22,7 @@ import {
   FooterComponent,
   IconButtonComponent,
   IconsComponent,
+  IllustrativeIconsComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -35,6 +36,7 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   StatusComponent,
+  StepperComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
@@ -45,7 +47,6 @@ import {
   TooltipComponent,
   CarouselComponent
 } from './demo-pages';
-import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -77,7 +78,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'illustrative-icons',
     component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -86,7 +87,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icon-button',
@@ -104,7 +105,7 @@ export const actionRoutes: Routes = [
     path: 'theme-switch',
     component: DemoThemeSwitchComponent,
     title: 'Theme switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'action-button',
@@ -178,7 +179,7 @@ export const formRoutes: Routes = [
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-counter',
@@ -262,9 +263,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'stepper',
-    component: EmptyPageComponent,
+    component: StepperComponent,
     title: 'Stepper',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'tabs',
@@ -414,7 +415,7 @@ export const indicatorsRoutes: Routes = [
     path: 'tag',
     component: TagPageComponent,
     title: 'Tag',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'skeleton-loading',
