@@ -62,7 +62,11 @@
     </div>
 
 
+
+
+
     <h3 class="section-title --subtitle">Table with Select and Sortings</h3>
+
     <div class="section-box --large --extended --transparent">
         <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template pTemplate="header">
@@ -129,7 +133,82 @@
         </p-table>
     </div>
 
+
+
+
+    <h3 class="section-title --subtitle">Responsive columns removal</h3>
+
+    <div class="section-box --large --extended --transparent">
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>
+                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th>Product</th>
+                    <th class="--max-tablet--hidden">Status</th>
+                    <th class="--max-desktop--hidden">Location</th>
+                    <th class="--max-large--hidden">Time</th>
+                    <th class="--max-maxlayout--hidden">Participants</th>
+                    <th>Action</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users>
+                <tr>
+                    <td  class="cell--shrink">
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <strong>{{ users.prod }}</strong> <br>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td class="--max-tablet--hidden">
+                        <p-chip [label]="users.stat" [styleClass]="'p-chip--'+getSeverity(users.stat)">
+                        </p-chip>
+                    </td>
+                    <td class="--max-desktop--hidden">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-map-location"></i>
+                            {{ users.loc }}
+                        </div>
+                    </td>
+                    <td class="--max-large--hidden">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>
+                            11:27
+                        </div>
+                    </td>
+                    <td class="--max-maxlayout--hidden">
+                        <div class="flex-align-center gap-s">
+                            <p-avatar [image]="users.image" shape="circle"></p-avatar>
+                            {{ users.user }}
+                        </div>
+                    </td>
+                    <td class="cell--shrink">
+                        <div class="flex-align-center gap-l">
+                            <p-button class="--max-tablet--hidden" label="Button" [outlined]="true"></p-button>
+                            <p-button label="Button"></p-button> 
+                        
+                            <button
+                            pButton
+                            class="tooltip-icon"
+                            infTooltip="Plain Tooltip Text"
+                            tooltipPosition="top"
+                            label="?"
+                            tooltipEvent="hover|focus"
+                            ></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+
+
+
     <h3 class="section-title --subtitle">Long table with sticky colomns</h3>
+
     <div class="section-box --large --extended --transparent">
         <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template pTemplate="header">
@@ -221,6 +300,9 @@
             </ng-template>
         </p-table>
     </div>
+
+
+    <h3 class="section-title --subtitle">Table with Filters</h3>
 
     <div class="section-box --large  --extended">
         <p>Filter</p>

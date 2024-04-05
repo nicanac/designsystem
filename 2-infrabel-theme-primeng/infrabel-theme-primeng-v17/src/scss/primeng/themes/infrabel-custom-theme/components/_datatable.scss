@@ -3,6 +3,10 @@
     padding-bottom: var(--spacing-s);
 }
 
+.p-datatable-table {
+    min-width: auto !important;
+}
+
 .p-datatable {
     @include text-small;
 
