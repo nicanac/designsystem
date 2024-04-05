@@ -85,7 +85,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icon-button',
@@ -103,7 +103,7 @@ export const actionRoutes: Routes = [
     path: 'theme-switch',
     component: DemoThemeSwitchComponent,
     title: 'Theme switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'action-button',
@@ -177,7 +177,7 @@ export const formRoutes: Routes = [
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-counter',
@@ -413,7 +413,7 @@ export const indicatorsRoutes: Routes = [
     path: 'tag',
     component: TagPageComponent,
     title: 'Tag',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'skeleton-loading',
