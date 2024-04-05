@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { GapTooltipSliderDirective } from './gap-tooltip-slider.directive';
 import { SliderModule } from 'primeng/slider';
-import { Component, DebugElement } from '@angular/core';
-import { By } from '@angular/platform-browser';
+import { Component } from '@angular/core';
 
 @Component({
   template: `
@@ -12,10 +11,10 @@ import { By } from '@angular/platform-browser';
       [min]="0"
       [max]="500"
       [range]="true"
-      (valuesChange)="rangeValue = $event"
       infGapTooltipSlider
     ></p-slider>
   `,
+  standalone: true,
   imports: [SliderModule, GapTooltipSliderDirective],
 })
 class TestSliderComponent {
@@ -23,23 +22,19 @@ class TestSliderComponent {
 }
 describe('GapTooltipSliderDirective', () => {
   let fixture: ComponentFixture<TestSliderComponent>;
-  let component: TestSliderComponent;
-  let directive: GapTooltipSliderDirective;
-  let sliderDebugElement: DebugElement;
+  let sliderComponent: TestSliderComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TestSliderComponent, GapTooltipSliderDirective],
+      imports: [TestSliderComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestSliderComponent);
-    component = fixture.componentInstance;
-    sliderDebugElement = fixture.debugElement.query(By.css('p-slider'));
-    directive = sliderDebugElement.injector.get(GapTooltipSliderDirective);
+    sliderComponent = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create the component', () => {
-    expect(component).toBeTruthy();
+  it('should create an instance of slider component', () => {
+    expect(sliderComponent).toBeTruthy();
   });
 });
