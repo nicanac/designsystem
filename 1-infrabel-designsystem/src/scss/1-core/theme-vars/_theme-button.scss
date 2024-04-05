@@ -179,6 +179,13 @@ $theme-colors: map-extend(
             'dark': var(--color-grey-700),
         ),
 
+        // Button Icon
+        // ...................
+        "button-icon-surface-pressed": (
+            'light': var(--color-bluish-300),
+            'dark': var(--color-disabled)
+        ),
+   
         // Button Action
         // ...................
         "button-action-surface": (

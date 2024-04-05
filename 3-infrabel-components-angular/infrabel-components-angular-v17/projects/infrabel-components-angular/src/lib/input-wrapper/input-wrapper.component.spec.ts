@@ -72,7 +72,7 @@ describe('InputWrapperComponent', () => {
     inputElement = fqs<HTMLInputElement>(`#${inputId}`);
   });
 
-  it('when instantiated, should be created with default values and ngContent projected', async () => {
+  it('when instantiated, should be created with default values and ngContent projected', () => {
     expect(component).toBeTruthy();
     expect(component.wrapper.optional()).toBe(false);
     expect(component.wrapper.labelFor).toBe(inputId);
@@ -82,14 +82,14 @@ describe('InputWrapperComponent', () => {
     expect(component.wrapper.descriptionRight).toBeUndefined();
   });
 
-  it('when instantiated, should create aria-describedby attribute on input with value based on labelFor', async () => {
+  it('when instantiated, should create aria-describedby attribute on input with value based on labelFor', () => {
     expect(component.wrapper.ariaDescribedby).toBe(`${inputId}-described-by`);
     expect(inputElement.getAttribute('aria-describedby')).toBe(
       'label-input-described-by',
     );
   });
 
-  it('when label text specified, should create a label element with label text and for attribute', async () => {
+  it('when label text specified, should create a label element with label text and for attribute', () => {
     const label = fqs<HTMLLabelElement>('label');
 
     expect(component.wrapper.labelText).toBe(labelText);
@@ -98,7 +98,7 @@ describe('InputWrapperComponent', () => {
     expect(label.getAttribute('for')).toBe(inputId);
   });
 
-  it('when label text specified and not required, should add (optional) text to the label', async () => {
+  it('when label text specified and not required, should add (optional) text to the label', () => {
     component.wrapper.optional = input(true);
     fixture.detectChanges();
 
@@ -106,7 +106,7 @@ describe('InputWrapperComponent', () => {
     expect(label.innerText).toBe(`${labelText} (infrabel.optional)`);
   });
 
-  it('should show a button with tooltip text when tooltipText is provided', async () => {
+  it('should show a button with tooltip text when tooltipText is provided', () => {
     component.wrapper.tooltipText = 'this is a tooltip text';
     fixture.detectChanges();
 
@@ -117,7 +117,7 @@ describe('InputWrapperComponent', () => {
     );
   });
 
-  it('should add a div with id value equal to ariaDescribedby value when description, error or success message/content is provided', async () => {
+  it('should add a div with id value equal to ariaDescribedby value when description, error or success message/content is provided', () => {
     component.wrapper.descriptionText = 'description of the input here.';
     fixture.detectChanges();
 
@@ -126,7 +126,7 @@ describe('InputWrapperComponent', () => {
     expect(divElement).toBeTruthy();
   });
 
-  it('should add a <p> tag in a <small> tag with desctiptionText as text when descriptionText is provided', async () => {
+  it('should add a <p> tag in a <small> tag with desctiptionText as text when descriptionText is provided', () => {
     component.wrapper.descriptionText = 'description of the input here.';
     fixture.detectChanges();
 
@@ -136,7 +136,7 @@ describe('InputWrapperComponent', () => {
     expect(pElement.innerText).toBe('description of the input here.');
   });
 
-  it('should add a --right class in the small tag when descriptionText and descriptionRight are provided', async () => {
+  it('should add a --right class in the small tag when descriptionText and descriptionRight are provided', () => {
     component.wrapper.descriptionText = 'description of the input here.';
     component.wrapper.descriptionRight = true;
     fixture.detectChanges();
@@ -147,7 +147,7 @@ describe('InputWrapperComponent', () => {
     expect(smallElement.classList).toContain('--right');
   });
 
-  it('should not show the errorText when the control is pristine outside of a form', async () => {
+  it('should not show the errorText when the control is pristine outside of a form', () => {
     component.wrapper.errorText = 'The field contains errors.';
     component.wrapper.isDirty = false;
     component.wrapper.isValid = false;
@@ -158,7 +158,7 @@ describe('InputWrapperComponent', () => {
     expect(smallErrorElement).toBeFalsy();
   });
 
-  it('should not show the errorText when the control is dirty and valid outside of a form', async () => {
+  it('should not show the errorText when the control is dirty and valid outside of a form', () => {
     component.wrapper.errorText = 'The field contains errors.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = true;
@@ -169,7 +169,7 @@ describe('InputWrapperComponent', () => {
     expect(smallErrorElement).toBeFalsy();
   });
 
-  it('should show the errorText when the control is dirty and invalid outside of a form', async () => {
+  it('should show the errorText when the control is dirty and invalid outside of a form', () => {
     component.wrapper.errorText = 'The field contains errors.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = false;
@@ -181,7 +181,7 @@ describe('InputWrapperComponent', () => {
     expect(smallErrorElement.innerText).toBe(component.wrapper.errorText);
   });
 
-  it('should not show the sucessText when the control is pristine outside of a form', async () => {
+  it('should not show the sucessText when the control is pristine outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = false;
     component.wrapper.isValid = true;
@@ -192,7 +192,7 @@ describe('InputWrapperComponent', () => {
     expect(smallSuccessElement).toBeFalsy();
   });
 
-  it('should not show the sucessText when the control is dirty and invalid outside of a form', async () => {
+  it('should not show the sucessText when the control is dirty and invalid outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = false;
@@ -203,7 +203,7 @@ describe('InputWrapperComponent', () => {
     expect(smallSuccessElement).toBeFalsy();
   });
 
-  it('should show the sucessText when the control is dirty and valid outside of a form', async () => {
+  it('should show the sucessText when the control is dirty and valid outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = true;
@@ -215,7 +215,7 @@ describe('InputWrapperComponent', () => {
     expect(smallSuccessElement.innerText).toBe(component.wrapper.successText);
   });
 
-  it('should add class ng-valid and remove class ng-invalid when the input is valid outside of a form', async () => {
+  it('should add class ng-valid and remove class ng-invalid when the input is valid outside of a form', () => {
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
@@ -223,7 +223,7 @@ describe('InputWrapperComponent', () => {
     expect(inputElement.classList).not.toContain('ng-invalid');
   });
 
-  it('should add class ng-invalid and remove class ng-valid when the input is invalid outside of a form', async () => {
+  it('should add class ng-invalid and remove class ng-valid when the input is invalid outside of a form', () => {
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
@@ -231,7 +231,7 @@ describe('InputWrapperComponent', () => {
     expect(inputElement.classList).not.toContain('ng-valid');
   });
 
-  it('should add class ng-pristine and remove class ng-dirty when the input is pristine outside of a form', async () => {
+  it('should add class ng-pristine and remove class ng-dirty when the input is pristine outside of a form', () => {
     component.wrapper.isDirty = false;
     fixture.detectChanges();
 

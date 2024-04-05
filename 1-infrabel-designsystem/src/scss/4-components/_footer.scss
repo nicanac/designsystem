@@ -9,7 +9,7 @@
     color: var(--color-grey-100);
 
     &:has(> .footer-information) {
-        padding-bottom: var(--spacing-m);
+        padding-bottom: var(--spacing-l);
     }
 
     a { 
