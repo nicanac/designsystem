@@ -64,6 +64,10 @@ export class TableComponent {
       { field: 'loc', header: 'Location' },
       { field: 'time', header: 'Time' },
       { field: 'user', header: 'Participants' },
+      { field: 'stat2', header: 'Status' },
+      { field: 'loc2', header: 'Location' },
+      { field: 'time2', header: 'Time' },
+      { field: 'user2', header: 'Participants' },
       { field: 'act', header: 'Action' },
     ];
 

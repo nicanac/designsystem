@@ -1,10 +1,14 @@
 
 p-sorticon {
+    display: inline-block;
+    break-before: auto;
+    
     sortalticon {
         &::after {
             content:"\f0dc";
             font-family: 'Font Awesome 6 Pro';
             font-weight: normal;
+            display: inline-block;
         }
 
         svg {
