@@ -1,3 +1,4 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
   AfterViewInit,
   Directive,
@@ -94,20 +95,51 @@ export class TooltipDirective
   }
 
   override ngAfterViewInit(): void {
-    this.zone.runOutsideAngular(() => {
-      switch (this.getOption('tooltipEvent')) {
-        case 'hover':
-          this.initHoverForTooltipEvent();
-          break;
-        case 'focus':
-          this.initFocusForTooltipEvent();
-          break;
-        case 'hover|focus':
-          this.initHoverForTooltipEvent();
-          this.initFocusForTooltipEvent();
-          break;
-      }
-    });
+    // @ts-ignore
+    if (isPlatformBrowser(this.platformId)) {
+      this.zone.runOutsideAngular(() => {
+        const target = this.getTarget(this.el.nativeElement);
+        switch (this.getOption('tooltipEvent')) {
+          case 'hover':
+            this.mouseEnterListener = this.onMouseEnter.bind(this);
+            this.mouseLeaveListener = this.onMouseLeave.bind(this);
+            this.clickListener = this.onInputClick.bind(this);
+            this.el.nativeElement.addEventListener(
+              'mouseenter',
+              this.mouseEnterListener,
+            );
+            this.el.nativeElement.addEventListener('click', this.clickListener);
+            this.el.nativeElement.addEventListener(
+              'mouseleave',
+              this.mouseLeaveListener,
+            );
+            break;
+          case 'focus':
+            this.focusListener = this.onFocus.bind(this);
+            this.blurListener = this.onBlur.bind(this);
+
+            target.addEventListener('focus', this.focusListener);
+            target.addEventListener('blur', this.blurListener);
+            break;
+          case 'hover|focus':
+            this.mouseEnterListener = this.onMouseEnter.bind(this);
+            this.mouseLeaveListener = this.onMouseLeave.bind(this);
+            this.el.nativeElement.addEventListener(
+              'mouseenter',
+              this.mouseEnterListener,
+            );
+            this.el.nativeElement.addEventListener(
+              'mouseleave',
+              this.mouseLeaveListener,
+            );
+            this.focusListener = this.onFocus.bind(this);
+            this.blurListener = this.onBlur.bind(this);
+
+            target.addEventListener('focus', this.focusListener);
+            target.addEventListener('blur', this.blurListener);
+        }
+      });
+    }
   }
 
   private initHoverForTooltipEvent(): void {
