@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { InputTextModule } from 'primeng/inputtext';
-import { FileUploadModule } from 'primeng/fileupload';
+import { FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AvatarModule } from 'primeng/avatar';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -45,5 +45,37 @@ describe('UploadComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should emit onSelect event', () => {
+    const event = {
+      originalEvent: new Event('event'),
+      files: [
+        {
+          lastModified: 1533276674178,
+          name: 'primeng.txt',
+          size: 179,
+          type: 'text/plain'
+        }
+      ],
+      currentFiles: [
+        {
+          lastModified: 1533276674178,
+          name: 'primeng.txt',
+          size: 179,
+          type: 'text/plain'
+        }
+      ]
+    } as FileSelectEvent;
+
+    component.onFileUploadSelect(event);
+    fixture.detectChanges();
+    expect(component.onSelect.emit).toHaveBeenCalled();
+  });
+
+  it('should emit onClear event', () => {
+    component.clear();
+    fixture.detectChanges();
+    expect(component.onClear.emit).toHaveBeenCalled();
   });
 });
