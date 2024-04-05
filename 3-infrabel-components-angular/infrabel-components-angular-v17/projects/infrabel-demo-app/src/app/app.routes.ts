@@ -1,9 +1,8 @@
 import { Routes } from '@angular/router';
 import {
-  DemoActionMenuComponent,
-  AppnameLogoPageComponent,
   AccordionComponent,
   AccordionFAQComponent,
+  AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
   ButtonComponent,
@@ -12,15 +11,16 @@ import {
   CheckboxComponent,
   CounterComponent,
   DatePickerComponent,
+  DemoActionMenuComponent,
+  DemoInputWrapperComponent,
   DemoLanguageSwitchComponent,
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
-  FooterComponent,
   EmptyPageComponent,
+  FooterComponent,
   IconButtonComponent,
   IconsComponent,
-  InputLabeledComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -33,15 +33,16 @@ import {
   RangeDatePickerComponent,
   SearchBarComponent,
   SheetDialogComponent,
-  TagPageComponent,
+  StatusComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
+  TagPageComponent,
   TextAreaComponent,
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  StatusComponent
+  CarouselComponent
 } from './demo-pages';
 import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
@@ -117,12 +118,11 @@ export const actionRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
-
 export const formRoutes: Routes = [
   {
-    path: 'input-field',
-    component: InputLabeledComponent,
-    title: 'Input Field',
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input wrapper',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -329,19 +329,19 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'carrousel',
-    component: EmptyPageComponent,
+    component: CarouselComponent,
     title: 'Carrousel',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'content-layout',
@@ -459,4 +459,3 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
-
