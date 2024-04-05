@@ -37,6 +37,7 @@ p-multiselectitem .p-multiselect-item {
             &:has(.p-checkbox-icon) {
                 background-color: var(--theme-primary);
                 border-color: transparent;
+
             }
         }
     }
@@ -55,7 +56,15 @@ p-multiselectitem .p-multiselect-item {
 
         &:has(.p-checkbox-icon) {
             border-color: transparent;
+
+              
+            &:has(.fa-hyphen) {
+                background-color: var(--theme-input-surface);
+                border-color: var(--theme-borders);
+            }
         }
+
+      
     }
 
     &.checkbox-hidden .p-checkbox-box {
@@ -83,7 +92,8 @@ p-multiselectitem .p-multiselect-item {
         &.fa-hyphen::before {
             display: block;
             font-weight: 900;
-            transform: translate(0, -.24rem ) scale(2, 1.5);
+            transform: translate(0, -.14rem ) scale(2.5, 1.2);
+            color: var(--theme-text);
         }
     }
 
@@ -104,6 +114,10 @@ p-multiselectitem .p-multiselect-item {
             }
             .p-checkbox-icon {
                 color: var(--theme-borders);
+
+                &.fa-hyphen::before {
+                    color: var(--theme-borders);
+                }
             }
          }
     }
@@ -152,6 +166,17 @@ p-multiselectitem .p-multiselect-item {
 
     &.--row {
         flex-direction: row;
-        gap: var(--spacing-l);
+        gap: var(--spacing-m) var(--spacing-l);
+        flex-wrap: wrap;
     }
+}
+
+// Checkbox list label
+.p-radiobutton-list-label,
+    .p-checkbox-list-label {
+    @include text-small;
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 0;
+    margin-bottom: .2rem;
 }

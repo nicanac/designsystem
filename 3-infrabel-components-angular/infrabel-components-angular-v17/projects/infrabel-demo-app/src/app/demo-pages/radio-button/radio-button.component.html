@@ -51,5 +51,42 @@
       ></p-radioButton>
     </div>
   </div>
+
+  <h2 class="section-title --subtitle">Labelled list</h2>
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select your favourite drink</p>
+      <p-radioButton
+        value="Coca Cola"
+        [(ngModel)]="brand"
+        label="Coca Cola"
+      ></p-radioButton>
+      <p-radioButton
+        value="Pepsi Cola"
+        [(ngModel)]="brand"
+        label="Pepsi Cola"
+      ></p-radioButton>
+    </div>
+  </div>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select your favourite fruit</p>
+      <p-radioButton
+        value="Apple"
+        [(ngModel)]="fruit"
+        label="Apple"
+      ></p-radioButton>
+      <p-radioButton
+        value="Banana"
+        [(ngModel)]="fruit"
+        label="Banana"
+      ></p-radioButton>
+      <p-radioButton
+        value="Cherry"
+        [(ngModel)]="fruit"
+        label="Cherry"
+      ></p-radioButton>
+    </div>
+  </div>
 </section>
 

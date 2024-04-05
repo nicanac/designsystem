@@ -58,6 +58,10 @@ p-paginator {
             border-color: var(--theme-border-divider);
         }
 
+        &:active {
+            border-color: var(--theme-border-divider);
+        }
+
         &.p-disabled,
         &:disabled {
             color: var(--theme-disabled-text);
