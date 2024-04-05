@@ -7,12 +7,13 @@ import { Component, Input } from '@angular/core';
   templateUrl: './appname-logo.component.html',
   styleUrl: './appname-logo.component.scss',
   host: {
-    'class': 'appname-logo'
-  }
+    'class': 'appname-logo',
+  },
 })
 export class AppnameLogoComponent {
   @Input() title: string;
   @Input() shortTitle: string;
   @Input() code: string;
-  @Input() sidebar=false;
+  @Input() isInSideNav = false;
 }
+
