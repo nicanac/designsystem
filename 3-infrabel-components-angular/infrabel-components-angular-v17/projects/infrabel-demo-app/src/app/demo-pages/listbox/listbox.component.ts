@@ -99,7 +99,6 @@ export class ListboxComponent {
 
   deleteItem(item: any): void{
     const index = this.citiesRemove.findIndex(i => i.name === item.name);
-    console.log(index);
     this.citiesRemove.splice(index, 1);
   };
 

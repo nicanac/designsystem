@@ -21,6 +21,7 @@ import {
   FooterComponent,
   IconButtonComponent,
   IconsComponent,
+  IllustrativeIconsComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -34,6 +35,7 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   StatusComponent,
+  StepperComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
@@ -44,7 +46,6 @@ import {
   TooltipComponent,
   CarouselComponent
 } from './demo-pages';
-import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -261,9 +262,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'stepper',
-    component: EmptyPageComponent,
+    component: StepperComponent,
     title: 'Stepper',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'tabs',
