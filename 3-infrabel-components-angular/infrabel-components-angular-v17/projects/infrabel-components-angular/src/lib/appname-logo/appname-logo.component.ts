@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, booleanAttribute } from '@angular/core';
 
 @Component({
   selector: 'inf-appname-logo',
@@ -14,6 +14,6 @@ export class AppnameLogoComponent {
   @Input() title: string;
   @Input() shortTitle: string;
   @Input() code: string;
-  @Input() isInSideNav = false;
+  @Input({ transform: booleanAttribute }) isInSideNav = false;
 }
 
