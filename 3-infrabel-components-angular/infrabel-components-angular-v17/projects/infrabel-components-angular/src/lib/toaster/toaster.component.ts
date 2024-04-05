@@ -1,22 +1,26 @@
 import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
-import {
-  Component,
-  ElementRef,
+import { Component, ElementRef, ViewChild } from '@angular/core';
   HostListener,
-  ViewChild
-} from '@angular/core';
 import { Message, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { ProgressBarModule } from 'primeng/progressbar';
 import { Toast, ToastModule } from 'primeng/toast';
+import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
 import { ToastService, durationMS } from './toast.service';
 import { ToastType } from './toast.types';
-import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
-import { ProgressBarModule } from 'primeng/progressbar';
 
 @Component({
   selector: 'inf-toaster',
   standalone: true,
-  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, CommonModule, ProgressBarComponent, ProgressBarModule],
+  imports: [
+    ToastModule,
+    ButtonModule,
+    JsonPipe,
+    AsyncPipe,
+    CommonModule,
+    ProgressBarComponent,
+    ProgressBarModule,
+  ],
   providers: [MessageService, ToastService],
   templateUrl: './toaster.component.html',
   styleUrl: './toaster.component.scss',
@@ -24,12 +28,13 @@ import { ProgressBarModule } from 'primeng/progressbar';
 export class ToasterComponent {
   @ViewChild(Toast) toastTemplate!: Toast;
 
-  
+  public progressCircleRadius = 17;
+  public progressCircleCircumference = Math.PI * 2 * this.progressCircleRadius;
+
   public readonly durationMS = durationMS;
   public elementTimes$ = this._toastService.elements$;
-  
+
   constructor(
-    private readonly _messageService: MessageService,
     private readonly _elementRef: ElementRef,
     private readonly _toastService: ToastService,
   ) {}
@@ -49,7 +54,7 @@ export class ToasterComponent {
     text: string,
     link?: string,
   ): void {
-    this._toastService.registerToast(type,title,text,link);
+    this._toastService.registerToast(type, title, text, link);
   }
   public delayToasts(messageid: number): void {
     const messages: Message[] | null | undefined = this.toastTemplate.messages;
