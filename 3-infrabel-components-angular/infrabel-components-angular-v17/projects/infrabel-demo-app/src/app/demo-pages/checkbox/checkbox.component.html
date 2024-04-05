@@ -44,5 +44,26 @@
       ></p-checkbox>
     </div>
   </div>
+
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p class="p-checkbox-list-label">Select your favourite fruits</p>
+      <p-checkbox
+        [(ngModel)]="firstListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Apple"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="secondListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Banana"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="thirdListSimpleCheckboxChecked"
+        [binary]="true"
+        label="Cherry"
+      ></p-checkbox>
+    </div>
+  </div>
 </section>
 
