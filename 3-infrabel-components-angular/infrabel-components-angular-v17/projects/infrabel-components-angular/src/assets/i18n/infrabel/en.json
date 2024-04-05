@@ -1,5 +1,12 @@
 {
   "infrabel": {
-    "pageReport": "Showing {first} to {last} of {totalRecords} entries"
+    "optional": "Optional",
+    "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "units": {
+      "hour": {
+        "long": "hour",
+        "short": "h"
+      }
+    }
   }
 }

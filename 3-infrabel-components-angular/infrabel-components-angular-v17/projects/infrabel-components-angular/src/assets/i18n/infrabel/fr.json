@@ -1,5 +1,12 @@
 {
   "infrabel": {
-    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}"
+    "units": {
+      "hour": {
+        "long": "heure",
+        "short": "h"
+      }
+    },
+    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+    "optional": "Optionnel"
   }
 }

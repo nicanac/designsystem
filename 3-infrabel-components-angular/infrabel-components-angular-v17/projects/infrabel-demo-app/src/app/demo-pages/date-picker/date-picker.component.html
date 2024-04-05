@@ -6,11 +6,20 @@
   <div class="section-box">
     <p-calendar
       #cal1
+      infCalendar
+      [infPosition]="cal1"
       inputId="datepicker-footer"
-      infCalendar>
+    >
       <p-footer>
-        <p-button (click)="clear(cal1)" label="Cancel" [outlined]="true"></p-button>
-        <p-button (click)="cal1.hideOverlay()" label="Done"></p-button>
+        <p-button
+          (click)="clear(cal1)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="cal1.hideOverlay()"
+          label="Done"
+        ></p-button>
       </p-footer>
     </p-calendar>
   </div>
@@ -18,14 +27,23 @@
   <div class="section-box">
     <p-calendar
       #cal2
+      infCalendar
+      [infPosition]="cal2"
       [ngModel]="selectedDate"
       [disabled]="true"
       inputId="datepicker-disabled"
-      infCalendar>
-    <p-footer>
-      <p-button (click)="clear(cal2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="cal2.hideOverlay()" label="Done"></p-button>
-    </p-footer>
+    >
+      <p-footer>
+        <p-button
+          (click)="clear(cal2)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="cal2.hideOverlay()"
+          label="Done"
+        ></p-button>
+      </p-footer>
     </p-calendar>
   </div>
 
@@ -33,14 +51,23 @@
   <div class="section-box --large">
     <p-calendar
       #rangecal1
+      infCalendar
+      [infPosition]="rangecal1"
       selectionMode="range"
       [readonlyInput]="true"
       inputId="datepicker-range"
-      infCalendar>
-    <p-footer>
-      <p-button (click)="clear(rangecal1)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="rangecal1.hideOverlay()" label="Done"></p-button>
-    </p-footer>
+    >
+      <p-footer>
+        <p-button
+          (click)="clear(rangecal1)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="rangecal1.hideOverlay()"
+          label="Done"
+        ></p-button>
+      </p-footer>
     </p-calendar>
   </div>
 
@@ -48,14 +75,23 @@
   <div class="section-box --large">
     <p-calendar
       #multical1
+      infCalendar
+      [infPosition]="multical1"
       selectionMode="multiple"
       [readonlyInput]="true"
       inputId="datepicker-multiple"
-      infCalendar>
-    <p-footer>
-      <p-button (click)="clear(multical1)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="multical1.hideOverlay()" label="Done"></p-button>
-    </p-footer>
+    >
+      <p-footer>
+        <p-button
+          (click)="clear(multical1)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="multical1.hideOverlay()"
+          label="Done"
+        ></p-button>
+      </p-footer>
     </p-calendar>
   </div>
 
@@ -63,15 +99,24 @@
   <div class="section-box --large">
     <p-calendar
       #multical2
+      infCalendar
+      [infPosition]="multical2"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
       inputId="datepicker-multiple"
-      infCalendar>
-    <p-footer>
-      <p-button (click)="clear(multical2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="multical2.hideOverlay()" label="Done"></p-button>
-    </p-footer>
+    >
+      <p-footer>
+        <p-button
+          (click)="clear(multical2)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="multical2.hideOverlay()"
+          label="Done"
+        ></p-button>
+      </p-footer>
     </p-calendar>
   </div>
 
@@ -79,17 +124,25 @@
   <div class="section-box --large">
     <p-calendar
       #rangecal2
+      infCalendar
+      [infPosition]="rangecal2"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="range"
       inputId="datepicker-multiple"
-      infCalendar>
-    <p-footer>
-      <p-button (click)="clear(rangecal2)" label="Cancel" [outlined]="true"></p-button>
-      <p-button (click)="rangecal2.hideOverlay()" label="Done"></p-button>
-    </p-footer>
+    >
+      <p-footer>
+        <p-button
+          (click)="clear(rangecal2)"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="rangecal2.hideOverlay()"
+          label="Done"
+        ></p-button>
+      </p-footer>
     </p-calendar>
   </div>
-
 </section>
 

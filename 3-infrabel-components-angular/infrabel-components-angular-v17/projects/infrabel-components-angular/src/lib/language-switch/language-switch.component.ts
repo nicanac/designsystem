@@ -10,10 +10,11 @@ import {
   Renderer2,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
 import { InfUtils } from './../inf-utils';
+
 
 export interface LanguageOption {
   label: string;
@@ -50,6 +51,7 @@ export const defaultConfig: AppLanguages = {
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
+  @Input() context: any = null;
 
   private _langs: Array<LanguageOption>;
   private _selectedLang: string;
@@ -88,6 +90,7 @@ export class LanguageSwitchComponent implements OnInit {
     this.initTranslateService();
     this.changeLang();
   }
+
   changeLang() {
     this.translate.use(this.selectedLang);
     this.translate.setDefaultLang(this.selectedLang);
@@ -104,6 +107,15 @@ export class LanguageSwitchComponent implements OnInit {
       .pipe(this.destroy$())
       .subscribe((translation) => {
         this.primengConfig.setTranslation(translation);
+      });
+
+    // If multiple language switchs on the app, they should be updated each time one of them changes the lang
+    this.translate.onLangChange
+      .pipe(this.destroy$())
+      .subscribe(({ lang }: LangChangeEvent) => {
+        if (this._selectedLang !== lang) {
+          this._selectedLang = lang;
+        }
       });
   }
 

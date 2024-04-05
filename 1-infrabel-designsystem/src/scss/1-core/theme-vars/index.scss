@@ -5,8 +5,14 @@
 
 $theme-colors: ();
 
+@import "theme-accordion";
 @import "theme-button";
 @import "theme-base";
+@import "theme-icons";
 @import "theme-input";
+@import "theme-listbox";
+@import "theme-menu";
 @import "theme-navigation";
 @import "theme-paginator";
+@import "theme-tag";
+@import "theme-tooltip";

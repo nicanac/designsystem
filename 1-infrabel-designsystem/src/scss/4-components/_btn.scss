@@ -2,22 +2,67 @@
 // ----------------------------------------------------------------
 
 @mixin btn-reset {
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    outline: none;
-    stroke: none;
-    border: none;
-    @include text-default;
-  }
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  outline: none;
+  stroke: none;
+  border: none;
+  background-color: transparent;
+  @include text-default;
+}
 
 @mixin btn-base {
-    @include btn-reset;
-    font-size: var(--fz-text-s);
-    line-height: 1.42;
-    font-weight: 500;
-    padding: var(--spacing-m) var(--spacing-l);
-    border-radius: 8px;
-    border: solid 1px transparent;
+  @include btn-reset;
+  font-size: var(--fz-text-s);
+  line-height: 1.42;
+  font-weight: 500;
+  padding: var(--spacing-m) var(--spacing-l);
+  border-radius: 8px;
+  border: solid 1px transparent;
+}
+
+@mixin make-btn-group($align:"left") {
+  display: flex;
+  gap: var(--spacing-l);
+  
+  @if($align == 'center') {
+    justify-content: center;
+  } 
+  @else if($align == 'right') {
+    justify-content: flex-end;
+  }
+  @else {
+    justify-content: flex-start;
+  }
+
+  @include media('max', 'phone') {
+    flex-direction: column;
+
+    & > * {
+      width: 100%;
+
+      &:is(p-button) > * {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// Styles
+// ----------------------------------------------------------------
+
+.button-group {
+  width: 100%;
+  @include make-btn-group;
+  margin-top: var(--spacing-xxl);
+
+  &--right {
+    justify-content: flex-end;
+  }
+
+  &--center {
+    justify-content: center;
+  }
 }
