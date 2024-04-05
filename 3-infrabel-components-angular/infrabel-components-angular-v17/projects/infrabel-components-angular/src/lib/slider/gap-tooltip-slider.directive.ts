@@ -8,10 +8,10 @@ import {
 } from '@angular/core';
 
 @Directive({
-  selector: '[infGapSlider]',
+  selector: '[infGapTooltipSlider]',
   standalone: true,
 })
-export class GapSliderDirective {
+export class GapTooltipSliderDirective {
   @Input() value: number[];
   @Output() valuesChange = new EventEmitter<number[]>();
   constructor(private elementRef: ElementRef) {}
@@ -21,8 +21,9 @@ export class GapSliderDirective {
    * Handles the change event of the slider.
    * @param event - The event object containing the slider values.
    */
-  onSliderChange(event: any) {
-    let [leftHandleValue, rightHandleValue] = event.values;
+  onSliderChange(event: any): void {
+    const leftHandleValue = event.values[0];
+    let rightHandleValue = event.values[1];
 
     const sliderHandle =
       this.elementRef.nativeElement.querySelector('.p-slider-handle');
@@ -34,12 +35,6 @@ export class GapSliderDirective {
       rightHandleValue - leftHandleValue <= gap
     ) {
       rightHandleValue = leftHandleValue + gap;
-
-      if (leftHandleValue > rightHandleValue) {
-        leftHandleValue = rightHandleValue + gap;
-      }
-    } else {
-      this.value = [rightHandleValue, leftHandleValue];
     }
 
     this.value = [leftHandleValue, rightHandleValue];

@@ -3,12 +3,13 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
 import { SliderModule } from 'primeng/slider';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
-import { TooltipSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/tooltip-slider.directive';
 import { FormsModule } from '@angular/forms';
-import { NonOverlappingSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/non-overlapping-slider.directive';
-
-import { ValuesRangePipe } from '../../../../../infrabel-components-angular/src/lib/slider/values-range.pipe';
-import { GapSliderDirective } from '../../../../../infrabel-components-angular/src/lib/slider/gap-slider.directive';
+import {
+  GapTooltipSliderDirective,
+  NonOverlappingSliderDirective,
+  TooltipSliderDirective,
+  ValuesRangePipe,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'slider',
@@ -22,7 +23,7 @@ import { GapSliderDirective } from '../../../../../infrabel-components-angular/s
     TooltipSliderDirective,
     NonOverlappingSliderDirective,
     ValuesRangePipe,
-    GapSliderDirective,
+    GapTooltipSliderDirective,
   ],
   providers: [ValuesRangePipe],
   templateUrl: './slider.component.html',

@@ -26,4 +26,5 @@ export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/tooltip/tooltip.directive';
 export * from './lib/slider/tooltip-slider.directive';
 export * from './lib/slider/values-range.pipe';
-
+export * from './lib/slider/non-overlapping-slider.directive';
+export * from './lib/slider/gap-tooltip-slider.directive';
