@@ -17,60 +17,67 @@
       <ng-template pTemplate="content">
         <p-fieldset legend="Optional Label">
           <div>
-            <label
-              for="text1"
-              class="mb-s"
-              style="display: block"
-              >Label</label
+            <inf-input-wrapper
+              labelFor="text1"
+              labelText="Field required"
+              errorText="The field is required."
+              successText="The field is valid."
+              [isValid]="inputText1.valid"
+              [isDirty]="inputText1.dirty"
             >
-            <input
-              [(ngModel)]="textInput1"
-              id="text1"
-              pInputText
-              placeholder="PlaceHolder"
-            />
+              <input
+                required
+                #inputText1="ngModel"
+                [(ngModel)]="textInput1"
+                id="text1"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
           </div>
           <div>
-            <label
-              for="text2"
-              class="mb-s"
-              style="display: block"
-              >Label</label
+            <inf-input-wrapper
+              labelFor="text2"
+              labelText="Field"
+              [optional]="true"
+              descriptionText="This input is not required."
             >
-            <input
-              [(ngModel)]="textInput2"
-              id="text2"
-              pInputText
-              placeholder="PlaceHolder"
-            />
+              <input
+                [(ngModel)]="textInput2"
+                id="text2"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
           </div>
           <div>
-            <label
-              for="text3"
-              class="mb-s"
-              style="display: block"
-              >Label</label
+            <inf-input-wrapper
+              labelFor="text3"
+              labelText="Field with a tooltip"
+              tooltipText="This field is an example with a tooltip."
+              [optional]="true"
             >
-            <input
-              [(ngModel)]="textInput3"
-              id="text3"
-              pInputText
-              placeholder="PlaceHolder"
-            />
+              <input
+                [(ngModel)]="textInput3"
+                id="text3"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
           </div>
           <div>
-            <label
-              for="text4"
-              class="mb-s"
-              style="display: block"
-              >Label</label
+            <inf-input-wrapper
+              labelFor="text4"
+              labelText="Simple field"
+              [optional]="true"
             >
-            <input
-              [(ngModel)]="textInput4"
-              id="text4"
-              pInputText
-              placeholder="PlaceHolder"
-            />
+              <input
+                [(ngModel)]="textInput4"
+                id="text4"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
           </div>
         </p-fieldset>
         <p-fieldset legend="Optional Label">
@@ -134,4 +141,3 @@
     ></p-button>
   </div>
 </section>
-
