@@ -5,10 +5,29 @@
     [btnSmallLabel]="'app.catalog' | translate"
     [model]="catalogItems"
   />
-  <inf-search-bar
-    [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
-    (onSelect)="search($event)"
-  />
+  @switch (searchType) {
+    @case ('overlay') {
+      <inf-search-bar-overlay
+        [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
+        (onSelect)="search($event)"
+      />
+    }
+    @case ('link') {
+      <a
+        href="https://infrabel.be"
+        class="p-button p-button-icon-only"
+        [attr.aria-label]="'infrabel.showBasket' | translate"
+        ><i class="far fa-search"></i>
+      </a>
+    }
+    @default {
+      <inf-search-bar-expand
+        [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
+        (onSelect)="search($event)"
+      />
+    }
+  }
+
   <inf-shopping-basket-dropdown [items]="shoppingBasketItems">
     <ng-container
       *ngTemplateOutlet="
@@ -37,8 +56,10 @@
   #shoppingBasket
   let-items
 >
-  @if(items && items?.length) { Some template can be added here } @else{
-  {{ 'infrabel.shoppingBasket.empty' | translate }}
+  @if (items && items?.length) {
+    Some template can be added here
+  } @else {
+    {{ 'infrabel.shoppingBasket.empty' | translate }}
   }
 </ng-template>
 <section class="section">
@@ -47,8 +68,33 @@
     Test the navigation states by using the buttons below
   </h3>
   <div class="section-box">
+    <legend>Search type:</legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="expand"
+        [(ngModel)]="searchType"
+        label="Expand"
+      ></p-radioButton>
+      <p-radioButton
+        value="overlay"
+        [(ngModel)]="searchType"
+        label="Overlay"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="searchType"
+        label="Link"
+      ></p-radioButton>
+    </div>
+  </div>
+  <div class="section-box">
     <p>Search result (onclick or onselect):</p>
     {{ searchResult }}
+  </div>
+  <div class="section-box">
+    <p-button (click)="addShopingBasketItem()"
+      >Add a shopping basket item</p-button
+    >
   </div>
   <div class="section-box">
     <p-button
@@ -59,18 +105,13 @@
     <p-button (click)="addNotification()">Add an unread notification</p-button>
   </div>
   <div class="section-box">
-    <p-button (click)="addShopingBasketItem()"
-      >Add a shopping basket item</p-button
-    >
-  </div>
-  <div class="section-box">
-    <p-button (click)="addFaqItem()">Add a FAQ item</p-button>
-  </div>
-  <div class="section-box">
     <p-button (click)="toggleUserPicture()">Toggle user picture</p-button>
   </div>
   <div class="section-box">
     <p-button (click)="addUserMenu()">Add user menu</p-button>
+  </div>
+  <div class="section-box">
+    <p-button (click)="addFaqItem()">Add a FAQ item</p-button>
   </div>
   <div class="section-box">
     <p-button (click)="reset()">Reset</p-button>

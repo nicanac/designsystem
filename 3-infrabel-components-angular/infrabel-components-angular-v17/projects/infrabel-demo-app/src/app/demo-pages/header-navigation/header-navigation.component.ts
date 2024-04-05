@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
+import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   AppnameLogoComponent,
@@ -13,13 +14,15 @@ import {
   LanguageSwitchComponent,
   Notification,
   PushNotificationsComponent,
-  SearchBarComponent,
+  SearchBarExpandComponent,
+  SearchBarOverlayComponent,
   ShoppingBasketOverlayComponent,
   ThemeSwitchComponent,
   User,
   UserMenuComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-
+import { FormsModule } from '@angular/forms';
+type SearchBarType = 'expand' | 'overlay' | 'link';
 @Component({
   selector: 'demo-header-navigation',
   standalone: true,
@@ -30,10 +33,13 @@ import {
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
+    FormsModule,
     NgTemplateOutlet,
     FaqComponent,
     LanguageSwitchComponent,
-    SearchBarComponent,
+    RadioButtonModule,
+    SearchBarExpandComponent,
+    SearchBarOverlayComponent,
     ShoppingBasketOverlayComponent,
     PushNotificationsComponent,
     ThemeSwitchComponent,
@@ -58,6 +64,7 @@ export class HeaderNavigationComponent {
   shoppingBasketItems: any[] = [];
   notifications: Notification[] = [];
   searchResult: string;
+  searchType: SearchBarType = 'expand';
   private destroy$ = InfUtils.destroy();
 
   constructor(private translate: TranslateService) {}

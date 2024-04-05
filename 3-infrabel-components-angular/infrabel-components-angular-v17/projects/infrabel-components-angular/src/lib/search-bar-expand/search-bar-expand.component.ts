@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, NgClass, isPlatformBrowser } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -15,33 +15,38 @@ import {
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
-import { ButtonModule } from 'primeng/button';
+import { Button, ButtonModule } from 'primeng/button';
 import { DomHandler } from 'primeng/dom';
 import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
-
+import { PositionDirective } from '../position/position.directive';
 @Component({
-  selector: 'inf-search-bar',
+  selector: 'inf-search-bar-expand',
   standalone: true,
   imports: [
     AutocompleteDirective,
     AutoCompleteModule,
     ButtonModule,
-    CommonModule,
     FormsModule,
+    NgClass,
+    PositionDirective,
     TranslateModule,
   ],
-  templateUrl: './search-bar.component.html',
-  styleUrl: './search-bar.component.scss',
+  templateUrl: './search-bar-expand.component.html',
+  styleUrl: './search-bar-expand.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchBarComponent {
+export class SearchBarExpandComponent {
   @Input() dataToFilter: string[];
+
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
+
   @ViewChild('ac') ac: AutoComplete;
+  @ViewChild('btn') btn: Button;
 
   isSearchVisible = false;
   value = '';
+
   private documentClickListener: VoidListener;
 
   constructor(
@@ -52,19 +57,38 @@ export class SearchBarComponent {
     private cd: ChangeDetectorRef,
   ) {}
 
-  toggleAutocomplete() {
+  toggleSearch(e: any) {
+    if (!this.dataToFilter)
+      throw new Error(
+        'Please add dataToFilter attribute, or choose a different type.',
+      );
+
     this.isSearchVisible = !this.isSearchVisible;
-    if (this.isSearchVisible) {
-      this.bindDocumentClickListener();
-      setTimeout(() => {
-        this.ac.inputEL?.nativeElement.focus();
-      });
+    if (!this.isSearchVisible) {
+      this.unbindDocumentClickListener();
       return;
     }
-    this.unbindDocumentClickListener();
+    this.bindDocumentClickListener();
+    setTimeout(() => {
+      this.ac.inputEL?.nativeElement.focus();
+    });
   }
 
-  bindDocumentClickListener() {
+  selectItem(e: any) {
+    this.handleSelect({ originalEvent: e.originalEvent, value: e.value });
+  }
+
+  keyUp(e: KeyboardEvent) {
+    if (e.key !== 'Enter') return;
+    this.handleSelect({ originalEvent: e, value: this.ac.value });
+  }
+
+  protected handleSelect(e: any) {
+    this.onSelect.emit(e);
+    this.toggleSearch(e);
+  }
+
+  private bindDocumentClickListener() {
     if (isPlatformBrowser(this.platformId)) {
       if (!this.documentClickListener) {
         const documentEvent = DomHandler.isIOS() ? 'touchstart' : 'click';
@@ -89,24 +113,10 @@ export class SearchBarComponent {
       }
     }
   }
-
-  unbindDocumentClickListener() {
+  private unbindDocumentClickListener() {
     if (this.documentClickListener) {
       this.documentClickListener();
       this.documentClickListener = null;
     }
-  }
-  selectItem(e: any) {
-    this.handleSelect({ originalEvent: e.originalEvent, value: e.value });
-  }
-
-  keyUp(e: KeyboardEvent) {
-    if (e.key !== 'Enter') return;
-    this.handleSelect({ originalEvent: e, value: this.ac.value });
-  }
-
-  private handleSelect(e: any) {
-    this.onSelect.emit(e);
-    this.toggleAutocomplete();
   }
 }

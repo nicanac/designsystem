@@ -1,0 +1,23 @@
+<p-button
+  #btn
+  (click)="toggleSearch($event)"
+  icon="far fa-search"
+  [attr.aria-label]="'infrabel.showBasket' | translate"
+></p-button>
+<p-overlayPanel
+  #overlay
+  [infPosition]="overlay"
+  [infPositionFrom]="btn"
+  [dismissable]="true"
+>
+  <p-autoComplete
+    #ac
+    [infAutocomplete]="dataToFilter"
+    [infPosition]="ac"
+    [(ngModel)]="value"
+    [ngModelOptions]="{ standalone: true }"
+    [placeholder]="'infrabel.search' | translate"
+    (onSelect)="selectItem($event)"
+    (onKeyUp)="keyUp($event)"
+  ></p-autoComplete>
+</p-overlayPanel>

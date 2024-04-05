@@ -1,19 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SearchBarComponent } from './search-bar.component';
+import { SearchBarOverlayComponent } from './search-bar-overlay.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
-describe('SearchBarComponent', () => {
-  let component: SearchBarComponent;
-  let fixture: ComponentFixture<SearchBarComponent>;
+describe('SearchBarOverlayComponent', () => {
+  let component: SearchBarOverlayComponent;
+  let fixture: ComponentFixture<SearchBarOverlayComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SearchBarComponent, TranslateModule.forRoot()],
+      imports: [SearchBarOverlayComponent, TranslateModule.forRoot()],
       providers: [TranslateService],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(SearchBarComponent);
+    fixture = TestBed.createComponent(SearchBarOverlayComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
