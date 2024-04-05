@@ -3,7 +3,9 @@
         times: elementTimes$ | async
 
     } as data">
-        <div (mouseenter)="delayToasts(message.id)" (mouseleave)="resumeToasts(message.id)" [id]="message.id">
+        <div (mouseenter)="delayToasts(message.id)" (mouseleave)="resumeToasts(message.id)" [id]="message.id"
+        (touchstart)="touchstart($event, message)"
+        >
             <div>
                 <div [style.--circumference]="progressCircleCircumference"
                     [style.--percentage]="progressCircleCircumference*data.times.get(message.id)/durationMS">

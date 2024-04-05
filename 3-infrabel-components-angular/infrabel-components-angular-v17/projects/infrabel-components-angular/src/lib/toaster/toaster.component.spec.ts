@@ -1,13 +1,10 @@
 import {
   ComponentFixture,
   TestBed,
-  fakeAsync,
-  tick,
 } from '@angular/core/testing';
 
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
-import { ToastService } from './toast.service';
 import { ToastType } from './toast.types';
 import { ToasterComponent } from './toaster.component';
 import { Toast } from 'primeng/toast';

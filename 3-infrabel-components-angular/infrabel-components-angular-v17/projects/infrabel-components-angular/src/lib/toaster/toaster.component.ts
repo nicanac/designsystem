@@ -1,26 +1,23 @@
 import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
-import { Component, ElementRef, ViewChild } from '@angular/core';
-  HostListener,
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Message, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { ProgressBarModule } from 'primeng/progressbar';
 import { Toast, ToastModule } from 'primeng/toast';
-import { ProgressBarComponent } from '../progress-bar/progress-bar.component';
+
+import 'hammerjs';
+import { InfUtils } from '../inf-utils';
 import { ToastService, durationMS } from './toast.service';
 import { ToastType } from './toast.types';
 
 @Component({
   selector: 'inf-toaster',
   standalone: true,
-  imports: [
-    ToastModule,
+  imports: [ToastModule,
     ButtonModule,
     JsonPipe,
     AsyncPipe,
-    CommonModule,
-    ProgressBarComponent,
-    ProgressBarModule,
-  ],
+    CommonModule
+    ],
   providers: [MessageService, ToastService],
   templateUrl: './toaster.component.html',
   styleUrl: './toaster.component.scss',
@@ -34,19 +31,51 @@ export class ToasterComponent {
   public readonly durationMS = durationMS;
   public elementTimes$ = this._toastService.elements$;
 
+  defaultTouch = { x: 0, y: 0, time: 0 };
+  private destroy$ = InfUtils.destroy();
+  private touchedMessage: Message| undefined = undefined;
   constructor(
     private readonly _elementRef: ElementRef,
     private readonly _toastService: ToastService,
   ) {}
-
-  @HostListener('touchstart', ['$event'])
   
+  @HostListener('touchstart', ['$event'])
   @HostListener('touchend', ['$event'])
   @HostListener('touchcancel', ['$event'])
-  handleTouch(event) {
-    console.log('touch event:',event);
+  handleTouch(event: TouchEvent) {
+      const touch = event.touches[0] || event.changedTouches[0];
+      // check the events
+      switch( event.type) {
+       case 'touchstart': {
+          this.defaultTouch.x = touch.pageX;
+          this.defaultTouch.y = touch.pageY;
+          this.defaultTouch.time = event.timeStamp;
+          break;
+      }
+      case 'touchend' :{
+          const deltaX = touch.pageX - this.defaultTouch.x;
+          const deltaTime = event.timeStamp - this.defaultTouch.time;
+          if (deltaTime < 500) {
+              if (Math.abs(deltaX) > 60) {
+                  if (deltaX > 0 ) {
+                    this.closeToast(this.touchedMessage);
+                      this.touchedMessage = undefined;
+                  }
+              }
+          }
+          break;
+      } 
+      case 'touchcancel': {
+        this.defaultTouch = { x: 0, y: 0, time: 0 };
+        break;
+      }
+    }
   }
+  
 
+  public touchstart($event: any, msg: Message): void {
+    this.touchedMessage = msg;
+  }
 
   public showToast(
     type: ToastType,
