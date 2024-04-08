@@ -1,2 +1,2 @@
-<input #inputField type="text" placeholder="Placeholder" [formControl]="control" (blur)="onBlur()"/>
+<input #inputField type="text" placeholder="Placeholder" [formControl]="control" (blur)="onBlur($event)"/>
 <p>From child: {{control.value}}</p>
