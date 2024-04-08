@@ -10,7 +10,6 @@ import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
 import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface';
-// import { InfUtils } from '../inf-utils';
 
 @Component({
   selector: 'inf-upload',
@@ -38,11 +37,11 @@ export class UploadComponent implements OnInit {
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
   @Input() disabled: boolean | undefined = false;
-  // @Input() auto: boolean | undefined;
+  @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
   @Input() maxFileSize: number | undefined = 1000000;
   @Input() headers: HttpHeaders | undefined;
-  @Input() fileLimit: number | undefined;
+  @Input() fileLimit: number | undefined = undefined;
 
   @Output() onSelect: EventEmitter<FileSelectEvent> = new EventEmitter<FileSelectEvent>();
   @Output() onBeforeUpload: EventEmitter<FileBeforeUploadEvent> = new EventEmitter<FileBeforeUploadEvent>();
@@ -56,20 +55,16 @@ export class UploadComponent implements OnInit {
 
   count = 0;
   total = 0;
-  auto = true;
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
 
-  // private destroy$ = InfUtils.destroy();
-
   constructor(
     private translateService: TranslateService,
     private httpClient: HttpClient,
     private formBuilder: FormBuilder) {
-    // this.translateService.onLangChange.pipe(this.destroy$()).subscribe(() => this.updateErrorMessages());
   }
 
   get inProgress(): boolean {
@@ -130,6 +125,10 @@ export class UploadComponent implements OnInit {
 
   onFileUploadSelect(event: FileSelectEvent) {
     this.onSelect.emit(event);
+
+    if (this.fileUpload.customUpload) {
+      this.fileUpload.upload();
+    }
   }
 
   uploadHandler(event: FileUploadHandlerEvent) {
@@ -248,6 +247,10 @@ export class UploadComponent implements OnInit {
     if (this.count === this.fileUpload.files.length) {
       this.fileUpload.clear();
     }
+  }
+
+  deleteFile(index: number) {
+    this.inProgressFiles.splice(index, 1);
   }
 
   clear() {

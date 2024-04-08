@@ -64,15 +64,24 @@
                 <p-progressBar [value]="file.progress" [showValue]="false"></p-progressBar>
               </small>
             </span>
-            <!--<i class="fa-solid fa-upload"></i>-->
-            <p-button
-              pRipple
-              icon="fa fa-check"
-              [text]="true"
-              [ngClass]="{'nodisplay': auto === true}"
-              (click)="uploadFile(file.name)"
-              class="p-button-icon-only listbox-item-remove">
-            </p-button>
+            <span class="p-buttonset listbox-item-remove">
+              <!--<i class="fa-solid fa-upload"></i>-->
+              <p-button
+                pRipple
+                icon="fa fa-check"
+                [text]="true"
+                [ngClass]="{'nodisplay': auto === true}"
+                (click)="uploadFile(file.name)"
+                class="p-button-icon-only">
+              </p-button>
+              <p-button
+                pRipple
+                icon="fa fa-trash"
+                [text]="true"
+                (click)="deleteFile(i)"
+                class="p-button-icon-only">
+              </p-button>
+            </span>
           </li>
         }
       </ul>

@@ -4,13 +4,23 @@
   <div class="section-box --large">
     <h5>Upload begins automatically after selection</h5>
     <inf-upload
+      [auto]="true"
       [maxFileSize]=1000000
       accept="image/*,application/pdf"
       filesSupportedText= "PDF, SVG, ..."
       url="https://www.primefaces.org/cdn/api/upload.php">
     </inf-upload>
   </div>
-
+  <div class="section-box --large">
+    <h5>Upload on file upload button</h5>
+    <inf-upload
+      [maxFileSize]=1000000
+      accept="image/*,application/pdf"
+      filesSupportedText= "PDF, SVG, ..."
+      [auto]="false"
+      url="https://www.primefaces.org/cdn/api/upload.php">
+    </inf-upload>
+  </div>
   <div class="section-box">
     <h5>Disabled</h5>
     <inf-upload [disabled]="true"></inf-upload>
