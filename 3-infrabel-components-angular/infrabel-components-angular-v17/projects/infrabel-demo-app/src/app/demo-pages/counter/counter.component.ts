@@ -30,26 +30,24 @@ export class CounterComponent {
 
   constructor() {}
 
-  isIncrementDisabled(): number {
-    this.valueLimit3 = this.valueLimit3 + 1;
-    if (this.valueLimit3 < 15){
+  isIncrementDisabled(): boolean {
+    if (this.valueLimit3 < this.maxValue){
       this.isDisablePlus = false;
       this.isDisableMinus = false;
     } else {
       this.isDisablePlus = true;
     }
-    return this.valueLimit3;
+    return this.isDisablePlus;
   }
 
-  isDecrementDisabled(): number {
-    this.valueLimit3 = this.valueLimit3 - 1;
-    if (this.valueLimit3 > 5){
+  isDecrementDisabled(): boolean {
+    if (this.valueLimit3 > this.minValue){
       this.isDisableMinus = false;
       this.isDisablePlus = false;
     } else {
       this.isDisableMinus = true ;
     }
     
-    return this.valueLimit3;
+    return this.isDisableMinus;
   }
  }
