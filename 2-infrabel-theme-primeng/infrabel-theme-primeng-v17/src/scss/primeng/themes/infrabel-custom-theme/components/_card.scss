@@ -1,6 +1,10 @@
 p-card {
     max-width: 450px;
     width: 100%;
+
+    &:has(.p-card--tile) {
+        display: block;
+    }
 }
 
 .p-card {
@@ -70,13 +74,119 @@ p-card {
     .p-tag-list {
         margin-top: var(--spacing-l);
     }
+
+    // Tile card
+    &--tile {
+        gap: var(--spacing-xl);
+        padding: var(--spacing-xl);
+        background-color: var(--theme-bg-items);
+        border-color: var(--theme-tile-border);
+        .p-card-body {
+            padding: 0;
+
+            &:has(.p-card-righticon) {
+                padding-right: var(--spacing-section-s) ;
+            }
+        }
+
+        .p-card-title {
+            @include title('h5');
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .p-card-content {
+            margin-top: 0;
+
+            p {
+                @include line-clamp(2);
+            }
+        }
+    }
+
+    &--row {
+        flex-direction: row;
+        align-items: center;
+        min-height: 11.6rem;
+    }
 }
 
 .p-card-list {
     @include make-card-list;
-
+ 
     .p-card {
         width: 100%;
         height: 100%;
+    }
+    
+    .p-card-link p-card {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+
+.p-card-righticon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(0, -50%);
+}
+
+
+
+// Card Link
+
+.p-card-link {
+    display: inline-block;
+    text-decoration: none;
+
+    .p-card {
+        user-select: none;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    &:hover {
+        .p-card {
+            @include tile-hover;
+        }
+    }
+
+    &:active {
+        .p-card {
+            @include tile-selected;
+
+            &--tile {
+                background-color: var(--theme-bg-items);
+            }
+        }
+    }
+
+    &:focus-visible {
+        .p-card {
+            @include tile-focus;
+        }
+    }
+
+    &.p-disabled {
+        pointer-events: none;
+
+        .p-card {
+            @include tile-disabled;
+        }
+
+        .p-card-icon {
+            filter: grayscale(1);
+            opacity: .5;
+
+            svg {
+                path, circle {
+                    fill: var(--theme-disabled-text);
+
+                }
+            }
+        }
     }
 }

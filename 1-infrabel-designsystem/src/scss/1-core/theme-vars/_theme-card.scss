@@ -1,0 +1,11 @@
+// Card Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+  (
+    "tile-border": (
+      "light": var(--color-grey-300),
+      "dark": var(--color-grey-600)
+    ),
+  ),
+  $theme-colors
+);
