@@ -125,12 +125,12 @@
       [(ngModel)]="rangeValues1"
       [value]="rangeValues1"
       [unit]="unit"
-      [min]="0"
-      [max]="500"
+      [min]="min"
+      [max]="max"
       [range]="true"
-      infGapTooltipSlider
       (valuesChange)="rangeValues1 = $event"
       infTooltipSlider
+      infGapTooltipSlider
     ></p-slider>
     <label
       for=""

@@ -31,6 +31,8 @@ import {
 })
 export class SliderComponent {
   unit = '€';
+  min = 0;
+  max = 500;
   value1 = 0;
   value2!: number;
   rangeValues: number[] = [0, 500];
