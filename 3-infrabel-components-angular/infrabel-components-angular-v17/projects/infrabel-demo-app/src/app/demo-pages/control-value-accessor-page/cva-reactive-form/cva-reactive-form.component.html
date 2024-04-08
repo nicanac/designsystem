@@ -1,0 +1,17 @@
+<h3>Reactive Form</h3>
+
+<div class="horizontal-box">
+    <div>
+        <h4>Child</h4>
+        <form [formGroup]="form1">
+            <example-wrapped-input formControlName="field1"></example-wrapped-input>
+        </form>            
+    </div>
+    <div>
+        <h4>Parent</h4>
+        <form [formGroup]="parentForm1">
+            <input type="text "placeholder="Placeholder" formControlName="field1" />
+        </form>
+        <p>Value: {{form1.get('field1').value}}</p>
+    </div>
+</div>

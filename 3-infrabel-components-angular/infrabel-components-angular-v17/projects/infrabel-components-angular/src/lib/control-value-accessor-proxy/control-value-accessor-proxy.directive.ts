@@ -23,17 +23,14 @@ export abstract class ControlValueAccessorProxy implements ControlValueAccessor 
       return this.injector.get(ControlContainer);
     }
     
-    // From ControlValueAccessor interface
     writeValue(v: any) {
         this.formControlDirective.valueAccessor.writeValue(v);
     }
   
-    // From ControlValueAccessor interface
     registerOnChange(fn: any) {
       this.formControlDirective.valueAccessor.registerOnChange(fn);
     }
   
-    // From ControlValueAccessor interface
     registerOnTouched(fn: any) {
         this.onTouched = fn;
         this.formControlDirective.valueAccessor.registerOnTouched(fn);

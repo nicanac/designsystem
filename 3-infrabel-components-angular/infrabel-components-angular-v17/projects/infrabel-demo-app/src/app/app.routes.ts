@@ -46,6 +46,7 @@ import {
 } from './demo-pages';
 import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
 import { FormTestPageComponent } from './demo-pages/form-test-page/form-test-page.component';
+import { ControlValueAccessorPageComponent } from './demo-pages/control-value-accessor-page/control-value-accessor-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -453,6 +454,12 @@ export const exampleRoutes: Routes = [
     path: 'form-test',
     component: FormTestPageComponent,
     title: 'Form test page',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'control-value-accessor',
+    component: ControlValueAccessorPageComponent,
+    title: 'ControlValueAccessor page',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];

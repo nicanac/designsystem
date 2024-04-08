@@ -24,4 +24,5 @@ export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/tooltip/tooltip.directive';
+export * from './lib/control-value-accessor-proxy/control-value-accessor-proxy.directive';
 
