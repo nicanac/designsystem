@@ -3,8 +3,8 @@
     <span class="appname-logo-title appname-logo-title--long">{{ title }}</span>
 }
 @if(shortTitle) {
-    <span class="appname-logo-title appname-logo-title--short">{{ shortTitle }}</span>
+    <span class="appname-logo-title appname-logo-title--short" [attr.aria-hidden]="title? 'true' : null">{{ shortTitle }}</span>
 }
 @if(acroTitle) {
-    <span class="appname-logo-code">{{ acroTitle }}</span>
+    <span class="appname-logo-code" [attr.aria-hidden]="title? 'true' : null">{{ acroTitle }}</span>
 }
