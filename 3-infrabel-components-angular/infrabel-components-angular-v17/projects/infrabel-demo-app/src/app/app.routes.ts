@@ -40,6 +40,7 @@ import {
   TimePickerPageComponent,
   TooltipComponent,
 } from './demo-pages';
+import {LoaderComponent} from "./demo-pages/loader/loader.component";
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -425,9 +426,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'loader',
-    component: EmptyPageComponent,
+    component: LoaderComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'scrollbar',
