@@ -48,14 +48,14 @@ export class TableComponent {
   loading: boolean;
 
   users = [
-      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'https://i.pravatar.cc/400?img=37' },
-      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: 'https://i.pravatar.cc/400?img=52' },
-      { prod: 'Brussels', stat: 'Warning', loc: 'Brussels', user: 'User 3', image:'https://i.pravatar.cc/400?img=62' },
-      { prod: 'Johannesbourg', stat: 'Success', loc: 'Brussels', user: 'User 4', image:'https://i.pravatar.cc/400?img=22' },
-      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'https://i.pravatar.cc/400?img=12' },
-      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'https://i.pravatar.cc/400?img=21' },
-      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'https://i.pravatar.cc/400?img=65' },
-      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'https://i.pravatar.cc/400?img=62' },
+      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: './assets/images/avatar-picture.png' },
+      { prod: 'Brussels', stat: 'Warning', loc: 'Brussels', user: 'User 3', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Johannesbourg', stat: 'Success', loc: 'Brussels', user: 'User 4', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'./assets/images/avatar-picture.png' },
     ];
   
     cols = [
