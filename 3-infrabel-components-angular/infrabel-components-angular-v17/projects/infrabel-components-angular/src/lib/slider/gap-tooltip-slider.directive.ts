@@ -13,7 +13,12 @@ import {
 })
 export class GapTooltipSliderDirective {
   @Input() value: number[];
+  @Input() unit: string;
+  @Input() min: number;
+  @Input() max: number;
+
   @Output() valuesChange = new EventEmitter<number[]>();
+
   constructor(private elementRef: ElementRef) {}
 
   @HostListener('onChange', ['$event'])
@@ -22,7 +27,7 @@ export class GapTooltipSliderDirective {
    * @param event - The event object containing the slider values.
    */
   onSliderChange(event: any): void {
-    const leftHandleValue = event.values[0];
+    let leftHandleValue = event.values[0];
     let rightHandleValue = event.values[1];
 
     const sliderHandle =
@@ -30,14 +35,14 @@ export class GapTooltipSliderDirective {
     const widthCursor = sliderHandle.getBoundingClientRect().width;
     const gap = Math.round(parseFloat(widthCursor + widthCursor / 2));
 
-    if (
-      rightHandleValue !== leftHandleValue &&
-      rightHandleValue - leftHandleValue <= gap
-    ) {
-      rightHandleValue = leftHandleValue + gap;
+    if (rightHandleValue - leftHandleValue <= gap) {
+      rightHandleValue = Math.min(leftHandleValue + gap, this.max);
+      leftHandleValue = Math.max(rightHandleValue - gap, this.min);
+      this.value = [leftHandleValue, rightHandleValue];
+      this.valuesChange.emit(this.value);
+    } else {
+      this.value = [leftHandleValue, rightHandleValue];
+      this.valuesChange.emit(this.value);
     }
-
-    this.value = [leftHandleValue, rightHandleValue];
-    this.valuesChange.emit(this.value);
   }
 }
