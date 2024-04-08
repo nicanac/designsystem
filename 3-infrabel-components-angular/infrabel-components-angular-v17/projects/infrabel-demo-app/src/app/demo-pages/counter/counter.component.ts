@@ -28,7 +28,9 @@ export class CounterComponent {
   isDisablePlus = false;
   isDisableMinus = false;
 
-  increment(): number {
+  constructor() {}
+
+  isIncrementDisabled(): number {
     this.valueLimit3 = this.valueLimit3 + 1;
     if (this.valueLimit3 < 15){
       this.isDisablePlus = false;
@@ -39,7 +41,7 @@ export class CounterComponent {
     return this.valueLimit3;
   }
 
-  decrement(): number {
+  isDecrementDisabled(): number {
     this.valueLimit3 = this.valueLimit3 - 1;
     if (this.valueLimit3 > 5){
       this.isDisableMinus = false;
@@ -50,4 +52,4 @@ export class CounterComponent {
     
     return this.valueLimit3;
   }
-}
+ }

@@ -66,17 +66,20 @@
             <!-- <p-button icon="fa fa-minus" [disabled]="isDisableMinus" [rounded]="true" (onClick)="decrement()"></p-button> -->
             <p-inputNumber
                 [(ngModel)]="valueLimit3"
-                inputId="horizontal"
-                buttonLayout="horizontal"
                 [showButtons]="true"
+                buttonLayout="horizontal"
+                inputId="horizontal"
                 spinnerMode="horizontal"
-                decrementButtonIcon="fa fa-minus"
                 [min]="minValue"
-                [max]="maxValue"
-                styleClass="p-inputnumber--small"
-                infCounterButtonDisabler>
-
+                [max]="maxValue">
+                <ng-template pTemplate="incrementbuttonicon">
+                    <p-button icon="fa fa-plus" [disabled]="isDisablePlus" (onClick)="isIncrementDisabled()"></p-button>
+                </ng-template>
+                <ng-template pTemplate="decrementbuttonicon">
+                    <p-button icon="fa fa-minus" [disabled]="isDisableMinus" (onClick)="isDecrementDisabled()"></p-button>
+                </ng-template>
             </p-inputNumber>
+
             <!-- <p-button icon="fa fa-plus" [disabled]="isDisablePlus" [rounded]="true" (onClick)="increment()"></p-button> -->
         </span>
     </div>
