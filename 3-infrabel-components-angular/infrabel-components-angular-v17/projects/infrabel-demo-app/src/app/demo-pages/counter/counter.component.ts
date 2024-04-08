@@ -4,11 +4,12 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule  } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CounterButtonDisablerDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-counter',
   standalone: true,
-  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, InputNumberModule],
+  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, CounterButtonDisablerDirective, InputNumberModule],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',
 })
