@@ -20,7 +20,7 @@ export class CounterComponent {
   valueDisable = 100;
   valueLimit1 = 0;
   valueLimit2 = 50;
-  valueLimit3 = 10;
+  valueLimit3 = 0;
   ValueStep = 0;
   valueBiggerStep = 0;
   minValue = 0;

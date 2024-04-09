@@ -39,12 +39,17 @@
             buttonLayout="horizontal"
             inputId="horizontal"
             spinnerMode="horizontal"
-            incrementButtonIcon="fa fa-plus"
-            decrementButtonIcon="fa fa-minus"
             [min]="minValue"
             [max]="maxValue"
             styleClass="p-inputnumber--small"
-        ></p-inputNumber>
+        >
+            <ng-template pTemplate="decrementbuttonicon">
+                <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled()}"></i>
+            </ng-template>
+            <ng-template pTemplate="incrementbuttonicon">
+                <i class="fa fa-plus" [ngClass]="{'p-disabled': isIncrementDisabled()}"></i>
+            </ng-template>
+        </p-inputNumber>
     </div>
     <div class="section-box">
         <p-inputNumber
@@ -53,11 +58,15 @@
             buttonLayout="horizontal"
             inputId="horizontal"
             spinnerMode="horizontal"
-            incrementButtonIcon="fa fa-plus"
-            decrementButtonIcon="fa fa-minus"
             [min]="minValue"
-            [max]="maxValue"
-        ></p-inputNumber>
+            [max]="maxValue">
+            <ng-template pTemplate="decrementbuttonicon">
+                <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled()}"></i>
+            </ng-template>
+            <ng-template pTemplate="incrementbuttonicon">
+                <i class="fa fa-plus" [ngClass]="{'p-disabled': isIncrementDisabled()}"></i>
+            </ng-template>
+        </p-inputNumber>
     </div>
 
     <h3 class="section-title --subtitle">Limited counter disabled</h3>
@@ -71,11 +80,11 @@
                 spinnerMode="horizontal"
                 [min]="minValue"
                 [max]="maxValue">
-                <ng-template pTemplate="incrementbuttonicon">
-                    <p-button icon="fa fa-plus" [disabled]="isIncrementDisabled()"></p-button>
-                </ng-template>
                 <ng-template pTemplate="decrementbuttonicon">
-                    <p-button icon="fa fa-minus" [disabled]="isDecrementDisabled()"></p-button>
+                    <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled()}"></i>
+                </ng-template>
+                <ng-template pTemplate="incrementbuttonicon">
+                    <i class="fa fa-plus" [ngClass]="{'p-disabled': isIncrementDisabled()}"></i>
                 </ng-template>
             </p-inputNumber>
         </span>

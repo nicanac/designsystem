@@ -56,6 +56,13 @@ p-inputnumber {
             border-top-right-radius: 0;
             border-bottom-right-radius: 0;
         }
+
+        &:has(.p-disabled) {
+            pointer-events: none;
+            color: var(--theme-text-disabled);
+            background-color: var(--theme-disabled-surface);
+            border: solid currentColor 1px;
+        }
     }
 
     &:has(input[disabled] ){
