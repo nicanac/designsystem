@@ -1,7 +1,5 @@
 <section class="section">
   <h2 class="section-title">Form elements</h2>
-  <!-- Radio Button -->
-  <demo-page-title subtitle></demo-page-title>
   <h3 class="section-title --subtitle">Tooltip - right position</h3>
   <div class="section-box">
     <button
@@ -10,15 +8,15 @@
       infTooltip="Plain Tooltip Text"
       tooltipPosition="right"
       label="?"
-      tooltipEvent="hover|focus"
+      tooltipEvent="focus"
     ></button>
   </div>
   <div class="section-box">
     <button
       pButton
       class="tooltip-icon"
-      infTooltip="<div><b>Title tooltip</b></div>
-        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+      infTooltip="<h5 class='p-tooltip-title'>Title tooltip</h5>
+        <p>This is a big tooltip, here you can add a title, a description and a link</p>
         <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipEvent="focus"
       [hideDelay]="150"
@@ -34,7 +32,7 @@
       class="tooltip-icon"
       infTooltip="Plain Tooltip Text"
       tooltipPosition="top"
-      tooltipEvent="hover|focus"
+      tooltipEvent="focus"
       label="?"
     ></button>
   </div>
@@ -42,8 +40,8 @@
     <button
       pButton
       class="tooltip-icon"
-      infTooltip="<h5>Title tooltip</h5></div>
-        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+      infTooltip="<h5 class='p-tooltip-title'>Title tooltip</h5>
+        <p>This is a big tooltip, here you can add a title, a description and a link</p>
         <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipPosition="top"
       tooltipEvent="focus"
@@ -59,7 +57,7 @@
       pButton
       class="tooltip-icon"
       infTooltip="Plain Tooltip Text"
-      tooltipEvent="hover|focus"
+      tooltipEvent="focus"
       tooltipPosition="left"
       label="?"
     ></button>
@@ -68,8 +66,8 @@
     <button
       pButton
       class="tooltip-icon"
-      infTooltip="<div><b>Title tooltip</b></div>
-        <div>This is a big tooltip, here you can add a title, a description and a link</div>
+      infTooltip="<h5 class='p-tooltip-title'>Title tooltip</h5>
+        <p>This is a big tooltip, here you can add a title, a description and a link</p>
         <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipPosition="left"
       tooltipEvent="focus"
@@ -86,7 +84,7 @@
       class="tooltip-icon"
       infTooltip="Plain Tooltip Text"
       tooltipPosition="bottom"
-      tooltipEvent="hover|focus"
+      tooltipEvent="focus"
       label="?"
     ></button>
   </div>
@@ -94,25 +92,15 @@
     <button
       pButton
       class="tooltip-icon"
-      [infTooltip]="tooltipContent"
+      infTooltip="<h5 class='p-tooltip-title'>Title tooltip</h5>
+        <p>This is a big tooltip, here you can add a title, a description and a link</p>
+        <a class='p-button-link' href='https://google.com' target='_blank'>Link</a>"
       tooltipPosition="bottom"
       tooltipEvent="focus"
       [hideDelay]="150"
       label="?"
     ></button
-    ><ng-template #tooltipContent>
-      <div><b>Title tooltip</b></div>
-      <div>
-        This is a big tooltip, here you can add a title, a description and a
-        link
-      </div>
-      <a
-        class="p-button-link"
-        href="https://google.com"
-        target="_blank"
-        >Link</a
-      >
-    </ng-template>
+    >
   </div>
 </section>
 
