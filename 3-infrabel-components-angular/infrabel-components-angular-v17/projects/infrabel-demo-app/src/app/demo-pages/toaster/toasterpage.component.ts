@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { ToasterComponent } from '../../../../../infrabel-components-angular/src/lib/toaster/toaster.component';
+import { ToastComponent } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.component';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { ToastType } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.types';
@@ -7,14 +7,14 @@ import { ToastType } from '../../../../../infrabel-components-angular/src/lib/to
 @Component({
   selector: 'toasterpage',
   standalone: true,
-  imports: [ToasterComponent, ButtonModule, DemoPageTitleComponent],
+  imports: [ToastComponent, ButtonModule, DemoPageTitleComponent],
   templateUrl: './toasterpage.component.html',
   styleUrl: './toasterpage.component.css'
 })
 export class ToasterPageComponent {
 
-  @ViewChild(ToasterComponent) 
-  toaster: ToasterComponent;
+  @ViewChild(ToastComponent) 
+  toaster: ToastComponent;
   
   public toastTypes = ToastType;
 

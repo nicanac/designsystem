@@ -40,10 +40,11 @@ export class ToastService implements OnDestroy {
     msg.sticky = false;
     this._toastContainer.delete(msg.id);
     this._containerElements$$.next(this._toastContainer);
+    this.toastsPaused = false;
   }
 
-  public resumeToasts(msg: Message[]): void {
-    msg.forEach((message) => {
+  public resumeToasts(messages: Message[]): void {
+    messages.forEach((message) => {
       message.life =
         durationMS - (this._toastContainer.get(message.id) ?? durationMS - 1);
       message.sticky = false;

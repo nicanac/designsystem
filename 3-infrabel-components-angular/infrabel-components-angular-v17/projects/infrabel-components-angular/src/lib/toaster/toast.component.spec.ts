@@ -6,22 +6,22 @@ import {
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
 import { ToastType } from './toast.types';
-import { ToasterComponent } from './toaster.component';
+import { ToastComponent } from './toast.component';
 import { Toast } from 'primeng/toast';
 import { By } from '@angular/platform-browser';
 
 describe('ToasterComponent', () => {
-  let component: ToasterComponent;
-  let fixture: ComponentFixture<ToasterComponent>;
+  let component: ToastComponent;
+  let fixture: ComponentFixture<ToastComponent>;
   let messageService: MessageService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ToasterComponent, NoopAnimationsModule],
+      imports: [ToastComponent, NoopAnimationsModule],
       providers: [MessageService],
     }).compileComponents();
     messageService = TestBed.inject(MessageService);
-    fixture = TestBed.createComponent(ToasterComponent);
+    fixture = TestBed.createComponent(ToastComponent);
     component = fixture.componentInstance;
 
     fixture.detectChanges();
