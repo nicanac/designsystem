@@ -2,7 +2,6 @@
   <inf-link
     ariaLabel="infrabel.showNotifications"
     icon="far fa-bell"
-    [routerLink]="routerLink"
     [url]="url"
     infBadge
     [value]="unreadNumber"
@@ -33,18 +32,14 @@
               [ngClass]="{ 'is-read': item.isRead }"
               class="py-4"
             >
-              @if (item.routerLink || item.url) {
-                <inf-link
-                  [routerLink]="item.routerLink"
-                  [url]="item.url"
-                >
+              @if (item.url) {
+                <inf-link [url]="item.url">
                   <div #customTemplate>
                     <h4>{{ item.title }}</h4>
                     <div [innerHTML]="item.description | translate"></div>
                   </div>
                 </inf-link>
-              }
-              @if (item.isButton) {
+              } @else {
                 <p-button
                   [style]="{
                     'flex-direction': 'column',
@@ -63,7 +58,13 @@
         </ul>
       }
       @if (showButtons) {
-        Buttons
+        <inf-link
+          [url]="seeAllUrl"
+          linkLabel="infrabel.SeeAll"
+        ></inf-link>
+        <p-button (click)="clear($event)">{{
+          'infrabel.clearAll' | translate
+        }}</p-button>
       }
     }
   </p-overlayPanel>

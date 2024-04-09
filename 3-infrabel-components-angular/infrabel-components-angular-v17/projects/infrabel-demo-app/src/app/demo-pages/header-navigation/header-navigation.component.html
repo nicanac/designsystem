@@ -8,7 +8,6 @@
   />
 
   <!-- Search -->
-  {{ searchType }}
   @switch (searchType) {
     @case ('link') {
       <inf-search-bar url="https://infrabel.be" />
@@ -72,7 +71,10 @@
       <inf-push-notifications
         #pn
         [notifications]="notifications"
+        [showButtons]="showNotifButtons"
+        seeAllUrl="https://infrabel.be"
         (onClickNotification)="clickNotification($event)"
+        (onClear)="clearNotifications($event)"
       >
         <notifications-template
           #customTemplate
@@ -85,7 +87,9 @@
       <inf-push-notifications
         [notifications]="notifications"
         [showButtons]="showNotifButtons"
+        seeAllUrl="/header-navigation"
         (onClickNotification)="clickNotification($event)"
+        (onClear)="clearNotifications($event)"
       />
     }
   }

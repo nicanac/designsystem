@@ -6,18 +6,14 @@ on the type of overlay
       <li class="flex">
         <i class="far fa-sun-bright"></i>
         <div>
-          @if (item.routerLink || item.url) {
-            <inf-link
-              [routerLink]="item.routerLink"
-              [url]="item.url"
-            >
+          @if (item.url) {
+            <inf-link [url]="item.url">
               <div #customTemplate>
                 <h4>{{ item.title }}</h4>
                 <div [innerHTML]="item.description | translate"></div>
               </div>
             </inf-link>
-          }
-          @if (item.isButton) {
+          } @else {
             <p-button
               [style]="{
                 'flex-direction': 'column',

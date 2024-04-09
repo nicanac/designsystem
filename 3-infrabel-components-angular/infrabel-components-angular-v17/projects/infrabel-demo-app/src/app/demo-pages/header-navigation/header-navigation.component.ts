@@ -99,7 +99,7 @@ export class HeaderNavigationComponent {
       title: 'Notification with RouterLink',
       description: 'app.notificationText',
       icon: 'far fa-sun',
-      routerLink: '/header-navigation',
+      url: '/header-navigation',
     },
     {
       id: Math.random().toString(36).substring(2),
@@ -117,7 +117,6 @@ export class HeaderNavigationComponent {
       title: 'Notification as actionButton',
       description: 'app.notificationText',
       icon: 'far fa-sun',
-      isButton: true,
     },
   ];
 
@@ -194,6 +193,8 @@ export class HeaderNavigationComponent {
     this.searchType = 'default';
     this.helpType = 'default';
     this.notificationsType = 'default';
+    this.shoppingBasketType = 'default';
+    this.showNotifButtons = false;
   }
 
   selectSearch(searchResult: any) {
@@ -222,6 +223,10 @@ export class HeaderNavigationComponent {
   }
   deleteItemFromBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item deleted`);
+  }
+
+  clearNotifications(e: any) {
+    this.notifications = [];
   }
 }
 

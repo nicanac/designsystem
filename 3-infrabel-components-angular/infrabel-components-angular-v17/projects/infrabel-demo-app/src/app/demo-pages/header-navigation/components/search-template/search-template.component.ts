@@ -1,4 +1,3 @@
-import { AutocompleteDirective } from './../../../../../../../infrabel-components-angular/src/lib/autocomplete/autocomplete.directive';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,6 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import {
+  AutocompleteDirective,
   PositionDirective,
   SearchBarComponent,
 } from '../../../../../../../infrabel-components-angular/src/public-api';

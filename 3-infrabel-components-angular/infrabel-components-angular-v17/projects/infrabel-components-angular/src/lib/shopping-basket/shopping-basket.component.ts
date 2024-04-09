@@ -46,7 +46,6 @@ export interface ShoppingBasketItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingBasketComponent extends OverlayPanelWrapperBaseComponent {
-  @Input() checkoutRouterLink: string;
   @Input() checkoutUrl: string;
   @Output() itemsChange: EventEmitter<ShoppingBasketItem[]> =
     new EventEmitter();

@@ -1,8 +1,7 @@
-@if ((routerLink && routerLink !== '') || (url && url !== '')) {
+@if (url && url !== '') {
   <inf-link
     icon="far fa-search"
     ariaLabel="infrabel.showBasket"
-    [routerLink]="routerLink"
     [url]="url"
   ></inf-link>
 } @else {

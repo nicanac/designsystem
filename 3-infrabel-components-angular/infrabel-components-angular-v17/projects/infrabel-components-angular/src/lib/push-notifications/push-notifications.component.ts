@@ -22,8 +22,6 @@ export interface Notification {
   title: string;
   description: string;
   url?: string;
-  routerLink?: string;
-  isButton?: boolean;
   icon?: string;
 }
 @Component({
@@ -44,55 +42,41 @@ export interface Notification {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
-  @Input({ transform: booleanAttribute }) showButtons = false;
+  @Input() seeAllUrl: string;
   @Output() onClickNotification: EventEmitter<Notification> =
     new EventEmitter();
+  @Output() onClear: EventEmitter<any> = new EventEmitter();
   unreadNumber = '0';
   private _notifications: Notification[];
+  private _showButtons = false;
+
   get notifications() {
     return this._notifications;
+  }
+  get showButtons() {
+    return this._showButtons;
   }
   @Input({ required: true }) set notifications(val: Notification[]) {
     if (!val) return;
     this._notifications = val;
-    for (let i = 0; i < this._notifications.length; i++) {
-      const notification = this._notifications[i];
-      if (
-        !notification.routerLink &&
-        !notification.url &&
-        !notification.isButton
-      ) {
-        console.error(
-          'A notification should include an url, a routerLink or should have a param isButton set to true',
-        );
-        return;
-      }
-      if (
-        (notification.routerLink || notification.url) &&
-        notification.isButton
-      ) {
-        console.error(
-          'A notification cannot have an url or a routerLink if its param isButton is set to true',
-        );
-        return;
-      }
-      if (
-        (notification.isButton && notification.description.includes('</a>')) ||
-        notification.description.includes('routerLink')
-      ) {
-        console.error(
-          'An action notification cannot have an url or a routerLink in its description',
-        );
-        return;
-      }
-    }
-
     this.unreadNumber = this._notifications
       ?.filter((n) => !n.isRead)
       .length.toString();
   }
+  @Input({ transform: booleanAttribute }) set showButtons(val: boolean) {
+    this._showButtons = val;
+    if (this._showButtons && !this.seeAllUrl) {
+      console.error(
+        'Please add a parameter "seeAllUrl" to Push notifications component',
+      );
+    }
+  }
 
   clickNotification(notification: Notification) {
     this.onClickNotification.emit(notification);
+  }
+
+  clear(e: any) {
+    this.onClear.emit();
   }
 }
