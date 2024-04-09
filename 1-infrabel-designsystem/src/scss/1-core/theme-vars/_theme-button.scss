@@ -4,6 +4,24 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
     (
+        // NEW VARS
+        // ...................
+        "button-transparent-rgb": (
+            "light": '2, 86, 151',
+            "dark": '255, 255, 255'
+        ),
+        "button-transparent-surface-hover": (
+            'light': rgba(var(--theme-button-transparent-rgb), .08),
+            'dark': rgba(var(--theme-button-transparent-rgb), .08),
+        ),
+        "button-transparent-surface-pressed": (
+            'light': rgba(var(--theme-button-transparent-rgb), .16),
+            'dark': rgba(var(--theme-button-transparent-rgb), .14),
+        ),
+        "button-transparent-surface-disabled": (
+            'light': rgba(var(--theme-button-transparent-rgb), 0),
+            'dark': var(--color-disabled),
+        ),
         // Button Primary
         // ...................
         "button-primary-surface": (

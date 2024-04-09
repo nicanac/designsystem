@@ -86,7 +86,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'icon-button',

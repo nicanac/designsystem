@@ -3,228 +3,244 @@ p-button {
 }
 
 .p-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    @include text-button;
-    border-radius: var(--radius-m);
-    transition: none;
-
-    &:not(.p-button-icon-only) {
-        gap: var(--spacing-s);
-    }
-
-    &:focus-visible {
-        @include button-focus;
-        background-color: var(--theme-button-primary-surface-focus);
-        border-color: transparent;
-    }
-
+    @include make-btn;
+    
+    
     // Button Secondary
-    //////////////////////////////////////////////////////////////////
-    /// 
     &.p-button-outlined {
-        background-color: var(--theme-button-secondary-surface);
-        color: var(--theme-button-secondary-text);
-        border-color: var(--theme-button-secondary-border);
-
-        &:hover {
-            background-color: var(--theme-button-secondary-surface-hover);
-            color: var(--theme-button-secondary-text-hover);
-            border-color: var(--theme-button-secondary-border-hover);
-        }
-        &:active {
-            background-color: var(--theme-button-secondary-surface-pressed);
-            color: var(--theme-button-secondary-text-pressed);
-            border-color: var(--theme-button-secondary-border-pressed);
-        }
-
-        &:focus-visible {
-            background-color: var(--theme-button-secondary-surface-hover);
-            color: var(--theme-button-secondary-text-hover);
-        }
-        
-        &.p-disabled {
-            background-color:  var(--theme-button-secondary-surface-disabled);
-            border-color: var(--theme-button-secondary-border-disabled);
-        }
+        @include make-btn('secondary');
     }
 
-
-    
     // Button Text
-    //////////////////////////////////////////////////////////////////
-    
-    &.p-button-text {
-        background-color: var(--theme-button-text-surface);
-        color: var(--theme-button-text-text);
-        border: solid 1px;
-        border-color: var(--theme-button-text-border);
-        
-        &:hover {
-            background-color: var(--theme-button-text-surface-hover);
-            color: var(--theme-button-text-text-hover);
-            border-color: var(--theme-button-text-border-hover);
-        }
-        &:active {
-            background-color: var(--theme-button-text-surface-pressed);
-            color: var(--theme-button-text-text-pressed);
-            border-color: transparent;
-        }
-        
-        &:focus-visible {
-            background-color: var(--theme-button-text-surface-hover);
-            color: var(--theme-button-text-text-hover);
-            border-color: transparent;
-            outline-color: var(--theme-button-text-outline-focus);
-        }
-        
-        &.p-disabled {
-            background-color: transparent;
-            color: var(--theme-disabled-text);
-        }
-    }
-    
-
-    
-    // Button Icon Only
-    //////////////////////////////////////////////////////////////// 
-    /// 
-    &.p-button-icon-only {
-        height: $buttonIconOnlyWidth;
-        width: $buttonIconOnlyWidth;
-        border-radius: 50%;
-        border-color: transparent;
-        color: var(--theme-text-invert);
-
-  
-        &.p-disabled {
-            color: var(--theme-disabled-text);
-            background-color: transparent;
-        }
-        
-        &.p-button-text {
-            color: var(--theme-text);
-            
-            &:hover {
-                background-color: var(--theme-button-secondary-surface-hover);
-            }
-            
-            &:active {
-                background-color: var(--theme-button-icon-surface-pressed);
-            }   
-            
-            &.p-disabled {
-                color: var(--theme-disabled-text);
-            }
-        }
-
-        &.p-button-outlined {
-            color: var(--theme-text);
-            border-color: var(--theme-text);
-        }
-
-        &:active {
-            border-color: transparent;
-            &.p-button-text {
-                color: var(--theme-text);
-            }
-        }
-
-        &:focus-visible {
-            outline-offset: -0.14rem;
-            background-color: var(--theme-button-primary-surface-hover);
-            outline-color: var(--color-white);
-
-            &.p-button-text {
-                background-color: var(--theme-button-text-surface-focus);
-                outline-color: var(--theme-text);
-            }
-        }
-
-        .--floating-action-button & {
-            width: 5.6rem;
-            height: 5.6rem;
-            font-size: 2rem;
-            box-shadow: var(--shadow-s);
-
-            &:focus-visible {
-                outline-offset: 0.2rem;
-                background-color: var(--theme-button-primary-surface-hover);
-                outline-color: var(--theme-text);
-            }
-
-            &.p-disabled {
-                background-color: var(--theme-button-floating-surface-disabled);
-                color: var(--theme-disabled-text);
-                box-shadow: none;
-            }
-        }
-    }
-
-    &.p-disabled {
-        background-color: var(--theme-disabled-surface);
-        color: var(--theme-disabled-text);
-        pointer-events: none;
+    &.p-button-text  {
+        @include make-btn('text');
     }
 }
+
+
+// .p-button {
+//     display: inline-flex;
+//     align-items: center;
+//     justify-content: center;
+
+//     @include text-button;
+//     border-radius: var(--radius-m);
+//     transition: none;
+
+//     &:not(.p-button-icon-only) {
+//         gap: var(--spacing-s);
+//     }
+
+//     &:focus-visible {
+//         @include button-focus;
+//         background-color: var(--theme-button-primary-surface-focus);
+//         border-color: transparent;
+//     }
+
+//     // Button Secondary
+//     //////////////////////////////////////////////////////////////////
+//     /// 
+//     &.p-button-outlined {
+//         background-color: var(--theme-button-secondary-surface);
+//         color: var(--theme-button-secondary-text);
+//         border-color: var(--theme-button-secondary-border);
+
+//         &:hover {
+//             background-color: var(--theme-button-secondary-surface-hover);
+//             color: var(--theme-button-secondary-text-hover);
+//             border-color: var(--theme-button-secondary-border-hover);
+//         }
+//         &:active {
+//             background-color: var(--theme-button-secondary-surface-pressed);
+//             color: var(--theme-button-secondary-text-pressed);
+//             border-color: var(--theme-button-secondary-border-pressed);
+//         }
+
+//         &:focus-visible {
+//             background-color: var(--theme-button-secondary-surface-hover);
+//             color: var(--theme-button-secondary-text-hover);
+//         }
+        
+//         &.p-disabled {
+//             background-color:  var(--theme-button-secondary-surface-disabled);
+//             border-color: var(--theme-button-secondary-border-disabled);
+//         }
+//     }
+
+
+    
+//     // Button Text
+//     //////////////////////////////////////////////////////////////////
+    
+//     &.p-button-text {
+//         background-color: var(--theme-button-text-surface);
+//         color: var(--theme-button-text-text);
+//         border: solid 1px;
+//         border-color: var(--theme-button-text-border);
+        
+//         &:hover {
+//             background-color: var(--theme-button-text-surface-hover);
+//             color: var(--theme-button-text-text-hover);
+//             border-color: var(--theme-button-text-border-hover);
+//         }
+//         &:active {
+//             background-color: var(--theme-button-text-surface-pressed);
+//             color: var(--theme-button-text-text-pressed);
+//             border-color: transparent;
+//         }
+        
+//         &:focus-visible {
+//             background-color: var(--theme-button-text-surface-hover);
+//             color: var(--theme-button-text-text-hover);
+//             border-color: transparent;
+//             outline-color: var(--theme-button-text-outline-focus);
+//         }
+        
+//         &.p-disabled {
+//             background-color: transparent;
+//             color: var(--theme-disabled-text);
+//         }
+//     }
+    
+
+    
+//     // Button Icon Only
+//     //////////////////////////////////////////////////////////////// 
+//     /// 
+//     &.p-button-icon-only {
+//         height: $buttonIconOnlyWidth;
+//         width: $buttonIconOnlyWidth;
+//         border-radius: 50%;
+//         border-color: transparent;
+//         color: var(--theme-text-invert);
+
+  
+//         &.p-disabled {
+//             color: var(--theme-disabled-text);
+//             background-color: transparent;
+//         }
+        
+//         &.p-button-text {
+//             color: var(--theme-text);
+            
+//             &:hover {
+//                 background-color: var(--theme-button-secondary-surface-hover);
+//             }
+            
+//             &:active {
+//                 background-color: var(--theme-button-icon-surface-pressed);
+//             }   
+            
+//             &.p-disabled {
+//                 color: var(--theme-disabled-text);
+//             }
+//         }
+
+//         &.p-button-outlined {
+//             color: var(--theme-text);
+//             border-color: var(--theme-text);
+//         }
+
+//         &:active {
+//             border-color: transparent;
+//             &.p-button-text {
+//                 color: var(--theme-text);
+//             }
+//         }
+
+//         &:focus-visible {
+//             outline-offset: -0.14rem;
+//             background-color: var(--theme-button-primary-surface-hover);
+//             outline-color: var(--color-white);
+
+//             &.p-button-text {
+//                 background-color: var(--theme-button-text-surface-focus);
+//                 outline-color: var(--theme-text);
+//             }
+//         }
+
+//         .--floating-action-button & {
+//             width: 5.6rem;
+//             height: 5.6rem;
+//             font-size: 2rem;
+//             box-shadow: var(--shadow-s);
+
+//             &:focus-visible {
+//                 outline-offset: 0.2rem;
+//                 background-color: var(--theme-button-primary-surface-hover);
+//                 outline-color: var(--theme-text);
+//             }
+
+//             &.p-disabled {
+//                 background-color: var(--theme-button-floating-surface-disabled);
+//                 color: var(--theme-disabled-text);
+//                 box-shadow: none;
+//             }
+//         }
+//     }
+
+//     &.p-disabled {
+//         background-color: var(--theme-disabled-surface);
+//         color: var(--theme-disabled-text);
+//         pointer-events: none;
+//     }
+// }
 
 // Button Link
 ////////////////////////////////////////////////////////////////
 /// 
-.p-button-link {
-    position: relative;
-    padding: 0;
-    border-radius: 0;
-    padding-bottom: 0.4rem;
-    font-weight: 400;
+// .p-button-link {
+//     position: relative;
+//     padding: 0;
+//     border-radius: 0;
+//     padding-bottom: 0.4rem;
+//     font-weight: 400;
 
-    &:is(a) {
-        color: var(--theme-primary);
-        text-decoration: none;
-    }
+//     &:is(a) {
+//         color: var(--theme-primary);
+//         text-decoration: none;
+//     }
 
-    &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        display: block;
-        width: 100%;
-        height: 1px;
-        background-color: currentColor;
-    }
+//     &::before {
+//         content: "";
+//         position: absolute;
+//         left: 0;
+//         bottom: 0;
+//         display: block;
+//         width: 100%;
+//         height: 1px;
+//         background-color: currentColor;
+//     }
 
 
-    &:hover,
-    &:focus-visible {
-        background-color: transparent;
+//     &:hover,
+//     &:focus-visible {
+//         background-color: transparent;
 
-        &::before {
-            height: 2px;
-        }
-    }
+//         &::before {
+//             height: 2px;
+//         }
+//     }
 
-    &:focus-visible {
-        outline-offset: 0rem;
-        outline-color: currentColor;
-    }
+//     &:focus-visible {
+//         outline-offset: 0rem;
+//         outline-color: currentColor;
+//     }
 
-    &:active {
-        background-color: transparent;
-        color: var(--theme-button-primary-surface-pressed);
+//     &:active {
+//         background-color: transparent;
+//         color: var(--theme-button-primary-surface-pressed);
 
-        &::before {
-            height: 2px;
-        }
-    }
+//         &::before {
+//             height: 2px;
+//         }
+//     }
 
-    &.p-disabled {
-        background-color: transparent;
-        color: var(--theme-disabled-text);
-    }
-}
+//     &.p-disabled {
+//         background-color: transparent;
+//         color: var(--theme-disabled-text);
+//     }
+// }
 
 
 
