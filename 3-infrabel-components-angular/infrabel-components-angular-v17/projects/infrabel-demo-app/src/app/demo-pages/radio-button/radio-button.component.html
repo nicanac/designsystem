@@ -24,6 +24,22 @@
       ></p-radioButton>
     </div>
   </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p-radioButton
+        value="Volkswagen"
+        [(ngModel)]="car"
+        label="Volkswagen"
+      ></p-radioButton>
+      <p-radioButton
+        value="Porsche"
+        [(ngModel)]="car"
+        label="Porsche"
+      ></p-radioButton>
+    </div>
+  </div>
+
   <div class="section-box">
     <div class="p-radiobutton-list">
       <p-radioButton
@@ -41,22 +57,85 @@
     </div>
   </div>
 
+ 
   <div class="section-box">
     <div class="p-radiobutton-list --row">
       <p-radioButton
-        value="Volkswagen"
-        [(ngModel)]="car"
-        label="Volkswagen"
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
       ></p-radioButton>
       <p-radioButton
-        value="Porsche"
-        [(ngModel)]="car"
-        label="Porsche"
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
       ></p-radioButton>
     </div>
   </div>
+
+  <!-- With label -->
+  <h2 class="section-title --subtitle">With label</h2>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select a sport</p>
+      <p-radioButton
+        value="Soccer"
+        [(ngModel)]="sport"
+        label="Soccer"
+      ></p-radioButton>
+      <p-radioButton
+        value="Golf"
+        [(ngModel)]="sport"
+        label="Golf"
+      ></p-radioButton>
+      <p-radioButton
+        value="Hockey"
+        [(ngModel)]="sport"
+        label="Hockey"
+      ></p-radioButton>
+    </div>
+  </div>
+ 
   <div class="section-box">
     <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select a drink</p>
+      <p-radioButton
+        value="Coca Cola"
+        [(ngModel)]="brand"
+        label="Coca Cola"
+      ></p-radioButton>
+      <p-radioButton
+        value="Pepsi Cola"
+        [(ngModel)]="brand"
+        label="Pepsi Cola"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select an option</p>
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select an option</p>
       <p-radioButton
         value="Disabled checked"
         [(ngModel)]="disabledRadioButtonGroup"
@@ -79,7 +158,7 @@
         (ngSubmit)="onSubmit()"
       >
         <inf-input-wrapper
-          labelText="Select your color"
+          labelText="Select a color"
           labelFor="colorSelector"
           errorText="Uhoh! You should select something"
           [isDirty]="!!colorDirty"
@@ -115,77 +194,5 @@
     </div>
   </div>
 
-  <!-- With label -->
-  <h2 class="section-title --subtitle">With label</h2>
-  <div class="section-box">
-    <div class="p-radiobutton-list">
-      <p class="p-radiobutton-list-label">Select a sport</p>
-      <p-radioButton
-        value="Soccer"
-        [(ngModel)]="sport"
-        label="Soccer"
-      ></p-radioButton>
-      <p-radioButton
-        value="Golf"
-        [(ngModel)]="sport"
-        label="Golf"
-      ></p-radioButton>
-      <p-radioButton
-        value="Hockey"
-        [(ngModel)]="sport"
-        label="Hockey"
-      ></p-radioButton>
-    </div>
-  </div>
-  <div class="section-box">
-    <div class="p-radiobutton-list">
-      <p class="p-radiobutton-list-label">Select an option</p>
-      <p-radioButton
-        value="Disabled checked"
-        [(ngModel)]="disabledRadioButtonGroup"
-        [disabled]="true"
-        label="Disabed checked"
-      ></p-radioButton>
-      <p-radioButton
-        value="Disabled unchecked"
-        [(ngModel)]="disabledRadioButtonGroup"
-        [disabled]="true"
-        label="Disabled unchecked"
-      ></p-radioButton>
-    </div>
-  </div>
-
-  <div class="section-box">
-    <div class="p-radiobutton-list --row">
-      <p class="p-radiobutton-list-label">Select a drink</p>
-      <p-radioButton
-        value="Coca Cola"
-        [(ngModel)]="brand"
-        label="Coca Cola"
-      ></p-radioButton>
-      <p-radioButton
-        value="Pepsi Cola"
-        [(ngModel)]="brand"
-        label="Pepsi Cola"
-      ></p-radioButton>
-    </div>
-  </div>
-  <div class="section-box">
-    <div class="p-radiobutton-list --row">
-      <p class="p-radiobutton-list-label">Select an option</p>
-      <p-radioButton
-        value="Disabled checked"
-        [(ngModel)]="disabledRadioButtonGroup"
-        [disabled]="true"
-        label="Disabed checked"
-      ></p-radioButton>
-      <p-radioButton
-        value="Disabled unchecked"
-        [(ngModel)]="disabledRadioButtonGroup"
-        [disabled]="true"
-        label="Disabled unchecked"
-      ></p-radioButton>
-    </div>
-  </div>
 </section>
 
