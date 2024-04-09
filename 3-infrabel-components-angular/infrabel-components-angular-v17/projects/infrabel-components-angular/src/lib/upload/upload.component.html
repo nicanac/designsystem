@@ -75,7 +75,7 @@
       </h3>
       @if(inProgress) {
         <ul class="inprogress-files listbox">
-          @for(file of inProgressFiles; track file; let i = $index) {
+          @for(file of inProgressFiles; track file; let i1 = $index) {
             <li class="inprogress-row listbox-item">
               <span class="listbox-item-content">
                 {{ file.name }}
@@ -100,7 +100,7 @@
                   pRipple
                   icon="fa fa-trash"
                   [text]="true"
-                  (click)="deleteFile(i)"
+                  (click)="deleteFile(i1)"
                   class="p-button-icon-only">
                 </p-button>
               </span>
@@ -111,21 +111,21 @@
     }
     @if(hasErrors) {
       <ul class="uploaded-failed-files listbox">
-        @for(message of messages; track message; let i = $index) {
+        @for(message of messages; track message; let i2 = $index) {
           <li class="uploaded-failed-row listbox-item">
             <span class="listbox-item-content">
-              {{ getFailedFileName(i) }}
+              {{ getFailedFileName(i2) }}
               <small class="listbox-item-description">{{ 'infrabel.upload.stopped' | translate }}</small>
             </span>
             <p-button
               pRipple
               icon="fa fa-remove"
               [text]="true"
-              (click)="removeMessage(i)"
+              (click)="removeMessage(i2)"
               class="p-button-icon-only listbox-item-remove">
             </p-button>
           </li>
-          <span class="upload-error-message">{{ getErrorMessage(i) | translate }}</span>
+          <span class="upload-error-message">{{ getErrorMessage(i2) | translate }}</span>
         }
       </ul>
     }
@@ -133,18 +133,19 @@
       <h3 class="section-title">{{ 'infrabel.upload.uploaded' | translate }}</h3>
       <ul class="uploaded-success-files listbox">
         <div formArrayName="namesArray">
-          @for(file of uploadedFiles; track file; let i = $index) {
-            <li class="uploaded-success-row listbox-item" [ngClass]="{'ng-invalid': hasNameInErrors(i)}">
+          @for(file of uploadedFiles; track file; let i3 = $index) {
+            <li class="uploaded-success-row listbox-item" [ngClass]="{'ng-invalid': hasNameInErrors(i3)}">
               <p-avatar icon="fa fa-check" size="xlarge" shape="circle"></p-avatar>
               <span class="listbox-item-content">
                 <input
                   pInputText
                   class="input-success-file"
                   type="text"
-                  [formControl]="getNameControl(i)"
+                  [formControl]="getNameControl(i3)"
                   [readOnly]="file.inputReadonly"/>
                 <small class="listbox-item-description">
                   {{ formatSize(file.fileUploaded.size) }} Ko
+                  {{ getNameControl(i3).value }}
                 </small>
               </span>
               <span class="p-buttonset listbox-item-remove">
@@ -153,7 +154,7 @@
                   icon="far fa-pen"
                   [text]="true"
                   [ngClass]="{'nodisplay': file.inputReadonly === false}"
-                  (click)="editUploadedFile(i)"
+                  (click)="editUploadedFile(i3)"
                   class="p-button-icon-only">
                 </p-button>
                 <p-button
@@ -161,7 +162,7 @@
                   icon="fa fa-trash"
                   [text]="true"
                   [ngClass]="{'nodisplay': file.inputReadonly === false}"
-                  (click)="deleteUploadedFile($event, i)"
+                  (click)="deleteUploadedFile($event, i3)"
                   class="p-button-icon-only">
                 </p-button>
                 <p-button
@@ -169,13 +170,13 @@
                   icon="fa fa-check"
                   [text]="true"
                   [ngClass]="{'nodisplay': file.inputReadonly === true}"
-                  (click)="checkUploadedFile($event, i)"
+                  (click)="checkUploadedFile($event, i3)"
                   class="p-button-icon-only">
                 </p-button>
               </span>
             </li>
-            @if(hasNameInErrors(i)) {
-              <span class="rename-file-error-message">{{ getNameError(i) | translate }}</span>
+            @if(hasNameInErrors(i3)) {
+              <span class="rename-file-error-message">{{ getNameError(i3) | translate }}</span>
             }
           }
         </div>

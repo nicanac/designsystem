@@ -1,6 +1,6 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEvent, HttpEventType, HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
@@ -63,7 +63,6 @@ export class UploadComponent implements OnInit {
   private urlDocumentPatternRegex = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
 
   constructor(
-    @Inject(DOCUMENT) private document: Document,
     private translateService: TranslateService,
     private httpClient: HttpClient,
     private formBuilder: FormBuilder) {
@@ -152,6 +151,8 @@ export class UploadComponent implements OnInit {
 
   uploadHandler(event: FileUploadHandlerEvent) {
     this.uploadedFiles = [];
+    this.inProgressFiles = [];
+    this.namesFormArray.clear();
 
     this.inProgressFiles = event.files.map(file => ({
       name: file.name,
@@ -386,6 +387,7 @@ export class UploadComponent implements OnInit {
   }
 
   private addFormControl(name: string) {
+    console.log(name);
     let patternRegex = '';
     const extension = name.split('.')?.[1];
     if (!!extension) {
