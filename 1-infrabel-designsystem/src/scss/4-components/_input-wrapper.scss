@@ -46,6 +46,10 @@
     align-items: center;
     justify-content: flex-start;
 
+    &:empty {
+        display: none;
+    }
+
     &.--right {
         justify-content: flex-end;
     }
@@ -70,5 +74,10 @@
 
     p {
         margin: 0;
+    }
+
+    .p-radiobutton-list + &,
+    .p-checkbox-list + & {
+            margin-top: var(--spacing-l);
     }
 }
