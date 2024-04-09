@@ -12,6 +12,10 @@ import {
   selector: '[infTooltipSlider]',
   standalone: true,
 })
+/**
+ * Directive for managing tooltips associated with a slider.
+ * This directive listens for changes in the slider value and updates the tooltips accordingly.
+ */
 export class TooltipSliderDirective implements OnChanges, AfterViewInit {
   @Input() value: number | number[];
   @Input() unit: string;
@@ -20,9 +24,10 @@ export class TooltipSliderDirective implements OnChanges, AfterViewInit {
   constructor(private elementRef: ElementRef, private renderer: Renderer2) {}
 
   ngOnChanges(change: SimpleChanges): void {
-    if (change['value'].currentValue) {
-      this.changeTooltipValues(change['value'].currentValue);
+    if (change['value'].previousValue === undefined) {
+      this.addTooltips();
     }
+    this.changeTooltipValues(change['value'].currentValue);
   }
 
   ngAfterViewInit(): void {
@@ -36,9 +41,6 @@ export class TooltipSliderDirective implements OnChanges, AfterViewInit {
     ) as HTMLSpanElement[];
 
     const cursorElementArray = Array.from(cursorElement);
-    cursorElementArray.sort(
-      (a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left,
-    );
 
     for (
       let i = 0;
