@@ -32,7 +32,7 @@ describe('GapTooltipSliderDirective', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TestSliderComponent, GapTooltipSliderDirective, SliderModule],
+      imports: [TestSliderComponent],
     }).compileComponents();
 
     // eslint-disable-next-line unused-imports/no-unused-vars
@@ -117,43 +117,62 @@ describe('GapTooltipSliderDirective', () => {
     expect(directive.value).toEqual(expectedValueswithoutGap);
   });
 
-  it('should handle case where values are equal', () => {
-    const event = { values: [10, 10] };
+  it('should handle case where values are equal to the min', () => {
+    const event = { values: [sliderComponent.min, sliderComponent.min] };
     directive.onSliderChange(event);
 
-    const expectedValueswithGap = [10, 25];
+    const expectedValueswithGap = [sliderComponent.min, 25];
+    expect(directive.value).toEqual(expectedValueswithGap);
+  });
+
+  it('should handle case where values are equal to each other', () => {
+    const event = { values: [25, 25] };
+    directive.onSliderChange(event);
+
+    const expectedValueswithGap = [25, 40];
     expect(directive.value).toEqual(expectedValueswithGap);
   });
 
   it('should handle case where the 2 values are equal to the max', () => {
-    const event = { values: [100, 100] };
+    const event = { values: [sliderComponent.max, sliderComponent.max] };
     directive.onSliderChange(event);
 
-    const expectedValueswithGap = [85, 100];
-    expect(directive.value).toEqual(expectedValueswithGap);
-  });
-
-  it('should handle case where the 2 values are equal to the min', () => {
-    const event = { values: [10, 10] };
-    directive.onSliderChange(event);
-
-    const expectedValueswithGap = [10, 25];
+    const expectedValueswithGap = [85, sliderComponent.max];
     expect(directive.value).toEqual(expectedValueswithGap);
   });
 
   it('should handle case where right value are equal to the max and difference less than the gap', () => {
-    const event = { values: [90, 100] };
+    const event = { values: [90, sliderComponent.max] };
     directive.onSliderChange(event);
 
-    const expectedValueswithGap = [85, 100];
+    const expectedValueswithGap = [85, sliderComponent.max];
     expect(directive.value).toEqual(expectedValueswithGap);
   });
 
   it('should handle case where left value are equal to the min and difference less than the gap', () => {
-    const event = { values: [10, 11] };
+    const event = { values: [sliderComponent.min, 11] };
     directive.onSliderChange(event);
 
-    const expectedValueswithGap = [10, 25];
+    const expectedValueswithGap = [sliderComponent.min, 25];
+    expect(directive.value).toEqual(expectedValueswithGap);
+  });
+
+  it('should handle case where left value is less than the min value and difference less than the gap', () => {
+    const event = { values: [0, 11] };
+    directive.onSliderChange(event);
+
+    const expectedValueswithGap = [sliderComponent.min, 15];
+    expect(directive.value).toEqual(expectedValueswithGap);
+  });
+
+  it('should handle case where right value is greater than the max value and difference less than the gap', () => {
+    const event = { values: [99, 101] };
+    directive.onSliderChange(event);
+
+    const expectedValueswithGap = [
+      sliderComponent.max - 15,
+      sliderComponent.max,
+    ];
     expect(directive.value).toEqual(expectedValueswithGap);
   });
 });
