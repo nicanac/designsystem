@@ -393,6 +393,10 @@ $fa-var-eject: \f052;
 $fa-var-elevator: \e16d;
 $fa-var-ellipsis-stroke: \f39b;
 $fa-var-ellipsis-h-alt: \f39b;
+$fa-var-ellipsis-stroke-vertical: \f39c;
+$fa-var-ellipsis-v-alt: \f39c;
+$fa-var-ellipsis-vertical: \f142;
+$fa-var-ellipsis-v: \f142;
 $fa-var-engine: \e16e;
 $fa-var-envelope: \f0e0;
 $fa-var-envelope-circle-check: \e4e8;
@@ -501,6 +505,8 @@ $fa-var-heat: \e00c;
 $fa-var-highlighter: \f591;
 $fa-var-hourglass: \f254;
 $fa-var-hourglass-empty: \f254;
+$fa-var-hourglass-half: \f252;
+$fa-var-hourglass-2: \f252;
 $fa-var-house-blank: \e487;
 $fa-var-home-blank: \e487;
 $fa-var-house-medical: \e3b2;
@@ -599,6 +605,7 @@ $fa-var-objects-align-left: \e3be;
 $fa-var-objects-align-right: \e3bf;
 $fa-var-objects-align-top: \e3c0;
 $fa-var-objects-column: \e3c1;
+$fa-var-octagon-exclamation: \e204;
 $fa-var-oil-can: \f613;
 $fa-var-panel-fire: \e42f;
 $fa-var-paper-plane-top: \e20a;
@@ -1319,6 +1326,10 @@ $fa-icons: (
   "elevator": $fa-var-elevator,
   "ellipsis-stroke": $fa-var-ellipsis-stroke,
   "ellipsis-h-alt": $fa-var-ellipsis-h-alt,
+  "ellipsis-stroke-vertical": $fa-var-ellipsis-stroke-vertical,
+  "ellipsis-v-alt": $fa-var-ellipsis-v-alt,
+  "ellipsis-vertical": $fa-var-ellipsis-vertical,
+  "ellipsis-v": $fa-var-ellipsis-v,
   "engine": $fa-var-engine,
   "envelope": $fa-var-envelope,
   "envelope-circle-check": $fa-var-envelope-circle-check,
@@ -1427,6 +1438,8 @@ $fa-icons: (
   "highlighter": $fa-var-highlighter,
   "hourglass": $fa-var-hourglass,
   "hourglass-empty": $fa-var-hourglass-empty,
+  "hourglass-half": $fa-var-hourglass-half,
+  "hourglass-2": $fa-var-hourglass-2,
   "house-blank": $fa-var-house-blank,
   "home-blank": $fa-var-home-blank,
   "house-medical": $fa-var-house-medical,
@@ -1525,6 +1538,7 @@ $fa-icons: (
   "objects-align-right": $fa-var-objects-align-right,
   "objects-align-top": $fa-var-objects-align-top,
   "objects-column": $fa-var-objects-column,
+  "octagon-exclamation": $fa-var-octagon-exclamation,
   "oil-can": $fa-var-oil-can,
   "panel-fire": $fa-var-panel-fire,
   "paper-plane-top": $fa-var-paper-plane-top,
