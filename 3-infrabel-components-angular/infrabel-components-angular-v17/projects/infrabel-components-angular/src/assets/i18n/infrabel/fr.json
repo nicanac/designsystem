@@ -1,10 +1,10 @@
 {
   "infrabel": {
-    "markAsRead": "Marquer comme lu",
     "faq": "FAQ",
-    "nofaq": "Il n'y a pas de questions",
-    "notifications": "Notifications",
+    "markAsRead": "Marquer comme lu",
+    "noFaq": "Il n'y a pas de questions",
     "noNotifications": "Vous n'avez pas de notifications",
+    "notifications": "Notifications",
     "optional": "Optionnel",
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
     "search": "Rechercher..",

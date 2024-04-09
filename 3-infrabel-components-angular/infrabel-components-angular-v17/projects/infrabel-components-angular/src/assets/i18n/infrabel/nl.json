@@ -1,10 +1,10 @@
 {
   "infrabel": {
-    "markAsRead": "Mark as read",
     "faq": "FAQ",
-    "nofaq": "There is no FAQ",
-    "notifications": "Notifications",
+    "markAsRead": "Mark as read",
+    "noFaq": "There is no FAQ",
     "noNotifications": "Je hebt geen meldingen",
+    "notifications": "Notifications",
     "optional": "Optioneel",
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "search": "Zoeken..",

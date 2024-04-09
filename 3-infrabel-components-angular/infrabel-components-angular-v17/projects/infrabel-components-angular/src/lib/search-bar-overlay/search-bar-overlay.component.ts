@@ -7,7 +7,7 @@ import { ButtonModule } from 'primeng/button';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { PositionDirective } from '../position/position.directive';
-import { SearchBarExpandComponent } from '../search-bar-expand/search-bar-expand.component';
+import { SearchBarExpandComponent } from '../search-bar/search-bar.component';
 @Component({
   selector: 'inf-search-bar-overlay',
   standalone: true,

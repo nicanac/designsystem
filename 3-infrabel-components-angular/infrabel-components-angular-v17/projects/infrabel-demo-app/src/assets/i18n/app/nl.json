@@ -1,17 +1,18 @@
 {
   "app": {
-    "test": "Test NL",
-    "visuals": "Visueel & Media",
-    "navigation": "Navigatie",
     "actions": "Acties",
-    "formElements": "Vormelementen",
     "catalog": "Catalog",
+    "faq": "Vraag ",
+    "faqText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "formElements": "Vormelementen",
     "itBackOffice": "IT BackOffice",
-    "preferences": "Preferences",
+    "logout": "Log out",
+    "navigation": "Navigatie",
     "notification": "Notificatie ",
     "notificationText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "preferences": "Preferences",
     "showFaq": "Hulp nodig?",
-    "faq": "Vraag ",
-    "faqText": "Vertaalde tekst met <strong>html-tags</strong>"
+    "test": "Test NL",
+    "visuals": "Visueel & Media"
   }
 }

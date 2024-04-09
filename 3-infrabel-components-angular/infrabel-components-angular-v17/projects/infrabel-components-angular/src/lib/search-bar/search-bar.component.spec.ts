@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SearchBarExpandComponent } from './search-bar-expand.component';
+import { SearchBarExpandComponent } from './search-bar.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('SearchBarExpandComponent', () => {

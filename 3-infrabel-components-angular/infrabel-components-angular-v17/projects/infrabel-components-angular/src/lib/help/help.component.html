@@ -1,0 +1,36 @@
+@if (helpTemplate) {
+  <ng-content></ng-content>
+} @else {
+  <p-overlayPanel
+    #overlay
+    [infPosition]="overlay"
+    [infPositionFrom]="btn"
+    [ariaLabel]="ariaLabel"
+    [ariaLabelledBy]="ariaLabelledBy"
+    [ariaCloseLabel]="ariaCloseLabel"
+    [dismissable]="true"
+    [appendTo]="appendTo"
+    [autoZIndex]="autoZIndex"
+    [baseZIndex]="baseZIndex"
+  >
+    <h3>{{ 'infrabel.faq' | translate }}</h3>
+    @if (faqItems && faqItems.length) {
+      <p-accordion>
+        @for (item of faqItems; track item) {
+          <p-accordionTab [header]="item.title | translate">
+            <div [innerHTML]="item.text | translate"></div>
+          </p-accordionTab>
+        }
+      </p-accordion>
+    } @else {
+      {{ 'infrabel.nofaq' | translate }}
+    }
+  </p-overlayPanel>
+}
+<p-button
+  #btn
+  (click)="toggleHelp($event)"
+  [icon]="icon"
+  iconPos="right"
+  [label]="btnLabel | translate"
+></p-button>

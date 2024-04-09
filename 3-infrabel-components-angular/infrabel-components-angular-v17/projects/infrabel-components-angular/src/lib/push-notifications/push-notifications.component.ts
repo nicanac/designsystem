@@ -15,9 +15,11 @@ import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/
 import { PositionDirective } from '../position/position.directive';
 export interface Notification {
   id: string;
+  time: Date;
   isRead: boolean;
   title: string;
   text: string;
+  icon?: string;
 }
 @Component({
   selector: 'inf-push-notifications',

@@ -6,12 +6,6 @@
     [model]="catalogItems"
   />
   @switch (searchType) {
-    @case ('overlay') {
-      <inf-search-bar-overlay
-        [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
-        (onSelect)="search($event)"
-      />
-    }
     @case ('link') {
       <a
         href="https://infrabel.be"
@@ -20,10 +14,35 @@
         ><i class="far fa-search"></i>
       </a>
     }
+    @case ('custom') {
+      <inf-search-bar
+        #search
+        [dataToFilter]="searchDataToFilter"
+        (onSelect)="selectSearch($event)"
+        (onClickBtn)="searchTemplate.toggle($event)"
+      >
+        <p-overlayPanel
+          #searchTemplate
+          header="Search"
+        >
+          <p>This is a custom template injected in Search component.</p>
+          <p-autoComplete
+            #ac
+            [infAutocomplete]="search.dataToFilter"
+            [infPosition]="ac"
+            [(ngModel)]="search.value"
+            [ngModelOptions]="{ standalone: true }"
+            [placeholder]="'infrabel.search' | translate"
+            (onSelect)="search.selectItem($event)"
+            (onKeyUp)="search.keyUp($event)"
+          ></p-autoComplete>
+        </p-overlayPanel>
+      </inf-search-bar>
+    }
     @default {
-      <inf-search-bar-expand
-        [dataToFilter]="['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz']"
-        (onSelect)="search($event)"
+      <inf-search-bar
+        [dataToFilter]="searchDataToFilter"
+        (onSelect)="selectSearch($event)"
       />
     }
   }
@@ -44,11 +63,54 @@
     [user]="user"
     [model]="userMenuItems"
   />
-  <inf-faq
-    [faqItems]="faqItems"
-    icon="far fa-message-question"
-    btnLabel="app.showFaq"
-  />
+
+  @switch (helpType) {
+    @case ('link') {
+      <a
+        href="https://infrabel.be"
+        target="_blank"
+        rel="noopener"
+        >{{ 'app.showFaq' | translate }} <i class="far fa-message-question"></i
+      ></a>
+    }
+    @case ('custom') {
+      <inf-help
+        [faqItems]="faqItems"
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+        (onClickBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+      >
+        <p-dialog
+          #helpTemplate
+          header="Help"
+          [modal]="true"
+          [draggable]="false"
+          [dismissableMask]="true"
+          [(visible)]="isHelpDialogVisible"
+        >
+          <p>This is a custom template injected in help component.</p>
+
+          @if (faqItems && faqItems.length) {
+            @for (item of faqItems; track item) {
+              <h4>{{ item.title | translate }}</h4>
+
+              <div [innerHTML]="item.text | translate"></div>
+            }
+          } @else {
+            {{ 'infrabel.nofaq' | translate }}
+          }
+        </p-dialog>
+      </inf-help>
+    }
+    @default {
+      <inf-help
+        [faqItems]="faqItems"
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+      />
+    }
+  }
+
   <inf-language-switch context="header" />
   <inf-theme-switch />
 </header>
@@ -71,14 +133,14 @@
     <legend>Search type:</legend>
     <div class="p-radiobutton-list">
       <p-radioButton
-        value="expand"
+        value="default"
         [(ngModel)]="searchType"
-        label="Expand"
+        label="Default"
       ></p-radioButton>
       <p-radioButton
-        value="overlay"
+        value="custom"
         [(ngModel)]="searchType"
-        label="Overlay"
+        label="Custom"
       ></p-radioButton>
       <p-radioButton
         value="link"
@@ -108,11 +170,29 @@
     <p-button (click)="toggleUserPicture()">Toggle user picture</p-button>
   </div>
   <div class="section-box">
-    <p-button (click)="addUserMenu()">Add user menu</p-button>
+    <p-button (click)="toggleUserMenu()">Toggle user menu</p-button>
   </div>
   <div class="section-box">
-    <p-button (click)="addFaqItem()">Add a FAQ item</p-button>
+    <legend>Help type:</legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="helpType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="helpType"
+        label="Custom"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="helpType"
+        label="Link"
+      ></p-radioButton>
+    </div>
   </div>
+  <div class="section-box">todo</div>
   <div class="section-box">
     <p-button (click)="reset()">Reset</p-button>
   </div>

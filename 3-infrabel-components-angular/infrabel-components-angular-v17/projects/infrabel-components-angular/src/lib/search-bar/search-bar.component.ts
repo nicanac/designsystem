@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  ContentChild,
   ElementRef,
   EventEmitter,
   Inject,
@@ -10,6 +11,7 @@ import {
   Output,
   PLATFORM_ID,
   Renderer2,
+  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -21,7 +23,7 @@ import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { PositionDirective } from '../position/position.directive';
 @Component({
-  selector: 'inf-search-bar-expand',
+  selector: 'inf-search-bar',
   standalone: true,
   imports: [
     AutocompleteDirective,
@@ -32,14 +34,17 @@ import { PositionDirective } from '../position/position.directive';
     PositionDirective,
     TranslateModule,
   ],
-  templateUrl: './search-bar-expand.component.html',
-  styleUrl: './search-bar-expand.component.scss',
+  templateUrl: './search-bar.component.html',
+  styleUrl: './search-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchBarExpandComponent {
+  @ContentChild('searchTemplate') searchTemplate: TemplateRef<any>;
+
   @Input() dataToFilter: string[];
 
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
+  @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
 
   @ViewChild('ac') ac: AutoComplete;
   @ViewChild('btn') btn: Button;
@@ -58,6 +63,10 @@ export class SearchBarExpandComponent {
   ) {}
 
   toggleSearch(e: any) {
+    if (this.searchTemplate) {
+      this.onClickBtn.emit(e);
+      return;
+    }
     if (!this.dataToFilter)
       throw new Error(
         'Please add dataToFilter attribute, or choose a different type.',
@@ -78,7 +87,7 @@ export class SearchBarExpandComponent {
     this.handleSelect({ originalEvent: e.originalEvent, value: e.value });
   }
 
-  keyUp(e: KeyboardEvent) {
+  keyUp(e: any) {
     if (e.key !== 'Enter') return;
     this.handleSelect({ originalEvent: e, value: this.ac.value });
   }
