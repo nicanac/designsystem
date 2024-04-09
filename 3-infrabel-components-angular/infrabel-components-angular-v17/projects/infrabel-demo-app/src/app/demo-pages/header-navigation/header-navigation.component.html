@@ -24,24 +24,12 @@
         #search
         [dataToFilter]="searchDataToFilter"
         (onSelect)="selectSearch($event)"
-        (onClickBtn)="customTemplate.toggle($event)"
+        (onClickBtn)="customTemplate.overlay.toggle($event)"
       >
-        <p-overlayPanel
+        <search-template
           #customTemplate
-          header="Search"
-        >
-          <p>This is a custom template injected in Search component.</p>
-          <p-autoComplete
-            #ac
-            [infAutocomplete]="search.dataToFilter"
-            [infPosition]="ac"
-            [(ngModel)]="search.value"
-            [ngModelOptions]="{ standalone: true }"
-            [placeholder]="'infrabel.search' | translate"
-            (onSelect)="search.selectItem($event)"
-            (onKeyUp)="search.keyUp($event)"
-          ></p-autoComplete>
-        </p-overlayPanel>
+          [search]="search"
+        ></search-template>
       </inf-search-bar>
     }
     @default {

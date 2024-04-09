@@ -30,6 +30,7 @@ import {
 import { InputNumberModule } from 'primeng/inputnumber';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
+import { SearchTemplateComponent } from './components/search-template/search-template.component';
 type NavType = 'default' | 'custom' | 'link';
 @Component({
   selector: 'demo-header-navigation',
@@ -55,6 +56,7 @@ type NavType = 'default' | 'custom' | 'link';
     PositionDirective,
     RadioButtonModule,
     SearchBarComponent,
+    SearchTemplateComponent,
     SBTemplateComponent,
     ShoppingBasketComponent,
     OverlayPanelModule,
