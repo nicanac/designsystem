@@ -68,10 +68,25 @@
         routerLink="./header-navigation"
       />
     }
-    @case ('custom') {}
+    @case ('custom') {
+      <inf-push-notifications
+        #pn
+        [notifications]="notifications"
+        (onClickNotification)="clickNotification($event)"
+        (onMarkAsRead)="markAsRead($event)"
+      >
+        <notifications-template
+          #customTemplate
+          [notificationsComponent]="pn"
+          [notifications]="notifications"
+        />
+      </inf-push-notifications>
+    }
     @default {
       <inf-push-notifications
         [notifications]="notifications"
+        [showButtons]="showNotifButtons"
+        (onClickNotification)="clickNotification($event)"
         (onMarkAsRead)="markAsRead($event)"
       />
     }
@@ -191,10 +206,17 @@
     </div>
     <p-button
       class="mb-2"
-      (click)="addNotification(true)"
-      >Add a notification</p-button
+      (click)="addNotification()"
+      >Add an unread notification</p-button
     >
-    <p-button (click)="addNotification()">Add an unread notification</p-button>
+    <p-button
+      class="mb-2"
+      (click)="addNotification(true)"
+      >Add a read notification</p-button
+    >
+    <p-button (click)="showNotifButtons = !showNotifButtons"
+      >Toggle notifications buttons</p-button
+    >
   </div>
   <div class="section-box">
     <p-button

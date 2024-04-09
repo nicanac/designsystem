@@ -1,0 +1,42 @@
+Content is projected inside a predefined overlaypanel. You don't have any choice
+on the type of overlay
+@if (notifications && notifications?.length) {
+  <ul>
+    @for (item of notifications; track item.id) {
+      <li class="flex">
+        <i class="far fa-sun-bright"></i>
+        <div>
+          @if (item.routerLink || item.url) {
+            <inf-link
+              [routerLink]="item.routerLink"
+              [url]="item.url"
+            >
+              <div #customTemplate>
+                <h4>{{ item.title }}</h4>
+                <div [innerHTML]="item.description | translate"></div>
+              </div>
+            </inf-link>
+          }
+          @if (item.isButton) {
+            <p-button
+              [style]="{
+                'flex-direction': 'column',
+                'font-weight': 'inherit',
+                'background-color': 'transparent',
+                'color': 'black'
+              }"
+              (click)="notificationsComponent.clickNotification(item)"
+            >
+              <h4>{{ item.title }}</h4>
+              <div [innerHTML]="item.description | translate"></div>
+            </p-button>
+          }
+          <p>
+            Sometimes due to technical issues (translations etc), a custom
+            template will be needed in the overlay panel.
+          </p>
+        </div>
+      </li>
+    }
+  </ul>
+}

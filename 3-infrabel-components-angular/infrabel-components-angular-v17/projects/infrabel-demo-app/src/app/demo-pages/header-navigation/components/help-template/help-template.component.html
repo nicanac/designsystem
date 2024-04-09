@@ -7,7 +7,10 @@
   [(visible)]="visible"
   (visibleChange)="visibleChange.emit(visible)"
 >
-  <p>This is a custom template injected in help component.</p>
+  <p>
+    This is a custom template injected in help component. You can inject any
+    type of overlay (overlaypanel, dialog, etc.)
+  </p>
 
   @if (faqItems && faqItems.length) {
     @for (item of faqItems; track item) {
@@ -16,6 +19,6 @@
       <div [innerHTML]="item.description | translate"></div>
     }
   } @else {
-    {{ 'infrabel.nofaq' | translate }}
+    {{ 'infrabel.noFaq' | translate }}
   }
 </p-dialog>

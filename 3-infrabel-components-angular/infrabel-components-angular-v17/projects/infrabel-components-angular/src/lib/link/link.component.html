@@ -1,26 +1,34 @@
 @if (routerLink && routerLink !== '') {
   <a
     [routerLink]="routerLink"
-    class="p-button"
-    [ngClass]="{ 'p-button-icon-only': !linkLabel }"
+    [ngClass]="{
+      'p-button': !customTemplate,
+      'p-button-icon-only': !linkLabel && !customTemplate
+    }"
     [attr.aria-label]="ariaLabel | translate"
   >
-    @if (icon) {
-      <i [class]="icon"></i>
-    }
-    {{ linkLabel | translate }}
+    <ng-container *ngTemplateOutlet="linkContent"></ng-container>
   </a>
 } @else {
   <a
-    class="p-button"
     target="_blank"
     rel="noopener"
     [attr.href]="url"
-    [ngClass]="{ 'p-button-icon-only': !linkLabel }"
+    [ngClass]="{
+      'p-button': !customTemplate,
+      'p-button-icon-only': !linkLabel && !customTemplate
+    }"
   >
+    <ng-container *ngTemplateOutlet="linkContent"></ng-container>
+  </a>
+}
+<ng-template #linkContent>
+  @if (customTemplate) {
+    <ng-content></ng-content>
+  } @else {
     @if (icon) {
       <i [class]="icon"></i>
     }
     {{ linkLabel | translate }}
-  </a>
-}
+  }
+</ng-template>

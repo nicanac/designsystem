@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  booleanAttribute,
 } from '@angular/core';
 import { FaqItem } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { DialogModule } from 'primeng/dialog';
@@ -19,6 +20,6 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class HelpTemplateComponent {
   @Input() faqItems: FaqItem[];
-  @Input() visible: boolean;
+  @Input({ transform: booleanAttribute }) visible: boolean;
   @Output() visibleChange: EventEmitter<boolean> = new EventEmitter<boolean>();
 }

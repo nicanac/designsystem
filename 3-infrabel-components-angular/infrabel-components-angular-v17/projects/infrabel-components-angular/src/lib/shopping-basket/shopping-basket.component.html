@@ -11,10 +11,13 @@
   [baseZIndex]="baseZIndex"
 >
   <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
-  @if (customTemplate) {
-    <ng-content></ng-content>
+
+  @if (!items || !items?.length) {
+    {{ 'infrabel.shoppingBasket.empty' | translate }}
   } @else {
-    @if (items && items?.length) {
+    @if (customTemplate) {
+      <ng-content></ng-content>
+    } @else {
       <ul>
         @for (item of items; track item.id) {
           <li class="flex">
@@ -51,11 +54,7 @@
           </li>
         }
       </ul>
-    } @else {
-      {{ 'infrabel.shoppingBasket.empty' | translate }}
     }
-  }
-  @if (items && items?.length) {
     <inf-link
       linkLabel="infrabel.goToCheckout"
       [routerLink]="checkoutRouterLink"

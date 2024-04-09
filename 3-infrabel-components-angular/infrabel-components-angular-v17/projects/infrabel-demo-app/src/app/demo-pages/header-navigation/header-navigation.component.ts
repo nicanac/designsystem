@@ -31,6 +31,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
+import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
 type NavType = 'default' | 'custom' | 'link';
 @Component({
   selector: 'demo-header-navigation',
@@ -52,6 +53,7 @@ type NavType = 'default' | 'custom' | 'link';
     HelpComponent,
     HelpTemplateComponent,
     LanguageSwitchComponent,
+    NotificationsTemplateComponent,
     OverlayPanelModule,
     PositionDirective,
     RadioButtonModule,
@@ -70,6 +72,8 @@ type NavType = 'default' | 'custom' | 'link';
 export class HeaderNavigationComponent {
   isHelpDialogVisible = false;
   isSearchDialogVisible = false;
+  showNotifButtons = false;
+  searchResult: string;
   catalogItems: MenuItem[] = [
     {
       label: 'ICT',
@@ -82,6 +86,7 @@ export class HeaderNavigationComponent {
   user: User = {
     fullname: 'John Doe',
   };
+
   faqItems: FaqItem[] = [
     {
       title: 'app.faq',
@@ -99,11 +104,39 @@ export class HeaderNavigationComponent {
   userMenuItems: MenuItem[] = [];
   shoppingBasketItems: ShoppingBasketItem[] = [];
   notifications: Notification[] = [];
-  searchResult: string;
   helpType: NavType = 'default';
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
+  private randomNotifications = [
+    {
+      id: Math.random().toString(36).substring(2),
+      isRead: false,
+      time: this.randomDate(new Date(2012, 0, 1), new Date()),
+      title: 'Notification with RouterLink',
+      description: 'app.notificationText',
+      icon: 'far fa-sun',
+      routerLink: '/header-navigation',
+    },
+    {
+      id: Math.random().toString(36).substring(2),
+      isRead: false,
+      time: this.randomDate(new Date(2012, 0, 1), new Date()),
+      title: 'Notification with url',
+      description: 'app.notificationText',
+      icon: 'far fa-bell',
+      url: 'https://infrabel.be',
+    },
+    {
+      id: Math.random().toString(36).substring(2),
+      isRead: false,
+      time: this.randomDate(new Date(2012, 0, 1), new Date()),
+      title: 'Notification as actionButton',
+      description: 'app.notificationText',
+      icon: 'far fa-sun',
+      isButton: true,
+    },
+  ];
 
   constructor(private translate: TranslateService) {}
 
@@ -111,12 +144,9 @@ export class HeaderNavigationComponent {
     this.notifications = [
       ...this.notifications,
       {
+        ...this.randomNotifications[Math.floor(Math.random() * 3)],
         id: Math.random().toString(36).substring(2),
         isRead,
-        time: this.randomDate(new Date(2012, 0, 1), new Date()),
-        title: 'app.notification',
-        text: 'app.notificationText',
-        icon: 'far fa-sun',
       },
     ];
   }
@@ -190,6 +220,12 @@ export class HeaderNavigationComponent {
   markAsRead(notification: Notification) {
     this.notifications = this.notifications.map((n) =>
       n.id === notification.id ? { ...n, isRead: true } : n,
+    );
+  }
+
+  clickNotification(notification: Notification) {
+    console.log(
+      `Notification clicked: ${notification.id} - ${notification.title}`,
     );
   }
   randomDate(start: Date, end: Date) {
