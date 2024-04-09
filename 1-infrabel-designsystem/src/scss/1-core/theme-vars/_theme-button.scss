@@ -4,6 +4,22 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
     (
+        "button-primary-surface": (
+            'light': var(--theme-primary),
+            'dark': var(--theme-primary),
+        ),
+        "button-primary-surface-hover": (
+            'light': var(--theme-primary-hover),
+            'dark': var(--theme-primary-hover), 
+        ),
+        "button-primary-text": (
+            'light': var(--color-white),
+            'dark': var(--color-blue-dark)
+        ),
+        "button-secondary-border-disabled": (
+            'light': var(--color-grey-200), 
+            'dark': var(--color-grey-500),
+        ),
         // NEW VARS
         // ...................
         "button-transparent-rgb": (
@@ -24,22 +40,13 @@ $theme-colors: map-extend(
         ),
         // Button Primary
         // ...................
-        "button-primary-surface": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-primary-text": (
-            'light': var(--color-white),
-            'dark': var(--color-blue-dark)
-        ),
+
+
         "button-primary-border": (
             'light': var(--theme-primary),
             'dark': var(--theme-primary),
         ),
-        "button-primary-surface-hover": (
-            'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover), 
-        ),
+        
         "button-primary-text-hover": (
             'light': var(--color-white),
             'dark': var(--color-blue-dark)
@@ -133,10 +140,7 @@ $theme-colors: map-extend(
             'light': transparent, 
             'dark': var(--color-disabled),
         ),
-        "button-secondary-border-disabled": (
-            'light': var(--color-grey-200), 
-            'dark': var(--color-grey-500),
-        ),
+
 
         // Button Text
         // ...................

@@ -29,6 +29,11 @@
   pointer-events: none;
 }
 
+@mixin disable-btn-circle {
+  background-color: transparent;
+  color: var(--color-disabled-light); 
+}
+
 @mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
   @if $state == 'hover' or $state == 'focus'  {
     background-color: var(--theme-button-primary-surface-hover);
@@ -66,14 +71,14 @@
 }
 
 
-@mixin make-btn ($type : 'primary') { // $type: primary, secondary, text
+@mixin make-btn ($type : 'primary') { // $type: primary, secondary, text;
   @include btn-base;
 
   &:focus-visible {
     @include button-focus;
   }
   
-  @if $type == 'secondary' {
+  @if $type == 'secondary' {  // Secondary
     @include color-btn-transparent;
     border-color: currentColor;
 
@@ -93,7 +98,7 @@
     }
   }
 
-  @else if $type == 'text' {
+  @else if $type == 'text' { // Text
     @include color-btn-transparent;
     color: var(--theme-primary);
 
@@ -129,8 +134,19 @@
       @include color-btn-primary('disabled');
     }
   }
+}
 
-  
+@mixin make-btn-circle {
+  height: 4rem;
+  width: 4rem;
+  gap: 0;
+  border-radius: 50%;
+  color: var(--theme-text-invert);
+
+  &:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -0.14rem;
+  }
 }
 
 @mixin make-btn-group($align:"left") {
@@ -183,5 +199,9 @@
 
   &-secondary {
     @include make-btn('secondary');
+  }
+
+  &-text {
+    @include make-btn('text');
   }
 }
