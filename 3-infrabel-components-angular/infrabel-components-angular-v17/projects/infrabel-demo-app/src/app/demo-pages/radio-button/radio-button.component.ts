@@ -1,10 +1,16 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/lib/input-wrapper/input-wrapper.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'demo-radio-button',
@@ -17,34 +23,48 @@ import { CommonModule } from '@angular/common';
     DemoPageTitleComponent,
     InputWrapperComponent,
     ButtonModule,
-    CommonModule
+    CommonModule,
+    ReactiveFormsModule,
   ],
 })
 export class RadioButtonComponent {
-
   brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
-
-  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
-    'Disabled checked';
-
+  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' = 'Disabled checked';
   fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
-
   car: 'Volkswagen' | 'Porsche' = 'Volkswagen';
-
   sport: 'Soccer' | 'Golf' | 'Hockey' = 'Soccer';
-
   colors = ['Red', 'Blue'];
-  selectedColor: string = null;
-  colorDirty = false;
+  flowers = ['Tulip', 'Rose'];
+  submittedColor: '';
+  submittedFlower: '';
 
-  onSubmit() {
-    console.log('Submitted color ' + this.selectedColor);
+  colorFormGroup = new FormGroup({
+    colorSelector: new FormControl(null, [Validators.required]),
+  });
+
+  flowerFormGroup = new FormGroup({
+    flowerSelector: new FormControl(null, [Validators.required]),
+  });
+
+  onSubmitColor() {
+    this.submittedColor = this.colorFormGroup.controls.colorSelector.value;
   }
 
-  onSelectColor(newColor: any) {
-    console.log(newColor.value);
-    this.colorDirty = true;
-    this.selectedColor = newColor.value;
+  onSubmitFlower() {
+    this.submittedFlower = this.flowerFormGroup.controls.flowerSelector.value;
   }
+
+  resetColor() {
+    this.colorFormGroup.reset();
+    this.colorFormGroup.controls.colorSelector.markAsDirty();
+    this.submittedColor = '';
+  }
+
+  resetFlower() {
+    this.flowerFormGroup.reset();
+    this.flowerFormGroup.controls.flowerSelector.markAsDirty();
+    this.submittedFlower = '';
+  }
+
 }
 

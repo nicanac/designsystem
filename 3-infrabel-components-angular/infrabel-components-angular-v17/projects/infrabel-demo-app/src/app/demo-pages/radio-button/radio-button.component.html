@@ -57,7 +57,6 @@
     </div>
   </div>
 
- 
   <div class="section-box">
     <div class="p-radiobutton-list --row">
       <p-radioButton
@@ -97,7 +96,7 @@
       ></p-radioButton>
     </div>
   </div>
- 
+
   <div class="section-box">
     <div class="p-radiobutton-list --row">
       <p class="p-radiobutton-list-label">Select a drink</p>
@@ -132,7 +131,6 @@
     </div>
   </div>
 
-
   <div class="section-box">
     <div class="p-radiobutton-list --row">
       <p class="p-radiobutton-list-label">Select an option</p>
@@ -151,48 +149,86 @@
     </div>
   </div>
 
+  <!-- No default -->
+  <h2 class="section-title --subtitle">No default</h2>
   <div class="section-box">
-    <div class="p-radiobutton-list --row">
-      <form
-        #colorForm="ngForm"
-        (ngSubmit)="onSubmit()"
+    <form
+      [formGroup]="colorFormGroup"
+      (ngSubmit)="onSubmitColor()"
+    >
+      <inf-input-wrapper
+        labelText="Select a color"
+        labelFor="colorSelector"
+        errorText="Uhoh! You should select something"
+        [isDirty]="colorFormGroup.dirty"
+        [isValid]="colorFormGroup.valid"
       >
-        <inf-input-wrapper
-          labelText="Select a color"
-          labelFor="colorSelector"
-          errorText="Uhoh! You should select something"
-          [isDirty]="!!colorDirty"
-          [isValid]="selectedColor !== null"
-        >
-
+        <div class="p-radiobutton-list">
           @for (color of colors; track color) {
           <p-radioButton
-            id="colorSelectorGroup"
-            name="colorSelectorGroup"
+            formControlName="colorSelector"
             [label]="color"
             [value]="color"
-            [(ngModel)]="selectedColor"
-            (onClick)="onSelectColor($event)"
           />
           }
-        </inf-input-wrapper>
-
-        <div class="button-group">
-          <p-button
-            type="submit"
-            [disabled]="!selectedColor"
-          >
-            Submit
-          </p-button>
-          <p-button
-            type="button"
-            (click)="colorForm.reset()"
-            >Reset</p-button
-          >
         </div>
-      </form>
-    </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!colorFormGroup.valid"
+        >
+          Submit
+        </p-button>
+        <p-button
+          type="button"
+          (click)="resetColor()"
+          >Reset</p-button
+        >
+      </div>
+      <span>Submitted color: {{submittedColor}}</span>
+    </form>
   </div>
 
+  <div class="section-box">
+    <form
+      [formGroup]="flowerFormGroup"
+      (ngSubmit)="onSubmitFlower()"
+    >
+      <inf-input-wrapper
+        labelText="Select a flower"
+        labelFor="flowerSelector"
+        errorText="Uhoh! You should select something"
+        [isDirty]="flowerFormGroup.dirty"
+        [isValid]="flowerFormGroup.valid"
+      >
+        <div class="p-radiobutton-list --row">
+          @for (flower of flowers; track flower) {
+          <p-radioButton
+            formControlName="flowerSelector"
+            [label]="flower"
+            [value]="flower"
+          />
+          }
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!flowerFormGroup.valid"
+        >
+          Submit
+        </p-button>
+        <p-button
+          type="button"
+          (click)="resetFlower()"
+          >Reset</p-button
+        >
+      </div>
+      <span>Submitted flower: {{submittedFlower}}</span>
+    </form>
+  </div>
 </section>
 

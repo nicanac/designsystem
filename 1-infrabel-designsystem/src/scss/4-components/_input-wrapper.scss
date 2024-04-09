@@ -2,7 +2,7 @@
     position: relative;
     display: block;
     width: 100%;
-    
+
     &:not(:last-child) {
         margin-bottom: var(--spacing-l);
     }
@@ -11,6 +11,10 @@
         @include text-small;
         margin-bottom: var(--spacing-s);
         display: block;
+
+        &:has(+ .p-radiobutton-list .ng-invalid.ng-dirty) {
+            color: red;
+        }
     }
 
     .tooltip-icon {
@@ -33,24 +37,23 @@
 
     i {
         @include make-circle-icon;
-        margin-right: var(--spacing-xs); 
+        margin-right: var(--spacing-xs);
         align-self: flex-start;
         flex-shrink: 0;
         flex-grow: 0;
 
         &.--success {
-            background-color: var(--theme-functional-success)
+            background-color: var(--theme-functional-success);
         }
         &.--warning {
-            background-color: var(--theme-functional-warning)
+            background-color: var(--theme-functional-warning);
         }
         &.--error {
-            background-color: var(--theme-functional-error)
+            background-color: var(--theme-functional-error);
         }
     }
-  
 
     p {
         margin: 0;
     }
-}    
+}
