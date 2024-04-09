@@ -29,6 +29,11 @@ p-tabview {
     border-radius: var(--radius-m) var(--radius-m) 0 0; 
     @include text-small;
 
+    
+    &:hover {
+        color: var(--theme-primary);
+    }
+
     &:focus-visible {
         outline: dashed var(--theme-focus-outline) 1.5px;
     }
@@ -54,4 +59,5 @@ p-tabview {
             background-color: var(--theme-primary);
         }
     }
+
 }
