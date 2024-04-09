@@ -1,4 +1,31 @@
 {
+  "name": "infrabel-components-angular",
+  "version": "17.0.10",
+  "workspaces": [
+    "projects/infrabel-components-angular"
+  ],
+  "scripts": {
+    "build": "ng build",
+    "build:webpack": "webpack build --config webpack.config.js --mode production",
+    "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
+    "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
+    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
+    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files",
+    "lint": "ng lint",
+    "ng": "ng",
+    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
+    "start": "ng serve",
+    "test": "ng test",
+    "test:app": "ng test infrabel-demo-app",
+    "test:lib": "ng test infrabel-components-angular",
+    "test:lib:coverage": "ng test infrabel-components-angular --coverage",
+    "watch": "ng build --watch --configuration development"
+  },
+  "private": false,
+  "peerDependencies": {
+    "@infrabel/infrabel-designsystem": "^3.0.6",
+    "@infrabel/infrabel-theme-primeng": "^17.0.9"
+  },
   "dependencies": {
     "@angular/animations": "^17.1.0",
     "@angular/cdk": "^17.1.2",
@@ -58,32 +85,5 @@
     "ts-node": "^10.9.2",
     "typescript": "~5.3.2",
     "webpack-cli": "^5.1.4"
-  },
-  "name": "infrabel-components-angular",
-  "peerDependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.6",
-    "@infrabel/infrabel-theme-primeng": "^17.0.9"
-  },
-  "private": false,
-  "scripts": {
-    "build": "ng build",
-    "build:webpack": "webpack build --config webpack.config.js --mode production",
-    "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
-    "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
-    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
-    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files",
-    "lint": "ng lint",
-    "ng": "ng",
-    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
-    "start": "ng serve",
-    "test": "ng test",
-    "test:app": "ng test infrabel-demo-app",
-    "test:lib": "ng test infrabel-components-angular",
-    "test:lib:coverage": "ng test infrabel-components-angular --coverage",
-    "watch": "ng build --watch --configuration development"
-  },
-  "version": "17.0.10",
-  "workspaces": [
-    "projects/infrabel-components-angular"
-  ]
+  }
 }
