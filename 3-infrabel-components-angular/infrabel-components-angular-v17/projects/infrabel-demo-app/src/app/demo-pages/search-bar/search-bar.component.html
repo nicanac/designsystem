@@ -6,7 +6,9 @@
     <div style="width: 100%; max-width: 642px">
       <form class="p-form-inline --large">
         <p-autoComplete
+          #ac1
           [infAutocomplete]="dataToFilter"
+          [infPosition]="ac1"
           [(ngModel)]="selectedItem1"
           [ngModelOptions]="{ standalone: true }"
           (onSelect)="select(selectedItem1)"
@@ -29,7 +31,9 @@
     <div style="width: 100%; max-width: 314px">
       <form class="p-form-inline">
         <p-autoComplete
+          #ac2
           [infAutocomplete]="dataToFilter"
+          [infPosition]="ac2"
           [(ngModel)]="selectedItem2"
           [ngModelOptions]="{ standalone: true }"
           (onSelect)="select(selectedItem2)"
@@ -47,7 +51,9 @@
   <h3 class="section-title --subtitle">Search Input</h3>
   <div class="section-box">
     <p-autoComplete
+      #ac3
       [infAutocomplete]="dataToFilter"
+      [infPosition]="ac3"
       [(ngModel)]="selectedItem3"
       [ngModelOptions]="{ standalone: true }"
       (onSelect)="select(selectedItem3)"
@@ -56,7 +62,9 @@
   </div>
   <div class="section-box">
     <p-autoComplete
+      #ac4
       [infAutocomplete]="dataToFilter"
+      [infPosition]="ac4"
       [(ngModel)]="selectedItem4"
       [ngModelOptions]="{ standalone: true }"
       (onSelect)="select(selectedItem4)"

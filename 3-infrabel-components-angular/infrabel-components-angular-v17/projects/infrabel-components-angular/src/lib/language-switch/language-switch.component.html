@@ -14,20 +14,22 @@
     pTemplate="selectedItem"
     let-selected
   >
-    @if(context === 'header'){
-    {{ selected.value }}
+    @if (context === 'header') {
+      {{ selected.value }}
     } @else {
-    {{ selected.label }}
+      {{ selected.label }}
     }
   </ng-template>
   <ng-template
     pTemplate="item"
     let-option
   >
-    @if(option !== selectedLang){ @if(context === 'header'){
-    {{ option.value }}
-    } @else {
-    {{ option.label }}
-    } }
+    @if (option !== selectedLang) {
+      @if (context === 'header') {
+        {{ option.value }}
+      } @else {
+        {{ option.label }}
+      }
+    }
   </ng-template>
 </p-dropdown>

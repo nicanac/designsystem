@@ -45,7 +45,7 @@ export const defaultConfig: AppLanguages = {
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
-  imports: [DropdownModule, CommonModule, FormsModule, PositionDirective],
+  imports: [CommonModule, DropdownModule, FormsModule, PositionDirective],
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',

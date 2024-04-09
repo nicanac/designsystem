@@ -8,10 +8,15 @@
   }
 }
 
-@mixin make-custom-scrollbar {
+@mixin make-custom-scrollbar($direction: 'y') {
     /* width */
     &::-webkit-scrollbar {
+      @if($direction == 'x') {
+        height: 6px;
+      }
+      @else {
         width: 6px;
+      }
     }
     
     /* Track */
