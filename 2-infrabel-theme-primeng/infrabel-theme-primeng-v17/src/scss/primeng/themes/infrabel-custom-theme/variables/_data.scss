@@ -64,15 +64,15 @@ $paginatorElementPadding: 0;
 
 /// Border of a table header
 /// @group data
-$tableHeaderBorder: 1px solid #e9ecef;
+$tableHeaderBorder: none;
 
 /// Border width of a table header
 /// @group data
-$tableHeaderBorderWidth: 0 0 1px 0;
+$tableHeaderBorderWidth: 0 0 0 0;
 
 /// Background of a table header
 /// @group data
-$tableHeaderBg: #f8f9fa;
+$tableHeaderBg: transparent;
 
 /// Text color of a table header
 /// @group data
@@ -80,7 +80,7 @@ $tableHeaderTextColor: $textColor;
 
 /// Font weight of a table header
 /// @group data
-$tableHeaderFontWeight: 600;
+$tableHeaderFontWeight: 400;
 
 /// Padding of a table header, must be defined with a shorthand for vertical and horizontal values e.g. ".5rem .5rem"
 /// @group data
@@ -96,19 +96,19 @@ $tableHeaderCellBg: transparent;
 
 /// Text color of a table header cell
 /// @group data
-$tableHeaderCellTextColor: var(--theme-text);
+$tableHeaderCellTextColor: var(--theme-text-subdued);
 
 /// Font weight of a table header cell
 /// @group data
-$tableHeaderCellFontWeight: 600;
+$tableHeaderCellFontWeight: 400;
 
 /// Border of a table header cell
 /// @group data
-$tableHeaderCellBorder: 1px solid var(--theme-border-divider);
+$tableHeaderCellBorder: none;
 
 /// Border width of a table header cell
 /// @group data
-$tableHeaderCellBorderWidth: 0 0 1px 0;
+$tableHeaderCellBorderWidth: 0 0 0 0;
 
 /// Background of a table header cell in hover state
 /// @group data
@@ -168,11 +168,11 @@ $tableBodyRowTextHoverColor: var(--theme-text);
 
 /// Border for a cell of a table toby row
 /// @group data
-$tableBodyCellBorder: 1px solid var(--theme-border-divider);
+$tableBodyCellBorder: none;
 
 /// Border width for a cell of a table toby row
 /// @group data
-$tableBodyCellBorderWidth: 0 0 1px 0;
+$tableBodyCellBorderWidth: 0 0 0 0;
 
 /// Padding for a cell of a table toby row, must be defined with a shorthand for vertical and horizontal values e.g. ".5rem .5rem"
 /// @group data
@@ -184,7 +184,7 @@ $tableFooterCellPadding: 1rem 1rem;
 
 /// Background of a table footer cell
 /// @group data
-$tableFooterCellBg: #f8f9fa;
+$tableFooterCellBg: transparent;
 
 /// Text color of a table footer cell
 /// @group data
@@ -192,7 +192,7 @@ $tableFooterCellTextColor: $textColor;
 
 /// Font weight of a table footer cell
 /// @group data
-$tableFooterCellFontWeight: 600;
+$tableFooterCellFontWeight: 400;
 
 /// Border of a table footer cell
 /// @group data

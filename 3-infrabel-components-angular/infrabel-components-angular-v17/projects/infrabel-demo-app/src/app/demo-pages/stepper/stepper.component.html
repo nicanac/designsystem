@@ -1,0 +1,192 @@
+<section class="section">
+  <h2 class="section-title">Stepper</h2>
+  <h3 class="section-title --subtitle">Horizontal stepper</h3>
+  <div class="section-box --large">
+    <form [formGroup]="form" (ngSubmit)="submitForm()">
+      <p-stepper [(activeStep)]="activeIndex">
+        <p-stepperPanel>
+          <ng-template pTemplate="header" let-onClick="onClick">
+            <button (click)="onClick.emit()">
+              <span [ngStyle]="{'background-color': activeIndex > 0 ? 'lightgreen' : 'white'}">1</span>
+              <div class="p-stepper-title">
+                <span>Step 1</span>
+                <span>Subtitle 1</span>
+              </div>
+            </button>
+          </ng-template>
+          <ng-template pTemplate="content" let-nextCallback="nextCallback">
+            <div class="p-stepper-responsive-title">
+              <span>Step 1</span>
+              <span>Subtitle 1</span>
+            </div>
+            <div formGroupName="step1">
+              <inf-input-wrapper
+                labelText="step1 input1 (required)"
+                labelFor="step1input1"
+                errorText="This field is required."
+                [isDirty]="this.form.get(['step1','input1']).dirty"
+                [isValid]="this.form.get(['step1','input1']).valid">
+                <input
+                  #input
+                  id="step1input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+              <inf-input-wrapper
+                labelText="step1 input2 (required)"
+                labelFor="step1input2"
+                errorText="This field is required."
+                [isDirty]="this.form.get(['step1','input2']).dirty"
+                [isValid]="this.form.get(['step1','input2']).valid">
+                <input
+                  #input
+                  id="step0input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+              <inf-input-wrapper
+                labelText="step1 input3 (required)"
+                labelFor="step1input3"
+                errorText="This field is required."
+                [isDirty]="this.form.get(['step1','input3']).dirty"
+                [isValid]="this.form.get(['step1','input3']).valid">
+                <input
+                  #input
+                  id="step1input3"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input3"
+                />
+              </inf-input-wrapper>
+            </div>
+            <div class="button-group">
+              <p-button (onClick)="moveToNextStep(nextCallback)" label="Next" [disabled]="setIsDisabled()" />
+            </div>
+          </ng-template>
+        </p-stepperPanel>
+
+        <p-stepperPanel>
+          <ng-template pTemplate="header" let-onClick="onClick">
+            <button (click)="onClick.emit()" [disabled]="!this.form.get('step1').valid">
+              <span [ngStyle]="{'background-color': activeIndex > 1 ? 'lightgreen' : 'white'}">2</span>
+              <div class="p-stepper-title">
+                <span>Step 2</span>
+                <span>Subtitle 2</span>
+              </div>
+            </button>
+          </ng-template>
+          <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+            <div class="p-stepper-responsive-title">
+              <span>Step 2</span>
+              <span>Subtitle 2</span>
+            </div>
+            <div formGroupName="step2">
+              <inf-input-wrapper
+                labelText="step2 input1 (required)"
+                labelFor="step2input1"
+                errorText="This field is required."
+                [isDirty]="this.form.get(['step2','input1']).dirty"
+                [isValid]="this.form.get(['step2','input1']).valid">
+                <input
+                  #input
+                  id="step2input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step2 input2"
+                labelFor="step2input2">
+                <input
+                  #input
+                  id="step2input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+            </div>
+            <div class="button-group">
+              <p-button (onClick)="prevCallback.emit()" label="Previous" severity="secondary" />
+              <p-button (onClick)="moveToNextStep(nextCallback)" label="Next"  [disabled]="setIsDisabled()"/>
+            </div>
+          </ng-template>
+        </p-stepperPanel>
+
+        <p-stepperPanel>
+          <ng-template pTemplate="header" let-onClick="onClick">
+            <button (click)="onClick.emit()" [disabled]="!this.form.get('step2').valid">
+              <span [ngStyle]="{'background-color': activeIndex > 2 ? 'lightgreen' : 'white'}">3</span>
+              <div class="p-stepper-title">
+                <span>Step 3</span>
+                <span>Subtitle 3</span>
+              </div>
+            </button>
+          </ng-template>
+
+          <ng-template pTemplate="content" let-prevCallback="prevCallback">
+            <div class="p-stepper-responsive-title">
+              <span>Step 3</span>
+              <span>Subtitle 3</span>
+            </div>
+            <div formGroupName="step3">
+              <inf-input-wrapper
+                labelText="step3 input1"
+                labelFor="step3input1">
+                <input
+                  #input
+                  id="step3input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step3 input2"
+                labelFor="step3input2">
+                <input
+                  #input
+                  id="step3input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step3 input3"
+                labelFor="step3input3">
+                <input
+                  #input
+                  id="step3input3"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input3"
+                />
+              </inf-input-wrapper>
+            </div>
+            <div class="button-group">
+              <p-button (onClick)="prevCallback.emit()" label="Previous" severity="secondary" />
+              <p-button type="submit" label="Submit"  [disabled]="setIsDisabled()"/>
+            </div>
+          </ng-template>
+        </p-stepperPanel>
+      </p-stepper>
+    </form>
+  </div>
+</section>

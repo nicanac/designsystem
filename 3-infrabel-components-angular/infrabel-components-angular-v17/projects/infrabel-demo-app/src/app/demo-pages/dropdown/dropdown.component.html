@@ -33,24 +33,21 @@
       placeholder="Select a Country"
     >
       <ng-template pTemplate="selectedItem">
-        <div
-          class="flex align-items-center gap-2"
-          *ngIf="selectedCountry"
-        >
+        @if(selectedCountry) {
+        <div class="flex align-items-center gap-2">
           <span
             [class]="'mr-s flag flag-' + selectedCountry.code.toLowerCase()"
           ></span>
           <div>{{ selectedCountry.name }}</div>
         </div>
+        }
       </ng-template>
       <ng-template
         let-country
         pTemplate="item"
       >
         <div class="flex align-items-center gap-2">
-          <span
-            [class]="'mr-s flag flag-' + country.code.toLowerCase()"
-          ></span>
+          <span [class]="'mr-s flag flag-' + country.code.toLowerCase()"></span>
           <div>{{ country.name }}</div>
         </div>
       </ng-template>
@@ -74,9 +71,7 @@
       >
         <div class="flex align-items-center gap-2">
           <span
-            [class]="
-              'mr-s flag flag-' + selectedCountry1.code.toLowerCase()
-            "
+            [class]="'mr-s flag flag-' + selectedCountry1.code.toLowerCase()"
           ></span>
           <div>{{ selectedOption.name }}</div>
         </div>
@@ -86,9 +81,7 @@
         pTemplate="item"
       >
         <div class="flex align-items-center gap-2">
-          <span
-            [class]="'mr-s flag flag-' + country.code.toLowerCase()"
-          ></span>
+          <span [class]="'mr-s flag flag-' + country.code.toLowerCase()"></span>
           <div>{{ country.name }}</div>
         </div>
       </ng-template>

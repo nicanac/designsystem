@@ -27,9 +27,8 @@ export class ListComponent {
     interface ListItem {
       value: number;
     }
-    
+
     const index = list.findIndex((i: ListItem) => i.value === item.value);
-    console.log(index);
     list.splice(index, 1);
   };
 }

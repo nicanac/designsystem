@@ -22,39 +22,25 @@
   <ng-content></ng-content>
 
   @if (showDescribedBy()) {
-  <div [id]="ariaDescribedby">
+  <div [id]="ariaDescribedby" class="input-helper" [ngClass]="{ '--right': descriptionRight }">
     @if (descriptionContent) {
-    <small
-      class="input-helper"
-      [ngClass]="{ '--right': descriptionRight }"
-      ><ng-container [ngTemplateOutlet]="descriptionContent"></ng-container
-    ></small>
+      <ng-container [ngTemplateOutlet]="descriptionContent"></ng-container>
     } @else if (descriptionText) {
-    <small
-      class="input-helper"
-      [ngClass]="{ '--right': descriptionRight }"
-      ><p>{{ descriptionText }}</p></small
-    >
+      <p>{{ descriptionText }}</p>
     } @if (isDirty) { @if (errorContent && !isValid) {
-    <small class="input-helper"
-      ><i class="fa-regular fa-exclamation --error"></i
+     <i class="fa-regular fa-exclamation --error"></i
       ><ng-container [ngTemplateOutlet]="errorContent"></ng-container
-    ></small>
+    >
     } @else if (errorText && !isValid) {
-    <small class="input-helper"
-      ><i class="fa-regular fa-exclamation --error"></i>
-      <p>{{ errorText }}</p></small
-    >
+    <i class="fa-regular fa-exclamation --error"></i>
+      <p>{{ errorText }}</p>
     } @else if (successContent && isValid) {
-    <small class="input-helper"
-      ><i class="fa-regular fa-check --success"></i
+    <i class="fa-regular fa-check --success"></i
       ><ng-container [ngTemplateOutlet]="successContent"></ng-container
-    ></small>
-    } @else if (successText && isValid) {
-    <small class="input-helper"
-      ><i class="fa-regular fa-check --success"></i>
-      <p>{{ successText }}</p></small
     >
+    } @else if (successText && isValid) {
+    <i class="fa-regular fa-check --success"></i>
+      <p>{{ successText }}</p>
     } }
   </div>
   }
