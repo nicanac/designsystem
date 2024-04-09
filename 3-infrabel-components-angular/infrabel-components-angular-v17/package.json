@@ -5,21 +5,21 @@
     "projects/infrabel-components-angular"
   ],
   "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
     "build": "ng build",
     "build:webpack": "webpack build --config webpack.config.js --mode production",
-    "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
-    "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
-    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
-    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files",
-    "lint": "ng lint",
-    "ng": "ng",
-    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
-    "start": "ng serve",
+    "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:app": "ng test infrabel-demo-app",
     "test:lib": "ng test infrabel-components-angular",
     "test:lib:coverage": "ng test infrabel-components-angular --coverage",
-    "watch": "ng build --watch --configuration development"
+    "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
+    "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
+    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
+    "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
+    "lint": "ng lint",
+    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
   },
   "private": false,
   "peerDependencies": {
