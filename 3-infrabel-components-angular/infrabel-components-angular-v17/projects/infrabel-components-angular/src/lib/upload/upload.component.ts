@@ -367,7 +367,6 @@ export class UploadComponent implements OnInit {
     this.httpClient.get(url, { responseType: 'blob' }).subscribe((response: Blob) => {
       const filename = url.substring(url.lastIndexOf('/') + 1);
       const file = new File([response], filename, { type: response.type });
-      console.log(filename, file);
       this.onFileUploadSelect({ originalEvent: event, files: [ file ], currentFiles: [ file ] });
     });
   } */
@@ -387,7 +386,6 @@ export class UploadComponent implements OnInit {
   }
 
   private addFormControl(name: string) {
-    console.log(name);
     let patternRegex = '';
     const extension = name.split('.')?.[1];
     if (!!extension) {
