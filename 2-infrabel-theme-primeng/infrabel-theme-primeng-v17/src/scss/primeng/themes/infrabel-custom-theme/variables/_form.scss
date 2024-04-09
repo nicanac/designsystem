@@ -413,7 +413,7 @@ $calendarCellDateBorder:1px solid transparent;
 
 /// Background of a calendar date cell in hover state
 /// @group form
-$calendarCellDateHoverBg: var(--theme-button-secondary-surface-hover);
+$calendarCellDateHoverBg: transparent;
 
 /// Background of a calendar date cell indicating today
 /// @group form

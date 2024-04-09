@@ -41,7 +41,8 @@ p-button {
 
             &.p-disabled {
                 box-shadow: none;
-                @include color-btn-primary('disabled')
+                @include color-btn-primary('disabled');
+                background-color: var(--theme-button-floating-surface-disabled);
             }
         }
     }
@@ -89,7 +90,7 @@ p-button {
 
         &:active {
             background-color: transparent;
-            color: var(--theme-button-primary-surface-pressed);
+            color: var(--theme-primary-pressed);
 
             &::before {
                 height: 2px;
