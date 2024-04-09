@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,9 +12,9 @@ import { ButtonModule } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
-import { PositionDirective } from '../position/position.directive';
 import { LinkComponent } from '../link/link.component';
-import { RouterLink } from '@angular/router';
+import { NgClass } from '@angular/common';
+import { PositionDirective } from '../position/position.directive';
 export interface Notification {
   id: string;
   time: Date;
@@ -33,12 +32,11 @@ export interface Notification {
   imports: [
     BadgeModule,
     ButtonModule,
-    CommonModule,
     InfBadgeDirective,
     LinkComponent,
+    NgClass,
     OverlayPanelModule,
     PositionDirective,
-    RouterLink,
     TranslateModule,
   ],
   templateUrl: './push-notifications.component.html',
@@ -47,7 +45,6 @@ export interface Notification {
 })
 export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
   @Input({ transform: booleanAttribute }) showButtons = false;
-  @Output() onMarkAsRead: EventEmitter<Notification> = new EventEmitter();
   @Output() onClickNotification: EventEmitter<Notification> =
     new EventEmitter();
   unreadNumber = '0';
@@ -93,10 +90,6 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
     this.unreadNumber = this._notifications
       ?.filter((n) => !n.isRead)
       .length.toString();
-  }
-
-  markAsRead(notification: Notification) {
-    this.onMarkAsRead.emit(notification);
   }
 
   clickNotification(notification: Notification) {

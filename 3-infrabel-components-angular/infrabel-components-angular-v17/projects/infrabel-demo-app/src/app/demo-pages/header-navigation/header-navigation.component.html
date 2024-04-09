@@ -22,7 +22,7 @@
       >
         <search-template
           #customTemplate
-          [search]="search"
+          [searchComponent]="search"
         ></search-template>
       </inf-search-bar>
     }
@@ -73,7 +73,6 @@
         #pn
         [notifications]="notifications"
         (onClickNotification)="clickNotification($event)"
-        (onMarkAsRead)="markAsRead($event)"
       >
         <notifications-template
           #customTemplate
@@ -87,7 +86,6 @@
         [notifications]="notifications"
         [showButtons]="showNotifButtons"
         (onClickNotification)="clickNotification($event)"
-        (onMarkAsRead)="markAsRead($event)"
       />
     }
   }

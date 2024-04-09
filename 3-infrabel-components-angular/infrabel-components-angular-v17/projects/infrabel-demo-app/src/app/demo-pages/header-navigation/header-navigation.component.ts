@@ -1,24 +1,17 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
-import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { DialogModule } from 'primeng/dialog';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   AppnameLogoComponent,
-  AutocompleteDirective,
   CatalogComponent,
   FaqItem,
   HelpComponent,
-  InfBadgeDirective,
   LanguageSwitchComponent,
   Notification,
-  PositionDirective,
   PushNotificationsComponent,
   SearchBarComponent,
   ShoppingBasketComponent,
@@ -27,7 +20,6 @@ import {
   User,
   UserMenuComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { InputNumberModule } from 'primeng/inputnumber';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
@@ -40,28 +32,19 @@ type NavType = 'default' | 'custom' | 'link';
   styleUrl: './header-navigation.component.scss',
   imports: [
     AppnameLogoComponent,
-    AutocompleteDirective,
-    AutoCompleteModule,
-    InfBadgeDirective,
-    InputNumberModule,
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
-    DialogModule,
     FormsModule,
-    NgTemplateOutlet,
     HelpComponent,
     HelpTemplateComponent,
     LanguageSwitchComponent,
     NotificationsTemplateComponent,
-    OverlayPanelModule,
-    PositionDirective,
     RadioButtonModule,
     SearchBarComponent,
     SearchTemplateComponent,
     SBTemplateComponent,
     ShoppingBasketComponent,
-    OverlayPanelModule,
     PushNotificationsComponent,
     ThemeSwitchComponent,
     TranslateModule,
@@ -215,12 +198,6 @@ export class HeaderNavigationComponent {
 
   selectSearch(searchResult: any) {
     this.searchResult = searchResult.value;
-  }
-
-  markAsRead(notification: Notification) {
-    this.notifications = this.notifications.map((n) =>
-      n.id === notification.id ? { ...n, isRead: true } : n,
-    );
   }
 
   clickNotification(notification: Notification) {

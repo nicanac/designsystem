@@ -1,5 +1,7 @@
 <p-overlayPanel
   #overlay
+  [infPosition]="overlay"
+  [infPositionFrom]="searchComponent.btn"
   header="Search"
 >
   <p>
@@ -8,12 +10,12 @@
   </p>
   <p-autoComplete
     #ac
-    [infAutocomplete]="search.dataToFilter"
+    [infAutocomplete]="searchComponent.dataToFilter"
     [infPosition]="ac"
-    [(ngModel)]="search.value"
+    [(ngModel)]="searchComponent.value"
     [ngModelOptions]="{ standalone: true }"
     [placeholder]="'infrabel.search' | translate"
-    (onSelect)="search.selectItem($event)"
-    (onKeyUp)="search.keyUp($event)"
+    (onSelect)="searchComponent.selectItem($event)"
+    (onKeyUp)="searchComponent.keyUp($event)"
   ></p-autoComplete>
 </p-overlayPanel>

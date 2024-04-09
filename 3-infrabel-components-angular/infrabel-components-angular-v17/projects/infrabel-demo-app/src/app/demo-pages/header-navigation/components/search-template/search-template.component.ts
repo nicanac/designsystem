@@ -30,6 +30,6 @@ import { FormsModule } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchTemplateComponent {
-  @Input() search: SearchBarComponent;
+  @Input() searchComponent: SearchBarComponent;
   @ViewChild('overlay') overlay: OverlayPanel;
 }
