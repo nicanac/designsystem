@@ -2,7 +2,10 @@
   <h2 class="section-title">Form elements</h2>
   <!-- Radio Button -->
   <demo-page-title subtitle></demo-page-title>
-  <div class="section-box --large">
+
+  <!-- Without label -->
+  <h2 class="section-title --subtitle">Without label</h2>
+  <div class="section-box">
     <div class="p-radiobutton-list">
       <p-radioButton
         value="Apple"
@@ -18,20 +21,6 @@
         value="Cherry"
         [(ngModel)]="fruit"
         label="Cherry"
-      ></p-radioButton>
-    </div>
-  </div>
-  <div class="section-box">
-    <div class="p-radiobutton-list --row">
-      <p-radioButton
-        value="Coca Cola"
-        [(ngModel)]="brand"
-        label="Coca Cola"
-      ></p-radioButton>
-      <p-radioButton
-        value="Pepsi Cola"
-        [(ngModel)]="brand"
-        label="Pepsi Cola"
       ></p-radioButton>
     </div>
   </div>
@@ -52,10 +41,123 @@
     </div>
   </div>
 
-  <h2 class="section-title --subtitle">Labelled list</h2>
   <div class="section-box">
     <div class="p-radiobutton-list --row">
-      <p class="p-radiobutton-list-label">Select your favourite drink</p>
+      <p-radioButton
+        value="Volkswagen"
+        [(ngModel)]="car"
+        label="Volkswagen"
+      ></p-radioButton>
+      <p-radioButton
+        value="Porsche"
+        [(ngModel)]="car"
+        label="Porsche"
+      ></p-radioButton>
+    </div>
+  </div>
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <form
+        #colorForm="ngForm"
+        (ngSubmit)="onSubmit()"
+      >
+        <inf-input-wrapper
+          labelText="Select your color"
+          labelFor="colorSelector"
+          errorText="Uhoh! You should select something"
+          [isDirty]="!!colorDirty"
+          [isValid]="selectedColor !== null"
+        >
+
+          @for (color of colors; track color) {
+          <p-radioButton
+            id="colorSelectorGroup"
+            name="colorSelectorGroup"
+            [label]="color"
+            [value]="color"
+            [(ngModel)]="selectedColor"
+            (onClick)="onSelectColor($event)"
+          />
+          }
+        </inf-input-wrapper>
+
+        <div class="button-group">
+          <p-button
+            type="submit"
+            [disabled]="!selectedColor"
+          >
+            Submit
+          </p-button>
+          <p-button
+            type="button"
+            (click)="colorForm.reset()"
+            >Reset</p-button
+          >
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- With label -->
+  <h2 class="section-title --subtitle">With label</h2>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select a sport</p>
+      <p-radioButton
+        value="Soccer"
+        [(ngModel)]="sport"
+        label="Soccer"
+      ></p-radioButton>
+      <p-radioButton
+        value="Golf"
+        [(ngModel)]="sport"
+        label="Golf"
+      ></p-radioButton>
+      <p-radioButton
+        value="Hockey"
+        [(ngModel)]="sport"
+        label="Hockey"
+      ></p-radioButton>
+    </div>
+  </div>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select an option</p>
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select a drink</p>
       <p-radioButton
         value="Coca Cola"
         [(ngModel)]="brand"
@@ -69,22 +171,19 @@
     </div>
   </div>
   <div class="section-box">
-    <div class="p-radiobutton-list">
-      <p class="p-radiobutton-list-label">Select your favourite fruit</p>
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select an option</p>
       <p-radioButton
-        value="Apple"
-        [(ngModel)]="fruit"
-        label="Apple"
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
       ></p-radioButton>
       <p-radioButton
-        value="Banana"
-        [(ngModel)]="fruit"
-        label="Banana"
-      ></p-radioButton>
-      <p-radioButton
-        value="Cherry"
-        [(ngModel)]="fruit"
-        label="Cherry"
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
       ></p-radioButton>
     </div>
   </div>
