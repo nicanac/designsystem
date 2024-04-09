@@ -3,6 +3,7 @@ import {
   Component,
   ContentChild,
   EventEmitter,
+  Input,
   Output,
   TemplateRef,
   ViewChild,
@@ -18,6 +19,8 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
+  @Input() routerLink: string;
+  @Input() url: string;
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
   @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
   @ViewChild('overlay')

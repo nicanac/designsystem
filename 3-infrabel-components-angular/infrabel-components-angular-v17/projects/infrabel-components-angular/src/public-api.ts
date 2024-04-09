@@ -32,3 +32,4 @@ export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/tooltip/tooltip.directive';
 export * from './lib/user-menu/user-menu.component';
 
+export * from './lib/link/link.component';

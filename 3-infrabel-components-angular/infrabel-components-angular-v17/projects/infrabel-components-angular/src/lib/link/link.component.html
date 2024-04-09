@@ -1,0 +1,26 @@
+@if (routerLink && routerLink !== '') {
+  <a
+    [routerLink]="routerLink"
+    class="p-button"
+    [ngClass]="{ 'p-button-icon-only': !linkLabel }"
+    [attr.aria-label]="ariaLabel | translate"
+  >
+    @if (icon) {
+      <i [class]="icon"></i>
+    }
+    {{ linkLabel | translate }}
+  </a>
+} @else {
+  <a
+    class="p-button"
+    target="_blank"
+    rel="noopener"
+    [attr.href]="url"
+    [ngClass]="{ 'p-button-icon-only': !linkLabel }"
+  >
+    @if (icon) {
+      <i [class]="icon"></i>
+    }
+    {{ linkLabel | translate }}
+  </a>
+}

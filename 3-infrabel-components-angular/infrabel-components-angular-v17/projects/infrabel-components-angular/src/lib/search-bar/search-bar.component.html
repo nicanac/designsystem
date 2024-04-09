@@ -1,21 +1,30 @@
-@if (customTemplate) {
-  <ng-content></ng-content>
+@if ((routerLink && routerLink !== '') || (url && url !== '')) {
+  <inf-link
+    icon="far fa-search"
+    ariaLabel="infrabel.showBasket"
+    [routerLink]="routerLink"
+    [url]="url"
+  ></inf-link>
 } @else {
-  <p-autoComplete
-    #ac
-    [ngClass]="{ 'd-none': !isSearchVisible }"
-    [infAutocomplete]="dataToFilter"
-    [infPosition]="ac"
-    [(ngModel)]="value"
-    [ngModelOptions]="{ standalone: true }"
-    [placeholder]="'infrabel.search' | translate"
-    (onSelect)="selectItem($event)"
-    (onKeyUp)="keyUp($event)"
-  ></p-autoComplete>
+  @if (customTemplate) {
+    <ng-content></ng-content>
+  } @else {
+    <p-autoComplete
+      #ac
+      [ngClass]="{ 'd-none': !isSearchVisible }"
+      [infAutocomplete]="dataToFilter"
+      [infPosition]="ac"
+      [(ngModel)]="value"
+      [ngModelOptions]="{ standalone: true }"
+      [placeholder]="'infrabel.search' | translate"
+      (onSelect)="selectItem($event)"
+      (onKeyUp)="keyUp($event)"
+    ></p-autoComplete>
+  }
+  <p-button
+    #btn
+    (click)="toggle($event)"
+    icon="far fa-search"
+    [attr.aria-label]="'infrabel.showBasket' | translate"
+  ></p-button>
 }
-<p-button
-  #btn
-  (click)="toggle($event)"
-  icon="far fa-search"
-  [attr.aria-label]="'infrabel.showBasket' | translate"
-></p-button>

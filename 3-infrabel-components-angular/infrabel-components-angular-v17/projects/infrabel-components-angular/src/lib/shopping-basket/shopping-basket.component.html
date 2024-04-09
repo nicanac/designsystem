@@ -56,22 +56,11 @@
     }
   }
   @if (items && items?.length) {
-    @if (checkoutRouterLink && checkoutRouterLink !== '') {
-      <a
-        [routerLink]="checkoutRouterLink"
-        class="p-button"
-        >{{ 'infrabel.goToCheckout' | translate }}</a
-      >
-    } @else {
-      <a
-        class="p-button"
-        [attr.href]="checkoutUrl"
-        target="_blank"
-        rel="noopener"
-      >
-        {{ 'infrabel.goToCheckout' | translate }}
-      </a>
-    }
+    <inf-link
+      linkLabel="infrabel.goToCheckout"
+      [routerLink]="checkoutRouterLink"
+      [url]="checkoutUrl"
+    ></inf-link>
   }
 </p-overlayPanel>
 <p-button

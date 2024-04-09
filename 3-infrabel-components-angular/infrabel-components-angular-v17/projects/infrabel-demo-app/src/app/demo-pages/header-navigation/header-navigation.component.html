@@ -8,16 +8,10 @@
   />
 
   <!-- Search -->
+  {{ searchType }}
   @switch (searchType) {
     @case ('link') {
-      <a
-        href="https://infrabel.be"
-        target="_blank"
-        rel="noopener"
-        class="p-button p-button-icon-only"
-        [attr.aria-label]="'infrabel.showBasket' | translate"
-        ><i class="far fa-search"></i>
-      </a>
+      <inf-search-bar url="https://infrabel.be" />
     }
     @case ('custom') {
       <inf-search-bar
@@ -67,10 +61,21 @@
   }
 
   <!-- Notifications -->
-  <inf-push-notifications
-    [notifications]="notifications"
-    (onMarkAsRead)="markAsRead($event)"
-  />
+  @switch (notificationsType) {
+    @case ('link') {
+      <inf-push-notifications
+        [notifications]="notifications"
+        routerLink="./header-navigation"
+      />
+    }
+    @case ('custom') {}
+    @default {
+      <inf-push-notifications
+        [notifications]="notifications"
+        (onMarkAsRead)="markAsRead($event)"
+      />
+    }
+  }
 
   <!-- User menu -->
   <inf-user-menu
@@ -167,6 +172,24 @@
     >
   </div>
   <div class="section-box">
+    <legend>Notifications type:</legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="notificationsType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="notificationsType"
+        label="Custom"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="notificationsType"
+        label="Link"
+      ></p-radioButton>
+    </div>
     <p-button
       class="mb-2"
       (click)="addNotification(true)"
@@ -203,7 +226,6 @@
       ></p-radioButton>
     </div>
   </div>
-  <div class="section-box">todo</div>
   <div class="section-box">
     <p-button (click)="reset()">Reset</p-button>
   </div>

@@ -13,6 +13,7 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 import { PositionDirective } from '../position/position.directive';
+import { LinkComponent } from '../link/link.component';
 export interface Notification {
   id: string;
   time: Date;
@@ -29,6 +30,7 @@ export interface Notification {
     ButtonModule,
     CommonModule,
     InfBadgeDirective,
+    LinkComponent,
     OverlayPanelModule,
     PositionDirective,
     TranslateModule,

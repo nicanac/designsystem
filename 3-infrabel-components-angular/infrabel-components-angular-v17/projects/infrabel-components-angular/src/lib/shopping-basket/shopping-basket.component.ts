@@ -16,7 +16,7 @@ import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/
 import { PositionDirective } from '../position/position.directive';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { LinkComponent } from '../link/link.component';
 
 export interface ShoppingBasketItem extends OverlayPanelWrapperBaseComponent {
   id: string;
@@ -35,10 +35,10 @@ export interface ShoppingBasketItem extends OverlayPanelWrapperBaseComponent {
     ButtonModule,
     FormsModule,
     InfBadgeDirective,
+    LinkComponent,
     InputNumberModule,
     PositionDirective,
     OverlayPanelModule,
-    RouterLink,
     TranslateModule,
   ],
   templateUrl: './shopping-basket.component.html',

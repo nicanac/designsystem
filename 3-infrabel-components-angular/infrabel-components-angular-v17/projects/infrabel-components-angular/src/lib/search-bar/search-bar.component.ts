@@ -22,6 +22,7 @@ import { DomHandler } from 'primeng/dom';
 import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { PositionDirective } from '../position/position.directive';
+import { LinkComponent } from '../link/link.component';
 @Component({
   selector: 'inf-search-bar',
   standalone: true,
@@ -30,6 +31,7 @@ import { PositionDirective } from '../position/position.directive';
     AutoCompleteModule,
     ButtonModule,
     FormsModule,
+    LinkComponent,
     NgClass,
     PositionDirective,
     TranslateModule,
@@ -39,9 +41,11 @@ import { PositionDirective } from '../position/position.directive';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchBarComponent {
-  @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
-
+  @Input() routerLink: string;
+  @Input() url: string;
   @Input() dataToFilter: string[];
+
+  @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
   @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
