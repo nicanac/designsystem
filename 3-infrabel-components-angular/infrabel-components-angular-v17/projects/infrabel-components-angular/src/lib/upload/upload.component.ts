@@ -1,6 +1,6 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEvent, HttpEventType, HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
@@ -60,8 +60,10 @@ export class UploadComponent implements OnInit {
   uploadForm: FormGroup;
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
+  private urlDocumentPatternRegex = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
 
   constructor(
+    @Inject(DOCUMENT) private document: Document,
     private translateService: TranslateService,
     private httpClient: HttpClient,
     private formBuilder: FormBuilder) {
@@ -81,6 +83,20 @@ export class UploadComponent implements OnInit {
 
   get namesFormArray() {
     return this.uploadForm.get('namesArray') as FormArray;
+  }
+
+  get urlDocumentFormControl() {
+    return this.uploadForm.get('urlDocument') as FormControl;
+  }
+
+  get hasUrlDocumentInError() {
+    return this.urlDocumentFormControl.errors &&
+      this.urlDocumentFormControl.touched &&
+      this.urlDocumentFormControl.dirty;
+  }
+
+  get urlDocumentError() {
+    return this.hasUrlDocumentInError ? 'infrabel.upload.invalidUrlDocumentPattern' : '';
   }
 
   get invalidFileLimitMessageDetail() {
@@ -108,7 +124,10 @@ export class UploadComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.uploadForm = this.formBuilder.group({ namesArray: this.formBuilder.array([]) });
+    this.uploadForm = this.formBuilder.group(
+      { namesArray: this.formBuilder.array([]),
+      urlDocument: ['', Validators.pattern(this.urlDocumentPatternRegex)] }
+    );
   }
 
   choose() {
@@ -210,12 +229,14 @@ export class UploadComponent implements OnInit {
               this.fileUpload.msgs.push({
                 severity: 'error',
                 summary: `${file.name}: ${event.statusText}`,
-                detail: `code: ${event.status} - url: ${event.url} - type: ${event.type}`
+                detail: this.getInvalidFileHttpResponseDetail(
+                  event.status,
+                  event.url,
+                  event.type.toString())
               });
               this.onError.emit({ files: [ file ] });
             }
             this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-            // console.log(this.inProgressFiles.map(t => t.name).join(','));
             break;
           }
         }
@@ -226,7 +247,10 @@ export class UploadComponent implements OnInit {
           this.fileUpload.msgs.push({
             severity: 'error',
             summary: `${file.name}: ${e.message}`,
-            detail: `code: ${e.status} - url: ${e.url} - type: ${e.type}`
+            detail: this.getInvalidFileHttpResponseDetail(
+              e.status,
+              e.url,
+              e.type.toString())
           });
           this.onError.emit({ files: [ file ] });
         }
@@ -235,12 +259,11 @@ export class UploadComponent implements OnInit {
           this.fileUpload.msgs.push({
             severity: 'error',
             summary: `${file.name}: ${e.message}`,
-            detail: `${e.filename} - line: ${e.lineno} - column: ${e.colno}`
+            detail: this.getInvalidFileErrorEventDetail(e.filename, e.lineno, e.colno)
           });
           this.onError.emit({ files: [ file ], error: e });
         }
         this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-        // console.log(this.inProgressFiles.map(t => t.name).join(','));
       }
     });
 
@@ -264,6 +287,16 @@ export class UploadComponent implements OnInit {
   getFailedFileName(index: number) {
     const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
     return (s.length > 1) ? s[0] : '';
+  }
+
+  getInvalidFileHttpResponseDetail(status: number, url: string, type: string) {
+    const message = this.translateService.instant('infrabel.upload.invalidFileHttpResponse');
+    return message.replace('{0}', status).replace('{1}', url).replace('{2}', type);
+  }
+
+  getInvalidFileErrorEventDetail(source: string, line: number, column: number) {
+    const message = this.translateService.instant('infrabel.upload.invalidFileErrorEvent');
+    return message.replace('{0}', source).replace('{1}', line).replace('{2}', column);
   }
 
   getErrorMessage(index: number) {
@@ -297,7 +330,6 @@ export class UploadComponent implements OnInit {
   }
 
   deleteUploadedFile(event: Event, index: number) {
-    // console.log('delete', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
     this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
     this.uploadedFiles.splice(index, 1);
     this.namesFormArray.removeAt(index);
@@ -305,7 +337,6 @@ export class UploadComponent implements OnInit {
 
   editUploadedFile(index: number) {
     this.uploadedFiles[index].inputReadonly = false;
-    // console.log('edit', this.uploadedFiles[index].name, this.uploadedFiles[index].inputReadonly);
   }
 
   checkUploadedFile(event: Event, index: number) {
@@ -320,9 +351,25 @@ export class UploadComponent implements OnInit {
         file: this.uploadedFiles[index].fileUploaded
       });
       this.uploadedFiles[index].inputReadonly = true;
-      // console.log('check', this.uploadedFiles[index]?.name, this.uploadedFiles[index].inputReadonly);
     }
   }
+
+  addNewUrlDocument() {
+    const control = this.urlDocumentFormControl;
+    if (control.invalid) {
+      control.markAsTouched();
+    }
+  }
+
+  /* downloadUrlDocument(event: Event) {
+    const url = this.urlDocumentFormControl.value;
+    this.httpClient.get(url, { responseType: 'blob' }).subscribe((response: Blob) => {
+      const filename = url.substring(url.lastIndexOf('/') + 1);
+      const file = new File([response], filename, { type: response.type });
+      console.log(filename, file);
+      this.onFileUploadSelect({ originalEvent: event, files: [ file ], currentFiles: [ file ] });
+    });
+  } */
 
   formatSize(bytes: number) {
     return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
