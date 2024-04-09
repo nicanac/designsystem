@@ -2,13 +2,13 @@
  * Public API Surface of infrabel-library
  */
 
-export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/icon/icon.component';
 export * from './lib/inf-utils';
+export * from './lib/input-wrapper/input-wrapper.component';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
 export * from './lib/max-badge-value/max-badge-value.directive';
