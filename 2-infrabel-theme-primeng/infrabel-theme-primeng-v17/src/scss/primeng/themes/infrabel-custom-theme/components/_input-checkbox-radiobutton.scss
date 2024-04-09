@@ -139,6 +139,14 @@ p-multiselectitem .p-multiselect-item {
         pointer-events: none;
     }
 
+    // Invalid - Error 
+    &.ng-dirty.ng-invalid {
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            border-color: var(--theme-borders);
+        }
+    }
+
     
     // Label
     label {
@@ -151,6 +159,7 @@ p-multiselectitem .p-multiselect-item {
             color: var(--theme-disabled-text);
         }
     }
+
 }
 
 

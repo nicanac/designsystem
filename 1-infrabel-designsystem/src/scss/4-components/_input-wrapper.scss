@@ -11,9 +11,24 @@
         @include text-small;
         margin-bottom: var(--spacing-s);
         display: block;
+        
+        &:has(+ .p-radiobutton-list),
+        &:has(+ .p-checkbox-list)  {
+            margin-bottom: calc(#{var(--spacing-m)} + .2rem);
+        }
 
-        &:has(+ .p-radiobutton-list .ng-invalid.ng-dirty) {
-            color: red;
+        &:has(+ .p-radiobutton-list .ng-invalid.ng-dirty),
+        &:has(+ .p-checkbox-list .ng-invalid.ng-dirty)  {
+            color: var(--theme-functional-error);
+        }
+    }
+
+    p-checkbox,
+    p-radiobutton,
+    p-tristatecheckbox{
+        
+        label {
+            margin-bottom: 0;
         }
     }
 
