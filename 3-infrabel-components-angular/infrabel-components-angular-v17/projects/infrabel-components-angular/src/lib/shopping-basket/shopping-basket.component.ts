@@ -18,7 +18,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 import { LinkComponent } from '../link/link.component';
 
-export interface ShoppingBasketItem extends OverlayPanelWrapperBaseComponent {
+export interface ShoppingBasketItem {
   id: string;
   title: string;
   description: string;

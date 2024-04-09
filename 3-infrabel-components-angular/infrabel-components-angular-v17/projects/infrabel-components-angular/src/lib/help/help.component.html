@@ -1,36 +1,45 @@
-@if (customTemplate) {
-  <ng-content></ng-content>
+@if ((routerLink && routerLink !== '') || (url && url !== '')) {
+  <inf-link
+    [linkLabel]="btnLabel"
+    [icon]="icon"
+    [routerLink]="routerLink"
+    [url]="url"
+  ></inf-link>
 } @else {
-  <p-overlayPanel
-    #overlay
-    [infPosition]="overlay"
-    [infPositionFrom]="btn"
-    [ariaLabel]="ariaLabel"
-    [ariaLabelledBy]="ariaLabelledBy"
-    [ariaCloseLabel]="ariaCloseLabel"
-    [dismissable]="true"
-    [appendTo]="appendTo"
-    [autoZIndex]="autoZIndex"
-    [baseZIndex]="baseZIndex"
-  >
-    <h3>{{ 'infrabel.faq' | translate }}</h3>
-    @if (faqItems && faqItems.length) {
-      <p-accordion>
-        @for (item of faqItems; track item) {
-          <p-accordionTab [header]="item.title | translate">
-            <div [innerHTML]="item.description | translate"></div>
-          </p-accordionTab>
-        }
-      </p-accordion>
-    } @else {
-      {{ 'infrabel.nofaq' | translate }}
-    }
-  </p-overlayPanel>
+  @if (customTemplate) {
+    <ng-content></ng-content>
+  } @else {
+    <p-overlayPanel
+      #overlay
+      [infPosition]="overlay"
+      [infPositionFrom]="btn"
+      [ariaLabel]="ariaLabel"
+      [ariaLabelledBy]="ariaLabelledBy"
+      [ariaCloseLabel]="ariaCloseLabel"
+      [dismissable]="true"
+      [appendTo]="appendTo"
+      [autoZIndex]="autoZIndex"
+      [baseZIndex]="baseZIndex"
+    >
+      <h3>{{ 'infrabel.faq' | translate }}</h3>
+      @if (faqItems && faqItems.length) {
+        <p-accordion>
+          @for (item of faqItems; track item) {
+            <p-accordionTab [header]="item.title | translate">
+              <div [innerHTML]="item.description | translate"></div>
+            </p-accordionTab>
+          }
+        </p-accordion>
+      } @else {
+        {{ 'infrabel.nofaq' | translate }}
+      }
+    </p-overlayPanel>
+  }
+  <p-button
+    #btn
+    (click)="toggle($event)"
+    [icon]="icon"
+    iconPos="right"
+    [label]="btnLabel | translate"
+  ></p-button>
 }
-<p-button
-  #btn
-  (click)="toggle($event)"
-  [icon]="icon"
-  iconPos="right"
-  [label]="btnLabel | translate"
-></p-button>

@@ -86,12 +86,11 @@
   <!-- Help -->
   @switch (helpType) {
     @case ('link') {
-      <a
-        href="https://infrabel.be"
-        target="_blank"
-        rel="noopener"
-        >{{ 'app.showFaq' | translate }} <i class="far fa-message-question"></i
-      ></a>
+      <inf-help
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+        url="https://infrabel.be"
+      ></inf-help>
     }
     @case ('custom') {
       <inf-help

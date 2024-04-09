@@ -21,6 +21,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
   @Input() routerLink: string;
   @Input() url: string;
+  @Input() icon: string;
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
   @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
   @ViewChild('overlay')

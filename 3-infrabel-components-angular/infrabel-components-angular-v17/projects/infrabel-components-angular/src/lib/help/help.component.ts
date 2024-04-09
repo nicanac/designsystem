@@ -5,6 +5,7 @@ import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/
 import { PositionDirective } from '../position/position.directive';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { AccordionModule } from 'primeng/accordion';
+import { LinkComponent } from '../link/link.component';
 export interface FaqItem {
   title: string;
   description: string;
@@ -15,6 +16,7 @@ export interface FaqItem {
   imports: [
     AccordionModule,
     ButtonModule,
+    LinkComponent,
     OverlayPanelModule,
     PositionDirective,
     TranslateModule,
@@ -25,12 +27,11 @@ export interface FaqItem {
 })
 export class HelpComponent extends OverlayPanelWrapperBaseComponent {
   @Input() btnLabel: string;
-  @Input() icon: string;
   private _faqItems: FaqItem[];
   get faqItems() {
     return this._faqItems;
   }
-  @Input({ required: true }) set faqItems(val: FaqItem[]) {
+  @Input() set faqItems(val: FaqItem[]) {
     this._faqItems = val;
   }
 }
