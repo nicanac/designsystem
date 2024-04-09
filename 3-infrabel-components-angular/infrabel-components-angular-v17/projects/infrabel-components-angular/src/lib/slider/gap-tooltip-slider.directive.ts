@@ -39,10 +39,9 @@ export class GapTooltipSliderDirective {
       rightHandleValue = Math.min(leftHandleValue + gap, this.max);
       leftHandleValue = Math.max(rightHandleValue - gap, this.min);
       this.value = [leftHandleValue, rightHandleValue];
-      this.valuesChange.emit(this.value);
     } else {
       this.value = [leftHandleValue, rightHandleValue];
-      this.valuesChange.emit(this.value);
     }
+    this.valuesChange.emit(this.value);
   }
 }
