@@ -1,12 +1,16 @@
 {
   "infrabel": {
+    "add": "Ajouter",
+    "delete": "Supprimer",
     "faq": "FAQ",
+    "goToCheckout": "Go to checkout",
     "markAsRead": "Marquer comme lu",
     "noFaq": "Il n'y a pas de questions",
     "noNotifications": "Vous n'avez pas de notifications",
     "notifications": "Notifications",
     "optional": "Optionnel",
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+    "remove": "Retirer",
     "search": "Rechercher..",
     "shoppingBasket": "Panier",
     "shoppingBasket.empty": "Votre panier est vide",

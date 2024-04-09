@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ContentChild,
+  EventEmitter,
+  Output,
+  TemplateRef,
+  ViewChild,
+} from '@angular/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
@@ -10,6 +18,8 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
+  @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
+  @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
   @ViewChild('overlay')
   overlay: OverlayPanel;
   override show(event: any, target?: any) {
@@ -19,8 +29,13 @@ export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
   override hide() {
     this.overlay?.hide();
   }
-  override toggle(event: any, target?: any) {
+
+  override toggle(e: any, target?: any) {
     this.target = target || event.currentTarget || event.target;
-    this.overlay?.toggle(event, target);
+    if (this.customTemplate) {
+      this.onClickBtn.emit(e);
+      return;
+    }
+    this.overlay.toggle(e);
   }
 }

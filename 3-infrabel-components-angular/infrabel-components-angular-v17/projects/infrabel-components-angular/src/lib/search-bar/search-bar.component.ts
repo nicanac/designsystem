@@ -38,8 +38,8 @@ import { PositionDirective } from '../position/position.directive';
   styleUrl: './search-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchBarExpandComponent {
-  @ContentChild('searchTemplate') searchTemplate: TemplateRef<any>;
+export class SearchBarComponent {
+  @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
   @Input() dataToFilter: string[];
 
@@ -62,8 +62,8 @@ export class SearchBarExpandComponent {
     private cd: ChangeDetectorRef,
   ) {}
 
-  toggleSearch(e: any) {
-    if (this.searchTemplate) {
+  toggle(e: any) {
+    if (this.customTemplate) {
       this.onClickBtn.emit(e);
       return;
     }
@@ -94,7 +94,7 @@ export class SearchBarExpandComponent {
 
   protected handleSelect(e: any) {
     this.onSelect.emit(e);
-    this.toggleSearch(e);
+    this.toggle(e);
   }
 
   private bindDocumentClickListener() {

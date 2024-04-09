@@ -1,14 +1,19 @@
 <header class="header-navigation">
   <inf-appname-logo title="DS.V3" />
+  <!-- Catalog -->
   <inf-catalog
     [btnLabel]="'app.itBackOffice' | translate"
     [btnSmallLabel]="'app.catalog' | translate"
     [model]="catalogItems"
   />
+
+  <!-- Search -->
   @switch (searchType) {
     @case ('link') {
       <a
         href="https://infrabel.be"
+        target="_blank"
+        rel="noopener"
         class="p-button p-button-icon-only"
         [attr.aria-label]="'infrabel.showBasket' | translate"
         ><i class="far fa-search"></i>
@@ -19,10 +24,10 @@
         #search
         [dataToFilter]="searchDataToFilter"
         (onSelect)="selectSearch($event)"
-        (onClickBtn)="searchTemplate.toggle($event)"
+        (onClickBtn)="customTemplate.toggle($event)"
       >
         <p-overlayPanel
-          #searchTemplate
+          #customTemplate
           header="Search"
         >
           <p>This is a custom template injected in Search component.</p>
@@ -46,24 +51,46 @@
       />
     }
   }
+  <!-- Shopping basket -->
+  @switch (shoppingBasketType) {
+    @case ('custom') {
+      <inf-shopping-basket
+        #sb
+        [(items)]="shoppingBasketItems"
+        checkoutRouterLink="/header-navigation"
+      >
+        <sb-template
+          #customTemplate
+          [items]="shoppingBasketItems"
+          [sb]="sb"
+        />
+      </inf-shopping-basket>
+    }
+    @default {
+      <inf-shopping-basket
+        checkoutUrl="https://infrabel.be"
+        [(items)]="shoppingBasketItems"
+        (itemsChange)="changeSBItems($event)"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (oRemoveItem)="removeItemFromBasket($event)"
+      />
+    }
+  }
 
-  <inf-shopping-basket-dropdown [items]="shoppingBasketItems">
-    <ng-container
-      *ngTemplateOutlet="
-        shoppingBasket;
-        context: { $implicit: shoppingBasketItems }
-      "
-    ></ng-container>
-  </inf-shopping-basket-dropdown>
+  <!-- Notifications -->
   <inf-push-notifications
     [notifications]="notifications"
     (onMarkAsRead)="markAsRead($event)"
   />
+
+  <!-- User menu -->
   <inf-user-menu
     [user]="user"
     [model]="userMenuItems"
   />
 
+  <!-- Help -->
   @switch (helpType) {
     @case ('link') {
       <a
@@ -80,26 +107,11 @@
         btnLabel="app.showFaq"
         (onClickBtn)="isHelpDialogVisible = !isHelpDialogVisible"
       >
-        <p-dialog
-          #helpTemplate
-          header="Help"
-          [modal]="true"
-          [draggable]="false"
-          [dismissableMask]="true"
+        <help-template
+          [faqItems]="faqItems"
           [(visible)]="isHelpDialogVisible"
-        >
-          <p>This is a custom template injected in help component.</p>
-
-          @if (faqItems && faqItems.length) {
-            @for (item of faqItems; track item) {
-              <h4>{{ item.title | translate }}</h4>
-
-              <div [innerHTML]="item.text | translate"></div>
-            }
-          } @else {
-            {{ 'infrabel.nofaq' | translate }}
-          }
-        </p-dialog>
+          #customTemplate
+        />
       </inf-help>
     }
     @default {
@@ -111,51 +123,59 @@
     }
   }
 
+  <!-- Language switch -->
   <inf-language-switch context="header" />
+
+  <!-- Theme switch -->
   <inf-theme-switch />
 </header>
-<ng-template
-  #shoppingBasket
-  let-items
->
-  @if (items && items?.length) {
-    Some template can be added here
-  } @else {
-    {{ 'infrabel.shoppingBasket.empty' | translate }}
-  }
-</ng-template>
+
 <section class="section">
   <demo-page-title></demo-page-title>
   <h3 class="section-title --subtitle">
     Test the navigation states by using the buttons below
   </h3>
-  <div class="section-box">
-    <legend>Search type:</legend>
+  <div class="section-box align-left">
+    <legend><strong>Search type:</strong></legend>
     <div class="p-radiobutton-list">
       <p-radioButton
         value="default"
         [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
         label="Default"
       ></p-radioButton>
       <p-radioButton
         value="custom"
         [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
         label="Custom"
       ></p-radioButton>
       <p-radioButton
         value="link"
         [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
         label="Link"
       ></p-radioButton>
     </div>
-  </div>
-  <div class="section-box">
-    <p>Search result (onclick or onselect):</p>
+    <p><strong>Search result (onclick or onselect):</strong></p>
     {{ searchResult }}
   </div>
   <div class="section-box">
-    <p-button (click)="addShopingBasketItem()"
-      >Add a shopping basket item</p-button
+    <legend><strong>Shopping basket type:</strong></legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="shoppingBasketType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="shoppingBasketType"
+        label="Custom"
+      ></p-radioButton>
+    </div>
+    <p-button (click)="toggleShoppingBasketItems()"
+      >Toggle shopping basket items</p-button
     >
   </div>
   <div class="section-box">
@@ -167,11 +187,14 @@
     <p-button (click)="addNotification()">Add an unread notification</p-button>
   </div>
   <div class="section-box">
-    <p-button (click)="toggleUserPicture()">Toggle user picture</p-button>
-  </div>
-  <div class="section-box">
+    <p-button
+      class="mb-2"
+      (click)="toggleUserPicture()"
+      >Toggle user picture</p-button
+    >
     <p-button (click)="toggleUserMenu()">Toggle user menu</p-button>
   </div>
+
   <div class="section-box">
     <legend>Help type:</legend>
     <div class="p-radiobutton-list">

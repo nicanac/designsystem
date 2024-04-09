@@ -1,4 +1,4 @@
-@if (helpTemplate) {
+@if (customTemplate) {
   <ng-content></ng-content>
 } @else {
   <p-overlayPanel
@@ -18,7 +18,7 @@
       <p-accordion>
         @for (item of faqItems; track item) {
           <p-accordionTab [header]="item.title | translate">
-            <div [innerHTML]="item.text | translate"></div>
+            <div [innerHTML]="item.description | translate"></div>
           </p-accordionTab>
         }
       </p-accordion>
@@ -29,7 +29,7 @@
 }
 <p-button
   #btn
-  (click)="toggleHelp($event)"
+  (click)="toggle($event)"
   [icon]="icon"
   iconPos="right"
   [label]="btnLabel | translate"

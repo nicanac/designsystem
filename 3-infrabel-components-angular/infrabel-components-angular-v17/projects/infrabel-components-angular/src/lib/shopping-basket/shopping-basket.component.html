@@ -1,0 +1,84 @@
+<p-overlayPanel
+  #overlay
+  [infPosition]="overlay"
+  [infPositionFrom]="btn"
+  [ariaLabel]="ariaLabel"
+  [ariaLabelledBy]="ariaLabelledBy"
+  [ariaCloseLabel]="ariaCloseLabel"
+  [dismissable]="true"
+  [appendTo]="appendTo"
+  [autoZIndex]="autoZIndex"
+  [baseZIndex]="baseZIndex"
+>
+  <h3>{{ 'infrabel.shoppingBasket' | translate }}</h3>
+  @if (customTemplate) {
+    <ng-content></ng-content>
+  } @else {
+    @if (items && items?.length) {
+      <ul>
+        @for (item of items; track item.id) {
+          <li class="flex">
+            @if (item.icon) {
+              <i [class]="item.icon"></i>
+            }
+            <div>
+              <h4>{{ item.title }}</h4>
+              <div [innerHTML]="item.description"></div>
+              @if (item.maxNumberOfItems > 1) {
+                <p-inputNumber
+                  [(ngModel)]="item.numberOfItems"
+                  [ngModelOptions]="{ standalone: true }"
+                  inputId="integeronly"
+                  inputId="horizontal"
+                  [showButtons]="true"
+                  buttonLayout="horizontal"
+                  spinnerMode="horizontal"
+                  decrementButtonClass="p-button-danger"
+                  incrementButtonClass="p-button-success"
+                  incrementButtonIcon="fa fa-plus"
+                  decrementButtonIcon="fa fa-minus"
+                  (onInput)="changeNumberOfItems($event, item.id)"
+                  [min]="0"
+                  [max]="item.maxNumberOfItems"
+                ></p-inputNumber>
+              }
+            </div>
+            <p-button
+              icon="far fa-trash"
+              [attr.aria-label]="'infrabel.delete' | translate"
+              (click)="deleteItem(item.id)"
+            ></p-button>
+          </li>
+        }
+      </ul>
+    } @else {
+      {{ 'infrabel.shoppingBasket.empty' | translate }}
+    }
+  }
+  @if (items && items?.length) {
+    @if (checkoutRouterLink && checkoutRouterLink !== '') {
+      <a
+        [routerLink]="checkoutRouterLink"
+        class="p-button"
+        >{{ 'infrabel.goToCheckout' | translate }}</a
+      >
+    } @else {
+      <a
+        class="p-button"
+        [attr.href]="checkoutUrl"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ 'infrabel.goToCheckout' | translate }}
+      </a>
+    }
+  }
+</p-overlayPanel>
+<p-button
+  #btn
+  (click)="overlay.toggle($event)"
+  icon="far fa-cart-shopping"
+  [attr.aria-label]="'infrabel.showBasket' | translate"
+  infBadge
+  [value]="sbNumber()"
+></p-button>

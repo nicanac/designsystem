@@ -1,0 +1,21 @@
+<p-dialog
+  #customTemplate
+  header="Help"
+  [modal]="true"
+  [draggable]="false"
+  [dismissableMask]="true"
+  [(visible)]="visible"
+  (visibleChange)="visibleChange.emit(visible)"
+>
+  <p>This is a custom template injected in help component.</p>
+
+  @if (faqItems && faqItems.length) {
+    @for (item of faqItems; track item) {
+      <h4>{{ item.title | translate }}</h4>
+
+      <div [innerHTML]="item.description | translate"></div>
+    }
+  } @else {
+    {{ 'infrabel.nofaq' | translate }}
+  }
+</p-dialog>

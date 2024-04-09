@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ShoppingBasketOverlayComponent } from './shopping-basket-overlay.component';
+import { ShoppingBasketOverlayComponent } from './shopping-basket.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 describe('ShoppingBasketOverlayComponent', () => {

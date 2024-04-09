@@ -1,31 +1,35 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
+import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   AppnameLogoComponent,
+  AutocompleteDirective,
   CatalogComponent,
-  HelpComponent,
   FaqItem,
+  HelpComponent,
+  InfBadgeDirective,
   LanguageSwitchComponent,
   Notification,
+  PositionDirective,
   PushNotificationsComponent,
-  SearchBarExpandComponent,
-  SearchBarOverlayComponent,
-  ShoppingBasketOverlayComponent,
+  SearchBarComponent,
+  ShoppingBasketComponent,
+  ShoppingBasketItem,
   ThemeSwitchComponent,
   User,
   UserMenuComponent,
-  AutocompleteDirective,
-  PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { FormsModule } from '@angular/forms';
-import { DialogModule } from 'primeng/dialog';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { AutoCompleteModule } from 'primeng/autocomplete';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { SBTemplateComponent } from './components/sb-template/sb-template.component';
+import { HelpTemplateComponent } from './components/help-template/help-template.component';
 type NavType = 'default' | 'custom' | 'link';
 @Component({
   selector: 'demo-header-navigation',
@@ -36,6 +40,8 @@ type NavType = 'default' | 'custom' | 'link';
     AppnameLogoComponent,
     AutocompleteDirective,
     AutoCompleteModule,
+    InfBadgeDirective,
+    InputNumberModule,
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
@@ -43,13 +49,14 @@ type NavType = 'default' | 'custom' | 'link';
     FormsModule,
     NgTemplateOutlet,
     HelpComponent,
+    HelpTemplateComponent,
     LanguageSwitchComponent,
     OverlayPanelModule,
     PositionDirective,
     RadioButtonModule,
-    SearchBarExpandComponent,
-    SearchBarOverlayComponent,
-    ShoppingBasketOverlayComponent,
+    SearchBarComponent,
+    SBTemplateComponent,
+    ShoppingBasketComponent,
     OverlayPanelModule,
     PushNotificationsComponent,
     ThemeSwitchComponent,
@@ -76,23 +83,24 @@ export class HeaderNavigationComponent {
   faqItems: FaqItem[] = [
     {
       title: 'app.faq',
-      text: 'app.faqText',
+      description: 'app.faqText',
     },
     {
       title: 'app.faq',
-      text: 'app.faqText',
+      description: 'app.faqText',
     },
     {
       title: 'app.faq',
-      text: 'app.faqText',
+      description: 'app.faqText',
     },
   ];
   userMenuItems: MenuItem[] = [];
-  shoppingBasketItems: any[] = [];
+  shoppingBasketItems: ShoppingBasketItem[] = [];
   notifications: Notification[] = [];
   searchResult: string;
   helpType: NavType = 'default';
   notificationsType: NavType = 'default';
+  shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
 
   constructor(private translate: TranslateService) {}
@@ -138,8 +146,28 @@ export class HeaderNavigationComponent {
         ];
   }
 
-  addShopingBasketItem() {
-    this.shoppingBasketItems = [...this.shoppingBasketItems, 'test'];
+  toggleShoppingBasketItems() {
+    this.shoppingBasketItems = this.shoppingBasketItems.length
+      ? []
+      : [
+          ...this.shoppingBasketItems,
+          <ShoppingBasketItem>{
+            id: Math.random().toString(36).substring(2),
+            title: 'Shopping basket item',
+            description: 'This is some description',
+            icon: 'far fa-train',
+            numberOfItems: 1,
+            maxNumberOfItems: 1,
+          },
+          <ShoppingBasketItem>{
+            id: Math.random().toString(36).substring(2),
+            title: 'Multipliable shopping basket item',
+            description: 'You can add multiple items of this SB item.',
+            icon: 'far fa-train',
+            numberOfItems: 2,
+            maxNumberOfItems: 10,
+          },
+        ];
   }
   reset() {
     this.user.picture = undefined;
@@ -166,6 +194,19 @@ export class HeaderNavigationComponent {
     return new Date(
       start.getTime() + Math.random() * (end.getTime() - start.getTime()),
     );
+  }
+  changeSBItems(sbItems: ShoppingBasketItem[]) {
+    console.log('Shopping basket items changed');
+  }
+
+  addItemToBasket(e: any) {
+    console.log(`Shopping basket item ${e}: : 1 item added`);
+  }
+  removeItemFromBasket(e: any) {
+    console.log(`Shopping basket item ${e}: : 1 item removed`);
+  }
+  deleteItemFromBasket(e: any) {
+    console.log(`Shopping basket item ${e}: : 1 item deleted`);
   }
 }
 
