@@ -48,8 +48,8 @@ describe('UploadComponent', () => {
   });
 
   it('should emit onSelect event', () => {
-    const event = {
-      originalEvent: new Event('event'),
+    const eventMock = {
+      originalEvent: new Event('originalEvent'),
       files: [
         {
           lastModified: 1533276674178,
@@ -68,14 +68,17 @@ describe('UploadComponent', () => {
       ]
     } as FileSelectEvent;
 
-    component.onFileUploadSelect(event);
+    component.onSelect.subscribe((event: FileSelectEvent) => {
+      expect(event).toEqual(eventMock);
+    });
+
+    component.onFileUploadSelect(eventMock);
     fixture.detectChanges();
-    expect(component.onSelect.emit).toHaveBeenCalled();
   });
 
   it('should emit onClear event', () => {
+    const emitSpy = jest.spyOn(component.onClear, 'emit');
     component.clear();
-    fixture.detectChanges();
-    expect(component.onClear.emit).toHaveBeenCalled();
+    expect(emitSpy).toHaveBeenCalled();
   });
 });
