@@ -43,6 +43,10 @@ $theme-colors: map-extend(
       "light": var(--color-white),
       "dark": var(--color-grey-800)
     ),
+    "bg-page-lvl-90": (
+      "light": var(--color-bluish-200),
+      "dark": var(--color-grey-900)
+    ),
     "bg-page-lvl-50": (
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-800)
@@ -61,6 +65,10 @@ $theme-colors: map-extend(
     ),
     "bg-items-hover": (
       "light": var(--color-bluish-200),
+      "dark": var(--color-grey-700)
+    ),
+    "bg-items-hover-50": (
+      "light": var(--color-bluish-100),
       "dark": var(--color-grey-700)
     ),
     "bg-items-hover-100": (
