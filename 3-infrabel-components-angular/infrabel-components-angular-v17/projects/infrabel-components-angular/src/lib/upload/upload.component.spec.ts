@@ -57,7 +57,7 @@ describe('UploadComponent', () => {
     httpMock.verify();
   });
 
-  // const fqs = (selector: string) => fixture.nativeElement.querySelector(selector);
+  const fqs = (selector: string) => fixture.nativeElement.querySelector(selector);
 
   it('should create', () => {
     expect(component).toBeTruthy();
@@ -355,5 +355,54 @@ describe('UploadComponent', () => {
     expect(uploadFileSpy).toHaveBeenCalledTimes(3);
   });
 
-  
+  it('should have the browse button and p-fileUpload disabled if component disabled', () => {
+    component.disabled = true;
+    fixture.detectChanges();
+    const elementRef = fqs('.default-container .p-button[disabled]');
+    expect(elementRef).not.toBeNull();
+    expect(component.fileUpload.disabled).toBeTruthy();
+  });
+
+  it('should call choose method of p-fileUpload', () => {
+    const fileUploadSpy = jest.spyOn(component.fileUpload, 'choose');
+    fixture.detectChanges();
+    component.choose();
+    expect(fileUploadSpy).toHaveBeenCalled();
+  });
+
+  it('should call onFocus method of p-fileUpload', () => {
+    const fileUploadSpy = jest.spyOn(component.fileUpload, 'onFocus');
+    fixture.detectChanges();
+    component.onFocus();
+    expect(fileUploadSpy).toHaveBeenCalled();
+  });
+
+  it('should call onFocus method of p-fileUpload', () => {
+    const fileUploadSpy = jest.spyOn(component.fileUpload, 'onBlur');
+    fixture.detectChanges();
+    component.onBlur();
+    expect(fileUploadSpy).toHaveBeenCalled();
+  });
+
+  it('should call onFocus method of p-fileUpload', () => {
+    const fileUploadSpy = jest.spyOn(component.fileUpload, 'onBlur');
+    fixture.detectChanges();
+    component.onBlur();
+    expect(fileUploadSpy).toHaveBeenCalled();
+  });
+
+  it('should put inputReadonly to true', () => {
+      const uploadedFiles = [
+        { name: 'filename1.pdf', inputReadonly: true, fileUploaded: null } as UploadFile,
+        { name: 'filename2.pdf', inputReadonly: true, fileUploaded: null } as UploadFile
+      ];
+
+      component.uploadedFiles = uploadedFiles;
+      component.editUploadedFile(0);
+
+      expect(component.uploadedFiles[0].inputReadonly).toBeFalsy();
+      expect(component.uploadedFiles[1].inputReadonly).toBeTruthy();
+  });
+
+
 });
