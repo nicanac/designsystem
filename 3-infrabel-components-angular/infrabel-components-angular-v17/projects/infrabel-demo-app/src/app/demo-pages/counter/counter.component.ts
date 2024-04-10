@@ -4,12 +4,11 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule  } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CounterButtonDisablerDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-counter',
   standalone: true,
-  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, CounterButtonDisablerDirective, InputNumberModule],
+  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, InputNumberModule],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',
 })
@@ -30,8 +29,8 @@ export class CounterComponent {
 
   constructor() {}
 
-  isIncrementDisabled(): boolean {
-    if (this.valueLimit3 < this.maxValue){
+  isIncrementDisabled(value: number): boolean {
+    if (value < this.maxValue){
       this.isDisablePlus = false;
       this.isDisableMinus = false;
     } else {
@@ -40,8 +39,8 @@ export class CounterComponent {
     return this.isDisablePlus;
   }
 
-  isDecrementDisabled(): boolean {
-    if (this.valueLimit3 > this.minValue){
+  isDecrementDisabled(value: number): boolean {
+    if (value > this.minValue){
       this.isDisableMinus = false;
       this.isDisablePlus = false;
     } else {

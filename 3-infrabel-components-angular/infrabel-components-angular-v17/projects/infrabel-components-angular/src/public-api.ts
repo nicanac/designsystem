@@ -5,7 +5,6 @@
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/calendar/calendar.directive';
-export * from './lib/counter-button-disabler/counter-button-disabler.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/icon/icon.component';
 export * from './lib/inf-utils';
