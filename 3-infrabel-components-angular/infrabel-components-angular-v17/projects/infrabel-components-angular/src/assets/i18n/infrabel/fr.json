@@ -8,6 +8,8 @@
     "noFaq": "Il n'y a pas de questions",
     "noNotifications": "Vous n'avez pas de notifications",
     "notifications": "Notifications",
+    "optional": "Optionnel",
+    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
     "remove": "Retirer",
     "search": "Rechercher..",
     "seeAll": "Voir tout",
@@ -21,8 +23,6 @@
         "short": "h"
       }
     },
-    "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
-    "optional": "Optionnel",
     "upload": {
       "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
       "invalidFileSizeMessageDetail": "maximum upload size is {0}.",

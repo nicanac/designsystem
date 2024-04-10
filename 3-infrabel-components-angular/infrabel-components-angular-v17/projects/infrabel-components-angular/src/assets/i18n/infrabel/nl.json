@@ -8,6 +8,8 @@
     "noFaq": "There is no FAQ",
     "noNotifications": "Je hebt geen meldingen",
     "notifications": "Notifications",
+    "optional": "Optioneel",
+    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "remove": "Remove",
     "search": "Zoeken..",
     "seeAll": "Alles zien",
@@ -21,8 +23,6 @@
         "short": "u"
       }
     },
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
-    "optional": "Optioneel",
     "upload": {
       "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
       "invalidFileSizeMessageDetail": "maximum upload size is {0}.",
