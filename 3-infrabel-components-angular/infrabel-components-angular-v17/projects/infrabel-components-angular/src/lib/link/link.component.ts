@@ -35,6 +35,8 @@ export class LinkComponent {
     return this._url;
   }
   @Input() set url(val: string) {
+    if (!val)
+      console.error('Please add an url parameter to the link component');
     if (!val.includes('http')) {
       this.routerLink = val;
       return;
