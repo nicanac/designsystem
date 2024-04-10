@@ -1,14 +1,22 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { FormsModule  } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CounterDirective } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-counter',
   standalone: true,
-  imports: [CommonModule, DemoPageTitleComponent, ButtonModule, FormsModule, InputNumberModule],
+  imports: [
+    ButtonModule,
+    CounterDirective,
+    DemoPageTitleComponent,
+    FormsModule,
+    InputNumberModule,
+    NgClass,
+  ],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',
 })
@@ -24,4 +32,5 @@ export class CounterComponent {
   valueBiggerStep = 0;
   minValue = 0;
   maxValue = 50;
- }
+}
+

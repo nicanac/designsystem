@@ -57,7 +57,7 @@ p-inputnumber {
             border-bottom-right-radius: 0;
         }
 
-        &:has(.p-disabled) {
+        &:disabled {
             pointer-events: none;
             color: var(--theme-text-disabled);
             background-color: var(--theme-disabled-surface);
