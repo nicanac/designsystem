@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UploadComponent } from './upload.component';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
+import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { InputTextModule } from 'primeng/inputtext';
-import { FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
+import { FileRemoveEvent, FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AvatarModule } from 'primeng/avatar';
 import { TranslateModule } from '@ngx-translate/core';
@@ -15,7 +16,8 @@ import { UploadFile } from './upload.interface';
 describe('UploadComponent', () => {
   let component: UploadComponent;
   let fixture: ComponentFixture<UploadComponent>;
-  // let formBuilder: FormBuilder;
+  let formBuilder: FormBuilder;
+  let httpMock: HttpTestingController;
 
   const messages = [
     'code: {0} - url: {1} - type: {2}',
@@ -26,7 +28,7 @@ describe('UploadComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         CommonModule,
-        HttpClientModule,
+        HttpClientTestingModule,
         InputTextModule,
         FileUploadModule,
         ReactiveFormsModule,
@@ -41,15 +43,18 @@ describe('UploadComponent', () => {
           }
         })
       ],
-      providers: [
-        HttpClient,
-      ]
+      providers: [ HttpClient ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(UploadComponent);
     component = fixture.componentInstance;
-    // formBuilder = TestBed.inject(FormBuilder);
+    formBuilder = TestBed.inject(FormBuilder);
+    httpMock = TestBed.inject(HttpTestingController);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    httpMock.verify();
   });
 
   // const fqs = (selector: string) => fixture.nativeElement.querySelector(selector);
@@ -112,6 +117,28 @@ describe('UploadComponent', () => {
     }));
 
     expect(component.uploadedFiles[0].inputReadonly).toBe(true);
+  });
+
+  it('emit onBeforeUpload event', () => {
+    const blob = new Blob([
+        JSON.stringify([ {
+          lastModified: 1533276674178,
+          name: 'primeng.txt',
+          size: 179,
+          type: 'text/plain'
+        }])
+      ],
+      { type: 'application/json' }
+    );
+
+    component.fileUpload.files.push(new File([blob], 'primeng.txt'));
+
+    const emitSpy = jest.spyOn(component.onBeforeUpload, 'emit');
+
+    component.uploadFile('primeng.txt');
+    fixture.detectChanges();
+
+    expect(emitSpy).toHaveBeenCalled();
   });
 
   it('should mark name control as touched if rename to invalid file name', () => {
@@ -223,5 +250,110 @@ describe('UploadComponent', () => {
     expect(result).toEqual(expected);
   });
 
+  it('should return formatted error message (summary without filename + detail)', () => {
+    const msgs = [
+      { severity: 'error', detail: 'detail1', summary: 'filename1: summary1' },
+      { severity: 'error', detail: 'detail2', summary: 'summary2' },
+    ];
 
+    component.fileUpload.msgs = msgs;
+    const message1 = component.getErrorMessage(0);
+    const message2 = component.getErrorMessage(1);
+
+    expect(message1).toEqual('summary1 detail1');
+    expect(message2).toEqual('summary2 detail2');
+  });
+
+  it('should return name form control at specific index form array', () => {
+    const expectedControl1 = formBuilder.control('filename1');
+    const expectedControl2 = formBuilder.control('filename2');
+
+    component.ngOnInit();
+    component.namesFormArray.push(formBuilder.control('filename1'));
+    component.namesFormArray.push(formBuilder.control('filename2'));
+
+    const control1 = component.getNameControl(0);
+    const control2 = component.getNameControl(1);
+
+    expect(control1.value).toEqual(expectedControl1.value);
+    expect(control2.value).toEqual(expectedControl2.value);
+  });
+
+  it('should return true on invalid pattern and false on required (filename)', () => {
+    const control = formBuilder.control('filename1.pdf2',
+      [Validators.required, Validators.pattern('[a-zA-Z0-9\\s_-]*\\.pdf')]);
+
+    component.ngOnInit();
+    component.namesFormArray.push(control);
+    control.markAsTouched();
+
+    expect(component.hasNameInErrors(0)).toBeTruthy();
+    expect(component.hasNameRequired(0)).toBeFalsy();
+    expect(component.hasInvalidName(0)).toBeTruthy();
+    expect(component.getNameError(0)).toEqual('infrabel.upload.invalidFileNamePattern');
+  });
+
+  it('should return true if filename is empty', () => {
+    const control = formBuilder.control('',
+      [Validators.required, Validators.pattern('[a-zA-Z0-9\\s_-]*\\.pdf')]);
+
+    component.ngOnInit();
+    component.namesFormArray.push(control);
+    control.markAsTouched();
+
+    expect(component.hasNameRequired(0)).toBeTruthy();
+    expect(component.getNameError(0)).toEqual('infrabel.upload.invalidFileNameRequired');
+  });
+
+  it('should emit onRemove (and update form array and uploadedFiles) on delete a file uploaded', () => {
+    const uploadedFiles = [
+      { name: 'filename1.pdf', inputReadonly: false, fileUploaded: null } as UploadFile,
+      { name: 'filename2.pdf', inputReadonly: false, fileUploaded: null } as UploadFile
+    ];
+
+    component.ngOnInit();
+
+    component.namesFormArray.push(formBuilder.control('filename1.pdf'));
+    component.namesFormArray.push(formBuilder.control('filename2.pdf'));
+
+    component.uploadedFiles = JSON.parse(JSON.stringify(uploadedFiles));
+
+    const mockEvent = { originalEvent: new Event('remove'), file: uploadedFiles[0].fileUploaded }
+
+    component.onRemove.subscribe((event: FileRemoveEvent) => {
+      expect(event.file).toBe(mockEvent.file);
+    });
+
+    component.deleteUploadedFile(new Event('remove'), 0);
+
+    expect(component.uploadedFiles.length).toEqual(1);
+    expect(component.uploadedFiles[0]).toEqual(uploadedFiles[1]);
+    expect(component.namesFormArray.length).toEqual(1);
+    expect(component.namesFormArray.at(0).value).toEqual(uploadedFiles[1].name);
+  });
+
+  it('should mark control touch if url document is invalid', () => {
+    component.ngOnInit();
+    component.urlDocumentFormControl.setValue('test');
+    component.addNewUrlDocument();
+    expect(component.urlDocumentFormControl.touched).toBeTruthy();
+  });
+
+  it('should call uploadFile method for each files (to upload) in uploadHandler if auto enabled', () => {
+    component.accept = '.txt';
+    component.auto = true;
+    const files = [
+      new File(null, 'file1.txt'),
+      new File(null, 'file2.txt'),
+      new File(null, 'file3.txt')
+    ];
+
+    const uploadFileSpy = jest.spyOn(component, 'uploadFile');
+
+    component.uploadHandler({ files });
+
+    expect(uploadFileSpy).toHaveBeenCalledTimes(3);
+  });
+
+  
 });
