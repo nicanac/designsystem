@@ -49,7 +49,7 @@
   </p-fileUpload>
 </div>
 <form [formGroup]="uploadForm">
-  <div class="upload-file-url-document">
+  <div class="upload-file-url-document" [ngClass]="{'nodisplay': disabled === true}">
     <span class="p-input-icon-right">
       <input
         pInputText
