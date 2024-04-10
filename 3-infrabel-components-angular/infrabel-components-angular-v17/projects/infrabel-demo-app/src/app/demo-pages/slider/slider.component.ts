@@ -6,7 +6,6 @@ import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.
 import { FormsModule } from '@angular/forms';
 import {
   GapTooltipSliderDirective,
-  NonOverlappingSliderDirective,
   TooltipSliderDirective,
   ValuesRangePipe,
 } from '../../../../../infrabel-components-angular/src/public-api';
@@ -21,7 +20,6 @@ import {
     InputNumberModule,
     InputTextModule,
     TooltipSliderDirective,
-    NonOverlappingSliderDirective,
     ValuesRangePipe,
     GapTooltipSliderDirective,
   ],
@@ -36,5 +34,4 @@ export class SliderComponent {
   value1 = 0;
   value2!: number;
   rangeValues: number[] = [0, 500];
-  rangeValues1: number[] = [0, 500];
 }
