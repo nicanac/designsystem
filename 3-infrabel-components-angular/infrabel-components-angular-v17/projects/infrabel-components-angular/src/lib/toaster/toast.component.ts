@@ -95,7 +95,7 @@ export class ToastComponent {
     }
     this._messageService.add({
       id,
-      severity: severity,
+      severity,
       summary,
       detail,
       data,
