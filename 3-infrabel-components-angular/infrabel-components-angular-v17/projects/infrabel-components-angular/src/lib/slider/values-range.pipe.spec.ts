@@ -1,4 +1,4 @@
-import { ValuesRangePipe } from "./values-range.pipe";
+import { ValuesRangePipe } from './values-range.pipe';
 
 
 describe('ValuesRangePipe', () => {

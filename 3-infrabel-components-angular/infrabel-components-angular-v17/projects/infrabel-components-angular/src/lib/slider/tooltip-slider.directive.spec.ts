@@ -1,7 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TooltipSliderDirective } from './tooltip-slider.directive';
 import { SliderModule } from 'primeng/slider';
-import { Component, DebugElement } from '@angular/core';
+import {
+  Component,
+  DebugElement,
+} from '@angular/core';
 import { By } from '@angular/platform-browser';
 
 @Component({
@@ -76,6 +79,7 @@ describe('TooltipsSliderDirective', () => {
       sliderHandles.forEach((handle: DebugElement, index: number) => {
         const tooltip = handle.nativeElement.querySelector('.tooltip-slider');
         expect(tooltip).toBeTruthy();
+
         const expectedText = `${testSingleValueSliderComponent.value[index]}${
           testSingleValueSliderComponent.unit
             ? ' ' + testSingleValueSliderComponent.unit
@@ -83,6 +87,28 @@ describe('TooltipsSliderDirective', () => {
         }`;
         expect(tooltip.textContent.trim()).toBe(expectedText);
       });
+    });
+    it('should update tooltip when value change', () => {
+      fixture = TestBed.createComponent(TestSingleValueSliderComponent);
+      fixture.detectChanges();
+
+      const sliderHandle = fixture.debugElement.query(
+        By.css('.p-slider-handle'),
+      );
+      const tooltip =
+        sliderHandle.nativeElement.querySelector('.tooltip-slider');
+
+      const newValue = [200];
+      fixture.componentInstance.value = newValue;
+      fixture.detectChanges();
+
+      expect(tooltip.textContent.trim()).toBe(
+        `${newValue[0]}${
+          fixture.componentInstance.unit
+            ? ' ' + testSingleValueSliderComponent.unit
+            : ''
+        }`,
+      );
     });
   });
   describe('TwoTooltipsSliderDirective', () => {
@@ -96,6 +122,7 @@ describe('TooltipsSliderDirective', () => {
 
       fixture = TestBed.createComponent(TestRangeValuesSliderComponent);
       testRangeValuesSliderComponent = fixture.componentInstance;
+
       fixture.detectChanges();
     });
 
@@ -107,6 +134,7 @@ describe('TooltipsSliderDirective', () => {
       testRangeValuesSliderComponent.value = [0, 100];
       testRangeValuesSliderComponent.unit = '%';
       fixture.detectChanges();
+
       const sliderHandles = fixture.debugElement.queryAll(
         By.css('.p-slider-handle'),
       );
@@ -122,8 +150,33 @@ describe('TooltipsSliderDirective', () => {
             ? ' ' + testRangeValuesSliderComponent.unit
             : ''
         }`;
+
         expect(tooltip.textContent.trim()).toBe(expectedText);
       });
     });
+
+    it('should update the 2 tooltips when values change', () => {
+      fixture = TestBed.createComponent(TestRangeValuesSliderComponent);
+      fixture.detectChanges();
+
+      const sliderHandle = fixture.debugElement.query(
+        By.css('.p-slider-handle'),
+      );
+      const tooltip =
+        sliderHandle.nativeElement.querySelector('.tooltip-slider');
+
+      const newValue = [300, 400];
+      fixture.componentInstance.value = newValue;
+      fixture.detectChanges();
+
+      expect(tooltip.textContent.trim()).toBe(
+        `${newValue[0]}${
+          fixture.componentInstance.unit
+            ? ' ' + testRangeValuesSliderComponent.unit
+            : ''
+        }`,
+      );
+    });
   });
 });
+
