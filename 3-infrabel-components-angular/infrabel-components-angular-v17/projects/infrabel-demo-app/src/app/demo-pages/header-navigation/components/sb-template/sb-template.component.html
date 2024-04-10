@@ -1,0 +1,44 @@
+Content is projected inside a predefined overlaypanel. You don't have any choice
+on the type of overlay
+@if (items && items?.length) {
+  <ul>
+    @for (item of items; track item.id) {
+      <li class="flex">
+        <i class="far fa-sun-bright"></i>
+        <div>
+          <h4>{{ item.title }}</h4>
+          <div [innerHTML]="item.description"></div>
+          <p>
+            Sometimes due to technical issues (translations etc), a custom
+            template will be needed in the overlay panel.
+          </p>
+          @if (item.maxNumberOfItems > 1) {
+            <p-inputNumber
+              [(ngModel)]="item.numberOfItems"
+              [ngModelOptions]="{ standalone: true }"
+              inputId="integeronly"
+              inputId="horizontal"
+              [showButtons]="true"
+              buttonLayout="horizontal"
+              spinnerMode="horizontal"
+              decrementButtonClass="p-button-danger"
+              incrementButtonClass="p-button-success"
+              incrementButtonIcon="fa fa-plus"
+              decrementButtonIcon="fa fa-minus"
+              (onInput)="sb.changeNumberOfItems($event, item.id)"
+              [min]="0"
+              [max]="item.maxNumberOfItems"
+            ></p-inputNumber>
+          }
+        </div>
+        <p-button
+          icon="far fa-trash"
+          [attr.aria-label]="'infrabel.delete' | translate"
+          (click)="sb.deleteItem(item.id)"
+        ></p-button>
+      </li>
+    }
+  </ul>
+} @else {
+  {{ 'infrabel.shoppingBasket.empty' | translate }}
+}

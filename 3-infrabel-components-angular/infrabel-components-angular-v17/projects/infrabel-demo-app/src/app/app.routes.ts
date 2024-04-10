@@ -19,6 +19,7 @@ import {
   DropdownComponent,
   EmptyPageComponent,
   FooterComponent,
+  HeaderNavigationComponent,
   IconButtonComponent,
   IconsComponent,
   IllustrativeIconsComponent,
@@ -246,9 +247,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'header-navigation',
-    component: EmptyPageComponent,
+    component: HeaderNavigationComponent,
     title: 'Header navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'footer-navigation',
@@ -450,3 +451,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+

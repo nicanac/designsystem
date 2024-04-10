@@ -17,6 +17,7 @@ export * from './divider/divider.component';
 export * from './dropdown/dropdown.component';
 export * from './empty-page/empty-page.component';
 export * from './footer/footer.component';
+export * from './header-navigation/header-navigation.component';
 export * from './icon-button/icon-button.component';
 export * from './icons/icons.component';
 export * from './illustrative-icons/illustrative-icons.component';

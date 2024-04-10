@@ -1,7 +1,22 @@
 {
   "infrabel": {
+    "add": "Add",
+    "delete": "Delete",
+    "faq": "FAQ",
+    "goToCheckout": "Go to checkout",
+    "markAsRead": "Mark as read",
+    "noFaq": "There is no FAQ",
+    "noNotifications": "Je hebt geen meldingen",
+    "notifications": "Notifications",
     "optional": "Optioneel",
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
+    "remove": "Remove",
+    "search": "Zoeken..",
+    "seeAll": "Alles zien",
+    "clearAll": "Clear all",
+    "shoppingBasket": "Winkelmandje",
+    "shoppingBasket.empty": "Uw winkelmandje is leeg",
+    "showBasket": "Winkelmandje zien",
     "units": {
       "hour": {
         "long": "uur",
