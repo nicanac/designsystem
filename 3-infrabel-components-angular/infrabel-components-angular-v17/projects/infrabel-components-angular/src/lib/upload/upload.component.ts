@@ -89,13 +89,7 @@ export class UploadComponent implements OnInit {
   }
 
   get hasUrlDocumentInError() {
-    return this.urlDocumentFormControl.errors &&
-      this.urlDocumentFormControl.touched &&
-      this.urlDocumentFormControl.dirty;
-  }
-
-  get urlDocumentError() {
-    return this.hasUrlDocumentInError ? 'infrabel.upload.invalidUrlDocumentPattern' : '';
+    return this.urlDocumentFormControl.errors && this.urlDocumentFormControl.touched;
   }
 
   get invalidFileLimitMessageDetail() {

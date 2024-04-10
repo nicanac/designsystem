@@ -57,7 +57,7 @@
         type="text"
         [formControl]="urlDocumentFormControl"/>
         @if(hasUrlDocumentInError) {
-          <span class="url-document-error-message">{{ urlDocumentError | translate }}</span>
+          <span class="url-document-error-message">{{ 'infrabel.upload.invalidUrlDocumentPattern' | translate }}</span>
         }
     </span>
     <p-button
