@@ -1,4 +1,6 @@
 p-checkbox,
+p-tablecheckbox,
+p-tableheadercheckbox,
 p-radiobutton,
 p-tristatecheckbox,
 p-multiselectitem .p-multiselect-item {
@@ -139,6 +141,14 @@ p-multiselectitem .p-multiselect-item {
         pointer-events: none;
     }
 
+    // Invalid - Error 
+    &.ng-dirty.ng-invalid {
+        .p-radiobutton-box,
+        .p-checkbox-box {
+            border-color: var(--theme-borders);
+        }
+    }
+
     
     // Label
     label {
@@ -151,6 +161,7 @@ p-multiselectitem .p-multiselect-item {
             color: var(--theme-disabled-text);
         }
     }
+
 }
 
 
@@ -161,8 +172,6 @@ p-multiselectitem .p-multiselect-item {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-m);
-    // margin-top: var(--spacing-l);
-    // margin-bottom: var(--spacing-l);
 
     &.--row {
         flex-direction: row;
@@ -179,4 +188,15 @@ p-multiselectitem .p-multiselect-item {
     flex-shrink: 0;
     margin-top: 0;
     margin-bottom: .2rem;
+}
+
+// Bulk select checkboxes 
+
+table p-tableheadercheckbox,
+table p-tablecheckbox {
+    display: inline-flex;
+
+    .p-checkbox {
+        margin-top: 0;
+    }
 }

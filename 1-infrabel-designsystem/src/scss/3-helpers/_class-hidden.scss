@@ -7,3 +7,19 @@
     opacity: 0 !important;
     pointer-events: none !important;
 }
+
+
+// Breakpoints
+@each $break, $value in get-in-map($vars, 'breakpoints') {
+    @include media('max', $break) {
+                .max-#{$break}\:hidden {
+                    display: none !important;
+                }
+    }
+    @include media('min', $break) {
+        .#{$break}\:hidden {
+            display: none !important;
+        }
+}
+}
+

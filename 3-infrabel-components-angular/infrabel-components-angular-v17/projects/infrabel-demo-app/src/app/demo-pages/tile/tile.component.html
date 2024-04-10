@@ -3,56 +3,102 @@
     <demo-page-title subtitle></demo-page-title>
 
     <div class="section-box --large">
-
-        <button class="clickableTile">
-            <p-card [header]="item.title">
-                <div class="row" style="display: flex;">
-                    <div class="icon" style="flex: 5%;"><i [class]="item.icon"></i></div>
-                    <div class="content" style="flex: 90%;"><p>{{item.content}}</p></div>
-                    <div class="icon" style="flex: 5%;"><i [class]="item.secondIcon"></i></div>
-                </div>
+        <a href="/tile" class="p-card-link">
+            <p-card [header]="item.title" styleClass="p-card--tile">
+                <ng-template pTemplate="header">
+                    <inf-icon
+                    icon="home"
+                    class="inf-icon-l p-card-icon"
+                    />
+                </ng-template>
+                <p>{{item.content}}</p>
             </p-card>
-        </button>
-
+        </a>
     </div>
 
     <div class="section-box">
-
-        <button class="clickableTile">
-            <p-card [header]="item.title">
-                <div class="row" style="display: flex;">
-                    <div class="icon" style="flex: 5%;"><i [class]="item.icon"></i></div>
-                    <div class="content" style="flex: 90%;"><p>{{item.content}}</p></div>
-                    <div class="icon" style="flex: 5%;"><i [class]="item.secondIcon"></i></div>
-                </div>
+        <a href="/tile" class="p-card-link">
+            <p-card [header]="item.title" styleClass="p-card--tile p-card--row">
+                <ng-template pTemplate="header">
+                    <inf-icon
+                    icon="airpods"
+                    class="p-card-icon"
+                    />
+                </ng-template>
+                <p>{{item.content}}</p>
             </p-card>
-        </button>
-
+        </a>
     </div>
+    <div class="section-box">
+        <a href="/tile" class="p-card-link p-disabled">
+            
+            <p-card [header]="item.title" styleClass="p-card--tile p-card--row">
+                <ng-template pTemplate="header">
+                    <inf-icon
+                    icon="home"
+                    class="p-card-icon"
+                    />
+                </ng-template>
+
+                <p>{{item.content}}</p>
+
+                <div class="p-card-righticon"><i class="fa fa-chevron-right"></i></div>
+            </p-card>
+        </a>
+    </div>
+
+    <h3 class="section-title --subtitle">Tile + right icon</h3>
 
     <div class="section-box">
+        <a href="/tile" class="p-card-link">
+            <p-card [header]="item.title" styleClass="p-card--tile p-card--row">
+                <p>{{item.content}}</p>
 
-        <button class="clickableTile">
-            <p-card [header]="item.title">
-                <div class="row" style="display: flex;">
-                    <div class="icon" style="flex: 5%;"><i [class]="item.icon"></i></div>
-                    <div class="content" style="flex: 95%;"><p>{{item.content}}</p></div>
-                </div>
+                <div class="p-card-righticon"><i [class]="item.icon"></i></div>
             </p-card>
-        </button>
-
+        </a>
     </div>
 
+    
     <div class="section-box">
+        <a href="/tile" class="p-card-link">
+            
+            <p-card [header]="item.title" styleClass="p-card--tile p-card--row">
+                <ng-template pTemplate="header">
+                    <inf-icon
+                    icon="home"
+                    class="p-card-icon"
+                    />
+                </ng-template>
 
-        <button class="clickableTile">
-            <p-card [header]="item.title">
-                <div class="row" style="display: flex;">
-                    <div class="content" style="flex: 95%;"><p>{{item.content}}</p></div>
-                    <div class="icon" style="flex: 5%;"><i [class]="item.secondIcon"></i></div>
-                </div>
+                <p>{{item.content}}</p>
+
+                <div class="p-card-righticon"><i class="fa fa-chevron-right"></i></div>
             </p-card>
-        </button>
+        </a>
     </div>
 
+
+
+    <!-- Tiles List -->
+
+    <h3 class="section-title --subtitle">Tiles List</h3>
+    <div class="section-box --extended">
+
+        <div class="p-card-list">
+        @for(e of [].constructor(7); track e) {
+                <a href="/tile" class="p-card-link">
+                    <p-card header="Title section" styleClass="p-card--tile p-card--row">
+                        <ng-template pTemplate="header">
+                            <inf-icon
+                            icon="home"
+                            class="p-card-icon"
+                            />
+                        </ng-template>
+                        <p>Lorem ipsum dolor sit.</p>
+                    </p-card>
+                </a>
+            }
+        </div>
+    </div>
 </section>
