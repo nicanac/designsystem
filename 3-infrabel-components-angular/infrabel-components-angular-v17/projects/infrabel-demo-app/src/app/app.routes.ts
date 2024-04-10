@@ -44,7 +44,8 @@ import {
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  CarouselComponent
+  CarouselComponent,
+  ContentLayoutComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -335,9 +336,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'content-layout',
-    component: EmptyPageComponent,
+    component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
