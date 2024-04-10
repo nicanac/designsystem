@@ -4,6 +4,15 @@
     "visuals": "Visuals & Media",
     "navigation": "Navigation",
     "actions": "Actions",
-    "formElements": "Form Elements"
+    "formElements": "Form Elements",
+    "catalog": "Catalog",
+    "itBackOffice": "IT BackOffice",
+    "preferences": "Preferences",
+    "logout": "Log out",
+    "notification": "Notification",
+    "notificationText": "Some translated text with <strong>html tags</strong>",
+    "showFaq": "Need help?",
+    "faq": "Question",
+    "faqText": "Some translated text with <strong>html tags</strong>"
   }
 }
