@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { CvaReactiveFormComponent } from './cva-reactive-form/cva-reactive-form.component';
-// import { CvaTemplateDrivenFormComponent } from './cva-template-driven-form/cva-template-driven-form.component';
+import { CvaTemplateDrivenFormComponent } from './cva-template-driven-form/cva-template-driven-form.component';
+import { FormsModule } from '@angular/forms';
 
 @Component({
     selector: 'control-value-accessor-page',
@@ -11,8 +12,10 @@ import { CvaReactiveFormComponent } from './cva-reactive-form/cva-reactive-form.
     imports: [
         DemoPageTitleComponent,
         CvaReactiveFormComponent,
-        // CvaTemplateDrivenFormComponent
+        CvaTemplateDrivenFormComponent,
+        FormsModule
     ]
 })
 export class ControlValueAccessorPageComponent {
+    test: string;
 }

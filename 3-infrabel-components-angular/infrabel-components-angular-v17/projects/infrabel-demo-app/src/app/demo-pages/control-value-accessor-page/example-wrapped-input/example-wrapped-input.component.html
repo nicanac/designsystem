@@ -1,2 +1,10 @@
-<input type="text" placeholder="Placeholder" [formControl]="control" (blur)="onBlur($event)"/>
+<span class="p-input-icon-right">
+    @if(control.invalid && (control.dirty || control.touched)){
+        <i class="far fa-xmark"></i>
+    }@else{
+        <i class="far fa-check"></i>
+    }
+    
+    <input pInputText type="text" placeholder="Placeholder" [formControl]="control"/>
+</span>
 <p>Value: {{control.value}}</p>

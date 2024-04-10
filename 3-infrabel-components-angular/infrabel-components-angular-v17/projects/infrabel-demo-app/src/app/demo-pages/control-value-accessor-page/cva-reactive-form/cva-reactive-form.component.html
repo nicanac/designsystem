@@ -4,14 +4,20 @@
     <div>
         <h4>Child</h4>
         <form [formGroup]="form1">
+            @if (form1.get('field1').invalid && (form1.get('field1').dirty || form1.get('field1').touched)){
+                <div>Input is required</div>
+            }
             <example-wrapped-input formControlName="field1"></example-wrapped-input>
         </form>            
     </div>
     <div>
         <h4>Parent</h4>
         <form [formGroup]="parentForm1">
-            <input type="text "placeholder="Placeholder" formControlName="field1" />
+            @if (parentForm1.get('field1').invalid && (parentForm1.get('field1').dirty || parentForm1.get('field1').touched)){
+                <div>Input is required</div>
+            }
+            <input pInputText type="text "placeholder="Placeholder" formControlName="field1" />
         </form>
-        <p>Value: {{form1.get('field1').value}}</p>
+        <p>Value: {{parentForm1.get('field1').value}}</p>
     </div>
 </div>

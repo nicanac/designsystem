@@ -1,12 +1,14 @@
 import { Component, ViewChild, forwardRef } from '@angular/core';
 import { FormControlDirective, NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessorProxy } from '../../../../../../infrabel-components-angular/src/public-api';
+import { InputTextModule } from 'primeng/inputtext';
 
 @Component({
   selector: 'example-wrapped-input',
   standalone: true,
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    InputTextModule
   ],
   providers:  [
     {

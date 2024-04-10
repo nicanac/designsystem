@@ -1,0 +1,23 @@
+<h3>Template driven Form</h3>
+
+<div class="horizontal-box">
+    <div>
+        <h4>Child</h4>
+        <form #form2="ngForm">
+            @if (templateDrivenFormField1.invalid && (templateDrivenFormField1.dirty || templateDrivenFormField1.touched)){
+                <div>Input is required</div>
+            }
+            <example-wrapped-input #templateDrivenFormField1="ngModel" name="templateDrivenFormField1" required [(ngModel)]="templateDrivenFormField1Value"></example-wrapped-input>
+        </form>    
+    </div>
+    <div>
+        <h4>Parent</h4>
+    <form #parentForm2="ngForm">
+        @if (parentTemplateDrivenFormField1.invalid && (parentTemplateDrivenFormField1.dirty || parentTemplateDrivenFormField1.touched)){
+            <div>Input is required</div>
+        }
+        <input pInputText #parentTemplateDrivenFormField1="ngModel" name="parentTemplateDrivenFormField1" type="text" placeholder="Placeholder" required [(ngModel)]="templateDrivenFormField1Value"/>
+    </form>
+    <p>Value: {{templateDrivenFormField1Value}}</p>
+    </div>
+</div>
