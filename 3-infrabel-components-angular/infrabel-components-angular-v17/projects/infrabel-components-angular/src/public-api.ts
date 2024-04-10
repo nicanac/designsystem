@@ -14,6 +14,7 @@ export * from './lib/inf-utils';
 export * from './lib/input-wrapper/input-wrapper.component';
 export * from './lib/label-text/label-text.directive';
 export * from './lib/language-switch/language-switch.component';
+export * from './lib/link/link.component';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/pipes/highlight-ac.pipe';
@@ -29,7 +30,5 @@ export * from './lib/swipe/swipe.component';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
-export * from './lib/tooltip/tooltip.directive';
 export * from './lib/user-menu/user-menu.component';
 
-export * from './lib/link/link.component';
