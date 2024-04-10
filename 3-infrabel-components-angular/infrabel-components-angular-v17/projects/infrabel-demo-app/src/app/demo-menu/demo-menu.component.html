@@ -4,28 +4,30 @@
     let-item
   >
     @if (item?.routerLink || item?.routerLink === '') {
-    <a
-      [attr.tabindex]="-1"
-      class="p-menuitem-link p-3"
-      [routerLink]="item.routerLink"
-      routerLinkActive="--active"
-      [routerLinkActiveOptions]="{ exact: true }"
-    >
-      <ng-container
-        *ngTemplateOutlet="linkContent; context: { $implicit: item }"
-      ></ng-container>
-    </a>
-
-    } @if (item?.url) {
-    <a
-      [attr.tabindex]="-1"
-      class="p-menuitem-link"
-      [attr.href]="item.url"
-    >
-      <ng-container
-        *ngTemplateOutlet="linkContent; context: { $implicit: item }"
-      ></ng-container>
-    </a>
+      <a
+        [attr.tabindex]="-1"
+        class="p-menuitem-link p-3"
+        [routerLink]="item.routerLink"
+        routerLinkActive="--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <ng-container
+          *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+        ></ng-container>
+      </a>
+    }
+    @if (item?.url) {
+      <a
+        [attr.tabindex]="-1"
+        class="p-menuitem-link"
+        [attr.href]="item.url"
+        target="_blank"
+        rel="noopener"
+      >
+        <ng-container
+          *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+        ></ng-container>
+      </a>
     }
   </ng-template>
 </p-menu>
@@ -38,10 +40,10 @@
   }}</span>
 
   @if (item?.statusClass >= 2) {
-  <i
-    class="circlebadge"
-    [ngClass]="{ '--success': item?.statusClass === 3 }"
-  ></i>
+    <i
+      class="circlebadge"
+      [ngClass]="{ '--success': item?.statusClass === 3 }"
+    ></i>
   }
 </ng-template>
 

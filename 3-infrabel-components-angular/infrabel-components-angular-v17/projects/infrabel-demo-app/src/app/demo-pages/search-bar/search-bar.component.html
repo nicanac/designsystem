@@ -11,13 +11,13 @@
           [infPosition]="ac1"
           [(ngModel)]="selectedItem1"
           [ngModelOptions]="{ standalone: true }"
-          (onSelect)="select(selectedItem1)"
+          (onSelect)="select($event)"
           placeholder="Country"
         >
         </p-autoComplete>
         <p-button
           label="Search"
-          (onClick)="click($event)"
+          (onClick)="click(selectedItem1)"
         ></p-button>
       </form>
     </div>
@@ -36,13 +36,13 @@
           [infPosition]="ac2"
           [(ngModel)]="selectedItem2"
           [ngModelOptions]="{ standalone: true }"
-          (onSelect)="select(selectedItem2)"
+          (onSelect)="select($event)"
           placeholder="Country"
         >
         </p-autoComplete>
         <p-button
           label="Search"
-          (onClick)="click($event)"
+          (onClick)="click(selectedItem2)"
         ></p-button>
       </form>
     </div>
@@ -56,7 +56,7 @@
       [infPosition]="ac3"
       [(ngModel)]="selectedItem3"
       [ngModelOptions]="{ standalone: true }"
-      (onSelect)="select(selectedItem3)"
+      (onSelect)="select($event)"
       placeholder="Country"
     ></p-autoComplete>
   </div>
@@ -67,7 +67,7 @@
       [infPosition]="ac4"
       [(ngModel)]="selectedItem4"
       [ngModelOptions]="{ standalone: true }"
-      (onSelect)="select(selectedItem4)"
+      (onSelect)="select($event)"
       placeholder="Country"
       [disabled]="true"
     ></p-autoComplete>
