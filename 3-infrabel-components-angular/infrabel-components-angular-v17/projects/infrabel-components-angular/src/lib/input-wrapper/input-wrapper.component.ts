@@ -13,7 +13,6 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
-import { TooltipDirective } from '../tooltip/tooltip.directive';
 
 @Component({
   selector: 'inf-input-wrapper',
@@ -22,7 +21,7 @@ import { TooltipDirective } from '../tooltip/tooltip.directive';
     CommonModule,
     ButtonModule,
     TooltipModule,
-    TooltipDirective,
+    TooltipModule,
     TranslateModule,
   ],
   templateUrl: './input-wrapper.component.html',

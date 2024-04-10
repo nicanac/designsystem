@@ -46,10 +46,8 @@ describe('InputWrapperComponent', () => {
 
   const find_div = (): HTMLElement | null =>
     fqs<HTMLElement>(`div#${component.wrapper.ariaDescribedby}`);
-  const find_smallIndiv = (): HTMLElement | null =>
-    fqs<HTMLElement>(`div#${component.wrapper.ariaDescribedby} small`);
-  const find_pInsmallIndiv = (): HTMLElement | null =>
-    fqs<HTMLElement>(`div#${component.wrapper.ariaDescribedby} small p`);
+  const find_pIndiv = (): HTMLElement | null =>
+    fqs<HTMLElement>(`div#${component.wrapper.ariaDescribedby} p`);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -112,7 +110,7 @@ describe('InputWrapperComponent', () => {
 
     const tooltipButton = fqs<HTMLButtonElement>('button');
     expect(tooltipButton).toBeTruthy();
-    expect(tooltipButton.getAttribute('ng-reflect-content-accessible')).toBe(
+    expect(tooltipButton.getAttribute('ng-reflect-content')).toBe(
       component.wrapper.tooltipText,
     );
   });
@@ -130,7 +128,7 @@ describe('InputWrapperComponent', () => {
     component.wrapper.descriptionText = 'description of the input here.';
     fixture.detectChanges();
 
-    const pElement = find_pInsmallIndiv();
+    const pElement = find_pIndiv();
 
     expect(pElement).toBeTruthy();
     expect(pElement.innerText).toBe('description of the input here.');
@@ -141,7 +139,7 @@ describe('InputWrapperComponent', () => {
     component.wrapper.descriptionRight = true;
     fixture.detectChanges();
 
-    const smallElement = find_smallIndiv();
+    const smallElement = find_div();
 
     expect(smallElement).toBeTruthy();
     expect(smallElement.classList).toContain('--right');
@@ -153,7 +151,7 @@ describe('InputWrapperComponent', () => {
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
-    const smallErrorElement = find_pInsmallIndiv();
+    const smallErrorElement = find_pIndiv();
 
     expect(smallErrorElement).toBeFalsy();
   });
@@ -164,7 +162,7 @@ describe('InputWrapperComponent', () => {
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
-    const smallErrorElement = find_pInsmallIndiv();
+    const smallErrorElement = find_pIndiv();
 
     expect(smallErrorElement).toBeFalsy();
   });
@@ -175,41 +173,41 @@ describe('InputWrapperComponent', () => {
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
-    const smallErrorElement = find_pInsmallIndiv();
+    const smallErrorElement = find_pIndiv();
 
     expect(smallErrorElement).toBeTruthy();
     expect(smallErrorElement.innerText).toBe(component.wrapper.errorText);
   });
 
-  it('should not show the sucessText when the control is pristine outside of a form', () => {
+  it('should not show the successText when the control is pristine outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = false;
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
-    const smallSuccessElement = find_pInsmallIndiv();
+    const smallSuccessElement = find_pIndiv();
 
     expect(smallSuccessElement).toBeFalsy();
   });
 
-  it('should not show the sucessText when the control is dirty and invalid outside of a form', () => {
+  it('should not show the successText when the control is dirty and invalid outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = false;
     fixture.detectChanges();
 
-    const smallSuccessElement = find_pInsmallIndiv();
+    const smallSuccessElement = find_pIndiv();
 
     expect(smallSuccessElement).toBeFalsy();
   });
 
-  it('should show the sucessText when the control is dirty and valid outside of a form', () => {
+  it('should show the successText when the control is dirty and valid outside of a form', () => {
     component.wrapper.successText = 'The field is valid.';
     component.wrapper.isDirty = true;
     component.wrapper.isValid = true;
     fixture.detectChanges();
 
-    const smallSuccessElement = find_pInsmallIndiv();
+    const smallSuccessElement = find_pIndiv();
 
     expect(smallSuccessElement).toBeTruthy();
     expect(smallSuccessElement.innerText).toBe(component.wrapper.successText);

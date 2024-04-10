@@ -12,6 +12,8 @@
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
     "remove": "Remove",
     "search": "Search..",
+    "seeAll": "See all",
+    "clearAll": "Clear all",
     "shoppingBasket": "Shopping Basket",
     "shoppingBasket.empty": "Your shopping basket is empty",
     "showBasket": "See Shopping basket",

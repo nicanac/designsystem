@@ -89,11 +89,12 @@
 
 .--input-grey {
     .p-inputtext {
-        background-color: var(--theme-button-action-surface);
+        @include color-btn-transparent('hover');
         border-color: transparent;
+        
     }
-
+    
     &:has(.p-overlay) .p-inputtext {
-        background-color: var(--theme-button-action-active-surface);
+        @include color-btn-transparent('active');
     }
 } 

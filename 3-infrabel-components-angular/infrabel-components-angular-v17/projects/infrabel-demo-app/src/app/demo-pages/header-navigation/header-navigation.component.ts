@@ -149,12 +149,12 @@ export class HeaderNavigationComponent {
           ...this.userMenuItems,
           {
             label: this.translate.instant('app.preferences'),
-            url: 'https://google.com',
+            url: 'https://infrabel.be',
             icon: 'far fa-cog',
           },
           {
             label: this.translate.instant('app.logout'),
-            url: 'https://google.com',
+            url: 'https://infrabel.be',
             icon: 'far fa-cross',
           },
         ];

@@ -12,6 +12,8 @@
     "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
     "remove": "Remove",
     "search": "Zoeken..",
+    "seeAll": "Alles zien",
+    "clearAll": "Clear all",
     "shoppingBasket": "Winkelmandje",
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
     "showBasket": "Winkelmandje zien",
