@@ -1,0 +1,21 @@
+<p-overlayPanel
+  #overlay
+  [infPosition]="overlay"
+  [infPositionFrom]="searchComponent.btn"
+  header="Search"
+>
+  <p>
+    This is a custom template injected in Search component. You can inject any
+    type of overlay (overlaypanel, dialog, etc.)
+  </p>
+  <p-autoComplete
+    #ac
+    [infAutocomplete]="searchComponent.dataToFilter"
+    [infPosition]="ac"
+    [(ngModel)]="searchComponent.value"
+    [ngModelOptions]="{ standalone: true }"
+    [placeholder]="'infrabel.search' | translate"
+    (onSelect)="searchComponent.selectItem($event)"
+    (onKeyUp)="searchComponent.keyUp($event)"
+  ></p-autoComplete>
+</p-overlayPanel>

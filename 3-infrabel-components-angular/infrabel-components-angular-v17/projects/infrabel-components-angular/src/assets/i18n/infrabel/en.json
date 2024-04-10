@@ -1,7 +1,22 @@
 {
   "infrabel": {
+    "add": "Add",
+    "delete": "Delete",
+    "faq": "FAQ",
+    "goToCheckout": "Aller au checkout",
+    "markAsRead": "Mark as read",
+    "noFaq": "There is no FAQ",
+    "noNotifications": "You have no notifications",
+    "notifications": "Notifications",
     "optional": "Optional",
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "remove": "Remove",
+    "search": "Search..",
+    "seeAll": "See all",
+    "clearAll": "Clear all",
+    "shoppingBasket": "Shopping Basket",
+    "shoppingBasket.empty": "Your shopping basket is empty",
+    "showBasket": "See Shopping basket",
     "units": {
       "hour": {
         "long": "hour",

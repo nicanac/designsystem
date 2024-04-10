@@ -12,6 +12,7 @@ import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { DOCUMENT } from '@angular/common';
+import { Menu } from 'primeng/menu';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -60,6 +61,13 @@ export class PositionDirective {
       this.handleOverlayPanel();
       return;
     }
+    if (this.host instanceof Menu) {
+      setTimeout(() => {
+        this.checkTrigger();
+        this.handleMenu();
+      });
+      return;
+    }
 
     if (this.host instanceof Calendar) {
       this.handleCalendar();
@@ -86,6 +94,14 @@ export class PositionDirective {
     });
   }
 
+  private handleMenu() {
+    this.subscribeToShowEvent(() => {
+      this.overlay =
+        this.el.querySelector('.p-menu-overlay') ||
+        this.document.body.querySelector('.p-menu-overlay');
+      this.getPositionRelativeToTrigger();
+    });
+  }
   private handleOverlayPanel() {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {

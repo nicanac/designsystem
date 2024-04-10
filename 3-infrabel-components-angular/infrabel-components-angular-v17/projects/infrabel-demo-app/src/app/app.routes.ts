@@ -19,6 +19,7 @@ import {
   DropdownComponent,
   EmptyPageComponent,
   FooterComponent,
+  HeaderNavigationComponent,
   IconButtonComponent,
   IconsComponent,
   IllustrativeIconsComponent,
@@ -44,7 +45,8 @@ import {
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  CarouselComponent
+  CarouselComponent,
+  ContentLayoutComponent
 } from './demo-pages';
 
 export enum StatusClass {
@@ -86,7 +88,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'icon-button',
@@ -245,9 +247,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'header-navigation',
-    component: EmptyPageComponent,
+    component: HeaderNavigationComponent,
     title: 'Header navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'footer-navigation',
@@ -335,9 +337,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'content-layout',
-    component: EmptyPageComponent,
+    component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -449,3 +451,4 @@ export const routes: Routes = [
   ...indicatorsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+
