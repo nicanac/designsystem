@@ -44,10 +44,10 @@
             styleClass="p-inputnumber--small"
         >
             <ng-template pTemplate="decrementbuttonicon">
-                <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled(valueLimit1)}"></i>
+                <i class="fa fa-minus" [ngClass]="{'p-disabled': valueLimit1 <= this.minValue}"></i>
             </ng-template>
             <ng-template pTemplate="incrementbuttonicon">
-                <i class="fa fa-plus" [ngClass]="{'p-disabled': isIncrementDisabled(valueLimit1)}"></i>
+                <i class="fa fa-plus" [ngClass]="{'p-disabled': valueLimit1 >= this.maxValue}"></i>
             </ng-template>
         </p-inputNumber>
     </div>
@@ -62,10 +62,10 @@
             [max]="maxValue"
             [step]="0.25">
             <ng-template pTemplate="decrementbuttonicon">
-                <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled(valueLimit2)}"></i>
+                <i class="fa fa-minus" [ngClass]="{'p-disabled': valueLimit2 <= this.minValue}"></i>
             </ng-template>
             <ng-template pTemplate="incrementbuttonicon">
-                <i class="fa fa-plus" [ngClass]="{'p-disabled': isIncrementDisabled(valueLimit2)}"></i>
+                <i class="fa fa-plus" [ngClass]="{'p-disabled': valueLimit2 >= this.maxValue}"></i>
             </ng-template>
         </p-inputNumber>
     </div>

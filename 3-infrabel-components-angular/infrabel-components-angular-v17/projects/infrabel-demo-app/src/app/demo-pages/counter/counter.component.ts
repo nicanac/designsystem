@@ -24,29 +24,4 @@ export class CounterComponent {
   valueBiggerStep = 0;
   minValue = 0;
   maxValue = 50;
-  isDisablePlus = false;
-  isDisableMinus = false;
-
-  constructor() {}
-
-  isIncrementDisabled(value: number): boolean {
-    if (value < this.maxValue){
-      this.isDisablePlus = false;
-      this.isDisableMinus = false;
-    } else {
-      this.isDisablePlus = true;
-    }
-    return this.isDisablePlus;
-  }
-
-  isDecrementDisabled(value: number): boolean {
-    if (value > this.minValue){
-      this.isDisableMinus = false;
-      this.isDisablePlus = false;
-    } else {
-      this.isDisableMinus = true ;
-    }
-    
-    return this.isDisableMinus;
-  }
  }
