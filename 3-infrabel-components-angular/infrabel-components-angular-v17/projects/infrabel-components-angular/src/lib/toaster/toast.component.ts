@@ -11,7 +11,6 @@ import { Message, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { Toast, ToastModule } from 'primeng/toast';
 
-import 'hammerjs';
 import { filter, interval, takeWhile, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { ToastSeverity } from './toast.severity';
