@@ -40,11 +40,11 @@ p-inputnumber {
         color: var(--theme-button-primary-text);
 
         &:hover {
-            background-color: var(--theme-button-primary-surface-hover);
+            @include color-btn-primary('hover');
         }
-
+        
         &:active {
-            background-color: var(--theme-button-primary-surface-pressed);
+            @include color-btn-primary('active');
         }
 
         &-up {

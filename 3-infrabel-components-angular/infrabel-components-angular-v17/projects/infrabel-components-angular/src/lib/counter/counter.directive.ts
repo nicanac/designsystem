@@ -35,7 +35,6 @@ export class CounterDirective implements AfterViewInit {
     this.inputNumber.decrementButtonIcon = 'fa fa-minus';
   }
   ngAfterViewInit(): void {
-    debugger;
     this.minusBtn = this.inputNumber.el.nativeElement.querySelector(
       '.p-inputnumber-button-down',
     );
