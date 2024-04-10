@@ -32,18 +32,27 @@
     justify-content: flex-start;
     align-items: flex-start;
     padding: var(--spacing-s) 0;
-    padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
     font-weight: 600;
     color: var(--theme-text-disabled);
     background-color: transparent;
 
+    
+    @include media('max', 'tablet') {
+        span, small {
+            display: none;
+        }
+    }
 
+    &:focus-visible {
+        border: solid red;
+    }
+    
+    @include media('min', 'tablet') {
+        padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
+    }
+    
     &::before {
         content: counter(steps_counter);
-        position: absolute;
-        top: 50%;
-        left: 0;
-        transform: translate(0,-50%);
         display: grid;
         place-items: center;
         width: var(--stepper-index-size);
@@ -54,6 +63,13 @@
         line-height: 1;
         border-radius: 50%;
         background-color: var(--theme-border-divider);
+
+        @include media('min', 'tablet') {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(0,-50%);
+        }
     }
 
     .p-highlight & {
@@ -93,6 +109,11 @@
     text-align: center;
     font-weight: 600;
     margin-top: var(--spacing-s);
+    margin-bottom: var(--spacing-xxl);
+
+    @include media('min', 'tablet') {
+        display: none;
+    }
     
     small {
         @include text-xs;
@@ -101,4 +122,8 @@
 
 .p-stepper-panels {
     padding: 0;
+    
+    @include media('min', 'tablet') {
+        margin-top: var(--spacing-xxl);
+    }
 }
