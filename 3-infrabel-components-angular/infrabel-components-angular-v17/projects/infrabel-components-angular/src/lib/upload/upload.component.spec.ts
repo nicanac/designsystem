@@ -2,16 +2,36 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { UploadComponent } from './upload.component';
 import { FormBuilder, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { HttpClient, HttpEventType, HttpRequest } from '@angular/common/http';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { of } from 'rxjs';
 import { InputTextModule } from 'primeng/inputtext';
-import { FileRemoveEvent, FileSelectEvent, FileUploadModule } from 'primeng/fileupload';
+import { FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AvatarModule } from 'primeng/avatar';
 import { TranslateModule } from '@ngx-translate/core';
 import { TranslateTestingModule } from 'ngx-translate-testing';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
 import { UploadFile } from './upload.interface';
+
+class HttpClientStub {
+  request(req: HttpRequest<any>) {
+    if (req.url === 'URL_SUCCESS') {
+      return of({ type: HttpEventType.Sent });
+    }
+    if (req.url === 'URL_PROGRESS') {
+      return of({ type: HttpEventType.UploadProgress, loaded: 50, total: 100 });
+    }
+    if (req.url === 'URL_RESPONSE_SUCCESS') {
+      return of({ type: HttpEventType.Response, status: 200 });
+    }
+    if (req.url === 'URL_RESPONSE_ERROR') {
+      return of({ type: HttpEventType.Response, url: 'http://example.com', status: 500 });
+    }
+    return of(null);
+  }
+}
 
 describe('UploadComponent', () => {
   let component: UploadComponent;
@@ -34,6 +54,7 @@ describe('UploadComponent', () => {
         ReactiveFormsModule,
         ProgressBarModule,
         AvatarModule,
+        NoopAnimationsModule,
         FileUploadDragDropDirective,
         TranslateModule.forRoot(),
         TranslateTestingModule.withTranslations({
@@ -43,7 +64,9 @@ describe('UploadComponent', () => {
           }
         })
       ],
-      providers: [ HttpClient ]
+      providers: [
+        { provide: HttpClient, useClass: HttpClientStub }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(UploadComponent);
@@ -98,7 +121,7 @@ describe('UploadComponent', () => {
     expect(emitSpy).toHaveBeenCalled();
   });
 
-  it('should update uploaded file name and emit event if name control is valid', () => {
+  it('should update uploaded file name and emit onRename event if name control is valid', () => {
     const validControl = { invalid: false, value: 'NewFileName', markAsTouched: jest.fn() };
     component.getNameControl = jest.fn().mockReturnValue(validControl);
     const uploadedFiles = [{ name: 'OldFileName', inputReadonly: false, fileUploaded: null } as UploadFile];
@@ -139,6 +162,119 @@ describe('UploadComponent', () => {
     fixture.detectChanges();
 
     expect(emitSpy).toHaveBeenCalled();
+  });
+
+  it('should emit onProgress event', () => {
+    component.url = 'URL_PROGRESS';
+
+    const mockEventUploadHandler =
+      { files: [ new File(null, 'primeng.txt') ] } as FileUploadHandlerEvent;
+
+    const mockEventProgress = { originalEvent: null, progress: 50 } as FileProgressEvent;
+
+    const emitSpy = jest.spyOn(component.onProgress, 'emit');
+
+    component.uploadHandler(mockEventUploadHandler);
+
+    component.onProgress.subscribe((event: FileProgressEvent) => {
+      expect(event.progress).toEqual(mockEventProgress.progress);
+    });
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+    });
+  });
+
+  it('should emit onUpload event and update data and add form control', () => {
+    component.url = 'URL_RESPONSE_SUCCESS';
+
+    const mockEvent = { files: [ new File(null, 'primeng.txt') ] } as FileUploadHandlerEvent;
+
+    const emitSpy = jest.spyOn(component.onUpload, 'emit');
+
+    component.uploadHandler(mockEvent);
+
+    component.onUpload.subscribe((event: FileUploadEvent) => {
+      expect(event.files.length).toEqual(1);
+      expect(event.files[0].name).toEqual('primeng.txt');
+    });
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+      expect(component.inProgressFiles.length).toEqual(0);
+      expect(component.uploadedFiles.length).toEqual(1);
+      expect(component.uploadedFiles[0].name).toEqual('primeng.txt');
+      expect(component.getNameControl(0).value).toEqual('primeng.txt');
+    });
+  });
+
+  it('should emit onClear event all files uploaded', () => {
+    component.url = 'URL_RESPONSE_SUCCESS';
+
+    const mockEvent = { files: [
+      new File(null, 'primeng1.txt'),
+      new File(null, 'primeng2.txt')
+    ] } as FileUploadHandlerEvent;
+
+    const emitSpy = jest.spyOn(component.onClear, 'emit');
+
+    component.uploadHandler(mockEvent);
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+    });
+  });
+
+  it('should emit onError event and add error message', () => {
+    component.url = 'URL_RESPONSE_ERROR';
+
+    const mockEvent = { files: [ new File(null, 'primeng.txt') ] } as FileUploadHandlerEvent;
+
+    const emitSpy = jest.spyOn(component.onError, 'emit');
+
+    component.uploadHandler(mockEvent);
+
+    component.onError.subscribe((event: FileUploadErrorEvent) => {
+      expect(event.files.length).toEqual(1);
+      expect(event.files[0].name).toEqual('primeng.txt');
+    });
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+      expect(component.inProgressFiles.length).toEqual(0);
+      expect(component.messages.length).toEqual(1);
+    });
+  });
+
+  it('should emit onClear event if all files in error', () => {
+    component.url = 'URL_RESPONSE_ERROR';
+
+    const mockEvent = { files: [
+      new File(null, 'primeng1.txt'),
+      new File(null, 'primeng2.txt')
+    ] } as FileUploadHandlerEvent;
+
+    const emitSpy = jest.spyOn(component.onClear, 'emit');
+
+    component.uploadHandler(mockEvent);
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+    });
+  });
+
+  it('should emit onSend event', () => {
+    component.url = 'URL_SUCCESS';
+
+    const mockEvent = { files: [ new File(null, 'primeng.txt') ] } as FileUploadHandlerEvent;
+
+    const emitSpy = jest.spyOn(component.onSend, 'emit');
+
+    component.uploadHandler(mockEvent);
+
+    fixture.whenStable().then(() => {
+      expect(emitSpy).toHaveBeenCalled();
+    });
   });
 
   it('should mark name control as touched if rename to invalid file name', () => {
@@ -392,17 +528,15 @@ describe('UploadComponent', () => {
   });
 
   it('should put inputReadonly to true', () => {
-      const uploadedFiles = [
-        { name: 'filename1.pdf', inputReadonly: true, fileUploaded: null } as UploadFile,
-        { name: 'filename2.pdf', inputReadonly: true, fileUploaded: null } as UploadFile
-      ];
+    const uploadedFiles = [
+       { name: 'filename1.pdf', inputReadonly: true, fileUploaded: null } as UploadFile,
+       { name: 'filename2.pdf', inputReadonly: true, fileUploaded: null } as UploadFile
+    ];
 
-      component.uploadedFiles = uploadedFiles;
-      component.editUploadedFile(0);
+    component.uploadedFiles = uploadedFiles;
+    component.editUploadedFile(0);
 
-      expect(component.uploadedFiles[0].inputReadonly).toBeFalsy();
-      expect(component.uploadedFiles[1].inputReadonly).toBeTruthy();
+    expect(component.uploadedFiles[0].inputReadonly).toBeFalsy();
+    expect(component.uploadedFiles[1].inputReadonly).toBeTruthy();
   });
-
-
 });
