@@ -1,0 +1,256 @@
+<header class="header-navigation">
+  <inf-appname-logo title="DS.V3" />
+  <!-- Catalog -->
+  <inf-catalog
+    [btnLabel]="'app.itBackOffice' | translate"
+    [btnSmallLabel]="'app.catalog' | translate"
+    [model]="catalogItems"
+  />
+
+  <!-- Search -->
+  @switch (searchType) {
+    @case ('link') {
+      <inf-search-bar url="https://infrabel.be" />
+    }
+    @case ('custom') {
+      <inf-search-bar
+        #search
+        [dataToFilter]="searchDataToFilter"
+        (onSelect)="selectSearch($event)"
+        (onClickBtn)="customTemplate.overlay.toggle($event)"
+      >
+        <search-template
+          #customTemplate
+          [searchComponent]="search"
+        ></search-template>
+      </inf-search-bar>
+    }
+    @default {
+      <inf-search-bar
+        [dataToFilter]="searchDataToFilter"
+        (onSelect)="selectSearch($event)"
+      />
+    }
+  }
+  <!-- Shopping basket -->
+  @switch (shoppingBasketType) {
+    @case ('custom') {
+      <inf-shopping-basket
+        #sb
+        [(items)]="shoppingBasketItems"
+        checkoutRouterLink="/header-navigation"
+      >
+        <sb-template
+          #customTemplate
+          [items]="shoppingBasketItems"
+          [sb]="sb"
+        />
+      </inf-shopping-basket>
+    }
+    @default {
+      <inf-shopping-basket
+        checkoutUrl="https://infrabel.be"
+        [(items)]="shoppingBasketItems"
+        (itemsChange)="changeSBItems($event)"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (oRemoveItem)="removeItemFromBasket($event)"
+      />
+    }
+  }
+
+  <!-- Notifications -->
+  @switch (notificationsType) {
+    @case ('link') {
+      <inf-push-notifications
+        [notifications]="notifications"
+        url="/header-navigation"
+      />
+    }
+    @case ('custom') {
+      <inf-push-notifications
+        #pn
+        [notifications]="notifications"
+        [showButtons]="showNotifButtons"
+        seeAllUrl="https://infrabel.be"
+        (onClickNotification)="clickNotification($event)"
+        (onClear)="clearNotifications($event)"
+      >
+        <notifications-template
+          #customTemplate
+          [notificationsComponent]="pn"
+          [notifications]="notifications"
+        />
+      </inf-push-notifications>
+    }
+    @default {
+      <inf-push-notifications
+        [notifications]="notifications"
+        [showButtons]="showNotifButtons"
+        seeAllUrl="/header-navigation"
+        (onClickNotification)="clickNotification($event)"
+        (onClear)="clearNotifications($event)"
+      />
+    }
+  }
+
+  <!-- User menu -->
+  <inf-user-menu
+    [user]="user"
+    [model]="userMenuItems"
+  />
+
+  <!-- Help -->
+  @switch (helpType) {
+    @case ('link') {
+      <inf-help
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+        url="https://infrabel.be"
+      ></inf-help>
+    }
+    @case ('custom') {
+      <inf-help
+        [faqItems]="faqItems"
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+        (onClickBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+      >
+        <help-template
+          [faqItems]="faqItems"
+          [(visible)]="isHelpDialogVisible"
+          #customTemplate
+        />
+      </inf-help>
+    }
+    @default {
+      <inf-help
+        [faqItems]="faqItems"
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+      />
+    }
+  }
+
+  <!-- Language switch -->
+  <inf-language-switch context="header" />
+
+  <!-- Theme switch -->
+  <inf-theme-switch />
+</header>
+
+<section class="section">
+  <demo-page-title></demo-page-title>
+  <h3 class="section-title --subtitle">
+    Test the navigation states by using the buttons below
+  </h3>
+  <div class="section-box align-left">
+    <legend><strong>Search type:</strong></legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
+        label="Custom"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="searchType"
+        (ngModelChange)="searchResult = undefined"
+        label="Link"
+      ></p-radioButton>
+    </div>
+    <p><strong>Search result (onclick or onselect):</strong></p>
+    {{ searchResult }}
+  </div>
+  <div class="section-box">
+    <legend><strong>Shopping basket type:</strong></legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="shoppingBasketType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="shoppingBasketType"
+        label="Custom"
+      ></p-radioButton>
+    </div>
+    <p-button (click)="toggleShoppingBasketItems()"
+      >Toggle shopping basket items</p-button
+    >
+  </div>
+  <div class="section-box">
+    <legend>Notifications type:</legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="notificationsType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="notificationsType"
+        label="Custom"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="notificationsType"
+        label="Link"
+      ></p-radioButton>
+    </div>
+    <p-button
+      class="mb-2"
+      (click)="addNotification()"
+      >Add an unread notification</p-button
+    >
+    <p-button
+      class="mb-2"
+      (click)="addNotification(true)"
+      >Add a read notification</p-button
+    >
+    <p-button (click)="showNotifButtons = !showNotifButtons"
+      >Toggle notifications buttons</p-button
+    >
+  </div>
+  <div class="section-box">
+    <p-button
+      class="mb-2"
+      (click)="toggleUserPicture()"
+      >Toggle user picture</p-button
+    >
+    <p-button (click)="toggleUserMenu()">Toggle user menu</p-button>
+  </div>
+
+  <div class="section-box">
+    <legend>Help type:</legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="helpType"
+        label="Default"
+      ></p-radioButton>
+      <p-radioButton
+        value="custom"
+        [(ngModel)]="helpType"
+        label="Custom"
+      ></p-radioButton>
+      <p-radioButton
+        value="link"
+        [(ngModel)]="helpType"
+        label="Link"
+      ></p-radioButton>
+    </div>
+  </div>
+  <div class="section-box">
+    <p-button (click)="reset()">Reset</p-button>
+  </div>
+</section>
+
