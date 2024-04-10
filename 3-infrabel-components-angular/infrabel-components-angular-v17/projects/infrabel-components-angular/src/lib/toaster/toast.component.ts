@@ -1,56 +1,49 @@
-import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
+import { AsyncPipe, JsonPipe } from '@angular/common';
 import {
-  ChangeDetectorRef,
+  ChangeDetectionStrategy,
   Component,
-  ElementRef,
   HostListener,
   ViewChild,
+  WritableSignal,
+  signal,
 } from '@angular/core';
 import { Message, MessageService } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { Toast, ToastModule } from 'primeng/toast';
 
 import 'hammerjs';
+import { filter, interval, takeWhile, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { ToastService, durationMS } from './toast.service';
-import { ToastType } from './toast.types';
-import { tap } from 'rxjs';
+import { ToastSeverity } from './toast.severity';
 
 @Component({
   selector: 'inf-toast',
   standalone: true,
-  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, CommonModule],
-  providers: [MessageService, ToastService],
+  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe],
+  providers: [MessageService],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ToastComponent {
-  @ViewChild(Toast) toastParent!: Toast;
+  @ViewChild(Toast) toast!: Toast;
 
-  public progressCircleRadius = 17;
-  public progressCircleCircumference = Math.PI * 2 * this.progressCircleRadius;
-
-  public readonly durationMS = durationMS;
-  public elementTimes$ = this._toastService.elements$.pipe(
-    tap((elementTimes) => {
-      const elements = this.toastParent.messages;
-      elements.forEach( (el) => {
-        const elapsedTime = elementTimes.get(el.id);
-        if ( elapsedTime && elapsedTime >= durationMS ){
-          this.closeToast(el);
-        }
-      });
-    }),
+  messageLife = 2000;
+  elapsedTimesByMessage: WritableSignal<Map<string, number>> = signal(
+    new Map(),
   );
 
+  readonly progressCircleRadius = 17;
+  readonly progressCircleCircumference =
+    Math.PI * 2 * this.progressCircleRadius;
+
   private defaultTouch = { x: 0, y: 0, time: 0 };
-  private destroy$ = InfUtils.destroy();
   private touchedMessage: Message | undefined = undefined;
-  constructor(
-    private readonly _elementRef: ElementRef,
-    private readonly _toastService: ToastService,
-    private readonly _changeDetector: ChangeDetectorRef,
-  ) {}
+  private isToastPaused = false;
+  private updateElapsedTimeInterval = 50;
+  private destroy$ = InfUtils.destroy();
+
+  constructor(private readonly _messageService: MessageService) {}
 
   @HostListener('touchstart', ['$event'])
   @HostListener('touchend', ['$event'])
@@ -90,41 +83,74 @@ export class ToastComponent {
   }
 
   public showToast(
-    type: ToastType,
-    title: string,
-    text: string,
-    link?: string,
+    severity: ToastSeverity,
+    summary: string,
+    detail: string,
+    data?: string,
   ): void {
-    this._toastService.registerToast(type, title, text, link);
-  }
-  public delayToasts(messageid: number): void {
-    const messages: Message[] | null | undefined = this.toastParent.messages;
-    if (messages !== null && messages !== undefined) {
-      this._toastService.pauseToasts(messages);
-      this._elementRef.nativeElement
-        .querySelectorAll('p-toastitem > div:not([id="' + messageid + '"])')
-        .forEach((el: any) => {
-          el.dispatchEvent(new MouseEvent('mouseenter'));
-        });
+    const id = Math.random().toString(36).substring(2);
+    this.elapsedTimesByMessage().set(id, 0);
+    if (this.elapsedTimesByMessage().size === 1) {
+      this._startIncrement();
     }
+    this._messageService.add({
+      id,
+      severity: severity,
+      summary,
+      detail,
+      data,
+    });
   }
-  public closeToast(message: Message): void {
-    if (message) {
-      this._toastService.clearToast(message);
-      const toastItem = this._elementRef.nativeElement.querySelector(
-        'p-toastitem > div[id="' + message.id + '"]',
+
+  public delayToast(e: MouseEvent, message: Message): void {
+    this.isToastPaused = true;
+    this.toast.containerViewChild.nativeElement
+      .querySelectorAll(`.p-toast-message`)
+      .forEach(
+        (messageEl: HTMLDivElement) =>
+          messageEl.id !== message.id &&
+          messageEl.dispatchEvent(new MouseEvent('mouseenter')),
       );
-      toastItem.dispatchEvent(new MouseEvent('mouseleave'));
-    }
   }
-  public resumeToasts(messageid: number): void {
-    const msg: Message[] | null | undefined = this.toastParent.messages;
-    if (msg !== null && msg !== undefined) {
-      this._toastService.resumeToasts(msg);
-    }
-    this._elementRef.nativeElement
-      .querySelectorAll('p-toastitem > div:not([id="' + messageid + '"])')
-      .forEach((el: any) => el.dispatchEvent(new MouseEvent('mouseleave')));
+
+  public closeToast(message: Message): void {
+    const index = this.toast.messages.findIndex((x) => x.id === message.id);
+    this.toast.onMessageClose({ message, index });
+    this.elapsedTimesByMessage().delete(message.id);
+    this.isToastPaused = false;
+  }
+
+  public resumeToast(e: MouseEvent, message: Message): void {
+    this.isToastPaused = false;
+    this.toast.containerViewChild.nativeElement
+      .querySelectorAll('.p-toast-message')
+      .forEach(
+        (messageEl: HTMLDivElement) =>
+          messageEl.id !== message.id &&
+          messageEl.dispatchEvent(new MouseEvent('mouseleave')),
+      );
+  }
+
+  private _startIncrement() {
+    interval(this.updateElapsedTimeInterval)
+      .pipe(
+        filter(() => !this.isToastPaused),
+        this.destroy$(),
+        tap(() => {
+          const newMap = new Map();
+          this.elapsedTimesByMessage().forEach((elapsedTime, messageId) => {
+            if (elapsedTime <= this.messageLife) {
+              newMap.set(
+                messageId,
+                elapsedTime + this.updateElapsedTimeInterval,
+              );
+            }
+          });
+          this.elapsedTimesByMessage.set(newMap);
+        }),
+        takeWhile(() => this.elapsedTimesByMessage().size > 0),
+      )
+      .subscribe();
   }
 }
 

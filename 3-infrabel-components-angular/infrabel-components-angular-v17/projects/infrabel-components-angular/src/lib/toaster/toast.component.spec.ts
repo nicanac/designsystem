@@ -5,7 +5,7 @@ import {
 
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
-import { ToastType } from './toast.types';
+import { ToastType } from './toast.severity';
 import { ToastComponent } from './toast.component';
 import { Toast } from 'primeng/toast';
 import { By } from '@angular/platform-browser';

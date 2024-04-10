@@ -4,21 +4,16 @@
     <demo-page-title subtitle></demo-page-title>
     
     <div class="section-box">
-        <p-button (click)="showToast(toastTypes.Warning)" label="Show toast warning"></p-button>
+        <p-button (click)="showToast(toastSeverity.WARNING)" label="Show toast warning"></p-button>
         </div>
         <div class="section-box">
-        <p-button (click)="showToast(toastTypes.Info)" label="Show toast info"></p-button>
+        <p-button (click)="showToast(toastSeverity.INFO)" label="Show toast info"></p-button>
     </div>
         <div class="section-box">
-        <p-button (click)="showToast(toastTypes.Error)" label="Show toast Error"></p-button>
+        <p-button (click)="showToast(toastSeverity.ERROR)" label="Show toast Error"></p-button>
     </div>
         <div class="section-box">
-        <p-button (click)="showToast(toastTypes.Success)" label="Show toast Success"></p-button>
+        <p-button (click)="showToast(toastSeverity.SUCCESS)" label="Show toast Success"></p-button>
     </div>
     
-    
-    <h4 class="section-title --subtitle">With Links</h4>
-    <div class="section-box --large">
-
-    </div>
-</section>
+ </section>

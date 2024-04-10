@@ -1,8 +1,8 @@
 import { Component, ViewChild } from '@angular/core';
-import { ToastComponent } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.component';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
-import { ToastType } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.types';
+import { ToastComponent } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.component';
+import { ToastSeverity } from '../../../../../infrabel-components-angular/src/lib/toaster/toast.severity';
 
 @Component({
   selector: 'toasterpage',
@@ -16,10 +16,10 @@ export class ToasterPageComponent {
   @ViewChild(ToastComponent) 
   toaster: ToastComponent;
   
-  public toastTypes = ToastType;
+  public toastSeverity = ToastSeverity;
 
-  public showToast( type: ToastType) {
-      this.toaster.showToast(type,'Toast title','Toast text details', 'http://www.infrabel.be');
+  public showToast( severity: ToastSeverity) {
+      this.toaster.showToast(severity,'Toast title','Toast text details', 'http://www.infrabel.be');
   }
   
 }
