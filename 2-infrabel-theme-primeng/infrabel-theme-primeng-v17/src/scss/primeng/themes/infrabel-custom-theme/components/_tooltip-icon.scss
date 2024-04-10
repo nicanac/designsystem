@@ -1,4 +1,8 @@
 .tooltip-icon {
     @include make-circle-icon;
     padding: 0;
+
+    p-button & {
+        display: flex;
+    }
 }
