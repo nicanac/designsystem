@@ -24,6 +24,7 @@
       ></p-triStateCheckbox>
     </div>
   </div>
+
   <div class="section-box">
     <p-triStateCheckbox
       [(ngModel)]="firstPartiallyCheckboxChecked"
@@ -57,5 +58,43 @@
     </div>
   </div>
 
+  <div class="section-box --large">
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmitFlowers()"
+    >
+      <inf-input-wrapper
+        labelText="Select some flowers"
+        labelFor="flowerSelector"
+        errorText="Uhoh! You should select something"
+        [isDirty]="form.controls['flowers'].dirty"
+        [isValid]="form.controls['selectedFlowers'].valid"
+      >
+        <div formArray="'flowers'">
+          <div
+            *ngFor="let control of getControls(); let i = index"
+            [formGroup]="control"
+          >
+            <p-triStateCheckbox
+              formControlName="checkbox"
+              [label]="control.controls['text'].value"
+              checkboxTrueIcon="far fa-check"
+              checkboxFalseIcon="far fa-sharp fa-hyphen"
+            ></p-triStateCheckbox>
+          </div>
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!form.valid"
+        >
+          Submit
+        </p-button>
+      </div>
+      <span>Submitted flowers: {{ submittedFlowers.join(', ') }}</span>
+    </form>
+  </div>
 </section>
 

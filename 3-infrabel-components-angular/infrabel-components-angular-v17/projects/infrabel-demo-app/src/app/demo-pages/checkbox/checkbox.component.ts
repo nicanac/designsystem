@@ -11,7 +11,6 @@ import {
 } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
-import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -19,7 +18,6 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   selector: 'demo-checkbox',
   standalone: true,
   imports: [
-    TriStateCheckboxModule,
     FormsModule,
     CheckboxModule,
     DemoPageTitleComponent,
