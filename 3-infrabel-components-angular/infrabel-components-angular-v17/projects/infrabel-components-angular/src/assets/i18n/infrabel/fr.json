@@ -12,6 +12,8 @@
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
     "remove": "Retirer",
     "search": "Rechercher..",
+    "seeAll": "Voir tout",
+    "clearAll": "Tout effacer",
     "shoppingBasket": "Panier",
     "shoppingBasket.empty": "Votre panier est vide",
     "showBasket": "Voir le panier",
