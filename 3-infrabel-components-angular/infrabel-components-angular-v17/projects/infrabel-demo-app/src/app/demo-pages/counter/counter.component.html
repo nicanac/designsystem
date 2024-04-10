@@ -59,7 +59,8 @@
             inputId="horizontal"
             spinnerMode="horizontal"
             [min]="minValue"
-            [max]="maxValue">
+            [max]="maxValue"
+            [step]="0.25">
             <ng-template pTemplate="decrementbuttonicon">
                 <i class="fa fa-minus" [ngClass]="{'p-disabled': isDecrementDisabled(valueLimit2)}"></i>
             </ng-template>
