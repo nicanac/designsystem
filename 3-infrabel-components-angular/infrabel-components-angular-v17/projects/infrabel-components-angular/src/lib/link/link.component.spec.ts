@@ -63,7 +63,7 @@ describe('LinkComponent', () => {
     expect(linkElement.getAttribute('ng-reflect-router-link')).toBe(expectedUrl);
   });
 
-  it('should create <a> element with href when url is not http', () => {
+  it('should create <a> element with href when url is http', () => {
     const expectedUrl='http://fake_url';
     component.wrappedLink.url = expectedUrl;
     fixture.detectChanges();
