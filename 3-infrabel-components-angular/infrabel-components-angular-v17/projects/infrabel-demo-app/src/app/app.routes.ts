@@ -19,8 +19,10 @@ import {
   DropdownComponent,
   EmptyPageComponent,
   FooterComponent,
+  HeaderNavigationComponent,
   IconButtonComponent,
   IconsComponent,
+  IllustrativeIconsComponent,
   InputSwitchComponent,
   InputTextComponent,
   LinkButtonComponent,
@@ -34,6 +36,7 @@ import {
   SearchBarComponent,
   SheetDialogComponent,
   StatusComponent,
+  StepperComponent,
   TableComponent,
   TablePaginatorComponent,
   TabsComponent,
@@ -42,12 +45,11 @@ import {
   TileComponent,
   TimePickerPageComponent,
   TooltipComponent,
-  CarouselComponent
+  CarouselComponent,
+  ContentLayoutComponent,
+  FormTestPageComponent,
+  ControlValueAccessorPageComponent
 } from './demo-pages';
-import { IllustrativeIconsComponent } from './demo-pages/illustrative-icons/illustrative-icons.component';
-import { FormTestPageComponent } from './demo-pages/form-test-page/form-test-page.component';
-import { ControlValueAccessorPageComponent } from './demo-pages/control-value-accessor-page/control-value-accessor-page.component';
-
 export enum StatusClass {
   TO_DEVELOP,
   WORK_IN_PROGRESS,
@@ -60,7 +62,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'logo',
@@ -105,7 +107,7 @@ export const actionRoutes: Routes = [
     path: 'theme-switch',
     component: DemoThemeSwitchComponent,
     title: 'Theme switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'action-button',
@@ -170,16 +172,22 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
+    path: 'range-date-picker',
+    component: RangeDatePickerComponent,
+    title: 'Range Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
     path: 'time-picker',
     component: TimePickerPageComponent,
     title: 'Time picker',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'input-switch',
     component: InputSwitchComponent,
     title: 'Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-counter',
@@ -188,15 +196,10 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'search-bar',
-    component: SearchBarComponent,
-    title: 'Search Bar',
-  },
-  {
     path: 'input-search',
-    component: EmptyPageComponent,
+    component: SearchBarComponent,
     title: 'Search',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-slider',
@@ -210,18 +213,12 @@ export const formRoutes: Routes = [
     title: 'Upload',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-  {
-    path: 'range-date-picker',
-    component: RangeDatePickerComponent,
-    title: 'Range Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'list-select',
-    component: ListboxComponent,
-    title: 'List select',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
+  // {
+  //   path: 'list-select',
+  //   component: ListboxComponent,
+  //   title: 'List select',
+  //   data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  // },
 ];
 
 export const navigationRoutes: Routes = [
@@ -251,9 +248,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'header-navigation',
-    component: EmptyPageComponent,
+    component: HeaderNavigationComponent,
     title: 'Header navigation',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'footer-navigation',
@@ -263,9 +260,9 @@ export const navigationRoutes: Routes = [
   },
   {
     path: 'stepper',
-    component: EmptyPageComponent,
+    component: StepperComponent,
     title: 'Stepper',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'tabs',
@@ -291,25 +288,19 @@ export const listTablesRoutes: Routes = [
   {
     path: 'filters',
     component: EmptyPageComponent,
-    title: 'Filters',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
-  {
-    path: 'table-sorting',
-    component: EmptyPageComponent,
-    title: 'Table Sorting',
+    title: 'Table Filters',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
     path: 'bulk-actions',
     component: EmptyPageComponent,
-    title: 'Bulk Actions',
+    title: 'Table Bulk Actions',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
     path: 'drag-drop-table',
     component: EmptyPageComponent,
-    title: 'Drag & Drop Table',
+    title: 'Table Drag & Drop',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
 ];
@@ -319,7 +310,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'tile',
     component: TileComponent,
     title: 'Tile',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'card',
@@ -347,9 +338,9 @@ export const contentBlocksRoutes: Routes = [
   },
   {
     path: 'content-layout',
-    component: EmptyPageComponent,
+    component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -358,7 +349,7 @@ export const overlaysRoutes: Routes = [
     path: 'tooltip',
     component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'notification-dropdown',
@@ -415,7 +406,7 @@ export const indicatorsRoutes: Routes = [
     path: 'tag',
     component: TagPageComponent,
     title: 'Tag',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'skeleton-loading',
@@ -477,3 +468,4 @@ export const routes: Routes = [
   ...exampleRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
+

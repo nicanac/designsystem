@@ -182,22 +182,22 @@ p-dropdown.--input-small .p-dropdown .p-inputtext {
 
 p-dropdown.--dropdown-language-header .p-dropdown {
     .p-inputtext {
+        @include color-btn-transparent;
         border-color: transparent;
-        background: transparent;
         font-weight: 600;
         text-transform: uppercase;
 
         &:hover {
+            @include color-btn-transparent('hover');
             border-color: transparent;
-            background-color: var(--theme-bg-items-hover);
         }
     }
     .p-overlay-content, .p-dropdown-items {
-        padding: 0;
+        padding-right: 0;
         text-transform: uppercase;
     }
 
     &:has(.p-overlay) .p-inputtext {
-        background-color: var(--theme-button-action-active-surface);
+        @include color-btn-transparent('active');
     }
 }

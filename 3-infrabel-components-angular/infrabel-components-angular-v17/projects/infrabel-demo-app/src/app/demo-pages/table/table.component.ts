@@ -10,6 +10,8 @@ import { TagModule } from 'primeng/tag';
 import { MessageService } from 'primeng/api';
 import {AvatarModule} from 'primeng/avatar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { ChipModule } from 'primeng/chip';
+import { TooltipModule } from 'primeng/tooltip';
 
 interface User {
   prod: string;
@@ -35,6 +37,8 @@ interface User {
     DropdownModule,
     AvatarModule,
     CommonModule,
+    ChipModule,
+    TooltipModule
   ],
   providers: [MessageService],
   templateUrl: './table.component.html',
@@ -44,14 +48,14 @@ export class TableComponent {
   loading: boolean;
 
   users = [
-      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'https://cdn2.iconfinder.com/data/icons/devices-148/512/Airpod-1024.png' },
-      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: 'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
-      { prod: 'Brussels', stat: 'Pending', loc: 'Brussels', user: 'User 3', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
-      { prod: 'Johannesbourg', stat: 'Sucess', loc: 'Brussels', user: 'User 4', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
-      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'https://cdn2.iconfinder.com/data/icons/basic-thin-line-color/21/18-512.png' },
-      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'https://a2i2.com/wp-content/uploads/2019/03/blue_books_icon.png' },
-      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'https://jetinternational.com/wp-content/uploads/2016/11/icon.png' },
-      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'https://cdn-icons-png.flaticon.com/512/12248/12248969.png' },
+      { prod: 'Brussels', stat: 'New', loc: 'Brussels', user: 'User 1', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Brussels', stat: 'Error', loc: 'Brussels', user: 'User 2', image: './assets/images/avatar-picture.png' },
+      { prod: 'Brussels', stat: 'Warning', loc: 'Brussels', user: 'User 3', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Johannesbourg', stat: 'Success', loc: 'Brussels', user: 'User 4', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Johannesbourg', stat: 'Pending', loc: 'Brussels', user: 'User 5', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Kinshasa', stat: 'Success', loc: 'Brussels', user: 'User 6', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Kinshasa', stat: 'New', loc: 'Brussels', user: 'User 7', image:'./assets/images/avatar-picture.png' },
+      { prod: 'Montreal', stat: 'Error', loc: 'Brussels', user: 'User 8', image:'./assets/images/avatar-picture.png' },
     ];
   
     cols = [
@@ -60,6 +64,10 @@ export class TableComponent {
       { field: 'loc', header: 'Location' },
       { field: 'time', header: 'Time' },
       { field: 'user', header: 'Participants' },
+      { field: 'stat2', header: 'Status' },
+      { field: 'loc2', header: 'Location' },
+      { field: 'time2', header: 'Time' },
+      { field: 'user2', header: 'Participants' },
       { field: 'act', header: 'Action' },
     ];
 
@@ -71,9 +79,10 @@ export class TableComponent {
 
     getSeverity(status: string): string {
       const classMap: { [key: string]: string } = {
-        Error: 'danger',
+        Error: 'error',
         Success: 'success',
-        Pending: 'warning',
+        Warning: 'warning',
+        Pending: 'pending',
       };
   
       return classMap[status] || 'info';

@@ -20,7 +20,7 @@ $buttonTextColor:  var(--theme-button-primary-text);
 
 /// Border of a button
 /// @group button
-$buttonBorder: var(--theme-button-primary-border);
+$buttonBorder: currentColor;
 
 /// Background of a button in hover state
 /// @group button
@@ -28,23 +28,23 @@ $buttonHoverBg: var(--theme-button-primary-surface-hover);
 
 /// Text color of a button in hover state
 /// @group button
-$buttonTextHoverColor: var(--theme-button-primary-text-hover);
+$buttonTextHoverColor: currentColor;
 
 /// Border color of a button in hover state
 /// @group button
-$buttonHoverBorderColor: var(--theme-button-primary-border-hover);
+$buttonHoverBorderColor: currentColor;
 
 /// Background of a button in pressed state
 /// @group button
-$buttonActiveBg: var(--theme-button-primary-surface-pressed);
+$buttonActiveBg: var(--theme-primary-pressed);
 
 /// Color of a button in pressed state
 /// @group button
-$buttonTextActiveColor: var(--theme-button-primary-text-pressed);
+$buttonTextActiveColor: var(--theme-text-invert);
 
 /// Border color of a button in pressed state
 /// @group button
-$buttonActiveBorderColor: var(--theme-button-primary-border-pressed);;
+$buttonActiveBorderColor: currentColor;
 
 /// Shadow of a raised button
 /// @group button
@@ -81,35 +81,35 @@ $plainButtonActiveBgColor: #dee2e6;
 
 /// Background of a secondary button
 /// @group button
-$secondaryButtonBg: var(--theme-button-secondary-surface);
+$secondaryButtonBg: transparent;
 
 /// Text color of a secondary button
 /// @group button
-$secondaryButtonTextColor: var(--theme-button-secondary-text);
+$secondaryButtonTextColor: var(--theme-text);
 
 /// Border of a secondary button
 /// @group button
-$secondaryButtonBorder: 1px solid var(--theme-button-secondary-border);
+$secondaryButtonBorder: 1px solid currentColor;
 
 /// Background of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBg: var(--theme-button-secondary-surface-hover);
+$secondaryButtonHoverBg: transparent;
 
 /// Text color of a secondary button in hover state
 /// @group button
-$secondaryButtonTextHoverColor: var(--theme-button-secondary-text-hover);
+$secondaryButtonTextHoverColor: var(--theme-text);
 
 /// Border color of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBorderColor: var(--theme-button-secondary-border-hover);
+$secondaryButtonHoverBorderColor: currentColor;
 
 /// Background of a secondary button in pressed state
 /// @group button
-$secondaryButtonActiveBg: var(--theme-button-secondary-surface-hover);
+$secondaryButtonActiveBg: transparent;
 
 /// Text color of a secondary button in pressed state
 /// @group button
-$secondaryButtonTextActiveColor: var(--theme-button-secondary-text-hover);
+$secondaryButtonTextActiveColor: var(--theme-text);
 
 /// Border color of a secondary button in pressed state
 /// @group button

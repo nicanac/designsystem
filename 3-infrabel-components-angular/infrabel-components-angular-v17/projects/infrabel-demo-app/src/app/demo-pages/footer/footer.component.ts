@@ -18,7 +18,7 @@ interface FooterLink {
 
 export class FooterComponent {
   legals: FooterLink[] = [{ label: 'Accessibility', link: 'javascript:void(0);' },{ label: 'Legal Notice', link: "javascript:void(0);" }, { label: 'Privacy', link: "javascript:void(0);" }, { label: 'Cookies', link: "javascript:void(0);" }, { label: 'Help', link: "javascript:void(0);" }];
-  generals: FooterLink[] = [{ label: '© Infrabel 2023' }, { label: 'Service catalog', link: "javascript:void(0);" }, { label: '20230525.1' }]
+  generals: FooterLink[] = [{ label: '© Infrabel 2024' }, { label: 'Service catalog', link: "javascript:void(0);" }, { label: '20230525.1' }]
   constructor() {
   }
 

@@ -89,7 +89,7 @@ export class CarouselComponent {
     const elem = {
       header: 'Title section',
       subheader: 'Secondary text',
-      srcImage: '../../../assets/images/infrabel-worker.jpg',
+      srcImage: 'assets/images/infrabel-worker.jpg',
       date: new Date(),
       text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.',
       tags: this.tags,

@@ -10,7 +10,13 @@
       "args": ["test", "infrabel-components-angular", "--watch"],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "Launch Chrome",
+      "request": "launch",
+      "type": "chrome",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/3-infrabel-components-angular/infrabel-components-angular-v17"
     }
   ]
 }
-
