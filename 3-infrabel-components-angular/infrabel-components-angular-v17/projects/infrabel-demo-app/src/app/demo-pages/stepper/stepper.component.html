@@ -1,25 +1,22 @@
 <section class="section">
-  <h2 class="section-title">Stepper</h2>
+  <h2 class="section-title">Navigation</h2>
   <h3 class="section-title --subtitle">Horizontal stepper</h3>
   <div class="section-box --large">
     <form [formGroup]="form" (ngSubmit)="submitForm()">
       <p-stepper [(activeStep)]="activeIndex">
         <p-stepperPanel>
           <ng-template pTemplate="header" let-onClick="onClick">
-            <button (click)="onClick.emit()">
-              <span [ngStyle]="{'background-color': activeIndex > 0 ? 'lightgreen' : 'white'}">1</span>
-              <div class="p-stepper-title">
+            <button class="p-stepper-header-title p-valid" (click)="onClick.emit()">
                 <span>Step 1</span>
-                <span>Subtitle 1</span>
-              </div>
+                <small>Subtitle 1</small>
             </button>
           </ng-template>
           <ng-template pTemplate="content" let-nextCallback="nextCallback">
-            <div class="p-stepper-responsive-title">
+            <div class="p-stepper-header-title-mobile">
               <span>Step 1</span>
-              <span>Subtitle 1</span>
+              <small>Subtitle 1</small>
             </div>
-            <div formGroupName="step1">
+            <div class="form-group" formGroupName="step1">
               <inf-input-wrapper
                 labelText="step1 input1 (required)"
                 labelFor="step1input1"
@@ -74,20 +71,17 @@
 
         <p-stepperPanel>
           <ng-template pTemplate="header" let-onClick="onClick">
-            <button (click)="onClick.emit()" [disabled]="!this.form.get('step1').valid">
-              <span [ngStyle]="{'background-color': activeIndex > 1 ? 'lightgreen' : 'white'}">2</span>
-              <div class="p-stepper-title">
-                <span>Step 2</span>
-                <span>Subtitle 2</span>
-              </div>
+            <button  class="p-stepper-header-title" (click)="onClick.emit()">
+              <span>Step 2</span>
+                <small>Subtitle 2</small>
             </button>
           </ng-template>
           <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
-            <div class="p-stepper-responsive-title">
+            <div class="p-stepper-header-title-mobile">
               <span>Step 2</span>
-              <span>Subtitle 2</span>
+              <small>Subtitle 2</small>
             </div>
-            <div formGroupName="step2">
+            <div class="form-group" formGroupName="step2">
               <inf-input-wrapper
                 labelText="step2 input1 (required)"
                 labelFor="step2input1"
@@ -126,21 +120,18 @@
 
         <p-stepperPanel>
           <ng-template pTemplate="header" let-onClick="onClick">
-            <button (click)="onClick.emit()" [disabled]="!this.form.get('step2').valid">
-              <span [ngStyle]="{'background-color': activeIndex > 2 ? 'lightgreen' : 'white'}">3</span>
-              <div class="p-stepper-title">
-                <span>Step 3</span>
-                <span>Subtitle 3</span>
-              </div>
+            <button class="p-stepper-header-title" (click)="onClick.emit()">
+              <span>Step 3</span>
+                <small>Subtitle 3</small>
             </button>
           </ng-template>
 
           <ng-template pTemplate="content" let-prevCallback="prevCallback">
-            <div class="p-stepper-responsive-title">
+            <div class="p-stepper-header-title-mobile">
               <span>Step 3</span>
-              <span>Subtitle 3</span>
+              <small>Subtitle 3</small>
             </div>
-            <div formGroupName="step3">
+            <div class="form-group" formGroupName="step3">
               <inf-input-wrapper
                 labelText="step3 input1"
                 labelFor="step3input1">

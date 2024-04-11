@@ -1,0 +1,17 @@
+@mixin make-stepper-index {
+    display: grid;
+    place-items: center;
+    width: var(--stepper-index-size);
+    height: var(--stepper-index-size);
+    @include text-large;
+    color: var(--theme-text);
+    font-weight: 400;
+    line-height: 1;
+    border-radius: 50%;
+    background-color: var(--theme-border-divider);
+}
+
+@mixin make-stepper-index-active {
+    background-color: var(--color-cyan);
+    color: var(--color-blue-dark);
+}
