@@ -513,14 +513,7 @@ describe('UploadComponent', () => {
     expect(fileUploadSpy).toHaveBeenCalled();
   });
 
-  it('should call onFocus method of p-fileUpload', () => {
-    const fileUploadSpy = jest.spyOn(component.fileUpload, 'onBlur');
-    fixture.detectChanges();
-    component.onBlur();
-    expect(fileUploadSpy).toHaveBeenCalled();
-  });
-
-  it('should call onFocus method of p-fileUpload', () => {
+  it('should call onBlur method of p-fileUpload', () => {
     const fileUploadSpy = jest.spyOn(component.fileUpload, 'onBlur');
     fixture.detectChanges();
     component.onBlur();
