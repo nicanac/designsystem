@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CommonModule } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -52,7 +52,8 @@ describe('InputWrapperComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        CommonModule,
+        NgClass,
+        NgTemplateOutlet,
         InputWrapperComponent,
         TestComponent,
         TranslateModule.forRoot(),
@@ -239,3 +240,4 @@ describe('InputWrapperComponent', () => {
 
   it('should...', async () => {});
 });
+
