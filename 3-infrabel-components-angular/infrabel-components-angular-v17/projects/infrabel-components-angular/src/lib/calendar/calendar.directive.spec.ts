@@ -71,7 +71,7 @@ describe('CalendarDirective', () => {
     jest.useRealTimers();
     expect(
       fixture.componentInstance.calendar.el.nativeElement.querySelector(
-        '.time-picker-unit',
+        '.p-timepicker-unit',
       ),
     ).toBeTruthy();
   });

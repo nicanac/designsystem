@@ -1,0 +1,80 @@
+@if ((routerLink && routerLink !== '') || (url && url !== '')) {
+  <inf-link
+    ariaLabel="infrabel.showNotifications"
+    icon="far fa-bell"
+    [url]="url"
+    infBadge
+    [value]="unreadNumber"
+  ></inf-link>
+} @else {
+  <p-overlayPanel
+    #overlay
+    [infPosition]="overlay"
+    [infPositionFrom]="btn"
+    [ariaLabel]="ariaLabel"
+    [ariaLabelledBy]="ariaLabelledBy"
+    [ariaCloseLabel]="ariaCloseLabel"
+    [dismissable]="true"
+    [appendTo]="appendTo"
+    [autoZIndex]="autoZIndex"
+    [baseZIndex]="baseZIndex"
+  >
+    <h3>{{ 'infrabel.notifications' | translate }}</h3>
+    @if (!notifications || !notifications.length) {
+      {{ 'infrabel.noNotifications' | translate }}
+    } @else {
+      @if (customTemplate) {
+        <ng-content></ng-content>
+      } @else {
+        <ul>
+          @for (item of notifications; track item.id) {
+            <li
+              [ngClass]="{ 'is-read': item.isRead }"
+              class="py-4"
+            >
+              @if (item.url) {
+                <inf-link [url]="item.url">
+                  <div #customTemplate>
+                    <h4>{{ item.title }}</h4>
+                    <div [innerHTML]="item.description | translate"></div>
+                  </div>
+                </inf-link>
+              } @else {
+                <p-button
+                  [style]="{
+                    'flex-direction': 'column',
+                    'font-weight': 'inherit',
+                    'background-color': 'transparent',
+                    'color': 'black'
+                  }"
+                  (click)="clickNotification(item)"
+                >
+                  <h4>{{ item.title }}</h4>
+                  <div [innerHTML]="item.description | translate"></div>
+                </p-button>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @if (showButtons) {
+        <inf-link
+          [url]="seeAllUrl"
+          linkLabel="infrabel.seeAll"
+        ></inf-link>
+        <p-button (click)="clear($event)">{{
+          'infrabel.clearAll' | translate
+        }}</p-button>
+      }
+    }
+  </p-overlayPanel>
+
+  <p-button
+    #btn
+    (click)="overlay.toggle($event)"
+    icon="far fa-bell"
+    [attr.aria-label]="'infrabel.showNotifications' | translate"
+    infBadge
+    [value]="unreadNumber"
+  />
+}

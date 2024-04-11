@@ -1,8 +1,10 @@
+
 import { Component } from '@angular/core';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { TooltipDirective } from '../../../../../infrabel-components-angular/src/public-api';
+
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
   selector: 'tooltip',
@@ -11,7 +13,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     AutoCompleteModule,
     ButtonModule,
     DemoPageTitleComponent,
-    TooltipDirective,
+    TooltipModule,
   ],
   templateUrl: './tooltip.component.html',
   styleUrl: './tooltip.component.scss',

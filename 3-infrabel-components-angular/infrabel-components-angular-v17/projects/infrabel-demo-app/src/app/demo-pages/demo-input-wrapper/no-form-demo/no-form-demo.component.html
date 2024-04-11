@@ -1,0 +1,160 @@
+<h4>No form</h4>
+
+<!-- LABEL -->
+<strong>Input with label</strong>
+<inf-input-wrapper
+  labelText="Label"
+  labelFor="label-input"
+  [optional]="true"
+>
+  <input
+    id="label-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-input-wrapper>
+<p-divider />
+
+<!-- DESCRIPTIONTEXT LEFT -->
+<strong>Input with descriptionText aligned to the left</strong>
+<inf-input-wrapper
+  labelText="Label"
+  descriptionText="This is a description of the input"
+  labelFor="label-description-input"
+  [optional]="true"
+>
+  <input
+    id="label-description-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-input-wrapper>
+<p-divider />
+
+<!-- DESCRIPTIONTEXT RIGHT -->
+<strong>Input with descriptionText aligned to the right</strong>
+<inf-input-wrapper
+  labelText="Label"
+  descriptionText="0/10"
+  [descriptionRight]="true"
+  labelFor="label-descriptionright-input"
+  [optional]="true"
+>
+  <input
+    id="label-descriptionright-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-input-wrapper>
+<p-divider />
+
+<!-- DESCRIPTIONCONTENT LEFT -->
+<strong>Input with descriptionContent aligned to the left</strong>
+<inf-input-wrapper
+  labelText="Label"
+  labelFor="label-descriptioncontent-input"
+  [optional]="true"
+>
+  <input
+    id="label-descriptioncontent-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+  <ng-template #descriptionContent>
+    <p>
+      <strong>This</strong> is a
+      <span style="color: blueviolet">field</span> description
+    </p>
+  </ng-template>
+</inf-input-wrapper>
+<p-divider />
+
+<!-- DESCRIPTIONCONTENT RIGHT -->
+<strong>Input with descriptionContent aligned to the Right</strong>
+<inf-input-wrapper
+  labelText="Label"
+  labelFor="label-descriptioncontent-input"
+  [descriptionRight]="true"
+  [optional]="true"
+>
+  <input
+    id="label-descriptioncontent-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+  <ng-template #descriptionContent>
+    <p><strong style="color: red">101</strong>/100</p>
+  </ng-template>
+</inf-input-wrapper>
+<p-divider />
+
+<!-- TOOLTIPTEXT -->
+<strong>Input with tooltip text</strong>
+<inf-input-wrapper
+  labelText="Label"
+  tooltipText="This is a tooltip of the input"
+  labelFor="label-tooltip-input"
+  [optional]="true"
+>
+  <input
+    id="label-tooltip-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+  />
+</inf-input-wrapper>
+<p-divider />
+
+<!-- ERRORTEXT -->
+<strong>Required input with errortext</strong>
+<inf-input-wrapper
+  labelText="Label"
+  labelFor="required-label-input"
+  errorText="Text must contains 2 letters minimum."
+  successText="The field has a valid value."
+  [isValid]="isValid"
+  [isDirty]="isInputDirty"
+>
+  <input
+    id="required-label-input"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+    (input)="onInputChanged($event)"
+  />
+</inf-input-wrapper>
+<p-divider />
+
+<!-- ERRORCONTENT -->
+<strong>Required input with errorcontent</strong>
+<inf-input-wrapper
+  labelText="Label"
+  labelFor="required-label-input-errorcontent"
+  [isValid]="isValidContent"
+  [isDirty]="isInputContentDirty"
+>
+  <input
+    id="required-label-input-errorcontent"
+    type="text"
+    pInputText
+    placeholder="Placeholder"
+    (input)="onInputTemplateContentChanged($event)"
+  />
+  <ng-template #errorContent>
+    <p>
+      <strong>Text </strong> must contain
+      <span style="color: red"> 2 letters</span> minimum.
+    </p>
+  </ng-template>
+  <ng-template #successContent>
+    <p>
+      <strong>The field </strong> has a
+      <span style="color: green"> valid</span> value.
+    </p>
+  </ng-template>
+</inf-input-wrapper>

@@ -1,19 +1,26 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutoCompleteModule } from 'primeng/autocomplete';
+import {
+  AutoCompleteModule,
+  AutoCompleteSelectEvent,
+} from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { AutocompleteDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  AutocompleteDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-search-bar-big',
   standalone: true,
   imports: [
-    DemoPageTitleComponent,
     AutocompleteDirective,
     AutoCompleteModule,
-    FormsModule,
     ButtonModule,
+    DemoPageTitleComponent,
+    FormsModule,
+    PositionDirective,
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',
@@ -218,25 +225,18 @@ export class SearchBarComponent {
     'Zambia',
     'Zimbabwe',
   ];
-  textOutput1 = '';
-  textOutput2 = '';
-  textOutput3 = '';
-  textOutput4 = '';
   selectedItem1: string;
   selectedItem2: string;
   selectedItem3: string;
   selectedItem4: string;
   suggestions: string[];
 
-  select(item: any) {
-    if (item === this.selectedItem1) this.textOutput1 = item;
-    if (item === this.selectedItem2) this.textOutput2 = item;
-    if (item === this.selectedItem3) this.textOutput3 = item;
-    if (item === this.selectedItem4) this.textOutput4 = item;
+  select(e: AutoCompleteSelectEvent) {
+    console.log(`Selected item: ${e.value}`);
   }
 
-  click(event: any) {
-    window.location.href = 'https://www.infrabel.be/nl';
+  click(value: string) {
+    console.log(`Click: ${value}`);
   }
 }
 

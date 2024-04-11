@@ -12,6 +12,7 @@ import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { DOCUMENT } from '@angular/common';
+import { Menu } from 'primeng/menu';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -52,17 +53,18 @@ export class PositionDirective {
     }
 
     if (this.host instanceof TieredMenu) {
-      setTimeout(() => {
-        this.checkTrigger();
-        this.handleTieredMenu();
-      });
+      this.handleTieredMenu();
       return;
     }
 
     if (this.host instanceof OverlayPanel) {
+      this.handleOverlayPanel();
+      return;
+    }
+    if (this.host instanceof Menu) {
       setTimeout(() => {
         this.checkTrigger();
-        this.handleOverlayPanel();
+        this.handleMenu();
       });
       return;
     }
@@ -83,37 +85,55 @@ export class PositionDirective {
 
   private handleDefaultOverlay() {
     this.subscribeToShowEvent(() => {
-      this.overlay =
-        this.el.querySelector('.p-overlay') ||
-        this.document.body.querySelector('.p-overlay');
-      this.getPositionAndAddClass();
+      setTimeout(() => {
+        this.overlay =
+          this.el.querySelector('.p-overlay') ||
+          this.document.body.querySelector('.p-overlay');
+        this.getPositionAndAddClass();
+      });
     });
   }
 
-  private handleOverlayPanel() {
+  private handleMenu() {
     this.subscribeToShowEvent(() => {
       this.overlay =
-        this.el.querySelector('.p-overlaypanel') ||
-        this.document.body.querySelector('.p-overlaypanel');
+        this.el.querySelector('.p-menu-overlay') ||
+        this.document.body.querySelector('.p-menu-overlay');
       this.getPositionRelativeToTrigger();
+    });
+  }
+  private handleOverlayPanel() {
+    this.subscribeToShowEvent(() => {
+      setTimeout(() => {
+        this.checkTrigger();
+        this.overlay =
+          this.el.querySelector('.p-overlaypanel') ||
+          this.document.body.querySelector('.p-overlaypanel');
+        this.getPositionRelativeToTrigger();
+      });
     });
   }
 
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
-      this.overlay =
-        this.el.querySelector('.p-tieredmenu-overlay') ||
-        this.document.body.querySelector('.p-tieredmenu-overlay');
-      this.getPositionRelativeToTrigger();
+      setTimeout(() => {
+        this.overlay =
+          this.el.querySelector('.p-tieredmenu-overlay') ||
+          this.document.body.querySelector('.p-tieredmenu-overlay');
+        this.getPositionRelativeToTrigger();
+      });
     });
   }
 
   private handleCalendar() {
     this.subscribeToShowEvent(() => {
-      this.overlay =
-        this.el.querySelector('.p-datepicker') ||
-        this.document.body.querySelector('.p-datepicker');
-      this.getPositionAndAddClass();
+      setTimeout(() => {
+        this.checkTrigger();
+        this.overlay =
+          this.el.querySelector('.p-datepicker') ||
+          this.document.body.querySelector('.p-datepicker');
+        this.getPositionAndAddClass();
+      });
     });
   }
 
@@ -122,10 +142,8 @@ export class PositionDirective {
   }
 
   private getPositionAndAddClass() {
-    setTimeout(() => {
-      if (this.triggerEl) this.getPositionRelativeToTrigger();
-      else this.getPositionDefault();
-    });
+    if (this.triggerEl) this.getPositionRelativeToTrigger();
+    else this.getPositionDefault();
   }
 
   private getPositionRelativeToTrigger() {

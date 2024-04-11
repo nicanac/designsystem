@@ -4,17 +4,7 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
     (
-        // Button Primary
-        // ...................
         "button-primary-surface": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-primary-text": (
-            'light': var(--color-white),
-            'dark': var(--color-blue-dark)
-        ),
-        "button-primary-border": (
             'light': var(--theme-primary),
             'dark': var(--theme-primary),
         ),
@@ -22,172 +12,41 @@ $theme-colors: map-extend(
             'light': var(--theme-primary-hover),
             'dark': var(--theme-primary-hover), 
         ),
-        "button-primary-text-hover": (
+        "button-primary-text": (
             'light': var(--color-white),
             'dark': var(--color-blue-dark)
-        ),
-        "button-primary-border-hover": (
-            'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover),
-        ),
-        "button-primary-surface-focus": (
-            'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover),
-        ),
-        "button-primary-text-focus": (
-            'light': var(--color-white),
-            'dark': var(--color-blue-dark)
-        ),
-        "button-primary-border-focus": (
-            'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover),
-        ),
-        "button-primary-outline-focus": (
-            'light': var(--theme-focus-outline),
-            'dark': var(--theme-focus-outline),
-        ),
-        "button-primary-surface-pressed": (
-            'light': var(--theme-primary-pressed),
-            'dark': var(--theme-primary-pressed),
-        ),
-        "button-primary-text-pressed": (
-            'light': var(--color-white),
-            'dark': var(--color-blue-dark)
-        ),
-        "button-primary-border-pressed": (
-            'light': var(--theme-primary-pressed),
-            'dark': var(--theme-primary-pressed),
-        ),
-
-        // Button Secondary
-        // ...................
-        "button-secondary-surface": (
-            'light': transparent,
-            'dark': transparent
-        ),
-        "button-secondary-text": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-        "button-secondary-border": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-
-        "button-secondary-surface-hover": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-700)
-        ),
-        "button-secondary-text-hover": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-        "button-secondary-border-hover": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-
-        "button-secondary-surface-focus": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-700)
-        ),
-        "button-secondary-text-focus": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-        "button-secondary-border-focus": (
-            'light': transparent,
-            'dark': transparent,
-        ),
-        "button-secondary-surface-pressed": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-900),
-        ),
-        "button-secondary-text-pressed": (
-            'light': var(--theme-text),
-            'dark': var(--theme-text),
-        ),
-        "button-secondary-border-pressed": (
-            'light': var(--color-grey-300), 
-            'dark': var(--color-grey-600),
-        ),
-        "button-secondary-surface-disabled": (
-            'light': transparent, 
-            'dark': var(--color-disabled),
         ),
         "button-secondary-border-disabled": (
             'light': var(--color-grey-200), 
             'dark': var(--color-grey-500),
         ),
 
-        // Button Text
+        // Button Transparency
         // ...................
-        "button-text-surface": (
-            'light': transparent,
-            'dark': transparent
+        "button-transparent-rgb": (
+            "light": '2, 86, 151',
+            "dark": '255, 255, 255'
         ),
-        "button-text-text": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
+        "button-transparent-surface-hover": (
+            'light': rgba(var(--theme-button-transparent-rgb), .08),
+            'dark': rgba(var(--theme-button-transparent-rgb), .08),
         ),
-        "button-text-border": (
-            'light': transparent,
-            'dark': transparent
+        "button-transparent-surface-pressed": (
+            'light': rgba(var(--theme-button-transparent-rgb), .16),
+            'dark': rgba(var(--theme-button-transparent-rgb), .14),
         ),
-        "button-text-surface-hover": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-700)
+        "button-transparent-surface-disabled": (
+            'light': rgba(var(--theme-button-transparent-rgb), 0),
+            'dark': var(--color-disabled),
         ),
-        "button-text-text-hover": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-text-border-hover": (
-            'light': transparent,
-            'dark': transparent
-        ),
-        "button-text-surface-focus": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-700)
-        ),
-        "button-text-text-focus": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-text-border-focus": (
-            'light': transparent,
-            'dark': transparent
-        ),
-        "button-text-outline-focus": (
-            'light': var(--theme-primary),
-            'dark': var(--color-grey-100)
-        ),
-        "button-text-surface-pressed": (
-            'light': var(--color-bluish-300),
-            'dark': var(--color-disabled)
-        ),
-        "button-text-text-pressed": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-text-border-pressed": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
+
+
+        // Button Misc
+        // ...................
+       
         "button-floating-surface-disabled": (
             'light': var(--color-grey-100),
             'dark': var(--color-grey-700),
-        ),
-
-        // Button Action
-        // ...................
-        "button-action-surface": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-700),
-        ),
-        "button-action-active-surface": (
-            'light': var(--color-bluish-200),
-            'dark': var(--color-grey-800),
         ),
   
     ),

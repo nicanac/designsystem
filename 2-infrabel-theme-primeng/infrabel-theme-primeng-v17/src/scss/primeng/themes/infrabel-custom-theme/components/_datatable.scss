@@ -1,0 +1,171 @@
+.p-datatable-wrapper {
+    @include make-custom-scrollbar('x');
+    padding-bottom: var(--spacing-s);
+}
+
+.p-datatable-table {
+    min-width: auto !important;
+}
+
+.p-datatable {
+    @include text-small;
+
+    tr {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    th {
+        vertical-align: bottom;
+        white-space: nowrap;
+
+        p-tableheadercheckbox,
+        p-tablecheckbox {
+            display: block;
+        }
+
+        &:first-child {
+            padding-left: var(--spacing-l);
+        }
+
+        &:last-child {
+            padding-right: var(--spacing-l);
+        }
+
+        &.p-highlight {
+            background-color: transparent;
+            color: var(--theme-text);
+        }
+
+        p-sorticon {
+            margin-left: calc(#{var(--spacing-s)} - .2rem);
+        }
+
+        &.p-sortable-column {
+            &:hover {
+                background-color: transparent;
+            }
+            &:focus-visible {
+                box-shadow: none;
+                @include button-focus;
+                outline-offset: -1px;
+            }
+        }
+    }
+
+    tbody {
+        tr {
+            position: relative;
+            z-index: 0;
+            
+            &:hover {
+                td::after {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+
+            // &:has(p-tablecheckbox input:focus-visible) {
+            //     p-tablecheckbox {
+            //         outline: none;
+            //     }
+            // }
+
+            &:has(p-tablecheckbox input:checked) {
+                td::after {
+                    border-color: var(--theme-text); 
+                }
+            }
+
+        } 
+            
+        td {
+            position: relative;
+            z-index: 0;
+            height: calc(#{var(--spacing-xs)} + 6rem);
+
+            &:first-child {
+                padding-left: var(--spacing-l);
+            }
+
+            &:last-child {
+                padding-right: var(--spacing-l);
+            }
+
+            &::after { // Table Row box style
+                content:'';
+                position: absolute;
+                top: calc(#{var(--spacing-xs)} / 2);
+                left: 0;
+                right: 0;
+                bottom: calc(#{var(--spacing-xs)} / 2);
+                z-index: -1;
+                background-color: var(--theme-bg-page-lvl-100);
+                border-style: solid;
+                border-color: var(--theme-border-divider);
+                border-width: 0px;
+                border-top-width: 1px;
+                border-bottom-width: 1px;
+                border-radius: 0;
+            }
+            
+            &:first-child::after {
+                border-left-width: 1px;
+                border-top-left-radius: var(--radius-s);
+                border-bottom-left-radius: var(--radius-s);
+            }
+            
+            &:last-child::after {
+                border-right-width: 1px;
+                border-top-right-radius: var(--radius-s);
+                border-bottom-right-radius: var(--radius-s);
+            }
+
+        }  
+    }
+
+    // Highilight sorted column'cells.
+    @for $i from 1 through 20 {
+        &:has(th.p-sortable-column.p-highlight:nth-child(#{$i})) {
+            tbody tr td:nth-child(#{$i}) {
+                &::after {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+        }
+    }
+
+
+    
+    //  Column sizing 
+    td, th {
+        &.cell--shrink {
+            width: 1%;
+        }
+    
+        &.cell--sticky {
+            z-index: 1;
+            position: sticky;
+
+            &:is(th) {
+                background-color: var(--theme-bg-page);
+            }
+            
+            &::before {
+                background-color: var(--theme-bg-page-lvl-100);
+            }
+            
+            &:first-child {
+                left: 0;
+            }
+    
+            &:first-child:has(p-tableheadercheckbox) +  .cell--sticky,
+            &:first-child:has(p-tablecheckbox) +  .cell--sticky {
+                left: 4.2rem;
+            }
+    
+            &:last-child {
+                right: 0;
+            }
+        }
+    }
+}

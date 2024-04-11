@@ -1,0 +1,44 @@
+@if (url && url !== '') {
+  <inf-link
+    [linkLabel]="btnLabel"
+    [icon]="icon"
+    [url]="url"
+  ></inf-link>
+} @else {
+  @if (customTemplate) {
+    <ng-content></ng-content>
+  } @else {
+    <p-overlayPanel
+      #overlay
+      [infPosition]="overlay"
+      [infPositionFrom]="btn"
+      [ariaLabel]="ariaLabel"
+      [ariaLabelledBy]="ariaLabelledBy"
+      [ariaCloseLabel]="ariaCloseLabel"
+      [dismissable]="true"
+      [appendTo]="appendTo"
+      [autoZIndex]="autoZIndex"
+      [baseZIndex]="baseZIndex"
+    >
+      <h3>{{ 'infrabel.faq' | translate }}</h3>
+      @if (faqItems && faqItems.length) {
+        <p-accordion>
+          @for (item of faqItems; track item) {
+            <p-accordionTab [header]="item.title | translate">
+              <div [innerHTML]="item.description | translate"></div>
+            </p-accordionTab>
+          }
+        </p-accordion>
+      } @else {
+        {{ 'infrabel.noFaq' | translate }}
+      }
+    </p-overlayPanel>
+  }
+  <p-button
+    #btn
+    (click)="toggle($event)"
+    [icon]="icon"
+    iconPos="right"
+    [label]="btnLabel | translate"
+  ></p-button>
+}
