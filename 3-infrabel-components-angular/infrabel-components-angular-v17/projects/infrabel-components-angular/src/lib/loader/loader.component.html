@@ -1,0 +1,33 @@
+@if(type==='horizontal'){
+  <div class="inf-loader">
+    <div class="inf-loader-container">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+} @else if (type==='vertical'){
+  <div class="inf-loader inf-loader--vertical">
+    <div class="inf-loader-container">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+} @else if (type==='spinner'){
+  <p-progressSpinner aria-label="Loading"></p-progressSpinner>
+    <label>{{ loadingText }}</label>
+} @else if (type==='spinner_small'){
+    <p-progressSpinner styleClass="w-4rem h-4rem" aria-label="Loading"></p-progressSpinner>
+    <label>{{ loadingText }}</label>
+}

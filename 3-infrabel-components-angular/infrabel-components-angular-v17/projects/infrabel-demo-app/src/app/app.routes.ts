@@ -48,7 +48,7 @@ import {
   CarouselComponent,
   ContentLayoutComponent
 } from './demo-pages';
-import {LoaderComponent} from "./demo-pages/loader/loader.component";
+import {LoaderSpinnerComponent} from "./demo-pages/loader-spinner/loader-spinner.component";
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -422,7 +422,7 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'loader',
-    component: LoaderComponent,
+    component: LoaderSpinnerComponent,
     title: 'Loader',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
