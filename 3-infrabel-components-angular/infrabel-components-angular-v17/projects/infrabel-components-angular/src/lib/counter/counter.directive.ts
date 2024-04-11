@@ -17,7 +17,7 @@ import { NgModel } from '@angular/forms';
   standalone: true,
 })
 export class CounterDirective implements AfterViewInit {
-  // for 2 way binding
+  // for 2 way binding, avoid error
   @Output() ngModelChange: EventEmitter<any> =
     new EventEmitter();
   private destroy$ = InfUtils.destroy();
