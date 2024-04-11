@@ -68,10 +68,6 @@ export class UploadComponent implements OnInit {
     private formBuilder: FormBuilder) {
   }
 
-  get hasErrors(): boolean {
-    return this.fileUpload?.msgs && this.fileUpload.msgs.length > 0;
-  }
-
   get messages(): Message[] {
     return this.fileUpload?.msgs ?? [];
   }

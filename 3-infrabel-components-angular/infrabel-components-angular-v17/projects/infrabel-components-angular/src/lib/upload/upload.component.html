@@ -69,7 +69,7 @@
     </p-button>
   </div>
   <div class="upload-files-summary">
-    @if(inProgressFiles?.length > 0 || hasErrors) {
+    @if((inProgressFiles?.length > 0) || (fileUpload?.msgs?.length > 0)) {
       <h3 class="section-title">
         {{ 'infrabel.upload.uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'infrabel.upload.files' | translate }}
       </h3>
@@ -109,7 +109,7 @@
         </ul>
       }
     }
-    @if(hasErrors) {
+    @if(fileUpload?.msgs?.length > 0) {
       <ul class="uploaded-failed-files listbox">
         @for(message of messages; track message; let i2 = $index) {
           <li class="uploaded-failed-row listbox-item">
