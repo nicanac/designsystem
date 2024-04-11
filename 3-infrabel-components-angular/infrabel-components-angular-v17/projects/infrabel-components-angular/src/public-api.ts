@@ -32,3 +32,4 @@ export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/user-menu/user-menu.component';
 export * from './lib/loader/loader.component';
+export * from './lib/counter/counter.directive';
