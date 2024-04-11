@@ -441,7 +441,7 @@ describe('UploadComponent', () => {
     expect(component.getNameError(0)).toEqual('infrabel.upload.invalidFileNameRequired');
   });
 
-  it('should emit onRemove (and update form array and uploadedFiles) on delete a file uploaded', () => {
+  it('should emit onRemove (and update form array and uploadedFiles) on delete file uploaded', () => {
     const uploadedFiles = [
       { name: 'filename1.pdf', inputReadonly: false, fileUploaded: null } as UploadFile,
       { name: 'filename2.pdf', inputReadonly: false, fileUploaded: null } as UploadFile
