@@ -1,4 +1,3 @@
-import { StyleClassModule } from 'primeng/styleclass';
 import {
   AfterViewInit,
   Directive,
@@ -7,8 +6,8 @@ import {
   booleanAttribute,
 } from '@angular/core';
 import { InputNumber } from 'primeng/inputnumber';
-import { InfUtils } from '../inf-utils';
 import { tap } from 'rxjs';
+import { InfUtils } from '../inf-utils';
 
 @Directive({
   selector: '[infCounter]',
@@ -29,13 +28,12 @@ export class CounterDirective implements AfterViewInit {
   ) {
     this.inputNumber.showButtons = true;
     this.inputNumber.buttonLayout = 'horizontal';
-    // this.el.spinnerMode = 'horizontal';
 
     this.inputNumber.incrementButtonIcon = 'fa fa-plus';
     this.inputNumber.decrementButtonIcon = 'fa fa-minus';
   }
+  
   ngAfterViewInit(): void {
-    debugger;
     this.minusBtn = this.inputNumber.el.nativeElement.querySelector(
       '.p-inputnumber-button-down',
     );
