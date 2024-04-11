@@ -18,10 +18,6 @@ export class CounterDirective implements AfterViewInit {
   private minusBtn: HTMLButtonElement;
   private plusBtn: HTMLButtonElement;
 
-  @Input({ transform: booleanAttribute }) set small(val: boolean) {
-    if (val) this.inputNumber.styleClass = 'p-inputnumber--small';
-  }
-
   constructor(
     private inputNumber: InputNumber,
     private renderer: Renderer2,
@@ -31,6 +27,10 @@ export class CounterDirective implements AfterViewInit {
 
     this.inputNumber.incrementButtonIcon = 'fa fa-plus';
     this.inputNumber.decrementButtonIcon = 'fa fa-minus';
+  }
+
+  @Input({ transform: booleanAttribute }) set small(val: boolean) {
+    if (val) this.inputNumber.styleClass = 'p-inputnumber--small';
   }
   
   ngAfterViewInit(): void {
