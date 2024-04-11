@@ -44,12 +44,16 @@ describe('FileUploadDragDropDirective', () => {
     expect(component).toBeTruthy();
   });
 
-  const fqs = (selector: string) => fixture.nativeElement.querySelector(selector);
+  const fqs = <T>(selector: string): T | null => {
+    const foundElement = fixture.nativeElement.querySelector(selector);
+    if (foundElement) return foundElement as T;
+    return foundElement;
+  };
 
   it('should show default and hide dragged containers by default', () => {
     expect(targetElement).toBeTruthy();
-    const defaultElement = fqs('.default-container') as HTMLElement;
-    const draggedElement = fqs('.dragged-container') as HTMLElement;
+    const defaultElement = fqs<HTMLElement>('.default-container');
+    const draggedElement = fqs<HTMLElement>('.dragged-container');
     expect(defaultElement.classList).not.toContain('nodisplay');
     expect(draggedElement.classList).toContain('nodisplay');
   });
