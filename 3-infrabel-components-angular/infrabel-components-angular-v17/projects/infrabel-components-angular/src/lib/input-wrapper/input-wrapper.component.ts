@@ -26,6 +26,10 @@ import { TooltipModule } from 'primeng/tooltip';
   ],
   templateUrl: './input-wrapper.component.html',
   styleUrl: './input-wrapper.component.scss',
+  host: {
+    '[class.input-wrapper]': 'true',
+    '[class.input-wrapper--error]': 'isDirty && !isValid'
+  },
   changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
 export class InputWrapperComponent implements AfterContentInit {
