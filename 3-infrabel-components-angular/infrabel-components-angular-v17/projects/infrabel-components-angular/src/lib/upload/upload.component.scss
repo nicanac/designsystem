@@ -1,17 +1,20 @@
-::ng-deep .p-fileupload-buttonbar {
-  display: none;
-}
+::ng-deep {
 
-::ng-deep .p-fileupload-content > p-progressbar {
-  display: none;
-}
+  .p-fileupload-buttonbar {
+    display: none;
+  }
 
-::ng-deep .p-fileupload-content > p-messages {
-  display: none;
-}
+  .p-fileupload-content > p-progressbar {
+    display: none;
+  }
 
-::ng-deep .p-fileupload-content .p-fileupload-files {
-  display: none;
+  .p-fileupload-content > p-messages {
+    display: none;
+  }
+
+  .p-fileupload-content .p-fileupload-files {
+    display: none;
+  }
 }
 
 .nodisplay {
