@@ -77,7 +77,6 @@
         errorText="Uhoh! You should select something"
         [isDirty]="form.controls['flowers'].dirty"
         [isValid]="form.controls['selectedFlowers'].valid"
-        [ngClass]="form.controls['selectedFlowers'].valid ? 'abc_valid' : 'abc_invalid'"
       >
         <div class="p-checkbox-list" formArray="'flowers'">
           <div
