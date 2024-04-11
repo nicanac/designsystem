@@ -35,6 +35,7 @@
     font-weight: 600;
     color: var(--theme-text-disabled);
     background-color: transparent;
+    border-radius: var(--radius-m);
 
     
     @include media('max', 'tablet') {
@@ -44,7 +45,7 @@
     }
 
     &:focus-visible {
-        border: solid red;
+       @include button-focus;
     }
     
     @include media('min', 'tablet') {
