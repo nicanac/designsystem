@@ -92,30 +92,6 @@ export class UploadComponent implements OnInit {
     return this.urlDocumentFormControl.errors && this.urlDocumentFormControl.touched;
   }
 
-  get invalidFileLimitMessageDetail() {
-    return this.translateService.instant('infrabel.upload.invalidFileLimitMessageDetail');
-  }
-
-  get invalidFileLimitMessageSummary() {
-    return this.translateService.instant('infrabel.upload.invalidFileLimitMessageSummary');
-  }
-
-  get invalidFileSizeMessageDetail() {
-    return this.translateService.instant('infrabel.upload.invalidFileSizeMessageDetail');
-  }
-
-  get invalidFileSizeMessageSummary() {
-    return this.translateService.instant('infrabel.upload.invalidFileSizeMessageSummary');
-  }
-
-  get invalidFileTypeMessageDetail() {
-    return this.translateService.instant('infrabel.upload.invalidFileTypeMessageDetail');
-  }
-
-  get invalidFileTypeMessageSummary() {
-    return this.translateService.instant('infrabel.upload.invalidFileTypeMessageSummary');
-  }
-
   ngOnInit() {
     this.uploadForm = this.formBuilder.group(
       { namesArray: this.formBuilder.array([]),
