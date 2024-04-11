@@ -54,16 +54,7 @@
     
     &::before {
         content: counter(steps_counter);
-        display: grid;
-        place-items: center;
-        width: var(--stepper-index-size);
-        height: var(--stepper-index-size);
-        @include text-large;
-        color: var(--theme-text);
-        font-weight: 400;
-        line-height: 1;
-        border-radius: 50%;
-        background-color: var(--theme-border-divider);
+        @include make-stepper-index;
 
         @include media('min', 'tablet') {
             position: absolute;
@@ -77,11 +68,18 @@
         color: var(--theme-text);
 
         &::before {
-            background-color: var(--color-cyan);
-            color: var(--color-blue-dark);
+            @include make-stepper-index-active;
         }
     }
 
+    &.p-valid {
+        &::before {
+            content:'\f00c';
+            font-family: 'Font Awesome 6 Pro';
+            background-color: var(--theme-functional-success);
+            color: var(--color-white);
+        }
+    }
     small {
         @include text-xs;
 

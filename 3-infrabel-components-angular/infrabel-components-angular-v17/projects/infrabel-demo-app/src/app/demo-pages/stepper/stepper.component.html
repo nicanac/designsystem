@@ -6,7 +6,7 @@
       <p-stepper [(activeStep)]="activeIndex">
         <p-stepperPanel>
           <ng-template pTemplate="header" let-onClick="onClick">
-            <button class="p-stepper-header-title" (click)="onClick.emit()">
+            <button class="p-stepper-header-title p-valid" (click)="onClick.emit()">
                 <span>Step 1</span>
                 <small>Subtitle 1</small>
             </button>
