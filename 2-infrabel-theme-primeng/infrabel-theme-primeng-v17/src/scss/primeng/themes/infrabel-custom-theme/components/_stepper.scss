@@ -1,0 +1,128 @@
+.p-stepper {
+    display: block;
+    width: 100%;
+}
+
+.p-stepper-nav {
+    counter-reset: steps_counter;
+}
+
+.p-stepper-header {
+    counter-increment: steps_counter;
+    padding: 0;
+}
+
+.p-stepper-nav {
+    overflow: visible;
+}
+
+.p-stepper-action {
+    border-radius: 0;
+    background: transparent;
+    outline-color: transparent;
+}
+
+.p-stepper-header-title {
+    --stepper-index-size: 3.2rem;
+
+    position: relative;
+    @include btn-reset;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: var(--spacing-s) 0;
+    font-weight: 600;
+    color: var(--theme-text-disabled);
+    background-color: transparent;
+    border-radius: var(--radius-m);
+
+    
+    @include media('max', 'tablet') {
+        span, small {
+            display: none;
+        }
+    }
+
+    &:focus-visible {
+       @include button-focus;
+    }
+    
+    @include media('min', 'tablet') {
+        padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
+    }
+    
+    &::before {
+        content: counter(steps_counter);
+        @include make-stepper-index;
+
+        @include media('min', 'tablet') {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(0,-50%);
+        }
+    }
+
+    .p-highlight & {
+        color: var(--theme-text);
+
+        &::before {
+            @include make-stepper-index-active;
+        }
+    }
+
+    &.p-valid {
+        &::before {
+            content:'\f00c';
+            font-family: 'Font Awesome 6 Pro';
+            background-color: var(--theme-functional-success);
+            color: var(--color-white);
+        }
+    }
+    small {
+        @include text-xs;
+
+        .p-highlight & {
+            color: var(--theme-text-disabled);
+        }
+    }
+}
+
+.p-stepper-separator {
+    height: 1px;
+    margin-left: var(--spacing-s);
+    margin-right: var(--spacing-s);
+    background-color: var(--theme-borders);
+
+    .p-stepper-header:has(~ .p-highlight) & {
+        background-color: var(--color-cyan);
+    }
+}
+
+.p-stepper-header-title-mobile{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-weight: 600;
+    margin-top: var(--spacing-s);
+    margin-bottom: var(--spacing-xxl);
+
+    @include media('min', 'tablet') {
+        display: none;
+    }
+    
+    small {
+        @include text-xs;
+    }
+}
+
+.p-stepper-panels {
+    padding: 0;
+    
+    @include media('min', 'tablet') {
+        margin-top: var(--spacing-xxl);
+    }
+}

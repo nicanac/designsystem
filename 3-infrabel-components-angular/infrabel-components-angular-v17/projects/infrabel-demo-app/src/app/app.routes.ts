@@ -192,7 +192,7 @@ export const formRoutes: Routes = [
     path: 'input-counter',
     component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-search',
