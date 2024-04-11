@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import {
   FormArray,
@@ -9,11 +8,11 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'demo-checkbox-3-state',
@@ -24,9 +23,8 @@ import { ButtonModule } from 'primeng/button';
     CheckboxModule,
     DemoPageTitleComponent,
     InputWrapperComponent,
-    CommonModule,
     ReactiveFormsModule,
-    ButtonModule
+    ButtonModule,
   ],
   templateUrl: './checkbox-3-state.component.html',
   styleUrl: './checkbox-3-state.component.scss',
@@ -85,8 +83,8 @@ export class Checkbox3StateComponent implements OnInit {
 
   mapFlowers(flowers: any[]) {
     const selectedFlowers = flowers
-      .filter(flower => flower.checkbox)
-      .map(flower => flower.id);
+      .filter((flower) => flower.checkbox)
+      .map((flower) => flower.id);
     return selectedFlowers.length ? selectedFlowers : null;
   }
 
@@ -97,13 +95,15 @@ export class Checkbox3StateComponent implements OnInit {
 
   onSubmitFlowers() {
     this.submittedFlowers = [];
-    this.checkboxGroup.value.forEach((flower: { key: string; text: string; checkbox: boolean }) => {
-      if(flower.checkbox) {
-        this.submittedFlowers.push(flower.text);
-      } else if(flower.checkbox === false) {
-        this.submittedFlowers.push(flower.text + ' (partially)');
-      }
-    });
+    this.checkboxGroup.value.forEach(
+      (flower: { key: string; text: string; checkbox: boolean }) => {
+        if (flower.checkbox) {
+          this.submittedFlowers.push(flower.text);
+        } else if (flower.checkbox === false) {
+          this.submittedFlowers.push(flower.text + ' (partially)');
+        }
+      },
+    );
   }
 }
 
