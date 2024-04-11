@@ -1,33 +1,49 @@
-@if(type==='horizontal'){
-  <div class="inf-loader">
-    <div class="inf-loader-container">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+@switch (type) {
+  @case ('horizontal') {
+    <div class="inf-loader">
+      <div class="inf-loader-container">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </div>
-  </div>
-} @else if (type==='vertical'){
-  <div class="inf-loader inf-loader--vertical">
-    <div class="inf-loader-container">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+  }
+  @case ('vertical') {
+    <div class="inf-loader inf-loader--vertical">
+      <div class="inf-loader-container">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
     </div>
-  </div>
-} @else if (type==='spinner'){
-  <p-progressSpinner aria-label="Loading"></p-progressSpinner>
-    <label>{{ loadingText }}</label>
-} @else if (type==='spinner_small'){
-    <p-progressSpinner styleClass="w-4rem h-4rem" aria-label="Loading"></p-progressSpinner>
-    <label>{{ loadingText }}</label>
+  }
+  @case ('spinner') {
+    <p-progressSpinner aria-label="Loading" />
+  }
+  @case ('spinner-small') {
+    <p-progressSpinner
+      styleClass="w-4rem h-4rem"
+      aria-label="Loading"
+    />
+  }
+  @default {
+    <div class="p-progressBar-wrapper">
+      <p-progressBar
+        mode="indeterminate"
+        [value]="50"
+      ></p-progressBar>
+    </div>
+  }
 }
+{{ loadingText }}
+

@@ -1,54 +1,60 @@
+@use "sass:math";
 @keyframes animate-loader-span {
-    0% {
-        background-color: var(--theme-loader-subdued-surface);
-    }
-    1% {
-        background-color: var(--theme-loader-active-surface);
-    }
-    19% {
-        background-color: var(--theme-loader-active-surface);
-    }
-    20% {
-        background-color: var(--theme-loader-subdued-surface);
-    }
+  0% {
+    background-color: var(--theme-loader-subdued-surface);
+  }
+  1% {
+    background-color: var(--theme-loader-active-surface);
+  }
+  19% {
+    background-color: var(--theme-loader-active-surface);
+  }
+  20% {
+    background-color: var(--theme-loader-subdued-surface);
+  }
 }
 
-
+inf-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-s);
+}
 
 .inf-loader {
-    span {
-        display: block;
-        width: 1rem;
-        height: 4.5rem;
-        background-color: var(--theme-loader-subdued-surface);    
-    }
-    
-    &:not(.inf-loader--vertical) {
-        @for $i from 1 through 10 {
-            span:nth-child(#{$i}) {
-                animation: animate-loader-span infinite .75s #{($i * .75) / 10}s  linear both;
-            }
-        }
-    }
+  span {
+    display: block;
+    width: 1rem;
+    height: 4.5rem;
+    background-color: var(--theme-loader-subdued-surface);
+  }
 
-    &.inf-loader--vertical {
-        @for $i from 1 through 6/2 {
-            span:nth-child(#{$i}),
-            span:nth-last-child(#{$i}) {
-                animation: animate-loader-span infinite .85s #{($i * .75) / (6/2)}s  linear both;
-            }
-        }
+  &:not(.inf-loader--vertical) {
+    @for $i from 1 through 10 {
+      span:nth-child(#{$i}) {
+        animation: animate-loader-span infinite 0.75s #{math.div(($i * 0.75), 10)}s linear both;
+      }
     }
+  }
+
+  &.inf-loader--vertical {
+    @for $i from 1 through 6/2 {
+      span:nth-child(#{$i}),
+      span:nth-last-child(#{$i}) {
+        animation: animate-loader-span infinite 0.85s #{math.div(($i * 0.75), math.div(6, 3))}s linear both;
+      }
+    }
+  }
 }
 
 .inf-loader-container {
-    display: flex;
-    gap: 1rem;
-    transform: skewX(-17deg);
+  display: flex;
+  gap: 1rem;
+  transform: skewX(-17deg);
 
-    .inf-loader--vertical & {
-        display: grid;
-        grid-template-columns: auto auto;
-        gap: 0 1rem;
-    }
+  .inf-loader--vertical & {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 1rem;
+  }
 }

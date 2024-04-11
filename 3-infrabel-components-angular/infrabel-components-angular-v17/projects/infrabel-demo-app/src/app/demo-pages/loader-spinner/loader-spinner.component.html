@@ -5,26 +5,34 @@
 
   <h3 class="section-title --subtitle">Circle loading</h3>
   <div class="section-box">
-    <inf-loader type="spinner"></inf-loader>
+    <inf-loader
+      type="spinner"
+      loadingText="Loading"
+    />
   </div>
   <div class="section-box">
-    <inf-loader type="spinner_small"></inf-loader>
+    <inf-loader type="spinner-small" />
   </div>
 
   <h3 class="section-title --subtitle">Horizontal loading</h3>
   <div class="section-box --large">
-    <inf-loader type="horizontal"></inf-loader>
+    <inf-loader
+      type="horizontal"
+      loadingText="Loading in progress"
+    />
   </div>
 
   <h3 class="section-title --subtitle">Vertical loading</h3>
   <div class="section-box --large">
-    <inf-loader type="vertical"></inf-loader>
+    <inf-loader
+      type="vertical"
+      loadingText="Loading..."
+    />
   </div>
 
   <h3 class="section-title --subtitle">Undeterminate loading</h3>
   <div class="section-box --large">
-    <div class="p-progressBar-wrapper">
-      <p-progressBar mode="indeterminate" [value]="50"></p-progressBar>
-    </div>
+    <inf-loader loadingText="Loading..." />
   </div>
 </section>
+
