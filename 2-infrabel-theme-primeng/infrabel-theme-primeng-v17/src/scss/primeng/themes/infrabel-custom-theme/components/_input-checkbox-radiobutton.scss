@@ -22,6 +22,10 @@ p-multiselectitem .p-multiselect-item {
             
             &:has(.p-checkbox-icon) {
                 border-color: transparent;
+                  
+                &:has(.fa-hyphen) {
+                    border-color: var(--theme-borders);
+                }
             }
         }
     }

@@ -61,7 +61,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'logo',
@@ -79,7 +79,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'illustrative-icons',
     component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -94,13 +94,13 @@ export const actionRoutes: Routes = [
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Icon Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'link-button',
     component: LinkButtonComponent,
     title: 'Link Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'theme-switch',
