@@ -39,7 +39,7 @@ export class UploadComponent implements OnInit {
   @Input() disabled: boolean | undefined = false;
   @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
-  @Input() maxFileSize: number | undefined = 1000000;
+  @Input() maxFileSize: number | undefined = 1048576;
   @Input() headers: HttpHeaders | undefined;
   @Input() fileLimit: number | undefined = undefined;
 
@@ -66,10 +66,6 @@ export class UploadComponent implements OnInit {
     private translateService: TranslateService,
     private httpClient: HttpClient,
     private formBuilder: FormBuilder) {
-  }
-
-  get inProgress(): boolean {
-    return this.inProgressFiles?.length > 0;
   }
 
   get hasErrors(): boolean {

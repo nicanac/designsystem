@@ -69,11 +69,11 @@
     </p-button>
   </div>
   <div class="upload-files-summary">
-    @if(inProgress || hasErrors) {
+    @if(inProgressFiles?.length > 0 || hasErrors) {
       <h3 class="section-title">
         {{ 'infrabel.upload.uploading' | translate }} - {{ uploadedFiles.length }}/{{ total }} {{ 'infrabel.upload.files' | translate }}
       </h3>
-      @if(inProgress) {
+      @if(inProgressFiles?.length > 0) {
         <ul class="inprogress-files listbox">
           @for(file of inProgressFiles; track file; let i1 = $index) {
             <li class="inprogress-row listbox-item">
