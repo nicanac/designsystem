@@ -27,7 +27,7 @@ import { ToastSeverity } from './toast.severity';
 export class ToastComponent {
   @ViewChild(Toast) toast!: Toast;
 
-  messageLife = 2000;
+  messageLife = 10000;
   elapsedTimesByMessage: WritableSignal<Map<string, number>> = signal(
     new Map(),
   );
@@ -143,6 +143,9 @@ export class ToastComponent {
                 messageId,
                 elapsedTime + this.updateElapsedTimeInterval,
               );
+            } else {
+              const expiredMessageIndex = this.toast.messages.findIndex( (msg) => msg.id === messageId);
+              this.toast.onMessageClose({ message: this.toast.messages[expiredMessageIndex],index: expiredMessageIndex });
             }
           });
           this.elapsedTimesByMessage.set(newMap);
