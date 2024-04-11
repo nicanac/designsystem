@@ -16,6 +16,7 @@ export * from './demo-language-switch/demo-language-switch.component';
 export * from './divider/divider.component';
 export * from './dropdown/dropdown.component';
 export * from './empty-page/empty-page.component';
+export * from './file-upload/file-upload.component';
 export * from './footer/footer.component';
 export * from './header-navigation/header-navigation.component';
 export * from './icon-button/icon-button.component';

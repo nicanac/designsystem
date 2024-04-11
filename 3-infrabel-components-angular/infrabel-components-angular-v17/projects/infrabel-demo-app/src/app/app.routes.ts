@@ -18,6 +18,7 @@ import {
   DividerComponent,
   DropdownComponent,
   EmptyPageComponent,
+  FileUploadComponent,
   FooterComponent,
   HeaderNavigationComponent,
   IconButtonComponent,
@@ -27,7 +28,6 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
-  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -207,18 +207,24 @@ export const formRoutes: Routes = [
     title: 'Slider',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-  {
-    path: 'input-files',
-    component: EmptyPageComponent,
-    title: 'Upload',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
+  // {
+  //  path: 'input-files',
+  //  component: EmptyPageComponent,
+  //  title: 'Upload',
+  //  data: { statusClass: StatusClass.TO_DEVELOP },
+  // },
   // {
   //   path: 'list-select',
   //   component: ListboxComponent,
   //   title: 'List select',
   //   data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   // },
+  {
+    path: 'upload',
+    component: FileUploadComponent,
+    title: 'Upload',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
 ];
 
 export const navigationRoutes: Routes = [
