@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PaginatorModule } from 'primeng/paginator';
@@ -15,7 +14,6 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     PaginatorModule,
     TableModule,
     TranslateModule,
-    CommonModule,
   ],
   templateUrl: './table-paginator.component.html',
   styleUrl: './table-paginator.component.scss',

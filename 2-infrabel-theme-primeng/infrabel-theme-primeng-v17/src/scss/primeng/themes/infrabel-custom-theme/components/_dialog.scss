@@ -93,12 +93,18 @@ align-items: center;
 justify-content: center;
 width: 2.4rem;
 height: 2.4rem;
+padding: 0;
 transform: translateX(.5rem);
+border-radius: 50%;
 
   &, &:hover, &:focus, &:focus-visible {
     background-color: transparent;
   }
 
+  &:focus-visible {
+    @include button-focus;
+  }
+  
   &::after {
     content:"\f00d";
     font-family: 'Font Awesome 6 Pro';
@@ -110,14 +116,12 @@ transform: translateX(.5rem);
     display: none;
   }
 
-  &:focus-visible {
-    @include button-focus;
+  
+  .p-icon-wrapper {
+    display: none;
   }
 }
 
-.p-dialog-header-close-icon {
-display: none;
-}
 
 // Dialog used for Calendar
 ////////////////////////////

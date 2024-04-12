@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
-import { DatePipe, CommonModule, SlicePipe } from '@angular/common';
+import { DatePipe, SlicePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
 
@@ -15,10 +15,9 @@ import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/
     CardModule,
     ButtonModule,
     ChipModule,
-    CommonModule,
     DatePipe,
     RouterModule,
-    SlicePipe
+    SlicePipe,
   ],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss',

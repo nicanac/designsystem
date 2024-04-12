@@ -1,9 +1,7 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
-import { DividerModule } from 'primeng/divider';
 import { FieldsetModule } from 'primeng/fieldset';
 import { InputTextModule } from 'primeng/inputtext';
 import { SidebarModule } from 'primeng/sidebar';
@@ -19,10 +17,8 @@ import {
   imports: [
     SwipeComponent,
     FormsModule,
-    CommonModule,
     SidebarModule,
     ButtonModule,
-    DividerModule,
     FieldsetModule,
     InputTextModule,
     CheckboxModule,
@@ -47,3 +43,4 @@ export class SheetDialogComponent {
   textInput3 = '';
   textInput4 = '';
 }
+

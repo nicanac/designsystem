@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import {
   FormControl,
@@ -23,13 +22,13 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     DemoPageTitleComponent,
     InputWrapperComponent,
     ButtonModule,
-    CommonModule,
     ReactiveFormsModule,
   ],
 })
 export class RadioButtonComponent {
   brand: 'Coca Cola' | 'Pepsi Cola' = 'Coca Cola';
-  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' = 'Disabled checked';
+  disabledRadioButtonGroup: 'Disabled checked' | 'Disabled unchecked' =
+    'Disabled checked';
   fruit: 'Apple' | 'Banana' | 'Cherry' = 'Apple';
   car: 'Volkswagen' | 'Porsche' = 'Volkswagen';
   sport: 'Soccer' | 'Golf' | 'Hockey' = 'Soccer';
@@ -65,6 +64,5 @@ export class RadioButtonComponent {
     this.flowerFormGroup.controls.flowerSelector.markAsDirty();
     this.submittedFlower = '';
   }
-
 }
 

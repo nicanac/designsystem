@@ -1,6 +1,14 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
-import { FormBuilder, FormControl, FormGroup, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  NgForm,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { RangeCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { CalendarModule } from 'primeng/calendar';
@@ -14,12 +22,11 @@ import { CalendarModule } from 'primeng/calendar';
     CommonModule,
     CalendarModule,
     DemoPageTitleComponent,
-    RangeCalendarComponent],
-  providers: [
-    JsonPipe
+    RangeCalendarComponent,
   ],
+  providers: [JsonPipe],
   templateUrl: './range-date-picker.component.html',
-  styleUrl: './range-date-picker.component.scss'
+  styleUrl: './range-date-picker.component.scss',
 })
 export class RangeDatePickerComponent implements OnInit {
   @ViewChild('testRangeForm') TestRangeForm: NgForm;
@@ -39,8 +46,8 @@ export class RangeDatePickerComponent implements OnInit {
   submitResultReactiveForm = '';
 
   constructor(private formBuilder: FormBuilder) {
-    this.selectedDatesRange1 = [ new Date(), this.tomorrow() ];
-    this.selectedDatesRange2 = [ this.yesterday(), new Date() ];
+    this.selectedDatesRange1 = [new Date(), this.tomorrow()];
+    this.selectedDatesRange2 = [this.yesterday(), new Date()];
   }
 
   get datesFormControl1(): FormControl {
@@ -53,10 +60,10 @@ export class RangeDatePickerComponent implements OnInit {
 
   ngOnInit(): void {
     this.datesRangeFormGroup1 = this.formBuilder.group({
-      dates: [[ this.yesterday(), this.tomorrow() ]]
+      dates: [[this.yesterday(), this.tomorrow()]],
     });
     this.datesRangeFormGroup2 = this.formBuilder.group({
-      dates: [[ this.yesterday(), this.tomorrow() ], Validators.required]
+      dates: [[this.yesterday(), this.tomorrow()], Validators.required],
     });
   }
 
@@ -88,3 +95,4 @@ export class RangeDatePickerComponent implements OnInit {
     return d;
   }
 }
+
