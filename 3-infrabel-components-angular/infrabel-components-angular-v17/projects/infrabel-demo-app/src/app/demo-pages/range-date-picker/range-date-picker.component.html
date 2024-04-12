@@ -7,14 +7,14 @@
       [(ngModel)]="selectedDatesRange1"
       [minDate]="minDate"
       [maxDate]="maxDate"
-      [numberOfMonths]="2">
+      [numberOfMonths]="2"
+    >
     </inf-range-calendar>
   </div>
   <div class="section-box --large">
     <h5>Reactive Forms</h5>
     <form [formGroup]="datesRangeFormGroup1">
-      <inf-range-calendar
-        [formControl]="datesFormControl1">
+      <inf-range-calendar [formControl]="datesFormControl1">
       </inf-range-calendar>
     </form>
   </div>
@@ -22,24 +22,31 @@
     <h5>Disabled</h5>
     <inf-range-calendar
       [(ngModel)]="selectedDatesRange2"
-      [disabled]="true">
+      [disabled]="true"
+    >
     </inf-range-calendar>
   </div>
   <div class="section-box">
     <h5>With Place Holder</h5>
     <inf-range-calendar
       inputStyleClass="test"
-      placeholder="Please enter a dates range">
+      placeholder="Please enter a dates range"
+    >
     </inf-range-calendar>
   </div>
 
   <div class="section-box --large">
     <h5>Template Driven Forms Required</h5>
-    <form #testRangeForm="ngForm" (ngSubmit)="onSubmit(testRangeForm)" novalidate>
+    <form
+      #testRangeForm="ngForm"
+      (ngSubmit)="onSubmit(testRangeForm)"
+      novalidate
+    >
       <inf-range-calendar
         [(ngModel)]="selectedDatesRange3"
         name="selectedDatesRange3"
-        [required]="true">
+        [required]="true"
+      >
       </inf-range-calendar>
       <button type="submit">Submit</button>
     </form>
@@ -51,9 +58,12 @@
   </div>
   <div class="section-box --large">
     <h5>Reactive Forms Required</h5>
-    <form [formGroup]="datesRangeFormGroup2" (ngSubmit)="onSubmitReactive()" novalidate>
-      <inf-range-calendar
-        [formControl]="datesFormControl2">
+    <form
+      [formGroup]="datesRangeFormGroup2"
+      (ngSubmit)="onSubmitReactive()"
+      novalidate
+    >
+      <inf-range-calendar [formControl]="datesFormControl2">
       </inf-range-calendar>
       <button type="submit">Submit</button>
     </form>
@@ -64,3 +74,4 @@
     </div>
   </div>
 </section>
+

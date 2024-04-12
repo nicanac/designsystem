@@ -18,6 +18,7 @@ import {
   DividerComponent,
   DropdownComponent,
   EmptyPageComponent,
+  FileUploadComponent,
   FooterComponent,
   HeaderNavigationComponent,
   IconButtonComponent,
@@ -27,7 +28,6 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
-  ListboxComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -61,7 +61,7 @@ export const visualsMediaRoutes: Routes = [
     path: '',
     component: AppnameLogoPageComponent,
     title: 'Appname Logo',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'logo',
@@ -79,7 +79,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'illustrative-icons',
     component: IllustrativeIconsComponent,
     title: 'Illustrative Icons',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -94,13 +94,13 @@ export const actionRoutes: Routes = [
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Icon Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'link-button',
     component: LinkButtonComponent,
     title: 'Link Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'theme-switch',
@@ -206,18 +206,24 @@ export const formRoutes: Routes = [
     title: 'Slider',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
-  {
-    path: 'input-files',
-    component: EmptyPageComponent,
-    title: 'Upload',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
+  // {
+  //  path: 'input-files',
+  //  component: EmptyPageComponent,
+  //  title: 'Upload',
+  //  data: { statusClass: StatusClass.TO_DEVELOP },
+  // },
   // {
   //   path: 'list-select',
   //   component: ListboxComponent,
   //   title: 'List select',
   //   data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   // },
+  {
+    path: 'upload',
+    component: FileUploadComponent,
+    title: 'Upload',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  }
 ];
 
 export const navigationRoutes: Routes = [
@@ -237,13 +243,13 @@ export const navigationRoutes: Routes = [
     path: 'pagination',
     component: PaginatorComponent,
     title: 'Pagination',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'table-pagination',
     component: TablePaginatorComponent,
     title: 'Pagination Table',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'header-navigation',
@@ -330,9 +336,9 @@ export const contentBlocksRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'carrousel',
+    path: 'carousel',
     component: CarouselComponent,
-    title: 'Carrousel',
+    title: 'Carousel',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -387,7 +393,7 @@ export const indicatorsRoutes: Routes = [
     path: 'avatar',
     component: AvatarComponent,
     title: 'Avatar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'badge',
@@ -399,7 +405,7 @@ export const indicatorsRoutes: Routes = [
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'tag',

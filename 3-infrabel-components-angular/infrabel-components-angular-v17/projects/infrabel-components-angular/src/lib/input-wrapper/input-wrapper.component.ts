@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -18,14 +18,18 @@ import { TooltipModule } from 'primeng/tooltip';
   selector: 'inf-input-wrapper',
   standalone: true,
   imports: [
-    CommonModule,
+    NgClass,
+    NgTemplateOutlet,
     ButtonModule,
-    TooltipModule,
     TooltipModule,
     TranslateModule,
   ],
   templateUrl: './input-wrapper.component.html',
   styleUrl: './input-wrapper.component.scss',
+  host: {
+    '[class.input-wrapper]': 'true',
+    '[class.input-wrapper--error]': 'isDirty && !isValid'
+  },
   changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
 export class InputWrapperComponent implements AfterContentInit {
@@ -105,3 +109,4 @@ export class InputWrapperComponent implements AfterContentInit {
     );
   }
 }
+
