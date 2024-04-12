@@ -1,0 +1,16 @@
+// Loader Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'loader-active-surface': (
+        'light': var(--color-cyan),
+        'dark': var(--color-cyan),
+    ),
+    'loader-subdued-surface': (
+        'light': var(--color-blue-200),
+        'dark': var(--color-grey-700),
+    ),
+  ),
+  $theme-colors
+);
+
