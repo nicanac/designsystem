@@ -24,6 +24,8 @@ export class SliderDirective implements AfterViewInit {
   @Input() inputId: string;
   @HostBinding('class.w-full') sliderClass = true;
   @Output() onInverseNumbers: EventEmitter<any> = new EventEmitter();
+  @Output() onNumberTooSmall: EventEmitter<any> = new EventEmitter();
+  @Output() onNumberTooHigh: EventEmitter<any> = new EventEmitter();
   @Output() onWrongCharacters: EventEmitter<any> = new EventEmitter();
   private tooltips: HTMLDivElement[] = [];
   private input: HTMLInputElement;
@@ -204,26 +206,48 @@ export class SliderDirective implements AfterViewInit {
   private getRangeValuesArray() {
     const oldValues = this.getRangeValuesFromString(this.prevInputValue);
     const newValues = this.getRangeValuesFromString(this.input.value);
+    let outOfRange = false;
 
+    this.steppedValues = newValues.map((val, i) =>
+      this.handleStepChange(oldValues[i], val),
+    );
     if (newValues[0] > newValues[1]) {
       this.input.value = this.prevInputValue;
       this.onInverseNumbers.emit();
       return undefined;
     }
-    this.steppedValues = newValues.map((val, i) =>
-      this.handleStepChange(oldValues[i], val),
-    );
+    newValues.forEach((val) => {
+      if (this.handleOutOfRange(val)) outOfRange = true;
+    });
+    if (outOfRange) return undefined;
     return newValues;
   }
+  private handleOutOfRange(val: number) {
+    if (val < this.slider.min) {
+      this.input.value = this.prevInputValue;
+      this.onNumberTooSmall.emit();
+      return true;
+    }
 
+    if (val > this.slider.max) {
+      this.input.value = this.prevInputValue;
+      this.onNumberTooHigh.emit();
+      return true;
+    }
+    return false;
+  }
   private getRangeValuesFromString(value: string) {
     return value.split('-').map((val) => parseInt(val.replace(this.unit, '')));
   }
 
   private getSingleValue() {
-    const oldValue = parseInt(this.prevInputValue.replace(this.unit, ''));
+    const oldValue =
+      this.slider.step && typeof this.steppedValues === 'number'
+        ? this.steppedValues
+        : parseInt(this.prevInputValue.replace(this.unit, ''));
     const newValue = parseInt(this.input.value.replace(this.unit, ''));
     this.steppedValues = this.handleStepChange(oldValue, newValue);
+    if (this.handleOutOfRange(newValue)) return undefined;
     return newValue;
   }
 
