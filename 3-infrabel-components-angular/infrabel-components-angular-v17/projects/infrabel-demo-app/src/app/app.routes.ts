@@ -28,6 +28,7 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
+  LoaderSpinnerComponent,
   LogoPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
@@ -50,7 +51,6 @@ import {
   CarouselComponent,
   ContentLayoutComponent
 } from './demo-pages';
-import {LoaderSpinnerComponent} from "./demo-pages/loader-spinner/loader-spinner.component";
 
 export enum StatusClass {
   TO_DEVELOP,

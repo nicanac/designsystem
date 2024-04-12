@@ -27,6 +27,7 @@ export * from './input-text/input-text.component';
 export * from './link-button/link-button.component';
 export * from './list/list.component';
 export * from './listbox/listbox.component';
+export * from './loader-spinner/loader-spinner.component';
 export * from './logo-page/logo-page.component';
 export * from './paginator/paginator.component';
 export * from './popup-dialog/popup-dialog.component';
