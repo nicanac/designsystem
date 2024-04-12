@@ -31,6 +31,7 @@ export class SliderDirective implements AfterViewInit {
   private destroy$ = InfUtils.destroy();
   private _value: number | number[];
   private isInitialized = false;
+  private steppedValues: number | number[];
 
   constructor(
     private slider: Slider,
@@ -144,6 +145,32 @@ export class SliderDirective implements AfterViewInit {
       .subscribe((e: KeyboardEvent) => {
         this.handleInputValueChange(e);
       });
+
+    if (this.slider.step)
+      fromEvent(this.input, 'blur')
+        .pipe(this.destroy$())
+        .subscribe((e: KeyboardEvent) => {
+          // TO DO: fix
+          let newValue;
+          if (this.slider.range) {
+            newValue = this.getRangeValuesFromString(this.input.value).map(
+              (val, i) =>
+                this.handleStepChange(
+                  (this.steppedValues as Array<number>)[i],
+                  val,
+                ),
+            );
+          } else {
+            newValue = this.handleStepChange(
+              this.steppedValues as number,
+              this.getSingleValue(),
+            );
+          }
+          this.value = newValue;
+          this.slider.writeValue(newValue);
+
+          this.changeTooltipValues();
+        });
   }
 
   private setInputNumber() {
@@ -176,14 +203,14 @@ export class SliderDirective implements AfterViewInit {
 
   private getRangeValuesArray() {
     const oldValues = this.getRangeValuesFromString(this.prevInputValue);
-    let newValues = this.getRangeValuesFromString(this.input.value);
+    const newValues = this.getRangeValuesFromString(this.input.value);
 
     if (newValues[0] > newValues[1]) {
       this.input.value = this.prevInputValue;
       this.onInverseNumbers.emit();
       return undefined;
     }
-    newValues = newValues.map((val, i) =>
+    this.steppedValues = newValues.map((val, i) =>
       this.handleStepChange(oldValues[i], val),
     );
     return newValues;
@@ -196,8 +223,8 @@ export class SliderDirective implements AfterViewInit {
   private getSingleValue() {
     const oldValue = parseInt(this.prevInputValue.replace(this.unit, ''));
     const newValue = parseInt(this.input.value.replace(this.unit, ''));
-
-    return this.handleStepChange(oldValue, newValue);
+    this.steppedValues = this.handleStepChange(oldValue, newValue);
+    return newValue;
   }
 
   private handleStepChange(oldValue: number, newValue: number) {
