@@ -45,6 +45,7 @@ import {
   TextAreaComponent,
   TileComponent,
   TimePickerPageComponent,
+  ToasterPageComponent,
   TooltipComponent,
   CarouselComponent,
   ContentLayoutComponent
@@ -383,7 +384,7 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'toaster',
-    component: EmptyPageComponent,
+    component: ToasterPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },

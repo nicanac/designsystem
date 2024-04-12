@@ -49,3 +49,5 @@ export * from './search-bar/search-bar.component';
 export * from './time-picker/time-picker-page.component';
 export * from './tooltip/tooltip.component';
 export * from './carousel/carousel.component';
+
+export * from './toaster/toasterpage.component';
