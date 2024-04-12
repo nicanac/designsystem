@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +18,7 @@ type Theme = 'dark' | 'light';
 @Component({
   selector: 'inf-theme-switch',
   standalone: true,
-  imports: [CommonModule, InputSwitchModule, FormsModule],
+  imports: [InputSwitchModule, FormsModule],
   templateUrl: './theme-switch.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

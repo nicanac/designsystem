@@ -22,6 +22,10 @@ p-multiselectitem .p-multiselect-item {
             
             &:has(.p-checkbox-icon) {
                 border-color: transparent;
+                  
+                &:has(.fa-hyphen) {
+                    border-color: var(--theme-borders);
+                }
             }
         }
     }
@@ -47,8 +51,10 @@ p-multiselectitem .p-multiselect-item {
 
     .p-checkbox,
     .p-radiobutton {
-        align-self: flex-start;
-        margin-top: 0.15rem;
+        &:has(+ label) {
+            align-self: flex-start;
+            margin-top: 0.2rem;
+        }
     }
     
     

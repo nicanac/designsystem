@@ -1,15 +1,23 @@
 :host {
-  form {
+  form,
+  p-stepper {
     width: 100%;
-    .p-stepper-title {
+  }
+
+  .vertical-stepper-tab {
+    display: flex;
+    flex-direction: row;
+    .vertical-stepper-step {
       display: flex;
       flex-direction: column;
-    }
-    .p-stepper-responsive-title {
-      display: flex;
-      flex-direction: column;
-      font-weight: 600;
-      text-align: center;
+      p-stepperseparator {
+        width: 2px;
+        height: auto;
+        background-color: #e2e8f0;
+        &.p-stepperseparator--completed {
+          background-color: #3b82f6;
+        }
+      }
     }
   }
 }

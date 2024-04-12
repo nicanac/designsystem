@@ -1,10 +1,9 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface ListElement {
   name: string;
@@ -17,7 +16,6 @@ interface ListElement {
   standalone: true,
   imports: [
     FormsModule,
-    CommonModule,
     DropdownModule,
     MultiSelectModule,
     DemoPageTitleComponent,
