@@ -27,6 +27,7 @@ export * from './input-text/input-text.component';
 export * from './link-button/link-button.component';
 export * from './list/list.component';
 export * from './listbox/listbox.component';
+export * from './logo-page/logo-page.component';
 export * from './paginator/paginator.component';
 export * from './popup-dialog/popup-dialog.component';
 export * from './progress-bar/progress-bar.component';
@@ -48,3 +49,5 @@ export * from './search-bar/search-bar.component';
 export * from './time-picker/time-picker-page.component';
 export * from './tooltip/tooltip.component';
 export * from './carousel/carousel.component';
+
+export * from './toaster/toasterpage.component';

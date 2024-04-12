@@ -1,0 +1,16 @@
+// Footer Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+  (
+    "footer-surface": (
+      "light": var(--color-blue-dark),
+      "dark": var(--color-grey-black)
+    ),
+
+    "footer-border": (
+      "light": transparent,
+      "dark": var(--color-grey-600)
+    ),
+  ),
+  $theme-colors
+);

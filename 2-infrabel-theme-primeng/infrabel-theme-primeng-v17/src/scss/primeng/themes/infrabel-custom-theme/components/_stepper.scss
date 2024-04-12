@@ -96,7 +96,7 @@
     background-color: var(--theme-borders);
 
     .p-stepper-header:has(~ .p-highlight) & {
-        background-color: var(--color-cyan);
+        background-color: var(--theme-primary);
     }
 }
 

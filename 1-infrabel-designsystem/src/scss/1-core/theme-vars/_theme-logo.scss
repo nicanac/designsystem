@@ -1,0 +1,16 @@
+// Logo Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'logo-primary': (
+        'light': var(--color-cyan),
+        'dark': var(--color-white),
+    ),
+    'logo-secondary': (
+        'light': var(--color-blue),
+        'dark': var(--color-white),
+    ),
+  ),
+  $theme-colors
+);
+
