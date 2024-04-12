@@ -3,22 +3,30 @@
   0% {
     background-color: var(--theme-loader-subdued-surface);
   }
-  1% {
+  70% {
+    background-color: var(--theme-loader-subdued-surface);
+  }
+  71% {
     background-color: var(--theme-loader-active-surface);
   }
-  19% {
+  89% {
     background-color: var(--theme-loader-active-surface);
   }
-  20% {
+  100% {
     background-color: var(--theme-loader-subdued-surface);
   }
 }
 
 inf-loader {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-s);
+
+  label {
+    @include text-small;
+    color: var(--theme-text-subdued);
+    margin-top: var(--spacing-m);
+  }
 }
 
 .inf-loader {
@@ -32,7 +40,7 @@ inf-loader {
   &:not(.inf-loader--vertical) {
     @for $i from 1 through 10 {
       span:nth-child(#{$i}) {
-        animation: animate-loader-span infinite 0.75s #{math.div(($i * 0.75), 10)}s linear both;
+        animation: animate-loader-span infinite 0.8s #{math.div(($i * 0.75), 10)}s linear both;
       }
     }
   }
@@ -41,7 +49,7 @@ inf-loader {
     @for $i from 1 through 6/2 {
       span:nth-child(#{$i}),
       span:nth-last-child(#{$i}) {
-        animation: animate-loader-span infinite 0.85s #{math.div(($i * 0.75), math.div(6, 3))}s linear both;
+        animation: animate-loader-span infinite 0.7s #{math.div(($i * 0.5), math.div(6, 2))}s linear both;
       }
     }
   }
