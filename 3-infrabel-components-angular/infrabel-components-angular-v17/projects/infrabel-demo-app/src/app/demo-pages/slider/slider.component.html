@@ -6,59 +6,42 @@
 
   <div class="section-box">
     <h6>Labels slider</h6>
-    <label
-      for="price"
-      class="p-float-label"
-    >
-      Price
-    </label>
-    <p-inputNumber
-      [(ngModel)]="value1"
-      suffix=" €"
-    ></p-inputNumber>
+    <label for="price1"> Price </label>
+
     <p-slider
-      class="w-full"
       [(ngModel)]="value1"
-      [value]="value1"
+      [infSlider]="value1"
+      inputId="price1"
       [unit]="unit"
       [min]="0"
       [max]="500"
-      infTooltipSlider
     ></p-slider>
 
-    <label
-      for=""
-      class="p-slider-steps"
-    >
+    <div class="p-slider-steps">
       <span class="step">0</span>
       <span class="step">100</span>
       <span class="step">200</span>
       <span class="step">300</span>
       <span class="step">400</span>
       <span class="step">500</span>
-    </label>
+    </div>
   </div>
   <div class="section-box">
     <h6>Steps slider</h6>
     <label
-      for="price"
+      for="price2"
       class="p-float-label"
     >
       Price
     </label>
-    <p-inputNumber
-      [(ngModel)]="value2"
-      suffix=" €"
-    ></p-inputNumber>
     <p-slider
-      class="w-full"
       [(ngModel)]="value2"
-      [value]="value2"
+      [infSlider]="value2"
+      inputId="price2"
       [unit]="unit"
       [min]="0"
       [max]="500"
       [step]="100"
-      infTooltipSlider
     ></p-slider>
     <label
       for=""
@@ -81,22 +64,15 @@
     >
       Price
     </label>
-    <input
-      type="text"
-      pInputText
-      [value]="rangeValues | valuesRange : unit"
-    />
+
     <p-slider
-      class="w-full"
+      inputId="price"
       [(ngModel)]="rangeValues"
-      [value]="rangeValues"
+      [infSlider]="rangeValues"
       [unit]="unit"
       [min]="min"
       [max]="max"
       [range]="true"
-      (valuesChange)="rangeValues = $event"
-      infTooltipSlider
-      infGapTooltipSlider
     ></p-slider>
     <label
       for=""
@@ -117,3 +93,4 @@
     ></p-slider>
   </div>
 </section>
+

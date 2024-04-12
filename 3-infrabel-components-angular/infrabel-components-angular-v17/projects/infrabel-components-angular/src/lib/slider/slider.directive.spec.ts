@@ -1,10 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TooltipSliderDirective } from './tooltip-slider.directive';
+import { SliderDirective } from './slider.directive';
 import { SliderModule } from 'primeng/slider';
-import {
-  Component,
-  DebugElement,
-} from '@angular/core';
+import { Component, DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 
 @Component({
@@ -19,7 +16,7 @@ import { By } from '@angular/platform-browser';
     ></p-slider>
   `,
   standalone: true,
-  imports: [SliderModule, TooltipSliderDirective],
+  imports: [SliderModule, SliderDirective],
 })
 class TestSingleValueSliderComponent {
   value = [100];
@@ -38,7 +35,7 @@ class TestSingleValueSliderComponent {
     ></p-slider>
   `,
   standalone: true,
-  imports: [SliderModule, TooltipSliderDirective],
+  imports: [SliderModule, SliderDirective],
 })
 class TestRangeValuesSliderComponent {
   value = [0, 100];
@@ -46,7 +43,7 @@ class TestRangeValuesSliderComponent {
 }
 
 describe('TooltipsSliderDirective', () => {
-  describe('OneTooltipSliderDirective', () => {
+  describe('OneSliderDirective', () => {
     let fixture: ComponentFixture<TestSingleValueSliderComponent>;
     let testSingleValueSliderComponent: TestSingleValueSliderComponent;
 

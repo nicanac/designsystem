@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
 import { SliderModule } from 'primeng/slider';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
-import { FormsModule } from '@angular/forms';
 import {
-  GapTooltipSliderDirective,
-  TooltipSliderDirective,
-  ValuesRangePipe,
+  RangeSuffixPipe,
+  SliderDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -19,11 +18,10 @@ import {
     DemoPageTitleComponent,
     InputNumberModule,
     InputTextModule,
-    TooltipSliderDirective,
-    ValuesRangePipe,
-    GapTooltipSliderDirective,
+    SliderDirective,
+    RangeSuffixPipe,
   ],
-  providers: [ValuesRangePipe],
+  providers: [RangeSuffixPipe],
   templateUrl: './slider.component.html',
   styleUrl: './slider.component.scss',
 })
@@ -35,3 +33,4 @@ export class SliderComponent {
   value2!: number;
   rangeValues: number[] = [0, 500];
 }
+

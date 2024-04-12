@@ -5,14 +5,14 @@ import { Pipe, PipeTransform } from '@angular/core';
  * separated by a dash and optionally followed by a unit of measurement.
  */
 @Pipe({
-  name: 'valuesRange',
+  name: 'rangeSuffix',
   standalone: true,
 })
-export class ValuesRangePipe implements PipeTransform {
+export class RangeSuffixPipe implements PipeTransform {
   transform(valuesRange: number[], unit?: string): string {
-    if (valuesRange.length === 2) {
-      return `${valuesRange[0]} - ${valuesRange[1]}${unit ? ' ' + unit : ''}`;
-    }
-    return '';
+    if (!valuesRange || !valuesRange.length) return '';
+    if (!unit) return valuesRange.join('-');
+    return valuesRange.map((val) => `${val}${unit}`).join('-');
   }
 }
+

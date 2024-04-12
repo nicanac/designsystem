@@ -1,5 +1,4 @@
-import { ValuesRangePipe } from './values-range.pipe';
-
+import { ValuesRangePipe } from './range-suffix.pipe';
 
 describe('ValuesRangePipe', () => {
   let pipe: ValuesRangePipe;
@@ -31,3 +30,4 @@ describe('ValuesRangePipe', () => {
     expect(pipe.transform([10, 20], 'kg')).toBe('10 - 20 kg');
   });
 });
+
