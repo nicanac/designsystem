@@ -34,6 +34,7 @@ import {
   ProgressBarDemoComponent,
   RadioButtonComponent,
   RangeDatePickerComponent,
+  ScrollbarPageComponent,
   SearchBarComponent,
   SheetDialogComponent,
   StatusComponent,
@@ -436,9 +437,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'scrollbar',
-    component: EmptyPageComponent,
+    component: ScrollbarPageComponent,
     title: 'Scrollbar',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'divider',
