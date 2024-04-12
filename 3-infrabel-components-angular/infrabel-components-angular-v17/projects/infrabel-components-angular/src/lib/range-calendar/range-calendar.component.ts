@@ -9,7 +9,7 @@ import {
   ViewChild,
   forwardRef,
 } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
@@ -26,7 +26,7 @@ import { PositionDirective } from '../position/position.directive';
   imports: [
     ButtonModule,
     CalendarModule,
-    CommonModule,
+    NgClass,
     OverlayPanelModule,
     FormsModule,
     ReactiveFormsModule,

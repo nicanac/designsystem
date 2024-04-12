@@ -1,4 +1,4 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   AfterContentInit,
   ChangeDetectionStrategy,
@@ -18,9 +18,9 @@ import { TooltipModule } from 'primeng/tooltip';
   selector: 'inf-input-wrapper',
   standalone: true,
   imports: [
-    CommonModule,
+    NgClass,
+    NgTemplateOutlet,
     ButtonModule,
-    TooltipModule,
     TooltipModule,
     TranslateModule,
   ],
@@ -109,3 +109,4 @@ export class InputWrapperComponent implements AfterContentInit {
     );
   }
 }
+

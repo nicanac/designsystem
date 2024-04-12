@@ -1,19 +1,14 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { PaginatorModule,  } from 'primeng/paginator';
+import { PaginatorModule } from 'primeng/paginator';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'app-paginator',
   standalone: true,
-  imports: [
-    DemoPageTitleComponent,
-    PaginatorDirective,
-    PaginatorModule,
-    CommonModule ],
+  imports: [DemoPageTitleComponent, PaginatorDirective, PaginatorModule],
   templateUrl: './paginator.component.html',
-  styleUrl: './paginator.component.scss'
+  styleUrl: './paginator.component.scss',
 })
 export class PaginatorComponent {
   firstOnPaginator1 = 0;
@@ -40,3 +35,4 @@ export class PaginatorComponent {
     this.firstOnPaginator3 = event.page * this.rowsOnPaginator3;
   }
 }
+
