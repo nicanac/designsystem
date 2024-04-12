@@ -28,6 +28,7 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
+  LogoPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -44,6 +45,7 @@ import {
   TextAreaComponent,
   TileComponent,
   TimePickerPageComponent,
+  ToasterPageComponent,
   TooltipComponent,
   CarouselComponent,
   ContentLayoutComponent
@@ -65,9 +67,9 @@ export const visualsMediaRoutes: Routes = [
   },
   {
     path: 'logo',
-    component: EmptyPageComponent,
+    component: LogoPageComponent,
     title: 'Logo',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'icons',
@@ -382,7 +384,7 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'toaster',
-    component: EmptyPageComponent,
+    component: ToasterPageComponent,
     title: 'Toaster',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
