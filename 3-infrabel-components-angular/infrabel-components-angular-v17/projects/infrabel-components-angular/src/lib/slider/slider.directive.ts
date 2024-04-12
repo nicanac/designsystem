@@ -151,8 +151,7 @@ export class SliderDirective implements AfterViewInit {
     if (this.slider.step)
       fromEvent(this.input, 'blur')
         .pipe(this.destroy$())
-        .subscribe((e: KeyboardEvent) => {
-          // TO DO: fix
+        .subscribe(() => {
           let newValue;
           if (this.slider.range) {
             newValue = this.getRangeValuesFromString(this.input.value).map(
