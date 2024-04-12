@@ -432,7 +432,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'scrollbar',
