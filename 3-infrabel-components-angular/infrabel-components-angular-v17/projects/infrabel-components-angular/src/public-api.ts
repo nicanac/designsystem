@@ -20,6 +20,7 @@ export * from './lib/link/link.component';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/pipes/highlight-ac.pipe';
+export * from './lib/loader/loader.component';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position/position.directive';
 export * from './lib/push-notifications/push-notifications.component';
@@ -36,3 +37,5 @@ export * from './lib/user-menu/user-menu.component';
 export * from './lib/toaster/toast.severity';
 export * from './lib/upload/upload.interface';
 export * from './lib/upload/upload.component';
+export * from './lib/user-menu/user-menu.component';
+

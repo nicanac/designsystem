@@ -28,6 +28,7 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
+  LoaderSpinnerComponent,
   LogoPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
@@ -429,9 +430,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'loader',
-    component: EmptyPageComponent,
+    component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'scrollbar',
