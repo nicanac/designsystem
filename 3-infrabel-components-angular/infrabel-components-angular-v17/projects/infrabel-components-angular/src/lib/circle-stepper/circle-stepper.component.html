@@ -1,0 +1,24 @@
+<div class="circle-stepper">
+  <div class="circle-container">
+    <svg height="100" width="100">
+      <circle class="circle-progress-circle"
+              cx="50" cy="50"
+              [attr.r]="radius"/>
+
+      <circle class="circle-progress-line"
+              cx="50" cy="50"
+              [attr.r]="radius"
+              [attr.stroke-dasharray]="circumference"
+              [attr.stroke-dashoffset]="circumference * (1 - (activeStep + 1)  / steps.length)"/>
+    </svg>
+    <div class="step-info">{{ activeStep + 1 }} of {{ steps.length }}</div>
+  </div>
+
+  <div>
+    <h4>{{ steps[activeStep] }}</h4>
+    @if (activeStep + 1 < steps.length) {
+      <small>Next: {{ steps[activeStep + 1] }}</small>
+    }
+  </div>
+</div>
+

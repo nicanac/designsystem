@@ -1,0 +1,27 @@
+:host {
+  .circle-stepper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    .circle-container {
+      position: relative;
+      .circle-progress-circle {
+        stroke: #ccc;
+        stroke-width: 8px;
+        fill: none;
+      }
+      .circle-progress-line {
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        stroke: #007bff;
+        stroke-width: 8px;
+        fill: none;
+      }
+      .step-info {
+        position: absolute;
+        top: 38%;
+        left: 30%;
+      }
+    }
+  }
+}
