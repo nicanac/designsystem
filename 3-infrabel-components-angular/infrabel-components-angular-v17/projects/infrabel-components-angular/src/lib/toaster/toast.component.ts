@@ -27,7 +27,8 @@ import { ToastSeverity } from './toast.severity';
 export class ToastComponent {
   @ViewChild(Toast) toast!: Toast;
 
-  messageLife = 10000;
+  // messageLife = 10000;
+  messageLife = 1000000; //TODO REMOVE AFTER TESTING
   elapsedTimesByMessage: WritableSignal<Map<string, number>> = signal(
     new Map(),
   );
@@ -84,6 +85,7 @@ export class ToastComponent {
   public showToast(
     severity: ToastSeverity,
     summary: string,
+    icon: string,
     detail: string,
     data?: string,
   ): void {
@@ -96,6 +98,7 @@ export class ToastComponent {
       id,
       severity,
       summary,
+      icon,
       detail,
       data,
     });

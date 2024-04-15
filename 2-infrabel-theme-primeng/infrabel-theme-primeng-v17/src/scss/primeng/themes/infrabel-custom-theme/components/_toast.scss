@@ -1,0 +1,13 @@
+.p-toast {
+    opacity: 1;
+}
+
+.p-toast-message {
+    background-color: var(--theme-bg-page-lvl-100);
+    padding-left: var(--spacing-l);
+    padding-top: var(--spacing-l);
+    padding-bottom: var(--spacing-l);
+    padding-right: var(--spacing-section-s);
+    border-radius: var(--radius-l);
+    
+}

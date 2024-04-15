@@ -2,9 +2,14 @@
     position: relative;
     display: block;
     width: 100%;
+    
 
     &:not(:last-child) {
         margin-bottom: var(--spacing-l);
+    }
+
+    .form-group & {
+        margin-bottom: 0;
     }
 
     > label {
