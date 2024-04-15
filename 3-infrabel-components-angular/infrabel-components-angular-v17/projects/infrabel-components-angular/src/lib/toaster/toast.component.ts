@@ -27,13 +27,12 @@ import { ToastSeverity } from './toast.severity';
 export class ToastComponent {
   @ViewChild(Toast) toast!: Toast;
 
-  // messageLife = 10000;
-  messageLife = 1000000; //TODO REMOVE AFTER TESTING
+  messageLife = 10000;
   elapsedTimesByMessage: WritableSignal<Map<string, number>> = signal(
     new Map(),
   );
 
-  readonly progressCircleRadius = 17;
+  readonly progressCircleRadius = 15;
   readonly progressCircleCircumference =
     Math.PI * 2 * this.progressCircleRadius;
 

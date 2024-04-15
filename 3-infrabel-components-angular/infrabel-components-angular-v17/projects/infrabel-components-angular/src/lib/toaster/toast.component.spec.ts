@@ -37,9 +37,10 @@ describe('ToasterComponent', () => {
   });
   it('should display an error  typed toast with the correct content', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Error, title, text, link);
+    component.showToast(ToastType.Error, title, icon, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
@@ -49,9 +50,10 @@ describe('ToasterComponent', () => {
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastType.Warning, title, icon, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
@@ -61,9 +63,10 @@ describe('ToasterComponent', () => {
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Info, title, text, link);
+    component.showToast(ToastType.Info, title, icon, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
@@ -73,9 +76,10 @@ describe('ToasterComponent', () => {
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Success, title, text, link);
+    component.showToast(ToastType.Success, title, icon, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
@@ -85,10 +89,11 @@ describe('ToasterComponent', () => {
   });
   it('should display multiple toasts simultaneously', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Warning, title, text, link);
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastType.Warning, title, icon, text, link);
+    component.showToast(ToastType.Warning, title, icon, text, link);
     fixture.detectChanges();
 
     const toastItemElements: HTMLElement[] =
@@ -97,10 +102,11 @@ describe('ToasterComponent', () => {
   });
   it('should remove the toast when close button clicked', () => {
     const title = 'dummyTitle';
+    const icon = 'dummyIcon';
     const text = 'dummyText';
     const link = 'dummyLink';
     messageService.clear();
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastType.Warning, title, icon, text, link);
     const spy = jest.spyOn(component, 'closeToast');
     fixture.detectChanges();
     const messages = fixture.debugElement.query(By.directive(Toast))

@@ -19,7 +19,7 @@ export class ToasterPageComponent {
   public toastSeverity = ToastSeverity;
 
   public showToast( severity: ToastSeverity) {
-      this.toaster.showToast(severity,'Toast title', 'far fa-icons', 'Toast text details', 'http://www.infrabel.be');
+      this.toaster.showToast(severity,'Toast title', 'far fa-icons', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.', 'Undo');
   }
   
 }
