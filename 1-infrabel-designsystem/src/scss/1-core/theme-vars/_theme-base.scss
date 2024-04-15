@@ -1,129 +1,144 @@
-
 // Map used to generate styles and --variables
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
-    (
-        'primary': (
-        'light': var(--color-blue),
-        'dark': var(--color-cyan),
-        ),
-        'primary-hover': (
-        'light': var(--color-blue-600),
-        'dark': var(--color-blue-300),
-        ),
-        'primary-pressed': (
-        'light': var(--color-blue-800),
-        // 'dark': var(--color-blue-500),
-        'dark': #26CEFD,
-        ),
-        'accent': (
-        'light': var(--color-cyan),
-        'dark': var(--color-blue),
-        ),
-        'text': (
-        'light': var(--color-blue-dark),
-        'dark': var(--color-grey-100),
-        ),
-        'text-invert': (
-        'light': var(--color-grey-100),
-        'dark': var(--color-blue-dark),
-        ),
-        'text-subdued': (
-        'light': var(--color-grey-500),
-        'dark': #B4B3B3,
-        ),
-        'text-disabled': (
-        'light': var(--color-grey-300),
-        'dark': var(--color-grey-400),
-        ),
-        'bg-page': (
-        'light': var(--color-bluish-200),
-        'dark': var(--color-grey-black),
-        ),
-        'bg-page-lvl-100': (
-        'light': var(--color-white),
-        'dark': var(--color-grey-800),
-        ),
-        'bg-page-lvl-50': (
-          'light': var(--color-bluish-100),
-          'dark': var(--color-grey-800),
-        ),
-        'bg-page-lvl-40': (
-          'light': var(--color-grey-200),
-          'dark': var(--color-grey-black),
-        ),
-        'bg-decor': (
-        'light': var(--color-cyan-light),
-        'dark': var(--color-cyan-dark),
-        ),
-        'bg-items': (
-        'light': var(--color-white),
-        'dark': var(--color-grey-700),
-        ),
-        'bg-items-hover': (
-        'light': var(--color-bluish-200),
-        'dark': var(--color-grey-700)
-        ),
-        'borders': (
-        'light': var(--color-grey-300),
-        'dark': var(--color-grey-300),
-        ),
-        'border-divider': (
-        'light': var(--color-grey-200),
-        'dark': var(--color-grey-600),
-        ),
-        'focus-outline': (
-        'light': var(--color-blue-dark),
-        'dark': var(--color-grey-100),       
-        ),
-        'disabled-surface': (
-        'light': var(--color-grey-200),
-        'dark': var(--color-disabled),
-        ),
-        'disabled-text': (
-        'light': var(--color-disabled-light),
-        'dark': var(--color-disabled-light),
-        ),
-        'functional-success': (
-        'light': var(--color-green),
-        'dark': var(--color-green-light),
-        ),
-        'functional-warning': (
-        'light': var(--color-orange),
-        'dark': var(--color-orange-light),
-        ),
-        'functional-error': (
-        'light': var(--color-red),
-        'dark': var(--color-red-light),
-        ),
-        'functional-info': (
-        'light': var(--color-blue),
-        'dark': var(--color-white),
-        ),
-        'shadow-close': (
-        'light': rgba(0,0,0,.2),
-        'dark': rgba(0, 0, 0, .6),
-        ),
-        'shadow-far': (
-        'light': rgba(74, 74, 87, 0.14),
-        'dark': rgba(0, 0, 0, .6),
-        ),
-        'binary-light': (
-        'light': var(--color-white),
-        'dark': var(--color-black),
-        ),
-        'binary-dark': (
-        'light': var(--color-black),
-        'dark': var(--color-white),
-        ),
-        'transparent-hover': (
-        'light': rgba(0,0,0, .04),
-        'dark': rgba(255,255,255, .1),
-        ),
-        'overlay-transparent': (
-        'light': rgba(214, 233, 245, .6),
-        'dark': rgba(45, 46, 51, .6),
-        ),
+  (
+    "primary": (
+      "light": var(--color-blue),
+      "dark": var(--color-cyan)
+    ),
+    "primary-hover": (
+      "light": var(--color-blue-600),
+      "dark": var(--color-blue-300)
+    ),
+    "primary-pressed": (
+      "light": var(--color-blue-800),
+      // 'dark': var(--color-blue-500),
+      "dark": #26cefd
+    ),
+    "accent": (
+      "light": var(--color-cyan),
+      "dark": var(--color-blue)
+    ),
+    "text": (
+      "light": var(--color-blue-dark),
+      "dark": var(--color-grey-100)
+    ),
+    "text-invert": (
+      "light": var(--color-grey-100),
+      "dark": var(--color-blue-dark)
+    ),
+    "text-subdued": (
+      "light": var(--color-grey-500),
+      "dark": #b4b3b3
+    ),
+    "text-disabled": (
+      "light": var(--color-grey-300),
+      "dark": var(--color-grey-400)
+    ),
+    "bg-page": (
+      "light": var(--color-bluish-200),
+      "dark": var(--color-grey-black)
+    ),
+    "bg-page-lvl-100": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-800)
+    ),
+    "bg-page-lvl-90": (
+      "light": var(--color-bluish-200),
+      "dark": var(--color-grey-900)
+    ),
+    "bg-page-lvl-50": (
+      "light": var(--color-bluish-100),
+      "dark": var(--color-grey-800)
+    ),
+    "bg-page-lvl-40": (
+      "light": var(--color-grey-200),
+      "dark": var(--color-grey-black)
+    ),
+    "bg-decor": (
+      "light": var(--color-cyan-light),
+      "dark": var(--color-cyan-dark)
+    ),
+    "bg-items": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-700)
+    ),
+    "bg-items-hover": (
+      "light": var(--color-bluish-200),
+      "dark": var(--color-grey-700)
+    ),
+    "bg-items-hover-50": (
+      "light": var(--color-bluish-100),
+      "dark": var(--color-grey-700)
+    ),
+    "bg-items-hover-100": (
+      "light": var(--color-bluish-100),
+      "dark": var(--color-grey-800)
+    ),
+    "borders": (
+      "light": var(--color-grey-300),
+      "dark": var(--color-grey-300)
+    ),
+    "border-divider": (
+      "light": var(--color-grey-200),
+      "dark": var(--color-grey-600)
+    ),
+    "border-items-hover": (
+      "light": var(--color-grey-500),
+      "dark": var(--color-grey-100)
+    ),
+    "focus-outline": (
+      "light": var(--color-blue-dark),
+      "dark": var(--color-grey-100)
+    ),
+    "disabled-surface": (
+      "light": var(--color-grey-200),
+      "dark": var(--color-disabled)
+    ),
+    "disabled-text": (
+      "light": var(--color-disabled-light),
+      "dark": var(--color-disabled-light)
+    ),
+    "functional-success": (
+      "light": var(--color-green),
+      "dark": var(--color-green-light)
+    ),
+    "functional-warning": (
+      "light": var(--color-orange),
+      "dark": var(--color-orange-light)
+    ),
+    "functional-error": (
+      "light": var(--color-red),
+      "dark": var(--color-red-light)
+    ),
+    "functional-info": (
+      "light": var(--color-blue),
+      "dark": var(--color-white)
+    ),
+    "shadow-close": (
+      "light": rgba(0, 0, 0, 0.2),
+      "dark": rgba(0, 0, 0, 0.6)
+    ),
+    "shadow-far": (
+      "light": rgba(74, 74, 87, 0.14),
+      "dark": rgba(0, 0, 0, 0.6)
+    ),
+    "binary-light": (
+      "light": var(--color-white),
+      "dark": var(--color-black)
+    ),
+    "binary-dark": (
+      "light": var(--color-black),
+      "dark": var(--color-white)
+    ),
+    "transparent-hover": (
+      "light": rgba(0, 0, 0, 0.04),
+      "dark": rgba(255, 255, 255, 0.1)
+    ),
+    "overlay-transparent": (
+      "light": rgba(214, 233, 245, 0.6),
+      "dark": rgba(45, 46, 51, 0.6)
+    ),
   ),
   $theme-colors
 );

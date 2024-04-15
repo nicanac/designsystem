@@ -1,0 +1,49 @@
+@switch (type) {
+  @case ('horizontal') {
+    <div class="inf-loader">
+      <div class="inf-loader-container">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  }
+  @case ('vertical') {
+    <div class="inf-loader inf-loader--vertical">
+      <div class="inf-loader-container">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  }
+  @case ('spinner') {
+    <p-progressSpinner aria-label="Loading" />
+  }
+  @case ('spinner-small') {
+    <p-progressSpinner
+      styleClass="w-4rem h-4rem"
+      aria-label="Loading"
+    />
+  }
+  @default {
+    <div class="p-progressBar-wrapper">
+      <p-progressBar
+        mode="indeterminate"
+        [value]="50"
+      ></p-progressBar>
+    </div>
+  }
+}
+{{ loadingText }}
+

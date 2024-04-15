@@ -5,9 +5,7 @@
 :root {
   --side-navigation-width: 28rem;
   --demo-content-width: 840px;
-
-  @include media ('max', 'tablet') {
-
+  @include media("max", "tablet") {
   }
 }
 
@@ -22,7 +20,7 @@ body:has(demo-menu.--is-hidden) {
   &:has(demo-menu) {
     padding-left: var(--side-navigation-width);
 
-    @include media ('max', 800 ) {
+    @include media("max", 800) {
       padding-left: 5.6rem;
     }
   }
@@ -30,14 +28,12 @@ body:has(demo-menu.--is-hidden) {
 
 .page-content {
   flex-grow: 1;
-
 }
 
 .main {
   max-width: var(--demo-content-width);
   margin-left: auto;
   margin-right: auto;
-  /* margin-top: 50px;*/
   padding-bottom: 100px;
   padding-left: 20px;
   padding-right: 20px;
@@ -51,11 +47,9 @@ body:has(demo-menu.--is-hidden) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
 
-  @include media('max', 480) {
+  @include media("max", 480) {
     grid-template-columns: 1fr;
-
   }
-
 
   grid-gap: 1rem;
 
@@ -81,14 +75,13 @@ body:has(demo-menu.--is-hidden) {
   }
 
   .section-title {
-    @include title('h2');
+    @include title("h2");
     margin-top: 3rem;
     margin-bottom: 1rem;
 
     &.--subtitle {
-      @include title('h4');
+      @include title("h4");
     }
-
   }
 
   .section-box + .section-title,
@@ -112,7 +105,7 @@ body:has(demo-menu.--is-hidden) {
   &.--transparent {
     background-color: transparent;
   }
-  
+
   &.--large {
     grid-column: 1 / -1;
     min-height: 300px;
@@ -121,10 +114,10 @@ body:has(demo-menu.--is-hidden) {
   &.--extended {
     grid-column: 1 / -1;
     min-height: 300px;
-    
+
     --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--side-navigation-width)}) / -2);
 
-    @include media('min', 1124) {
+    @include media("min", 1124) {
       margin-left: var(--extended-box-offset);
       margin-right: var(--extended-box-offset);
     }
@@ -141,8 +134,6 @@ body:has(demo-menu.--is-hidden) {
   }
 }
 
-
-    
 p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);
   border-color: var(--theme-border-divider);

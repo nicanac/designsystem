@@ -3,6 +3,7 @@
 
     max-width: 20rem;
     padding: 0;
+    pointer-events: auto !important;
 
     &-left {
         margin-left: calc(#{var(--tooltip-offset)} * -1);
@@ -10,7 +11,7 @@
 
     &-right {
         margin-left: var(--tooltip-offset);
-  
+
     }
 
     &-top {
@@ -22,7 +23,7 @@
     }
 
 
-    
+
     &:has(.p-tooltip-text > *) {
         --theme-tooltip-surface : var(--color-white);
         --theme-tooltip-text : var(--color-blue-dark);
@@ -49,7 +50,7 @@
 
     }
 
-    
+
     .p-tooltip-top &,
     .p-tooltip-bottom & {
         transform: translate(0) scaleX(.8);
@@ -64,17 +65,29 @@
 .p-tooltip-text {
     @include text-small;
 
-    h2,h3,h4,h5 {
-        @include title('h5');
+     &:has( > * ) {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+
+    }
+
+    h2,h3,h4,h5, h6 {
+        @include title('h6');
         margin-bottom: 0em;
     }
 }
 
-.tooltip-icon {
-    @include make-circle-icon;
-    padding: 0;
 
-    p-button & {
-        display: flex;
+
+.p-tooltip {
+    p {
+        margin: 0;
+    }
+
+    a {
+        margin-top: 0;
     }
 }

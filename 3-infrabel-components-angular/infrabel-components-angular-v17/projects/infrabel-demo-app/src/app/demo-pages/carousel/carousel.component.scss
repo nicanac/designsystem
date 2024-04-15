@@ -1,0 +1,27 @@
+:host ::ng-deep {
+  .p-carousel-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p-carousel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .p-header-navigation {
+      display: flex;
+      gap: 1rem;
+    }
+  }
+  .p-carousel-item {
+    padding: 0 5px;
+  }
+}
+
+.carousel-container {
+  padding: 2rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  width: 100%;
+  position: relative;
+}

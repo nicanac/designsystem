@@ -1,11 +1,51 @@
 {
   "infrabel": {
+    "add": "Add",
+    "delete": "Delete",
+    "faq": "FAQ",
+    "goToCheckout": "Aller au checkout",
+    "markAsRead": "Mark as read",
+    "noFaq": "There is no FAQ",
+    "noNotifications": "You have no notifications",
+    "notifications": "Notifications",
+    "optional": "Optional",
+    "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "remove": "Remove",
+    "search": "Search..",
+    "seeAll": "See all",
+    "clearAll": "Clear all",
+    "shoppingBasket": "Shopping Basket",
+    "shoppingBasket.empty": "Your shopping basket is empty",
+    "showBasket": "See Shopping basket",
     "units": {
       "hour": {
         "long": "hour",
         "short": "h"
       }
     },
-    "pageReport": "Showing {first} to {last} of {totalRecords} entries"
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
+      "invalidFileSizeMessageDetail": "maximum upload size is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Invalid file type, ",
+      "invalidFileTypeMessageDetail": "allowed file types: {0}.",
+      "invalidFileLimitMessageDetail": "limit is {0} at most.",
+      "invalidFileLimitMessageSummary": "Maximum number of files exceeded, ",
+      "invalidFileHttpResponse": "code: {0} - url: {1} - type: {2}",
+      "invalidFileErrorEvent": "{0} - line: {1} - column: {2}",
+      "invalidFileNamePattern": "file name (or extension) is invalid",
+      "invalidFileNameRequired": "file name is required",
+      "invalidUrlDocumentPattern": "url document is invalid",
+      "defaultLabel": "Drag and drop one or more files to upload",
+      "draggedLabel1": "Drop your files here",
+      "draggedLabel2": "And your files will be added to the upload list",
+      "supportedFiles": "Supported files: ",
+      "uploading": "Uploading",
+      "uploaded": "Uploaded",
+      "files": "files",
+      "remaining": "remaining",
+      "stopped": "Stopped",
+      "urlDocument": "URL Document",
+      "addNewUrlDocument": "Add a new URL document"
+    }
   }
 }

@@ -1,5 +1,6 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -13,8 +14,8 @@ import { FormsModule } from '@angular/forms';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
+import { PositionDirective } from '../position/position.directive';
 import { InfUtils } from './../inf-utils';
-
 
 export interface LanguageOption {
   label: string;
@@ -44,10 +45,11 @@ export const defaultConfig: AppLanguages = {
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
-  imports: [DropdownModule, CommonModule, FormsModule],
+  imports: [NgClass, DropdownModule, FormsModule, PositionDirective],
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();

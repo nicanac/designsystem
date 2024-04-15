@@ -1,5 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ThemeSwitchComponent } from './theme-switch.component';
+import { ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+export async function runOnPushChangeDetection<T>(cf: ComponentFixture<T>) {
+  const cd = cf.debugElement.injector.get<ChangeDetectorRef>(
+    // tslint:disable-next-line:no-any
+    ChangeDetectorRef as any,
+  );
+  cd.markForCheck();
+  cd.detectChanges();
+  await cf.whenStable();
+  await cf.whenRenderingDone();
+}
 
 describe('ThemeSwitchComponent', () => {
   let component: ThemeSwitchComponent;
@@ -14,24 +25,19 @@ describe('ThemeSwitchComponent', () => {
     component = fixture.componentInstance;
     // @ts-ignore
     component.document = document;
-    fixture.detectChanges();
+    await runOnPushChangeDetection(fixture);
     component.ngOnInit();
-    fixture.detectChanges();
+    await runOnPushChangeDetection(fixture);
   });
 
   it('should create a stylesheet tag', async () => {
-    fixture.whenStable();
-    fixture.whenRenderingDone();
-    fixture.detectChanges();
     // @ts-ignore
     expect(component.document.getElementById('style-mode')).toBeTruthy();
   });
 
   it('should switch theme', async () => {
     component.theme = 'dark';
-    await fixture.whenStable();
-    await fixture.whenRenderingDone();
-    fixture.detectChanges();
+    await runOnPushChangeDetection(fixture);
     // @ts-ignore
     expect(window.localStorage.getItem('inf-theme')).toBe('dark');
     // @ts-ignore

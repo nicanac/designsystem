@@ -393,6 +393,7 @@ p-calendar {
       color: var(--theme-text);
     }
   }
+
   chevrondownicon,
   chevronupicon {
     display: block;
@@ -422,7 +423,67 @@ p-calendar {
       content: "\f077";
     }
   }
-  .p-timepicker > div {
-    display: block;
-  }
+
 }
+
+
+
+p-calendar .p-datepicker.p-datepicker-timeonly {
+  width: auto;
+  padding: var(--spacing-l) var(--spacing-xxl);
+
+  .p-timepicker {
+      padding: 0;
+      user-select: none;
+
+      & > div {
+          display: block;
+          padding: 0;
+
+          span {
+            @include text-default;
+            display: inline-flex;
+            align-items: center; 
+            height: 2.4rem;
+
+            &.p-timepicker-unit {
+              margin-left: var(--spacing-xs);
+              @include text-xs;
+            }
+          }
+      }
+      
+      .p-hour-picker,
+      .p-minute-picker,
+      .p-second-picker,
+      .p-ampm-picker {
+         span:first-of-type {
+          width: 1.8rem;
+          white-space: nowrap;
+         }
+      }
+      
+      button.p-link {
+          width: var(--spacing-xxl);
+          height: var(--spacing-xxl);
+
+          margin: 0;
+
+          &:hover {
+            background-color: transparent;
+          }
+      }
+
+      .p-separator {
+          display: inline-flex;
+          justify-content: center;
+          width: var(--spacing-xxl);
+          margin: 0 var(--spacing-s);
+      }
+
+      .p-ampm-picker {
+          margin-left: var(--spacing-xxl);
+      }
+
+    }
+} 

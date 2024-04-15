@@ -1,15 +1,16 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { AccordionModule } from 'primeng/accordion';
-import { TagModule } from 'primeng/tag';
-import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
-import { LabelTextDirective, PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
-import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
 import { CheckboxModule } from 'primeng/checkbox';
+import { ChipModule } from 'primeng/chip';
+import { DropdownModule } from 'primeng/dropdown';
+import { InputTextModule } from 'primeng/inputtext';
+import {
+  LabelTextDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface ListElement {
   name: string;
@@ -22,21 +23,19 @@ interface ListElement {
   standalone: true,
   imports: [
     FormsModule,
-    CommonModule,
     DemoPageTitleComponent,
     AccordionModule,
-    TagModule,
-    BadgeModule,
+    ChipModule,
     ButtonModule,
     LabelTextDirective,
     InputTextModule,
     PositionDirective,
     DropdownModule,
-    CheckboxModule],
+    CheckboxModule,
+  ],
   templateUrl: './accordion.component.html',
-  styleUrl: './accordion.component.scss'
+  styleUrl: './accordion.component.scss',
 })
-
 export class AccordionComponent {
   cities: ListElement[];
   selectedCity1: ListElement;
@@ -49,5 +48,5 @@ export class AccordionComponent {
       { name: 'Paris', code: 'PRS' },
     ];
   }
-
 }
+

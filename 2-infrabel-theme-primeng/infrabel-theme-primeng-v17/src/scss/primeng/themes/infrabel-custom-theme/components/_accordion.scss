@@ -1,0 +1,298 @@
+p-accordion {
+  width: 100%;
+}
+
+.p-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  width: 100%;
+
+  & > * {
+    display: block;
+    width: 100%;
+  }
+
+  &.p-accordion--borderless {
+    gap: 0;
+  }
+}
+
+.p-accordion-tab {
+  @include tile-base;
+
+  border-radius: var(--radius-l);
+  transition: border-radius 0.4s ease;
+  overflow: hidden;
+
+  .p-accordion & {
+    margin-bottom: 0;
+  }
+
+  &:has(.p-accordion-header.p-highlight) {
+    overflow: visible;
+  }
+
+  .p-accordion-toggle-icon {
+    display: none;
+  }
+
+  &.p-accordion-tab-active {
+    @include tile-selected;
+  }
+
+  &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
+    @include tile-focus;
+  }
+}
+
+.p-accordion-header-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+  min-height: 7.2rem;
+  border: none;
+  border-radius: var(--radius-l);
+  color: currentColor;
+  transition: border-radius 0.4s ease;
+
+  @include media('max', 'phone') {
+    padding-left: var(--main-grid-margin);
+    padding-right: var(--main-grid-margin);
+  }
+
+  .p-accordion-header.p-highlight & {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  &::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Pro';
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: currentColor;
+    background-color: transparent;
+
+    .p-accordion-header.p-highlight & {
+      transform: rotate(-180deg);
+    }
+  }
+}
+
+.p-accordion-content {
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  // padding-top: 0;
+
+  @include media('max', 'phone') {
+    padding-left: var(--main-grid-margin);
+    padding-right: var(--main-grid-margin);
+  }
+
+  p {
+    @include text-small;
+    margin-top: 0;
+  }
+}
+
+.p-accordion-header-text {
+  margin-right: auto;
+  @include text-large;
+  font-weight: 500;
+  color: currentColor;
+}
+
+.p-accordion-footer {
+  @include text-small;
+  margin-left: calc(#{var(--spacing-xl)} * -1);
+  margin-right: calc(#{var(--spacing-xl)} * -1);
+  margin-bottom: calc(#{var(--spacing-l)} * -1);
+  padding-top: var(--spacing-l);
+  padding-bottom: var(--spacing-l);
+  padding-left: var(--spacing-xl);
+  width: calc(100% + (#{var(--spacing-xl)} * 2));
+  background-color: var(--theme-accordion-hover);
+  border-bottom-left-radius: var(--radius-l);
+  border-bottom-right-radius: var(--radius-l);
+}
+
+// Borderless accordion
+// //////////////////
+
+.p-accordion--borderless > p-accordiontab {
+  & > .p-accordion-tab {
+    border-radius: 0;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    margin-bottom: 0;
+
+    & > .p-accordion-header .p-accordion-header-link {
+      border-radius: 0;
+    }
+
+    &.p-accordion-tab-active {
+      border-color: var(--theme-border-divider);
+
+      & > .p-accordion-header > .p-accordion-header-link {
+        background-color: var(--theme-bg-page);
+      }
+    }
+  }
+}
+
+// FAQ accordion
+// //////////////////
+
+.p-accordion--faq {
+  .p-accordion-header.p-highlight .p-accordion-header-link {
+    padding-top: var(--spacing-m);
+    padding-bottom: var(--spacing-m);
+  }
+
+  .p-accordion-content {
+    padding-left: var(--spacing-xxl);
+    padding-right: var(--spacing-xxl);
+  }
+}
+
+// Disabled Accordion
+// //////////////////
+
+.p-accordion-tab:has(.p-accordion-header.p-disabled) {
+  pointer-events: none;
+  border-color: var(--theme-border-divider);
+
+  .p-chip {
+    color: currentColor;
+    background-color: transparent;
+  }
+
+  .p-accordion--borderless & {
+    background-color: transparent;
+    border-color: var(--theme-border-divider);
+  }
+}
+.p-accordion-header.p-disabled {
+  color: var(--theme-text-disabled);
+}
+
+// Accordion 2nd level
+// //////////////////
+
+p-accordion {
+  p-accordion {
+    & > .p-accordion {
+      gap: 0;
+    }
+    p-accordiontab {
+      & > .p-accordion-tab {
+        border-radius: 0;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        margin-bottom: 0;
+
+        & > .p-accordion-header {
+          .p-accordion-header-link {
+            padding-left: var(--spacing-m);
+            padding-top: var(--spacing-l);
+            padding-bottom: var(--spacing-l);
+            border-radius: 0;
+            min-height: 5.6rem;
+
+            .p-accordion-header-text {
+              @include text-default;
+              font-weight: 600;
+            }
+          }
+
+          &.p-highlight .p-accordion-header-link {
+            &::after {
+              background-color: var(--theme-bg-page);
+            }
+          }
+        }
+
+        & > .p-toggleable-content > .p-accordion-content {
+          @include media('max', 'phone') {
+            padding-left: 0;
+            padding-right: 0;
+          }
+        }
+      }
+
+      &:last-child > .p-accordion-tab {
+        border-bottom: 0;
+      }
+    }
+  }
+}
+
+
+// Accordion 3nd level
+// //////////////////
+
+p-accordion {
+  p-accordion {
+    p-accordion {
+      & > .p-accordion {
+        gap: var(--spacing-s);
+      }
+      p-accordiontab {
+        .p-accordion-tab {
+          @include tile-base;
+          .p-accordion-header {
+            .p-accordion-header-link {
+              padding-top: var(--spacing-l);
+              padding-bottom: var(--spacing-l);
+              min-height: 5.6rem;
+              border-radius: var(--radius-l);
+              color: currentColor;
+              transition: border-radius 0.4s ease;
+   
+              .p-accordion-header-text {
+                @include text-default;
+                font-weight: 400;
+              }
+            }
+
+            &.p-highlight .p-accordion-header-link {
+              border-bottom-left-radius: 0;
+              border-bottom-right-radius: 0;
+              
+              &::after {
+                background-color: var(--theme-bg-page-lvl-100);
+              }
+            }
+          }
+          & > .p-toggleable-content > .p-accordion-content {
+            padding-left: var(--spacing-xl);
+            padding-right: var(--spacing-xl);
+
+            @include media('max', 'phone') {
+              padding: var(--spacing-l) var(--spacing-xl);
+            }
+          }
+
+          &.p-accordion-tab-active {
+            border-color: var(--theme-border-divider);
+
+            & > .p-accordion-header > .p-accordion-header-link {
+              background-color: var(--theme-accordion-hover);
+            }
+          }
+        }
+        &:last-child > .p-accordion-tab {
+          border-bottom: solid var(--theme-border-divider) 1px;
+        }
+      }
+    }
+  }
+}

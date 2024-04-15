@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import { AvatarModule } from 'primeng/avatar';
 import { ListboxModule } from 'primeng/listbox';
-import { CommonModule } from '@angular/common';
-import { FormsModule, FormControl, FormGroup, ReactiveFormsModule  } from '@angular/forms';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import {AvatarModule} from 'primeng/avatar';
 
 interface City {
   name: string;
@@ -19,13 +23,13 @@ interface Country {
 @Component({
   selector: 'listbox',
   standalone: true,
-  imports: [CommonModule,
-            MultiSelectModule,
-            FormsModule,
-            ReactiveFormsModule,
-            ListboxModule,
-            DemoPageTitleComponent,
-            AvatarModule],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    ListboxModule,
+    DemoPageTitleComponent,
+    AvatarModule,
+  ],
   templateUrl: './listbox.component.html',
   styleUrl: './listbox.component.scss',
 })
@@ -36,7 +40,10 @@ export class ListboxComponent {
 
   countries!: Country[];
 
-  items = Array.from({ length: 10 }, (_, i) => ({ label: `Item${i}`, value: i }));
+  items = Array.from({ length: 10 }, (_, i) => ({
+    label: `Item${i}`,
+    value: i,
+  }));
   remove = Array.from({ length: 5 }, (_, i) => ({ label: 'Item', value: i }));
 
   selectedCity!: City;
@@ -81,9 +88,8 @@ export class ListboxComponent {
 
     this.formGroup = new FormGroup({
       selectedCity: new FormControl<City | null>(null),
-      selectedCountry: new FormControl<Country | null>(null)
+      selectedCountry: new FormControl<Country | null>(null),
     });
-
   }
 
   onSelectAllChange(event: any) {
@@ -93,15 +99,13 @@ export class ListboxComponent {
   }
 
   onChange(event: any) {
-      const { originalEvent, value } = event;
-      if(value) this.selectAll = value.length === this.items.length;
+    const { originalEvent, value } = event;
+    if (value) this.selectAll = value.length === this.items.length;
   }
 
-  deleteItem(item: any): void{
-    const index = this.citiesRemove.findIndex(i => i.name === item.name);
-    console.log(index);
+  deleteItem(item: any): void {
+    const index = this.citiesRemove.findIndex((i) => i.name === item.name);
     this.citiesRemove.splice(index, 1);
-  };
-
+  }
 }
 
