@@ -7,6 +7,7 @@ export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/catalog/catalog.component';
+export * from './lib/circle-stepper/circle-stepper.component';
 export * from './lib/counter/counter.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/help/help.component';

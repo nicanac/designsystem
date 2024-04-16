@@ -1,3 +1,6 @@
+// Mixins
+// ----------------------------------------------------------------
+
 @mixin hide-scrollbar {
   &::-webkit-scrollbar {
     display: none;
@@ -9,6 +12,8 @@
 }
 
 @mixin make-custom-scrollbar($direction: 'y') {
+    overflow-#{$direction}: auto;
+
     /* width */
     &::-webkit-scrollbar {
       @if($direction == 'x') {
@@ -35,4 +40,18 @@
     &::-webkit-scrollbar-thumb:hover {
         background: var(--theme-primary);
     }
+}
+
+
+// Styles
+// ----------------------------------------------------------------
+
+.overflow-scroll-y {
+  padding-right: var(--spacing-s);
+  @include make-custom-scrollbar('y');
+}
+
+.overflow-scroll-x {
+  padding-bottom: var(--spacing-s);
+  @include make-custom-scrollbar('x');
 }

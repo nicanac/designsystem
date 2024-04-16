@@ -4,9 +4,9 @@
   <div class="section-box --large">
     <form
       [formGroup]="horizontalForm"
-      (ngSubmit)="submitForm()"
+      (ngSubmit)="submitHorizontalForm()"
     >
-      <p-stepper [(activeStep)]="activeIndex">
+      <p-stepper [(activeStep)]="activeHorizontalIndex">
         <p-stepperPanel>
           <ng-template
             pTemplate="header"
@@ -88,7 +88,7 @@
               <p-button
                 (click)="moveToNextHorizontalStep(nextCallback)"
                 label="Next"
-                [disabled]="isHorizontalButtonDisabled()"
+                [disabled]="!horizontalForm.get('step1').valid"
               />
             </div>
           </ng-template>
@@ -163,7 +163,7 @@
               <p-button
                 (click)="moveToNextHorizontalStep(nextCallback)"
                 label="Next"
-                [disabled]="isHorizontalButtonDisabled()"
+                [disabled]="!horizontalForm.get('step2').valid"
               />
             </div>
           </ng-template>
@@ -258,12 +258,12 @@
     </form>
   </div>
 
-  <h3 class="section-title --subtitle">Vertical stepper with accordion</h3>
-  <div class="section-box --large">
-    {{ activeVerticalIndex }}
+  <h3 class="section-title --subtitle">Vertical and circle stepper</h3>
+  <div class="section-box">
+    <h4>Vertical Stepper</h4>
     <form
       [formGroup]="verticalForm"
-      (ngSubmit)="submitForm()"
+      (ngSubmit)="submitVerticalForm()"
     >
       <p-accordion
         (activeIndexChange)="activeVerticalIndexChange($event)"
@@ -276,7 +276,6 @@
               class="p-stepper-header-title"
               [ngClass]="{ 'p-valid': verticalStepValidations[0] }"
               aria-label="Step 1"
-              (click)="clickOnVerticalStepNumber(0)"
             ></button>
             <p-stepperSeparator
               [ngClass]="{
@@ -343,7 +342,7 @@
               <p-button
                 (click)="moveToNextVerticalStep()"
                 label="Next"
-                [disabled]="isVerticalButtonDisabled()"
+                [disabled]="!verticalForm.get('step1').valid"
               />
             </div>
           </p-accordionTab>
@@ -356,7 +355,6 @@
               class="p-stepper-header-title"
               [ngClass]="{ 'p-valid': verticalStepValidations[1] }"
               aria-label="Step 2"
-              (click)="clickOnVerticalStepNumber(1)"
             ></button>
             <p-stepperSeparator
               [ngClass]="{
@@ -400,14 +398,14 @@
 
             <div class="button-group">
               <p-button
-                (click)="moveToNextVerticalStep()"
+                (click)="moveToPrevVerticalStep()"
                 label="Previous"
                 severity="secondary"
               />
               <p-button
-                (click)="moveToPrevVerticalStep()"
+                (click)="moveToNextVerticalStep()"
                 label="Next"
-                [disabled]="isVerticalButtonDisabled()"
+                [disabled]="!verticalForm.get('step2').valid"
               />
             </div>
           </p-accordionTab>
@@ -420,7 +418,6 @@
               class="p-stepper-header-title"
               [ngClass]="{ 'p-valid': verticalStepValidations[2] }"
               aria-label="Step 3"
-              (click)="clickOnVerticalStepNumber(2)"
             ></button>
             <p-stepperSeparator
               [ngClass]="{
@@ -490,5 +487,172 @@
       </p-accordion>
     </form>
   </div>
+
+  <div class="section-box">
+    <h4>Circle Stepper</h4>
+    <inf-circle-stepper
+      [steps]='circleStepperStepTitles'
+      [activeStep]='activeCircleIndex'></inf-circle-stepper>
+
+    <form
+      [formGroup]="circleForm"
+      (ngSubmit)="submitCircleForm()">
+      @if (activeCircleIndex === 0) {
+        <div formGroupName="step1">
+          <inf-input-wrapper
+            labelText="step1 input1 (required)"
+            labelFor="circle_step1input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input2 (required)"
+            labelFor="circle_step1input2"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input2']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input2']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input3 (required)"
+            labelFor="circle_step1input3"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input3']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input3']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 1) {
+        <div formGroupName="step2">
+          <inf-input-wrapper
+            labelText="step2 input1 (required)"
+            labelFor="circle_step2input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step2', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step2', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step2input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step2 input2"
+            labelFor="circle_step2input2"
+          >
+            <input
+              #input
+              id="circle_step2input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 2) {
+        <div formGroupName="step3">
+          <inf-input-wrapper
+            labelText="step3 input1"
+            labelFor="circle_step3input1"
+          >
+            <input
+              #input
+              id="circle_step3input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input2"
+            labelFor="vertical_step3input2"
+          >
+            <input
+              #input
+              id="circle_step3input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input3"
+            labelFor="step3input3"
+          >
+            <input
+              #input
+              id="circle_step3input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+
+      <div class="button-group">
+        @if (activeCircleIndex > 0) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex - 1"
+            label="Previous"
+            severity="secondary"
+          />
+        }
+        @if (activeCircleIndex < 2) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex + 1"
+            label="Next"
+            [disabled]="isNextCircleStepDisabled()"
+          />
+        } @else {
+          <p-button
+            type="submit"
+            label="Submit"
+            [disabled]="!circleForm.valid"
+          />
+        }
+      </div>
+    </form>
+  </div>
+
 </section>
 

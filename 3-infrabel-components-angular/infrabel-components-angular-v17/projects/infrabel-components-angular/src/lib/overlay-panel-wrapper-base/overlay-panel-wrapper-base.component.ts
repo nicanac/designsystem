@@ -39,7 +39,7 @@ export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
   }
 
   override toggle(e: any, target?: any) {
-    this.target = target || event.currentTarget || event.target;
+    this.target = target || e.currentTarget || e.target;
     if (this.customTemplate) {
       this.onClickBtn.emit(e);
       return;

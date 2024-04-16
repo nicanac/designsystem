@@ -28,12 +28,14 @@ import {
   InputTextComponent,
   LinkButtonComponent,
   ListComponent,
+  LoaderSpinnerComponent,
   LogoPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
   RangeDatePickerComponent,
+  ScrollbarPageComponent,
   SearchBarComponent,
   SheetDialogComponent,
   StatusComponent,
@@ -50,7 +52,6 @@ import {
   CarouselComponent,
   ContentLayoutComponent
 } from './demo-pages';
-import {LoaderSpinnerComponent} from "./demo-pages/loader-spinner/loader-spinner.component";
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -432,13 +433,13 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'scrollbar',
-    component: EmptyPageComponent,
+    component: ScrollbarPageComponent,
     title: 'Scrollbar',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'divider',
