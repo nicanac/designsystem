@@ -40,25 +40,3 @@ $directions: (
     }
 }
 
-// Breakpoints
-@each $break, $value in get-in-map($vars, 'breakpoints') {
-    @include media('min', $break) {
-        @each $prefix, $property in $propertyPrefix {
-            @each $key, $value in $spacers {
-                .#{$break}\:-#{$prefix}-#{$key} {
-                    #{$property}: var(--spacing-#{$key}) !important;
-                }
-        
-                @each $directionKey, $directionMap in $directions {
-                    .#{$break}\:-#{$prefix}#{$directionKey}-#{$key} {
-            
-                        @each $direction in $directionMap {
-                            #{$property}-#{$direction}: var(--spacing-#{$key}) !important;
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
