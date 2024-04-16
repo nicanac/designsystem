@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Inject, Renderer2} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../primeng-modules';
 
@@ -6,6 +6,8 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
+import { InfUtils } from '../../../infrabel-components-angular/src/public-api';
+import {DOCUMENT} from "@angular/common";
 
 @Component({
   selector: 'app-root',
@@ -19,13 +21,20 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
     lib.SwipeComponent,
     DemoMenuComponent,
     ...primeNGModules,
-    TranslateModule,
+    TranslateModule
   ],
   providers: [TranslateService],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
 export class AppComponent {
+
+  constructor(@Inject(DOCUMENT) private document: Document,
+              renderer: Renderer2) {
+    InfUtils.handleInputFocus(document, renderer);
+  }
+
   title = 'Infrabel Library demo app';
+
 }
 
