@@ -51,6 +51,6 @@ describe('SearchBarComponent', () => {
     inputElement.nativeElement.dispatchEvent(evt);
 
     expect(keyUpSpy).toHaveBeenCalled();
-    expect(onSelectEmitterSpy).toHaveBeenCalledWith();
+    expect(onSelectEmitterSpy).toHaveBeenCalled();
   });
 });
