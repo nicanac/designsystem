@@ -1,67 +1,67 @@
+inf-theme-switch p-inputSwitch {
+  display: flex;
 
-#ipsw-theme-switch {
-    display: flex;
+  .p-inputswitch {
+    display: inline-block;
 
-    .p-inputswitch {
-        display: inline-block;
-        
-        .p-inputswitch-slider {   
-            color: var(--theme-text);
-            border: solid 1px currentColor;
-            background-color: transparent;
-        
-            &::before, &::after {
-                position: absolute;
-                display: block;
-                top: 50%;
-                right: .4rem;
-                bottom: auto;
-                left: auto;
-                transform-origin: center center;
+    .p-inputswitch-slider {
+      color: var(--theme-text);
+      border: solid 1px currentColor;
+      background-color: transparent;
 
-                font-family: 'Font Awesome 6 Pro';
-                color: currentColor;
-                background-color: transparent;
-                width: $inputSwitchHandleWidth;
-                height: $inputSwitchHandleHeight;
-                border-radius: 0;
-                transition-property: transform;
-                transition-timing-function: linear;
-                transition-duration: .4s;
-                margin-top: 0;
-            }
-    
-            &::before {
-                content: '\e0c9';
-                opacity: 0;
-                transform: translate(calc(($inputSwitchHandleWidth - 0.2rem ) * -1), -50%) rotate(-45deg);
-            }
-            &::after {
-                content: '\f186';
-                opacity: 1;
-                transform: translate(calc(($inputSwitchHandleWidth - 0.2rem ) * -1), -50%) rotate(0deg);
+      &::before,
+      &::after {
+        position: absolute;
+        display: block;
+        top: 50%;
+        right: 0.4rem;
+        bottom: auto;
+        left: auto;
+        transform-origin: center center;
 
-            }
-          }
-    
-          &.p-inputswitch-checked {
-            .p-inputswitch-slider {
-                   &::before {
-                    opacity: 1;
-                    transform: translate(0, -50%) rotate(0);
-                }
-                &::after {
-                    opacity: 0;
-                    transform: translate(0, -50%) rotate(45deg);
-                }
-            }
-        }
-    
+        font-family: "Font Awesome 6 Pro";
+        font-weight: 900;
+        color: currentColor;
+        background-color: transparent;
+        width: $inputSwitchHandleWidth;
+        height: $inputSwitchHandleHeight;
+        border-radius: 0;
+        transition-property: transform;
+        transition-timing-function: linear;
+        transition-duration: 0.4s;
+        margin-top: 0;
+        animation: none;
+      }
+
+      &::before {
+        content: "\e0c9";
+        opacity: 0;
+        transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(-45deg);
+      }
+      &::after {
+        content: "\f186";
+        opacity: 1;
+        transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(0deg);
+      }
     }
 
-    .p-inputswitch:hover {
-        .p-inputswitch-slider {
-            background-color: var(--theme-transparent-hover);
+    &.p-inputswitch-checked {
+      .p-inputswitch-slider {
+        &::before {
+          opacity: 1;
+          transform: translate(0, -50%) rotate(0);
         }
+        &::after {
+          opacity: 0;
+          transform: translate(0, -50%) rotate(45deg);
+        }
+      }
     }
+  }
+
+  .p-inputswitch:hover {
+    .p-inputswitch-slider {
+      background-color: var(--theme-transparent-hover);
+    }
+  }
 }

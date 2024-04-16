@@ -1,7 +1,7 @@
 // Headings
 // ----------------------------------------------------------------
 @mixin title-base {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   font-weight: 500;
   margin-top: 0;
   margin-bottom: 0.5em;
@@ -21,7 +21,7 @@
 // Texts
 // ----------------------------------------------------------------
 @mixin text-base {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-main);
   font-weight: 400;
 }
 
@@ -30,11 +30,22 @@
   font-size: var(--fz-default);
 }
 
+
+@mixin text-xs {
+  @include text-base();
+  font-size: var(--fz-text-xs);
+}
+
 @mixin text-small {
   @include text-base();
   font-size: var(--fz-text-s);
 }
 
+@mixin text-large {
+  @include text-base();
+  font-size: var(--fz-text-l);
+  line-height: 1.34;
+}
 
 // Labels
 // ----------------------------------------------------------------
@@ -42,4 +53,13 @@
   @include text-base();
   font-weight: 500;
   font-size: var(--fz-text-s);
+}
+
+p {
+  margin-top: 0;
+  line-height: 1.45;
+}
+
+strong, b {
+  font-weight: 600;
 }

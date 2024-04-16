@@ -13,7 +13,7 @@ const noIcon: false = false;
 function tag(label: string, hasIcon: boolean, isDisabled: boolean): Tag {
   return {
     label: label,
-    iconClass: hasIcon ? 'far fa-icons' : null,
+    icon: hasIcon ? 'far fa-icons' : null,
     disabled: isDisabled,
   } as Tag;
 }
@@ -78,7 +78,7 @@ describe('delete', () => {
       testData[i].thenTags,
     )}`, () => {
       const tagSet = new TagSet(testData[i].givenTags);
-      tagSet.delete(testData[i].whenDeleteByLabel);
+      tagSet.remove(testData[i].whenDeleteByLabel);
       containsExactlyInAnyOrderElementsOf(
         tagSet.values(),
         testData[i].thenTags,
@@ -294,3 +294,4 @@ describe('add', () => {
     });
   }
 });
+

@@ -1,32 +1,86 @@
 .appname-logo {
+  
+    position: relative;
     display: flex;
     align-items: center;
     font-weight: 800;
-    font-size: 2.7rem;
+    font-size: 2.8rem;
     line-height: 1;
     margin-bottom: 0;
-
-    @include media('min','tablet') {
-        font-size: 3.6rem;
+    gap: calc(#{var(--spacing-xs)} * 1.5) ;
+    
+    &:has(svg + .appname-logo-code) {
+        flex-direction: column;
+        gap: 0;
     }
 }
 
 .appname-logo-icon {
-    align-self: flex-start;
-    width: 2rem;
-    height: 2rem;
-    margin-right: var(--spacing-xs) ;
+    width: 2.6rem;
+    height: 2.6rem;
     flex-grow: 0;
     flex-shrink: 0;
-    margin-top: .15em;
+}
 
-    @include media('min','tablet') {
-        width: 2.6rem;
-        height: 2.6rem;
-        margin-right: .6rem ;
+.appname-logo-title {
+    &--long {
+        &:has(+ .appname-logo-title--short) {
+            @include media('max', 'tablet') {
+                display: none;
+            }
+            @include media('min', 'tablet') {
+                display: block;
+            }
+            & + .appname-logo-title--short {
+                @include media('max', 'tablet') {
+                    display: block;
+                }   
+                @include media('min', 'tablet') {
+                    display: none;
+                }   
+            }
+        }
     }
-    
-    path {
-        //fill: var(--theme-menu-primary); // Here change the color of the Infrabel Icon
-    } 
+
+    &--short {
+        display: none;
+
+        svg + & {
+            display: block;
+        }
+    }
+}
+
+
+.appname-logo-code {
+    display: none;
+    font-size: var(--fz-text-s);
+    font-weight: 600;
+    margin-top: -.25em;
+    text-shadow:
+    -2px -2px 0 var(--theme-bg-page-lvl-100),
+     0   -2px 0 var(--theme-bg-page-lvl-100),
+     2px -2px 0 var(--theme-bg-page-lvl-100),
+     2px  0   0 var(--theme-bg-page-lvl-100),
+     2px  2px 0 var(--theme-bg-page-lvl-100),
+     0    2px 0 var(--theme-bg-page-lvl-100),
+    -2px  2px 0 var(--theme-bg-page-lvl-100),
+    -2px  0   0 var(--theme-bg-page-lvl-100);
+
+    svg + & {
+        display: block;
+    }
+}
+
+.appname-logo--acro {
+    flex-direction: column;
+    gap: 0;
+
+    .appname-logo-title {
+    display: none !important;
+    }
+
+    .appname-logo-code {
+    display: block !important;
+    }
 }

@@ -1,18 +1,24 @@
-<div>
-  <!-- tag-set-edit -->
-  <div>
+<div class="p-tag-set">
+  <!-- tag-set-choice -->
+  <div class="p-tag-list">
     <!-- tag-scroller -->
     @for(tag of tagSet; track tag) {
-    <p-tag [rounded]="true" [style.background]="tag.disabled ? 'gray' : 'blue'">
-      @if(tag.iconClass) {
-      <i [class]="tag.iconClass"></i>
+    <p-tag
+      [rounded]="true"
+      [class]="{
+        'p-disabled': tag.disabled
+      }"
+      [value]="tag.label"
+    >
+      @if(tag.icon) {
+      <i [class]="tag.icon"></i>
       }
-      <span class="text-base">{{ tag.label }}</span>
       @if(removable) {
-      <button (click)="onRemoveTag(tag)">X</button
+      <button class="p-tag-remove"(click)="onRemoveTag(tag)"><i class="fa fa-close"></i></button
       ><!-- Cross icon injected by css -->
       }
     </p-tag>
     }
   </div>
 </div>
+

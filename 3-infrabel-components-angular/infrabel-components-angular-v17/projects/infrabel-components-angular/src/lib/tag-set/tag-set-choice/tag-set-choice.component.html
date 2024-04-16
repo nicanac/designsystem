@@ -1,14 +1,24 @@
-<div>
-    <!-- tag-set-choice -->
-    <div>
-      <!-- tag-scroller -->
-      @for(tag of tags; track tag) {
-      <p-tag (click)="onClickTag(tag)" [rounded]="true" [style.background]="tag.disabled ? tag.selected ? 'white' : 'gray' : tag.selected ? 'blue' : 'red'">
-        @if(tag.iconClass) {
-        <i [class]="tag.iconClass"></i>
-        }
-        <span class="text-base">{{ tag.label }}</span>
-      </p-tag>
+<div class="p-tag-set">
+  <!-- tag-set-choice -->
+  <div class="p-tag-list">
+    <!-- tag-scroller -->
+    @for(tag of tags; track tag) {
+    <p-tag
+      tabindex="0"
+      (click)="onClickTag(tag)"
+      (keydown)="onKeyDown($event, tag)"
+      [rounded]="true"
+      [class]="{
+        'p-highlight': tag.selected,
+        'p-disabled': tag.disabled,
+      }"
+      [value]="tag.label"
+    >
+      @if(tag.icon) {
+      <i [class]="tag.icon"></i>
       }
-    </div>
+    </p-tag>
+    }
   </div>
+</div>
+

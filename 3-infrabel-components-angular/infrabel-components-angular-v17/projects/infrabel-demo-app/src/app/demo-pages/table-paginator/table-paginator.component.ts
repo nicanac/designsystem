@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TableModule } from 'primeng/table';
-import { PaginatorDirective, TableDirective } from '../../../../../infrabel-components-angular/src/public-api';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { TranslateModule } from '@ngx-translate/core';
 import { PaginatorModule } from 'primeng/paginator';
+import { TableModule } from 'primeng/table';
+import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-table-paginator',
@@ -13,14 +13,12 @@ import { PaginatorModule } from 'primeng/paginator';
     PaginatorDirective,
     PaginatorModule,
     TableModule,
-    TableDirective,
-    CommonModule
+    TranslateModule,
   ],
   templateUrl: './table-paginator.component.html',
-  styleUrl: './table-paginator.component.scss'
+  styleUrl: './table-paginator.component.scss',
 })
-export class TablePaginatorComponent  {
-
+export class TablePaginatorComponent {
   cars = [
     { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
     { vin: '456', year: 2013, brand: 'Ford', color: 'Blue' },
@@ -51,13 +49,14 @@ export class TablePaginatorComponent  {
     { vin: '901234', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
     { vin: '1234', year: 2019, brand: 'Toyota', color: 'Gray' },
     { vin: '4567', year: 2020, brand: 'Ford', color: 'Purple' },
-    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' }
+    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' },
   ];
 
   cols = [
     { field: 'vin', header: 'VIN' },
     { field: 'year', header: 'Year' },
     { field: 'brand', header: 'Brand' },
-    { field: 'color', header: 'Color' }
+    { field: 'color', header: 'Color' },
   ];
 }
+

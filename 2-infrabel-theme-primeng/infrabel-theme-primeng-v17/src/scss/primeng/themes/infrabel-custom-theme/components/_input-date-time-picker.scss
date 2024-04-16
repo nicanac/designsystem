@@ -1,407 +1,489 @@
 p-calendar {
-    --p-calendar-width: 36rem;
+  --p-calendar-width: 36rem;
 
-    width: 100%;
+  width: 100%;
 
-    table {
-        border-collapse: collapse;
-        user-select: none;
-    }
-    .p-datepicker {
-        width: auto;
-        min-width: auto;
-        border-radius: var(--radius-l);
-        border: solid 1px var(--theme-border-divider);
-        box-shadow: var(--shadow-l);
-        width: var(--p-calendar-width);
+  table {
+    border-collapse: collapse;
+    user-select: none;
+  }
+  .p-datepicker {
+    width: var(--p-calendar-width);
+    min-width: auto;
+    border-radius: var(--radius-l);
+    border: solid 1px var(--theme-border-divider);
+    box-shadow: var(--shadow-l);
 
-        .p-datepicker-header {
-            margin-bottom: var(--spacing-xxl);
-            
-            .p-datepicker-next,
-            .p-datepicker-prev {
-                @extend .p-button;
-                @extend .p-button-icon-only;
-                @extend .p-button-text;
-                height: 3rem;
-                width: 3rem;
-            }
-        }
+    .p-datepicker-header {
+      margin-bottom: var(--spacing-xxl);
 
-        .p-datepicker-title {
-            button {
-                border: solid 1px var(--theme-borders);
-                padding: var(--spacing-m);
-
-                &::after {
-                    content:'\f0d7';
-                    font-family: 'Font Awesome 6 Pro';
-                    margin-left: var(--spacing-m);
-                    font-weight: normal;
-                }
-
-                &:hover {
-                    color: var(--theme-text);
-                    background-color: var(--theme-bg-items-hover);
-                }
-
-                &:not(:last-child) {
-                    margin-right: var(--spacing-s);
-                }
-            }
-        }
-
-        table.p-datepicker-calendar {
-            @include text-small;
-            margin: 0;
-
-            td {
-                > span {
-                    position: relative;
-                    background-color: transparent;
-                    overflow: visible;
-
-                    &::before {
-                        content:'';
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        right: 0;
-                        bottom: 0;
-                        border-radius: var(--radius-m);
-                        z-index: -1;
-                    }
-
-                    &.p-highlight {
-                        background-color: transparent;
-                        position: relative;
-    
-                        &::before {
-                            background-color: var(--theme-primary);
-                        }
-                    }
-                }
-
-                &:hover{
-                    > span {
-                        background-color: transparent;
-                    }
-
-                    > span:not(.p-highlight) {
-                        &::before {
-                            background-color: var(--theme-bg-items-hover);
-                        }
-                    }
-                }
-                
-
-                &.p-datepicker-today > span {
-                    &::before {
-                        border: solid 1px var(--theme-text);
-                    }
-                    &.p-disabled::before,
-                    &.p-highlight::before {
-                        border-color: transparent;
-                    }
-                }
-            }
-
-
-            td.p-datepicker-other-month > span {
-                &.p-disabled {
-                    opacity: 1;
-                    color: var(--theme-text-disabled);
-                }
-            }
-
-            tbody tr:first-child {
-                td.p-datepicker-other-month > span.p-disabled {
-                    text-decoration: line-through;
-                }
-            }
-
-        
-            // Style Range Days - From To Datepicker
-
-            @mixin firstday{
-                color: var(--theme-button-primary-text);
-
-                &::before {
-                    border-radius: var(--radius-m) 0 0 var(--radius-m);
-                    left: 0;
-                    right: 0;
-                    background-color: var(--theme-primary);
-                    box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-bg-items-hover);
-                }
-            }
-            
-            @mixin middleday{
-                color: var(--theme-text);
-
-                &::before {
-                    border-radius: 0;
-                    left: $calendarCellDatePadding * -1.5;
-                    right: $calendarCellDatePadding * -1.5;
-                    background-color: var(--theme-bg-items-hover);
-                }
-            }
-
-            @mixin middleday-firstofrow{
-                @include middleday;
-                &::before {
-                    left: 0;
-                    box-shadow: none;
-                }
-            }
-            
-            @mixin middleday-lastofrow{
-                @include middleday;
-                &::before {
-                    right: 0;
-                    box-shadow: none;
-                }
-            }
-            
-            @mixin lastday{
-                color: var(--theme-button-primary-text);
-
-                &::before {
-                    border-radius: 0 var(--radius-m) var(--radius-m) 0;
-                    background-color: var(--theme-primary);
-                    left: 0;
-                    right: 0;
-                    box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-bg-items-hover);
-                }
-            }
-            
-            @mixin hiddenday {
-                color: var(--theme-text-disabled);
-
-                &::before {
-                    opacity: .6;
-                }
-            }
-
-            tr {
-                &:first-child td:first-child:has(.p-highlight),
-                &:has(td:last-child > span:not(.p-highlight)) + tr td:first-child:has(.p-highlight),
-                td:not(:has(.p-highlight)) + td {
-                    & span.p-highlight {
-                        @include firstday();
-                    }
-                }
-
-                td:not(:has(.p-highlight)) + td:last-child span.p-highlight::before {
-                    box-shadow: none;
-                }
-
-                td:first-child:has(.p-highlight) {
-                    & span.p-highlight {
-                        @include middleday-firstofrow();
-                    } 
-                }
-
-                td,
-                td:has(span.p-disabled):has(div.p-hidden-accessible) + td,
-                &:has(+ td > span.p-disabled) {
-                    span.p-highlight {
-                        @include middleday();
-                    }
-                }
-
-                td:has(.p-highlight) + td:last-child:has(.p-highlight) {
-                    & span.p-highlight {
-                        @include middleday-lastofrow();
-                    } 
-                }
-
-                &:has(+ tr td:first-child > span:not(.p-highlight)),
-                &:last-child {
-                    td:has(+ td > span:not(.p-highlight)),
-                    td:has(.p-highlight) + td:last-child:has(.p-highlight) {
-                
-                        & span.p-highlight {
-                            @include lastday();
-                        }
-                    }
-                }
-
-                      
-                td:first-child:has(+ td > span:not(.p-highlight):first-child) > span.p-highlight::before {
-                    box-shadow: none !important;
-                }
-                
-                td:has(+ td > span.p-disabled + div.p-hidden-accessible) {
-                    span.p-highlight {
-                        @include middleday();
-                    }
-                }
-                td:not(:has(.p-highlight)) + td:has(+ td > span.p-disabled + div.p-hidden-accessible) {
-                    span.p-highlight {
-                        @include firstday();
-                    }
-                }
-            }
-
-            // Disabled Days
-            tr:first-child,
-            tr:last-child {
-                &:has(span.p-disabled) {
-                    td:has(div.p-hidden-accessible) {
-                        &:first-child,
-                        &:last-child {
-                            &:has(+ td > span.p-disabled + div.p-hidden-accessible )
-                            {
-                               span.p-disabled {
-                                   // @include firstday();
-                                   @include middleday();
-                                   @include hiddenday();
-                               }
-                           }  
-                        }
-
-                        &:has(+ td > span:last-child) {
-                            span.p-disabled {
-                                @include lastday();
-                                @include hiddenday();
-                            }
-                        }
-
-                        span.p-disabled {
-                            @include middleday();
-                            @include hiddenday();
-                        }
-                    }
-
-                    td:has(> span:last-child) {
-                        & + td:has(> span.p-disabled + div.p-hidden-accessible) {
-                            span.p-disabled {
-                                @include firstday();
-                                @include hiddenday();
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Unique Day
-            tr:has(div.p-hidden-accessible) {
-                td:has(span:last-child) + td:has(div.p-hidden-accessible):has(+ td > span:last-child) {
-                    span::before {
-                        left: 0;
-                        right: 0;
-                        border-radius: var(--radius-m);
-                        box-shadow: none;
-                    }
-                }
-            }
-            
-        }
-
-        .p-datepicker-buttonbar {
-            border-top: 0;
-        }
-
-
-        
-        // Multiple months
-        &.p-datepicker-multiple-month {
-            .p-datepicker-group {
-                border: none;
-            }
-
-            &:has(.p-datepicker-group:nth-child(2)) {
-                width: calc(#{ var(--p-calendar-width)} * 2);
-             }
-     
-             &:has(.p-datepicker-group:nth-child(3)) {
-                 width: calc(#{ var(--p-calendar-width)} * 3);
-             }
-
-             .p-datepicker-group {
-                .p-datepicker-calendar-container {
-                    position: relative;
-
-                    &::before {
-                        content: '';
-                        position: absolute;
-                        top: 0;
-                        left: calc($calendarPadding * -1);
-                        bottom: 0;
-                        border-left: solid var(--theme-border-divider) 1px;
-                    }
-                }
-
-                &:first-child .p-datepicker-calendar-container::before {
-                    left: auto;
-                    right: calc(($calendarPadding + .1rem) * -1);
-                } 
-             }
-
-             p-footer {
-                justify-content: flex-end;
-
-                & > * {
-                    flex-basis: auto;
-                }
-             }
-             
-        }
+      .p-datepicker-next,
+      .p-datepicker-prev {
+        @extend .p-button;
+        @extend .p-button-icon-only;
+        @extend .p-button-text;
+        height: 3rem;
+        width: 3rem;
+      }
     }
 
-    .p-monthpicker {
-        margin: 0;
+    .p-datepicker-title {
+      button {
+        border: solid 1px var(--theme-borders);
+        padding: var(--spacing-m);
 
-        .p-monthpicker-month {
-            padding-top: var(--spacing-s);
-            padding-bottom: var(--spacing-s);
+        &::after {
+          content: "\f0d7";
+          font-family: "Font Awesome 6 Pro";
+          margin-left: var(--spacing-m);
+          font-weight: normal;
         }
+
+        &:hover {
+          color: var(--theme-text);
+          background-color: var(--theme-bg-items-hover);
+        }
+
+        &:not(:last-child) {
+          margin-right: var(--spacing-s);
+        }
+      }
     }
 
-    .p-yearpicker {
-        margin: 0;
+    table.p-datepicker-calendar {
+      @include text-small;
+      margin: 0;
 
-        .p-yearpicker-year {
-            padding-top: var(--spacing-s);
-            padding-bottom: var(--spacing-s);
+      td {
+        > span {
+          position: relative;
+          margin: 0;
+          background-color: transparent;
+          overflow: visible;
+          z-index: 0;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--radius-m);
+            z-index: -1;
+          }
+
+          &.p-highlight {
+            background-color: transparent;
+            position: relative;
+
+            &::before {
+              background-color: var(--theme-primary);
+            }
+          }
         }
+
+        &:hover {
+          > span {
+            background-color: transparent;
+          }
+
+          > span:not(.p-highlight) {
+            &::before {
+              background-color: var(--theme-bg-items-hover);
+            }
+          }
+        }
+
+        &.p-datepicker-today > span {
+          &::before {
+            border: solid 1px var(--theme-text);
+          }
+          &.p-disabled::before,
+          &.p-highlight::before {
+            border-color: transparent;
+          }
+        }
+      }
+
+      td.p-datepicker-other-month > span {
+        &.p-disabled {
+          opacity: 1;
+          color: var(--theme-text-disabled);
+        }
+      }
+
+      tbody tr:first-child {
+        td.p-datepicker-other-month > span.p-disabled {
+          text-decoration: line-through;
+        }
+      }
+
+      // Style Range Days - From To Datepicker
+
+      @mixin firstday {
+        color: var(--theme-button-primary-text);
+
+        &::before {
+          border-radius: var(--radius-m) 0 0 var(--radius-m);
+          left: 0;
+          right: 0;
+          background-color: var(--theme-primary);
+          box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-bg-items-hover);
+        }
+      }
+
+      @mixin middleday {
+        color: var(--theme-text);
+
+        &::before {
+          border-radius: 0;
+          left: $calendarCellDatePadding * -1.5;
+          right: $calendarCellDatePadding * -1.5;
+          background-color: var(--theme-bg-items-hover);
+        }
+      }
+
+      @mixin middleday-firstofrow {
+        @include middleday;
+        &::before {
+          left: 0;
+          box-shadow: none;
+        }
+      }
+
+      @mixin middleday-lastofrow {
+        @include middleday;
+        &::before {
+          right: 0;
+          box-shadow: none;
+        }
+      }
+
+      @mixin lastday {
+        color: var(--theme-button-primary-text);
+
+        &::before {
+          border-radius: 0 var(--radius-m) var(--radius-m) 0;
+          background-color: var(--theme-primary);
+          left: 0;
+          right: 0;
+          box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-bg-items-hover);
+        }
+      }
+
+      @mixin hiddenday {
+        color: var(--theme-text-disabled);
+
+        &::before {
+          opacity: 0.6;
+        }
+      }
+
+      tr {
+        &:first-child td:first-child:has(.p-highlight),
+        &:has(td:last-child > span:not(.p-highlight)) + tr td:first-child:has(.p-highlight),
+        td:not(:has(.p-highlight)) + td {
+          & span.p-highlight {
+            @include firstday();
+          }
+        }
+
+        td:not(:has(.p-highlight)) + td:last-child span.p-highlight::before {
+          box-shadow: none;
+        }
+
+        td:first-child:has(.p-highlight) {
+          & span.p-highlight {
+            @include middleday-firstofrow();
+          }
+        }
+
+        td,
+        td:has(span.p-disabled):has(div.p-hidden-accessible) + td,
+        &:has(+ td > span.p-disabled) {
+          span.p-highlight {
+            @include middleday();
+          }
+        }
+
+        td:has(.p-highlight) + td:last-child:has(.p-highlight) {
+          & span.p-highlight {
+            @include middleday-lastofrow();
+          }
+        }
+
+        &:has(+ tr td:first-child > span:not(.p-highlight)),
+        &:last-child {
+          td:has(+ td > span:not(.p-highlight)),
+          td:has(.p-highlight) + td:last-child:has(.p-highlight) {
+            & span.p-highlight {
+              @include lastday();
+            }
+          }
+        }
+
+        td:first-child:has(+ td > span:not(.p-highlight):first-child) > span.p-highlight::before {
+          box-shadow: none !important;
+        }
+
+        td:has(+ td > span.p-disabled + div.p-hidden-accessible) {
+          span.p-highlight {
+            @include middleday();
+          }
+        }
+        td:not(:has(.p-highlight)) + td:has(+ td > span.p-disabled + div.p-hidden-accessible) {
+          span.p-highlight {
+            @include firstday();
+          }
+        }
+      }
+
+      // Disabled Days
+      tr:first-child,
+      tr:last-child {
+        &:has(span.p-disabled) {
+          td:has(div.p-hidden-accessible) {
+            &:first-child,
+            &:last-child {
+              &:has(+ td > span.p-disabled + div.p-hidden-accessible) {
+                span.p-disabled {
+                  // @include firstday();
+                  @include middleday();
+                  @include hiddenday();
+                }
+              }
+            }
+
+            &:has(+ td > span:last-child) {
+              span.p-disabled {
+                @include lastday();
+                @include hiddenday();
+              }
+            }
+
+            span.p-disabled {
+              @include middleday();
+              @include hiddenday();
+            }
+          }
+
+          td:has(> span:last-child) {
+            & + td:has(> span.p-disabled + div.p-hidden-accessible) {
+              span.p-disabled {
+                @include firstday();
+                @include hiddenday();
+              }
+            }
+          }
+        }
+      }
+
+      // Unique Day
+      tr:has(div.p-hidden-accessible) {
+        td:has(span:last-child) + td:has(div.p-hidden-accessible):has(+ td > span:last-child) {
+          span::before {
+            left: 0;
+            right: 0;
+            border-radius: var(--radius-m);
+            box-shadow: none;
+          }
+        }
+      }
     }
 
-    p-footer {
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        gap: var(--spacing-m);
-        margin-top: var(--spacing-xxl);
+    .p-datepicker-buttonbar {
+      border-top: 0;
+    }
+
+    // Multiple months
+    &.p-datepicker-multiple-month {
+      .p-datepicker-group {
+        border: none;
+      }
+
+      &:has(.p-datepicker-group:nth-child(2)) {
+        width: calc(#{var(--p-calendar-width)} * 2);
+      }
+
+      &:has(.p-datepicker-group:nth-child(3)) {
+        width: calc(#{var(--p-calendar-width)} * 3);
+      }
+
+      .p-datepicker-group {
+        .p-datepicker-calendar-container {
+          position: relative;
+
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: calc($calendarPadding * -1);
+            bottom: 0;
+            border-left: solid var(--theme-border-divider) 1px;
+          }
+        }
+
+        &:first-child .p-datepicker-calendar-container::before {
+          left: auto;
+          right: calc(($calendarPadding + 0.1rem) * -1);
+        }
+      }
+
+      p-footer {
+        justify-content: flex-end;
 
         & > * {
-            flex-basis: 50%;
+          flex-basis: auto;
         }
+      }
+    }
+  }
 
-        .p-button {
-            width: 100%;
-        }
+  .p-monthpicker {
+    margin: 0;
+
+    .p-monthpicker-month {
+      padding-top: var(--spacing-s);
+      padding-bottom: var(--spacing-s);
+    }
+  }
+
+  .p-yearpicker {
+    margin: 0;
+
+    .p-yearpicker-year {
+      padding-top: var(--spacing-s);
+      padding-bottom: var(--spacing-s);
+    }
+  }
+
+  p-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-m);
+    margin-top: var(--spacing-xxl);
+
+    & > * {
+      flex-basis: 50%;
     }
 
-    calendaricon {
-        display: none;
+    .p-button {
+      width: 100%;
+    }
+  }
+
+  calendaricon {
+    display: none;
+  }
+
+  .p-calendar:has(calendaricon) {
+    &::after {
+      content: "\f133";
+      font-family: "Font Awesome 6 Pro";
+      position: absolute;
+      top: 50%;
+      right: 1.2rem;
+      transform: translate(0, -50%);
+      color: var(--theme-text-subdued);
+      pointer-events: none;
+    }
+    &:has(input:hover, input:focus, input:focus-visible) .p-calendar::after {
+      color: var(--theme-text);
+    }
+  }
+
+  chevrondownicon,
+  chevronupicon {
+    display: block;
+    .p-icon {
+      display: none;
     }
 
-    .p-calendar:has(calendaricon) {
-        &::after {
-            content:"\f133";
-            font-family: 'Font Awesome 6 Pro';
-            position: absolute;
-            top: 50%;
-            right: 1.2rem;
-            transform: translate(0, -50%);
-            color: var(--theme-text-subdued);
-            pointer-events: none;
-        }
-        &:has(input:hover, input:focus, input:focus-visible) .p-calendar::after {
-            color: var(--theme-text);
-        }
+    &::after {
+      font-family: "Font Awesome 6 Pro";
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      display: var(--fa-display, inline-block);
+      font-style: normal;
+      font-variant: normal;
+      line-height: 1;
+      text-rendering: auto;
+      color: var(--theme-text);
     }
+  }
+  chevrondownicon {
+    &::after {
+      content: "\f078";
+    }
+  }
+  chevronupicon {
+    &::after {
+      content: "\f077";
+    }
+  }
+
 }
-  
 
+
+
+p-calendar .p-datepicker.p-datepicker-timeonly {
+  width: auto;
+  padding: var(--spacing-l) var(--spacing-xxl);
+
+  .p-timepicker {
+      padding: 0;
+      user-select: none;
+
+      & > div {
+          display: block;
+          padding: 0;
+
+          span {
+            @include text-default;
+            display: inline-flex;
+            align-items: center; 
+            height: 2.4rem;
+
+            &.p-timepicker-unit {
+              margin-left: var(--spacing-xs);
+              @include text-xs;
+            }
+          }
+      }
+      
+      .p-hour-picker,
+      .p-minute-picker,
+      .p-second-picker,
+      .p-ampm-picker {
+         span:first-of-type {
+          width: 1.8rem;
+          white-space: nowrap;
+         }
+      }
+      
+      button.p-link {
+          width: var(--spacing-xxl);
+          height: var(--spacing-xxl);
+
+          margin: 0;
+
+          &:hover {
+            background-color: transparent;
+          }
+      }
+
+      .p-separator {
+          display: inline-flex;
+          justify-content: center;
+          width: var(--spacing-xxl);
+          margin: 0 var(--spacing-s);
+      }
+
+      .p-ampm-picker {
+          margin-left: var(--spacing-xxl);
+      }
+
+    }
+} 

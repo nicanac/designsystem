@@ -1,72 +1,90 @@
-<!-- 
-  * Must find a solution for HelperText (pdf(10Mb) in Download PDF)
-  * Aware responsiveness. Menu must be in the flow
-  * <Activate an option> should have an inputSwitch
- -->
-
-<!-- Button -->
 <section class="section">
-  <h2 class="section-title">Actions menu</h2>
-  <div class="section-box">
+  <h2 class="section-title">Actions</h2>
+  <h3 class="section-title --subtitle">Actions menu</h3>
+  <div class="section-box --large">
     <p-button
-      type="button"
-      label="Toggle"
-      icon="far fa-eye-slash"
+      #btn
+      icon="far fa-plus"
+      iconPos="right"
+      [outlined]="true"
       (click)="menu.toggle($event)"
     ></p-button>
     <p-tieredMenu
       #menu
       [model]="items"
       [popup]="true"
+      appendTo="body"
+      [infPosition]="menu"
+      [infPositionFrom]="btn"
     >
       <ng-template
         pTemplate="item"
         let-item
       >
         @if(item.inputSwitch) {
-        <div class="p-menuitem-link">
+        <div
+          class="p-menuitem-switch"
+          [infDismissAutoClose]="menu"
+        >
           <p-inputSwitch
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
+            [(ngModel)]="inputSwitchChecked"
           />
         </div>
         } @else {
-        <div class="p-menuitem">
+        <a class="p-menuitem-link">
+          @if(item.icon) {
           <span
             [class]="item.icon"
             class="p-menuitem-icon"
           ></span>
-          <span class="p-menuitem-text">{{ item.label }}</span>
-        </div>
+          }
+          <span
+            class="p-menuitem-text"
+            [innerHTML]="item.label"
+          ></span>
+        </a>
         }
       </ng-template>
     </p-tieredMenu>
   </div>
-  <div class="section-box">
-    <p-tieredMenu [model]="items">
+
+  <div class="section-box --large">
+    <p-tieredMenu
+      #menu
+      [model]="items"
+    >
       <ng-template
         pTemplate="item"
         let-item
       >
         @if(item.inputSwitch) {
-        <div class="p-menuitem-link">
+        <div class="p-menuitem-switch">
           <p-inputSwitch
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
+            [(ngModel)]="inputSwitchChecked"
           />
         </div>
         } @else {
-        <div class="p-menuitem">
+        <a class="p-menuitem-link">
+          @if(item.icon) {
           <span
             [class]="item.icon"
             class="p-menuitem-icon"
           ></span>
-          <span class="p-menuitem-text">{{ item.label }}</span>
-        </div>
+          }
+          <span
+            class="p-menuitem-text"
+            [innerHTML]="item.label"
+          ></span>
+        </a>
         }
-      </ng-template></p-tieredMenu
-    >
+      </ng-template>
+    </p-tieredMenu>
   </div>
 </section>
+

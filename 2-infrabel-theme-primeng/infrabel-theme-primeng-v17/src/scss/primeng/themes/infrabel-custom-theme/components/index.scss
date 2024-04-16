@@ -2,13 +2,38 @@
 /*  Components - PrimeNG Custom Theme - Imports
 /*===================================================================================*/
 
+@import 'autocomplete';
+@import 'accordion';
+@import 'avatar';
+@import 'badge';
 @import 'button';
+@import 'card';
+@import 'chip';
+@import 'datatable';
+@import 'dialog';
+@import 'divider';
+@import 'dropdown-overlay';
+@import 'fieldset';
+@import 'form';
+@import 'form-inline';
 @import 'input-checkbox-radiobutton';
 @import 'input-date-time-picker';
 @import 'input-dropdown';
-@import 'input-fields';
+@import 'input-text';
 @import 'input-multiselect';
+@import 'input-number';
 @import 'input-switch';
+@import 'tooltip-icon';
 @import 'paginator';
+@import 'progress-bar';
+@import 'progressspinner';
+@import 'sidebar';
+@import 'sort-icon';
+@import 'stepper';
 @import 'table';
+@import 'tabview';
+@import 'tag';
 @import 'theme-switch';
+@import 'tiered-menu';
+@import 'tiered-menusub';
+@import 'tooltip';

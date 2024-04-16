@@ -1,30 +1,39 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
-import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  DismissAutoCloseDirective,
+  LabelTextDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
+    DismissAutoCloseDirective,
+    FormsModule,
     TieredMenuModule,
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
+    PositionDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
 })
-export class ActionMenuComponent {
+export class DemoActionMenuComponent {
+  inputSwitchChecked: false;
   items: MenuItem[];
 
   constructor() {
     this.items = [
       {
         icon: 'far fa-arrow-down-to-bracket',
-        label: 'Download PDF (pdf 10Mb)',
+        label: 'Download PDF <small>pdf (10Mb)</small>',
         routerLink: '/action-menu',
       },
       { separator: true },
@@ -33,6 +42,7 @@ export class ActionMenuComponent {
         label: 'Action with submenu',
         items: [
           { icon: 'far fa-objects-align-left', label: 'Sub action 1' },
+          { separator: true },
           { icon: 'far fa-objects-align-right', label: 'Sub action 2' },
           { separator: true },
           {
@@ -66,3 +76,4 @@ export class ActionMenuComponent {
     ];
   }
 }
+

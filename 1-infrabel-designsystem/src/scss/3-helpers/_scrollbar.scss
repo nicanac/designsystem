@@ -1,3 +1,6 @@
+// Mixins
+// ----------------------------------------------------------------
+
 @mixin hide-scrollbar {
   &::-webkit-scrollbar {
     display: none;
@@ -8,16 +11,23 @@
   }
 }
 
-@mixin make-custom-scrollbar {
+@mixin make-custom-scrollbar($direction: 'y') {
+    overflow-#{$direction}: auto;
+
     /* width */
     &::-webkit-scrollbar {
+      @if($direction == 'x') {
+        height: 6px;
+      }
+      @else {
         width: 6px;
+      }
     }
     
     /* Track */
     &::-webkit-scrollbar-track {
         border-radius: 10rem;
-        background: var(--theme-border-divider);
+        background: var(--theme-bg-page-lvl-40);
     }
     
     /* Handle */
@@ -30,4 +40,18 @@
     &::-webkit-scrollbar-thumb:hover {
         background: var(--theme-primary);
     }
+}
+
+
+// Styles
+// ----------------------------------------------------------------
+
+.overflow-scroll-y {
+  padding-right: var(--spacing-s);
+  @include make-custom-scrollbar('y');
+}
+
+.overflow-scroll-x {
+  padding-bottom: var(--spacing-s);
+  @include make-custom-scrollbar('x');
 }

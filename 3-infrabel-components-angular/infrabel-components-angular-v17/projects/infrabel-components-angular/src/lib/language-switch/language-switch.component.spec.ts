@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LanguageSwitchComponent } from './language-switch.component';
-import { CommonModule } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
   TranslateFakeLoader,
@@ -20,7 +20,7 @@ describe('LanguageSwitchComponent', () => {
       imports: [
         LanguageSwitchComponent,
         DropdownModule,
-        CommonModule,
+        NgClass,
         FormsModule,
         TranslateModule.forRoot({
           loader: {
@@ -37,8 +37,6 @@ describe('LanguageSwitchComponent', () => {
     fixture.detectChanges();
   });
 
-  const fqs = (selector: string) =>
-    fixture.nativeElement.querySelector(selector);
   it('should have English as default', () => {
     expect(component.selectedLang).toEqual('en');
   });

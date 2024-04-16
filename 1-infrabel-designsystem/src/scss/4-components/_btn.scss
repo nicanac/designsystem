@@ -2,22 +2,206 @@
 // ----------------------------------------------------------------
 
 @mixin btn-reset {
-    text-decoration: none;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    outline: none;
-    stroke: none;
-    border: none;
-    @include text-default;
-  }
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  outline: none;
+  stroke: none;
+  border: none;
+  background-color: transparent;
+  @include text-default;
+}
 
 @mixin btn-base {
-    @include btn-reset;
-    font-size: var(--fz-text-s);
-    line-height: 1.42;
-    font-weight: 500;
-    padding: var(--spacing-m) var(--spacing-l);
-    border-radius: 8px;
-    border: solid 1px transparent;
+  @include btn-reset;
+  justify-content: center;
+  padding: var(--spacing-m) var(--spacing-l);
+  font-size: var(--fz-text-s);
+  line-height: normal;
+  font-weight: 500;
+  border-radius: var(--radius-m);
+  border: solid 1px transparent;
+  gap: var(--spacing-s);
+}
+
+@mixin disable-btn {
+  pointer-events: none;
+}
+
+@mixin disable-btn-circle {
+  background-color: transparent;
+  color: var(--color-disabled-light); 
+}
+
+@mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
+  @if $state == 'hover' or $state == 'focus'  {
+    background-color: var(--theme-button-primary-surface-hover);
+  }
+  @else if $state == 'active' {
+    background-color: var(--theme-primary-pressed);
+  }
+  @else if $state == 'disabled' {
+    background-color: var(--theme-disabled-surface);
+    color: var(--color-disabled-light); 
+  }
+  @else { // Default
+    background-color: var(--theme-button-primary-surface);
+    color: var(--theme-button-primary-text);
+    border: none;
+  }
+}
+
+
+@mixin color-btn-transparent($state : 'default') { // $state : default, hover, focus, active, disabled
+  @if $state == 'hover' or $state == 'focus'  {
+    background-color: var(--theme-button-transparent-surface-hover);
+  }
+  @else if $state == 'active' {
+    background-color: var(--theme-button-transparent-surface-pressed);
+  }
+  @else if $state == 'disabled' {
+    background-color: var(--theme-button-transparent-surface-disabled);
+    color: var(--color-disabled-light); 
+  }
+  @else { // Default
+    background-color: rgba(var(--theme-button-transparent-rgb), 0);
+    color: var(--theme-text);
+  }
+}
+
+
+@mixin make-btn ($type : 'primary') { // $type: primary, secondary, text;
+  @include btn-base;
+
+  &:focus-visible {
+    @include button-focus;
+  }
+  
+  @if $type == 'secondary' {  // Secondary
+    @include color-btn-transparent;
+    border-color: currentColor;
+
+     &:hover,
+     &:focus-visible  {
+      @include color-btn-transparent('hover');
+    }
+    
+    &:active {
+      @include color-btn-transparent('active');
+    }
+
+    &:disabled {
+      @include disable-btn;
+      @include color-btn-transparent('disabled');
+      border-color: var(--theme-button-secondary-border-disabled);
+    }
+  }
+
+  @else if $type == 'text' { // Text
+    @include color-btn-transparent;
+    color: var(--theme-primary);
+
+     &:hover,
+     &:focus-visible  {
+      @include color-btn-transparent('hover');
+    }
+    
+    &:active {
+      @include color-btn-transparent('active');
+    }
+
+    &:disabled {
+      @include disable-btn;
+      @include color-btn-transparent('disabled');
+    }
+  }
+
+  @else { // Primary
+    @include color-btn-primary;
+
+    &:hover,
+    &:focus-visible {
+      @include color-btn-primary('hover');
+    }
+
+    &:active {
+      @include color-btn-primary('active');
+    }
+
+    &:disabled {
+      @include disable-btn;
+      @include color-btn-primary('disabled');
+    }
+  }
+}
+
+@mixin make-btn-circle {
+  height: 4rem;
+  width: 4rem;
+  gap: 0;
+  border-radius: 50%;
+  color: var(--theme-text-invert);
+
+  &:focus-visible {
+    outline-color: currentColor;
+    outline-offset: -0.14rem;
+  }
+}
+
+@mixin make-btn-group($align:"left") {
+  display: flex;
+  gap: var(--spacing-l);
+  
+  @if($align == 'center') {
+    justify-content: center;
+  } 
+  @else if($align == 'right') {
+    justify-content: flex-end;
+  }
+  @else {
+    justify-content: flex-start;
+  }
+
+  @include media('max', 'phone') {
+    flex-direction: column;
+
+    & > * {
+      width: 100%;
+
+      &:is(p-button) > * {
+        width: 100%;
+      }
+    }
+  }
+}
+
+// Styles
+// ----------------------------------------------------------------
+
+.button-group {
+  width: 100%;
+  @include make-btn-group;
+  margin-top: var(--spacing-xxl);
+
+  &--right {
+    justify-content: flex-end;
+  }
+
+  &--center {
+    justify-content: center;
+  }
+}
+
+
+.inf-button {
+  @include make-btn;
+
+  &-secondary {
+    @include make-btn('secondary');
+  }
+
+  &-text {
+    @include make-btn('text');
+  }
 }

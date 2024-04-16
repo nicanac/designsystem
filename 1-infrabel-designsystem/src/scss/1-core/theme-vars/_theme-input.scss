@@ -26,6 +26,15 @@ $theme-colors: map-extend(
         'light': var(--color-grey-500),
         'dark': var(--color-grey-300),
     ),
+    'slider-surface': (
+        'light': var(--color-grey-200),
+        'dark': var(--color-grey-700),
+    ),
+    'textarea-resizer-icon': (
+        'light': url('data:image/svg+xml,<svg width="8" height="8" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="%23A4A4A4" d="M.646 7.646 7.576.717M.646 7.646l7-7M4.606 7.477l2.8-2.8"/></svg>'),
+        'dark': url('data:image/svg+xml,<svg width="8" height="8" fill="none" xmlns="http://www.w3.org/2000/svg"><path stroke="%23A4A4A4" d="M.646 7.646 7.576.717M.646 7.646l7-7M4.606 7.477l2.8-2.8"/></svg>'),
+    ),
+
   ),
   $theme-colors
 );

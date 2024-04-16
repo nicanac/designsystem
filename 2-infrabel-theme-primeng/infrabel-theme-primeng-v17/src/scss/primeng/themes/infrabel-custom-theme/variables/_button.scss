@@ -20,7 +20,7 @@ $buttonTextColor:  var(--theme-button-primary-text);
 
 /// Border of a button
 /// @group button
-$buttonBorder: var(--theme-button-primary-border);
+$buttonBorder: currentColor;
 
 /// Background of a button in hover state
 /// @group button
@@ -28,23 +28,23 @@ $buttonHoverBg: var(--theme-button-primary-surface-hover);
 
 /// Text color of a button in hover state
 /// @group button
-$buttonTextHoverColor: var(--theme-button-primary-text-hover);
+$buttonTextHoverColor: currentColor;
 
 /// Border color of a button in hover state
 /// @group button
-$buttonHoverBorderColor: var(--theme-button-primary-border-hover);
+$buttonHoverBorderColor: currentColor;
 
 /// Background of a button in pressed state
 /// @group button
-$buttonActiveBg: var(--theme-button-primary-surface-pressed);
+$buttonActiveBg: var(--theme-primary-pressed);
 
 /// Color of a button in pressed state
 /// @group button
-$buttonTextActiveColor: var(--theme-button-primary-text-pressed);
+$buttonTextActiveColor: var(--theme-text-invert);
 
 /// Border color of a button in pressed state
 /// @group button
-$buttonActiveBorderColor: var(--theme-button-primary-border-pressed);;
+$buttonActiveBorderColor: currentColor;
 
 /// Shadow of a raised button
 /// @group button
@@ -81,35 +81,35 @@ $plainButtonActiveBgColor: #dee2e6;
 
 /// Background of a secondary button
 /// @group button
-$secondaryButtonBg: var(--theme-button-secondary-surface);
+$secondaryButtonBg: transparent;
 
 /// Text color of a secondary button
 /// @group button
-$secondaryButtonTextColor: var(--theme-button-secondary-text);
+$secondaryButtonTextColor: var(--theme-text);
 
 /// Border of a secondary button
 /// @group button
-$secondaryButtonBorder: 1px solid var(--theme-button-secondary-border);
+$secondaryButtonBorder: 1px solid currentColor;
 
 /// Background of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBg: var(--theme-button-secondary-surface-hover);
+$secondaryButtonHoverBg: transparent;
 
 /// Text color of a secondary button in hover state
 /// @group button
-$secondaryButtonTextHoverColor: var(--theme-button-secondary-text-hover);
+$secondaryButtonTextHoverColor: var(--theme-text);
 
 /// Border color of a secondary button in hover state
 /// @group button
-$secondaryButtonHoverBorderColor: var(--theme-button-secondary-border-hover);
+$secondaryButtonHoverBorderColor: currentColor;
 
 /// Background of a secondary button in pressed state
 /// @group button
-$secondaryButtonActiveBg: var(--theme-button-secondary-surface-hover);
+$secondaryButtonActiveBg: transparent;
 
 /// Text color of a secondary button in pressed state
 /// @group button
-$secondaryButtonTextActiveColor: var(--theme-button-secondary-text-hover);
+$secondaryButtonTextActiveColor: var(--theme-text);
 
 /// Border color of a secondary button in pressed state
 /// @group button
@@ -121,7 +121,7 @@ $secondaryButtonFocusShadow: none;
 
 /// Background of an info button
 /// @group button
-$infoButtonBg: #03a9f4;
+$infoButtonBg: var(--theme-functional-info);
 
 /// Text color of an info button
 /// @group button
@@ -129,11 +129,11 @@ $infoButtonTextColor: #ffffff;
 
 /// Border of an info button
 /// @group button
-$infoButtonBorder: 1px solid #03a9f4;
+$infoButtonBorder: 1px solid var(--theme-functional-info);
 
 /// Background of an info button in hover state
 /// @group button
-$infoButtonHoverBg: #039be5;
+$infoButtonHoverBg: var(--theme-functional-info);
 
 /// Text color of an info button in hover state
 /// @group button
@@ -141,11 +141,11 @@ $infoButtonTextHoverColor: #ffffff;
 
 /// Border color of an info button in hover state
 /// @group button
-$infoButtonHoverBorderColor: #039be5;
+$infoButtonHoverBorderColor: var(--theme-functional-info);
 
 /// Background of an info button in pressed state
 /// @group button
-$infoButtonActiveBg: #0288d1;
+$infoButtonActiveBg: var(--theme-functional-info);
 
 /// Text color of an info button in pressed state
 /// @group button
@@ -153,7 +153,7 @@ $infoButtonTextActiveColor: #ffffff;
 
 /// Border color of an info button in pressed state
 /// @group button
-$infoButtonActiveBorderColor: #0288d1;
+$infoButtonActiveBorderColor: var(--theme-functional-info);
 
 /// Box shadow of an info button in focused state
 /// @group button
@@ -161,7 +161,7 @@ $infoButtonFocusShadow: none;
 
 /// Background of a success button
 /// @group button
-$successButtonBg: #4caf50;
+$successButtonBg: var(--theme-functional-success);
 
 /// Text color of a success button
 /// @group button
@@ -169,11 +169,11 @@ $successButtonTextColor: #ffffff;
 
 /// Border of a success button
 /// @group button
-$successButtonBorder: 1px solid #4caf50;
+$successButtonBorder: 1px solid var(--theme-functional-success);
 
 /// Background of a success button in hover state
 /// @group button
-$successButtonHoverBg: #43a047;
+$successButtonHoverBg: var(--theme-functional-success);
 
 /// Text color of a success button in hover state
 /// @group button
@@ -181,11 +181,11 @@ $successButtonTextHoverColor: #ffffff;
 
 /// Border color of a success button in hover state
 /// @group button
-$successButtonHoverBorderColor: #43a047;
+$successButtonHoverBorderColor: var(--theme-functional-success);
 
 /// Background of a success button in pressed state
 /// @group button
-$successButtonActiveBg: #388e3c;
+$successButtonActiveBg: var(--theme-functional-success);
 
 /// Text Color of a success button in pressed state
 /// @group button
@@ -193,7 +193,7 @@ $successButtonTextActiveColor: #ffffff;
 
 /// Border color of a success button in pressed state
 /// @group button
-$successButtonActiveBorderColor: #388e3c;
+$successButtonActiveBorderColor: var(--theme-functional-success);
 
 /// Box shadow of a success button in focused state
 /// @group button
@@ -201,7 +201,7 @@ $successButtonFocusShadow: none;
 
 /// Background of a warning button
 /// @group button
-$warningButtonBg: #ffc107;
+$warningButtonBg: var(--theme-functional-warning);
 
 /// Text color of a warning button
 /// @group button
@@ -209,11 +209,11 @@ $warningButtonTextColor: $textColor;
 
 /// Border of a warning button
 /// @group button
-$warningButtonBorder: 1px solid #ffc107;
+$warningButtonBorder: 1px solid var(--theme-functional-warning);
 
 /// Background of a warning button in hover state
 /// @group button
-$warningButtonHoverBg: #ffb300;
+$warningButtonHoverBg: var(--theme-functional-warning);
 
 /// Text color of a warning button in hover state
 /// @group button
@@ -221,11 +221,11 @@ $warningButtonTextHoverColor: $textColor;
 
 /// Border color of a warning button in hover state
 /// @group button
-$warningButtonHoverBorderColor: #ffb300;
+$warningButtonHoverBorderColor: var(--theme-functional-warning);
 
 /// Background of a warning button in pressed state
 /// @group button
-$warningButtonActiveBg: #ffa000;
+$warningButtonActiveBg: var(--theme-functional-warning);
 
 /// Text color of a warning button in pressed state
 /// @group button
@@ -233,7 +233,7 @@ $warningButtonTextActiveColor: $textColor;
 
 /// Border color of a warning button in pressed state
 /// @group button
-$warningButtonActiveBorderColor: #ffa000;
+$warningButtonActiveBorderColor: var(--theme-functional-warning);
 
 /// Box shadow of a warning button in focused state
 /// @group button
@@ -281,7 +281,7 @@ $helpButtonFocusShadow: none;
 
 /// Background of a danger button
 /// @group button
-$dangerButtonBg: #f44336;
+$dangerButtonBg: var(--theme-functional-error);
 
 /// Text color of a danger button
 /// @group button
@@ -289,11 +289,11 @@ $dangerButtonTextColor: #ffffff;
 
 /// Border of a danger button
 /// @group button
-$dangerButtonBorder: 1px solid #f44336;
+$dangerButtonBorder: 1px solid var(--theme-functional-error);
 
 /// Background of a danger button in hover state
 /// @group button
-$dangerButtonHoverBg: #e53935;
+$dangerButtonHoverBg: var(--theme-functional-error);
 
 /// Text color of a danger button in hover state
 /// @group button
@@ -301,11 +301,11 @@ $dangerButtonTextHoverColor: #ffffff;
 
 /// Border color of a danger button in hover state
 /// @group button
-$dangerButtonHoverBorderColor: #e53935;
+$dangerButtonHoverBorderColor: var(--theme-functional-error);
 
 /// Background of a danger button in pressed state
 /// @group button
-$dangerButtonActiveBg: #d32f2f;
+$dangerButtonActiveBg: var(--theme-functional-error);
 
 /// Text color of a danger button in pressed state
 /// @group button
@@ -313,7 +313,7 @@ $dangerButtonTextActiveColor: #ffffff;
 
 /// Border color of a danger button in pressed state
 /// @group button
-$dangerButtonActiveBorderColor: #d32f2f;
+$dangerButtonActiveBorderColor:  var(--theme-functional-error);
 
 /// Box shadow of a danger button in focused state
 /// @group button

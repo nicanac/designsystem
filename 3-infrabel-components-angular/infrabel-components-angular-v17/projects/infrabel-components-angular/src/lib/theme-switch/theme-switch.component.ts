@@ -1,5 +1,6 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Inject,
@@ -17,8 +18,9 @@ type Theme = 'dark' | 'light';
 @Component({
   selector: 'inf-theme-switch',
   standalone: true,
-  imports: [CommonModule, InputSwitchModule, FormsModule],
+  imports: [InputSwitchModule, FormsModule],
   templateUrl: './theme-switch.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSwitchComponent implements OnInit {
   @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();

@@ -1,36 +1,33 @@
-<inf-appname-logo [title]="'DS.V3'"></inf-appname-logo>
-
 <p-menu [model]="items">
   <ng-template
     pTemplate="item"
     let-item
   >
     @if (item?.routerLink || item?.routerLink === '') {
-    <a
-      [attr.tabindex]="-1"
-      class="p-menuitem-link p-3"
-      [routerLink]="item.routerLink"
-      routerLinkActive="--active"
-      [routerLinkActiveOptions]="{ exact: true }"
-      (click)="toggleMenu()"
-    >
-      <ng-container
-        *ngTemplateOutlet="linkContent; context: { $implicit: item }"
-      ></ng-container>
-    </a>
-
-    } @if (item?.url) {
-    <a
-      *ngIf="item?.url"
-      [attr.tabindex]="-1"
-      class="p-menuitem-link"
-      [attr.href]="item.url"
-      (click)="toggleMenu()"
-    >
-      <ng-container
-        *ngTemplateOutlet="linkContent; context: { $implicit: item }"
-      ></ng-container>
-    </a>
+      <a
+        [attr.tabindex]="-1"
+        class="p-menuitem-link p-3"
+        [routerLink]="item.routerLink"
+        routerLinkActive="--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <ng-container
+          *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+        ></ng-container>
+      </a>
+    }
+    @if (item?.url) {
+      <a
+        [attr.tabindex]="-1"
+        class="p-menuitem-link"
+        [attr.href]="item.url"
+        target="_blank"
+        rel="noopener"
+      >
+        <ng-container
+          *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+        ></ng-container>
+      </a>
     }
   </ng-template>
 </p-menu>
@@ -38,18 +35,22 @@
   #linkContent
   let-item
 >
-  {{ item.label }}
-  @if (item?.statusClass && item?.statusClass !== '') {
-  <i
-    class="circlebadge"
-    [ngClass]="item.statusClass"
-  ></i>
+  <span [ngClass]="{ '--subdued': item?.statusClass === 0 }">{{
+    item.label
+  }}</span>
+
+  @if (item?.statusClass >= 2) {
+    <i
+      class="circlebadge"
+      [ngClass]="{ '--success': item?.statusClass === 3 }"
+    ></i>
   }
 </ng-template>
 
 <p-button
-  icon="far fa-list-radio"
+  icon="far fa-chevron-left"
+  [text]="true"
   (click)="toggleMenu()"
-  class="--floating-action-button"
+  class="menu-trigger"
 ></p-button>
 

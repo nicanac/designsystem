@@ -5,19 +5,19 @@
   <div class="section-box --large">
     <div class="p-checkbox-list">
       <p-checkbox
-        [(ngModel)]="firstListSimpleCheckboxChecked"
+        [(ngModel)]="soccerChecked"
         [binary]="true"
-        label="Apple"
+        label="Soccer"
       ></p-checkbox>
       <p-checkbox
-        [(ngModel)]="secondListSimpleCheckboxChecked"
+        [(ngModel)]="golfChecked"
         [binary]="true"
-        label="Banana"
+        label="Golf"
       ></p-checkbox>
       <p-checkbox
-        [(ngModel)]="thirdListSimpleCheckboxChecked"
+        [(ngModel)]="rugbyChecked"
         [binary]="true"
-        label="Cherry"
+        label="Rugby"
       ></p-checkbox>
     </div>
   </div>
@@ -43,6 +43,65 @@
         [disabled]="true"
       ></p-checkbox>
     </div>
+  </div>
+
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p class="p-checkbox-list-label">Select some fruits</p>
+      <p-checkbox
+        [(ngModel)]="appleChecked"
+        [binary]="true"
+        label="Apple"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="bananaChecked"
+        [binary]="true"
+        label="Banana"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="cherryChecked"
+        [binary]="true"
+        label="Cherry"
+      ></p-checkbox>
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmitFlowers()"
+    >
+      <inf-input-wrapper
+        labelText="Select some flowers"
+        labelFor="flowerSelector"
+        errorText="Uhoh! You should select something"
+        [isDirty]="form.controls['flowers'].dirty"
+        [isValid]="form.controls['selectedFlowers'].valid"
+      >
+        <div class="p-checkbox-list" formArray="'flowers'">
+          <div
+            *ngFor="let control of getControls()"  
+            [formGroup]="control"
+          >
+            <p-checkbox
+              formControlName="checkbox"
+              [label]="control.controls['text'].value"
+              [binary]="true"
+            ></p-checkbox>
+          </div>
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!form.valid"
+        >
+          Submit
+        </p-button>
+      </div>
+      <span>Submitted flowers: {{ submittedFlowers }}</span>
+    </form>
   </div>
 </section>
 

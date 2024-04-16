@@ -1,5 +1,6 @@
-import { CommonModule, DOCUMENT } from '@angular/common';
+import { DOCUMENT, NgClass } from '@angular/common';
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -10,9 +11,10 @@ import {
   Renderer2,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
+import { PositionDirective } from '../position/position.directive';
 import { InfUtils } from './../inf-utils';
 
 export interface LanguageOption {
@@ -43,13 +45,15 @@ export const defaultConfig: AppLanguages = {
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
-  imports: [DropdownModule, CommonModule, FormsModule],
+  imports: [NgClass, DropdownModule, FormsModule, PositionDirective],
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
+  @Input() context: any = null;
 
   private _langs: Array<LanguageOption>;
   private _selectedLang: string;
@@ -88,6 +92,7 @@ export class LanguageSwitchComponent implements OnInit {
     this.initTranslateService();
     this.changeLang();
   }
+
   changeLang() {
     this.translate.use(this.selectedLang);
     this.translate.setDefaultLang(this.selectedLang);
@@ -104,6 +109,15 @@ export class LanguageSwitchComponent implements OnInit {
       .pipe(this.destroy$())
       .subscribe((translation) => {
         this.primengConfig.setTranslation(translation);
+      });
+
+    // If multiple language switchs on the app, they should be updated each time one of them changes the lang
+    this.translate.onLangChange
+      .pipe(this.destroy$())
+      .subscribe(({ lang }: LangChangeEvent) => {
+        if (this._selectedLang !== lang) {
+          this._selectedLang = lang;
+        }
       });
   }
 
