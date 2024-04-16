@@ -266,7 +266,7 @@
       [steps]='circleStepperStepTitles'
       [activeStep]='activeCircleIndex'></inf-circle-stepper>
 
-    <form
+    <form class="p-stepper-panels"
       [formGroup]="circleForm"
       (ngSubmit)="submitCircleForm()">
       @if (activeCircleIndex === 0) {

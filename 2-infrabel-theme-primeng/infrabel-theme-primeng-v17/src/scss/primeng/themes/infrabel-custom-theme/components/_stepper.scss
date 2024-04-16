@@ -5,6 +5,16 @@
 
 .p-stepper-nav {
     counter-reset: steps_counter;
+    display: flex;
+    align-items: center;
+
+    &--circle {
+        gap: var(--spacing-s);
+        
+        @include media('min', 'tablet') {
+            gap: var(--spacing-m);
+        }
+    }
 }
 
 .p-stepper-header {
@@ -28,6 +38,13 @@
     &:is(button) {
         @include btn-reset;
         font-weight: 600;
+        text-align: left;
+        align-items: flex-start;
+    }
+    &:is(h1,h2,h3,h4,h5) {
+        @include text-default;
+        font-weight: 600;
+        margin-bottom: 0;
     }
 
     position: relative;
@@ -41,12 +58,15 @@
     background-color: transparent;
     border-radius: var(--radius-m);
     
+  
 
     
     @include media('max', 'tablet') {
-        span, small {
+        .p-stepper & {
+            span, small {
             display: none;
-        }
+            } 
+        } 
     }
 
     &:focus-visible {
@@ -54,7 +74,9 @@
     }
     
     @include media('min', 'tablet') {
-        padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
+        .p-stepper & {
+            padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
+        }
     }
     
     .p-stepper &::before {
@@ -127,8 +149,14 @@
 
 .p-stepper-panels {
     padding: 0;
-    
-    @include media('min', 'tablet') {
-        margin-top: var(--spacing-xxl);
+    margin-top: var(--spacing-xxl);
+
+    .p-stepper & {
+        margin-top: 0;
+            
+        @include media('min', 'tablet') {
+            margin-top: var(--spacing-xxl);
+        }
     }
+   
 }
