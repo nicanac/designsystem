@@ -5,6 +5,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { SliderModule } from 'primeng/slider';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
+  LabelTextDirective,
   RangeSuffixPipe,
   SliderDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
@@ -18,6 +19,7 @@ import {
     DemoPageTitleComponent,
     InputNumberModule,
     InputTextModule,
+    LabelTextDirective,
     SliderDirective,
     RangeSuffixPipe,
   ],
@@ -30,7 +32,17 @@ export class SliderComponent {
   min = 0;
   max = 500;
   value1 = 0;
-  value2!: number;
-  rangeValues: number[] = [0, 500];
+  value2 = 0;
+  value3!: number;
+  value4 = 0;
+  value5 = 0;
+  value6 = 0;
+  rangeValues1: number[] = [this.min, this.max];
+  rangeValues2: number[] = [this.min, this.max];
+  rangeValues3: number[] = [this.min, this.max];
+  rangeValues4: number[] = [this.min, this.max];
+  rangeValues5: number[] = [this.min, this.max];
+  rangeValues6: number[] = [this.min, this.max];
+  Math = Math;
 }
 
