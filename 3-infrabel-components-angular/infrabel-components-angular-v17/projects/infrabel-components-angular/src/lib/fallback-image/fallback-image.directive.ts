@@ -10,8 +10,22 @@ export class FallbackImageDirective {
   @Input()
   src: string;
 
+  @HostBinding('default')
+  @Input()
+  default: string;
+
+  checkdefault = true;
+
   @HostListener('error')
   onError() {
-    this.src = '../../../assets/images/infrabel-worker.jpg';
+      if (this.checkdefault){
+      this.src = this.default;
+      this.checkdefault = false;
+    }
+  else {
+      this.src = 'assets/images/infrabel-worker.jpg';
+      this.checkdefault = true;
+    }
   }
+
 }
