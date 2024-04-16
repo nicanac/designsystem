@@ -1,6 +1,6 @@
 <section class="section">
   <h2 class="section-title">Navigation</h2>
-  <h3 class="section-title --subtitle">Horizontal stepper</h3>
+  <h3 class="section-title --subtitle">Horizontal Stepper</h3>
   <div class="section-box --large">
     <form
       [formGroup]="horizontalForm"
@@ -258,9 +258,179 @@
     </form>
   </div>
 
-  <h3 class="section-title --subtitle">Vertical and circle stepper</h3>
+
+  <!-- Circle stepper -->
+  <h3 class="section-title --subtitle">circle stepper</h3>
+  <div class="section-box --large">
+    <inf-circle-stepper
+      [steps]='circleStepperStepTitles'
+      [activeStep]='activeCircleIndex'></inf-circle-stepper>
+
+    <form
+      [formGroup]="circleForm"
+      (ngSubmit)="submitCircleForm()">
+      @if (activeCircleIndex === 0) {
+        <div formGroupName="step1">
+          <inf-input-wrapper
+            labelText="step1 input1 (required)"
+            labelFor="circle_step1input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input2 (required)"
+            labelFor="circle_step1input2"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input2']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input2']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input3 (required)"
+            labelFor="circle_step1input3"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input3']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input3']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 1) {
+        <div formGroupName="step2">
+          <inf-input-wrapper
+            labelText="step2 input1 (required)"
+            labelFor="circle_step2input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step2', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step2', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step2input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step2 input2"
+            labelFor="circle_step2input2"
+          >
+            <input
+              #input
+              id="circle_step2input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 2) {
+        <div formGroupName="step3">
+          <inf-input-wrapper
+            labelText="step3 input1"
+            labelFor="circle_step3input1"
+          >
+            <input
+              #input
+              id="circle_step3input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input2"
+            labelFor="vertical_step3input2"
+          >
+            <input
+              #input
+              id="circle_step3input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input3"
+            labelFor="step3input3"
+          >
+            <input
+              #input
+              id="circle_step3input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+
+      <div class="button-group">
+        @if (activeCircleIndex > 0) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex - 1"
+            label="Previous"
+            severity="secondary"
+          />
+        }
+        @if (activeCircleIndex < 2) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex + 1"
+            label="Next"
+            [disabled]="isNextCircleStepDisabled()"
+          />
+        } @else {
+          <p-button
+            type="submit"
+            label="Submit"
+            [disabled]="!circleForm.valid"
+          />
+        }
+      </div>
+    </form>
+  </div>
+  
+
+  
+  <!-- Vertical stepper -->
+  <h3 class="section-title --subtitle">Vertical stepper</h3>
   <div class="section-box">
-    <h4>Vertical Stepper</h4>
     <form
       [formGroup]="verticalForm"
       (ngSubmit)="submitVerticalForm()"
@@ -488,171 +658,6 @@
     </form>
   </div>
 
-  <div class="section-box">
-    <h4>Circle Stepper</h4>
-    <inf-circle-stepper
-      [steps]='circleStepperStepTitles'
-      [activeStep]='activeCircleIndex'></inf-circle-stepper>
-
-    <form
-      [formGroup]="circleForm"
-      (ngSubmit)="submitCircleForm()">
-      @if (activeCircleIndex === 0) {
-        <div formGroupName="step1">
-          <inf-input-wrapper
-            labelText="step1 input1 (required)"
-            labelFor="circle_step1input1"
-            errorText="This field is required."
-            [isDirty]="this.circleForm.get(['step1', 'input1']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input1']).valid"
-          >
-            <input
-              #input
-              id="circle_step1input1"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input1"
-            />
-          </inf-input-wrapper>
-          <inf-input-wrapper
-            labelText="step1 input2 (required)"
-            labelFor="circle_step1input2"
-            errorText="This field is required."
-            [isDirty]="this.circleForm.get(['step1', 'input2']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input2']).valid"
-          >
-            <input
-              #input
-              id="circle_step1input2"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input2"
-            />
-          </inf-input-wrapper>
-          <inf-input-wrapper
-            labelText="step1 input3 (required)"
-            labelFor="circle_step1input3"
-            errorText="This field is required."
-            [isDirty]="this.circleForm.get(['step1', 'input3']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input3']).valid"
-          >
-            <input
-              #input
-              id="circle_step1input3"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input3"
-            />
-          </inf-input-wrapper>
-        </div>
-      }
-      @if (activeCircleIndex === 1) {
-        <div formGroupName="step2">
-          <inf-input-wrapper
-            labelText="step2 input1 (required)"
-            labelFor="circle_step2input1"
-            errorText="This field is required."
-            [isDirty]="this.circleForm.get(['step2', 'input1']).dirty"
-            [isValid]="this.circleForm.get(['step2', 'input1']).valid"
-          >
-            <input
-              #input
-              id="circle_step2input1"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input1"
-            />
-          </inf-input-wrapper>
-
-          <inf-input-wrapper
-            labelText="step2 input2"
-            labelFor="circle_step2input2"
-          >
-            <input
-              #input
-              id="circle_step2input2"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input2"
-            />
-          </inf-input-wrapper>
-        </div>
-      }
-      @if (activeCircleIndex === 2) {
-        <div formGroupName="step3">
-          <inf-input-wrapper
-            labelText="step3 input1"
-            labelFor="circle_step3input1"
-          >
-            <input
-              #input
-              id="circle_step3input1"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input1"
-            />
-          </inf-input-wrapper>
-
-          <inf-input-wrapper
-            labelText="step3 input2"
-            labelFor="vertical_step3input2"
-          >
-            <input
-              #input
-              id="circle_step3input2"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input2"
-            />
-          </inf-input-wrapper>
-
-          <inf-input-wrapper
-            labelText="step3 input3"
-            labelFor="step3input3"
-          >
-            <input
-              #input
-              id="circle_step3input3"
-              type="text"
-              pInputText
-              placeholder="Placeholder"
-              formControlName="input3"
-            />
-          </inf-input-wrapper>
-        </div>
-      }
-
-      <div class="button-group">
-        @if (activeCircleIndex > 0) {
-          <p-button
-            (click)="activeCircleIndex = activeCircleIndex - 1"
-            label="Previous"
-            severity="secondary"
-          />
-        }
-        @if (activeCircleIndex < 2) {
-          <p-button
-            (click)="activeCircleIndex = activeCircleIndex + 1"
-            label="Next"
-            [disabled]="isNextCircleStepDisabled()"
-          />
-        } @else {
-          <p-button
-            type="submit"
-            label="Submit"
-            [disabled]="!circleForm.valid"
-          />
-        }
-      </div>
-    </form>
-  </div>
 
 </section>
 

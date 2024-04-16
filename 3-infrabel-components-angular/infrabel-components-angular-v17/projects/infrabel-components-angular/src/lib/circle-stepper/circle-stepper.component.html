@@ -1,24 +1,29 @@
-<div class="circle-stepper">
-  <div class="circle-container">
-    <svg height="100" width="100">
-      <circle class="circle-progress-circle"
-              cx="50" cy="50"
+<div class="p-stepper-nav p-stepper-nav--circle">
+  <div class="progress-ring-container">
+    <svg height="48" width="48" class="progress-ring"
+      [style.--circumference]="circumference"
+      [style.--percentage]="circumference * (1 - (activeStep + 1)  / steps.length)"
+    >
+      <circle class="circle-bkg"
+              cx="50%"
+              cy="50%"
+              stroke-width="4"
               [attr.r]="radius"/>
 
-      <circle class="circle-progress-line"
-              cx="50" cy="50"
-              [attr.r]="radius"
-              [attr.stroke-dasharray]="circumference"
-              [attr.stroke-dashoffset]="circumference * (1 - (activeStep + 1)  / steps.length)"/>
+      <circle class="circle"
+              cx="50%"
+              cy="50%"
+              stroke-width="4"
+              [attr.r]="radius"/>
     </svg>
-    <div class="step-info">{{ activeStep + 1 }} of {{ steps.length }}</div>
+    <span class="progress-ring-label">{{ activeStep + 1 }} of {{ steps.length }}</span>
   </div>
 
-  <div>
-    <h4>{{ steps[activeStep] }}</h4>
+  <h3 class="p-stepper-header-title p-stepper-header-title--active">
+    <span>{{ steps[activeStep] }}</span>
     @if (activeStep + 1 < steps.length) {
       <small>Next: {{ steps[activeStep + 1] }}</small>
     }
-  </div>
+  </h3>
 </div>
 

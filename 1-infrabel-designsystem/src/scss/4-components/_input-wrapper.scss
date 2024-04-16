@@ -7,6 +7,10 @@
         margin-bottom: var(--spacing-l);
     }
 
+    .form-group & {
+        margin-bottom: 0;
+    }
+
     > label {
         @include text-small;
         margin-bottom: var(--spacing-s);

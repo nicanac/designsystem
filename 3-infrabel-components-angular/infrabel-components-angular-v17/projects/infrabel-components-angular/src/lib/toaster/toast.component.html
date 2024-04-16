@@ -10,14 +10,7 @@
       (touchstart)="touchstart($event, message)"
     >
       <div>
-        <div
-          [style.--circumference]="progressCircleCircumference"
-          [style.--percentage]="
-            (progressCircleCircumference *
-              elapsedTimesByMessage().get(message.id)) /
-            messageLife
-          "
-        >
+        <div>
           <div>
             <span class="far fa-icons"></span>
             <span>{{ message.summary }}</span>
@@ -26,11 +19,16 @@
             class="progress-ring"
             width="42"
             height="42"
+            [style.--circumference]="progressCircleCircumference"
+          [style.--percentage]="
+            (progressCircleCircumference *
+              elapsedTimesByMessage().get(message.id)) /
+            messageLife
+          "
           >
             <circle
               class="circle-bkg"
               stroke-width="3"
-              fill="transparent"
               [attr.r]="progressCircleRadius"
               cx="21"
               cy="21"
@@ -38,7 +36,6 @@
             <circle
               class="circle"
               stroke-width="3"
-              fill="transparent"
               [attr.r]="progressCircleRadius"
               cx="21"
               cy="21"

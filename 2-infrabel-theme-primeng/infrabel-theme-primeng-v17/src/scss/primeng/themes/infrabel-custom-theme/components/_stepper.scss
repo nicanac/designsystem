@@ -25,8 +25,12 @@
 .p-stepper-header-title {
     --stepper-index-size: 3.2rem;
 
+    &:is(button) {
+        @include btn-reset;
+        font-weight: 600;
+    }
+
     position: relative;
-    @include btn-reset;
     display: inline-flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -36,6 +40,7 @@
     color: var(--theme-text-disabled);
     background-color: transparent;
     border-radius: var(--radius-m);
+    
 
     
     @include media('max', 'tablet') {
@@ -52,7 +57,7 @@
         padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
     }
     
-    &::before {
+    .p-stepper &::before {
         content: counter(steps_counter);
         @include make-stepper-index;
 
@@ -64,7 +69,8 @@
         }
     }
 
-    .p-highlight & {
+    .p-highlight &,
+    &--active {
         color: var(--theme-text);
 
         &::before {
