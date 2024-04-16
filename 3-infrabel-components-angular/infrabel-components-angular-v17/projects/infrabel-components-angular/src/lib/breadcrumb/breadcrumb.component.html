@@ -1,6 +1,6 @@
-<div #breadcrumb style="display: flex; flex-wrap: nowrap;">
+<div #breadcrumb style="display: flex;">
     <!-- Long -->
-    <div #breadcrumbWrapperLong *ngIf="fits" style="display: flex; flex-wrap: nowrap; border: solid">
+    <div #breadcrumbWrapperLong *ngIf="fits" style="display: flex; flex-shrink: 0; border: solid">
         @for(item of model; track item; let index = $index, length = $count) {
             <a href="/" style="flex-shrink: 0;">{{ item }}</a>
             @if(index < length - 1) {
