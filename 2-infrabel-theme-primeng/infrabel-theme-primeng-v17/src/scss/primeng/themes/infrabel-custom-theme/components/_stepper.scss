@@ -92,7 +92,7 @@
     }
 
     .p-highlight &,
-    &--active {
+    .p-stepper-nav--circle & {
         color: var(--theme-text);
 
         &::before {
@@ -111,7 +111,8 @@
     small {
         @include text-xs;
 
-        .p-highlight & {
+        .p-highlight &,
+        .p-stepper-nav--circle & {
             color: var(--theme-text-disabled);
         }
     }
