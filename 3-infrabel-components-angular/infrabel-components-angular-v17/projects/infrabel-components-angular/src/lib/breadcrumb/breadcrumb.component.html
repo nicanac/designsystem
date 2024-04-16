@@ -1,0 +1,33 @@
+<div #breadcrumb style="display: flex; flex-wrap: nowrap;">
+    <!-- Long -->
+    <div #breadcrumbWrapperLong *ngIf="fits" style="display: flex; flex-wrap: nowrap; border: solid">
+        @for(item of model; track item; let index = $index, length = $count) {
+            <a href="/" style="flex-shrink: 0;">{{ item }}</a>
+            @if(index < length - 1) {
+                /
+            }
+        } @empty {
+            Home
+        }
+    </div>
+
+    <!-- Short -->
+    <div #breadcrumbWrapperShort *ngIf="!fits">
+        @for(item of model; track item; let index = $index, length = $count) {
+            @if(index === 0) {
+                <a href="/">{{ item }}</a>
+                /
+            } 
+            @else if(index === 1) {
+                <button>...</button>
+                /
+            }
+            @else if(index === length - 1){
+                <a href="/">{{ item }}</a>
+            }
+        } @empty {
+            Home
+        }
+    </div>
+</div>
+{{ info }}

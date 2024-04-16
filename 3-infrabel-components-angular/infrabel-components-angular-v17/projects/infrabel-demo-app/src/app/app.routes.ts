@@ -53,6 +53,7 @@ import {
   ContentLayoutComponent
 } from './demo-pages';
 import { BreadCrumbsComponent } from './demo-pages/bread-crumbs/bread-crumbs.component';
+import { BreadcrumbPageComponent } from './demo-pages/breadcrumb-page/breadcrumb-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -232,12 +233,11 @@ export const formRoutes: Routes = [
 ];
 
 export const navigationRoutes: Routes = [
-  { path: 'bread-crumbs', component: BreadCrumbsComponent, title: 'Bread crumbs',data: { statusClass: StatusClass.WORK_IN_PROGRESS } },
   {
     path: 'breadcrumb',
-    component: EmptyPageComponent,
+    component: BreadcrumbPageComponent,
     title: 'Breadcrumb',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'language-switch',
