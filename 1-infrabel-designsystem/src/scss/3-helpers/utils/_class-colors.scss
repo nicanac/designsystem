@@ -1,0 +1,38 @@
+/*===================================================================================*/
+/*  Utility Classes - Colors
+/*===================================================================================*/
+
+// Variables
+// ----------------------------------------------------------------
+
+$utils-colors: (
+  transparent: transparent,
+  primary : var(--theme-primary),
+  secondary : var(--theme-accent),
+  text : var(--theme-text),
+  text-light : var(--theme-text-subdued),
+  text-disabled : var(--theme-disabled-text),
+  text-invert : var(--theme-text-invert),
+  page : var(--theme-bg-page),
+  page-decor : var(--theme-bg-decor),
+  surface : var(--theme-bg-page-lvl-100),
+  surface-disabled : var(--theme-disabled-surface),
+  error : var(--theme-functional-error),
+  info : var(--theme-functional-info),
+  success : var(--theme-functional-success),
+  warning : var(--theme-functional-warning),
+);
+
+
+// Styles
+// ----------------------------------------------------------------
+@each $class, $value in $utils-colors {
+    .bg-#{$class} {
+        background-color: $value !important;
+    }
+}
+@each $class, $value in $utils-colors {
+    .color-#{$class} {
+        color: $value !important;
+    }
+}
