@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
@@ -15,7 +15,7 @@ export interface User {
   imports: [
     AvatarModule,
     ButtonModule,
-    CommonModule,
+    NgTemplateOutlet,
     MenuModule,
     PositionDirective,
   ],

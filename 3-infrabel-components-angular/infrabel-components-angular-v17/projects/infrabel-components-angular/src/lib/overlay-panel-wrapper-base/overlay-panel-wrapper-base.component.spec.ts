@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OverlayPanelWrapperBaseComponent } from './overlay-panel-wrapper-base.component';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { Component, ViewChild } from '@angular/core';
-import { Button, ButtonModule } from 'primeng/button';
+import { Component } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { ButtonModule } from 'primeng/button';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { OverlayPanelWrapperBaseComponent } from './overlay-panel-wrapper-base.component';
 @Component({
   template: `<p-overlayPanel #overlay
       ><div class="test-div"></div></p-overlayPanel
@@ -16,8 +16,6 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
   imports: [ButtonModule, OverlayPanelModule],
 })
 class TestComponent extends OverlayPanelWrapperBaseComponent {
-  @ViewChild('btn')
-  btn: Button;
 }
 describe('OverlayPanelWrapperBaseComponent', () => {
   let fixture: ComponentFixture<TestComponent>;

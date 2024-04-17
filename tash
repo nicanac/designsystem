@@ -1,0 +1,17 @@
+[1mdiff --git a/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/lib/toaster/toaster.component.html b/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/lib/toaster/toaster.component.html[m
+[1mindex a5ba7a1..e50bf47 100644[m
+[1m--- a/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/lib/toaster/toaster.component.html[m
+[1m+++ b/3-infrabel-components-angular/infrabel-components-angular-v17/projects/infrabel-components-angular/src/lib/toaster/toaster.component.html[m
+[36m@@ -1,8 +1,8 @@[m
+ <p-toast>[m
+[31m-    <ng-template let-message pTemplate="headless" *ngIf="{[m
+[31m-        times: elementTimes$ | async[m
+[31m-[m
+[31m-    } as data">[m
+[32m+[m[32m    <ng-template let-message pTemplate="headless"[m[41m [m
+[32m+[m[32m    *ngIf="{[m
+[32m+[m[32m            times: elementTimes$ | async[m
+[32m+[m[32m            } as data">[m
+         <div (mouseenter)="delayToasts(message.id)" (mouseleave)="resumeToasts(message.id)" [id]="message.id">[m
+             <div>[m
+                 <div [style.--circumference]="progressCircleCircumference"[m

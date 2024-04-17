@@ -1,28 +1,47 @@
 <section class="section">
   <h2 class="section-title">Navigation</h2>
-  <h3 class="section-title --subtitle">Horizontal stepper</h3>
+  <h3 class="section-title --subtitle">Horizontal Stepper</h3>
   <div class="section-box --large">
-    <form [formGroup]="form" (ngSubmit)="submitForm()">
-      <p-stepper [(activeStep)]="activeIndex">
+    <form
+      [formGroup]="horizontalForm"
+      (ngSubmit)="submitHorizontalForm()"
+    >
+      <p-stepper [(activeStep)]="activeHorizontalIndex">
         <p-stepperPanel>
-          <ng-template pTemplate="header" let-onClick="onClick">
-            <button class="p-stepper-header-title p-valid" (click)="onClick.emit()">
-                <span>Step 1</span>
-                <small>Subtitle 1</small>
+          <ng-template
+            pTemplate="header"
+            let-index="index"
+            let-onClick="onClick"
+          >
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': horizontalStepValidations[index] }"
+              (click)="clickOnHorizontalStepNumber(onClick, index)"
+            >
+              <span>Step 1</span>
+              <small>Subtitle 1</small>
             </button>
           </ng-template>
-          <ng-template pTemplate="content" let-nextCallback="nextCallback">
+          <ng-template
+            pTemplate="content"
+            let-nextCallback="nextCallback"
+          >
             <div class="p-stepper-header-title-mobile">
               <span>Step 1</span>
               <small>Subtitle 1</small>
             </div>
-            <div class="form-group" formGroupName="step1">
+            <div
+              class="form-group"
+              formGroupName="step1"
+            >
               <inf-input-wrapper
                 labelText="step1 input1 (required)"
                 labelFor="step1input1"
                 errorText="This field is required."
-                [isDirty]="this.form.get(['step1','input1']).dirty"
-                [isValid]="this.form.get(['step1','input1']).valid">
+                [isDirty]="this.horizontalForm.get(['step1', 'input1']).dirty"
+                [isValid]="this.horizontalForm.get(['step1', 'input1']).valid"
+              >
                 <input
                   #input
                   id="step1input1"
@@ -36,8 +55,9 @@
                 labelText="step1 input2 (required)"
                 labelFor="step1input2"
                 errorText="This field is required."
-                [isDirty]="this.form.get(['step1','input2']).dirty"
-                [isValid]="this.form.get(['step1','input2']).valid">
+                [isDirty]="this.horizontalForm.get(['step1', 'input2']).dirty"
+                [isValid]="this.horizontalForm.get(['step1', 'input2']).valid"
+              >
                 <input
                   #input
                   id="step0input2"
@@ -51,8 +71,9 @@
                 labelText="step1 input3 (required)"
                 labelFor="step1input3"
                 errorText="This field is required."
-                [isDirty]="this.form.get(['step1','input3']).dirty"
-                [isValid]="this.form.get(['step1','input3']).valid">
+                [isDirty]="this.horizontalForm.get(['step1', 'input3']).dirty"
+                [isValid]="this.horizontalForm.get(['step1', 'input3']).valid"
+              >
                 <input
                   #input
                   id="step1input3"
@@ -64,30 +85,51 @@
               </inf-input-wrapper>
             </div>
             <div class="button-group">
-              <p-button (onClick)="moveToNextStep(nextCallback)" label="Next" [disabled]="setIsDisabled()" />
+              <p-button
+                (click)="moveToNextHorizontalStep(nextCallback)"
+                label="Next"
+                [disabled]="!horizontalForm.get('step1').valid"
+              />
             </div>
           </ng-template>
         </p-stepperPanel>
 
         <p-stepperPanel>
-          <ng-template pTemplate="header" let-onClick="onClick">
-            <button  class="p-stepper-header-title" (click)="onClick.emit()">
+          <ng-template
+            pTemplate="header"
+            let-index="index"
+            let-onClick="onClick"
+          >
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': horizontalStepValidations[index] }"
+              (click)="clickOnHorizontalStepNumber(onClick, index)"
+            >
               <span>Step 2</span>
-                <small>Subtitle 2</small>
+              <small>Subtitle 2</small>
             </button>
           </ng-template>
-          <ng-template pTemplate="content" let-prevCallback="prevCallback" let-nextCallback="nextCallback">
+          <ng-template
+            pTemplate="content"
+            let-prevCallback="prevCallback"
+            let-nextCallback="nextCallback"
+          >
             <div class="p-stepper-header-title-mobile">
               <span>Step 2</span>
               <small>Subtitle 2</small>
             </div>
-            <div class="form-group" formGroupName="step2">
+            <div
+              class="form-group"
+              formGroupName="step2"
+            >
               <inf-input-wrapper
                 labelText="step2 input1 (required)"
                 labelFor="step2input1"
                 errorText="This field is required."
-                [isDirty]="this.form.get(['step2','input1']).dirty"
-                [isValid]="this.form.get(['step2','input1']).valid">
+                [isDirty]="this.horizontalForm.get(['step2', 'input1']).dirty"
+                [isValid]="this.horizontalForm.get(['step2', 'input1']).valid"
+              >
                 <input
                   #input
                   id="step2input1"
@@ -100,7 +142,8 @@
 
               <inf-input-wrapper
                 labelText="step2 input2"
-                labelFor="step2input2">
+                labelFor="step2input2"
+              >
                 <input
                   #input
                   id="step2input2"
@@ -112,29 +155,53 @@
               </inf-input-wrapper>
             </div>
             <div class="button-group">
-              <p-button (onClick)="prevCallback.emit()" label="Previous" severity="secondary" />
-              <p-button (onClick)="moveToNextStep(nextCallback)" label="Next"  [disabled]="setIsDisabled()"/>
+              <p-button
+                (click)="moveToPrevHorizontalStep(prevCallback)"
+                label="Previous"
+                severity="secondary"
+              />
+              <p-button
+                (click)="moveToNextHorizontalStep(nextCallback)"
+                label="Next"
+                [disabled]="!horizontalForm.get('step2').valid"
+              />
             </div>
           </ng-template>
         </p-stepperPanel>
 
         <p-stepperPanel>
-          <ng-template pTemplate="header" let-onClick="onClick">
-            <button class="p-stepper-header-title" (click)="onClick.emit()">
+          <ng-template
+            pTemplate="header"
+            let-index="index"
+            let-onClick="onClick"
+          >
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': horizontalStepValidations[index] }"
+              (click)="clickOnHorizontalStepNumber(onClick, index)"
+            >
               <span>Step 3</span>
-                <small>Subtitle 3</small>
+              <small>Subtitle 3</small>
             </button>
           </ng-template>
 
-          <ng-template pTemplate="content" let-prevCallback="prevCallback">
+          <ng-template
+            pTemplate="content"
+            let-prevCallback="prevCallback"
+          >
             <div class="p-stepper-header-title-mobile">
               <span>Step 3</span>
               <small>Subtitle 3</small>
             </div>
-            <div class="form-group" formGroupName="step3">
+            <div
+              class="form-group"
+              formGroupName="step3"
+            >
               <inf-input-wrapper
                 labelText="step3 input1"
-                labelFor="step3input1">
+                labelFor="step3input1"
+              >
                 <input
                   #input
                   id="step3input1"
@@ -147,7 +214,8 @@
 
               <inf-input-wrapper
                 labelText="step3 input2"
-                labelFor="step3input2">
+                labelFor="step3input2"
+              >
                 <input
                   #input
                   id="step3input2"
@@ -160,7 +228,8 @@
 
               <inf-input-wrapper
                 labelText="step3 input3"
-                labelFor="step3input3">
+                labelFor="step3input3"
+              >
                 <input
                   #input
                   id="step3input3"
@@ -172,12 +241,423 @@
               </inf-input-wrapper>
             </div>
             <div class="button-group">
-              <p-button (onClick)="prevCallback.emit()" label="Previous" severity="secondary" />
-              <p-button type="submit" label="Submit"  [disabled]="setIsDisabled()"/>
+              <p-button
+                (click)="moveToPrevHorizontalStep(prevCallback)"
+                label="Previous"
+                severity="secondary"
+              />
+              <p-button
+                type="submit"
+                label="Submit"
+                [disabled]="!horizontalForm.valid"
+              />
             </div>
           </ng-template>
         </p-stepperPanel>
       </p-stepper>
     </form>
   </div>
+
+
+  <!-- Circle stepper -->
+  <h3 class="section-title --subtitle">circle stepper</h3>
+  <div class="section-box --large">
+    <inf-circle-stepper
+      [steps]='circleStepperStepTitles'
+      [activeStep]='activeCircleIndex'></inf-circle-stepper>
+
+    <form class="p-stepper-panels"
+      [formGroup]="circleForm"
+      (ngSubmit)="submitCircleForm()">
+      @if (activeCircleIndex === 0) {
+        <div formGroupName="step1">
+          <inf-input-wrapper
+            labelText="step1 input1 (required)"
+            labelFor="circle_step1input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input2 (required)"
+            labelFor="circle_step1input2"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input2']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input2']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+          <inf-input-wrapper
+            labelText="step1 input3 (required)"
+            labelFor="circle_step1input3"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step1', 'input3']).dirty"
+            [isValid]="this.circleForm.get(['step1', 'input3']).valid"
+          >
+            <input
+              #input
+              id="circle_step1input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 1) {
+        <div formGroupName="step2">
+          <inf-input-wrapper
+            labelText="step2 input1 (required)"
+            labelFor="circle_step2input1"
+            errorText="This field is required."
+            [isDirty]="this.circleForm.get(['step2', 'input1']).dirty"
+            [isValid]="this.circleForm.get(['step2', 'input1']).valid"
+          >
+            <input
+              #input
+              id="circle_step2input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step2 input2"
+            labelFor="circle_step2input2"
+          >
+            <input
+              #input
+              id="circle_step2input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+      @if (activeCircleIndex === 2) {
+        <div formGroupName="step3">
+          <inf-input-wrapper
+            labelText="step3 input1"
+            labelFor="circle_step3input1"
+          >
+            <input
+              #input
+              id="circle_step3input1"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input1"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input2"
+            labelFor="vertical_step3input2"
+          >
+            <input
+              #input
+              id="circle_step3input2"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input2"
+            />
+          </inf-input-wrapper>
+
+          <inf-input-wrapper
+            labelText="step3 input3"
+            labelFor="step3input3"
+          >
+            <input
+              #input
+              id="circle_step3input3"
+              type="text"
+              pInputText
+              placeholder="Placeholder"
+              formControlName="input3"
+            />
+          </inf-input-wrapper>
+        </div>
+      }
+
+      <div class="button-group">
+        @if (activeCircleIndex > 0) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex - 1"
+            label="Previous"
+            severity="secondary"
+          />
+        }
+        @if (activeCircleIndex < 2) {
+          <p-button
+            (click)="activeCircleIndex = activeCircleIndex + 1"
+            label="Next"
+            [disabled]="isNextCircleStepDisabled()"
+          />
+        } @else {
+          <p-button
+            type="submit"
+            label="Submit"
+            [disabled]="!circleForm.valid"
+          />
+        }
+      </div>
+    </form>
+  </div>
+  
+
+  
+  <!-- Vertical stepper -->
+  <h3 class="section-title --subtitle">Vertical stepper</h3>
+  <div class="section-box">
+    <form
+      [formGroup]="verticalForm"
+      (ngSubmit)="submitVerticalForm()"
+    >
+      <p-accordion
+        (activeIndexChange)="activeVerticalIndexChange($event)"
+        [activeIndex]="activeVerticalIndex"
+      >
+        <div class="vertical-stepper-tab">
+          <div class="vertical-stepper-step">
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': verticalStepValidations[0] }"
+              aria-label="Step 1"
+            ></button>
+            <p-stepperSeparator
+              [ngClass]="{
+                'p-stepperseparator--completed': activeVerticalIndex > 0
+              }"
+            ></p-stepperSeparator>
+          </div>
+          <p-accordionTab header="Step 1">
+            <ng-template pTemplate="header">
+              <p-chip label="For me"></p-chip>
+            </ng-template>
+
+            <div formGroupName="step1">
+              <inf-input-wrapper
+                labelText="step1 input1 (required)"
+                labelFor="vertical_step1input1"
+                errorText="This field is required."
+                [isDirty]="this.verticalForm.get(['step1', 'input1']).dirty"
+                [isValid]="this.verticalForm.get(['step1', 'input1']).valid"
+              >
+                <input
+                  #input
+                  id="vertical_step1input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+              <inf-input-wrapper
+                labelText="step1 input2 (required)"
+                labelFor="vertical_step1input2"
+                errorText="This field is required."
+                [isDirty]="this.verticalForm.get(['step1', 'input2']).dirty"
+                [isValid]="this.verticalForm.get(['step1', 'input2']).valid"
+              >
+                <input
+                  #input
+                  id="vertical_step1input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+              <inf-input-wrapper
+                labelText="step1 input3 (required)"
+                labelFor="vertical_step1input3"
+                errorText="This field is required."
+                [isDirty]="this.verticalForm.get(['step1', 'input3']).dirty"
+                [isValid]="this.verticalForm.get(['step1', 'input3']).valid"
+              >
+                <input
+                  #input
+                  id="vertical_step1input3"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input3"
+                />
+              </inf-input-wrapper>
+            </div>
+            <div class="button-group">
+              <p-button
+                (click)="moveToNextVerticalStep()"
+                label="Next"
+                [disabled]="!verticalForm.get('step1').valid"
+              />
+            </div>
+          </p-accordionTab>
+        </div>
+
+        <div class="vertical-stepper-tab">
+          <div class="vertical-stepper-step">
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': verticalStepValidations[1] }"
+              aria-label="Step 2"
+            ></button>
+            <p-stepperSeparator
+              [ngClass]="{
+                'p-stepperseparator--completed': activeVerticalIndex > 1
+              }"
+            ></p-stepperSeparator>
+          </div>
+          <p-accordionTab header="Step 2">
+            <div formGroupName="step2">
+              <inf-input-wrapper
+                labelText="step2 input1 (required)"
+                labelFor="vertical_step2input1"
+                errorText="This field is required."
+                [isDirty]="this.verticalForm.get(['step2', 'input1']).dirty"
+                [isValid]="this.verticalForm.get(['step2', 'input1']).valid"
+              >
+                <input
+                  #input
+                  id="vertical_step2input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step2 input2"
+                labelFor="vertical_step2input2"
+              >
+                <input
+                  #input
+                  id="vertical_step2input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+            </div>
+
+            <div class="button-group">
+              <p-button
+                (click)="moveToPrevVerticalStep()"
+                label="Previous"
+                severity="secondary"
+              />
+              <p-button
+                (click)="moveToNextVerticalStep()"
+                label="Next"
+                [disabled]="!verticalForm.get('step2').valid"
+              />
+            </div>
+          </p-accordionTab>
+        </div>
+
+        <div class="vertical-stepper-tab">
+          <div class="vertical-stepper-step">
+            <button
+              type="button"
+              class="p-stepper-header-title"
+              [ngClass]="{ 'p-valid': verticalStepValidations[2] }"
+              aria-label="Step 3"
+            ></button>
+            <p-stepperSeparator
+              [ngClass]="{
+                'p-stepperseparator--completed': activeVerticalIndex > 2
+              }"
+            ></p-stepperSeparator>
+          </div>
+          <p-accordionTab header="Step 3">
+            <div formGroupName="step3">
+              <inf-input-wrapper
+                labelText="step3 input1"
+                labelFor="vertical_step3input1"
+              >
+                <input
+                  #input
+                  id="vertical_step3input1"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input1"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step3 input2"
+                labelFor="vertical_step3input2"
+              >
+                <input
+                  #input
+                  id="vertical_step3input2"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input2"
+                />
+              </inf-input-wrapper>
+
+              <inf-input-wrapper
+                labelText="step3 input3"
+                labelFor="step3input3"
+              >
+                <input
+                  #input
+                  id="vertical_step3input3"
+                  type="text"
+                  pInputText
+                  placeholder="Placeholder"
+                  formControlName="input3"
+                />
+              </inf-input-wrapper>
+            </div>
+
+            <div class="button-group">
+              <p-button
+                (click)="moveToPrevVerticalStep()"
+                label="Previous"
+                severity="secondary"
+              />
+              <p-button
+                type="submit"
+                label="Submit"
+                [disabled]="!verticalForm.valid"
+              />
+            </div>
+          </p-accordionTab>
+        </div>
+      </p-accordion>
+    </form>
+  </div>
+
+
 </section>
+

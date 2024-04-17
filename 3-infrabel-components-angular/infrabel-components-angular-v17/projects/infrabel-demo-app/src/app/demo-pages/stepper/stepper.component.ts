@@ -1,18 +1,21 @@
+import { NgClass } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { StepperModule } from 'primeng/stepper';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { AccordionModule } from 'primeng/accordion';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
-import { AccordionModule } from 'primeng/accordion';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
-import { NgStyle } from '@angular/common';
-import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { StepperModule } from 'primeng/stepper';
+import { CircleStepperComponent, InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
-export interface StepperItem {
-  title: string;
-  subTitle?: string;
-  content: string;
-}
+// TODO: this component might be improved to simplify the end dev life
 
 @Component({
   selector: 'demo-stepper',
@@ -24,43 +27,110 @@ export interface StepperItem {
     AccordionModule,
     ReactiveFormsModule,
     InputTextModule,
-    NgStyle,
+    NgClass,
     InputWrapperComponent,
+    CircleStepperComponent
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
 })
-
 export class StepperComponent implements OnInit {
-  form: FormGroup;
-  activeIndex= 0;
+  horizontalForm: FormGroup;
+  verticalForm: FormGroup;
+  circleForm: FormGroup;
+  activeHorizontalIndex: number | undefined = 0;
+  activeVerticalIndex: number | undefined = 0;
+  activeCircleIndex: number | undefined = 0;
+  horizontalStepValidations: boolean[] = [false, false, false];
+  verticalStepValidations: boolean[] = [false, false, false];
+  circleStepperStepTitles: string[] = ['Step 1', 'Step 2', 'Step 3'];
 
-  items: StepperItem[] = [
-    {
-      title: 'Title of the step 1',
-      subTitle: 'Details 1',
-      content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam at ante finibus, blandit nunc quis, ultricies purus. Sed mattis venenatis dolor a luctus. Suspendisse auctor sed eros et dictum. In ac orci eget orci sollicitudin egestas facilisis efficitur odio. Nulla malesuada nec neque sed ultrices. Maecenas fermentum nibh eget urna maximus, et aliquet lorem tristique. Ut egestas lectus augue, nec egestas urna pharetra bibendum. Nam lectus est, placerat vel tincidunt in, elementum non mauris. Nam lobortis bibendum tempus. Proin lectus sapien, pulvinar et pharetra sit amet, mollis et erat.'
-    },
-    {
-      title: 'Title of the step 2',
-      subTitle: 'Details 2',
-      content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam at ante finibus, blandit nunc quis, ultricies purus. Sed mattis venenatis dolor a luctus. Suspendisse auctor sed eros et dictum. In ac orci eget orci sollicitudin egestas facilisis efficitur odio. Nulla malesuada nec neque sed ultrices. Maecenas fermentum nibh eget urna maximus, et aliquet lorem tristique. Ut egestas lectus augue, nec egestas urna pharetra bibendum. Nam lectus est, placerat vel tincidunt in, elementum non mauris. Nam lobortis bibendum tempus. Proin lectus sapien, pulvinar et pharetra sit amet, mollis et erat.'
-    },
-    {
-      title: 'Title of the step 3',
-      content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam at ante finibus, blandit nunc quis, ultricies purus. Sed mattis venenatis dolor a luctus. Suspendisse auctor sed eros et dictum. In ac orci eget orci sollicitudin egestas facilisis efficitur odio. Nulla malesuada nec neque sed ultrices. Maecenas fermentum nibh eget urna maximus, et aliquet lorem tristique. Ut egestas lectus augue, nec egestas urna pharetra bibendum. Nam lectus est, placerat vel tincidunt in, elementum non mauris. Nam lobortis bibendum tempus. Proin lectus sapien, pulvinar et pharetra sit amet, mollis et erat.'
-    }
-  ];
 
-  constructor(private fb: FormBuilder) {
-  }
+  constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
-    this.form = this.fb.group({
+    this.horizontalForm = this.generateForm();
+    this.verticalForm = this.generateForm();
+    this.circleForm = this.generateForm();
+  }
+
+  /** Horizontal form**/
+  clickOnHorizontalStepNumber(onClick: any, index: number): void {
+    // Validating the leaving step
+    if (this.isFormArrayValid()) {
+      this.horizontalStepValidations[this.activeHorizontalIndex] = true;
+    }
+    // Un-validating the new step
+    this.horizontalStepValidations[index] = false;
+    onClick.emit();
+  }
+
+  moveToPrevHorizontalStep(prevCallback: any): void {
+    this.horizontalStepValidations[this.activeHorizontalIndex] = false;
+    prevCallback.emit();
+  }
+
+  moveToNextHorizontalStep(nextCallBack: any): void {
+    if (this.isFormArrayValid()) {
+      this.horizontalStepValidations[this.activeHorizontalIndex] = true;
+      nextCallBack.emit();
+    }
+  }
+
+  submitHorizontalForm(): void {
+    if (this.horizontalForm.valid) {
+      console.log('Horizontal values: ', this.horizontalForm.getRawValue());
+    }
+  }
+
+  /** Vertical form **/
+  activeVerticalIndexChange(index: number | number[]): void {
+    if (typeof index === 'number') {
+      // Validating the leaving step
+      if (this.isVerticalFormArrayValid()) {
+        this.verticalStepValidations[this.activeVerticalIndex] = true;
+      }
+      // Un-validating the new step
+      this.verticalStepValidations[index] = false;
+      this.activeVerticalIndex = index;
+    }
+  }
+  moveToPrevVerticalStep(): void {
+    this.verticalStepValidations[this.activeVerticalIndex] = false;
+    this.activeVerticalIndex -= 1;
+  }
+
+  moveToNextVerticalStep(): void {
+    if (this.isVerticalFormArrayValid()) {
+      this.verticalStepValidations[this.activeVerticalIndex] = true;
+      this.activeVerticalIndex +=1;
+    }
+  }
+
+  submitVerticalForm(): void {
+    if (this.verticalForm.valid) {
+      console.log('Vertical values: ', this.verticalForm.getRawValue());
+    }
+  }
+
+  /** Circle Stepper **/
+  isNextCircleStepDisabled(): boolean {
+    return !this.circleForm.get(`step${this.activeCircleIndex + 1}`).valid;
+  }
+
+  submitCircleForm(): void {
+    if (this.circleForm.valid) {
+      console.log('Circle values: ', this.circleForm.getRawValue());
+    }
+  }
+
+  /** Private utility methods **/
+  private generateForm(): FormGroup {
+    return this.fb.group({
       step1: new FormGroup({
         input1: new FormControl(null, Validators.required),
         input2: new FormControl(null, Validators.required),
-        input3: new FormControl(null, Validators.required)
+        input3: new FormControl(null, Validators.required),
       }),
       step2: new FormGroup({
         input1: new FormControl(null, Validators.required),
@@ -69,26 +139,21 @@ export class StepperComponent implements OnInit {
       step3: new FormGroup({
         input1: new FormControl(null),
         input2: new FormControl(null),
-        input3: new FormControl(null)
-      })
+        input3: new FormControl(null),
+      }),
     });
   }
 
-  moveToNextStep(nextCallBack: any): void {
-    const formArray = this.form.get(`step${this.activeIndex + 1}` ) as FormArray;
-    if (formArray.touched && formArray.valid) {
-      nextCallBack.emit();
-    }
+  private isFormArrayValid() {
+    const formArray = this.horizontalForm.get(
+      `step${this.activeHorizontalIndex + 1}`,
+    ) as FormArray;
+    return formArray.touched && formArray.valid;
   }
-
-  submitForm(): void {
-    if (this.form.valid) {
-      console.log(this.form.getRawValue());
-    }
+  private isVerticalFormArrayValid() {
+    const formArray = this.verticalForm.get(
+      `step${this.activeVerticalIndex + 1}`,
+    ) as FormArray;
+    return formArray.touched && formArray.valid;
   }
-
-  setIsDisabled() {
-    return !this.form.get(`step${this.activeIndex + 1}` ).valid;
-  }
-
 }

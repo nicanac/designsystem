@@ -1,27 +1,51 @@
 {
   "infrabel": {
-    "add": "Add",
-    "delete": "Delete",
+    "add": "Toevoegen",
+    "delete": "Verwijderen",
     "faq": "FAQ",
-    "goToCheckout": "Go to checkout",
-    "markAsRead": "Mark as read",
-    "noFaq": "There is no FAQ",
+    "goToCheckout": "Ga naar de kassa",
+    "markAsRead": "Markeer als gelezen",
+    "noFaq": "Er bestaat geen FAQ",
     "noNotifications": "Je hebt geen meldingen",
-    "notifications": "Notifications",
+    "notifications": "Meldingen",
     "optional": "Optioneel",
-    "pageReport": "Items {first} tot {last} weergeven op {totalRecords}",
-    "remove": "Remove",
-    "search": "Zoeken..",
-    "seeAll": "Alles zien",
-    "clearAll": "Clear all",
+    "pageReport": "{first} tot {last} weergegeven van {totalRecords}",
+    "remove": "Verwijder",
+    "search": "Zoek",
+    "seeAll": "Alles weergeven",
+    "clearAll": "Wis alles",
     "shoppingBasket": "Winkelmandje",
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
-    "showBasket": "Winkelmandje zien",
+    "showBasket": "Winkelmandje tonen",
     "units": {
       "hour": {
         "long": "uur",
         "short": "u"
       }
+    },
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Ongeldige bestandsgrootte, ",
+      "invalidFileSizeMessageDetail": "Maximale uploadgrootte is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Ongeldig bestandstype, ",
+      "invalidFileTypeMessageDetail": "Toegestane bestandstypes: {0}.",
+      "invalidFileLimitMessageDetail": "Maximale toegestane limiet is {0}.",
+      "invalidFileLimitMessageSummary": "Maximaal aantal bestanden overschreden, ",
+      "invalidFileHttpResponse": "code: {0} - url: {1} - type: {2}",
+      "invalidFileErrorEvent": "{0} - line: {1} - column: {2}",
+      "invalidFileNamePattern": "Ongeldige bestandsnaam of extensie",
+      "invalidFileNameRequired": "Bestandsnaam is vereist",
+      "invalidUrlDocumentPattern": "Opgegeven URL is ongeldig",
+      "defaultLabel": "Sleep bestanden naar hier om te uploaden",
+      "draggedLabel1": "Sleep bestanden naar hier",
+      "draggedLabel2": "en je bestanden zullen toegevoegd worden aan de upload-lijst ",
+      "supportedFiles": "Ondesteunde bestanden: ",
+      "uploading": "Upload bezig",
+      "uploaded": "Upload afgerond",
+      "files": "bestanden",
+      "remaining": "resterend",
+      "stopped": "gestopt",
+      "urlDocument": "Bestands-URL",
+      "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe"
     }
   }
 }

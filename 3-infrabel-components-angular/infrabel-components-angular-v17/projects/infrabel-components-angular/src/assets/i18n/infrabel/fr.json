@@ -3,7 +3,7 @@
     "add": "Ajouter",
     "delete": "Supprimer",
     "faq": "FAQ",
-    "goToCheckout": "Go to checkout",
+    "goToCheckout": "Passer à la caisse",
     "markAsRead": "Marquer comme lu",
     "noFaq": "Il n'y a pas de questions",
     "noNotifications": "Vous n'avez pas de notifications",
@@ -22,6 +22,30 @@
         "long": "heure",
         "short": "h"
       }
+    },
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Taille du fichier invalide, ",
+      "invalidFileSizeMessageDetail": "la taille maximum de téléchargement est {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Type de fichier invalide, ",
+      "invalidFileTypeMessageDetail": "types de fichiers permis: {0}.",
+      "invalidFileLimitMessageDetail": "la limite est {0} au plus.",
+      "invalidFileLimitMessageSummary": "Nombre maximum de fichiers dépassé, ",
+      "invalidFileHttpResponse": "code: {0} - url: {1} - type: {2}",
+      "invalidFileErrorEvent": "{0} - ligne: {1} - colonne: {2}",
+      "invalidFileNamePattern": "le nom du fichier (ou son extension) est invalide",
+      "invalidFileNameRequired": "le nom du fichier est requis",
+      "invalidUrlDocumentPattern": "l'url du document est invalide",
+      "defaultLabel": "Glisser-déposer un ou plusieurs fichiers à télécharger",
+      "draggedLabel1": "Déposez vos fichiers ici",
+      "draggedLabel2": "Et vos fichiers seront ajoutés à la liste de téléchargement.",
+      "supportedFiles": "Fichiers pris en charge: ",
+      "uploading": "Téléchargement",
+      "uploaded": "Téléchargé",
+      "files": "fichiers",
+      "remaining": "restant",
+      "stopped": "Arrêté",
+      "urlDocument": "URL du document",
+      "addNewUrlDocument": "Ajouter une nouvelle URL de document"
     }
   }
 }

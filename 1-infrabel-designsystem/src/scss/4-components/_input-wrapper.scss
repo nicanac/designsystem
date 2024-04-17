@@ -7,7 +7,11 @@
         margin-bottom: var(--spacing-l);
     }
 
-    label {
+    .form-group & {
+        margin-bottom: 0;
+    }
+
+    > label {
         @include text-small;
         margin-bottom: var(--spacing-s);
         display: block;
@@ -16,10 +20,15 @@
         &:has(+ .p-checkbox-list)  {
             margin-bottom: calc(#{var(--spacing-m)} + .2rem);
         }
+    }
 
-        &:has(+ .p-radiobutton-list .ng-invalid.ng-dirty),
-        &:has(+ .p-checkbox-list .ng-invalid.ng-dirty)  {
-            color: var(--theme-functional-error);
+    
+    &.input-wrapper--error {
+        &:has(.p-radiobutton-list),
+        &:has(.p-checkbox-list)  {
+            > label {
+                color: var(--theme-functional-error);
+            }
         }
     }
 
