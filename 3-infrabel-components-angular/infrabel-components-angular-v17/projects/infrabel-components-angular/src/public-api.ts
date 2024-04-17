@@ -5,6 +5,7 @@
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';
+export * from './lib/calendar/calendar.component';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/catalog/catalog.component';
 export * from './lib/circle-stepper/circle-stepper.component';

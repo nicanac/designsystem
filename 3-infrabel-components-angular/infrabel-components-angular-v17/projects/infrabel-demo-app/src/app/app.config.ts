@@ -6,6 +6,7 @@ import { TranslateLoader, TranslateModule } from '@ngx-translate/core';
 import { MultiTranslateHttpLoader } from 'ngx-translate-multi-http-loader';
 import { environment } from 'src/environments/environment';
 import { routes } from './app.routes';
+import { InputMaskModule } from '@ngneat/input-mask';
 
 declare const VERSION: string;
 export const httpLoaderFactory = (http: HttpBackend) => {
@@ -37,6 +38,9 @@ export const appConfig: ApplicationConfig = {
           useFactory: httpLoaderFactory,
           deps: [HttpBackend],
         },
+      }),
+      InputMaskModule.forRoot({
+        inputSelector: 'input', isAsync: true
       }),
     ),
   ],

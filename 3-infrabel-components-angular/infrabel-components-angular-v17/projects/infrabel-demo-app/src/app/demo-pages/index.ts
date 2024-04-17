@@ -10,6 +10,7 @@ export * from './checkbox-3-state/checkbox-3-state.component';
 export * from './checkbox/checkbox.component';
 export * from './content-layout/content-layout.component';
 export * from './counter/counter.component';
+export * from './custom-date-picker/custom-date-picker.component';
 export * from './date-picker/date-picker.component';
 export * from './demo-input-wrapper/demo-input-wrapper.component';
 export * from './demo-language-switch/demo-language-switch.component';
