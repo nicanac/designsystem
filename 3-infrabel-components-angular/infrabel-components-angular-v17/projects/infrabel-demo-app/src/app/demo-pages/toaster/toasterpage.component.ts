@@ -13,13 +13,28 @@ import { ToastSeverity } from '../../../../../infrabel-components-angular/src/li
 })
 export class ToasterPageComponent {
 
+  
   @ViewChild(ToastComponent) 
   toaster: ToastComponent;
   
-  public toastSeverity = ToastSeverity;
 
-  public showToast( severity: ToastSeverity) {
-      this.toaster.showToast(severity,'Toast title', 'far fa-icons', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.', 'Undo');
+  public toastSeverity = ToastSeverity;
+  
+  public showToastDefaultIcon( severity: ToastSeverity) {
+      this.toaster.showToast(severity,'Toast title',  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.','far fa-icons');
   }
+  public showToastWithoutIcon(severity: ToastSeverity ){
+    this.toaster.showToast(severity,'Toast title',  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',undefined );
+  }
+  public showToastWithIconAndLink(severity: ToastSeverity ){
+    this.toaster.showToast(severity,'Toast title',  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.','fa fa-icons','http://www.infrabel.be' );
+  }
+    public showToastWithAction( severity: ToastSeverity, icon?: string ) {
+      this.toaster.showToast(severity,'Toast with action', 'The action creates a new toast of the same severity', icon, 'Replicate Toast!', () => {
+        this.toaster.showToast(severity,'Action created toast',null,'Lorem ipsum dolor sit amet');
+      });
+  };
+  
+
   
 }
