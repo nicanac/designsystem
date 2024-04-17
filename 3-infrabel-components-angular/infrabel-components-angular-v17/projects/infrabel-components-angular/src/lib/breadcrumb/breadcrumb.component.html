@@ -19,7 +19,7 @@
         @for(item of model; track item; let index = $index, length = $count) {
             <a href="/" style="flex-shrink: 0;">{{ item }}</a>
             @if(index < length - 1) {
-                <!-- / -->
+                <span>&nbsp;/&nbsp;</span>
             }
         } @empty {
             Home
@@ -40,11 +40,11 @@
         @for(item of model; track item; let index = $index, length = $count) {
             @if(index === 0) {
                 <a href="/">{{ item }}</a>
-                /
+                <span>&nbsp;/&nbsp;</span>
             } 
             @else if(index === 1) {
                 <button>...</button>
-                /
+                <span>&nbsp;/&nbsp;</span>
             }
             @else if(index === length - 1){
                 <a href="/">{{ item }}</a>

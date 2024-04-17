@@ -1,5 +1,5 @@
 import { NgIf } from '@angular/common';
-import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'inf-breadcrumb',
@@ -10,7 +10,7 @@ import { Component, ElementRef, HostListener, Input, ViewChild } from '@angular/
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss'
 })
-export class BreadcrumbComponent {
+export class BreadcrumbComponent implements AfterViewInit {
 
   @Input({ required: true})
   model!: string[];
@@ -21,6 +21,7 @@ export class BreadcrumbComponent {
   @ViewChild('breadcrumbWrapperLong') 
   breadcrumbWrapperLong: ElementRef;
 
+  breadcrumbWrapperLongWidth = 0;
   fits = true;
 
   info = '';
@@ -30,11 +31,13 @@ export class BreadcrumbComponent {
     this.resize();
  }
 
+  ngAfterViewInit(): void {
+    this.breadcrumbWrapperLongWidth = this.breadcrumbWrapperLong.nativeElement.offsetWidth;
+  }
+
   private resize() {
-    const containerWidth = this.breadcrumb.nativeElement.offsetWidth;
-    const breadcrumbWrapperLongWidth = this.breadcrumbWrapperLong.nativeElement.offsetWidth;
-    this.fits = containerWidth >= breadcrumbWrapperLongWidth;
-    console.log('Resize: Container=' + containerWidth + ' Long=' + breadcrumbWrapperLongWidth + ' Fits=' + this.fits);
+    this.fits = this.breadcrumb.nativeElement.offsetWidth >= this.breadcrumbWrapperLongWidth;
+    console.log('Resize: Container=' + this.breadcrumb.nativeElement.offsetWidth + ' Long=' + this.breadcrumbWrapperLongWidth + ' Fits=' + this.fits);
   }
 
 }
