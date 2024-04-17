@@ -1,0 +1,54 @@
+/*===================================================================================*/
+/*  Utility Classes - Grid
+/*===================================================================================*/
+
+$grid-columns: 12;
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.grid > .col,
+.grid > [class*=col] {
+  box-sizing: border-box;
+}
+
+.col {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
+.col-fixed {
+  flex: 0 0 auto;
+}
+
+@for $i from 1 through $grid-columns {
+  .col-#{$i} {
+    $width: percentage($i / $grid-columns);
+    flex: 0 0 auto;
+    width: $width;
+  }
+}
+
+
+@each $break, $size in get-in-map($vars, 'breakpoints') {
+    @include media('min', $break) {
+        .#{$break}\:col {
+            flex-grow: 1;
+            flex-basis: 0;
+          }
+          
+          .#{$break}\:col-fixed {
+            flex: 0 0 auto;
+          }
+          
+          @for $i from 1 through $grid-columns {
+            .#{$break}\:col-#{$i} {
+              $width: percentage($i / $grid-columns);
+              flex: 0 0 auto;
+              width: $width;
+            }
+          }
+    }
+}

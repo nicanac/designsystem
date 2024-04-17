@@ -12,6 +12,6 @@ export class CircleStepperComponent {
   @Input() steps: string[];
   @Input() activeStep: number;
 
-  radius = 40;
+  radius = 22;
   circumference: number = Math.PI * 2 * this.radius;
 }
