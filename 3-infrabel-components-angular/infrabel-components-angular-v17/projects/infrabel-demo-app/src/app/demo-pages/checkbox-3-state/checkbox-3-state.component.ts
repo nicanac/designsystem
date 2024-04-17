@@ -13,6 +13,7 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { NgForOf } from '@angular/common';
 
 @Component({
   selector: 'demo-checkbox-3-state',
@@ -25,6 +26,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     InputWrapperComponent,
     ReactiveFormsModule,
     ButtonModule,
+    NgForOf
   ],
   templateUrl: './checkbox-3-state.component.html',
   styleUrl: './checkbox-3-state.component.scss',

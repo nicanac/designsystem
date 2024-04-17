@@ -13,7 +13,7 @@ import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { InputTextModule } from 'primeng/inputtext';
 import { StepperModule } from 'primeng/stepper';
-import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { CircleStepperComponent, InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 
 // TODO: this component might be improved to simplify the end dev life
 
@@ -29,6 +29,7 @@ import { InputWrapperComponent } from '../../../../../infrabel-components-angula
     InputTextModule,
     NgClass,
     InputWrapperComponent,
+    CircleStepperComponent
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
@@ -36,88 +37,94 @@ import { InputWrapperComponent } from '../../../../../infrabel-components-angula
 export class StepperComponent implements OnInit {
   horizontalForm: FormGroup;
   verticalForm: FormGroup;
-  isHorizontalFormSubmitted = false;
-  isVerticalFormSubmitted = false;
-  activeIndex: number | undefined = 0;
+  circleForm: FormGroup;
+  activeHorizontalIndex: number | undefined = 0;
   activeVerticalIndex: number | undefined = 0;
+  activeCircleIndex: number | undefined = 0;
   horizontalStepValidations: boolean[] = [false, false, false];
   verticalStepValidations: boolean[] = [false, false, false];
+  circleStepperStepTitles: string[] = ['Step 1', 'Step 2', 'Step 3'];
+
 
   constructor(private fb: FormBuilder) {}
 
   ngOnInit(): void {
     this.horizontalForm = this.generateForm();
     this.verticalForm = this.generateForm();
+    this.circleForm = this.generateForm();
   }
 
-  moveToPrevHorizontalStep(prevCallback: any): void {
-    this.horizontalStepValidations[this.activeIndex] = false;
-    prevCallback.emit();
-  }
-
-  moveToNextHorizontalStep(nextCallBack: any): void {
-    if (this.isFormArrayValid()) {
-      this.horizontalStepValidations[this.activeIndex] = true;
-      nextCallBack.emit();
-    }
-  }
-
+  /** Horizontal form**/
   clickOnHorizontalStepNumber(onClick: any, index: number): void {
     // Validating the leaving step
     if (this.isFormArrayValid()) {
-      this.horizontalStepValidations[this.activeIndex] = true;
+      this.horizontalStepValidations[this.activeHorizontalIndex] = true;
     }
     // Un-validating the new step
     this.horizontalStepValidations[index] = false;
     onClick.emit();
   }
 
-  moveToPrevVerticalStep(): void {
-    this.verticalStepValidations[this.activeIndex] = false;
-    this.activeVerticalIndex -= 1;
+  moveToPrevHorizontalStep(prevCallback: any): void {
+    this.horizontalStepValidations[this.activeHorizontalIndex] = false;
+    prevCallback.emit();
   }
 
-  moveToNextVerticalStep(): void {
-    if (this.isVerticalFormArrayValid()) {
-      this.verticalStepValidations[this.activeIndex] = true;
-      this.activeVerticalIndex += 1;
+  moveToNextHorizontalStep(nextCallBack: any): void {
+    if (this.isFormArrayValid()) {
+      this.horizontalStepValidations[this.activeHorizontalIndex] = true;
+      nextCallBack.emit();
     }
   }
 
-  clickOnVerticalStepNumber(index: number): void {
-    // Validating the leaving step
-    if (this.isVerticalFormArrayValid()) {
-      this.verticalStepValidations[this.activeIndex] = true;
-    }
-    // Un-validating the new step
-    this.verticalStepValidations[index] = false;
-    this.activeVerticalIndex = index;
-  }
-
-  submitForm(): void {
+  submitHorizontalForm(): void {
     if (this.horizontalForm.valid) {
       console.log('Horizontal values: ', this.horizontalForm.getRawValue());
     }
   }
 
-  isHorizontalButtonDisabled(): boolean {
-    return !this.horizontalForm.get(`step${this.activeIndex + 1}`).valid;
-  }
-
-  isVerticalButtonDisabled(): boolean {
-    return !this.verticalForm.get(`step${this.activeVerticalIndex + 1}`).valid;
-  }
-
+  /** Vertical form **/
   activeVerticalIndexChange(index: number | number[]): void {
     if (typeof index === 'number') {
+      // Validating the leaving step
+      if (this.isVerticalFormArrayValid()) {
+        this.verticalStepValidations[this.activeVerticalIndex] = true;
+      }
+      // Un-validating the new step
+      this.verticalStepValidations[index] = false;
       this.activeVerticalIndex = index;
     }
   }
-  submitVerticalForm(): void {
-    if (this.verticalForm.valid) {
-      console.log('Vertical values: ', this.horizontalForm.getRawValue());
+  moveToPrevVerticalStep(): void {
+    this.verticalStepValidations[this.activeVerticalIndex] = false;
+    this.activeVerticalIndex -= 1;
+  }
+
+  moveToNextVerticalStep(): void {
+    if (this.isVerticalFormArrayValid()) {
+      this.verticalStepValidations[this.activeVerticalIndex] = true;
+      this.activeVerticalIndex +=1;
     }
   }
+
+  submitVerticalForm(): void {
+    if (this.verticalForm.valid) {
+      console.log('Vertical values: ', this.verticalForm.getRawValue());
+    }
+  }
+
+  /** Circle Stepper **/
+  isNextCircleStepDisabled(): boolean {
+    return !this.circleForm.get(`step${this.activeCircleIndex + 1}`).valid;
+  }
+
+  submitCircleForm(): void {
+    if (this.circleForm.valid) {
+      console.log('Circle values: ', this.circleForm.getRawValue());
+    }
+  }
+
+  /** Private utility methods **/
   private generateForm(): FormGroup {
     return this.fb.group({
       step1: new FormGroup({
@@ -139,7 +146,7 @@ export class StepperComponent implements OnInit {
 
   private isFormArrayValid() {
     const formArray = this.horizontalForm.get(
-      `step${this.activeIndex + 1}`,
+      `step${this.activeHorizontalIndex + 1}`,
     ) as FormArray;
     return formArray.touched && formArray.valid;
   }
@@ -150,4 +157,3 @@ export class StepperComponent implements OnInit {
     return formArray.touched && formArray.valid;
   }
 }
-
