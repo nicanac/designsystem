@@ -24,6 +24,7 @@ export class SliderDirective implements AfterViewInit {
   @Input() step: number;
   @Input() min: number;
   @Input() max: number;
+  @Input() range: boolean;
   @Input({ required: true }) inputId: string;
   @Input({ required: true }) label: string;
 
@@ -32,27 +33,35 @@ export class SliderDirective implements AfterViewInit {
   @Output() onNumberTooSmall: EventEmitter<any> = new EventEmitter();
   @Output() onNumberTooHigh: EventEmitter<any> = new EventEmitter();
   @Output() onWrongCharacters: EventEmitter<any> = new EventEmitter();
-  private tooltips: HTMLDivElement[] = [];
-  private input: HTMLInputElement;
-  private prevInputValue = '';
-  private destroy$ = InfUtils.destroy();
+
   private _value: number | number[];
   private _disabled = false;
+  private tooltips: HTMLDivElement[] = [];
+  private input: HTMLInputElement;
+  private destroy$ = InfUtils.destroy();
   private isInitialized = false;
-  private steppedValue: number | number[];
-  private regexp = new RegExp(`^\\d+ ${this.unit}`);
+  private regexp = new RegExp(`^-?\\d+${this.unit}$`);
   private cursorElements: HTMLSpanElement[];
+  private prevInputValue = '';
+  private prevValue: number | number[];
+  private prevSteppedValue: number | number[];
 
   constructor(
     private slider: Slider,
     private renderer: Renderer2,
   ) {}
+
   get value() {
     return this._value;
   }
+
+  get disabled() {
+    return this._disabled;
+  }
+
   @Input('infSlider') set value(val: number | number[]) {
     if (this.isInitialized) {
-      this._value = this.slider.range ? this.setGap(val) : val;
+      this._value = this.range ? this.getGappedValue(<Array<number>>val) : val;
       this.updateInputValue();
     } else {
       this._value = val;
@@ -71,7 +80,7 @@ export class SliderDirective implements AfterViewInit {
     for (let i = 0; i < val; i++) {
       const step = this.renderer.createElement('span');
       const stepText = this.renderer.createElement('span');
-      stepText.innerText = i * (this.slider.max / (val - 1));
+      stepText.innerText = (i * (this.slider.max / (val - 1))).toString();
 
       this.renderer.addClass(stepText, 'step-text');
       this.renderer.addClass(step, 'step');
@@ -92,10 +101,10 @@ export class SliderDirective implements AfterViewInit {
   ngAfterViewInit(): void {
     this.isInitialized = true;
     if (typeof this._value === 'undefined') {
-      this.value = this.slider.range ? [this.slider.min, this.slider.max] : 0;
+      this.value = this.range ? [this.slider.min, this.slider.max] : 0;
     }
     this.regexp = new RegExp(
-      this.slider.range ? `^\\d+ - \\d+ ${this.unit}` : `^\\d+ ${this.unit}`,
+      this.range ? `^-?\\d+ ?- ?-?\\d+${this.unit}$` : `^-?\\d+${this.unit}$`,
     );
     this.createInput();
     this.updateInputValue();
@@ -103,7 +112,7 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private createTooltips(): void {
-    const valueArray = this.slider.range
+    const valueArray = this.range
       ? <Array<number>>[this.slider.min, this.slider.max]
       : [0];
     this.cursorElements = Array.from(
@@ -131,22 +140,19 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private updateTooltipsValues(): void {
-    if (this.slider.range && this.getCursorX(0) > this.getCursorX(1)) {
+    if (this.range && this.getCursorX(0) > this.getCursorX(1)) {
       this.cursorElements.reverse();
       this.tooltips.reverse();
     }
-    if (typeof this._value === 'number') {
-      this._value = [this._value];
-    }
+
+    const value = typeof this._value === 'number' ? [this._value] : this._value;
 
     for (let i = 0; i < this.tooltips.length; i++) {
       const tooltip = this.tooltips[i];
       if (tooltip.classList.contains('hidden')) {
         this.renderer.removeClass(tooltip, 'hidden');
       }
-      const textTooltip = `${this._value[i]}${
-        this.unit ? ' ' + this.unit : ''
-      }`;
+      const textTooltip = `${value[i]}${this.unit ? this.unit : ''}`;
       this.renderer.setAttribute(tooltip, 'aria-label', textTooltip);
       tooltip.innerText = textTooltip;
     }
@@ -157,10 +163,10 @@ export class SliderDirective implements AfterViewInit {
 
     this.input.value =
       typeof this._value === 'undefined'
-        ? `0 ${this.unit}`
+        ? `0${this.unit}`
         : typeof this._value === 'number'
-          ? `${this._value.toString()} ${this.unit}`
-          : `${this._value.join(' - ')} ${this.unit}`;
+          ? `${this._value.toString()}${this.unit}`
+          : `${this._value.join(' - ')}${this.unit}`;
   }
 
   private createInput() {
@@ -185,52 +191,9 @@ export class SliderDirective implements AfterViewInit {
       this.slider.el.nativeElement.querySelector('.p-slider'),
     );
 
-    if (!this.slider.range) {
+    if (!this.range) {
       this.setInputNumber();
     }
-  }
-
-  private attachInputEvents() {
-    fromEvent(this.input, 'keydown')
-      .pipe(
-        filter((e: KeyboardEvent) =>
-          this.regexp.test((<HTMLInputElement>e.target).value),
-        ),
-        this.destroy$(),
-      )
-      .subscribe(
-        (e: KeyboardEvent) =>
-          (this.prevInputValue = (<HTMLInputElement>e.target).value),
-      );
-    fromEvent(this.input, 'keyup')
-      .pipe(this.destroy$())
-      .subscribe((e: KeyboardEvent) => {
-        if (!this.step && !this.slider.range) this.inputKeyup(e);
-      });
-
-    if (this.slider.step)
-      fromEvent(this.input, 'blur')
-        .pipe(this.destroy$())
-        .subscribe(() => {
-          let newValue;
-          if (this.slider.range) {
-            newValue = this.getArrayValues(this.input.value).map((val, i) => {
-              val = i === 0 ? Math.max(val, this.min) : Math.min(val, this.max);
-              return this.getsteppedValueIfNeeded(val, val);
-            });
-          } else {
-            // avoid NaN
-            newValue = this.getNewSingleValue();
-            newValue = this.getsteppedValueIfNeeded(
-              this.steppedValue as number,
-              newValue,
-            );
-          }
-          this.value = newValue;
-          this.slider.writeValue(newValue);
-
-          this.updateTooltipsValues();
-        });
   }
 
   private setInputNumber() {
@@ -238,108 +201,106 @@ export class SliderDirective implements AfterViewInit {
     this.renderer.addClass(this.input, 'p-inputnumber-input');
   }
 
-  private inputKeyup(e: KeyboardEvent) {
+  private attachInputEvents() {
+    const inputEvent = !this.step && !this.range ? 'keyup' : 'blur';
+    fromEvent(this.input, 'keydown')
+      .pipe(
+        filter((e: KeyboardEvent) =>
+          this.regexp.test((<HTMLInputElement>e.target).value),
+        ),
+        this.destroy$(),
+      )
+      .subscribe((e: KeyboardEvent) => {
+        this.prevInputValue = (<HTMLInputElement>e.target).value;
+        this.prevValue = this.getValueFromInput();
+
+        if (this.step)
+          this.prevSteppedValue =
+            typeof this.prevValue === 'number'
+              ? this.getSteppedValue(this.prevValue)
+              : this.prevValue.map((v) => this.getSteppedValue(v));
+      });
+
+    fromEvent(this.input, inputEvent)
+      .pipe(this.destroy$())
+      .subscribe((e: Event) => this.handleInputValueChange(e));
+  }
+
+  private getValueFromInput() {
+    return this.range
+      ? this.input.value.split(' - ').map((val) => this.getRawNumberValue(val))
+      : this.getRawNumberValue(this.input.value);
+  }
+
+  private handleInputValueChange(e: Event) {
     if (!this.regexp.test((<HTMLInputElement>e.target).value)) {
       this.input.value = this.prevInputValue;
       this.onWrongCharacters.emit();
       return;
     }
-
-    const newValues = this.slider.range
-      ? this.getNewArrayValues()
-      : this.getNewSingleValue();
-
-    if (typeof newValues !== 'undefined') {
-      this.value = newValues;
-      this.slider.writeValue(newValues);
-
-      this.updateTooltipsValues();
-    }
+    this.value = this.getNewValue();
+    this.slider.writeValue(this.value);
+    this.updateTooltipsValues();
   }
 
-  private getNewArrayValues() {
-    const oldValues = this.getArrayValues(this.prevInputValue);
-    const newValues = this.getArrayValues(this.input.value);
-    let outOfRange = false;
-    this.steppedValue = newValues.map((val, i) =>
-      this.getsteppedValueIfNeeded(oldValues[i], val),
-    );
+  private getNewValue() {
+    let value = this.getValueFromInput();
+    value = this.handleOutOfRange(value);
 
-    if (newValues[0] > newValues[1]) {
-      this.input.value = this.prevInputValue;
-      this.onInverseNumbers.emit();
-      return undefined;
+    if (typeof value === 'number') {
+      if (this.step) value = this.getSteppedValue(value);
+    } else {
+      value = <Array<number>>value;
+      if (value[0] > value[1]) {
+        this.input.value = this.prevInputValue;
+        this.onInverseNumbers.emit();
+        return this.step ? this.prevSteppedValue : this.prevValue;
+      }
+      if (this.step) {
+        value = value.map((v) => this.getSteppedValue(v));
+        // Keep gap if both values are min or max
+        if (value[0] === this.max) value[0] = this.max - this.step;
+        if (value[1] === this.min) value[1] = this.step;
+      }
     }
-    newValues.forEach((val) => {
-      if (this.isOutOfRange(val)) outOfRange = true;
-    });
-    if (outOfRange) return undefined;
-    return newValues;
+
+    return value;
   }
 
-  private getNewSingleValue() {
-    const oldValue =
-      this.slider.step && typeof this.steppedValue === 'number'
-        ? this.steppedValue
-        : this.getRawNumberValue(this.prevInputValue);
-    const newValue = this.getRawNumberValue(this.input.value);
-
-    this.steppedValue = this.getsteppedValueIfNeeded(oldValue, newValue);
-    if (this.isOutOfRange(newValue)) return undefined;
-    return newValue;
+  private handleOutOfRange(value: number | number[]) {
+    const lowValue = typeof value === 'number' ? value : value[0];
+    const highValue = typeof value === 'number' ? value : value[1];
+    if (lowValue < this.min) {
+      value = typeof value === 'number' ? this.min : [this.min, value[1]];
+      this.onNumberTooSmall.emit();
+    }
+    if (highValue > this.max) {
+      value = typeof value === 'number' ? this.max : [value[0], this.max];
+      this.onNumberTooHigh.emit();
+    }
+    return value;
   }
 
   private getRawNumberValue(val: string) {
     return parseInt(val.replace(this.unit, ''));
   }
 
-  private isOutOfRange(val: number) {
-    if (val < this.slider.min) {
-      this.input.value = this.prevInputValue;
-      this.onNumberTooSmall.emit();
-      return true;
+  private getSteppedValue(value: number) {
+    const modulo = value % this.step;
+    const ratio = modulo / this.step;
+    value = value - modulo;
+    if (ratio >= 0.5) {
+      value = value + this.step;
     }
-
-    if (val > this.slider.max) {
-      this.input.value = this.prevInputValue;
-      this.onNumberTooHigh.emit();
-      return true;
-    }
-    return false;
+    return value;
   }
 
-  private getArrayValues(value: string) {
-    return value.split('-').map((val) => this.getRawNumberValue(val));
-  }
-
-  private getsteppedValueIfNeeded(oldValue: number, newValue: number) {
-    let val = newValue;
-    if (this.slider.step) {
-      const step = this.slider.step as number;
-      const modulo = newValue % this.slider.step;
-      const ratio = modulo / step;
-
-      if (ratio >= 0.5) {
-        val = oldValue + Math.ceil(newValue / step - oldValue / step) * step;
-        if (oldValue === newValue) {
-          val = newValue - (newValue % step) + step;
-        }
-      } else {
-        val = oldValue + Math.floor(newValue / step - oldValue / step) * step;
-
-        if (oldValue === newValue) {
-          val = newValue - (newValue % step);
-        }
-      }
-    }
-
-    return val;
-  }
-
-  private setGap(val: number | number[]) {
-    val = <Array<number>>val;
-
-    const gap = this.calculateGap();
+  private getGappedValue(val: number[]) {
+    const gap = this.step
+      ? this.step
+      : this.slider.el.nativeElement
+          .querySelector('.p-slider-handle')
+          .getBoundingClientRect().width * 1.5; // WHY * 1.5 ?? Please explain, anybody O_o
 
     if (val[1] - val[0] <= gap) {
       val[this.slider.handleIndex] =
@@ -354,15 +315,6 @@ export class SliderDirective implements AfterViewInit {
 
   private getCursorX(i: number) {
     return parseFloat(this.cursorElements?.[i].style.left.replace('%', ''));
-  }
-
-  private calculateGap(): number {
-    const gap = this.step
-      ? this.step
-      : this.slider.el.nativeElement
-          .querySelector('.p-slider-handle')
-          .getBoundingClientRect().width;
-    return gap;
   }
 }
 

@@ -6,7 +6,6 @@ import { SliderModule } from 'primeng/slider';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   LabelTextDirective,
-  RangeSuffixPipe,
   SliderDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
@@ -21,14 +20,12 @@ import {
     InputTextModule,
     LabelTextDirective,
     SliderDirective,
-    RangeSuffixPipe,
   ],
-  providers: [RangeSuffixPipe],
   templateUrl: './slider.component.html',
   styleUrl: './slider.component.scss',
 })
 export class SliderComponent {
-  unit = '€';
+  unit = ' €';
   min = 0;
   max = 500;
   value1 = 0;
@@ -36,7 +33,6 @@ export class SliderComponent {
   value3!: number;
   value4 = 0;
   value5 = 0;
-  value6 = 0;
   rangeValues1: number[] = [this.min, this.max];
   rangeValues2: number[] = [this.min, this.max];
   rangeValues3: number[] = [this.min, this.max];

@@ -1,178 +1,287 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SliderDirective } from './slider.directive';
-import { SliderModule } from 'primeng/slider';
-import { Component, DebugElement } from '@angular/core';
-import { By } from '@angular/platform-browser';
-
+import { Slider, SliderModule } from 'primeng/slider';
+import { Component, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 @Component({
   template: `
     <p-slider
-      class="w-full"
-      [value]="value"
+      #slider
+      [(ngModel)]="value"
+      [infSlider]="value"
+      label="Price"
+      inputId="id"
       [unit]="unit"
-      [min]="0"
-      [max]="500"
-      infTooltipSlider
-    ></p-slider>
+      [min]="min"
+      [max]="max"
+      [step]="100"
+      [displaySteps]="true"
+    />
   `,
   standalone: true,
-  imports: [SliderModule, SliderDirective],
+  imports: [FormsModule, SliderModule, SliderDirective],
 })
-class TestSingleValueSliderComponent {
-  value = [100];
-  unit = '%';
+class TestSingleSliderComponent {
+  @ViewChild('slider') slider: Slider;
+  value = 0;
+  unit = ' €';
+  min = 0;
+  max = 500;
 }
 @Component({
   template: `
     <p-slider
-      class="w-full"
-      [value]="value"
+      #slider
+      [(ngModel)]="value"
+      [infSlider]="value"
+      label="Price"
+      inputId="id"
       [unit]="unit"
-      [min]="0"
-      [max]="500"
+      [min]="min"
+      [max]="max"
+      [step]="100"
       [range]="true"
-      infTooltipSlider
-    ></p-slider>
+      [displaySteps]="true"
+    />
   `,
   standalone: true,
-  imports: [SliderModule, SliderDirective],
+  imports: [FormsModule, SliderModule, SliderDirective],
 })
-class TestRangeValuesSliderComponent {
-  value = [0, 100];
-  unit = '%';
+class TestRangeSliderComponent {
+  @ViewChild('slider') slider: Slider;
+  unit = ' €';
+  min = 0;
+  max = 500;
+  value: number[] = [this.min, this.max];
 }
 
-describe('TooltipsSliderDirective', () => {
-  describe('OneSliderDirective', () => {
-    let fixture: ComponentFixture<TestSingleValueSliderComponent>;
-    let testSingleValueSliderComponent: TestSingleValueSliderComponent;
+describe('SliderDirective', () => {
+  describe('SingleSlider', () => {
+    let fixture: ComponentFixture<TestSingleSliderComponent>;
+    let component: TestSingleSliderComponent;
+    let input: HTMLInputElement;
+    let handle: HTMLElement;
+    let tooltip: HTMLElement;
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [TestSingleValueSliderComponent],
+        imports: [TestSingleSliderComponent],
       }).compileComponents();
 
-      fixture = TestBed.createComponent(TestSingleValueSliderComponent);
-      testSingleValueSliderComponent = fixture.componentInstance;
+      fixture = TestBed.createComponent(TestSingleSliderComponent);
+      component = fixture.componentInstance;
       fixture.detectChanges();
+      input = fixture.elementRef.nativeElement.querySelector('input');
+
+      handle = fixture.nativeElement.querySelector('.p-slider-handle');
+      tooltip = fixture.nativeElement.querySelector('.tooltip-slider');
     });
 
     it('should create an instance of slider when a value is single one', () => {
-      expect(testSingleValueSliderComponent).toBeTruthy();
+      expect(component).toBeTruthy();
+    });
+
+    it('should create an input in the slider component', () => {
+      expect(input).toBeTruthy();
+      expect(input.id).toBe('id');
+      expect(input.value).toBe(`${component.value}${component.unit}`);
+    });
+
+    it('should create a label in the slider component', () => {
+      const label = fixture.elementRef.nativeElement.querySelector('label');
+
+      expect(label).toBeTruthy();
+      expect(label.getAttribute('for')).toBe('id');
+      expect(label.innerText).toBe('Price');
     });
 
     it('should add 1 tooltip when the slider handles a single value', () => {
-      testSingleValueSliderComponent.value = [200];
-      testSingleValueSliderComponent.unit = '%';
+      component.value = 200;
       fixture.detectChanges();
 
-      const sliderHandles = fixture.debugElement.queryAll(
-        By.css('.p-slider-handle'),
-      );
-      expect(sliderHandles.length).toBe(
-        testSingleValueSliderComponent.value.length,
-      );
+      const expectedText = `${component.value}${component.unit}`;
 
-      sliderHandles.forEach((handle: DebugElement, index: number) => {
-        const tooltip = handle.nativeElement.querySelector('.tooltip-slider');
-        expect(tooltip).toBeTruthy();
-
-        const expectedText = `${testSingleValueSliderComponent.value[index]}${
-          testSingleValueSliderComponent.unit
-            ? ' ' + testSingleValueSliderComponent.unit
-            : ''
-        }`;
-        expect(tooltip.textContent.trim()).toBe(expectedText);
-      });
+      expect(tooltip).toBeTruthy();
+      expect(tooltip.innerText).toBe(expectedText);
     });
-    it('should update tooltip when value change', () => {
-      fixture = TestBed.createComponent(TestSingleValueSliderComponent);
+
+    it('should update handle and tooltips values when stepped value is typed in input', async () => {
+      const expectedText = `200${component.unit}`;
+
+      input.value = `200${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
+      expect(input.value).toBe(`200${component.unit}`);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('40%');
+    });
 
-      const sliderHandle = fixture.debugElement.query(
-        By.css('.p-slider-handle'),
-      );
-      const tooltip =
-        sliderHandle.nativeElement.querySelector('.tooltip-slider');
+    it('should update everything with stepped value when unstepped value is typed in input', () => {
+      const expectedText = `200${component.unit}`;
 
-      const newValue = [200];
-      fixture.componentInstance.value = newValue;
+      input.value = `220${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
+      expect(input.value).toBe(`200${component.unit}`);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('40%');
+    });
 
-      expect(tooltip.textContent.trim()).toBe(
-        `${newValue[0]}${
-          fixture.componentInstance.unit
-            ? ' ' + testSingleValueSliderComponent.unit
-            : ''
-        }`,
-      );
+    it('should come back to previous value if a letter is typed in input', () => {
+      const expectedText = `200${component.unit}`;
+
+      input.value = `200${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      input.value = `2e0${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`200${component.unit}`);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('40%');
+    });
+
+    it('should go to max value if a value > to max is typed in input', () => {
+      const expectedText = `${component.max}${component.unit}`;
+
+      input.value = `520${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`500${component.unit}`);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('100%');
+    });
+
+    it('should go to min value if a value < to min is typed in input', () => {
+      const expectedText = `${component.min}${component.unit}`;
+
+      input.value = `-1${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`0${component.unit}`);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('0%');
     });
   });
-  describe('TwoTooltipsSliderDirective', () => {
-    let fixture: ComponentFixture<TestRangeValuesSliderComponent>;
-    let testRangeValuesSliderComponent: TestRangeValuesSliderComponent;
+
+  describe('RangeSlider', () => {
+    let fixture: ComponentFixture<TestRangeSliderComponent>;
+    let component: TestRangeSliderComponent;
+    let input: HTMLInputElement;
+    let handles: HTMLElement[];
+    let tooltips: HTMLElement[];
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [TestRangeValuesSliderComponent],
+        imports: [TestRangeSliderComponent],
       }).compileComponents();
 
-      fixture = TestBed.createComponent(TestRangeValuesSliderComponent);
-      testRangeValuesSliderComponent = fixture.componentInstance;
-
+      fixture = TestBed.createComponent(TestRangeSliderComponent);
+      component = fixture.componentInstance;
       fixture.detectChanges();
+      input = fixture.elementRef.nativeElement.querySelector('input');
+
+      handles = fixture.nativeElement.querySelectorAll('.p-slider-handle');
+      tooltips = fixture.nativeElement.querySelectorAll('.tooltip-slider');
     });
 
     it('should create an instance of slider when the value is a range of values', () => {
-      expect(testRangeValuesSliderComponent).toBeTruthy();
+      expect(component).toBeTruthy();
     });
 
-    it('should add 2 tooltips when the slider handles a range of value', () => {
-      testRangeValuesSliderComponent.value = [0, 100];
-      testRangeValuesSliderComponent.unit = '%';
-      fixture.detectChanges();
-
-      const sliderHandles = fixture.debugElement.queryAll(
-        By.css('.p-slider-handle'),
-      );
-      expect(sliderHandles.length).toBe(
-        testRangeValuesSliderComponent.value.length,
-      );
-
-      sliderHandles.forEach((handle: DebugElement, index: number) => {
-        const tooltip = handle.nativeElement.querySelector('.tooltip-slider');
-        expect(tooltip).toBeTruthy();
-        const expectedText = `${testRangeValuesSliderComponent.value[index]}${
-          testRangeValuesSliderComponent.unit
-            ? ' ' + testRangeValuesSliderComponent.unit
-            : ''
-        }`;
-
-        expect(tooltip.textContent.trim()).toBe(expectedText);
-      });
-    });
-
-    it('should update the 2 tooltips when values change', () => {
-      fixture = TestBed.createComponent(TestRangeValuesSliderComponent);
-      fixture.detectChanges();
-
-      const sliderHandle = fixture.debugElement.query(
-        By.css('.p-slider-handle'),
-      );
-      const tooltip =
-        sliderHandle.nativeElement.querySelector('.tooltip-slider');
-
+    it('should update tooltips when values change', () => {
       const newValue = [300, 400];
-      fixture.componentInstance.value = newValue;
+      component.value = newValue;
       fixture.detectChanges();
 
-      expect(tooltip.textContent.trim()).toBe(
-        `${newValue[0]}${
-          fixture.componentInstance.unit
-            ? ' ' + testRangeValuesSliderComponent.unit
-            : ''
-        }`,
+      expect(tooltips[0].innerText).toBe(
+        `${newValue[0]}${fixture.componentInstance.unit}`,
       );
+    });
+
+    it('should update handle and tooltips values when stepped values are typed in input', () => {
+      const expectedText = `200${component.unit}`;
+
+      input.value = `200 - 400${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`200 - 400${component.unit}`);
+      expect(tooltips[0].innerText).toBe(expectedText);
+      expect(handles[0].style.left).toBe('40%');
+    });
+
+    it('should update everything with stepped values when unstepped values are typed in input', () => {
+      const expectedText = `200${component.unit}`;
+
+      input.value = `220 - 400${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`200 - 400${component.unit}`);
+      expect(tooltips[0].innerText).toBe(expectedText);
+      expect(handles[0].style.left).toBe('40%');
+    });
+
+    it('should come back to previous value if a letter is typed in input', () => {
+      const expectedText = `200${component.unit}`;
+
+      input.value = `200 - 400${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      input.value = `2e0 - 400${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`200 - 400${component.unit}`);
+      expect(tooltips[0].innerText).toBe(expectedText);
+      expect(handles[0].style.left).toBe('40%');
+    });
+
+    it('should go to max value if value[1] > to max is typed in input', () => {
+      const expectedText = `${component.max}${component.unit}`;
+
+      input.value = `0 - 520${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`0 - 500${component.unit}`);
+      expect(tooltips[1].innerText).toBe(expectedText);
+      expect(handles[1].style.left).toBe('100%');
+    });
+
+    it('should go to min value if value[0] < to min is typed in input', () => {
+      const expectedText = `${component.min}${component.unit}`;
+
+      input.value = `-1 - 100${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`0 - 100${component.unit}`);
+      expect(tooltips[0].innerText).toBe(expectedText);
+      expect(handles[0].style.left).toBe('0%');
+    });
+
+    it('should always have a gap of 1 step between values', () => {
+      const expectedText1 = `100${component.unit}`;
+      const expectedText2 = `200${component.unit}`;
+
+      input.value = `120 - 180${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('blur'));
+      fixture.detectChanges();
+      expect(input.value).toBe(`100 - 200${component.unit}`);
+      expect(tooltips[0].innerText).toBe(expectedText1);
+      expect(handles[0].style.left).toBe('20%');
+      expect(tooltips[1].innerText).toBe(expectedText2);
+      expect(handles[1].style.left).toBe('40%');
     });
   });
 });

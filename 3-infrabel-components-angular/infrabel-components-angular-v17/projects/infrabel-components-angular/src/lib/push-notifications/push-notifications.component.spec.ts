@@ -4,7 +4,6 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { highlight } from 'pretty-html-log';
 import { PushNotificationsComponent } from './push-notifications.component';
 
 describe('PushNotificationsComponent', () => {
@@ -62,8 +61,6 @@ describe('PushNotificationsComponent', () => {
     const btnElement = byCss(
       'p-button[aria-label="infrabel.showNotifications"]',
     );
-
-    console.log(highlight(btnElement.nativeElement.outerHTML));
 
     expect(btnElement).toBeTruthy();
   });
