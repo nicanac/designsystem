@@ -1,0 +1,22 @@
+/*===================================================================================*/
+/*  Utility Classes - Radius
+/*===================================================================================*/
+
+// Variables
+// ----------------------------------------------------------------
+$border-radius: (
+  noround: 0,
+  round-xs: var(--radius-xs),
+  round-s: var(--radius-s),
+  round-m: var(--radius-m),
+  round-l: var(--radius-l),
+  round-circle: 50%,
+);
+
+// Variables
+// ----------------------------------------------------------------
+@each $class, $value in $border-radius {
+    .border-#{$class} {
+        border-radius: $value !important;
+    }
+}
