@@ -260,11 +260,12 @@
 
 
   <!-- Circle stepper -->
-  <h3 class="section-title --subtitle">circle stepper</h3>
+  <h3 class="section-title --subtitle">Circle Stepper</h3>
   <div class="section-box --large">
     <inf-circle-stepper
-      [steps]='circleStepperStepTitles'
-      [activeStep]='activeCircleIndex'></inf-circle-stepper>
+      [stepsTitles]='circleStepperStepTitles'
+      [activeStepIndex]='activeCircleIndex'
+      [totalSteps]='3'></inf-circle-stepper>
 
     <form class="p-stepper-panels"
       [formGroup]="circleForm"
@@ -425,11 +426,11 @@
       </div>
     </form>
   </div>
-  
 
-  
+
+
   <!-- Vertical stepper -->
-  <h3 class="section-title --subtitle">Vertical stepper</h3>
+  <h3 class="section-title --subtitle">Vertical Stepper</h3>
   <div class="section-box">
     <form
       [formGroup]="verticalForm"
