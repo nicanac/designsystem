@@ -1,17 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, QueryList, TemplateRef, ViewChildren } from '@angular/core';
 import { TabViewModule } from 'primeng/tabview';
-import { NgClass } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
+import { DynamicTabDirective } from '../../../../../infrabel-components-angular/src/lib/tabs-nav-button-directive/tabs-nav-button-directive';
+import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
+import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { ChipModule } from 'primeng/chip';
 
 @Component({
   selector: 'demo-tabs',
   standalone: true,
-  imports: [TabViewModule, BadgeModule, NgClass],
+  imports: [TabViewModule, BadgeModule, TagSetEditComponent, NgTemplateOutlet, DynamicTabDirective, ChipModule],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
 })
 export class TabsComponent {
-  public tabs = [
+  @ViewChildren(TemplateRef) templates: QueryList<TemplateRef<Object>>;
+  index: number = 0;
+  singleDemo: Tag[] = [{ label: 'Technician', icon: null, disabled: false }];
+  tabs: any = [
     {
       header: 'Tab 1',
       content: 'Default content 1',
@@ -25,5 +32,23 @@ export class TabsComponent {
       content: 'Default content 3',
     },
   ];
+  lastIndex = this.tabs.length;
+
+  addTab() {
+    this.tabs.push({
+      header: 'Added Tab' + this.lastIndex++,
+      content: 'Default content ' + this.lastIndex,
+      template: this.templates.toArray()[((Math.random() >= 0.5) ? 1 : 0)],
+    },)
+    setTimeout(() => {
+      this.index = this.tabs.length - 1;
+    }, 0);
+  }
+
+  handleClose(event: any) {
+    this.tabs.splice(event.index, 1)
+    this.index = this.tabs.length;
+  }
 }
+
 

@@ -1,13 +1,40 @@
+<ng-template>
+  <div>
+    Custom Component
+    <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
+  </div>
+</ng-template>
+<ng-template>
+  <div>
+    Custom Component
+    <p-chip label="New" class="default"></p-chip>
+  </div>
+</ng-template>
+
 <section class="section">
   <h2 class="section-title">Navigation</h2>
   <h3 class="section-title --subtitle">Tabs</h3>
   <!-- Dynamic default tabs -->
+
   <div class="section-box">
+
     <p-tabView>
       @for(tab of tabs; track tab) {
-        <p-tabPanel [header]="tab.header">
-        </p-tabPanel>
+      <p-tabPanel [header]="tab.header">
+      </p-tabPanel>
       }
+    </p-tabView>
+
+    <p-tabView>
+      <!-- Existing tabs -->
+      <p-tabPanel header="Static Tab 1">
+        Static Content 1
+      </p-tabPanel>
+      <p-tabPanel header="Static Tab 2">
+        Static Content 2
+      </p-tabPanel>
+
+      <!-- Dynamic tab -->
     </p-tabView>
   </div>
 
@@ -23,25 +50,25 @@
     </p-tabView>
   </div>
 
-    <!-- Long list tabs -->
-    <div class="section-box --large">
-      <p-tabView>
-        <p-tabPanel header="Long tab name 1">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 2">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 3">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 4">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 5">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 6">
-        </p-tabPanel>
-        <p-tabPanel header="Long tab name 7">
-        </p-tabPanel>
-      </p-tabView>
-    </div>
+  <!-- Long list tabs -->
+  <div class="section-box --large">
+    <p-tabView>
+      <p-tabPanel header="Long tab name 1">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 2">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 3">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 4">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 5">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 6">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 7">
+      </p-tabPanel>
+    </p-tabView>
+  </div>
 
   <h3 class="section-title --subtitle">Tabs Variations</h3>
   <!-- Tabs with icons -->
@@ -53,7 +80,7 @@
           <span>Tab 1</span>
         </ng-template>
       </p-tabPanel>
-      <p-tabPanel >
+      <p-tabPanel>
         <ng-template pTemplate="header">
           <i class="far fa-subway"></i>
           <span>Tab 2</span>
@@ -89,7 +116,7 @@
           <p-badge value="10"></p-badge>
         </ng-template>
       </p-tabPanel>
-      <p-tabPanel >
+      <p-tabPanel>
         <ng-template pTemplate="header">
           <span>Tab 2</span>
         </ng-template>
@@ -99,6 +126,24 @@
           <span>Tab 3</span>
         </ng-template>
       </p-tabPanel>
+    </p-tabView>
+  </div>
+  <div class="section-box">
+    <p-tabView [(activeIndex)]="index" [scrollable]="true" addTab (newTabEvent)="addTab()"
+      (onClose)="handleClose($event)">
+      @for(tab of tabs; track tab) {
+      <p-tabPanel [header]="tab.header" [closable]=true>
+        @if(tab.template){
+        Static content
+        }
+        tab {{tab.header}}
+        @if(tab.template){
+        <ng-template pTemplate="content">
+          <ng-container [ngTemplateOutlet]="tab.template"></ng-container>
+        </ng-template>
+        }
+      </p-tabPanel>
+      }
     </p-tabView>
   </div>
 </section>
