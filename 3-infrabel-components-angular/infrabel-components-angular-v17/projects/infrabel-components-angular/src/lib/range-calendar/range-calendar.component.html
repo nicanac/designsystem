@@ -52,12 +52,12 @@
     <p-footer>
       <p-button
         (click)="cancel()"
-        label="Cancel"
+        [label]="'infrabel.cancel' | translate"
         [outlined]="true"
       ></p-button>
       <p-button
         (click)="done()"
-        label="Done"
+        [label]="'infrabel.done' | translate"
         pAutoFocus
       ></p-button>
     </p-footer>
