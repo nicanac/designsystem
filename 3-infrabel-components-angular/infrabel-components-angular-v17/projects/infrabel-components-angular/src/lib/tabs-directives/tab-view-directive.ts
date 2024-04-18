@@ -2,7 +2,7 @@ import { Directive, Input } from "@angular/core";
 import { TabView, TabPanel } from "primeng/tabview";
 
 @Directive({
-  selector: 'p-tabView',
+  selector: '[infTabView]',
   standalone: true
 })
 export class TabViewDirective {

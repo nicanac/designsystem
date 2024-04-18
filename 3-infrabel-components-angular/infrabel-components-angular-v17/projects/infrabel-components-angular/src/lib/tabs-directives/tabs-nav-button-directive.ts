@@ -1,7 +1,7 @@
 import { Directive, AfterViewInit, Output, EventEmitter, ElementRef, Renderer2, OnDestroy } from "@angular/core";
 
 @Directive({
-  selector: '[addTab]',
+  selector: '[infAddTab]',
   standalone: true
 })
 export class DynamicTabDirective implements AfterViewInit, OnDestroy {

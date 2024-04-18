@@ -18,14 +18,14 @@
 
   <div class="section-box">
 
-    <p-tabView>
+    <p-tabView infTabView>
       @for(tab of defaultTabs; track tab) {
       <p-tabPanel [header]="tab.header">
       </p-tabPanel>
       }
     </p-tabView>
 
-    <p-tabView>
+    <p-tabView infTabView>
       <!-- Existing tabs -->
       <p-tabPanel header="Static Tab 1">
         Static Content 1
@@ -40,7 +40,7 @@
 
   <!-- Disabled tabs -->
   <div class="section-box">
-    <p-tabView>
+    <p-tabView infTabView>
       <p-tabPanel header="Tab 1">
       </p-tabPanel>
       <p-tabPanel header="Tab 2" [disabled]=true>
@@ -52,7 +52,7 @@
 
   <!-- Long list tabs -->
   <div class="section-box --large">
-    <p-tabView>
+    <p-tabView infTabView>
       <p-tabPanel header="Long tab name 1">
       </p-tabPanel>
       <p-tabPanel header="Long tab name 2">
@@ -73,7 +73,7 @@
   <h3 class="section-title --subtitle">Tabs Variations</h3>
   <!-- Tabs with icons -->
   <div class="section-box">
-    <p-tabView>
+    <p-tabView infTabView>
       <p-tabPanel>
         <ng-template pTemplate="header">
           <i class="far fa-train"></i>
@@ -97,7 +97,7 @@
 
   <!-- Closable tabs -->
   <div class="section-box">
-    <p-tabView>
+    <p-tabView infTabView>
       <p-tabPanel header="Tab 1" [closable]=true>
       </p-tabPanel>
       <p-tabPanel header="Tab 2" [closable]=true>
@@ -109,7 +109,7 @@
 
   <!-- Tabs with badge -->
   <div class="section-box">
-    <p-tabView>
+    <p-tabView infTabView>
       <p-tabPanel>
         <ng-template pTemplate="header">
           <span>Tab 1</span>
@@ -129,7 +129,7 @@
     </p-tabView>
   </div>
   <div class="section-box">
-    <p-tabView [(activeIndex)]="index" [scrollable]="false" addTab (newTabEvent)="addTab()"
+    <p-tabView infTabView infAddTab [(activeIndex)]="index" [scrollable]="false" (newTabEvent)="addTab()"
       (onClose)="handleClose($event)">
       @for(tab of tabs; track tab) {
       <p-tabPanel [header]="tab.header" [closable]=true>
