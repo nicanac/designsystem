@@ -54,14 +54,14 @@ export class TabsComponent {
       header: 'Added Tab' + this.lastIndex++,
       content: 'Default content ' + this.lastIndex,
       template: this.templates.toArray()[((Math.random() >= 0.5) ? 1 : 0)],
-    },)
+    },);
     setTimeout(() => {
       this.index = this.tabs.length - 1;
     }, 0);
   }
 
   handleClose(event: any) {
-    this.tabs.splice(event.index, 1)
+    this.tabs.splice(event.index, 1);
     this.index = this.tabs.length;
   }
 }
