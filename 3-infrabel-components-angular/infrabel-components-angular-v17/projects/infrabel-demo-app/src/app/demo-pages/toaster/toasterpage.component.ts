@@ -1,8 +1,10 @@
 import { Component, ViewChild } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
-import { ToastComponent } from '../../../../../infrabel-components-angular/src/lib/toast/toast.component';
-import { ToastSeverity } from '../../../../../infrabel-components-angular/src/lib/toast/toast.severity';
+import {
+  ToastComponent,
+  ToastSeverity,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'toasterpage',
