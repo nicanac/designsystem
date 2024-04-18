@@ -430,7 +430,7 @@
   
   <!-- Vertical stepper -->
   <h3 class="section-title --subtitle">Vertical stepper</h3>
-  <div class="section-box">
+  <div class="section-box --large">
     <form
       [formGroup]="verticalForm"
       (ngSubmit)="submitVerticalForm()"
@@ -438,22 +438,12 @@
       <p-accordion
         (activeIndexChange)="activeVerticalIndexChange($event)"
         [activeIndex]="activeVerticalIndex"
+        styleClass="stepper-accordion"
       >
-        <div class="vertical-stepper-tab">
-          <div class="vertical-stepper-step">
-            <button
-              type="button"
-              class="p-stepper-header-title"
-              [ngClass]="{ 'p-valid': verticalStepValidations[0] }"
-              aria-label="Step 1"
-            ></button>
-            <p-stepperSeparator
-              [ngClass]="{
-                'p-stepperseparator--completed': activeVerticalIndex > 0
-              }"
-            ></p-stepperSeparator>
-          </div>
-          <p-accordionTab header="Step 1">
+          <p-accordionTab header="Step 1"
+          [ngClass]="{ 'p-valid': verticalStepValidations[0] }"
+         
+          >
             <ng-template pTemplate="header">
               <p-chip label="For me"></p-chip>
             </ng-template>
@@ -516,23 +506,11 @@
               />
             </div>
           </p-accordionTab>
-        </div>
 
-        <div class="vertical-stepper-tab">
-          <div class="vertical-stepper-step">
-            <button
-              type="button"
-              class="p-stepper-header-title"
-              [ngClass]="{ 'p-valid': verticalStepValidations[1] }"
-              aria-label="Step 2"
-            ></button>
-            <p-stepperSeparator
-              [ngClass]="{
-                'p-stepperseparator--completed': activeVerticalIndex > 1
-              }"
-            ></p-stepperSeparator>
-          </div>
-          <p-accordionTab header="Step 2">
+          <p-accordionTab header="Step 2"
+          [ngClass]="{ 'p-valid': verticalStepValidations[1] }"
+
+          >
             <div formGroupName="step2">
               <inf-input-wrapper
                 labelText="step2 input1 (required)"
@@ -579,23 +557,10 @@
               />
             </div>
           </p-accordionTab>
-        </div>
 
-        <div class="vertical-stepper-tab">
-          <div class="vertical-stepper-step">
-            <button
-              type="button"
-              class="p-stepper-header-title"
-              [ngClass]="{ 'p-valid': verticalStepValidations[2] }"
-              aria-label="Step 3"
-            ></button>
-            <p-stepperSeparator
-              [ngClass]="{
-                'p-stepperseparator--completed': activeVerticalIndex > 2
-              }"
-            ></p-stepperSeparator>
-          </div>
-          <p-accordionTab header="Step 3">
+          <p-accordionTab header="Step 3" 
+          [ngClass]="{ 'p-valid': verticalStepValidations[2] }"
+          >
             <div formGroupName="step3">
               <inf-input-wrapper
                 labelText="step3 input1"
@@ -653,7 +618,6 @@
               />
             </div>
           </p-accordionTab>
-        </div>
       </p-accordion>
     </form>
   </div>
