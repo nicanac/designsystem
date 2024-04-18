@@ -1,10 +1,19 @@
 import { TabViewModule } from 'primeng/tabview';
 import { NgTemplateOutlet } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
-import { DynamicTabDirective, TabViewDirective, Tag, TagSetEditComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { ChipModule } from 'primeng/chip';
-import { Component, ViewChildren, TemplateRef, QueryList } from '@angular/core';
-
+import {
+  Component,
+  ViewChildren,
+  TemplateRef,
+  QueryList
+} from '@angular/core';
+import {
+  DynamicTabDirective,
+  TabViewDirective,
+  Tag,
+  TagSetEditComponent
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-tabs',
