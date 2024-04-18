@@ -1,14 +1,11 @@
-import {
-  ComponentFixture,
-  TestBed,
-} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MessageService } from 'primeng/api';
-import { ToastType } from './toast.severity';
 import { ToastComponent } from './toast.component';
 import { Toast } from 'primeng/toast';
 import { By } from '@angular/platform-browser';
+import { ToastSeverity } from './toast.severity';
 
 describe('ToasterComponent', () => {
   let component: ToastComponent;
@@ -39,56 +36,56 @@ describe('ToasterComponent', () => {
     const title = 'dummyTitle';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Error, title, text, link);
+    component.showToast(ToastSeverity.ERROR, title, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
-      'p-toast-message-' + ToastType.Error,
+      'p-toast-message-' + ToastSeverity.ERROR,
     );
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastSeverity.WARNING, title, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
-      'p-toast-message-' + ToastType.Warning,
+      'p-toast-message-' + ToastSeverity.WARNING,
     );
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Info, title, text, link);
+    component.showToast(ToastSeverity.INFO, title, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
-      'p-toast-message-' + ToastType.Info,
+      'p-toast-message-' + ToastSeverity.INFO,
     );
   });
   it('should display a warning typed toast with the correct content', () => {
     const title = 'dummyTitle';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Success, title, text, link);
+    component.showToast(ToastSeverity.SUCCESS, title, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('p-toastitem>div');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
-      'p-toast-message-' + ToastType.Success,
+      'p-toast-message-' + ToastSeverity.SUCCESS,
     );
   });
   it('should display multiple toasts simultaneously', () => {
     const title = 'dummyTitle';
     const text = 'dummyText';
     const link = 'dummyLink';
-    component.showToast(ToastType.Warning, title, text, link);
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastSeverity.WARNING, title, text, link);
+    component.showToast(ToastSeverity.WARNING, title, text, link);
     fixture.detectChanges();
 
     const toastItemElements: HTMLElement[] =
@@ -100,7 +97,7 @@ describe('ToasterComponent', () => {
     const text = 'dummyText';
     const link = 'dummyLink';
     messageService.clear();
-    component.showToast(ToastType.Warning, title, text, link);
+    component.showToast(ToastSeverity.WARNING, title, text, link);
     const spy = jest.spyOn(component, 'closeToast');
     fixture.detectChanges();
     const messages = fixture.debugElement.query(By.directive(Toast))
