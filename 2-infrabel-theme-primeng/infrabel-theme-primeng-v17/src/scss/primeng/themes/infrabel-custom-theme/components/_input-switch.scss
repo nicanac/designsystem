@@ -21,6 +21,10 @@
         border-radius: 100rem;
         border-color: transparent;
     } 
+
+    &:has(input.is-focused) {
+        outline: none !important;
+    } 
 }
 
 @keyframes animateSwitchHandle {
