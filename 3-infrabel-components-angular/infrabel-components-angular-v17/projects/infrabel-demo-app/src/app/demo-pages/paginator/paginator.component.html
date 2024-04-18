@@ -8,7 +8,8 @@
       [showFirstLastIcon]="true"
       [totalRecords]="totalRecordsOnPaginator1"
       (onPageChange)="onPageChangeOnPaginator1($event)"
-      infPaginator>
+      infPaginator
+    >
     </p-paginator>
   </div>
 
@@ -19,9 +20,9 @@
       [showFirstLastIcon]="true"
       [showCurrentPageReport]="true"
       [totalRecords]="totalRecordsOnPaginator2"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
       (onPageChange)="onPageChangeOnPaginator2($event)"
-      infPaginator>
+      infPaginator
+    >
     </p-paginator>
   </div>
 
@@ -32,9 +33,10 @@
       [showFirstLastIcon]="false"
       [showCurrentPageReport]="true"
       [totalRecords]="totalRecordsOnPaginator3"
-      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
       (onPageChange)="onPageChangeOnPaginator3($event)"
-      infPaginator>
+      infPaginator
+    >
     </p-paginator>
   </div>
 </section>
+

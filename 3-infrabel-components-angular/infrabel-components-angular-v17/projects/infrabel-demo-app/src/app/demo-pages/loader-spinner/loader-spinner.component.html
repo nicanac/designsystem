@@ -14,21 +14,17 @@
 
   <h3 class="section-title --subtitle">Loader Infrabel Horizontal</h3>
   <div class="section-box --large">
-    <inf-loader
-      type="horizontal"
-    />
+    <inf-loader type="horizontal" />
   </div>
 
   <h3 class="section-title --subtitle">Loader Infrabel Vertical</h3>
   <div class="section-box --large">
-    <inf-loader
-      type="vertical"
-    />
+    <inf-loader type="vertical" />
   </div>
 
   <h3 class="section-title --subtitle">Loader Bar</h3>
   <div class="section-box --large">
-    <inf-loader loadingText="Loading..." />
+    <inf-loader [loadingText]="'infrabel.loading' | translate" />
   </div>
 </section>
 
