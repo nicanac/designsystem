@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-theme-primeng",
-  "version": "17.0.11",
+  "version": "17.0.12-alpha.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -10,7 +10,9 @@
     "buildForDev": "webpack build --config webpack.config.js --mode development --watch",
     "buildForWebsite": "webpack build --config webpack.config.js --mode production",
     "buildPackage": "npm version patch && webpack build --config webpack.config.js --mode production",
-    "publishPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish"
+    "buildAlphaPackage": "npm version prerelease --preid=alpha && webpack build --config webpack.config.js --mode production",
+    "publishPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish",
+    "publishAlphaPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish --tag alpha"
   },
   "private": false,
   "peerDependencies": {
@@ -23,7 +25,7 @@
     "@angular/platform-browser": "^17.3.1",
     "@angular/platform-browser-dynamic": "^17.3.1",
     "@angular/router": "^17.3.1",
-    "@infrabel/infrabel-designsystem": "^3.0.6",
+    "@infrabel/infrabel-designsystem": "^3.0.11.alpha.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"

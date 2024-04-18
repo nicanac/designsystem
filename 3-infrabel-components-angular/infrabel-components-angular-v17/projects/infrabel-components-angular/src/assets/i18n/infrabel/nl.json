@@ -1,9 +1,13 @@
 {
   "infrabel": {
     "add": "Toevoegen",
+    "cancel": "Cancel",
     "delete": "Verwijderen",
+    "done": "Done",
     "faq": "FAQ",
     "goToCheckout": "Ga naar de kassa",
+    "loading": "Loading...",
+    "loadingInProgress": "Loading in progress",
     "markAsRead": "Markeer als gelezen",
     "noFaq": "Er bestaat geen FAQ",
     "noNotifications": "Je hebt geen meldingen",
@@ -14,6 +18,7 @@
     "search": "Zoek",
     "seeAll": "Alles weergeven",
     "clearAll": "Wis alles",
+    "seeMoreFaq": "See more FAQ",
     "shoppingBasket": "Winkelmandje",
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
     "showBasket": "Winkelmandje tonen",
@@ -45,7 +50,9 @@
       "remaining": "resterend",
       "stopped": "gestopt",
       "urlDocument": "Bestands-URL",
-      "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe"
+      "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe",
+      "or": "or",
+      "browse": "browse"
     }
   }
 }

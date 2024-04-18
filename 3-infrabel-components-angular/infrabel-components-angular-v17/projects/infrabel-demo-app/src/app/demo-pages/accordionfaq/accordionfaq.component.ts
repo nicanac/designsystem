@@ -6,6 +6,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
 import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 interface ListElement {
   name: string;
@@ -24,6 +25,7 @@ interface ListElement {
     LabelTextDirective,
     InputTextModule,
     DropdownModule,
+    TranslateModule,
   ],
   templateUrl: './accordionfaq.component.html',
   styleUrl: './accordionfaq.component.scss',
