@@ -5,9 +5,11 @@ import { CardModule } from 'primeng/card';
 import { Carousel, CarouselModule } from 'primeng/carousel';
 import { ChipModule } from 'primeng/chip';
 import { TagModule } from 'primeng/tag';
-import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CarouselNavButtonsDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  CarouselNavButtonsDirective,
+  Tag,
+} from '../../../../../infrabel-components-angular/src/public-api';
 // TODO: improve with swipe?
 export interface Element {
   header?: string;
