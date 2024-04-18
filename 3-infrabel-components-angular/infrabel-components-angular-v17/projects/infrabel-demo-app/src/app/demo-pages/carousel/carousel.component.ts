@@ -5,9 +5,9 @@ import { CardModule } from 'primeng/card';
 import { Carousel, CarouselModule } from 'primeng/carousel';
 import { ChipModule } from 'primeng/chip';
 import { TagModule } from 'primeng/tag';
-import { CarouselNavButtonsDirective } from '../../../../../infrabel-components-angular/src/lib/carousel-nav-buttons-directive/carousel-nav-buttons.directive';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CarouselNavButtonsDirective } from '../../../../../infrabel-components-angular/src/public-api';
 // TODO: improve with swipe?
 export interface Element {
   header?: string;
@@ -91,7 +91,7 @@ export class CarouselComponent {
       button2Label: 'Action 2',
     };
 
-    let elements = [];
+    const elements = [];
 
     for (let index = 0; index < 10; index++) {
       elements.push({
