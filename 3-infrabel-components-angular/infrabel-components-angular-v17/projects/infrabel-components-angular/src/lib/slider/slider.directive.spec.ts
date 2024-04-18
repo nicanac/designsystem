@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
 class TestSingleSliderComponent {
   @ViewChild('slider') slider: Slider;
   value = 0;
-  unit = ' €';
+  unit = '€';
   min = 0;
   max = 500;
 }
@@ -49,7 +49,7 @@ class TestSingleSliderComponent {
 })
 class TestRangeSliderComponent {
   @ViewChild('slider') slider: Slider;
-  unit = ' €';
+  unit = '%';
   min = 0;
   max = 500;
   value: number[] = [this.min, this.max];
@@ -84,7 +84,7 @@ describe('SliderDirective', () => {
     it('should create an input in the slider component', () => {
       expect(input).toBeTruthy();
       expect(input.id).toBe('id');
-      expect(input.value).toBe(`${component.value}${component.unit}`);
+      expect(input.value).toBe(`${component.unit} ${component.value}`);
     });
 
     it('should create a label in the slider component', () => {
@@ -99,72 +99,72 @@ describe('SliderDirective', () => {
       component.value = 200;
       fixture.detectChanges();
 
-      const expectedText = `${component.value}${component.unit}`;
+      const expectedText = `${component.unit} ${component.value}`;
 
       expect(tooltip).toBeTruthy();
       expect(tooltip.innerText).toBe(expectedText);
     });
 
     it('should update handle and tooltips values when stepped value is typed in input', async () => {
-      const expectedText = `200${component.unit}`;
+      const expectedText = `${component.unit} 200`;
 
-      input.value = `200${component.unit}`;
+      input.value = `${component.unit} 200`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      expect(input.value).toBe(`200${component.unit}`);
+      expect(input.value).toBe(`${component.unit} 200`);
       expect(tooltip.innerText).toBe(expectedText);
       expect(handle.style.left).toBe('40%');
     });
 
     it('should update everything with stepped value when unstepped value is typed in input', () => {
-      const expectedText = `200${component.unit}`;
+      const expectedText = `${component.unit} 200`;
 
-      input.value = `220${component.unit}`;
+      input.value = `${component.unit} 220`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      expect(input.value).toBe(`200${component.unit}`);
+      expect(input.value).toBe(expectedText);
       expect(tooltip.innerText).toBe(expectedText);
       expect(handle.style.left).toBe('40%');
     });
 
     it('should come back to previous value if a letter is typed in input', () => {
-      const expectedText = `200${component.unit}`;
+      const expectedText = `${component.unit} 200`;
 
-      input.value = `200${component.unit}`;
+      input.value = `${component.unit} 200`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      input.value = `2e0${component.unit}`;
+      input.value = `${component.unit} 2e0`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      expect(input.value).toBe(`200${component.unit}`);
+      expect(input.value).toBe(expectedText);
       expect(tooltip.innerText).toBe(expectedText);
       expect(handle.style.left).toBe('40%');
     });
 
     it('should go to max value if a value > to max is typed in input', () => {
-      const expectedText = `${component.max}${component.unit}`;
+      const expectedText = `${component.unit} ${component.max}`;
 
-      input.value = `520${component.unit}`;
+      input.value = `${component.unit} 520`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      expect(input.value).toBe(`500${component.unit}`);
+      expect(input.value).toBe(expectedText);
       expect(tooltip.innerText).toBe(expectedText);
       expect(handle.style.left).toBe('100%');
     });
 
     it('should go to min value if a value < to min is typed in input', () => {
-      const expectedText = `${component.min}${component.unit}`;
+      const expectedText = `${component.unit} ${component.min}`;
 
-      input.value = `-1${component.unit}`;
+      input.value = `${component.unit} -1`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));
       fixture.detectChanges();
-      expect(input.value).toBe(`0${component.unit}`);
+      expect(input.value).toBe(expectedText);
       expect(tooltip.innerText).toBe(expectedText);
       expect(handle.style.left).toBe('0%');
     });

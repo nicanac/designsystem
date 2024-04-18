@@ -25,7 +25,7 @@ import {
   styleUrl: './slider.component.scss',
 })
 export class SliderComponent {
-  unit = ' €';
+  unit = '€';
   min = 0;
   max = 500;
   value1 = 0;

@@ -40,7 +40,10 @@ export class SliderDirective implements AfterViewInit {
   private input: HTMLInputElement;
   private destroy$ = InfUtils.destroy();
   private isInitialized = false;
-  private regexp = new RegExp(`^-?\\d+${this.unit}$`);
+  private regexp =
+    this.unit === '€'
+      ? new RegExp(`^${this.unit} -?\\d+$`)
+      : new RegExp(`^-?\\d+${this.unit}$`);
   private cursorElements: HTMLSpanElement[];
   private prevInputValue = '';
   private prevValue: number | number[];
@@ -103,9 +106,15 @@ export class SliderDirective implements AfterViewInit {
     if (typeof this._value === 'undefined') {
       this.value = this.range ? [this.slider.min, this.slider.max] : 0;
     }
-    this.regexp = new RegExp(
-      this.range ? `^-?\\d+ ?- ?-?\\d+${this.unit}$` : `^-?\\d+${this.unit}$`,
-    );
+    let regexp = this.range
+      ? `^-?\\d+ ?- ?-?\\d+${this.unit}$`
+      : `^-?\\d+${this.unit}$`;
+    if (this.unit.includes('€')) this.unit = this.unit.replace(' ', '');
+    if (this.unit === '€') {
+      regexp = regexp.replace(this.unit, '').replace('^', `^${this.unit} `);
+    }
+
+    this.regexp = new RegExp(regexp);
     this.createInput();
     this.updateInputValue();
     this.createTooltips();
@@ -152,7 +161,8 @@ export class SliderDirective implements AfterViewInit {
       if (tooltip.classList.contains('hidden')) {
         this.renderer.removeClass(tooltip, 'hidden');
       }
-      const textTooltip = `${value[i]}${this.unit ? this.unit : ''}`;
+      let textTooltip = `${value[i]}${this.unit ? this.unit : ''}`;
+      if (this.unit === '€') textTooltip = `${this.unit} ${value[i]}`;
       this.renderer.setAttribute(tooltip, 'aria-label', textTooltip);
       tooltip.innerText = textTooltip;
     }
@@ -161,12 +171,17 @@ export class SliderDirective implements AfterViewInit {
   private updateInputValue() {
     if (!this.input) return;
 
-    this.input.value =
+    let value =
       typeof this._value === 'undefined'
         ? `0${this.unit}`
         : typeof this._value === 'number'
           ? `${this._value.toString()}${this.unit}`
           : `${this._value.join(' - ')}${this.unit}`;
+    if (this.unit === '€') {
+      value = `${this.unit} ${value.replace(this.unit, '')}`;
+    }
+
+    this.input.value = value;
   }
 
   private createInput() {
