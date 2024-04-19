@@ -79,7 +79,7 @@ export class HeaderDirective implements AfterViewInit {
   ) {
     effect(() => {
       this.key = this.envName().toLowerCase();
-      if (this.tag) this.tag.innerText = this.firstCap.transform(this.key);
+      this.handleTag();
       this.updateStyle();
     });
   }
@@ -102,10 +102,10 @@ export class HeaderDirective implements AfterViewInit {
   }
 
   private addTag() {
+    if (!this.el.nativeElement) return;
     const logo = this.el.nativeElement.querySelector('inf-appname-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
-    this.tag.innerText = this.firstCap.transform(this.key);
     if (logo)
       this.renderer.insertBefore(
         this.el.nativeElement,
@@ -113,5 +113,16 @@ export class HeaderDirective implements AfterViewInit {
         this.renderer.nextSibling(logo),
       );
     else console.error('inf-appname-logo is missing in header');
+  }
+
+  private handleTag() {
+    if (!this.tag) return;
+    if (this.envName() === Environment.PRD) {
+      this.renderer.addClass(this.tag, 'hidden');
+      return;
+    }
+    this.renderer.removeClass(this.tag, 'hidden');
+    this.tag.innerText = this.firstCap.transform(this.key);
+    return;
   }
 }
