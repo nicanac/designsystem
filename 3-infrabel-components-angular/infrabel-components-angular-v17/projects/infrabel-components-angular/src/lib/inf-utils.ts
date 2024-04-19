@@ -27,6 +27,7 @@ export class InfUtils {
     let focusedElement: HTMLDivElement | null = null;
     let focusFired = false;
     let clickFired = false;
+    const destroy$ = this.destroy();
 
     const checkEvents = () => {
       if (focusFired && clickFired) {
@@ -34,7 +35,7 @@ export class InfUtils {
         focusFired = false;
         clickFired = false;
         fromEvent(focusedElement, 'blur')
-          .pipe()
+          .pipe(destroy$())
           .subscribe(() => {
             renderer.removeClass(focusedElement, 'is-focused');
           });
@@ -42,13 +43,13 @@ export class InfUtils {
     };
 
     fromEvent(document, 'mousedown')
-      .pipe()
+      .pipe(destroy$())
       .subscribe(() => {
         clickFired = true;
       });
 
     fromEvent(document, 'focusin')
-      .pipe()
+      .pipe(destroy$())
       .subscribe((e: PointerEvent) => {
         if (clickFired) {
           focusedElement = e.target as HTMLDivElement;
@@ -58,7 +59,7 @@ export class InfUtils {
       });
 
     fromEvent(document, 'mouseup')
-      .pipe()
+      .pipe(destroy$())
       .subscribe(() => {
         clickFired = false;
       });
