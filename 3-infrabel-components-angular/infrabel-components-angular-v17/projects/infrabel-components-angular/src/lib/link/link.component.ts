@@ -2,8 +2,10 @@ import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ContentChild,
+  EventEmitter,
   Inject,
   Input,
+  Output,
   TemplateRef,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -22,6 +24,8 @@ export class LinkComponent {
   @Input() ariaLabel: string;
   @Input() linkLabel: string;
   @Input() icon: string;
+
+  @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
 
   routerLink: string;
 

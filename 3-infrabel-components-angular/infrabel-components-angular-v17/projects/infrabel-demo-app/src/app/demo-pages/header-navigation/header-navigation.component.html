@@ -17,7 +17,7 @@
         #search
         [dataToFilter]="searchDataToFilter"
         (onSelect)="selectSearch($event)"
-        (onClickBtn)="customTemplate.overlay.toggle($event)"
+        (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
       >
         <search-template
           #customTemplate
@@ -74,7 +74,9 @@
         [showButtons]="showNotifButtons"
         seeAllUrl="https://infrabel.be"
         (onClickNotification)="clickNotification($event)"
-        (onClear)="clearNotifications($event)"
+        (onClear)="clearNotifications()"
+        (onShow)="showNotifications()"
+        (onHide)="hideNotifications()"
       >
         <notifications-template
           #customTemplate
@@ -89,7 +91,9 @@
         [showButtons]="showNotifButtons"
         seeAllUrl="/header-navigation"
         (onClickNotification)="clickNotification($event)"
-        (onClear)="clearNotifications($event)"
+        (onClear)="clearNotifications()"
+        (onShow)="showNotifications()"
+        (onHide)="hideNotifications()"
       />
     }
   }
@@ -114,7 +118,7 @@
         [faqItems]="faqItems"
         icon="far fa-message-question"
         btnLabel="app.showFaq"
-        (onClickBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+        (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
       >
         <help-template
           [faqItems]="faqItems"
@@ -209,12 +213,7 @@
     <p-button
       class="mb-2"
       (click)="addNotification()"
-      >Add an unread notification</p-button
-    >
-    <p-button
-      class="mb-2"
-      (click)="addNotification(true)"
-      >Add a read notification</p-button
+      >Add a notification</p-button
     >
     <p-button (click)="showNotifButtons = !showNotifButtons"
       >Toggle notifications buttons</p-button
