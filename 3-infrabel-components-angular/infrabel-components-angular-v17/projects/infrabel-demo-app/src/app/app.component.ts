@@ -17,7 +17,7 @@ import {
   imports: [
     RouterOutlet,
     FormsModule,
-    lib.HeaderDirective,
+    lib.EnvDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,

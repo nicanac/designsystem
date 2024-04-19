@@ -8,7 +8,7 @@ import {
   input,
 } from '@angular/core';
 import { ConfigService, Environment } from '../config.service';
-import { FirstCapPipe } from './../pipes/first-cap.pipe';
+import { FirstCapPipe } from '../pipes/first-cap.pipe';
 
 interface CssEnvVar {
   mainColor: string;
@@ -16,10 +16,10 @@ interface CssEnvVar {
 }
 
 @Directive({
-  selector: '[infHeader]',
+  selector: '[infEnv]',
   standalone: true,
 })
-export class HeaderDirective implements AfterViewInit {
+export class EnvDirective implements AfterViewInit {
   @HostBinding('class')
   className = 'header-navigation';
   key = this.config.envName.toLowerCase();
