@@ -13,8 +13,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 7.2rem;
-    padding: var(--spacing-m) var(--spacing-xxl);
+    min-height: 6rem;
+    padding: var(--spacing-m) var(--spacing-xxl) var(--spacing-m) var(--spacing-xl);
 
     &:has(.p-avatar) {
         padding-left: var(--spacing-m);
@@ -69,6 +69,9 @@
     &:has(input:focus-visible) {
         @include tile-focus;
     }
+    &:has(input.is-focused) {
+        outline: none !important;
+    }
 
     .p-checkbox {
         z-index: 1;
@@ -76,6 +79,8 @@
     }
     
     p-checkbox {
+        position: unset;
+
         &:not(.checkbox-hidden) {
             margin-right: calc(#{var(--spacing-xxl)} - #{var(--spacing-m)});
         }
