@@ -13,6 +13,10 @@ p-multiselectitem .p-multiselect-item {
     &:has(input:focus-visible) {
         @include button-focus;
 
+        &:has(.is-focused) {
+            outline: none !important;
+        }
+
         .p-radiobutton:not(.p-radiobutton-checked) .p-radiobutton-box {
             border-color: var(--theme-borders);
         }
