@@ -1,7 +1,5 @@
 import { Injectable } from '@angular/core';
-export enum StorageKey {
-  SESSION_CONFIGURATION = 'configuration',
-}
+import { StorageKey } from './storage-key.enum';
 
 export enum Environment {
   DEV = 'DEV',
@@ -21,14 +19,13 @@ export enum Environment {
 })
 export class ConfigService {
   private environment: any;
-  private storageKey = 'configuration';
   constructor() {
     this.environment = JSON.parse(
-      sessionStorage.getItem(this.storageKey),
+      sessionStorage.getItem(StorageKey.CONFIGURATION),
     ) as any;
   }
 
   get envName(): Environment {
-    return <Environment>this.environment.envName;
+    return <Environment>this.environment?.envName;
   }
 }

@@ -68,6 +68,7 @@ export class EnvDirective implements AfterViewInit {
     },
   };
   envName = input<Environment>(this.config.envName);
+  private _envName: Environment = this.config.envName;
 
   // private _envName = ;
   private firstCap = new FirstCapPipe();
@@ -78,7 +79,9 @@ export class EnvDirective implements AfterViewInit {
     private config: ConfigService,
   ) {
     effect(() => {
-      this.key = this.envName().toLowerCase();
+      if (!this.envName() || <string>this.envName() === '') return;
+      this._envName = this.envName();
+      this.key = this._envName.toLowerCase();
       this.handleTag();
       this.updateStyle();
     });
@@ -87,6 +90,7 @@ export class EnvDirective implements AfterViewInit {
   ngAfterViewInit(): void {
     this.updateStyle();
     this.addTag();
+    this.handleTag();
   }
 
   private updateStyle() {
@@ -102,7 +106,7 @@ export class EnvDirective implements AfterViewInit {
   }
 
   private addTag() {
-    if (!this.el.nativeElement) return;
+    if (!this.el.nativeElement || !!this.tag) return;
     const logo = this.el.nativeElement.querySelector('inf-appname-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
@@ -117,7 +121,7 @@ export class EnvDirective implements AfterViewInit {
 
   private handleTag() {
     if (!this.tag) return;
-    if (this.envName() === Environment.PRD) {
+    if (this._envName === Environment.PRD) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
