@@ -1,0 +1,28 @@
+.lr-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--main-grid-gap) var(--spacing-xxl);
+    margin-bottom: var(--spacing-section-m);
+
+    @include media('min', 'tablet') {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.lr-section-media {
+    align-self: start;
+    
+    @include media('max', 'tablet') {
+        order: -1;   
+     }
+
+     .lr-section--reverse & {
+        order: -1;
+     }
+
+    img {
+        display: block;
+    }
+    display: block;
+}
