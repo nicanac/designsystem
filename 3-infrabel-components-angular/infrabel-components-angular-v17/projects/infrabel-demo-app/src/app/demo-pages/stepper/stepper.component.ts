@@ -43,7 +43,19 @@ export class StepperComponent implements OnInit {
   activeCircleIndex: number | undefined = 0;
   horizontalStepValidations: boolean[] = [false, false, false];
   verticalStepValidations: boolean[] = [false, false, false];
-  circleStepperStepTitles: string[] = ['Step 1', 'Step 2', 'Step 3'];
+  circleStepperStepTitles: {title: string; subtitle?: string}[] = [
+    {
+      title: 'Step 1 title',
+      subtitle: 'Next: Step 1 subtitle'
+    },
+    {
+      title: 'Step 2 title'
+    },
+    {
+      title: 'Step 3 title',
+      subtitle: 'Next: Step 3 subtitle'
+    }
+  ];
 
 
   constructor(private fb: FormBuilder) {}

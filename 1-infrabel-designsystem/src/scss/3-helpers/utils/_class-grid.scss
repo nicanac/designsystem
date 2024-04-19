@@ -1,6 +1,7 @@
 /*===================================================================================*/
 /*  Utility Classes - Grid
 /*===================================================================================*/
+@use 'sass:math';
 
 $grid-columns: 12;
 
@@ -25,7 +26,7 @@ $grid-columns: 12;
 
 @for $i from 1 through $grid-columns {
   .col-#{$i} {
-    $width: percentage($i / $grid-columns);
+    $width: math.percentage(math.div($i, $grid-columns));
     flex: 0 0 auto;
     width: $width;
   }
@@ -45,7 +46,8 @@ $grid-columns: 12;
           
           @for $i from 1 through $grid-columns {
             .#{$break}\:col-#{$i} {
-              $width: percentage($i / $grid-columns);
+              // $width: percentage($i / $grid-columns);
+              $width: math.percentage(math.div($i, $grid-columns));
               flex: 0 0 auto;
               width: $width;
             }

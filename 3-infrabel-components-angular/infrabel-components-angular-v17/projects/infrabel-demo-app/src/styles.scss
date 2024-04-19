@@ -139,4 +139,6 @@ p-button.menu-trigger button.p-button {
   border-color: var(--theme-border-divider);
 }
 
-
+.using-mouse:focus {
+  outline: none !important;
+}

@@ -3,17 +3,20 @@ import {
   FormControl,
   FormGroup,
   FormsModule,
-  ReactiveFormsModule
+  ReactiveFormsModule,
 } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
-import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
-import { TagChoice } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-choice';
-import { TagSetChoiceComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component';
-import { TagSetEditComponent } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component';
+import {
+  Tag,
+  TagChoice,
+  TagSetChoiceComponent,
+  TagSetEditComponent,
+} from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'inf-tag-page',
@@ -30,6 +33,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     ButtonModule,
     InputTextModule,
     ReactiveFormsModule,
+    TranslateModule,
   ],
 })
 export class TagPageComponent {

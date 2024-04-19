@@ -1,12 +1,16 @@
 {
   "infrabel": {
     "add": "Add",
+    "cancel": "Cancel",
     "delete": "Delete",
+    "done": "Done",
     "faq": "FAQ",
-    "goToCheckout": "Aller au checkout",
+    "goToCheckout": "Go to checkout",
+    "loading": "Loading...",
+    "loadingInProgress": "Loading in progress",
     "markAsRead": "Mark as read",
     "noFaq": "There is no FAQ",
-    "noNotifications": "You have no notifications",
+    "noNotifications": "You have no new notifications",
     "notifications": "Notifications",
     "optional": "Optional",
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
@@ -14,6 +18,7 @@
     "search": "Search..",
     "seeAll": "See all",
     "clearAll": "Clear all",
+    "seeMoreFaq": "See more FAQ",
     "shoppingBasket": "Shopping Basket",
     "shoppingBasket.empty": "Your shopping basket is empty",
     "showBasket": "See Shopping basket",
@@ -45,7 +50,9 @@
       "remaining": "remaining",
       "stopped": "Stopped",
       "urlDocument": "URL Document",
-      "addNewUrlDocument": "Add a new URL document"
+      "addNewUrlDocument": "Add a new URL document",
+      "or": "or",
+      "browse": "browse"
     }
   }
 }

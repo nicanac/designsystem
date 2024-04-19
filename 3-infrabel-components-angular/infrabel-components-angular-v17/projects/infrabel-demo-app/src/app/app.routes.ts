@@ -30,6 +30,7 @@ import {
   ListComponent,
   LoaderSpinnerComponent,
   LogoPageComponent,
+  NotificationsPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -51,7 +52,7 @@ import {
   TooltipComponent,
   SliderComponent,
   CarouselComponent,
-  ContentLayoutComponent
+  ContentLayoutComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -72,7 +73,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'logo',
     component: LogoPageComponent,
     title: 'Logo',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icons',
@@ -93,7 +94,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icon-button',
@@ -228,7 +229,7 @@ export const formRoutes: Routes = [
     component: FileUploadComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  }
+  },
 ];
 
 export const navigationRoutes: Routes = [
@@ -272,7 +273,7 @@ export const navigationRoutes: Routes = [
     path: 'stepper',
     component: StepperComponent,
     title: 'Stepper',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'tabs',
@@ -320,7 +321,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'tile',
     component: TileComponent,
     title: 'Tile',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'card',
@@ -362,22 +363,22 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'notification-dropdown',
-    component: EmptyPageComponent,
-    title: 'Notification dropdown',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    path: 'notifications',
+    component: NotificationsPageComponent,
+    title: 'Notifications',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'basket-dropdown',
+    path: 'basket',
     component: EmptyPageComponent,
-    title: 'Basket Dropdown',
+    title: 'Basket',
     data: { statusClass: StatusClass.TO_DEVELOP },
   },
   {
     path: 'popup-dialog',
     component: PopupDialogComponent,
     title: 'Popup dialog',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'sheet-dialog',
@@ -434,7 +435,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'scrollbar',

@@ -19,6 +19,7 @@ import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { PositionDirective } from '../position/position.directive';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'inf-range-calendar',
@@ -34,6 +35,7 @@ import { PositionDirective } from '../position/position.directive';
     CalendarDirective,
     PositionDirective,
     DatesRangePipe,
+    TranslateModule,
   ],
   providers: [
     DatePipe,

@@ -27,4 +27,6 @@
     background-color: var(--theme-button-floating-surface-disabled);
     color: var(--theme-disabled-text);
     border-color:  var(--theme-text-disabled);
+    pointer-events: none;
+    user-select: none;
 }

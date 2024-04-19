@@ -1,11 +1,12 @@
-@mixin make-circle-icon {
+@mixin make-circle-icon($size: 1.8rem) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: $size;
+    height: $size;
     border-radius: 50%;
     color: var(--color-white);
     background-color: var(--theme-primary);
-    font-size: 1rem;
+    font-size: var(--fz-text-xs);
+    line-height: $size;
 }
