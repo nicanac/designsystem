@@ -60,6 +60,7 @@ p-button {
         &:is(a) {
             color: var(--theme-primary);
             text-decoration: none;
+            
         }
 
         &::before {
