@@ -1,13 +1,13 @@
 {
   "infrabel": {
     "add": "Toevoegen",
-    "cancel": "Cancel",
+    "cancel": "Annuleren",
     "delete": "Verwijderen",
-    "done": "Done",
+    "done": "Gedaan",
     "faq": "FAQ",
     "goToCheckout": "Ga naar de kassa",
-    "loading": "Loading...",
-    "loadingInProgress": "Loading in progress",
+    "loading": "Laden...",
+    "loadingInProgress": "Laden",
     "markAsRead": "Markeer als gelezen",
     "noFaq": "Er bestaat geen FAQ",
     "noNotifications": "Je hebt geen meldingen",
@@ -43,7 +43,7 @@
       "defaultLabel": "Sleep bestanden naar hier om te uploaden",
       "draggedLabel1": "Sleep bestanden naar hier",
       "draggedLabel2": "en je bestanden zullen toegevoegd worden aan de upload-lijst ",
-      "supportedFiles": "Ondesteunde bestanden: ",
+      "supportedFiles": "Ondersteunde bestanden: ",
       "uploading": "Upload bezig",
       "uploaded": "Upload afgerond",
       "files": "bestanden",
@@ -51,8 +51,8 @@
       "stopped": "gestopt",
       "urlDocument": "Bestands-URL",
       "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe",
-      "or": "or",
-      "browse": "browse"
+      "or": "of",
+      "browse": "bladeren"
     }
   }
 }
