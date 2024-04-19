@@ -9,6 +9,7 @@ export * from './lib/calendar/calendar.directive';
 export * from './lib/carousel-nav-buttons-directive/carousel-nav-buttons.directive';
 export * from './lib/catalog/catalog.component';
 export * from './lib/circle-stepper/circle-stepper.component';
+export * from './lib/config.service';
 export * from './lib/counter/counter.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
@@ -45,6 +46,6 @@ export * from './lib/toast/toast.component';
 export * from './lib/upload/upload.interface';
 export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
-export * from './lib/tabs-directives/tab-view-directive'
-export * from './lib/tabs-directives/tabs-nav-button-directive'
+export * from './lib/tabs-directives/tab-view-directive';
+export * from './lib/tabs-directives/tabs-nav-button-directive';
 

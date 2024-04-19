@@ -7,8 +7,7 @@ import {
   effect,
   input,
 } from '@angular/core';
-import { ConfigService, Environment } from '../config.service';
-import { FirstCapPipe } from '../pipes/first-cap.pipe';
+import { ConfigService, Environment, FirstCapPipe } from '../../public-api';
 
 interface CssEnvVar {
   mainColor: string;
