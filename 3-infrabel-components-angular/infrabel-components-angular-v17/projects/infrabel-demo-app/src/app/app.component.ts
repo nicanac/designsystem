@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Inject, Renderer2 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../primeng-modules';
 
@@ -9,7 +9,9 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 import {
   ConfigService,
   Environment,
-} from '../../../infrabel-components-angular/src/lib/config.service';
+  InfUtils,
+} from '../../../infrabel-components-angular/src/public-api';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-root',
@@ -33,8 +35,13 @@ import {
 export class AppComponent {
   title = 'Infrabel Library demo app';
   envName: Environment;
-  constructor(private config: ConfigService) {
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private renderer: Renderer2,
+    private config: ConfigService,
+  ) {
     this.envName = this.config.envName;
+    InfUtils.handleInputFocus(this.document, this.renderer);
   }
 }
 

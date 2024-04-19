@@ -149,5 +149,44 @@
     </div>
 
 
+
+    <h3 class="section-title --subtitle">Disabled state</h3>
+
+    <div class="section-box --transparent">
+        <ul class="listbox">
+                <li class="listbox-item">
+                    <p-checkbox value="{{items[0].value}}" disabled></p-checkbox> 
+                    <span class="listbox-item-content">
+                        {{items[0].label}} {{items[0].value}} 
+                    </span>
+                    <div class="listbox-item-meta">
+                        <i class="fa fa-comment-alt-captions"></i> 
+                    </div>
+                </li>
+          </ul>
+    </div>
+
+    <div class="section-box --transparent">
+        <ul class="listbox">
+                <li class="listbox-item">
+                    <p-checkbox class="checkbox-hidden" value="{{items[0].value}}" disabled></p-checkbox> 
+                    <p-avatar icon="fa fa-user" size="xlarge" shape="circle"></p-avatar>
+ 
+                    <span class="listbox-item-content">
+                        Chloe Frazier
+                        <small class="listbox-item-description">
+                            I-ICT5
+                        </small>
+                    </span>
+
+                    <p-button
+                        icon="fa fa-remove"
+                        [text]="true"
+                        (click)="deleteItem(items[0], this.removeItems3)"
+                        class="listbox-item-remove"
+                    ></p-button>
+                </li>
+          </ul>
+    </div>
 </section>
 
