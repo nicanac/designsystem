@@ -5,6 +5,7 @@ import {
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
+  BasketPageComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -369,9 +370,9 @@ export const overlaysRoutes: Routes = [
   },
   {
     path: 'basket',
-    component: EmptyPageComponent,
+    component: BasketPageComponent,
     title: 'Basket',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'popup-dialog',

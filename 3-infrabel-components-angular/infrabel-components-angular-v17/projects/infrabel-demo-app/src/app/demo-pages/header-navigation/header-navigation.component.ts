@@ -208,7 +208,12 @@ export class HeaderNavigationComponent {
   changeSBItems(sbItems: ShoppingBasketItem[]) {
     console.log('Shopping basket items changed');
   }
-
+  showBasket() {
+    console.log('Show Basket');
+  }
+  hideBasket() {
+    console.log('Hide Basket');
+  }
   addItemToBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item added`);
   }
