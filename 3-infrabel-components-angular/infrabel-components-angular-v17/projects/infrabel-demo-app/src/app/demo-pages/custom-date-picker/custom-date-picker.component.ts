@@ -30,10 +30,15 @@ import { CalendarModule } from 'primeng/calendar';
 export class CustomDatePickerComponent {
   @ViewChild('infcal1form') infCal1Form: NgForm;
 
-  minDate = new Date(2024, 4, 1);
-  maxDate = new Date(2024, 5, 1);
+  minDate: Date;
+  maxDate: Date;
 
   infCal1Value = new Date();
+
+  constructor() {
+    this.minDate = new Date(2024, this.infCal1Value.getMonth(), 1);
+    this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 1, 1);
+  }
 
   onSubmit(f: NgForm) {
     if (f.valid) {
