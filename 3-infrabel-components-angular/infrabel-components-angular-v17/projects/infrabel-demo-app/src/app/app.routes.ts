@@ -72,7 +72,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'logo',
     component: LogoPageComponent,
     title: 'Logo',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icons',
@@ -93,7 +93,7 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icon-button',
@@ -326,7 +326,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'tile',
     component: TileComponent,
     title: 'Tile',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'card',
@@ -383,7 +383,7 @@ export const overlaysRoutes: Routes = [
     path: 'popup-dialog',
     component: PopupDialogComponent,
     title: 'Popup dialog',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'sheet-dialog',
@@ -440,7 +440,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'scrollbar',

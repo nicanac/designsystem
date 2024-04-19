@@ -8,6 +8,8 @@
         &:is(input) {
                     border-top-right-radius: 0;
                     border-bottom-right-radius: 0;
+                    border-top-left-radius: var(--radius-m);
+                    border-bottom-left-radius: var(--radius-m);
                     border-right-color: transparent;
         }
     }
@@ -48,8 +50,6 @@
     &.--large {
         & > *:first-child:has(input) {
             .p-inputtext {
-                    border-top-left-radius: var(--radius-l);
-                    border-bottom-left-radius: var(--radius-l);
                     padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
                     padding-right: var(--spacing-l);
             }
