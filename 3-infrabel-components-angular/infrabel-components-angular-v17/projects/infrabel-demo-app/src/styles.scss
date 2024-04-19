@@ -138,3 +138,8 @@ p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);
   border-color: var(--theme-border-divider);
 }
+
+.using-mouse:focus {
+  outline: none !important;
+}
+

@@ -6,6 +6,7 @@ import {
   Input,
   Output,
   booleanAttribute,
+  signal,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
@@ -18,7 +19,6 @@ import { PositionDirective } from '../position/position.directive';
 export interface Notification {
   id: string;
   time: Date;
-  isRead: boolean;
   title: string;
   description: string;
   url?: string;
@@ -46,7 +46,7 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
   @Output() onClickNotification: EventEmitter<Notification> =
     new EventEmitter();
   @Output() onClear: EventEmitter<any> = new EventEmitter();
-  unreadNumber = '0';
+  unreadNumber = signal('0');
   private _notifications: Notification[];
   private _showButtons = false;
 
@@ -59,9 +59,7 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
   @Input({ required: true }) set notifications(val: Notification[]) {
     if (!val) return;
     this._notifications = val;
-    this.unreadNumber = this._notifications
-      ?.filter((n) => !n.isRead)
-      .length.toString();
+    this.unreadNumber.set(this._notifications.length.toString());
   }
   @Input({ transform: booleanAttribute }) set showButtons(val: boolean) {
     this._showButtons = val;
@@ -70,6 +68,15 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
         'Please add a parameter "seeAllUrl" to Push notifications component',
       );
     }
+  }
+  override show(event: any, target?: any) {
+    super.show(event, target);
+    this.unreadNumber.set('0');
+  }
+
+  override toggle(event: any, target?: any) {
+    super.toggle(event, target);
+    this.unreadNumber.set('0');
   }
 
   clickNotification(notification: Notification) {
