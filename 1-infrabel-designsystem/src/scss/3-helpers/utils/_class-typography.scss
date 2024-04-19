@@ -1,0 +1,27 @@
+/*===================================================================================*/
+/*  Utility Classes - Typography
+/*===================================================================================*/
+
+$text-sizes: (
+  'xs': text-xs,
+  's': text-small,
+  'm': text-default,
+  'l': text-large
+);
+
+
+// Style
+// ----------------------------------------------------------------
+
+@each $hx, $value in $headings {
+    .title-#{$hx} {
+      @include title($hx);
+    }
+  }
+
+
+@each $class, $value in $text-sizes {
+  .text-#{$class} {
+    @include make-text($value);
+  }
+}

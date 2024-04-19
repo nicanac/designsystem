@@ -70,6 +70,7 @@ p-inputnumber {
             color: var(--theme-text-disabled);
             background-color: var(--theme-disabled-surface);
             border: solid currentColor 1px;
+            pointer-events: none;
         }
         .p-inputtext {
             border-left: none;

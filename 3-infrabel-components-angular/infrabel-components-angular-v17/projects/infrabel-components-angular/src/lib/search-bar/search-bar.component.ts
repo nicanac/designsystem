@@ -21,8 +21,8 @@ import { Button, ButtonModule } from 'primeng/button';
 import { DomHandler } from 'primeng/dom';
 import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
-import { PositionDirective } from '../position/position.directive';
 import { LinkComponent } from '../link/link.component';
+import { PositionDirective } from '../position/position.directive';
 @Component({
   selector: 'inf-search-bar',
   standalone: true,

@@ -21,7 +21,7 @@
 // Texts
 // ----------------------------------------------------------------
 @mixin text-base {
-  font-family: var(--font-family-main);
+  // font-family: var(--font-family-main);
   font-weight: 400;
 }
 
@@ -45,6 +45,21 @@
   @include text-base();
   font-size: var(--fz-text-l);
   line-height: 1.34;
+}
+
+@mixin make-text($value: 'default') {
+  @if($value == 'text-xs') {
+    @include text-xs;
+  }
+  @else if($value == 'text-small') {
+    @include text-small;
+  }
+  @else if($value == 'text-large') {
+    @include text-large;
+  }
+  @else {
+    @include text-default;
+  }
 }
 
 // Labels

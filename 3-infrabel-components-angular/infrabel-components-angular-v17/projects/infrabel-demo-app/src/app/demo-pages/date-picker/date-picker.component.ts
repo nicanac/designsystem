@@ -2,7 +2,11 @@ import { AfterViewInit, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CalendarDirective, PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  CalendarDirective,
+  PositionDirective,
+} from '../../../../../infrabel-components-angular/src/public-api';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'demo-date-picker',
@@ -12,7 +16,9 @@ import { CalendarDirective, PositionDirective } from '../../../../../infrabel-co
     DemoPageTitleComponent,
     FormsModule,
     PositionDirective,
-    CalendarDirective],
+    CalendarDirective,
+    TranslateModule,
+  ],
   templateUrl: './date-picker.component.html',
   styleUrl: './date-picker.component.scss',
 })
@@ -44,3 +50,4 @@ export class DatePickerComponent implements AfterViewInit {
     calendar.hideOverlay();
   }
 }
+

@@ -3,11 +3,16 @@
 /*===================================================================================*/
 
 @import 'circle-icon';
-@import 'class-flag';
-@import 'class-flex';
-@import 'class-hidden';
-@import 'class-typography';
-@import 'class-spacing';
 @import 'focus-states';
 @import 'scrollbar';
 @import 'tile-styles';
+
+//Utility classes
+@import 'utils/class-colors';
+@import 'utils/class-flag';
+@import 'utils/class-flex';
+@import 'utils/class-grid';
+@import 'utils/class-hidden';
+@import 'utils/class-radius';
+@import 'utils/class-spacing';
+@import 'utils/class-typography';
