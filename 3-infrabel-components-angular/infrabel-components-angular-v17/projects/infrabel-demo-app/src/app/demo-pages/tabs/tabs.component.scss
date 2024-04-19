@@ -1,0 +1,23 @@
+
+::ng-deep {
+    .p-tabview-nav-container{
+        display: flex;
+    }
+    .p-tabview-add-container{
+        position: relative;
+        height: 30px;
+        width: 30px;
+    }
+    .p-tabview-add{
+        position: absolute;
+        right: 0;
+        top: 0;
+    }
+    .p-tabview-nav-content{
+        width: calc(100% - 30px);
+    }
+    .p-tabview-nav-next{
+        right: 30px;
+    }
+
+}
