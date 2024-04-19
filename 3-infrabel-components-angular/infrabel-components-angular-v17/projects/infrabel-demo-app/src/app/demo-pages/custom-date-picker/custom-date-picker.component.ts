@@ -10,7 +10,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { CustomCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { CalendarModule } from 'primeng/calendar';
 
 @Component({
@@ -22,7 +22,7 @@ import { CalendarModule } from 'primeng/calendar';
     CommonModule,
     DemoPageTitleComponent,
     CalendarModule,
-    CalendarComponent,
+    CustomCalendarComponent,
   ],
   templateUrl: './custom-date-picker.component.html',
   styleUrl: './custom-date-picker.component.scss'
@@ -33,7 +33,7 @@ export class CustomDatePickerComponent {
   minDate = new Date(2024, 4, 1);
   maxDate = new Date(2024, 5, 1);
 
-  infCal1Value: Date;
+  infCal1Value = new Date();
 
   onSubmit(f: NgForm) {
     if (f.valid) {

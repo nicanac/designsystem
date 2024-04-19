@@ -32,7 +32,7 @@
     <p-calendar
       #refcalendar
       name="inputcalendar"
-      [selectionMode]="'single'"
+      [selectionMode]='selectionMode'
       [ngModel]="selectedValue"
       (ngModelChange)="onValueChange($event)"
       [readonlyInput]="true"
@@ -63,5 +63,3 @@
     </p-footer>
   </ng-template>
 </p-overlayPanel>
-
-

@@ -7,13 +7,12 @@
       (ngSubmit)="onSubmit(infcal1form)"
       novalidate
     >
-      <inf-calendar
+      <inf-custom-calendar
         name="infcal1"
+        selectionMode="single"
         [(ngModel)]="infCal1Value"
-        [minDate]="minDate"
-        [maxDate]="maxDate"
       >
-      </inf-calendar>
+      </inf-custom-calendar>
       <button type="submit">Submit</button>
     </form>
   </div>
