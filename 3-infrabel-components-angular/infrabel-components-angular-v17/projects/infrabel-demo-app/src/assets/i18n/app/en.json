@@ -1,18 +1,18 @@
 {
   "app": {
-    "test": "Test EN",
-    "visuals": "Visuals & Media",
-    "navigation": "Navigation",
     "actions": "Actions",
-    "formElements": "Form Elements",
     "catalog": "Catalog",
+    "faq": "Question",
+    "faqText": "Some translated text with <strong>html tags</strong>",
+    "formElements": "Form Elements",
     "itBackOffice": "IT BackOffice",
-    "preferences": "Preferences",
     "logout": "Log out",
+    "navigation": "Navigation",
     "notification": "Notification",
     "notificationText": "Some translated text with <strong>html tags</strong>",
+    "preferences": "Preferences",
     "showFaq": "Need help?",
-    "faq": "Question",
-    "faqText": "Some translated text with <strong>html tags</strong>"
+    "test": "Test EN",
+    "visuals": "Visuals & Media"
   }
 }

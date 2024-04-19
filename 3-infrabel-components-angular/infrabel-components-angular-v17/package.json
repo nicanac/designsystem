@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "17.0.10",
+  "version": "17.0.11-alpha.0",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
@@ -16,15 +16,17 @@
     "test:app": "ng test infrabel-demo-app",
     "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
     "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
+    "buildAlphaPackage": "npm run combine && npm run build:webpack && npm version prerelease --preid=alpha && npm version prerelease --preid=alpha --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
     "publishPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish",
+    "publishAlphaPackage": "cd ../dist/infrabel-components-angular-v17 && npm publish --tag alpha --@infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/i-ict-213/_packaging/designsystem-v3/npm/registry/",
     "lint": "ng lint",
     "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
   },
   "private": false,
   "peerDependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.10",
-    "@infrabel/infrabel-theme-primeng": "^17.0.11"
+    "@infrabel/infrabel-designsystem": "^3.0.11.alpha.0",
+    "@infrabel/infrabel-theme-primeng": "^17.0.12-alpha.1"
   },
   "dependencies": {
     "@angular/animations": "^17.3.1",
@@ -64,7 +66,7 @@
     "@babel/plugin-proposal-decorators": "^7.24.1",
     "@babel/preset-typescript": "^7.24.1",
     "@happy-dom/jest-environment": "^13.10.1",
-    "@infrabel/infrabel-designsystem": "^3.0.9",
+    "@infrabel/infrabel-designsystem": "^3.0.11.alpha.0",
     "@types/jest": "^29.5.12",
     "@typescript-eslint/eslint-plugin": "6.19.0",
     "@typescript-eslint/parser": "6.19.0",

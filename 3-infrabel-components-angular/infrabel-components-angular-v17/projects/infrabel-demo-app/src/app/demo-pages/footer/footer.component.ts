@@ -17,15 +17,15 @@ interface FooterLink {
 })
 export class FooterComponent {
   legals: FooterLink[] = [
-    { label: 'Accessibility', link: 'javascript:void(0);' },
-    { label: 'Legal Notice', link: 'javascript:void(0);' },
-    { label: 'Privacy', link: 'javascript:void(0);' },
-    { label: 'Cookies', link: 'javascript:void(0);' },
-    { label: 'Help', link: 'javascript:void(0);' },
+    { label: 'Accessibility', link: 'https://infrabel.be' },
+    { label: 'Legal Notice', link: 'https://infrabel.be' },
+    { label: 'Privacy', link: 'https://infrabel.be' },
+    { label: 'Cookies', link: 'https://infrabel.be' },
+    { label: 'Help', link: 'https://infrabel.be' },
   ];
   generals: FooterLink[] = [
     { label: '© Infrabel 2024' },
-    { label: 'Service catalog', link: 'javascript:void(0);' },
+    { label: 'Service catalog', link: 'https://infrabel.be' },
     { label: '20230525.1' },
   ];
   constructor() {}
