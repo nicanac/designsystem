@@ -4,6 +4,9 @@ p-tableheadercheckbox,
 p-radiobutton,
 p-tristatecheckbox,
 p-multiselectitem .p-multiselect-item {
+    --chexboxlist-extra-padding-y: .6rem;
+    --chexboxlist-extra-padding-x: var(--spacing-s);
+    
     position: relative;
     display: flex;
     align-items: center;
@@ -51,6 +54,7 @@ p-multiselectitem .p-multiselect-item {
 
     .p-checkbox,
     .p-radiobutton {
+        
         &:has(+ label) {
             align-self: flex-start;
             margin-top: 0.2rem;
@@ -190,8 +194,7 @@ p-multiselectitem .p-multiselect-item {
 // List of radio buttons / checkboxes
 .p-radiobutton-list,
 .p-checkbox-list {
-    --chexboxlist-extra-padding-y: .6rem;
-    --chexboxlist-extra-padding-x: var(--spacing-s);
+
 
     display: flex;
     flex-direction: column;
