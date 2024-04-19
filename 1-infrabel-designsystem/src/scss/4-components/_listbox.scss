@@ -52,7 +52,19 @@
         @include tile-selected-hover;
     }
 
+    &:has(input[disabled]) {
+        @include tile-disabled;
 
+        .p-avatar {
+            filter: grayscale(1);
+            opacity: .6;
+        }
+
+        .listbox-item-remove .p-button-text,
+        .listbox-item-description {
+            color: currentColor;
+        }
+    }
     
     &:has(input:focus-visible) {
         @include tile-focus;
