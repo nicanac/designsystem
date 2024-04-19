@@ -6,7 +6,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class FirstCapPipe implements PipeTransform {
   transform(value: string): string {
-    if (!value) return value;
+    if (!value) return '';
     return value.substring(0, 1).toUpperCase() + value.substring(1);
   }
 }
