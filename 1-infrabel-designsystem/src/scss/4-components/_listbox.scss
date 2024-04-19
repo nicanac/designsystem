@@ -13,8 +13,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 7.2rem;
-    padding: var(--spacing-m) var(--spacing-xxl);
+    min-height: 6rem;
+    padding: var(--spacing-m) var(--spacing-xxl) var(--spacing-m) var(--spacing-xl);
 
     &:has(.p-avatar) {
         padding-left: var(--spacing-m);
@@ -52,10 +52,25 @@
         @include tile-selected-hover;
     }
 
+    &:has(input[disabled]) {
+        @include tile-disabled;
 
+        .p-avatar {
+            filter: grayscale(1);
+            opacity: .6;
+        }
+
+        .listbox-item-remove .p-button-text,
+        .listbox-item-description {
+            color: currentColor;
+        }
+    }
     
     &:has(input:focus-visible) {
         @include tile-focus;
+    }
+    &:has(input.is-focused) {
+        outline: none !important;
     }
 
     .p-checkbox {
@@ -64,6 +79,8 @@
     }
     
     p-checkbox {
+        position: unset;
+
         &:not(.checkbox-hidden) {
             margin-right: calc(#{var(--spacing-xxl)} - #{var(--spacing-m)});
         }
