@@ -9,16 +9,18 @@ import {
   ViewChild,
   forwardRef,
 } from '@angular/core';
-import { DatePipe, NgClass } from '@angular/common';
+import { CommonModule, DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Calendar, CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
-import { InputMaskModule, createMask } from '@ngneat/input-mask';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputMaskModule } from '@ngneat/input-mask';
 import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { PositionDirective } from '../position/position.directive';
+
 
 @Component({
   selector: 'inf-calendar',
@@ -26,11 +28,13 @@ import { PositionDirective } from '../position/position.directive';
   imports: [
     ButtonModule,
     CalendarModule,
+    CommonModule,
     NgClass,
     OverlayPanelModule,
     FormsModule,
     ReactiveFormsModule,
     InputMaskModule,
+    InputTextModule,
     CalendarDirective,
     PositionDirective,
     DatesRangePipe
@@ -49,10 +53,11 @@ import { PositionDirective } from '../position/position.directive';
 })
 export class CalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
-  @ViewChild('refinputfield') inputfield!: ElementRef;
+  @ViewChild('refinputmask') inputMask!: ElementRef;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
   @ViewChild('refcalendar') calendar!: Calendar;
 
+  @Input() selectionMode: 'single' | 'range' | undefined = 'single';
   @Input() name: string | undefined;
   @Input() minDate: Date;
   @Input() maxDate: Date;
@@ -61,9 +66,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabledDays: number[];
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
-  @Input() placeholder: string | undefined = 'dd/mm/yyyy';
   @Input() inputStyleClass: string | undefined;
-  @Input() selectionMode: 'single' | 'range' | undefined = 'single';
   @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
@@ -72,53 +75,17 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   focus: boolean | null;
 
-  value: any;
+  selectedValue: Date | undefined;
 
-  dates: Date[] | undefined;
-
-  placeHolder: string;
+  placeholder: string;
 
   dateInputMask: any;
 
   constructor() {
-    if (this.selectionMode === 'single') {
-      this.placeHolder = 'dd/mm/yyyy';
-      this.dateInputMask = createMask<Date>({
-        alias: 'single date',
-        inputFormat: this.placeholder,
-        parser: (value: string) => {
-          const values = value.split('/');
-          const year = +values[2];
-          const month = +values[1] - 1;
-          const date = +values[0];
-          return [ new Date(year, month, date) ];
-        },
-      });
-    } else {
-      this.placeHolder = 'dd/mm/yyyy - dd/mm/yyyy';
-      this.dateInputMask = createMask<Date>({
-        alias: 'range dates',
-        inputFormat: this.placeholder,
-        parser: (value: string) => {
-          const values = value.split(' - ');
-          const begin = values[0].split('/');
-          let year = +begin[2];
-          let month = +begin[1] - 1;
-          let date = +begin[0];
-          const beginDate = new Date(year, month, date);
-          const end = values[1].split('/');
-          year = +end[2];
-          month = +end[1] - 1;
-          date = +end[0];
-          const endDate = new Date(year, month, date);
-          return [ beginDate, endDate ];
-        },
-      });
-    }
   }
 
   get valid(): boolean {
-    if (!!this.formControl) {
+    /* if (!!this.formControl) {
       return this.formControl.valid;
     }
     if (this.required) {
@@ -126,7 +93,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
           return (!!this.dates[0] && !!this.dates[1] && (this.dates[1] > this.dates[0]));
       }
       return !!this.dates[0];
-    }
+    } */
     return true;
   }
 
@@ -140,20 +107,20 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return '';
   }
 
-  onChange: (dates: Date[] | undefined) => void = () => {};
-  onTouched: (dates: Date[] | undefined) => void = () => {};
+  onChange: (value: Date) => void = () => {};
+  onTouched: (value: Date) => void = () => {};
 
-  writeValue(value: Date[] | undefined): void {
+  writeValue(value: Date): void {
     if (!!value) {
-      this.dates = [...value];
+      this.selectedValue = value;
     }
   }
 
-  registerOnChange(fn: (value: Date[] | undefined) => void): void {
+  registerOnChange(fn: (value: Date) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: (value: Date[] | undefined) => void): void {
+  registerOnTouched(fn: (value: Date) => void): void {
     this.onTouched = fn;
   }
 
@@ -161,8 +128,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
-  onValueChange(value: Date[]) {
-    this.dates = [...value];
+  onValueChange(value: Date) {
+    this.selectedValue = value;
   }
 
   onHide(event: Event) {
@@ -181,26 +148,26 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   ngOnInit() {
     if (!!this.formControl) {
-      this.dates = [...this.formControl.value];
+      this.selectedValue = this.formControl.value;
     }
   }
 
   cancel() {
-    this.dates = null;
+    this.selectedValue = null;
     if (!!this.formControl) {
-      this.formControl.setValue(this.dates);
+      this.formControl.setValue(this.selectedValue);
     }
-    this.onChange(this.dates);
-    this.onTouched(this.dates);
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
   }
 
   done() {
     if (!!this.formControl) {
-      this.formControl.setValue(this.dates);
+      this.formControl.setValue(this.selectedValue);
     }
-    this.onChange(this.dates);
-    this.onTouched(this.dates);
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
   }
 
@@ -209,5 +176,4 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
       this.overlayPanel.show(event);
     }
   }
-
 }

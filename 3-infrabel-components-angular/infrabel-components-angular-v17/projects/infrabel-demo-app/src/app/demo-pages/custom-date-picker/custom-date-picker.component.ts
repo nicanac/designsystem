@@ -1,12 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { CommonModule, JsonPipe } from '@angular/common';
+import {
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  FormsModule,
+  NgForm,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { CalendarModule } from 'primeng/calendar';
 
 @Component({
-  selector: 'custom-date-picker',
+  selector: 'demo-custom-date-picker',
   standalone: true,
-  imports: [],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    CommonModule,
+    DemoPageTitleComponent,
+    CalendarModule,
+    CalendarComponent,
+  ],
   templateUrl: './custom-date-picker.component.html',
   styleUrl: './custom-date-picker.component.scss'
 })
 export class CustomDatePickerComponent {
+  @ViewChild('infcal1form') infCal1Form: NgForm;
 
+  minDate = new Date(2024, 4, 1);
+  maxDate = new Date(2024, 5, 1);
+
+  infCal1Value: Date;
+
+  onSubmit(f: NgForm) {
+    if (f.valid) {
+      console.log('Valid', this.infCal1Value);
+    } else {
+      console.log('Invalid', this.infCal1Value);
+    }
+  }
 }

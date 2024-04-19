@@ -1,52 +1,41 @@
 <span
   #refspanelement
   class="p-input-icon-right"
-  [ngClass]="determineSpanInputStyleClass()"
 >
   <i
     class="fa fa-calendar"
     (click)="showPanel($event)"
   ></i>
   <input
-    #refinputfield
-    [inputMask]="dateInputMask"
+    type="text"
+    pInputText
+    #refinputmask
+    [readOnly]="true"
     [disabled]="disabled"
-    [ngModel]="dates"
-    (ngModelChange)="onValueChange($event)"
+    [value]="selectedValue | date:'dd/MM/yyyy'"
     [placeholder]="placeholder || ''"
     (click)="showPanel($event)"
     (blur)="onInputBlur($event)"
     (focus)="onInputFocus($event)"
   />
-  <!--<input
-    type="text"
-    pInputText
-    #refinputfield
-    [readOnly]="true"
-    [disabled]="disabled"
-    [value]="selectedDatesRange | datesRange"
-    [placeholder]="placeholder || ''"
-    (click)="showPanel($event)"
-    (blur)="onInputBlur($event)"
-    (focus)="onInputFocus($event)"
-  />-->
 </span>
 <p-overlayPanel
   #refoverlaypanel
   appendTo="body"
   [infPosition]="refoverlaypanel"
-  [infPositionFrom]="refinputfield"
+  [infPositionFrom]="refinputmask"
   [dismissable]="true"
   (onHide)="onHide($event)"
   styleClass="p-dialog--calendar"
 >
   <ng-template pTemplate="content">
     <p-calendar
-      #recalendar
-      [ngModel]="dates"
+      #refcalendar
+      name="inputcalendar"
+      [selectionMode]="'single'"
+      [ngModel]="selectedValue"
       (ngModelChange)="onValueChange($event)"
       [readonlyInput]="true"
-      [selectionMode]="selectionMode"
       [disabled]="disabled"
       [inline]="true"
       [minDate]="minDate"

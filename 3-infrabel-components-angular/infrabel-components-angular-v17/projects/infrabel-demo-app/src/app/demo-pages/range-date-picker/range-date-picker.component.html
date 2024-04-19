@@ -4,6 +4,7 @@
   <div class="section-box --large">
     <h5>Template Driven Forms</h5>
     <inf-range-calendar
+      name="infrangecal1"
       [(ngModel)]="selectedDatesRange1"
       [minDate]="minDate"
       [maxDate]="maxDate"
@@ -21,6 +22,7 @@
   <div class="section-box">
     <h5>Disabled</h5>
     <inf-range-calendar
+      name="infrangecal2"
       [(ngModel)]="selectedDatesRange2"
       [disabled]="true"
     >
@@ -43,8 +45,8 @@
       novalidate
     >
       <inf-range-calendar
+        name="infrangecal3"
         [(ngModel)]="selectedDatesRange3"
-        name="selectedDatesRange3"
         [required]="true"
       >
       </inf-range-calendar>
