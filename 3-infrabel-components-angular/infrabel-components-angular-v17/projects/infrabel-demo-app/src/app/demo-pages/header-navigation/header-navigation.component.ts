@@ -9,6 +9,8 @@ import {
   AppnameLogoComponent,
   CatalogComponent,
   FaqItem,
+  FirstCapPipe,
+  HeaderDirective,
   HelpComponent,
   LanguageSwitchComponent,
   Notification,
@@ -24,6 +26,10 @@ import { SBTemplateComponent } from './components/sb-template/sb-template.compon
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
 import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
+import {
+  ConfigService,
+  Environment,
+} from '../../../../../infrabel-components-angular/src/lib/config.service';
 type NavType = 'default' | 'custom' | 'link';
 @Component({
   selector: 'demo-header-navigation',
@@ -35,7 +41,9 @@ type NavType = 'default' | 'custom' | 'link';
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
+    FirstCapPipe,
     FormsModule,
+    HeaderDirective,
     HelpComponent,
     HelpTemplateComponent,
     LanguageSwitchComponent,
@@ -53,6 +61,9 @@ type NavType = 'default' | 'custom' | 'link';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
+  envName: Environment = this.config.envName;
+  environment = Environment as Record<string, string>;
+  environmentKeys = Object.keys(Environment);
   isHelpDialogVisible = false;
   isSearchDialogVisible = false;
   showNotifButtons = false;
@@ -91,6 +102,7 @@ export class HeaderNavigationComponent {
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
+
   private randomNotifications = [
     {
       id: Math.random().toString(36).substring(2),
@@ -120,7 +132,10 @@ export class HeaderNavigationComponent {
     },
   ];
 
-  constructor(private translate: TranslateService) {}
+  constructor(
+    private config: ConfigService,
+    private translate: TranslateService,
+  ) {}
 
   addNotification(isRead?: boolean) {
     this.notifications = [

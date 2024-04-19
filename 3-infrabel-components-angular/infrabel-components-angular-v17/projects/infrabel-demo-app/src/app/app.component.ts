@@ -6,6 +6,10 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
+import {
+  ConfigService,
+  Environment,
+} from '../../../infrabel-components-angular/src/lib/config.service';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +17,7 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
   imports: [
     RouterOutlet,
     FormsModule,
+    lib.HeaderDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
@@ -27,5 +32,9 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
+  envName: Environment;
+  constructor(private config: ConfigService) {
+    this.envName = this.config.envName;
+  }
 }
 
