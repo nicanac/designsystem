@@ -20,30 +20,30 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
-  @Input() routerLink: string;
   @Input() url: string;
   @Input() icon: string;
 
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
-  @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
+  @Output() onClickToggleBtn: EventEmitter<MouseEvent> = new EventEmitter();
 
   @ViewChild('overlay') overlay: OverlayPanel;
   @ViewChild('btn') btn: Button;
   override show(event: any, target?: any) {
     this.target = target || event.currentTarget || event.target;
     this.overlay?.show(event, target);
+    this.onShow.emit();
   }
   override hide() {
     this.overlay?.hide();
+    this.onHide.emit();
   }
 
   override toggle(e: any, target?: any) {
     this.target = target || e.currentTarget || e.target;
-    if (this.customTemplate) {
-      this.onClickBtn.emit(e);
-      return;
-    }
+    this.onClickToggleBtn.emit(e);
     this.overlay.toggle(e);
+    if (this.overlay.overlayVisible) this.onShow.emit();
+    else this.onHide.emit();
   }
 }
