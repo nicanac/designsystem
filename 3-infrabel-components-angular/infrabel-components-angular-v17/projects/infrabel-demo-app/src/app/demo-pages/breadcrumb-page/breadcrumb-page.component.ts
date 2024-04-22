@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Breadcrumb } from '../../../../../infrabel-components-angular/src/lib/breadcrumb/breadcrumb';
-import { BreadcrumbComponent } from '../../../../../infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component';
+import { Breadcrumb, BreadcrumbComponent } from  '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({

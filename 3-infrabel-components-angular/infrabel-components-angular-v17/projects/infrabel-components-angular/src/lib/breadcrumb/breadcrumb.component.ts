@@ -1,12 +1,12 @@
 import { NgIf } from '@angular/common';
 import {
   AfterViewInit,
+  ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
   ElementRef,
   HostListener,
   Input,
-  OnInit,
   ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
@@ -22,11 +22,9 @@ import { Breadcrumb } from './breadcrumb';
   imports: [NgIf, TieredMenuModule, PositionDirective, ButtonModule],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class BreadcrumbComponent implements OnInit, AfterViewInit {
-  @Input({ required: true })
-  breadcrumbs!: Breadcrumb[];
-
+export class BreadcrumbComponent implements AfterViewInit {
   @ViewChild('breadcrumb')
   breadcrumb: ElementRef;
 
@@ -45,31 +43,34 @@ export class BreadcrumbComponent implements OnInit, AfterViewInit {
     private cd: ChangeDetectorRef,
   ) {}
 
-  @HostListener('window:resize', ['$event.target.innerWidth'])
-  onResize(_width: number) {
-    this.resize();
-  }
-
-  ngOnInit(): void {
-    if (this.breadcrumbs.length === 0) {
-      this.breadcrumbs = [
+  @Input({ required: true })
+  set breadcrumbs(newBreadcrumbs: Breadcrumb[]) {
+    if (!newBreadcrumbs?.length) {
+      newBreadcrumbs = [
         {
           label: 'Home',
           routerLink: '/',
         },
       ];
     }
-    this.breadcrumbs.forEach((breadcrumb) =>
+
+    newBreadcrumbs.forEach((breadcrumb) =>
       this.breadcrumbMenuItems.push({
         label: breadcrumb.label,
         url: breadcrumb.routerLink,
         command: () => this.router.navigate([breadcrumb.routerLink]),
       } as MenuItem),
     );
+
     this.breadcrumbMenuItemsMidSection = this.breadcrumbMenuItems.slice(
       1,
       this.breadcrumbMenuItems.length - 1,
     );
+  }
+
+  @HostListener('window:resize', ['$event.target.innerWidth'])
+  onResize(_width: number) {
+    this.resize();
   }
 
   ngAfterViewInit(): void {
