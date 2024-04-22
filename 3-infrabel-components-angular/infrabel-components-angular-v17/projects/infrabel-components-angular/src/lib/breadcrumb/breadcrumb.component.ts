@@ -34,6 +34,7 @@ export class BreadcrumbComponent implements OnInit, AfterViewInit {
   breadcrumbDesktop: ElementRef;
 
   breadcrumbMenuItems: MenuItem[] = [];
+  breadcrumbMenuItemsMidSection: MenuItem[] = [];
   breadcrumbDesktopWidth = 0;
   fits = true;
 
@@ -64,6 +65,10 @@ export class BreadcrumbComponent implements OnInit, AfterViewInit {
         url: breadcrumb.routerLink,
         command: () => this.router.navigate([breadcrumb.routerLink]),
       } as MenuItem),
+    );
+    this.breadcrumbMenuItemsMidSection = this.breadcrumbMenuItems.slice(
+      1,
+      this.breadcrumbMenuItems.length - 1,
     );
   }
 
