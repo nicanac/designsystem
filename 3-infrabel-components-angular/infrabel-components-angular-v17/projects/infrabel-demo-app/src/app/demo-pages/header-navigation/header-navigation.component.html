@@ -37,8 +37,14 @@
     @case ('custom') {
       <inf-shopping-basket
         #sb
+        checkoutUrl="/header-navigation"
         [(items)]="shoppingBasketItems"
-        checkoutRouterLink="/header-navigation"
+        (itemsChange)="changeSBItems($event)"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
       >
         <sb-template
           #customTemplate
@@ -54,7 +60,9 @@
         (itemsChange)="changeSBItems($event)"
         (onAddItem)="addItemToBasket($event)"
         (onDeleteItem)="deleteItemFromBasket($event)"
-        (oRemoveItem)="removeItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
       />
     }
   }

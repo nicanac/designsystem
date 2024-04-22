@@ -103,7 +103,6 @@ export class ShoppingBasketComponent extends OverlayPanelWrapperBaseComponent {
             numberOfItems: val,
           },
     );
-
     this.onRemoveItem.emit(id);
     this.itemsChange.emit(items);
   }

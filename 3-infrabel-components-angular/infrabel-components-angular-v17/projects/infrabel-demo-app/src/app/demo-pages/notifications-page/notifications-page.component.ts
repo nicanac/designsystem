@@ -57,10 +57,6 @@ export class NotificationsPageComponent {
     },
   ];
 
-  reset() {
-    this.notifications = [];
-    this.showNotifButtons = false;
-  }
   clearNotifications() {
     this.notifications = [];
   }
