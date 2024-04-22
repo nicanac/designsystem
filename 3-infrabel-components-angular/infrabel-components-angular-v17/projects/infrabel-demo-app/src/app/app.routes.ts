@@ -365,13 +365,13 @@ export const overlaysRoutes: Routes = [
   {
     path: 'notifications',
     component: NotificationsPageComponent,
-    title: 'Notifications',
+    title: 'Notifications Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'basket',
     component: BasketPageComponent,
-    title: 'Basket',
+    title: 'Basket Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
