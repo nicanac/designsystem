@@ -14,7 +14,11 @@
       white-space: nowrap;
     "
   >
-    @for (item of breadcrumbMenuItems; track item; let index = $index, length = $count) {
+    @for (
+      item of breadcrumbMenuItems;
+      track item;
+      let index = $index, length = $count
+    ) {
       <a
         [href]="item.url"
         style="flex-shrink: 0"
@@ -40,35 +44,35 @@
       white-space: nowrap;
     "
   >
-    @for (item of breadcrumbMenuItems; track item; let index = $index, length = $count) {
-      @if (index === 0) {
-        <a [href]="item.url">{{ item.label }}</a>
-        <span>/</span>
-      } @else if (index === 1) {
-        <button
-          #breadcrumbMobileButton
-          pButton
-          type="button"
-          (click)="menu.toggle($event)"
-        >
-          ...
-        </button>
-        <!-- Mobile Submenu -->
-        <!-- The slice(a, b) on an array with just one or two elements returns safely []. If the array is empty: see @empty-block. -->
-        <p-tieredMenu
-          #menu
-          [model]="breadcrumbMenuItems.slice(1, breadcrumbMenuItems.length - 1)"
-          [popup]="true"
-          appendTo="body"
-          [infPosition]="menu"
-          [infPositionFrom]="breadcrumbMobileButton"
-        />
-        <span>/</span>
-      } @else if (index === length - 1) {
-        <a [href]="item.url">{{ item.label }}</a>
-      }
-    } @empty {
-      Home
+    <a [href]="breadcrumbMenuItems[0].url">{{
+      breadcrumbMenuItems[0].label
+    }}</a>
+
+    @if (breadcrumbMenuItems.length > 1) {
+      <span>/</span>
+
+      <p-button
+        #breadcrumbMobileButton
+        label="..."
+        [outlined]="true"
+        (click)="menu.toggle($event)"
+      ></p-button>
+
+      <!-- Mobile Submenu -->
+      <p-tieredMenu
+        #menu
+        [model]="breadcrumbMenuItems.slice(1, breadcrumbMenuItems.length - 1)"
+        [popup]="true"
+        appendTo="body"
+        [infPosition]="menu"
+        [infPositionFrom]="breadcrumbMobileButton"
+      />
+
+      <span>/</span>
+
+      <a [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url">{{
+        breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label
+      }}</a>
     }
   </div>
 </div>

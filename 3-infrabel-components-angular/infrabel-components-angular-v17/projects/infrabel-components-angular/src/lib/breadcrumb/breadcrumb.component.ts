@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
 import { TieredMenuModule } from 'primeng/tieredmenu';
 import { PositionDirective } from '../position/position.directive';
 import { Breadcrumb } from './breadcrumb';
@@ -18,7 +19,7 @@ import { Breadcrumb } from './breadcrumb';
 @Component({
   selector: 'inf-breadcrumb',
   standalone: true,
-  imports: [NgIf, TieredMenuModule, PositionDirective],
+  imports: [NgIf, TieredMenuModule, PositionDirective, ButtonModule],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
 })
@@ -49,6 +50,14 @@ export class BreadcrumbComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
+    if (this.breadcrumbs.length === 0) {
+      this.breadcrumbs = [
+        {
+          label: 'Home',
+          routerLink: '/',
+        },
+      ];
+    }
     this.breadcrumbs.forEach((breadcrumb) =>
       this.breadcrumbMenuItems.push({
         label: breadcrumb.label,
@@ -81,3 +90,4 @@ export class BreadcrumbComponent implements OnInit, AfterViewInit {
       this.breadcrumbDesktopWidth + this.SWITCH_THRESHOLD;
   }
 }
+
