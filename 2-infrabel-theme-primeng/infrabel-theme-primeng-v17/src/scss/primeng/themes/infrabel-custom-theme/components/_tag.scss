@@ -93,16 +93,7 @@ p-tag {
 }
 
 .p-tag-container {
-    @include touch-device {
-        width: 100%;
-    }
-    border: solid lime 1px;
-}
-
-.p-tag-list {
-    display: flex;
-    gap: var(--spacing-m);
-    flex-wrap: wrap;
+    width: 100%;
 
     @include touch-device {
         flex-wrap: nowrap;
@@ -112,5 +103,15 @@ p-tag {
         scroll-behavior: smooth;
         scroll-snap-align: start;
         @include hide-scrollbar;
+    }
+}
+
+.p-tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+
+  @include touch-device {
+      flex-wrap: nowrap;
     }
 }

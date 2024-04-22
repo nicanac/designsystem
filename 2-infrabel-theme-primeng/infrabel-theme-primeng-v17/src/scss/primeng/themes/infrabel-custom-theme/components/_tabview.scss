@@ -15,7 +15,7 @@ p-tabview {
 
 .p-tabview-nav {
     &:has(.p-disabled:last-child) {
-        border: solid red;
+        // border: solid red;
     }
 }
 

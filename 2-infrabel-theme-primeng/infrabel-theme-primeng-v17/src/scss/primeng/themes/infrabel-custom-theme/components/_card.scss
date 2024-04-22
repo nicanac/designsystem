@@ -26,7 +26,7 @@ p-card {
 
     img {
         display: block;
-        aspect-ratio: 456/256;
+        aspect-ratio: 16/9;
         object-fit: cover;
         margin-bottom: var(--card-padding);
     }
@@ -82,9 +82,18 @@ p-card {
         padding-top: var(--card-padding);
     }
 
+    .p-tag-container {
+    }
+
     .p-tag-list {
         margin: 0 var(--card-padding);
         margin-bottom: var(--spacing-s);
+
+        @include touch-device {
+            p-tag:last-child .p-tag {
+                margin-right: var(--card-padding);
+            }
+        }
     }
 
     // Tile card
