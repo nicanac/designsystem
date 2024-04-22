@@ -67,6 +67,8 @@ export * from './lib/calendar/dates-validator.service';
 export * from './lib/calendar/dates-between.directive';
 export * from './lib/calendar/dates-range.directive';
 export * from './lib/error-page/default-error/default-error-page.component';
+export * from './lib/table-filter/table-filter.component';
+export * from './lib/table-filter/filter.directive';
 export * from './lib/error-page/error-401-page/error-401-page.component';
 export * from './lib/error-page/error-404-page/error-404-page.component';
 export * from './lib/error-page/error-500-page/error-500-page.component';

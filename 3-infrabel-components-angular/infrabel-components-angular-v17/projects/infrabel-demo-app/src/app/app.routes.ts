@@ -60,7 +60,9 @@ import {
   ErrorPageComponent,
   FallbackImageComponent,
   WelcomePageComponent,
+  TableFilterPageComponent
 } from './demo-pages';
+
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -316,6 +318,12 @@ export const listTablesRoutes: Routes = [
     component: TableComponent,
     title: 'Table',
     data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'filters',
+    component: TableFilterPageComponent,
+    title: 'Table Filters',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'bulk-actions',
