@@ -16,5 +16,20 @@
             &:active {
                 @include color-btn-transparent('active');
             }
+
+            &:focus-visible {
+                outline-offset: 0.2rem;
+            }
+        }
+
+        &.p-button {
+            overflow: visible;
+            width: 4rem;
+            height: 4rem;
+        
+            &.--large {
+                width: 5.6rem;
+                height: 5.6rem;
+            }
         }
     }

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {
   AccordionComponent,
   AccordionFAQComponent,
+  ActionButtonPageComponent,
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
@@ -116,15 +117,15 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'action-button',
-    component: EmptyPageComponent,
+    component: ActionButtonPageComponent,
     title: 'Action Button',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'action-menu',
     component: DemoActionMenuComponent,
     title: 'Action menu',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 export const formRoutes: Routes = [
