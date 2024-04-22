@@ -2,37 +2,52 @@
   <h2 class="section-title">Content Blocks</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --large">
-      <p-accordion [activeIndex]="0" styleClass="p-accordion--faq"  >
-        <p-accordionTab header="How can I report a dangerous situation?">
-          <p>
-            If you wish to apply for an internship with us, we invite you to consult our website containing all the
-            internship offers. For any question concerning an internship for which you wish to apply or concerning the
-            follow-up of your file, do not hesitate to contact the recruiter whose contact details are indicated at the
-            bottom of the internship offer. You can also send your unsolicited application to
-            stagesinfrabel&#64;hr-rail.be.
-          </p>
-        </p-accordionTab>
-        <p-accordionTab header="Can I do my internship with you?">
-          <p>
-            If you wish to apply for an internship with us, we invite you to consult our website containing all the
-            internship offers. For any question concerning an internship for which you wish to apply or concerning the
-            follow-up of your file, do not hesitate to contact the recruiter whose contact details are indicated at the
-            bottom of the internship offer. You can also send your unsolicited application to
-            stagesinfrabel&#64;hr-rail.be.
-          </p>
-        </p-accordionTab>
-        <p-accordionTab header="Why are you carrying out several projects in parallel?">
-          <p>
-            If you wish to apply for an internship with us, we invite you to consult our website containing all the
-            internship offers. For any question concerning an internship for which you wish to apply or concerning the
-            follow-up of your file, do not hesitate to contact the recruiter whose contact details are indicated at the
-            bottom of the internship offer. You can also send your unsolicited application to
-            stagesinfrabel&#64;hr-rail.be.
-          </p>
-        </p-accordionTab>
-      </p-accordion>
-      <div class="button-group button-group--center">
-        <p-button label="See more FAQ" icon="fa fa-icons" iconPos="right"></p-button>
-      </div>
+    <p-accordion [multiple]="true"
+      [activeIndex]="[0]"
+      styleClass="p-accordion--faq"
+    >
+      <p-accordionTab header="How can I report a dangerous situation?">
+        <p>
+          If you wish to apply for an internship with us, we invite you to
+          consult our website containing all the internship offers. For any
+          question concerning an internship for which you wish to apply or
+          concerning the follow-up of your file, do not hesitate to contact the
+          recruiter whose contact details are indicated at the bottom of the
+          internship offer. You can also send your unsolicited application to
+          stagesinfrabel&#64;hr-rail.be.
+        </p>
+      </p-accordionTab>
+      <p-accordionTab header="Can I do my internship with you?">
+        <p>
+          If you wish to apply for an internship with us, we invite you to
+          consult our website containing all the internship offers. For any
+          question concerning an internship for which you wish to apply or
+          concerning the follow-up of your file, do not hesitate to contact the
+          recruiter whose contact details are indicated at the bottom of the
+          internship offer. You can also send your unsolicited application to
+          stagesinfrabel&#64;hr-rail.be.
+        </p>
+      </p-accordionTab>
+      <p-accordionTab
+        header="Why are you carrying out several projects in parallel?"
+      >
+        <p>
+          If you wish to apply for an internship with us, we invite you to
+          consult our website containing all the internship offers. For any
+          question concerning an internship for which you wish to apply or
+          concerning the follow-up of your file, do not hesitate to contact the
+          recruiter whose contact details are indicated at the bottom of the
+          internship offer. You can also send your unsolicited application to
+          stagesinfrabel&#64;hr-rail.be.
+        </p>
+      </p-accordionTab>
+    </p-accordion>
+    <div class="button-group button-group--center">
+      <p-button
+        [label]="'infrabel.seeMoreFaq' | translate"
+        icon="fa fa-icons"
+        iconPos="right"
+      ></p-button>
+    </div>
   </div>
 </section>
