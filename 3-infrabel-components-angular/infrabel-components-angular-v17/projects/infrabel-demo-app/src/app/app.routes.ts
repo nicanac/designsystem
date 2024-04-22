@@ -52,7 +52,6 @@ import {
   CarouselComponent,
   ContentLayoutComponent
 } from './demo-pages';
-import { BreadCrumbsComponent } from './demo-pages/bread-crumbs/bread-crumbs.component';
 import { BreadcrumbPageComponent } from './demo-pages/breadcrumb-page/breadcrumb-page.component';
 
 export enum StatusClass {

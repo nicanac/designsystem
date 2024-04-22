@@ -39,6 +39,3 @@ export * from './lib/toaster/toast.severity';
 export * from './lib/upload/upload.interface';
 export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
-export * from './lib/bread-crumbs/bread-crumbs.directive';
-export * from './lib/bread-crumbs-c/bread-crumbs-c.component';
-export * from './lib/bread-crumb-c2/bread-crumb-c2.component';
