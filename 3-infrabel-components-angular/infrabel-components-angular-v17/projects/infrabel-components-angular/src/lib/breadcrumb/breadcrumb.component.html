@@ -1,57 +1,74 @@
-<div #breadcrumb 
+<div
+  #breadcrumb
+  style="display: flex; height: 32px; border: solid red; position: relative"
+>
+  <!-- Desktop variant -->
+  <div
+    #breadcrumbDesktop
+    [class.hidden]="!fits"
     style="
-    display: flex; 
-    height: 32px; 
-    border: solid red; 
-    position: relative
-    ">
-    <!-- Long -->
-    <div #breadcrumbWrapperLong 
-        [class.hidden] = "!fits"
-        style="
-        display: flex; 
-        flex-shrink: 0; 
-        border: solid black; 
-        position: absolute;
-        white-space: nowrap;
-        "
-        >
-        @for(item of model; track item; let index = $index, length = $count) {
-            <a href="/" style="flex-shrink: 0;">{{ item }}</a>
-            @if(index < length - 1) {
-                <span>&nbsp;/&nbsp;</span>
-            }
-        } @empty {
-            Home
-        }
-    </div>
+      display: flex;
+      flex-shrink: 0;
+      border: solid black;
+      position: absolute;
+      white-space: nowrap;
+    "
+  >
+    @for (item of breadcrumbMenuItems; track item; let index = $index, length = $count) {
+      <a
+        [href]="item.url"
+        style="flex-shrink: 0"
+        >{{ item.label }}</a
+      >
+      @if (index < length - 1) {
+        <span>/</span>
+      }
+    } @empty {
+      <span>Home</span>
+    }
+  </div>
 
-    <!-- Short -->
-    <div #breadcrumbWrapperShort
-         [class.hidden] = "fits"
-        style="
-        display: flex; 
-        flex-shrink: 0; 
-        border: solid black; 
-        position: absolute;
-        white-space: nowrap;
-        "
-    >
-        @for(item of model; track item; let index = $index, length = $count) {
-            @if(index === 0) {
-                <a href="/">{{ item }}</a>
-                <span>&nbsp;/&nbsp;</span>
-            } 
-            @else if(index === 1) {
-                <button>...</button>
-                <span>&nbsp;/&nbsp;</span>
-            }
-            @else if(index === length - 1){
-                <a href="/">{{ item }}</a>
-            }
-        } @empty {
-            Home
-        }
-    </div>
+  <!-- Mobile variant -->
+  <div
+    #breadcrumbMobile
+    [class.hidden]="fits"
+    style="
+      display: flex;
+      flex-shrink: 0;
+      border: solid black;
+      position: absolute;
+      white-space: nowrap;
+    "
+  >
+    @for (item of breadcrumbMenuItems; track item; let index = $index, length = $count) {
+      @if (index === 0) {
+        <a [href]="item.url">{{ item.label }}</a>
+        <span>/</span>
+      } @else if (index === 1) {
+        <button
+          #breadcrumbMobileButton
+          pButton
+          type="button"
+          (click)="menu.toggle($event)"
+        >
+          ...
+        </button>
+        <!-- Mobile Submenu -->
+        <!-- The slice(a, b) on an array with just one or two elements returns safely []. If the array is empty: see @empty-block. -->
+        <p-tieredMenu
+          #menu
+          [model]="breadcrumbMenuItems.slice(1, breadcrumbMenuItems.length - 1)"
+          [popup]="true"
+          appendTo="body"
+          [infPosition]="menu"
+          [infPositionFrom]="breadcrumbMobileButton"
+        />
+        <span>/</span>
+      } @else if (index === length - 1) {
+        <a [href]="item.url">{{ item.label }}</a>
+      }
+    } @empty {
+      Home
+    }
+  </div>
 </div>
-{{ info }}

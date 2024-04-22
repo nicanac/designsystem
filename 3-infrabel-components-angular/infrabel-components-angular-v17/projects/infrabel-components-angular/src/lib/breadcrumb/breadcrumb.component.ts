@@ -1,43 +1,83 @@
 import { NgIf } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, HostListener, Input, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  Input,
+  OnInit,
+  ViewChild,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import { MenuItem } from 'primeng/api';
+import { TieredMenuModule } from 'primeng/tieredmenu';
+import { PositionDirective } from '../position/position.directive';
+import { Breadcrumb } from './breadcrumb';
 
 @Component({
   selector: 'inf-breadcrumb',
   standalone: true,
-  imports: [
-    NgIf
-  ],
+  imports: [NgIf, TieredMenuModule, PositionDirective],
   templateUrl: './breadcrumb.component.html',
-  styleUrl: './breadcrumb.component.scss'
+  styleUrl: './breadcrumb.component.scss',
 })
-export class BreadcrumbComponent implements AfterViewInit {
+export class BreadcrumbComponent implements OnInit, AfterViewInit {
+  @Input({ required: true })
+  breadcrumbs!: Breadcrumb[];
 
-  @Input({ required: true})
-  model!: string[];
-
-  @ViewChild('breadcrumb') 
+  @ViewChild('breadcrumb')
   breadcrumb: ElementRef;
-  
-  @ViewChild('breadcrumbWrapperLong') 
-  breadcrumbWrapperLong: ElementRef;
 
-  breadcrumbWrapperLongWidth = 0;
+  @ViewChild('breadcrumbDesktop')
+  breadcrumbDesktop: ElementRef;
+
+  breadcrumbMenuItems: MenuItem[] = [];
+  breadcrumbDesktopWidth = 0;
   fits = true;
 
-  info = '';
+  private readonly SWITCH_THRESHOLD = 50;
+
+  constructor(
+    private router: Router,
+    private cd: ChangeDetectorRef,
+  ) {}
 
   @HostListener('window:resize', ['$event.target.innerWidth'])
-  onResize(width: number) {
+  onResize(_width: number) {
     this.resize();
- }
+  }
+
+  ngOnInit(): void {
+    this.breadcrumbs.forEach((breadcrumb) =>
+      this.breadcrumbMenuItems.push({
+        label: breadcrumb.label,
+        url: breadcrumb.routerLink,
+        command: () => this.router.navigate([breadcrumb.routerLink]),
+      } as MenuItem),
+    );
+  }
 
   ngAfterViewInit(): void {
-    this.breadcrumbWrapperLongWidth = this.breadcrumbWrapperLong.nativeElement.offsetWidth;
+    this.breadcrumbDesktopWidth =
+      this.breadcrumbDesktop.nativeElement.offsetWidth;
+
+    // Check if we need to start with the mobile variant.
+    this.resizeAfterViewInit();
+  }
+
+  /**
+   * This method prevents an ExpressionChangedAfterItHasBeenCheckedError by calling resize() in ngAfterViewInit lifecycle hook.
+   * @see [NG0100 - angular.io](https://angular.io/errors/NG0100)
+   */
+  private resizeAfterViewInit() {
+    this.resize();
+    this.cd.detectChanges();
   }
 
   private resize() {
-    this.fits = this.breadcrumb.nativeElement.offsetWidth >= this.breadcrumbWrapperLongWidth;
-    console.log('Resize: Container=' + this.breadcrumb.nativeElement.offsetWidth + ' Long=' + this.breadcrumbWrapperLongWidth + ' Fits=' + this.fits);
+    this.fits =
+      this.breadcrumb.nativeElement.offsetWidth >=
+      this.breadcrumbDesktopWidth + this.SWITCH_THRESHOLD;
   }
-
 }
