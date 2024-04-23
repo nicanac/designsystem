@@ -391,7 +391,7 @@ export const overlaysRoutes: Routes = [
     path: 'toaster',
     component: ToasterPageComponent,
     title: 'Toaster',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
