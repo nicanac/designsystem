@@ -1,10 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { MessageService } from 'primeng/api';
-import { ToastComponent } from './toast.component';
-import { Toast } from 'primeng/toast';
 import { By } from '@angular/platform-browser';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterModule, Routes } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+import { MessageService } from 'primeng/api';
+import { Toast } from 'primeng/toast';
+import { LinkComponent } from '../link/link.component';
+import { ToastComponent } from './toast.component';
 import { ToastSeverity } from './toast.severity';
 
 describe('ToasterComponent', () => {
@@ -13,8 +16,23 @@ describe('ToasterComponent', () => {
   let messageService: MessageService;
 
   beforeEach(async () => {
+    const routes: Routes = [
+      {
+        path: 'dummy',
+        title: 'Dummy',
+        redirectTo: 'fake-url'
+      }];
+
     await TestBed.configureTestingModule({
-      imports: [ToastComponent, NoopAnimationsModule],
+      imports: [
+        LinkComponent, 
+        TranslateModule.forRoot(),
+        RouterModule.forRoot(routes)
+      ]
+    })
+    .compileComponents();
+    await TestBed.configureTestingModule({
+      imports: [ToastComponent, NoopAnimationsModule, LinkComponent, TranslateModule.forRoot(), RouterModule.forRoot(routes)],
       providers: [MessageService],
     }).compileComponents();
     messageService = TestBed.inject(MessageService);
@@ -39,7 +57,8 @@ describe('ToasterComponent', () => {
     const link = 'dummyLink';
     component.showToast(ToastSeverity.ERROR, title, icon, text, link);
     fixture.detectChanges();
-    const toastItemElement: HTMLElement = fqs('p-toastitem>div');
+    const toastItemElement: HTMLElement = fqs('.p-toast-message');
+  
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
       'p-toast-message-' + ToastSeverity.ERROR,
@@ -52,7 +71,7 @@ describe('ToasterComponent', () => {
     const link = 'dummyLink';
     component.showToast(ToastSeverity.WARNING, title, icon, text, link);
     fixture.detectChanges();
-    const toastItemElement: HTMLElement = fqs('p-toastitem>div');
+    const toastItemElement: HTMLElement = fqs('.p-toast-message');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
       'p-toast-message-' + ToastSeverity.WARNING,
@@ -65,7 +84,7 @@ describe('ToasterComponent', () => {
     const link = 'dummyLink';
     component.showToast(ToastSeverity.INFO, title, icon, text, link);
     fixture.detectChanges();
-    const toastItemElement: HTMLElement = fqs('p-toastitem>div');
+    const toastItemElement: HTMLElement = fqs('.p-toast-message');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
       'p-toast-message-' + ToastSeverity.INFO,
@@ -78,7 +97,7 @@ describe('ToasterComponent', () => {
     const link = 'dummyLink';
     component.showToast(ToastSeverity.SUCCESS, title, icon, text, link);
     fixture.detectChanges();
-    const toastItemElement: HTMLElement = fqs('p-toastitem>div');
+    const toastItemElement: HTMLElement = fqs('.p-toast-message');
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
       'p-toast-message-' + ToastSeverity.SUCCESS,
@@ -94,7 +113,7 @@ describe('ToasterComponent', () => {
     fixture.detectChanges();
 
     const toastItemElements: HTMLElement[] =
-      fixture.nativeElement.querySelectorAll('p-toastitem');
+      fixture.nativeElement.querySelectorAll('.p-toast-message');
     expect(toastItemElements.length).toEqual(2);
   });
   it('should remove the toast when close button clicked', () => {
@@ -111,9 +130,10 @@ describe('ToasterComponent', () => {
     const closeButtonElement = fixture.nativeElement.querySelector(
       'p-toastitem div div[id="' + messages[0].id + '"] p-button',
     );
+    const messageToBeClosed = { ...messages[0]};
     closeButtonElement.click();
     expect(spy).toHaveBeenCalled();
-    expect(spy).toHaveBeenCalledWith(messages[0]);
+    expect(spy).toHaveBeenCalledWith(messageToBeClosed);
   });
 });
 

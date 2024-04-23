@@ -14,7 +14,7 @@
         >
           <div class="p-toastmessage-header">
             @if(message.icon) {
-              <span class="{{ message.icon }}"></span> 
+            <span class="{{ message.icon }}"></span>
             }
             <span>{{ message.summary }}</span>
           </div>
@@ -22,8 +22,8 @@
           <div class="p-toastmessage-close">
             <svg
             class="progress-ring"
-            width="42"
-            height="42"
+            width="34"
+            height="34"
             [style.--circumference]="progressCircleCircumference"
             [style.--percentage]="
               (progressCircleCircumference *
@@ -31,14 +31,14 @@
               messageLife">
               <circle
                 class="circle-bkg"
-                stroke-width="3"
+                stroke-width="2"
                 [attr.r]="progressCircleRadius"
                 cx="50%"
                 cy="50%"
               />
               <circle
                 class="circle"
-                stroke-width="3"
+                stroke-width="2"
                 [attr.r]="progressCircleRadius"
                 cx="50%"
                 cy="50%"
@@ -50,15 +50,20 @@
               [text]="true"
             ></p-button>
           </div>
- 
+
         </div>
       </div>
       <div>
         <div>
           <p>{{ message.detail }}</p>
-          @if (!!message.data) {
-          
-            <a class="p-button p-button-link" href="message.data">{{ message.data }}</a>
+          @if ( message.data.link && !message.data.action) {
+          <inf-link [url]="message.data.link" [linkLabel]="message.data.link" styleClass="p-button-link" />
+          }
+          @else if ( message.data.action !== undefined && message.data.action !== null ) {
+          <p-button  (click)="message.data.action()"
+            [link]="true"
+            [label]="message.data.link"
+            ></p-button>
           }
         </div>
       </div>

@@ -5,6 +5,7 @@
       'p-button': !customTemplate,
       'p-button-icon-only': !linkLabel && !customTemplate
     }"
+    [class]="styleClass"
     [attr.aria-label]="ariaLabel | translate"
     (click)="onClick.emit($event)"
   >
@@ -19,6 +20,7 @@
       'p-button': !customTemplate,
       'p-button-icon-only': !linkLabel && !customTemplate
     }"
+    [class]="styleClass"
     (click)="onClick.emit()"
   >
     <ng-container *ngTemplateOutlet="linkContent"></ng-container>
