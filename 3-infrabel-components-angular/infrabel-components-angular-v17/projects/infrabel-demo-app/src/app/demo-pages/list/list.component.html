@@ -155,7 +155,7 @@
     <div class="section-box --transparent">
         <ul class="listbox">
                 <li class="listbox-item">
-                    <p-checkbox value="{{items[0].value}}" disabled></p-checkbox> 
+                    <p-checkbox value="{{items[0].value}}" [disabled]="true" />
                     <span class="listbox-item-content">
                         {{items[0].label}} {{items[0].value}} 
                     </span>
@@ -169,7 +169,7 @@
     <div class="section-box --transparent">
         <ul class="listbox">
                 <li class="listbox-item">
-                    <p-checkbox class="checkbox-hidden" value="{{items[0].value}}" disabled></p-checkbox> 
+                    <p-checkbox class="checkbox-hidden" value="{{items[0].value}}" [disabled]="true" />
                     <p-avatar icon="fa fa-user" size="xlarge" shape="circle"></p-avatar>
  
                     <span class="listbox-item-content">
