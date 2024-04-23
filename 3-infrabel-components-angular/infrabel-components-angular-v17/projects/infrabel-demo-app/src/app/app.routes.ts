@@ -5,6 +5,7 @@ import {
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
+  BasketPageComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -30,6 +31,7 @@ import {
   ListComponent,
   LoaderSpinnerComponent,
   LogoPageComponent,
+  NotificationsPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
   ProgressBarDemoComponent,
@@ -50,7 +52,7 @@ import {
   ToasterPageComponent,
   TooltipComponent,
   CarouselComponent,
-  ContentLayoutComponent
+  ContentLayoutComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -227,7 +229,7 @@ export const formRoutes: Routes = [
     component: FileUploadComponent,
     title: 'Upload',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  }
+  },
 ];
 
 export const navigationRoutes: Routes = [
@@ -361,16 +363,16 @@ export const overlaysRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'notification-dropdown',
-    component: EmptyPageComponent,
-    title: 'Notification dropdown',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    path: 'notifications',
+    component: NotificationsPageComponent,
+    title: 'Notifications',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'basket-dropdown',
-    component: EmptyPageComponent,
-    title: 'Basket Dropdown',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    path: 'basket',
+    component: BasketPageComponent,
+    title: 'Basket',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'popup-dialog',

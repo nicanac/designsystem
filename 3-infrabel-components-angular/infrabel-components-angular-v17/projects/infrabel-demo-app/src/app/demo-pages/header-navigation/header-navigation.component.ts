@@ -135,13 +135,12 @@ export class HeaderNavigationComponent {
     private translate: TranslateService,
   ) {}
 
-  addNotification(isRead?: boolean) {
+  addNotification() {
     this.notifications = [
       ...this.notifications,
       {
         ...this.randomNotifications[Math.floor(Math.random() * 3)],
         id: Math.random().toString(36).substring(2),
-        isRead,
       },
     ];
   }
@@ -219,15 +218,15 @@ export class HeaderNavigationComponent {
       `Notification clicked: ${notification.id} - ${notification.title}`,
     );
   }
-  randomDate(start: Date, end: Date) {
-    return new Date(
-      start.getTime() + Math.random() * (end.getTime() - start.getTime()),
-    );
-  }
   changeSBItems(sbItems: ShoppingBasketItem[]) {
     console.log('Shopping basket items changed');
   }
-
+  showBasket() {
+    console.log('Show Basket');
+  }
+  hideBasket() {
+    console.log('Hide Basket');
+  }
   addItemToBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item added`);
   }
@@ -238,8 +237,22 @@ export class HeaderNavigationComponent {
     console.log(`Shopping basket item ${e}: : 1 item deleted`);
   }
 
-  clearNotifications(e: any) {
+  clearNotifications() {
     this.notifications = [];
+  }
+
+  showNotifications() {
+    console.log('show Notifications');
+  }
+
+  hideNotifications() {
+    console.log('Hide Notifications');
+  }
+
+  private randomDate(start: Date, end: Date) {
+    return new Date(
+      start.getTime() + Math.random() * (end.getTime() - start.getTime()),
+    );
   }
 }
 

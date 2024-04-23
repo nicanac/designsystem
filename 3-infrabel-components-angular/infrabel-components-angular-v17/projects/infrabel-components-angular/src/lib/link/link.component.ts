@@ -2,8 +2,10 @@ import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   ContentChild,
+  EventEmitter,
   Inject,
   Input,
+  Output,
   TemplateRef,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -23,6 +25,8 @@ export class LinkComponent {
   @Input() linkLabel: string;
   @Input() icon: string;
 
+  @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
+
   routerLink: string;
 
   private window: Window;
@@ -35,8 +39,10 @@ export class LinkComponent {
     return this._url;
   }
   @Input() set url(val: string) {
-    if (!val)
+    if (!val) {
       console.error('Please add an url parameter to the link component');
+      return;
+    }
     if (!val.includes('http')) {
       this.routerLink = val;
       return;

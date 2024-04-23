@@ -48,7 +48,7 @@ export class SearchBarComponent {
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
-  @Output() onClickBtn: EventEmitter<MouseEvent> = new EventEmitter();
+  @Output() onClickToggleBtn: EventEmitter<MouseEvent> = new EventEmitter();
 
   @ViewChild('ac') ac: AutoComplete;
   @ViewChild('btn') btn: Button;
@@ -68,7 +68,7 @@ export class SearchBarComponent {
 
   toggle(e: any) {
     if (this.customTemplate) {
-      this.onClickBtn.emit(e);
+      this.onClickToggleBtn.emit(e);
       return;
     }
     if (!this.dataToFilter)
