@@ -1,5 +1,6 @@
 export * from './accordion/accordion.component';
 export * from './accordionfaq/accordionfaq.component';
+export * from './action-button-page/action-button-page.component';
 export * from './action-menu/action-menu.component';
 export * from './appname-logo-page/appname-logo-page.component';
 export * from './avatar/avatar.component';

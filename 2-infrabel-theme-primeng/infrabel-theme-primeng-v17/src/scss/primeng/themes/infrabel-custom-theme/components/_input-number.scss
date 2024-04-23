@@ -33,6 +33,7 @@ p-inputnumber {
         place-items: center;
         flex-grow: 0;
         flex-shrink: 0;
+        padding: 0;
         height: 100%;
         width: 4.6rem;
         border-radius: var(--radius-m);
@@ -76,5 +77,14 @@ p-inputnumber {
             border-left: none;
             border-right: none;
         }
+    }
+}
+
+
+.p-overlaypanel-nav .p-inputnumber {
+    height: 4rem;
+
+    button {
+        width: 4rem;
     }
 }
