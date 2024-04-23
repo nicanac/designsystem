@@ -97,12 +97,6 @@
 }
 
 .--action-button {
-    // .p-inputtext {
-    //     @include color-btn-transparent('hover');
-    //     border-color: transparent;
-        
-    // }
-    
     &:has(.p-overlay) .p-inputtext {
         @include color-btn-transparent('active');
     }
