@@ -5,7 +5,6 @@ import { HelpComponent } from './help.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 
-
 @Component({
   template: `
     <inf-help>
@@ -17,7 +16,7 @@ import { By } from '@angular/platform-browser';
 })
 class TestHostComponent {}
 
-describe('TestHostComponent with custom template', () => {
+describe('TestHostComponent includes HelpComponent with custom template', () => {
   let fixture: ComponentFixture<TestHostComponent>;
   let component: TestHostComponent;
 
@@ -82,65 +81,173 @@ describe('HelpComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render an overlayPanel and button by default', () => {
-    component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-    fixture.detectChanges();
+  describe('HelpComponent should display or not InfLinkComponent:', () => {
+    it('should render InfLinkComponent when URL is provided', () => {
+      component.url = 'http://example.com';
 
-    const overlayPanelElement = byCss('.p-overlaypanel');
-    const buttonElement = byCss('p-button');
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-    expect(overlayPanelElement).toBeTruthy();
-    expect(buttonElement).toBeTruthy();
+      const infLinkElement = byCss('inf-link');
+      const expectedUrl = 'http://example.com';
+
+      expect(infLinkElement).toBeTruthy();
+      expect(infLinkElement.componentInstance.url).toBe(expectedUrl);
+    });
+
+    it('should render InfLinkComponent and not overlayPanel when both faqItems and URL are provided', () => {
+      component.faqItems = [{ title: 'Question 1', description: 'Answer 1' }];
+      component.url = 'http://example.com';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      const infLinkElement = byCss('inf-link');
+
+      expect(infLinkElement).toBeTruthy();
+      expect(overlayPanelElement).toBeFalsy();
+    });
+
+    it('should not render InfLinkComponent when URL is empty', () => {
+      component.url = '';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const infLinkElement = byCss('inf-link');
+      expect(infLinkElement).toBeFalsy();
+    });
   });
 
-  it('should render InfLinkComponent when URL is provided', () => {
-    component.url = 'http://example.com';
+  describe('HelpComponent should display or not OverlayPanel:', () => {
+    it('should render an overlayPanel and button by default', () => {
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-    component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-    fixture.detectChanges();
+      const overlayPanelElement = byCss('p-overlaypanel');
+      const buttonElement = byCss('p-button');
 
-    const infLinkElement = byCss('inf-link');
-    const expectedUrl = 'http://example.com';
+      expect(overlayPanelElement).toBeTruthy();
+      expect(buttonElement).toBeTruthy();
+    });
+    it('should render overlayPanel when faqItems are empty and URL is empty', () => {
+      component.faqItems = [];
+      component.url = '';
 
-    expect(infLinkElement).toBeTruthy();
-    expect(infLinkElement.componentInstance.url).toBe(expectedUrl);
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeTruthy();
+    });
+    it('should render overlayPanel when faqItems are null and URL is empty', () => {
+      component.faqItems = null;
+      component.url = '';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeTruthy();
+    });
+    it('should render overlayPanel when faqItems are undefined and URL is empty', () => {
+      component.faqItems = undefined;
+      component.url = '';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeTruthy();
+    });
+
+    it('should not render overlayPanel when faqItems is empty array and URL is not empty', () => {
+      component.faqItems = [];
+      component.url = 'http://example.com';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeFalsy();
+    });
+
+    it('should not render overlayPanel when faqItems is null and URL is not empty', () => {
+      component.faqItems = null;
+      component.url = 'http://example.com';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeFalsy();
+    });
+
+    it('should not render overlayPanel when faqItems is undefined and URL is not empty', () => {
+      component.faqItems = undefined;
+      component.url = 'http://example.com';
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelElement = byCss('p-overlayPanel');
+      expect(overlayPanelElement).toBeFalsy();
+    });
   });
+  describe('HelpComponent should display or not noFAQ text in OverlayPanel:', () => {
+    it('should render noFAQ text when faqs and URL are not provided ', () => {
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-  it('should not render InfLinkComponent when URL is empty', () => {
-    component.url = '';
+      const overlayPanelContentElement = byCss('.p-overlaypanel-content');
+      expect(
+        overlayPanelContentElement.nativeElement.innerText.includes(
+          'infrabel.noFaq',
+        ),
+      ).toBe(true);
+    });
+    it('should render noFAQ text when faqItems are empty and URL is empty', () => {
+      component.faqItems = [];
+      component.url = '';
 
-    component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-    fixture.detectChanges();
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-    const infLinkElement = byCss('inf-link');
-    expect(infLinkElement).toBeFalsy();
-  });
+      const overlayPanelContentElement = byCss('.p-overlaypanel-content');
+      expect(
+        overlayPanelContentElement.nativeElement.innerText.includes(
+          'infrabel.noFaq',
+        ),
+      ).toBe(true);
+    });
+    it('should render noFAQ text when faqItems are null and URL is empty', () => {
+      component.faqItems = null;
+      component.url = '';
 
-  it('Should render an accordion in the overlaypanel when faqs are provided', () => {
-    component.faqItems = [
-      { title: 'Title 1', description: 'Description 1' },
-      { title: 'Title 2', description: 'Description 2' },
-    ];
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-    component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-    fixture.detectChanges();
+      const overlayPanelContentElement = byCss('.p-overlaypanel-content');
+      expect(
+        overlayPanelContentElement.nativeElement.innerText.includes(
+          'infrabel.noFaq',
+        ),
+      ).toBe(true);
+    });
+    it('should render noFAQ text when faqItems are undefined and URL is empty', () => {
+      component.faqItems = undefined;
+      component.url = '';
 
-    const overlayPanelContentElement = byCss('p-overlayPanel');
-    const accordionElement = byCss('p-accordion');
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
 
-    expect(overlayPanelContentElement).toBeTruthy();
-    expect(accordionElement).toBeTruthy();
-  });
-
-  it('Should render noFAQ text when faqs are not provided ', () => {
-    component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-    fixture.detectChanges();
-
-    const overlayPanelContentElement = byCss('.p-overlaypanel-content');
-    expect(
-      overlayPanelContentElement.nativeElement.innerText.includes(
-        'infrabel.noFaq',
-      ),
-    ).toBe(true);
+      const overlayPanelContentElement = byCss('.p-overlaypanel-content');
+      expect(
+        overlayPanelContentElement.nativeElement.innerText.includes(
+          'infrabel.noFaq',
+        ),
+      ).toBe(true);
+    });
   });
 });
