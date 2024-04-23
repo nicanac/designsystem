@@ -9,9 +9,11 @@ export * from './lib/calendar/calendar.directive';
 export * from './lib/carousel-nav-buttons-directive/carousel-nav-buttons.directive';
 export * from './lib/catalog/catalog.component';
 export * from './lib/circle-stepper/circle-stepper.component';
+export * from './lib/config.service';
 export * from './lib/counter/counter.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
+export * from './lib/env/header.directive';
 export * from './lib/help/help.component';
 export * from './lib/icon/icon.component';
 export * from './lib/inf-utils';
@@ -23,6 +25,7 @@ export * from './lib/loader/loader.component';
 export * from './lib/overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
+export * from './lib/pipes/first-cap.pipe';
 export * from './lib/pipes/highlight-ac.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position/position.directive';
@@ -31,6 +34,7 @@ export * from './lib/range-calendar/range-calendar.component';
 export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/search-bar/search-bar.component';
 export * from './lib/shopping-basket/shopping-basket.component';
+export * from './lib/storage-key.enum';
 export * from './lib/swipe/swipe.component';
 export * from './lib/tag-set/tag';
 export * from './lib/tag-set/tag-set-choice/tag-choice';
@@ -42,6 +46,6 @@ export * from './lib/toast/toast.component';
 export * from './lib/upload/upload.interface';
 export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
-export * from './lib/tabs-directives/tab-view-directive'
-export * from './lib/tabs-directives/tabs-nav-button-directive'
+export * from './lib/tabs-directives/tab-view-directive';
+export * from './lib/tabs-directives/tabs-nav-button-directive';
 
