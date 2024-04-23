@@ -43,6 +43,7 @@ export * from './status/status.component';
 export * from './stepper/stepper.component';
 export * from './table-paginator/table-paginator.component';
 export * from './table/table.component';
+export * from './table-drag/table-drag.component';
 export * from './tabs/tabs.component';
 export * from './tag/tag-page.component';
 export * from './text-area/text-area.component';

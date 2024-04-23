@@ -43,6 +43,7 @@ import {
   StatusComponent,
   StepperComponent,
   TableComponent,
+  TableDragComponent,
   TablePaginatorComponent,
   TabsComponent,
   TagPageComponent,
@@ -310,9 +311,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'drag-drop-table',
-    component: EmptyPageComponent,
+    component: TableDragComponent,
     title: 'Table Drag & Drop',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
