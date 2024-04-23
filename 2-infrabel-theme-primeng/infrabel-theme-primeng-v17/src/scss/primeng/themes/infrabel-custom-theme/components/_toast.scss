@@ -13,6 +13,15 @@
     color: var(--theme-text);
     border: none;
     border-left: solid var(--theme-primary) .4rem;
+
+
+    p {
+        margin-bottom: var(--spacing-s);
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
 }
 
 .p-toastmessage-close {
