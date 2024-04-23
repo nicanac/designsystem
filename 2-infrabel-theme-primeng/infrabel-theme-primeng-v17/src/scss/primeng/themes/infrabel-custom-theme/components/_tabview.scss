@@ -13,12 +13,6 @@ p-tabview {
     margin-top: -2px;
 }
 
-.p-tabview-nav {
-    &:has(.p-disabled:last-child) {
-        // border: solid red;
-    }
-}
-
 .p-tabview-nav-link {
     display: inline-flex;
     gap: var(--spacing-xs);

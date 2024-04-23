@@ -20,9 +20,6 @@ p-card {
     overflow: hidden;
     width: 100%;
     @include tile-base;
-    // border-radius: var(--radius-l);
-    // border: solid 1px var(--theme-borders);
-    // background-color: var(--theme-bg-page-lvl-100);
 
     img {
         display: block;
