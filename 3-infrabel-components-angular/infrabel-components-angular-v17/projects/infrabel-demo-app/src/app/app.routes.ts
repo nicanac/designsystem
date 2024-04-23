@@ -295,7 +295,7 @@ export const listTablesRoutes: Routes = [
     path: 'table',
     component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'filters',
