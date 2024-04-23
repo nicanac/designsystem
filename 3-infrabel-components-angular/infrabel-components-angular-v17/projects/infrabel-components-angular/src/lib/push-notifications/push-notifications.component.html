@@ -38,9 +38,9 @@
             @for (item of notifications; track item.id) {
               <li class="p-overlaypanel-navitem">
               @if (item.url) {
-                <inf-link [url]="item.url" styleClass="p-overlaypanel-link">
+                <inf-link [url]="item.url" styleClass="p-overlaypanel-navlink">
                   <div class="flex-align-center" #customTemplate>
-                    <div class="p-overlaypanel-linkicon">
+                    <div class="p-overlaypanel-navlinkicon">
                         <i class="fa fa-icons"></i>
                         <span>{{ 'infrabel.now' | translate }}</span>
                     </div>
@@ -53,10 +53,10 @@
               } @else {
                 <p-button 
                 (click)="clickNotification(item)"
-                styleClass="p-overlaypanel-link"
+                styleClass="p-overlaypanel-navlink"
                 >
                 <div class="flex-align-center" #customTemplate>
-                  <div class="p-overlaypanel-linkicon">
+                  <div class="p-overlaypanel-navlinkicon">
                       <i class="fa fa-icons"></i>
                       <span>{{ 'infrabel.now' | translate }}</span>
                   </div>

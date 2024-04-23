@@ -28,9 +28,9 @@
         @for (item of items; track item.id) {
           <li class="p-overlaypanel-navitem">
             
-            <div class="p-overlaypanel-link flex-align-center" #customTemplate>
+            <div class="p-overlaypanel-navlink --basket flex-align-center" #customTemplate>
             @if (item.icon) {
-              <div class="p-overlaypanel-linkicon --basket">
+              <div class="p-overlaypanel-navlinkicon --basket">
                 <i [class]="item.icon"></i>
               </div>
             }
@@ -58,6 +58,7 @@
               </div>
               <p-button
                 icon="far fa-trash"
+                [text]="true"
                 class="p-overlaypanel-navitem-remove"
                 [attr.aria-label]="'infrabel.delete' | translate"
                 (click)="deleteItem(item.id)"
