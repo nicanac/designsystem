@@ -1,0 +1,193 @@
+.p-overlaypanel {
+    --overlaypanel-padding: var(--spacing-xxl);
+
+    background-color: var(--theme-bg-page-lvl-100);
+    border-radius: var(--radius-l);
+    color: var(--theme-text);
+    box-shadow: var(--shadow-l);
+    border-color: transparent;
+    padding: var(--overlaypanel-padding);
+
+    &:has(.p-overlaypanel-footer) {
+        padding-bottom: var(--spacing-m);
+    }
+
+    @include media('min', 'phone') {
+        width: 35rem;
+    }
+    
+}
+
+.p-overlaypanel-content {
+    padding: 0;
+}
+
+.p-overlaypanel-body {
+    @include text-small;
+}
+
+.p-overlaypanel-title {
+    @include title('h5');
+}
+
+.p-overlaypanel-footer {
+    margin-top: var(--spacing-s);
+    border-top: solid 1px var(--theme-border-divider);
+}
+
+.p-overlaypanel-nav {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.p-overlaypanel-navitem {
+    &:not(:last-child) {
+        margin-bottom: var(--spacing-s);
+    }
+
+    & > * {
+        display: block;
+    }
+
+    a, button {
+        position: relative;
+        display: block;
+        width: 100%;
+        @include text-small;
+        text-decoration: none;
+        color: inherit;
+        padding: var(--spacing-m) var(--spacing-xs);
+        padding-right: var(--spacing-xxl);
+        background-color: transparent;
+        text-align: left;
+        align-items: flex-start;
+        border-radius: var(--radius-m);
+
+        &:hover {
+            background-color: var(--theme-bg-page-lvl-60);
+        }
+
+        &::after {
+            content:'\f054';
+            font-family: 'Font Awesome 6 Pro';
+            position: absolute;
+            top: 50%;
+            right: var(--spacing-s);
+            transform: translate(0, -50%);
+            color: var(--theme-tag-text);
+        }
+    }
+    
+    h2,h3,h4,h5,h6 {
+        @include text-small;
+        margin-bottom: var(--spacing-xs);
+        font-weight: 600;
+        @include line-clamp(2);
+    }
+    
+    small {
+        display: block;
+        @include line-clamp(1);
+        @include text-xs;
+        color: var(--theme-text-subdued);
+    }
+}
+
+.p-overlaypanel-buttons {
+    display: flex;
+    padding-top: var(--spacing-s);
+
+    & > * {
+        position: relative;
+        flex-grow: 1;
+        flex-shrink: 1;
+        flex-basis: 100%;
+        display: flex;
+        align-items: center;
+        padding-left: var(--spacing-s);
+        padding-right: var(--spacing-s);
+
+        &:not(:first-child) {
+            &::before {
+                content:'';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                transform: translate(0,-50%);
+                flex-grow: 0;
+                flex-shrink: 1;
+                display: block;
+                height: 2.4rem;
+                width: 1px;
+                background-color: var(--theme-border-divider);
+            }
+
+        }
+    }
+
+    .p-button {
+        width: 100%;
+        color: var(--theme-tag-text)
+    }
+}
+
+.p-overlaypanel-linkicon {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    margin-right: var(--spacing-m);
+
+    i {
+        @include make-circle-icon(3.2rem);
+        background-color: var(--theme-primary);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    span {
+        @include text-xs;
+        font-weight: 700;
+    }
+}
+
+
+.p-overlaypanel-close {
+    @include make-circle-icon(3.2rem);
+    background-color: transparent;
+    top: calc(#{var(--overlaypanel-padding)} - .4rem);
+    right: calc(#{var(--overlaypanel-padding)} - .4rem);
+
+    &:hover {
+        background-color: transparent;
+    }
+}
+
+
+// Arrow
+.p-overlaypanel {
+    &::before {
+        content:"";
+        display: block;
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: .3rem 0;
+        background-color: var(--theme-bg-page-lvl-100);
+        left: 50%;
+        transform: translate(-50%, 50%) rotate(45deg) ;
+        transform-origin: center center;
+        margin: 0;
+        border: none;
+        box-shadow: var(--shadow-s);
+        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
+    }
+    
+    &::after {
+        display: none;
+    }
+    
+    &.p-overlaypanel-flipped::before {
+        transform: translate(-50%, -50%) rotate(45deg)  ;
+        clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
+    }
+}

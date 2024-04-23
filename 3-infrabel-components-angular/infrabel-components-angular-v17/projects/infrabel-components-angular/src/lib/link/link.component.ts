@@ -24,6 +24,7 @@ export class LinkComponent {
   @Input() ariaLabel: string;
   @Input() linkLabel: string;
   @Input() icon: string;
+  @Input() buttonText: boolean;
 
   @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
 
