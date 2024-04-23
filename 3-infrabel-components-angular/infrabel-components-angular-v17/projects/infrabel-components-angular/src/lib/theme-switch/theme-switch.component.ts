@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { fromEvent } from 'rxjs';
 import { InfUtils } from '../inf-utils';
+import { StorageKey } from '../storage-key.enum';
 type Theme = 'dark' | 'light';
 
 @Component({
@@ -27,7 +28,6 @@ export class ThemeSwitchComponent implements OnInit {
 
   isLightTheme = false;
 
-  private localStorageThemeKey = 'inf-theme';
   private window: Window;
   private stylesheet: HTMLLinkElement;
   private isThemeForced = false;
@@ -67,7 +67,7 @@ export class ThemeSwitchComponent implements OnInit {
     }
 
     const localStorageThemePref = <Theme>(
-      this.window.localStorage.getItem(this.localStorageThemeKey)
+      this.window.localStorage.getItem(StorageKey.THEME)
     );
     const themeMediaPreference = this.window.matchMedia(
       '(prefers-color-scheme: light)',
@@ -99,7 +99,7 @@ export class ThemeSwitchComponent implements OnInit {
 
   private setTheme(theme: Theme) {
     this.isLightTheme = theme === 'light';
-    this.window.localStorage.setItem(this.localStorageThemeKey, theme);
+    this.window.localStorage.setItem(StorageKey.THEME, theme);
     this.setStylesheet(theme);
   }
 

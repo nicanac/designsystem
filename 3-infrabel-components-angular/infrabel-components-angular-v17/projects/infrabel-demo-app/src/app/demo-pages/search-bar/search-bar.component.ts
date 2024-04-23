@@ -10,6 +10,7 @@ import {
   PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'demo-search-bar-big',
@@ -21,6 +22,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     DemoPageTitleComponent,
     FormsModule,
     PositionDirective,
+    TranslateModule,
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',

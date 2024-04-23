@@ -1,9 +1,13 @@
+/*===================================================================================*/
+/*  Utility Classes - Flags
+/*===================================================================================*/
+
 .flag {
   --flag-sprite-x-offset: 50%;
   display: block;
   width: 2.4rem;
   height: 1.8rem;
-  background: url("../../assets/images/flags_responsive.png") no-repeat;
+  background: url("../../../assets/images/flags_responsive.png") no-repeat;
   background-size: 110%;
   vertical-align: middle;
   border-radius: var(--radius-xs);

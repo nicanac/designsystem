@@ -14,12 +14,21 @@
 .p-inputwrapper {
     width: 100%;
 }
+
+
+
+
 .p-inputtext {
     @include p-input-basefix;
 
     &:focus-visible {
         @include button-focus;
     }
+
+    &.is-focused {
+        outline: none !important;
+    }
+  
 
     &:hover {
         border-color: currentColor;

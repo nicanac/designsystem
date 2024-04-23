@@ -1,9 +1,7 @@
 <section class="section">
-  <h2 class="section-title">Form elements</h2>
+  <h2 class="section-title">Indicators</h2>
 
-  <demo-page-title subtitle></demo-page-title>
-
-  <h3 class="section-title --subtitle">Circle loading</h3>
+  <h3 class="section-title --subtitle">Loader Spinner</h3>
   <div class="section-box">
     <inf-loader
       type="spinner"
@@ -14,25 +12,19 @@
     <inf-loader type="spinner-small" />
   </div>
 
-  <h3 class="section-title --subtitle">Horizontal loading</h3>
+  <h3 class="section-title --subtitle">Loader Infrabel Horizontal</h3>
   <div class="section-box --large">
-    <inf-loader
-      type="horizontal"
-      loadingText="Loading in progress"
-    />
+    <inf-loader type="horizontal" />
   </div>
 
-  <h3 class="section-title --subtitle">Vertical loading</h3>
+  <h3 class="section-title --subtitle">Loader Infrabel Vertical</h3>
   <div class="section-box --large">
-    <inf-loader
-      type="vertical"
-      loadingText="Loading..."
-    />
+    <inf-loader type="vertical" />
   </div>
 
-  <h3 class="section-title --subtitle">Undeterminate loading</h3>
+  <h3 class="section-title --subtitle">Loader Bar</h3>
   <div class="section-box --large">
-    <inf-loader loadingText="Loading..." />
+    <inf-loader [loadingText]="'infrabel.loading' | translate" />
   </div>
 </section>
 

@@ -11,12 +11,6 @@
     >
       <div>
         <div
-          [style.--circumference]="progressCircleCircumference"
-          [style.--percentage]="
-            (progressCircleCircumference *
-              elapsedTimesByMessage().get(message.id)) /
-            messageLife
-          "
         >
           <div class="p-toastmessage-header">
             @if(message.icon) {
@@ -28,25 +22,27 @@
           <div class="p-toastmessage-close">
             <svg
             class="progress-ring"
-            width="34"
-            height="34"
-          >
-            <circle
-              class="circle-bkg"
-              stroke-width="2"
-              fill="transparent"
-              [attr.r]="progressCircleRadius"
-              cx="50%"
-              cy="50%"
-            />
-            <circle
-              class="circle"
-              stroke-width="2"
-              fill="transparent"
-              [attr.r]="progressCircleRadius"
-              cx="50%"
-              cy="50%"
-            />
+            width="42"
+            height="42"
+            [style.--circumference]="progressCircleCircumference"
+            [style.--percentage]="
+              (progressCircleCircumference *
+                elapsedTimesByMessage().get(message.id)) /
+              messageLife">
+              <circle
+                class="circle-bkg"
+                stroke-width="3"
+                [attr.r]="progressCircleRadius"
+                cx="50%"
+                cy="50%"
+              />
+              <circle
+                class="circle"
+                stroke-width="3"
+                [attr.r]="progressCircleRadius"
+                cx="50%"
+                cy="50%"
+              />
             </svg>
             <p-button
               icon="fa fa-close"

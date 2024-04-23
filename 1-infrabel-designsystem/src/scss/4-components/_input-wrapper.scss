@@ -19,7 +19,7 @@
         
         &:has(+ .p-radiobutton-list),
         &:has(+ .p-checkbox-list)  {
-            margin-bottom: calc(#{var(--spacing-m)} + .2rem);
+            margin-bottom: var(--spacing-m);
         }
     }
 
@@ -65,8 +65,9 @@
     }
 
     i {
-        @include make-circle-icon;
+        @include make-circle-icon(1.2rem);
         margin-right: var(--spacing-xs);
+        margin-top: .3rem;
         align-self: flex-start;
         flex-shrink: 0;
         flex-grow: 0;
@@ -88,6 +89,6 @@
 
     .p-radiobutton-list + &,
     .p-checkbox-list + & {
-            margin-top: var(--spacing-l);
+            margin-top: calc(#{var(--spacing-l)} - .6rem);
     }
 }

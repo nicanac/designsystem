@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ThemeSwitchComponent } from './theme-switch.component';
-import { ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
+import { StorageKey } from '../storage-key.enum';
 export async function runOnPushChangeDetection<T>(cf: ComponentFixture<T>) {
   const cd = cf.debugElement.injector.get<ChangeDetectorRef>(
     // tslint:disable-next-line:no-any
@@ -39,7 +40,7 @@ describe('ThemeSwitchComponent', () => {
     component.theme = 'dark';
     await runOnPushChangeDetection(fixture);
     // @ts-ignore
-    expect(window.localStorage.getItem('inf-theme')).toBe('dark');
+    expect(window.localStorage.getItem(StorageKey.THEME)).toBe('dark');
     // @ts-ignore
     expect(component.stylesheet.href).toContain('dark');
   });

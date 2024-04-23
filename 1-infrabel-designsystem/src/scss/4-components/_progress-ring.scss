@@ -1,5 +1,7 @@
 .progress-ring {
     &:is(svg) {
+        display: block;
+
         .circle {
             stroke-dasharray: var(--circumference) var(--circumference);
             stroke-dashoffset: var(--percentage);
@@ -7,11 +9,33 @@
             transform: rotate(-90deg);
             transform-origin: 50% 50%;
             stroke: var(--color-cyan);
-          }
-          .circle-bkg {
+            fill: transparent;
+        }
+        .circle-bkg {
             stroke-dasharray: var(--circumference) 0;
             stroke: var(--theme-disabled-surface);
+            fill: transparent;
           }
           
     }
+}
+
+.progress-ring-container {
+    display: inline-block;
+    position: relative;
+}
+
+
+.progress-ring-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    user-select: none;
+    text-align: center;
+    @include text-xs;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--theme-border-items-hover)
+
 }
