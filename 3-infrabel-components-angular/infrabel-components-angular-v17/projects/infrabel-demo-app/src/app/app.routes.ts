@@ -55,6 +55,7 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
 } from './demo-pages';
+import { BreadcrumbPageComponent } from './demo-pages/breadcrumb-page/breadcrumb-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -236,9 +237,9 @@ export const formRoutes: Routes = [
 export const navigationRoutes: Routes = [
   {
     path: 'breadcrumb',
-    component: EmptyPageComponent,
+    component: BreadcrumbPageComponent,
     title: 'Breadcrumb',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'language-switch',

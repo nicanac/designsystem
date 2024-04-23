@@ -1,0 +1,79 @@
+<div
+  #breadcrumb
+  style="display: flex; height: 32px; border: solid red; position: relative"
+>
+  <!-- Desktop variant -->
+  <div
+    #breadcrumbDesktop
+    [class.hidden]="!fits"
+    style="
+      display: flex;
+      flex-shrink: 0;
+      border: solid black;
+      position: absolute;
+      white-space: nowrap;
+    "
+  >
+    @for (
+      item of breadcrumbMenuItems;
+      track item;
+      let index = $index, length = $count
+    ) {
+      <a
+        [href]="item.url"
+        style="flex-shrink: 0"
+        >{{ item.label }}</a
+      >
+      @if (index < length - 1) {
+        <span>/</span>
+      }
+    } @empty {
+      <span>Home</span>
+    }
+  </div>
+
+  <!-- Mobile variant -->
+  <div
+    #breadcrumbMobile
+    [class.hidden]="fits"
+    style="
+      display: flex;
+      flex-shrink: 0;
+      border: solid black;
+      position: absolute;
+      white-space: nowrap;
+    "
+  >
+    <a [href]="breadcrumbMenuItems[0].url">{{
+      breadcrumbMenuItems[0].label
+    }}</a>
+
+    @if (breadcrumbMenuItems.length > 1) {
+      <span>/</span>
+
+      <p-button
+        #breadcrumbMobileButton
+        label="..."
+        [outlined]="true"
+        (click)="menu.toggle($event)"
+      ></p-button>
+
+      <!-- Mobile Submenu -->
+      <p-tieredMenu
+        #menu
+        [model]="breadcrumbMenuItemsMidSection"
+        [popup]="true"
+        appendTo="body"
+        [infPosition]="menu"
+        [infPositionFrom]="breadcrumbMobileButton"
+      />
+
+      <span>/</span>
+
+      <a [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url">{{
+        breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label
+      }}</a>
+    }
+  </div>
+</div>
+
