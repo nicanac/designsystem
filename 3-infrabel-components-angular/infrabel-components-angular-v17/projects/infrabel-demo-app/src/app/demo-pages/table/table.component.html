@@ -407,6 +407,109 @@
             </ng-template>
         </p-table>
     </div>
+
+    <h3 class="section-title --subtitle">Expandable Row Table</h3>
+
+    <div class="section-box --large --extended --transparent">
+        <p-table [value]="users" sortField="user" sortMode="single" dataKey="user" rowGroupMode="subheader" groupRowsBy="user" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template pTemplate="header">
+                <tr>
+                    <th>
+                        <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                    </th>
+                    <th pSortableColumn="prod">Product&nbsp;<p-sortIcon field="prod"></p-sortIcon></th>
+                    <th pSortableColumn="stat">Status&nbsp;<p-sortIcon field="stat"></p-sortIcon></th>
+                    <th pSortableColumn="loc">Location&nbsp;<p-sortIcon field="loc"></p-sortIcon></th>
+                    <th pSortableColumn="time">Time&nbsp;<p-sortIcon field="time"></p-sortIcon></th>
+                    <th pSortableColumn="user">Participants&nbsp;<p-sortIcon field="user"></p-sortIcon></th>
+                    <th pSortableColumn="action">Action&nbsp;<p-sortIcon field="action"></p-sortIcon></th>
+                </tr>
+            </ng-template>
+            <!-- <ng-template pTemplate="groupheader" let-customer let-rowIndex="rowIndex" let-expanded="expanded">
+                <tr>
+                    <td colspan="5">
+                        <button type="button" pButton pRipple [pRowToggler]="customer" class="p-button-text p-button-rounded p-button-plain mr-2" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                        <img [alt]="customer.representative.name" src="https://primefaces.org/cdn/primeng/images/demo/avatar/{{customer.representative.image}}" width="32" style="vertical-align: middle" />
+                        <span class="font-bold ml-2">{{customer.representative.name}}</span>
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="groupfooter" let-customer>
+                <tr class="p-rowgroup-footer">
+                    <td colspan="4" style="text-align: right">Total Customers</td>
+                    <td>{{calculateCustomerTotal(customer.representative.name)}}</td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="rowexpansion" let-customer>
+                <tr>
+                    <td>
+                        {{customer.name}}
+                    </td>
+                    <td>
+                        <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + customer.country.code" style="width: 20px">
+                        <span class="ml-1 vertical-align-middle">{{customer.country.name}}</span>
+                    </td>
+                    <td>
+                        {{customer.company}}
+                    </td>
+                    <td>
+                        <p-tag [value]="customer.status" [severity]="getSeverity(customer.status)"></p-tag>
+                    </td>
+                    <td>
+                        {{customer.date}}
+                    </td>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-users let-rowIndex="rowIndex" let-expanded="expanded">
+                <tr>
+                    <td  class="cell--shrink">
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
+                    </td>
+                    <td>
+                        <strong>{{ users.prod }}</strong> <br>
+                        <small>{{ users.loc }}</small>
+                    </td>
+                    <td>
+                        <p-chip [label]="users.stat" [styleClass]="'p-chip--'+getSeverity(users.stat)">
+                        </p-chip>
+                    </td>
+                    <td>
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-map-location"></i>
+                            {{ users.loc }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>
+                            11:27
+                        </div>
+                    </td>
+                    <td>
+                        <div class="flex-align-center gap-s">
+                            <p-avatar [image]="users.image" shape="circle"></p-avatar>
+                            {{ users.user }}
+                        </div>
+                    </td>
+                    <td class="cell--shrink">
+                        <div class="flex-align-center gap-l">
+                            <p-button label="Button" [outlined]="true"></p-button>
+                            <p-button label="Button"></p-button> 
+                        
+                            <button
+                            pButton
+                            class="tooltip-icon"
+                            pTooltip="Plain Tooltip Text"
+                            tooltipPosition="top"
+                            label="?"
+                            tooltipEvent="focus"
+                            ></button>
+                        </div>
+                    </td>
+                </tr>
+            </ng-template> -->
+        </p-table>
+    </div>
 </section>
   
   
