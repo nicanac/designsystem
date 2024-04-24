@@ -109,9 +109,10 @@ export class EnvDirective implements AfterViewInit {
     const logo = this.el.nativeElement.querySelector('inf-appname-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
+    this.renderer.addClass(this.tag, 'p-chip--solid');
     if (logo)
       this.renderer.insertBefore(
-        this.el.nativeElement,
+        this.el.nativeElement.querySelector('.header-navigation-wrapper'),
         this.tag,
         this.renderer.nextSibling(logo),
       );

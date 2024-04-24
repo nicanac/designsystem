@@ -10,10 +10,21 @@
     height: var(--header-height);
     z-index: zindex('header');
     background-color: var(--theme-menu-surface);
-    padding: 0 var(--spacing-xxl);
+    padding: 0 var(--main-grid-margin);
     border-bottom: var(--theme-border-divider) solid 1px;
+}
 
-    .appname-logo {
-        margin-right: auto;
-    }
+.header-navigation-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-m);
+    width: 100%;
+    max-width: var(--main-grid-maxwidth);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.header-navigation-spacer {
+    margin-right: auto;
 }

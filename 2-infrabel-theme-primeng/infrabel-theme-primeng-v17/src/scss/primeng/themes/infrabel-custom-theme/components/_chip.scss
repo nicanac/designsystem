@@ -1,19 +1,14 @@
-p-chip {
-
-}
-
 .p-chip {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-s);
     height: 2.4rem;
-    align-items: center;
-    color: var(--theme-primary);
-    @include text-xs;
-    border: solid currentColor 1px;
-    border-color: currentColor;
-    background-color: var(--theme-bg-page-lvl-100);
     padding: 0 var(--spacing-s);
+    @include text-xs;
+    line-height: 1;
+    color: var(--theme-primary);
+    border: solid currentColor 1px;
+    background-color: var(--theme-bg-page-lvl-100);
 
     .p-chip-text {
         line-height: 1;
@@ -41,5 +36,24 @@ p-chip {
 
     .p-chip-icon {
         margin: 0;
+    }
+
+
+    &--solid {
+        color: var(--theme-binary-light);
+        background-color: var(--theme-primary);
+
+        &.p-chip--pending {
+            background-color: var(--theme-text-subdued);
+        }
+        &.p-chip--success {
+            background-color: var(--theme-functional-success);
+        }
+        &.p-chip--warning {
+            background-color: var(--theme-functional-warning);
+        }
+        &.p-chip--error {
+            background-color: var(--theme-functional-error);
+        }
     }
 }

@@ -8,11 +8,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     .p-header-navigation {
       display: flex;
       gap: 1rem;
     }
   }
+  
   .p-carousel-item {
     padding: 0 5px;
   }
