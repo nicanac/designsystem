@@ -27,16 +27,12 @@ export class CardComponent {
   date = new Date();
   tags: Tag[] = [
     {
-      label: 'Link',
-      url: 'https://google.com',
+      label: 'Technician',
       icon: 'fa fa-check',
     },
     {
-      label: 'RouterLink',
-      routerLink: '/tag',
-    },
-    {
-      label: 'Button',
+      label: 'Infrabel',
+      icon: 'fa fa-train',
     },
   ];
 
