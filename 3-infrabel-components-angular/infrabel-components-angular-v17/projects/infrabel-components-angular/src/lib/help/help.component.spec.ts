@@ -195,8 +195,25 @@ describe('HelpComponent', () => {
       expect(overlayPanelElement).toBeFalsy();
     });
   });
-  describe('HelpComponent should display or not noFAQ text in OverlayPanel:', () => {
-    it('should render noFAQ text when faqs and URL are not provided ', () => {
+  describe('HelpComponent should display or not accordion or noFAQ text in OverlayPanel:', () => {
+    it('should render accordion when faqItems are provided', () => {
+      component.faqItems = [
+        { title: 'Title 1', description: 'Description 1' },
+        { title: 'Title 2', description: 'Description 2' },
+      ];
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const overlayPanelContentElement = byCss('.p-overlaypanel-content');
+      const accordionTabElement =
+      overlayPanelContentElement.nativeElement.querySelectorAll(
+        '.p-accordion-tab',
+      );
+
+      expect(accordionTabElement).toBeTruthy();
+      expect(accordionTabElement.length).toBe(component.faqItems.length);
+    });
+    it('should render noFAQ text when faqItems and URL are not provided ', () => {
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
 
@@ -207,9 +224,8 @@ describe('HelpComponent', () => {
         ),
       ).toBe(true);
     });
-    it('should render noFAQ text when faqItems are empty and URL is empty', () => {
+    it('should render noFAQ text when faqItems are empty and URL is not provided', () => {
       component.faqItems = [];
-      component.url = '';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
@@ -221,7 +237,7 @@ describe('HelpComponent', () => {
         ),
       ).toBe(true);
     });
-    it('should render noFAQ text when faqItems are null and URL is empty', () => {
+    it('should render noFAQ text when faqItems are null and URL is not provided', () => {
       component.faqItems = null;
       component.url = '';
 
@@ -235,9 +251,8 @@ describe('HelpComponent', () => {
         ),
       ).toBe(true);
     });
-    it('should render noFAQ text when faqItems are undefined and URL is empty', () => {
+    it('should render noFAQ text when faqItems are undefined and URL is not provided', () => {
       component.faqItems = undefined;
-      component.url = '';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
