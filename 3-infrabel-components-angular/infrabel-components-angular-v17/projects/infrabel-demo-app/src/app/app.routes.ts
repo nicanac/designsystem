@@ -2,10 +2,12 @@ import { Routes } from '@angular/router';
 import {
   AccordionComponent,
   AccordionFAQComponent,
+  ActionButtonPageComponent,
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
   BasketPageComponent,
+  BreadcrumbPageComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -43,6 +45,7 @@ import {
   StatusComponent,
   StepperComponent,
   TableComponent,
+  TableDragComponent,
   TablePaginatorComponent,
   TabsComponent,
   TagPageComponent,
@@ -54,7 +57,6 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
 } from './demo-pages';
-import { BreadcrumbPageComponent } from './demo-pages/breadcrumb-page/breadcrumb-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -117,15 +119,15 @@ export const actionRoutes: Routes = [
   },
   {
     path: 'action-button',
-    component: EmptyPageComponent,
+    component: ActionButtonPageComponent,
     title: 'Action Button',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'action-menu',
     component: DemoActionMenuComponent,
     title: 'Action menu',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 export const formRoutes: Routes = [
@@ -238,7 +240,7 @@ export const navigationRoutes: Routes = [
     path: 'breadcrumb',
     component: BreadcrumbPageComponent,
     title: 'Breadcrumb',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'language-switch',
@@ -295,7 +297,7 @@ export const listTablesRoutes: Routes = [
     path: 'table',
     component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'filters',
@@ -311,9 +313,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'drag-drop-table',
-    component: EmptyPageComponent,
+    component: TableDragComponent,
     title: 'Table Drag & Drop',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -366,13 +368,13 @@ export const overlaysRoutes: Routes = [
   {
     path: 'notifications',
     component: NotificationsPageComponent,
-    title: 'Notifications',
+    title: 'Notifications Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'basket',
     component: BasketPageComponent,
-    title: 'Basket',
+    title: 'Basket Dropdown',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
@@ -391,7 +393,7 @@ export const overlaysRoutes: Routes = [
     path: 'toaster',
     component: ToasterPageComponent,
     title: 'Toaster',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 

@@ -14,11 +14,16 @@ import { Toast, ToastModule } from 'primeng/toast';
 import { filter, interval, takeWhile, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { ToastSeverity } from './toast.severity';
+import { LinkComponent } from '../link/link.component';
 
+interface LinkData { 
+  link?: string;
+  action?: () => void;
+}
 @Component({
   selector: 'inf-toast',
   standalone: true,
-  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe],
+  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, LinkComponent],
   providers: [MessageService],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',
@@ -32,7 +37,7 @@ export class ToastComponent {
     new Map(),
   );
 
-  readonly progressCircleRadius = 17;
+  readonly progressCircleRadius = 15;
   readonly progressCircleCircumference =
     Math.PI * 2 * this.progressCircleRadius;
 
@@ -85,7 +90,9 @@ export class ToastComponent {
     severity: ToastSeverity,
     summary: string,
     detail: string,
-    data?: string,
+    icon?: string,
+    link?: string,
+    action?: () => void
   ): void {
     const id = Math.random().toString(36).substring(2);
     this.elapsedTimesByMessage().set(id, 0);
@@ -96,8 +103,12 @@ export class ToastComponent {
       id,
       severity,
       summary,
+      icon,
       detail,
-      data,
+      data: {
+        link,
+        action
+      } as LinkData
     });
   }
 
@@ -113,7 +124,7 @@ export class ToastComponent {
   }
 
   public closeToast(message: Message): void {
-    const index = this.toast.messages.findIndex((x) => x.id === message.id);
+        const index = this.toast.messages.findIndex((x) => x.id === message.id);
     this.toast.onMessageClose({ message, index });
     this.elapsedTimesByMessage().delete(message.id);
     this.isToastPaused = false;
