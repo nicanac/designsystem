@@ -26,44 +26,44 @@ export class EnvDirective implements AfterViewInit {
 
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--color-cyan)',
+      mainOpacity: '0',
     },
     int: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-env-bld)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     deg: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-env-bld)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     bld: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-env-bld)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     tst: {
       mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     acc: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-functional-error)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     pre: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-functional-error)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     eva: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-functional-success)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     edu: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--theme-functional-success)',
+      mainOpacity: 'var(--theme-env-opacity)',
     },
     prd: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      mainColor: 'var(--color-cyan)',
+      mainOpacity: '0',
     },
   };
   envName = input<Environment>(this.config.envName);
@@ -98,8 +98,8 @@ export class EnvDirective implements AfterViewInit {
       this.renderer.setAttribute(
         this.el.nativeElement,
         'style',
-        `--main-color: ${this.cssEnvVars[this.key].mainColor};
-        --main-opacity: ${this.cssEnvVars[this.key].mainOpacity}`,
+        `--env-color: ${this.cssEnvVars[this.key].mainColor};
+        --env-opacity: ${this.cssEnvVars[this.key].mainOpacity}`,
       );
     }
   }

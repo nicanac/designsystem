@@ -1,3 +1,21 @@
+header {
+    --env-color: var(--color-cyan);
+    --env-opacity: 0;
+
+    &::before {
+        content:'';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--env-color);
+        opacity: var(--env-opacity);
+        z-index: -1;
+        pointer-events: none;
+    }
+}
+
 .header-navigation {
     position: fixed;
     top: 0;
@@ -12,6 +30,16 @@
     background-color: var(--theme-menu-surface);
     padding: 0 var(--main-grid-margin);
     border-bottom: var(--theme-border-divider) solid 1px;
+
+    .p-chip--solid {
+        background-color: var(--env-color);
+    }
+
+    .appname-logo {
+        svg path {
+            fill: var(--env-color);
+        }
+    }
 }
 
 .header-navigation-wrapper {

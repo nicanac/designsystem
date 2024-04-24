@@ -42,6 +42,7 @@
     &--solid {
         color: var(--theme-binary-light);
         background-color: var(--theme-primary);
+        border: none;
 
         &.p-chip--pending {
             background-color: var(--theme-text-subdued);
