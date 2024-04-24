@@ -74,10 +74,12 @@ const envMapper = {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
-  envGroup: EnvironmentGroup = envMapper[this.config.envName];
+  envMapper = envMapper;
+  envModel = this.config.envName;
+  envGroup: EnvironmentGroup = envMapper[this.envModel];
   envLabel = '';
   environmentGroup = EnvironmentGroup as Record<string, string>;
-  environmentKeys = Object.keys(EnvironmentGroup);
+  environmentKeys = Object.keys(envMapper) as Environment[];
   isHelpDialogVisible = false;
   isSearchDialogVisible = false;
   showNotifButtons = false;
@@ -224,7 +226,8 @@ export class HeaderNavigationComponent {
     this.shoppingBasketType = 'default';
     this.showNotifButtons = false;
     this.envLabel = '';
-    this.envGroup = envMapper[this.config.envName];
+    this.envModel = this.config.envName;
+    this.envGroup = envMapper[this.envModel];
   }
 
   selectSearch(searchResult: any) {
@@ -267,12 +270,13 @@ export class HeaderNavigationComponent {
     console.log('Hide Notifications');
   }
 
+  setEnvGroup() {
+    this.envGroup = envMapper[this.envModel];
+  }
   private randomDate(start: Date, end: Date) {
     return new Date(
       start.getTime() + Math.random() * (end.getTime() - start.getTime()),
     );
   }
 }
-
-
 

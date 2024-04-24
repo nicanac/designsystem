@@ -17,8 +17,8 @@ export enum EnvironmentGroup {
 }
 
 interface CssEnvVar {
-  mainColor: string;
-  mainOpacity: string;
+  envColor: string;
+  envOpacity: string;
 }
 
 @Directive({
@@ -33,22 +33,23 @@ export class EnvDirective implements AfterViewInit {
 
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-env-bld)',
+      envOpacity: '0',
     },
     tst: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-functional-warning)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
     qat: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-functional-error)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
     pre: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-functional-success)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
   };
+
   envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
   label = input<string>(undefined);
 
@@ -74,13 +75,12 @@ export class EnvDirective implements AfterViewInit {
   private updateStyle() {
     if (!this.el) return;
     this.renderer.removeAttribute(this.el.nativeElement, 'style');
-    console.log(this.key, this.envGroup());
     if (this.key === '') return;
     this.renderer.setAttribute(
       this.el.nativeElement,
       'style',
-      `--main-color: ${this.cssEnvVars[this.key].mainColor};
-        --main-opacity: ${this.cssEnvVars[this.key].mainOpacity}`,
+      `--env-color: ${this.cssEnvVars[this.key].envColor};
+        --env-opacity: ${this.cssEnvVars[this.key].envOpacity}`,
     );
   }
 
@@ -89,6 +89,7 @@ export class EnvDirective implements AfterViewInit {
     const logoContainer = this.el.nativeElement.querySelector('.header-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
+    this.renderer.addClass(this.tag, 'p-chip--solid');
     if (logoContainer) this.renderer.appendChild(logoContainer, this.tag);
     else console.error('Wrapper ".header-logo" should be added in header');
   }

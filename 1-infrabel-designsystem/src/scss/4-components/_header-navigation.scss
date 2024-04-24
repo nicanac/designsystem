@@ -70,6 +70,13 @@ header {
   margin-right: auto;
 }
 
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-l);
+}
+
 .header-navigation-spacer {
   margin-right: auto;
 }
