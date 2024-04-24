@@ -40,6 +40,7 @@ export class CustomDatePickerComponent {
   constructor() {
     this.minDate = new Date(2024, this.infCal1Value.getMonth(), 1);
     this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 1, 1);
+    this.infCal2Values = [new Date(), this.tomorrow()];
   }
 
   onSubmit(f: NgForm) {
@@ -48,5 +49,17 @@ export class CustomDatePickerComponent {
     } else {
       console.log('Invalid', this.infCal1Value);
     }
+  }
+
+  private tomorrow(): Date {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d;
+  }
+
+  private yesterday(): Date {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d;
   }
 }
