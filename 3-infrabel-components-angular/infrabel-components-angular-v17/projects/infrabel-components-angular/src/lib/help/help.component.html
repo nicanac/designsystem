@@ -1,6 +1,7 @@
 @if (url && url !== '') {
   <inf-link
     [linkLabel]="btnLabel"
+    [outlined]="true"
     [icon]="icon"
     [url]="url"
   ></inf-link>
@@ -40,5 +41,6 @@
     [icon]="icon"
     iconPos="right"
     [label]="btnLabel | translate"
+    [outlined]="true"
   ></p-button>
 }

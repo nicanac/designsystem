@@ -133,10 +133,10 @@ $theme-colors: map-extend(
     ),
     "binary-light": (
       "light": var(--color-white),
-      "dark": var(--color-black)
+      "dark": var(--color-grey-black)
     ),
     "binary-dark": (
-      "light": var(--color-black),
+      "light": var(--color-grey-black),
       "dark": var(--color-white)
     ),
     "transparent-hover": (
