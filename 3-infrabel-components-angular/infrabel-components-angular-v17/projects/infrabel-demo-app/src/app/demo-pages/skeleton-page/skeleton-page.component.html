@@ -1,5 +1,15 @@
-<inf-skeleton-wrapper></inf-skeleton-wrapper>
-
-
-
-
+<inf-skeleton-wrapper [loaded]="loaded">
+  <p>{{ loadingParagraph }}</p>
+</inf-skeleton-wrapper>
+<br />
+<inf-skeleton-wrapper [loaded]="loaded">
+  <h1>{{ loadingH1 }}</h1>
+</inf-skeleton-wrapper>
+<br />
+<inf-skeleton-wrapper [loaded]="loaded">
+  <h2>{{ loadingH2 }}</h2>
+</inf-skeleton-wrapper>
+<br />
+<inf-skeleton-wrapper [loaded]="loaded">
+  <h3>{{ loadingH3 }}</h3>
+</inf-skeleton-wrapper>

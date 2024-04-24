@@ -1,4 +1,11 @@
-import { Component, Input } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Input,
+  Renderer2
+} from '@angular/core';
 import { SkeletonModule } from 'primeng/skeleton';
 
 @Component({
@@ -7,10 +14,20 @@ import { SkeletonModule } from 'primeng/skeleton';
   imports: [SkeletonModule],
   templateUrl: './skeleton-wrapper.component.html',
   styleUrl: './skeleton-wrapper.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SkeletonWrapperComponent {
+export class SkeletonWrapperComponent implements AfterViewInit {
+  @Input({ required: true })
+  loaded: boolean;
 
-  @Input({required: true})
-  loaded = false;
+  constructor(private elementRef: ElementRef, private renderer: Renderer2) {}
 
+  ngAfterViewInit() {
+    const contentElement = this.elementRef.nativeElement.querySelector('#content');
+   
+      const contentWidth = contentElement.offsetWidth;
+      const contentHeight = contentElement.offsetHeight;
+      console.log('Width:', contentWidth, 'Height:', contentHeight);
+    
+  }
 }
