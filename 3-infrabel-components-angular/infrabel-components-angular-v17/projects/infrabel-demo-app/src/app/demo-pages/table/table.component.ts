@@ -22,6 +22,14 @@ interface User {
   image: string;
 }
 
+enum Severity {
+  Error = 'error',
+  Success = 'success',
+  Warning = 'warning',
+  Pending = 'pending',
+  Info = 'info',
+}
+
 @Component({
   selector: 'demo-table',
   standalone: true,
@@ -123,14 +131,13 @@ export class TableComponent {
   }
 
   getSeverity(status: string): string {
-    const classMap: { [key: string]: string } = {
-      Error: 'error',
-      Success: 'success',
-      Warning: 'warning',
-      Pending: 'pending',
+    const classMap: { [key: string]: Severity } = {
+      Error: Severity.Error,
+      Success: Severity.Success,
+      Warning: Severity.Warning,
+      Pending: Severity.Pending,
     };
-
-    return classMap[status] || 'info';
+    return classMap[status] || Severity.Info;
   }
 
   onRowSelect(event: any) {
