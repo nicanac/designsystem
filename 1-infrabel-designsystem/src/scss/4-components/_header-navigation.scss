@@ -13,10 +13,7 @@
   padding: 0 var(--spacing-xxl);
   border-bottom: var(--theme-border-divider) solid 1px;
 
-  .header-logo {
-    display: flex;
-    gap: var(--spacing-m);
-    align-items: center;
+  .appname-logo {
     margin-right: auto;
   }
 }
