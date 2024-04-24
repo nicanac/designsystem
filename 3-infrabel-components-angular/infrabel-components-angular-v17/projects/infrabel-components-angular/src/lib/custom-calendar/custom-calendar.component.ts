@@ -1,6 +1,5 @@
 /* eslint-disable no-use-before-define */
 import {
-  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
@@ -15,7 +14,7 @@ import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
-import { Calendar, CalendarModule } from 'primeng/calendar';
+import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
@@ -51,15 +50,14 @@ import { DatesRangePipe } from '../pipes/dates-range.pipe';
   templateUrl: './custom-calendar.component.html',
   styleUrl: './custom-calendar.component.scss'
 })
-export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlValueAccessor {
+export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
-  @ViewChild('refinputmask') inputfield!: ElementRef;
+  @ViewChild('refinputfield') inputfield!: ElementRef;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
-  @ViewChild('refcalendar') calendar!: Calendar;
 
-  @Input() selectionMode: 'single' | 'range' | undefined = 'single';;
   @Input() name: string | undefined;
-  @Input() placeholder: string | undefined = 'dd/mm/yyyy';
+  @Input() selectionMode: 'single' | 'range' | undefined = 'single';
+  @Input() placeholder: string | undefined;
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths = 1;
@@ -72,13 +70,25 @@ export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlVa
   @Input() formControl: FormControl;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
+  @Output() onInput: EventEmitter<any> = new EventEmitter<any>();
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
 
   focus: boolean | null;
 
+  isKeydown: boolean | null;
+
   selectedValue: Date | undefined;
 
+  rangeSeparator = ' - ';
+
+  private _dateFormat = 'dd/mm/yyyy';
+  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
+
   constructor() {}
+
+  get dateFormat(): string {
+    return this._dateFormat;
+  }
 
   get valid(): boolean {
     if (!!this.formControl) {
@@ -89,6 +99,13 @@ export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlVa
     }
     return true;
   }
+
+  @Input() set dateSeparator(value: string | undefined) {
+    if (!!value) {
+      this._dateFormat = `dd${value}mm${value}yyyy`;
+      this._pattern = `^(\\d{2})\\${value}(\\d{2})\\${value}(\\d{4})$`;
+    }
+  };
 
   determineSpanInputStyleClass(): string {
     if (!!this.inputStyleClass) {
@@ -132,6 +149,8 @@ export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlVa
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
   }
 
   onInputFocus(event: Event) {
@@ -139,15 +158,47 @@ export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlVa
     this.onFocus.emit(event);
   }
 
+  onInputKeydown(event: any) {
+    this.isKeydown = true;
+    if (this.overlayPanel.overlayVisible) {
+      if (event.keyCode === 27) {
+        // ESC
+        this.inputfield.nativeElement.focus();
+        this.overlayPanel.overlayVisible = false;
+        event.preventDefault();
+        return;
+      }
+      if (event.keyCode === 13) {
+        // ENTER
+        this.overlayPanel.overlayVisible = false;
+        event.preventDefault();
+        return;
+      }
+      if (event.keyCode === 9) {
+        // TAB
+        this.overlayPanel.overlayVisible = false;
+        return;
+      }
+    }
+  }
+
+  onInputField(event: KeyboardEvent | any) {
+    if (!this.isKeydown) {
+        return;
+    }
+    this.isKeydown = false;
+    const text = (<HTMLInputElement>event.target).value;
+    const value = this.parseFromInputField(text);
+    if (!!value) {
+      this.onValueChange(value as Date);
+    }
+    this.onInput.emit(event);
+  }
+
   ngOnInit() {
     if (!!this.formControl) {
       this.selectedValue = this.formControl.value;
     }
-  }
-
-  ngAfterViewInit() {
-    console.log(this.calendar);
-    // this.calendar.selectionMode = 'single';
   }
 
   cancel() {
@@ -173,5 +224,51 @@ export class CustomCalendarComponent implements OnInit, AfterViewInit, ControlVa
     if (!this.disabled) {
       this.overlayPanel.show(event);
     }
+  }
+
+  isSingleSelection(): boolean {
+    return this.selectionMode === 'single';
+  }
+
+  isRangeSelection(): boolean {
+    return this.selectionMode === 'range';
+  }
+
+  private parseFromInputField(text: string): Date | Date[] | null {
+    if (!text || text.trim().length === 0) {
+      return null;
+    }
+    if (this.isSingleSelection()) {
+      return this.parseDate(text);
+    }
+    const tokens = text.split(this.rangeSeparator);
+    if (tokens?.length !== 2) {
+      return null;
+    }
+    if (!tokens[0] || !tokens[1]) {
+      return null;
+    }
+    return [
+      this.parseDate(tokens[0].trim()),
+      this.parseDate(tokens[1].trim())
+    ];
+  }
+
+  private parseDate(text: string): Date | null {
+    const regex = new RegExp(this._pattern);
+    const match = text.match(regex);
+    if (!match) {
+      return null;
+    }
+    const [, day, month, year] = match.map(Number);
+    const date = new Date(year, month - 1, day);
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() + 1 !== month ||
+      date.getDate() !== day
+    ) {
+      return null;
+    }
+    return date;
   }
 }

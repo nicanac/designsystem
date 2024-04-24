@@ -9,21 +9,22 @@
   <input
     type="text"
     pInputText
-    #refinputmask
-    [readOnly]="true"
+    #refinputfield
     [disabled]="disabled"
     [value]="selectedValue | date:'dd/MM/yyyy'"
     [placeholder]="placeholder || ''"
+    (focus)="onInputFocus($event)"
+    (keydown)="onInputKeydown($event)"
     (click)="showPanel($event)"
     (blur)="onInputBlur($event)"
-    (focus)="onInputFocus($event)"
+    (input)="onInputField($event)"
   />
 </span>
 <p-overlayPanel
   #refoverlaypanel
   appendTo="body"
   [infPosition]="refoverlaypanel"
-  [infPositionFrom]="refinputmask"
+  [infPositionFrom]="refinputfield"
   [dismissable]="true"
   (onHide)="onHide($event)"
   styleClass="p-dialog--calendar"
@@ -33,6 +34,7 @@
       #refcalendar
       name="inputcalendar"
       [selectionMode]='selectionMode'
+      [dateFormat]='dateFormat'
       [ngModel]="selectedValue"
       (ngModelChange)="onValueChange($event)"
       [readonlyInput]="true"
