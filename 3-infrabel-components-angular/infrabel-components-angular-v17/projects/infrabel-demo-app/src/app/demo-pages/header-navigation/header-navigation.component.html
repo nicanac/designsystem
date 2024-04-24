@@ -1,6 +1,7 @@
 <header
   infEnv
-  [envName]="envName"
+  [envGroup]="envGroup"
+  [label]="envLabel"
 >
   <inf-appname-logo title="DS.V3" />
   <!-- Catalog -->
@@ -163,11 +164,32 @@
     Environment:
     @for (key of environmentKeys; track key) {
       <p-radioButton
-        [value]="environment[key]"
-        [(ngModel)]="envName"
-        [label]="environment[key] | firstCap"
+        [value]="environmentGroup[key]"
+        [(ngModel)]="envGroup"
+        [label]="
+          environmentGroup[key] !== ''
+            ? (environmentGroup[key] | firstCap)
+            : 'NONE (= Prod)'
+        "
       ></p-radioButton>
     }
+    <label for="envLabel">Environment tag label</label>
+    <div class="p-input-icon-right">
+      <input
+        type="text"
+        id="envLabel"
+        pInputText
+        [(ngModel)]="envLabel"
+      />
+      @if (envLabel && envLabel !== '') {
+        <i
+          class="far fa-times cursor-pointer"
+          role="button"
+          tabindex="-1"
+          (click)="envLabel = ''"
+        ></i>
+      }
+    </div>
   </div>
   <div class="section-box align-left">
     <legend><strong>Search type:</strong></legend>

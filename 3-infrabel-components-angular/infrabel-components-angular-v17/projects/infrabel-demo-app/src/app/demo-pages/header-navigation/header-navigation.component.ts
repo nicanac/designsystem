@@ -5,12 +5,14 @@ import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
+import { ConfigService, Environment } from 'src/app/services/config.service';
 import {
   AppnameLogoComponent,
   CatalogComponent,
+  EnvDirective,
+  EnvironmentGroup,
   FaqItem,
   FirstCapPipe,
-  EnvDirective,
   HelpComponent,
   LanguageSwitchComponent,
   Notification,
@@ -21,14 +23,26 @@ import {
   ThemeSwitchComponent,
   User,
   UserMenuComponent,
-  Environment,
-  ConfigService,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
-import { SearchTemplateComponent } from './components/search-template/search-template.component';
 import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
+import { SBTemplateComponent } from './components/sb-template/sb-template.component';
+import { SearchTemplateComponent } from './components/search-template/search-template.component';
+import { InputTextModule } from 'primeng/inputtext';
 type NavType = 'default' | 'custom' | 'link';
+
+const envMapper = {
+  [Environment.DEV]: EnvironmentGroup.DEV,
+  [Environment.INT]: EnvironmentGroup.DEV,
+  [Environment.DEG]: EnvironmentGroup.DEV,
+  [Environment.BLD]: EnvironmentGroup.DEV,
+  [Environment.TST]: EnvironmentGroup.TST,
+  [Environment.ACC]: EnvironmentGroup.QAT,
+  [Environment.PRE]: EnvironmentGroup.PRE,
+  [Environment.EVA]: EnvironmentGroup.PRE,
+  [Environment.EDU]: EnvironmentGroup.PRE,
+  [Environment.PRD]: EnvironmentGroup.NONE,
+};
 @Component({
   selector: 'demo-header-navigation',
   standalone: true,
@@ -44,6 +58,7 @@ type NavType = 'default' | 'custom' | 'link';
     EnvDirective,
     HelpComponent,
     HelpTemplateComponent,
+    InputTextModule,
     LanguageSwitchComponent,
     NotificationsTemplateComponent,
     RadioButtonModule,
@@ -59,9 +74,10 @@ type NavType = 'default' | 'custom' | 'link';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
-  envName: Environment = this.config.envName;
-  environment = Environment as Record<string, string>;
-  environmentKeys = Object.keys(Environment);
+  envGroup: EnvironmentGroup = envMapper[this.config.envName];
+  envLabel = '';
+  environmentGroup = EnvironmentGroup as Record<string, string>;
+  environmentKeys = Object.keys(EnvironmentGroup);
   isHelpDialogVisible = false;
   isSearchDialogVisible = false;
   showNotifButtons = false;
@@ -207,6 +223,8 @@ export class HeaderNavigationComponent {
     this.notificationsType = 'default';
     this.shoppingBasketType = 'default';
     this.showNotifButtons = false;
+    this.envLabel = '';
+    this.envGroup = envMapper[this.config.envName];
   }
 
   selectSearch(searchResult: any) {
@@ -255,4 +273,6 @@ export class HeaderNavigationComponent {
     );
   }
 }
+
+
 

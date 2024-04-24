@@ -7,7 +7,14 @@ import {
   effect,
   input,
 } from '@angular/core';
-import { ConfigService, Environment, FirstCapPipe } from '../../public-api';
+
+export enum EnvironmentGroup {
+  NONE = '',
+  DEV = 'DEV',
+  TST = 'TST',
+  QAT = 'QAT',
+  PRE = 'PRE',
+}
 
 interface CssEnvVar {
   mainColor: string;
@@ -21,7 +28,7 @@ interface CssEnvVar {
 export class EnvDirective implements AfterViewInit {
   @HostBinding('class')
   className = 'header-navigation';
-  key = this.config.envName?.toLowerCase() || Environment.PRD.toLowerCase();
+  key = EnvironmentGroup.NONE.toLowerCase();
   tag: HTMLDivElement;
 
   cssEnvVars: Record<string, CssEnvVar> = {
@@ -29,23 +36,11 @@ export class EnvDirective implements AfterViewInit {
       mainColor: 'var(--theme-functional-warning)',
       mainOpacity: 'var(--theme-functional-opacity)',
     },
-    int: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    deg: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    bld: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
     tst: {
       mainColor: 'var(--theme-functional-warning)',
       mainOpacity: 'var(--theme-functional-opacity)',
     },
-    acc: {
+    qat: {
       mainColor: 'var(--theme-functional-warning)',
       mainOpacity: 'var(--theme-functional-opacity)',
     },
@@ -53,38 +48,21 @@ export class EnvDirective implements AfterViewInit {
       mainColor: 'var(--theme-functional-warning)',
       mainOpacity: 'var(--theme-functional-opacity)',
     },
-    eva: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    edu: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    prd: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
   };
-  envName = input<Environment>(this.config?.envName || Environment.PRD);
+  envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
+  label = input<string>(undefined);
   appendTo = input<string>('inf-appname-logo');
-
-  private _envName: Environment = this.config?.envName || Environment.PRD;
-
-  private firstCap = new FirstCapPipe();
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private config: ConfigService,
   ) {
     effect(() => {
-      if (this.envName() && <string>this.envName() !== '') {
-        this._envName = this.envName();
-        this.key = this._envName.toLowerCase();
-        this.handleTag();
-        this.updateStyle();
-      }
+      this.key = this.envGroup()?.toLowerCase();
+      console.log(this.key, this.envGroup());
+
+      this.handleTag();
+      this.updateStyle();
     });
   }
 
@@ -95,15 +73,16 @@ export class EnvDirective implements AfterViewInit {
   }
 
   private updateStyle() {
-    if (this.el) {
-      this.renderer.removeAttribute(this.el.nativeElement, 'style');
-      this.renderer.setAttribute(
-        this.el.nativeElement,
-        'style',
-        `--main-color: ${this.cssEnvVars[this.key].mainColor};
+    if (!this.el) return;
+    this.renderer.removeAttribute(this.el.nativeElement, 'style');
+    console.log(this.key, this.envGroup());
+    if (this.key === '') return;
+    this.renderer.setAttribute(
+      this.el.nativeElement,
+      'style',
+      `--main-color: ${this.cssEnvVars[this.key].mainColor};
         --main-opacity: ${this.cssEnvVars[this.key].mainOpacity}`,
-      );
-    }
+    );
   }
 
   private addTag() {
@@ -122,12 +101,11 @@ export class EnvDirective implements AfterViewInit {
 
   private handleTag() {
     if (!this.tag) return;
-    if (this._envName === Environment.PRD) {
+    if (this.envGroup() === EnvironmentGroup.NONE) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
     this.renderer.removeClass(this.tag, 'hidden');
-    this.tag.innerText = this.firstCap.transform(this.key);
-    return;
+    this.tag.innerText = this.label() || this.envGroup();
   }
 }
