@@ -19,50 +19,75 @@
     [appendTo]="appendTo"
     [autoZIndex]="autoZIndex"
     [baseZIndex]="baseZIndex"
+    [showCloseIcon]="true"
   >
-    <h3>{{ 'infrabel.notifications' | translate }}</h3>
+    <h2 class="p-overlaypanel-title">{{ 'infrabel.notifications' | translate }}</h2>
+   
     @if (!notifications || !notifications.length) {
-      {{ 'infrabel.noNotifications' | translate }}
+      <div class="p-overlaypanel-body">
+        {{ 'infrabel.noNotifications' | translate }}
+      </div>
     } @else {
       @if (customTemplate) {
-        <ng-content></ng-content>
+        <div class="p-overlaypanel-body">
+          <ng-content></ng-content>
+        </div>
       } @else {
-        <ul>
-          @for (item of notifications; track item.id) {
-            <li class="py-4">
+        <div class="p-overlaypanel-body">
+          <ul class="p-overlaypanel-nav">
+            @for (item of notifications; track item.id) {
+              <li class="p-overlaypanel-navitem">
               @if (item.url) {
-                <inf-link [url]="item.url">
-                  <div #customTemplate>
-                    <h4>{{ item.title }}</h4>
-                    <div [innerHTML]="item.description | translate"></div>
+                <inf-link [url]="item.url" styleClass="p-overlaypanel-navlink">
+                  <div class="flex-align-center" #customTemplate>
+                    <div class="p-overlaypanel-navlinkicon">
+                        <i class="fa fa-icons"></i>
+                        <span>{{ 'infrabel.now' | translate }}</span>
+                    </div>
+                    <div>
+                      <h3>{{ item.title }}</h3>
+                      <small [innerHTML]="item.description | translate"></small>
+                    </div>
                   </div>
                 </inf-link>
               } @else {
-                <p-button
-                  [style]="{
-                    'flex-direction': 'column',
-                    'font-weight': 'inherit',
-                    'background-color': 'transparent',
-                    'color': 'black'
-                  }"
-                  (click)="clickNotification(item)"
+                <p-button 
+                (click)="clickNotification(item)"
+                styleClass="p-overlaypanel-navlink"
                 >
-                  <h4>{{ item.title }}</h4>
-                  <div [innerHTML]="item.description | translate"></div>
-                </p-button>
-              }
-            </li>
+                <div class="flex-align-center" #customTemplate>
+                  <div class="p-overlaypanel-navlinkicon">
+                      <i class="fa fa-icons"></i>
+                      <span>{{ 'infrabel.now' | translate }}</span>
+                  </div>
+                  <div>
+                    <h3>{{ item.title }}</h3>
+                    <small [innerHTML]="item.description | translate"></small>
+                  </div>
+                </div>
+              </p-button>
+            }
+          </li>
           }
         </ul>
+        </div>
       }
       @if (showButtons) {
-        <inf-link
-          [url]="seeAllUrl"
-          linkLabel="infrabel.seeAll"
-        ></inf-link>
-        <p-button (click)="clear($event)">{{
-          'infrabel.clearAll' | translate
-        }}</p-button>
+        <div class="p-overlaypanel-footer">
+          <div class="p-overlaypanel-buttons">
+            <inf-link
+              [url]="seeAllUrl"
+              [buttonText]="true"
+              linkLabel="infrabel.seeAll"
+            ></inf-link>
+            <p-button 
+            [text]="true"
+            (click)="clear($event)"
+            >{{
+              'infrabel.clearAll' | translate
+            }}</p-button>
+          </div>
+        </div>
       }
     }
   </p-overlayPanel>
@@ -71,6 +96,7 @@
     #btn
     (click)="toggle($event)"
     icon="far fa-bell"
+    styleClass="--action-button"
     [attr.aria-label]="'infrabel.showNotifications' | translate"
     infBadge
     [value]="unreadNumber()"

@@ -3,7 +3,8 @@
     [routerLink]="routerLink"
     [ngClass]="{
       'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate
+      'p-button-icon-only': !linkLabel && !customTemplate,
+      'p-button-text': buttonText
     }"
     [class]="styleClass"
     [attr.aria-label]="ariaLabel | translate"
@@ -18,7 +19,8 @@
     [attr.href]="url"
     [ngClass]="{
       'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate
+      'p-button-icon-only': !linkLabel && !customTemplate,
+      'p-button-text': buttonText
     }"
     [class]="styleClass"
     (click)="onClick.emit()"
