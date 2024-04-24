@@ -7,6 +7,7 @@ import {
   AvatarComponent,
   BadgeComponent,
   BasketPageComponent,
+  BreadcrumbPageComponent,
   ButtonComponent,
   CardComponent,
   Checkbox3StateComponent,
@@ -55,7 +56,6 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
 } from './demo-pages';
-import { BreadcrumbPageComponent } from './demo-pages/breadcrumb-page/breadcrumb-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -239,7 +239,7 @@ export const navigationRoutes: Routes = [
     path: 'breadcrumb',
     component: BreadcrumbPageComponent,
     title: 'Breadcrumb',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'language-switch',
@@ -392,7 +392,7 @@ export const overlaysRoutes: Routes = [
     path: 'toaster',
     component: ToasterPageComponent,
     title: 'Toaster',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
