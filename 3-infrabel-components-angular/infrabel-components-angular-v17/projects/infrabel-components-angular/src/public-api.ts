@@ -19,6 +19,8 @@ export * from './lib/icon/icon.component';
 export * from './lib/inf-utils';
 export * from './lib/input-wrapper/input-wrapper.component';
 export * from './lib/label-text/label-text.directive';
+export * from './lib/language-switch/language.enum';
+export * from './lib/language-switch/language.service';
 export * from './lib/language-switch/language-switch.component';
 export * from './lib/link/link.component';
 export * from './lib/loader/loader.component';
