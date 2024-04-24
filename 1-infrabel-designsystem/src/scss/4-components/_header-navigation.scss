@@ -2,6 +2,12 @@ header {
     --env-color: var(--color-cyan);
     --env-opacity: 0;
 
+    &:not([ng-reflect-env-name='DEV']):not([ng-reflect-env-name='PRD']) {
+        .--action-button {
+            background-color: var(--theme-bg-items);
+        }
+    }
+
     &::before {
         content:'';
         position: absolute;
@@ -23,7 +29,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-m);
+    gap: var(--spacing-l);
     width: 100%;
     height: var(--header-height);
     z-index: zindex('header');
@@ -35,9 +41,21 @@ header {
         background-color: var(--env-color);
     }
 
+
     .appname-logo {
         svg path {
             fill: var(--env-color);
+        }
+    }
+
+    .p-button,
+    .p-dropdown {
+        height: 4rem;
+
+        .p-inputtext {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            height: 100%;
         }
     }
 }
@@ -46,7 +64,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--spacing-m);
+    gap: var(--spacing-l);
     width: 100%;
     max-width: var(--main-grid-maxwidth);
     margin-left: auto;
