@@ -6,6 +6,7 @@ export * from './appname-logo-page/appname-logo-page.component';
 export * from './avatar/avatar.component';
 export * from './badge/badge.component';
 export * from './basket-page/basket-page.component';
+export * from './breadcrumb-page/breadcrumb-page.component';
 export * from './button/button.component';
 export * from './card/card.component';
 export * from './checkbox-3-state/checkbox-3-state.component';
