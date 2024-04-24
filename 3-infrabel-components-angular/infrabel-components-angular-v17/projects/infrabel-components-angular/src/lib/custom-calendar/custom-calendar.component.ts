@@ -198,7 +198,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
       }
     }
     this.onInput.emit(event);
-    console.log(this.selectedValue);
   }
 
   ngOnInit() {
