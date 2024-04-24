@@ -11,7 +11,7 @@
     pInputText
     #refinputfield
     [disabled]="disabled"
-    [value]="selectedValue | date:'dd/MM/yyyy'"
+    [value]="transform(selectedValue)"
     [placeholder]="placeholder || ''"
     (focus)="onInputFocus($event)"
     (keydown)="onInputKeydown($event)"

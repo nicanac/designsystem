@@ -1,7 +1,8 @@
 <section class="section">
-  <h2 class="section-title">Form elements</h2>
+  <h2 class="section-title">Calendar Custom Component</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box">
+    <h5>Template Driven Forms For Single Custom Calendar</h5>
     <form
       #infcal1form="ngForm"
       (ngSubmit)="onSubmit(infcal1form)"
@@ -17,5 +18,40 @@
       </inf-custom-calendar>
       <button type="submit">Submit</button>
     </form>
+  </div>
+  <div class="section-box">
+    <h5>Template Driven Forms For Range Custom Calendar</h5>
+    <form
+      #infcal2form="ngForm"
+      (ngSubmit)="onSubmit(infcal2form)"
+      novalidate
+    >
+      <inf-custom-calendar
+        name="infcal2"
+        selectionMode="range"
+        [(ngModel)]="infCal2Values"
+      >
+      </inf-custom-calendar>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+  <div class="section-box">
+    <h5>Disabled For Single Custom Calendar</h5>
+    <inf-custom-calendar
+      name="infcal3"
+      [(ngModel)]="infCal1Value"
+      [disabled]="true"
+    >
+    </inf-custom-calendar>
+  </div>
+  <div class="section-box">
+    <h5>Disabled For Range Custom Calendar</h5>
+    <inf-custom-calendar
+      name="infcal4"
+      selectionMode="range"
+      [(ngModel)]="infCal2Values"
+      [disabled]="true"
+    >
+    </inf-custom-calendar>
   </div>
 </section>

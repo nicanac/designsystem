@@ -77,14 +77,14 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   isKeydown: boolean | null;
 
-  selectedValue: Date | undefined;
+  selectedValue: Date | Date[] | undefined;
 
   rangeSeparator = ' - ';
 
-  private _dateFormat = 'dd/mm/yyyy';
+  private _dateFormat = 'dd/MM/yyyy';
   private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
 
-  constructor() {}
+  constructor(private datePipe: DatePipe) {}
 
   get dateFormat(): string {
     return this._dateFormat;
@@ -102,7 +102,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   @Input() set dateSeparator(value: string | undefined) {
     if (!!value) {
-      this._dateFormat = `dd${value}mm${value}yyyy`;
+      this._dateFormat = `dd${value}MM${value}yyyy`;
       this._pattern = `^(\\d{2})\\${value}(\\d{2})\\${value}(\\d{4})$`;
     }
   };
@@ -117,20 +117,20 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return '';
   }
 
-  onChange: (dates: Date | undefined) => void = () => {};
-  onTouched: (dates: Date | undefined) => void = () => {};
+  onChange: (dates: Date | Date[] | undefined) => void = () => {};
+  onTouched: (dates: Date | Date[] | undefined) => void = () => {};
 
-  writeValue(value: Date | undefined): void {
+  writeValue(value: Date | Date[] | undefined): void {
     if (!!value) {
       this.selectedValue = value;
     }
   }
 
-  registerOnChange(fn: (value: Date | undefined) => void): void {
+  registerOnChange(fn: (value: Date | Date[] | undefined) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: (value: Date | undefined) => void): void {
+  registerOnTouched(fn: (value: Date | Date[] | undefined) => void): void {
     this.onTouched = fn;
   }
 
@@ -138,7 +138,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
-  onValueChange(value: Date) {
+  onValueChange(value: Date | Date[] | undefined) {
     this.selectedValue = value;
   }
 
@@ -189,10 +189,16 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.isKeydown = false;
     const text = (<HTMLInputElement>event.target).value;
     const value = this.parseFromInputField(text);
-    if (!!value) {
-      this.onValueChange(value as Date);
+    if (this.isSingleSelection() && !!value) {
+      this.onValueChange(value);
+    } else if (this.isRangeSelection() && !!value) {
+      const dates = value as Date[];
+      if (!!dates?.[0] && !!dates?.[1]) {
+        this.onValueChange(value);
+      }
     }
     this.onInput.emit(event);
+    console.log(this.selectedValue);
   }
 
   ngOnInit() {
@@ -234,6 +240,23 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return this.selectionMode === 'range';
   }
 
+  transform(value: Date | Date[] | null): string {
+    if (this.isSingleSelection()) {
+      const date = value as Date;
+      return !!date ? this.datePipe.transform(date, this.dateFormat) : '';
+    }
+    if (this.isRangeSelection()) {
+      const datesRange = value as Date[];
+      if (!datesRange?.[0] || !datesRange?.[1]) {
+        return '';
+      }
+      const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);
+      const endDate = this.datePipe.transform(datesRange[1], this.dateFormat);
+      return `${startDate} - ${endDate}`;
+    }
+    return '';
+  }
+
   private parseFromInputField(text: string): Date | Date[] | null {
     if (!text || text.trim().length === 0) {
       return null;
@@ -241,17 +264,20 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     if (this.isSingleSelection()) {
       return this.parseDate(text);
     }
-    const tokens = text.split(this.rangeSeparator);
-    if (tokens?.length !== 2) {
-      return null;
+    if (this.isRangeSelection) {
+      const tokens = text.split(this.rangeSeparator);
+      if (tokens?.length !== 2) {
+        return null;
+      }
+      if (!tokens[0] || !tokens[1]) {
+        return null;
+      }
+      return [
+        this.parseDate(tokens[0].trim()),
+        this.parseDate(tokens[1].trim())
+      ];
     }
-    if (!tokens[0] || !tokens[1]) {
-      return null;
-    }
-    return [
-      this.parseDate(tokens[0].trim()),
-      this.parseDate(tokens[1].trim())
-    ];
+    return null;
   }
 
   private parseDate(text: string): Date | null {

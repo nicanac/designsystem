@@ -20,8 +20,8 @@ import { CalendarModule } from 'primeng/calendar';
     FormsModule,
     ReactiveFormsModule,
     CommonModule,
-    DemoPageTitleComponent,
     CalendarModule,
+    DemoPageTitleComponent,
     CustomCalendarComponent,
   ],
   templateUrl: './custom-date-picker.component.html',
@@ -29,11 +29,13 @@ import { CalendarModule } from 'primeng/calendar';
 })
 export class CustomDatePickerComponent {
   @ViewChild('infcal1form') infCal1Form: NgForm;
+  @ViewChild('infcal2form') infCal2Form: NgForm;
 
   minDate: Date;
   maxDate: Date;
 
   infCal1Value = new Date();
+  infCal2Values: Date[];
 
   constructor() {
     this.minDate = new Date(2024, this.infCal1Value.getMonth(), 1);
