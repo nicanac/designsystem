@@ -10,6 +10,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { TieredMenuModule } from 'primeng/tieredmenu';
@@ -19,7 +20,7 @@ import { Breadcrumb } from './breadcrumb';
 @Component({
   selector: 'inf-breadcrumb',
   standalone: true,
-  imports: [NgIf, TieredMenuModule, PositionDirective, ButtonModule],
+  imports: [NgIf, CommonModule, TieredMenuModule, PositionDirective, ButtonModule],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
