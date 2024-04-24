@@ -9,6 +9,8 @@ import {
   AppnameLogoComponent,
   CatalogComponent,
   FaqItem,
+  FirstCapPipe,
+  EnvDirective,
   HelpComponent,
   LanguageSwitchComponent,
   Notification,
@@ -19,6 +21,8 @@ import {
   ThemeSwitchComponent,
   User,
   UserMenuComponent,
+  Environment,
+  ConfigService,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
@@ -35,7 +39,9 @@ type NavType = 'default' | 'custom' | 'link';
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
+    FirstCapPipe,
     FormsModule,
+    EnvDirective,
     HelpComponent,
     HelpTemplateComponent,
     LanguageSwitchComponent,
@@ -53,6 +59,9 @@ type NavType = 'default' | 'custom' | 'link';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
+  envName: Environment = this.config.envName;
+  environment = Environment as Record<string, string>;
+  environmentKeys = Object.keys(Environment);
   isHelpDialogVisible = false;
   isSearchDialogVisible = false;
   showNotifButtons = false;
@@ -91,6 +100,7 @@ export class HeaderNavigationComponent {
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
+
   private randomNotifications = [
     {
       id: Math.random().toString(36).substring(2),
@@ -120,7 +130,10 @@ export class HeaderNavigationComponent {
     },
   ];
 
-  constructor(private translate: TranslateService) {}
+  constructor(
+    private config: ConfigService,
+    private translate: TranslateService,
+  ) {}
 
   addNotification() {
     this.notifications = [
@@ -208,7 +221,12 @@ export class HeaderNavigationComponent {
   changeSBItems(sbItems: ShoppingBasketItem[]) {
     console.log('Shopping basket items changed');
   }
-
+  showBasket() {
+    console.log('Show Basket');
+  }
+  hideBasket() {
+    console.log('Hide Basket');
+  }
   addItemToBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item added`);
   }

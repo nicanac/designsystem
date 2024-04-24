@@ -4,9 +4,9 @@
   <div class="section-box --large">
     <p-button
       #btn
-      icon="far fa-plus"
+      icon="fas fa-ellipsis-vertical"
       iconPos="right"
-      [outlined]="true"
+      styleClass="--action-button"
       (click)="menu.toggle($event)"
     ></p-button>
     <p-tieredMenu
@@ -66,7 +66,7 @@
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
-            [(ngModel)]="inputSwitchChecked"
+            [(ngModel)]="inputSwitchChecked2"
           />
         </div>
         } @else {

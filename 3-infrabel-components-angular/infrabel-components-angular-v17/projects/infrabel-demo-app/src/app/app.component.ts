@@ -6,7 +6,11 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import * as lib from '../../../infrabel-components-angular/src/public-api';
 import { DemoMenuComponent } from './demo-menu/demo-menu.component';
-import { InfUtils } from '../../../infrabel-components-angular/src/public-api';
+import {
+  ConfigService,
+  Environment,
+  InfUtils,
+} from '../../../infrabel-components-angular/src/public-api';
 import { DOCUMENT } from '@angular/common';
 
 @Component({
@@ -15,6 +19,7 @@ import { DOCUMENT } from '@angular/common';
   imports: [
     RouterOutlet,
     FormsModule,
+    lib.EnvDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
@@ -29,11 +34,14 @@ import { DOCUMENT } from '@angular/common';
 })
 export class AppComponent {
   title = 'Infrabel Library demo app';
+  envName: Environment;
   constructor(
     @Inject(DOCUMENT) private document: Document,
-    renderer: Renderer2,
+    private renderer: Renderer2,
+    private config: ConfigService,
   ) {
-    InfUtils.handleInputFocus(document, renderer);
+    this.envName = this.config.envName;
+    InfUtils.handleInputFocus(this.document, this.renderer);
   }
 }
 

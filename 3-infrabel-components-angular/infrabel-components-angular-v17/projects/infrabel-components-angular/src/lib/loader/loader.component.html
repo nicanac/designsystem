@@ -43,15 +43,14 @@
         [value]="50"
       ></p-progressBar>
 
-      @if(loadingText) {
-        <label>{{ loadingText }}</label>
+      @if (loadingText) {
+        <div>{{ loadingText }}</div>
       }
-
     </div>
   }
 }
 
-
-@if(loadingText && type) {
-  <label>{{ loadingText }}</label>
+@if (loadingText && type) {
+  <div>{{ loadingText }}</div>
 }
+

@@ -1,4 +1,7 @@
-<header class="header-navigation">
+<header
+  infEnv
+  [envName]="envName"
+>
   <inf-appname-logo title="DS.V3" />
   <!-- Catalog -->
   <inf-catalog
@@ -37,8 +40,14 @@
     @case ('custom') {
       <inf-shopping-basket
         #sb
+        checkoutUrl="/header-navigation"
         [(items)]="shoppingBasketItems"
-        checkoutRouterLink="/header-navigation"
+        (itemsChange)="changeSBItems($event)"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
       >
         <sb-template
           #customTemplate
@@ -54,7 +63,9 @@
         (itemsChange)="changeSBItems($event)"
         (onAddItem)="addItemToBasket($event)"
         (onDeleteItem)="deleteItemFromBasket($event)"
-        (oRemoveItem)="removeItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
       />
     }
   }
@@ -148,6 +159,16 @@
   <h3 class="section-title --subtitle">
     Test the navigation states by using the buttons below
   </h3>
+  <div class="section-box align-left">
+    Environment:
+    @for (key of environmentKeys; track key) {
+      <p-radioButton
+        [value]="environment[key]"
+        [(ngModel)]="envName"
+        [label]="environment[key] | firstCap"
+      ></p-radioButton>
+    }
+  </div>
   <div class="section-box align-left">
     <legend><strong>Search type:</strong></legend>
     <div class="p-radiobutton-list">

@@ -26,7 +26,7 @@
 @mixin tile-disabled {
     background-color: var(--theme-button-floating-surface-disabled);
     color: var(--theme-disabled-text);
-    border-color:  var(--theme-text-disabled);
+    border-color:  var(--theme-disabled-surface);
     pointer-events: none;
     user-select: none;
 }

@@ -58,7 +58,7 @@ export class InfUtils {
         }
       });
 
-    fromEvent(document, 'mouseup')
+    fromEvent(document, 'click')
       .pipe(destroy$())
       .subscribe(() => {
         clickFired = false;
