@@ -19,4 +19,11 @@
         top: -.4rem;
         right: -.3rem;
     }
+
+    .p-button &,
+    .p-button.p-overlay-badge & {
+        margin-left: 0;
+        top: .6rem;
+        right: .4rem;
+    }
 }
