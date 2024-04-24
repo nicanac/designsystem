@@ -48,4 +48,4 @@ export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
 export * from './lib/tabs-directives/tab-view-directive';
 export * from './lib/tabs-directives/tabs-nav-button-directive';
-
+export * from './lib/skeleton-wrapper/skeleton-wrapper.component';
