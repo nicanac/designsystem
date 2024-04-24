@@ -10,10 +10,14 @@ import {
   TranslateService,
 } from '@ngx-translate/core';
 import { DropdownModule } from 'primeng/dropdown';
+import { StorageKey } from '../storage-key.enum';
+import { runOnPushChangeDetection } from '../theme-switch/theme-switch.component.spec';
+import { LanguageService } from './language.service';
 
 describe('LanguageSwitchComponent', () => {
   let component: LanguageSwitchComponent;
   let fixture: ComponentFixture<LanguageSwitchComponent>;
+  let languageService: LanguageService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -29,7 +33,10 @@ describe('LanguageSwitchComponent', () => {
           },
         }),
       ],
-      providers: [TranslateService],
+      providers: [
+        TranslateService,
+        { provide: LanguageService, use: languageService}
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LanguageSwitchComponent);
@@ -51,5 +58,14 @@ describe('LanguageSwitchComponent', () => {
     expect(component.translate.currentLang).toEqual('fr');
     // @ts-ignore
     expect(component.document.querySelector('html').lang).toEqual('fr');
+  });
+
+  it('should save the selected language in the localStorage', async () => {
+    // LocalStorage should have default language saved
+    expect(window.localStorage.getItem(StorageKey.LANG)).toBe('en');
+    component.selectedLang = 'fr';
+    // @ts-ignore
+    expect(window.localStorage.getItem(StorageKey.LANG)).toBe('fr');
+    // @ts-ignore
   });
 });

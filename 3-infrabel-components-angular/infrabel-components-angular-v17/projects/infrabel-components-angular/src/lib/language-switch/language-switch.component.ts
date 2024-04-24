@@ -16,31 +16,7 @@ import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
 import { PositionDirective } from '../position/position.directive';
 import { InfUtils } from './../inf-utils';
-
-export interface LanguageOption {
-  label: string;
-  value: string;
-}
-
-export enum Language {
-  EN = 'en',
-  FR = 'fr',
-  NL = 'nl',
-}
-
-export interface AppLanguages {
-  languages: Array<LanguageOption>;
-  defaultLanguage: Language | string;
-}
-
-export const defaultConfig: AppLanguages = {
-  languages: [
-    { label: 'English', value: Language.EN },
-    { label: 'Français', value: Language.FR },
-    { label: 'Nederlands', value: Language.NL },
-  ],
-  defaultLanguage: Language.EN,
-};
+import { LanguageOption, LanguageService } from './language.service';
 
 @Component({
   selector: 'inf-language-switch',
@@ -56,10 +32,10 @@ export class LanguageSwitchComponent implements OnInit {
   @Input() context: any = null;
 
   private _langs: Array<LanguageOption>;
-  private _selectedLang: string;
   private destroy$ = InfUtils.destroy();
 
   constructor(
+    private languageService: LanguageService,
     private translate: TranslateService,
     private primengConfig: PrimeNGConfig,
     private renderer: Renderer2,
@@ -68,7 +44,7 @@ export class LanguageSwitchComponent implements OnInit {
   ) {}
 
   get selectedLang() {
-    return this._selectedLang;
+    return this.languageService.getLanguage();
   }
 
   get langs() {
@@ -81,13 +57,13 @@ export class LanguageSwitchComponent implements OnInit {
     );
   }
   @Input() set selectedLang(val: string) {
-    this._selectedLang = val;
+    this.languageService.setLanguage(val);
     this.changeLang();
   }
 
   ngOnInit() {
-    if (!this.selectedLang) this.selectedLang = defaultConfig.defaultLanguage;
-    if (!this.langs) this.langs = defaultConfig.languages;
+    if (!this.selectedLang) this.selectedLang = this.languageService.getLanguage();
+    if (!this.langs) this.langs = this.languageService.getDefaultConfig().languages;
 
     this.initTranslateService();
     this.changeLang();
@@ -115,8 +91,8 @@ export class LanguageSwitchComponent implements OnInit {
     this.translate.onLangChange
       .pipe(this.destroy$())
       .subscribe(({ lang }: LangChangeEvent) => {
-        if (this._selectedLang !== lang) {
-          this._selectedLang = lang;
+        if (this.languageService.getLanguage() !== lang) {
+          this.languageService.setLanguage(lang);
         }
       });
   }

@@ -21,7 +21,7 @@ interface CssEnvVar {
 export class EnvDirective implements AfterViewInit {
   @HostBinding('class')
   className = 'header-navigation';
-  key = this.config.envName.toLowerCase();
+  key = this.config.envName?.toLowerCase() || Environment.PRD.toLowerCase();
   tag: HTMLDivElement;
 
   cssEnvVars: Record<string, CssEnvVar> = {
@@ -66,10 +66,11 @@ export class EnvDirective implements AfterViewInit {
       mainOpacity: 'var(--theme-functional-opacity)',
     },
   };
-  envName = input<Environment>(this.config.envName);
-  private _envName: Environment = this.config.envName;
+  envName = input<Environment>(this.config?.envName || Environment.PRD);
+  appendTo = input<string>('inf-appname-logo');
 
-  // private _envName = ;
+  private _envName: Environment = this.config?.envName || Environment.PRD;
+
   private firstCap = new FirstCapPipe();
 
   constructor(
@@ -78,11 +79,12 @@ export class EnvDirective implements AfterViewInit {
     private config: ConfigService,
   ) {
     effect(() => {
-      if (!this.envName() || <string>this.envName() === '') return;
-      this._envName = this.envName();
-      this.key = this._envName.toLowerCase();
-      this.handleTag();
-      this.updateStyle();
+      if (this.envName() && <string>this.envName() !== '') {
+        this._envName = this.envName();
+        this.key = this._envName.toLowerCase();
+        this.handleTag();
+        this.updateStyle();
+      }
     });
   }
 
@@ -106,7 +108,7 @@ export class EnvDirective implements AfterViewInit {
 
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
-    const logo = this.el.nativeElement.querySelector('inf-appname-logo');
+    const logo = this.el.nativeElement.querySelector(this.appendTo());
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
     if (logo)

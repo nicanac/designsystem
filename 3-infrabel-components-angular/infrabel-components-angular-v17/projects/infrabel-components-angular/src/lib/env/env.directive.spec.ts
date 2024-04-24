@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { AppnameLogoComponent } from '../appname-logo/appname-logo.component';
-import { EnvDirective } from './header.directive';
+import { EnvDirective } from './env.directive';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { mockLocalStorage, mockSessionStorage } from '../test-utils.storage';
 import { By } from '@angular/platform-browser';
