@@ -1,4 +1,4 @@
-import { Directive, HostListener,Input, HostBinding, Inject,Renderer2,ElementRef,ViewChild} from '@angular/core';
+import { Directive, HostListener,Input, HostBinding, Inject,ElementRef} from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 @Directive({
