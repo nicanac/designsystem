@@ -1,0 +1,10 @@
+@defer (when loaded) {
+    <p>Loaded content successfully</p>
+}
+@placeholder {
+    <p>Content not yet loaded</p>
+    <p-skeleton></p-skeleton>
+}
+@error {
+    <p>Failed to load the content!</p>
+}

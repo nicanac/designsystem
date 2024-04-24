@@ -58,6 +58,7 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
 } from './demo-pages';
+import { SkeletonPageComponent } from './demo-pages/skeleton-page/skeleton-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -425,9 +426,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'skeleton-loading',
-    component: EmptyPageComponent,
+    component: SkeletonPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'progress-bar',
