@@ -13,7 +13,7 @@ export * from './lib/config.service';
 export * from './lib/counter/counter.directive';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
-export * from './lib/env/header.directive';
+export * from './lib/env/env.directive';
 export * from './lib/help/help.component';
 export * from './lib/icon/icon.component';
 export * from './lib/inf-utils';
