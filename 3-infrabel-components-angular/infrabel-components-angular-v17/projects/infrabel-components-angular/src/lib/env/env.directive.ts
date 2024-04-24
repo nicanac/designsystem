@@ -51,7 +51,6 @@ export class EnvDirective implements AfterViewInit {
   };
   envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
   label = input<string>(undefined);
-  appendTo = input<string>('inf-appname-logo');
 
   constructor(
     private el: ElementRef,
@@ -87,16 +86,11 @@ export class EnvDirective implements AfterViewInit {
 
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
-    const logo = this.el.nativeElement.querySelector(this.appendTo());
+    const logoContainer = this.el.nativeElement.querySelector('.header-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
-    if (logo)
-      this.renderer.insertBefore(
-        this.el.nativeElement,
-        this.tag,
-        this.renderer.nextSibling(logo),
-      );
-    else console.error('inf-appname-logo is missing in header');
+    if (logoContainer) this.renderer.appendChild(logoContainer, this.tag);
+    else console.error('Wrapper ".header-logo" should be added in header');
   }
 
   private handleTag() {
