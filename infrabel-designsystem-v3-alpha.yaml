@@ -53,7 +53,8 @@ steps:
   condition: succeeded()
   displayName: 'publish the infrabel designsystem package'
   inputs:
-    command: publish --tag alpha
+    command: 'custom'
+    customCommand: npm publish --tag alpha
     workingDir: $(resultFolder)
     publishRegistry: useFeed
     publishFeed: i-ict-213/test-dsv3
