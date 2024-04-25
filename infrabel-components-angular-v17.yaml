@@ -4,8 +4,12 @@
 # https://aka.ms/yaml
 
 trigger:
-  - main
-
+  branches:
+    include:
+    - develop
+  tags:
+    include:
+    - 'release-*'
 pool:
   vmImage: "windows-latest"
 
@@ -13,18 +17,36 @@ variables:
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
 
+###################
+# Restore - Build #
+###################
 steps:
-  - task: Npm@1
-    displayName: "Build the library"
-    inputs:
-      command: "custom"
-      customCommand: run buildPackage
-      workingDir: $(projectFolder)
-
-  - task: Npm@1
-    displayName: "publish the package"
-    inputs:
-      command: publishPackage
-      workingDir: $(resultFolder)
-      publishRegistry: useFeed
-      publishFeed: designsystem-v3
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '$(angularProject)/.npmrc'
+    
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '17.x'
+- task: Npm@1
+  displayName: 'Restore the package (npm install)'
+  inputs:
+    command: 'install'
+    workingDir: '$(angularProject)'
+ 
+- task: Npm@1
+  displayName: 'Build the library'
+  inputs:
+    command: 'custom'
+    customCommand: run buildPackage
+    workingDir: $(angularProject)
+ 
+- task: Npm@1
+  condition: and(succeeded())
+  displayName: 'publish the infrabel components package'
+  inputs:
+    command: publish
+    workingDir: $(resultFolder)
+    publishRegistry: useFeed
+    publishFeed: i-ict-213/test-dsv3
