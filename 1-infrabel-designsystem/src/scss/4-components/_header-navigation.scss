@@ -5,7 +5,9 @@ header {
   &:not([ng-reflect-env-group=""]) {
 
     .--action-button {
-      background-color: var(--theme-bg-items);
+      &, &:hover {
+        background-color: var(--theme-bg-items);
+      }
     }
   }
 
@@ -97,4 +99,17 @@ header {
 
 .header-navigation-spacer {
   margin-right: auto;
+}
+
+
+.header-navigation-separator {
+  display: inline-block;
+  width: 1px;
+  height: 2rem;
+  background-color: var(--theme-border-divider);
+  
+  &:has(+ inf-language-switch)  {
+    margin-right: -.4rem;
+  }
+
 }

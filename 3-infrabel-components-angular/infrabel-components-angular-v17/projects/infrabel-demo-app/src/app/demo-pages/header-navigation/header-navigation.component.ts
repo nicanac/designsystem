@@ -182,10 +182,11 @@ export class HeaderNavigationComponent {
             url: 'https://infrabel.be',
             icon: 'far fa-cog',
           },
+          { separator: true },
           {
             label: this.translate.instant('app.logout'),
             url: 'https://infrabel.be',
-            icon: 'far fa-cross',
+            icon: 'fa fa-sign-out',
           },
         ];
   }

@@ -5,19 +5,20 @@
     #btn
     type="button"
     [text]="true"
-    [plain]="true"
     (click)="menu.toggle($event)"
+    styleClass="--action-button"
   >
     <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
     <i class="fas fa-caret-down"></i>
   </p-button>
-  <p-menu
+  <p-tieredMenu
     #menu
     [infPosition]="menu"
     [infPositionFrom]="btn"
     [model]="model"
     [popup]="true"
     appendTo="body"
+    styleClass="p-tieredmenu--small"
   >
     @if(itemTemplate) {
     <ng-template
@@ -28,7 +29,8 @@
         *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
       ></ng-template>
     </ng-template>
-    } @if(startTemplate) {
+    }
+    <!-- @if(startTemplate) {
     <ng-template pTemplate="start">
       <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
     </ng-template>
@@ -36,8 +38,8 @@
     <ng-template pTemplate="end">
       <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
     </ng-template>
-    }
-  </p-menu>
+    } -->
+  </p-tieredMenu>
   } @else {
   <div class="p-button --action-button">
     <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
