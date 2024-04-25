@@ -57,4 +57,4 @@ steps:
     customCommand: publish --tag alpha
     workingDir: $(resultFolder)
     publishRegistry: useFeed
-    publishFeed: i-ict-213/test-dsv3
+    publishFeed: a1830-libraries/test-ds
