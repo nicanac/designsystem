@@ -54,7 +54,7 @@ steps:
   displayName: 'publish the infrabel designsystem package'
   inputs:
     command: 'custom'
-    customCommand: run buildAlphaPackage
+    customCommand: run publishAlphaPackage
     workingDir: $(angularProject)
     publishRegistry: useFeed
     publishFeed: i-ict-213/test-dsv3
