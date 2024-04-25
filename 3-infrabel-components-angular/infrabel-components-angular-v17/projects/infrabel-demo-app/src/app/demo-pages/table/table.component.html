@@ -430,7 +430,7 @@
             <ng-template pTemplate="body" let-users let-expanded="expanded">
                 <tr>
                     <td>
-                        <button type="button" pButton pRipple [pRowToggler]="users" class="p-button-text p-button-rounded p-button-plain" [icon]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></button>
+                        <button type="button" pButton pRipple [pRowToggler]="users" class="p-button-text p-button-rounded p-button-plain" [icon]="expanded ? 'fa fa-chevron-down' : 'fa fa-chevron-right'"></button>
                     </td>
                     <td  class="cell--shrink">
                         <p-tableCheckbox [value]="users"></p-tableCheckbox>
@@ -479,41 +479,42 @@
                 </tr>
             </ng-template> 
             <ng-template pTemplate="rowexpansion" let-users>
-                <!-- <tr>
+                <tr>
                     <td colspan="7">
                         <div class="p-3">
-                            <p-table [value]="product.orders" dataKey="id">
+                            <p-table [value]="users.user" dataKey="id">
                                 <ng-template pTemplate="header">
                                     <tr>
-                                        <th pSortableColumn="id">Id <p-sortIcon field="price"></p-sortIcon></th>
-                                        <th pSortableColumn="customer">Customer <p-sortIcon field="customer"></p-sortIcon></th>
-                                        <th pSortableColumn="date">Date <p-sortIcon field="date"></p-sortIcon></th>
-                                        <th pSortableColumn="amount">Amount <p-sortIcon field="amount"></p-sortIcon></th>
-                                        <th pSortableColumn="status">Status <p-sortIcon field="status"></p-sortIcon></th>
+                                        <th pSortableColumn="prod">Product&nbsp;<p-sortIcon field="prod"></p-sortIcon></th>
+                                        <th pSortableColumn="stat">Status&nbsp;<p-sortIcon field="stat"></p-sortIcon></th>
+                                        <th pSortableColumn="loc">Location&nbsp;<p-sortIcon field="loc"></p-sortIcon></th>
+                                        <th pSortableColumn="time">Time&nbsp;<p-sortIcon field="time"></p-sortIcon></th>
+                                        <th pSortableColumn="user">Participants&nbsp;<p-sortIcon field="user"></p-sortIcon></th>
+                                        <th pSortableColumn="action">Action&nbsp;<p-sortIcon field="action"></p-sortIcon></th>
                                         <th style="width: 4rem"></th>
                                     </tr>
                                 </ng-template>
-                                <ng-template pTemplate="body" let-order>
+                                <ng-template pTemplate="body" let-user>
                                     <tr>
-                                        <td>{{ order.id }}</td>
-                                        <td>{{ order.customer }}</td>
-                                        <td>{{ order.date }}</td>
-                                        <td>{{ order.amount | currency: 'USD' }}</td>
+                                        <td>{{ user.id }}</td>
+                                        <td>{{ user.prod }}</td>
+                                        <td>{{ user.time }}</td>
+                                        <td>{{ user.loc  }}</td>
                                         <td>
-                                            <p-tag [value]="order.status" [severity]="getStatusSeverity(order.status)"></p-tag>
+                                            <p-chip [label]="users.stat" [styleClass]="'p-chip--'+getSeverity(users.stat)"></p-chip>
                                         </td>
                                         <td><p-button type="button" icon="pi pi-plus"></p-button></td>
                                     </tr>
                                 </ng-template>
                                 <ng-template pTemplate="emptymessage">
                                     <tr>
-                                        <td colspan="6">There are no order for this product yet.</td>
+                                        <td colspan="6">There are no order for this user yet.</td>
                                     </tr>
                                 </ng-template>
                             </p-table>
                         </div>
                     </td>
-                </tr> -->
+                </tr>
             </ng-template>
         </p-table>
     </div>
