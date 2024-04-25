@@ -189,7 +189,7 @@ export class PositionDirective {
     this.renderer.setStyle(
       this.overlay,
       '--trigger-size',
-      `${this.overlay.getBoundingClientRect().width}px`,
+      `${this.triggerEl.getBoundingClientRect().width}px`,
       RendererStyleFlags2.DashCase,
     );
   }
