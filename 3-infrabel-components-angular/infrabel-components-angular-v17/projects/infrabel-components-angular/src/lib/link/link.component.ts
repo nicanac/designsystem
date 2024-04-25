@@ -25,6 +25,7 @@ export class LinkComponent {
   @Input() linkLabel: string;
   @Input() icon: string;
   @Input() buttonText: boolean;
+  @Input() outlined: boolean;
   @Input() styleClass: string;
 
   @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
