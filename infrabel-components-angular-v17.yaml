@@ -43,7 +43,7 @@ steps:
     workingDir: $(angularProject)
  
 - task: Npm@1
-  condition: and(succeeded())
+  condition: succeeded()
   displayName: 'publish the infrabel components package'
   inputs:
     command: publish
