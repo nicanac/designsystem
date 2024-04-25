@@ -125,6 +125,8 @@ export class TableDragComponent {
 
   selectedUser!: User;
 
+  selectedRowsIndices: number[] = [];
+
   constructor(private messageService: MessageService) {
     this.loading = false;
   }
@@ -154,5 +156,33 @@ export class TableDragComponent {
       detail: event.data.name,
     });
   }
+
+  updateSelectedRows(event: any, index: number) {
+    if (event.checked) {
+        this.selectedRowsIndices.push(index);
+    } else {
+        const selectedIndex = this.selectedRowsIndices.indexOf(index);
+        if (selectedIndex !== -1) {
+            this.selectedRowsIndices.splice(selectedIndex, 1);
+        }
+    }
+  }
+
+  onRowReorder(event: any) {
+    // Regroupez les lignes sélectionnées
+    const selectedRows = this.selectedRowsIndices.map(index => this.users[index]);
+
+    // Supprimez les lignes sélectionnées de la liste actuelle
+    this.users = this.users.filter((user, index) => !this.selectedRowsIndices.includes(index));
+
+    // Calculez la nouvelle position pour insérer les lignes sélectionnées
+    const newIndex = event.dropIndex >= event.rows.length ? event.rows.length : event.dropIndex;
+
+    // Insérez les lignes sélectionnées à la nouvelle position
+    this.users.splice(newIndex, 0, ...selectedRows);
+
+    // Effacez la sélection des lignes après le déplacement
+    this.selectedRowsIndices = [];
+  }   
 }
 
