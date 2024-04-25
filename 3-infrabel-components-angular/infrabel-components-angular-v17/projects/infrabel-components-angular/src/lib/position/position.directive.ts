@@ -110,7 +110,7 @@ export class PositionDirective {
         this.overlay =
           this.el.querySelector('.p-overlaypanel') ||
           this.document.body.querySelector('.p-overlaypanel');
-        this.centerOverlayPanel();
+        this.centerOverlay();
         this.getPositionRelativeToTrigger();
       });
     });
@@ -122,6 +122,7 @@ export class PositionDirective {
         this.overlay =
           this.el.querySelector('.p-tieredmenu-overlay') ||
           this.document.body.querySelector('.p-tieredmenu-overlay');
+        this.centerOverlay();
         this.getPositionRelativeToTrigger();
       });
     });
@@ -184,7 +185,7 @@ export class PositionDirective {
     return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
   }
 
-  private centerOverlayPanel() {
+  private centerOverlay() {
     this.renderer.setStyle(
       this.overlay,
       '--trigger-size',
