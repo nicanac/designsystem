@@ -354,7 +354,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'content-layout',
     component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 

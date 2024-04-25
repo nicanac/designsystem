@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+import { NgClass, NgIf } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -19,7 +19,7 @@ import { Breadcrumb } from './breadcrumb';
 @Component({
   selector: 'inf-breadcrumb',
   standalone: true,
-  imports: [NgIf, TieredMenuModule, PositionDirective, ButtonModule],
+  imports: [NgIf, NgClass, TieredMenuModule, PositionDirective, ButtonModule],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
