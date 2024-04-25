@@ -1,14 +1,17 @@
 <header
+  class="header-navigation"
   infEnv
-  [envName]="envName"
-> 
+  [envGroup]="envGroup"
+  [label]="envLabel"
+>
   <div class="header-navigation-wrapper">
-    <inf-appname-logo
-    title="Design System V3"
-    shortTitle="DS.V3"
-    ></inf-appname-logo>
+    <div class="header-logo">
+      <inf-appname-logo
+        title="Design System V3"
+        shortTitle="DS.V3"
+      ></inf-appname-logo>
+    </div>
 
-    
     <!-- Catalog -->
     <inf-catalog
       [btnLabel]="'app.itBackOffice' | translate"
@@ -158,9 +161,7 @@
 
     <!-- Theme switch -->
     <inf-theme-switch />
-
-</div>
-
+  </div>
 </header>
 
 <section class="section">
@@ -172,11 +173,29 @@
     Environment:
     @for (key of environmentKeys; track key) {
       <p-radioButton
-        [value]="environment[key]"
-        [(ngModel)]="envName"
-        [label]="environment[key] | firstCap"
+        [value]="key"
+        [(ngModel)]="envModel"
+        (ngModelChange)="setEnvGroup()"
+        [label]="key !== 'PRD' ? (key | firstCap) : 'NONE (= Prod)'"
       ></p-radioButton>
     }
+    <label for="envLabel">Environment tag label</label>
+    <div class="p-input-icon-right">
+      <input
+        type="text"
+        id="envLabel"
+        pInputText
+        [(ngModel)]="envLabel"
+      />
+      @if (envLabel && envLabel !== '') {
+        <i
+          class="far fa-times cursor-pointer"
+          role="button"
+          tabindex="-1"
+          (click)="envLabel = ''"
+        ></i>
+      }
+    </div>
   </div>
   <div class="section-box align-left">
     <legend><strong>Search type:</strong></legend>

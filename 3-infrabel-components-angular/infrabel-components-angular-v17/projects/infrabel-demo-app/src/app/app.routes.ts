@@ -45,6 +45,7 @@ import {
   StatusComponent,
   StepperComponent,
   TableComponent,
+  TableDragComponent,
   TablePaginatorComponent,
   TabsComponent,
   TagPageComponent,
@@ -296,7 +297,7 @@ export const listTablesRoutes: Routes = [
     path: 'table',
     component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'filters',
@@ -312,9 +313,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'drag-drop-table',
-    component: EmptyPageComponent,
+    component: TableDragComponent,
     title: 'Table Drag & Drop',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -353,7 +354,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'content-layout',
     component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 

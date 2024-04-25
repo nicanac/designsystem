@@ -1,53 +1,55 @@
 header {
-    --env-color: var(--color-cyan);
-    --env-opacity: 0;
+  --env-color: var(--color-cyan);
+  --env-opacity: 0;
 
-    &:not([ng-reflect-env-name='DEV']):not([ng-reflect-env-name='PRD']) {
-        .--action-button {
-            background-color: var(--theme-bg-items);
-        }
+  &:not([ng-reflect-env-name="PRD"]) {
+    .--action-button {
+      background-color: var(--theme-bg-items);
     }
+  }
 
-    &::before {
-        content:'';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: var(--env-color);
-        opacity: var(--env-opacity);
-        z-index: -1;
-        pointer-events: none;
-    }
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-color);
+    opacity: var(--env-opacity);
+    z-index: -1;
+    pointer-events: none;
+  }
 }
 
 .header-navigation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-l);
-    width: 100%;
-    height: var(--header-height);
-    z-index: zindex('header');
-    background-color: var(--theme-menu-surface);
-    padding: 0 var(--main-grid-margin);
-    border-bottom: var(--theme-border-divider) solid 1px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-l);
+  width: 100%;
+  height: var(--header-height);
+  z-index: zindex("header");
+  background-color: var(--theme-menu-surface);
+  padding: 0 var(--main-grid-margin);
+  border-bottom: var(--theme-border-divider) solid 1px;
 
-    .p-chip--solid {
-        background-color: var(--env-color);
+  .p-chip--solid {
+    background-color: var(--env-color);
+  }
+
+  .appname-logo {
+    svg path {
+      fill: var(--env-color);
     }
+  }
 
-
-    .appname-logo {
-        svg path {
-            fill: var(--env-color);
-        }
-    }
-
+  .p-button,
+  .p-dropdown {
+    height: 4rem;
 }
 
 .header-navigation-wrapper {
@@ -71,8 +73,27 @@ header {
             height: 100%;
         }
     }
+  }
+}
+
+.header-navigation-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-l);
+  width: 100%;
+  max-width: var(--main-grid-maxwidth);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-l);
 }
 
 .header-navigation-spacer {
-    margin-right: auto;
+  margin-right: auto;
 }

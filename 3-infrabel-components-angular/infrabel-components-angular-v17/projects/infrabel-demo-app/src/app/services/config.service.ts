@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { StorageKey } from './storage-key.enum';
+import { StorageKey } from '../../../../infrabel-components-angular/src/public-api';
 
 export enum Environment {
   DEV = 'DEV',
