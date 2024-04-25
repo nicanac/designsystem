@@ -5,7 +5,16 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
 
 
-
+trigger:
+  branches:
+    include:
+    - develop
+  paths:
+    include:
+      - ./1-infrabel-designsystem
+  tags:
+    include:
+    - 'release-prd'
 
 pool:
   vmImage: 'windows-latest'
@@ -41,7 +50,7 @@ steps:
     workingDir: $(angularProject)
  
 - task: Npm@1
-  condition: and(succeeded(),eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+  condition: succeeded()
   displayName: 'publish the infrabel designsystem package'
   inputs:
     command: publish
