@@ -195,9 +195,9 @@
     @for (key of environmentKeys; track key) {
       <p-radioButton
         [value]="key"
-        [(ngModel)]="envModel"
+        [(ngModel)]="envName"
         (ngModelChange)="setEnvGroup()"
-        [label]="key !== 'PRD' ? (key | firstCap) : 'NONE (= Prod)'"
+        [label]="key !== environment.PRD ? (key | firstCap) : 'NONE (= Prod)'"
       ></p-radioButton>
     }
     <label for="envLabel">Environment tag label</label>
@@ -206,14 +206,14 @@
         type="text"
         id="envLabel"
         pInputText
-        [(ngModel)]="envLabel"
+        [(ngModel)]="envName"
       />
-      @if (envLabel && envLabel !== '') {
+      @if (envName) {
         <i
           class="far fa-times cursor-pointer"
           role="button"
           tabindex="-1"
-          (click)="envLabel = ''"
+          (click)="envName = config.envName"
         ></i>
       }
     </div>

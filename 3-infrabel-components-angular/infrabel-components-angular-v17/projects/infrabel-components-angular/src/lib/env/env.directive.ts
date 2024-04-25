@@ -2,7 +2,6 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
-  HostBinding,
   Renderer2,
   effect,
   input,
@@ -26,8 +25,6 @@ interface CssEnvVar {
   standalone: true,
 })
 export class EnvDirective implements AfterViewInit {
-  @HostBinding('class')
-  className = 'header-navigation';
   key = EnvironmentGroup.NONE.toLowerCase();
   tag: HTMLDivElement;
 
@@ -49,17 +46,19 @@ export class EnvDirective implements AfterViewInit {
       envOpacity: 'var(--theme-env-opacity)',
     },
   };
-
   envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
   label = input<string>(undefined);
+  private _envGroup = EnvironmentGroup.NONE;
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
   ) {
     effect(() => {
+      // when input is === '', !this.envGroup() returns true so we have to check the type O_o
+      if (typeof this.envGroup() !== 'string') return;
+      this._envGroup = this.envGroup();
       this.key = this.envGroup()?.toLowerCase();
-      console.log(this.key, this.envGroup());
 
       this.handleTag();
       this.updateStyle();
@@ -75,7 +74,7 @@ export class EnvDirective implements AfterViewInit {
   private updateStyle() {
     if (!this.el) return;
     this.renderer.removeAttribute(this.el.nativeElement, 'style');
-    if (this.key === '') return;
+    if (!this.key || this.key === '') return;
     this.renderer.setAttribute(
       this.el.nativeElement,
       'style',
@@ -96,11 +95,16 @@ export class EnvDirective implements AfterViewInit {
 
   private handleTag() {
     if (!this.tag) return;
-    if (this.envGroup() === EnvironmentGroup.NONE) {
+    if (this._envGroup === EnvironmentGroup.NONE) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
     this.renderer.removeClass(this.tag, 'hidden');
-    this.tag.innerText = this.label() || this.envGroup();
+    this.tag.innerText =
+      this.label() && this.label() !== ''
+        ? this.label()
+        : this._envGroup
+          ? this._envGroup
+          : '';
   }
 }

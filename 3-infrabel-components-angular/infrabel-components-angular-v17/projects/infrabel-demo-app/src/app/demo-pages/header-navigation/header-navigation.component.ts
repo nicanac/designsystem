@@ -29,20 +29,9 @@ import { NotificationsTemplateComponent } from './components/notifications-templ
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
 import { InputTextModule } from 'primeng/inputtext';
+import { envMapper } from 'src/app/app.component';
 type NavType = 'default' | 'custom' | 'link';
 
-const envMapper = {
-  [Environment.DEV]: EnvironmentGroup.DEV,
-  [Environment.INT]: EnvironmentGroup.DEV,
-  [Environment.DEG]: EnvironmentGroup.DEV,
-  [Environment.BLD]: EnvironmentGroup.DEV,
-  [Environment.TST]: EnvironmentGroup.TST,
-  [Environment.ACC]: EnvironmentGroup.QAT,
-  [Environment.PRE]: EnvironmentGroup.PRE,
-  [Environment.EVA]: EnvironmentGroup.PRE,
-  [Environment.EDU]: EnvironmentGroup.PRE,
-  [Environment.PRD]: EnvironmentGroup.NONE,
-};
 @Component({
   selector: 'demo-header-navigation',
   standalone: true,
@@ -75,9 +64,9 @@ const envMapper = {
 })
 export class HeaderNavigationComponent {
   envMapper = envMapper;
-  envModel = this.config.envName;
-  envGroup: EnvironmentGroup = envMapper[this.envModel];
-  envLabel = '';
+  envName = this.config.envName;
+  envGroup = envMapper[this.envName];
+  environment = Environment;
   environmentGroup = EnvironmentGroup as Record<string, string>;
   environmentKeys = Object.keys(envMapper) as Environment[];
   isHelpDialogVisible = false;
@@ -149,7 +138,7 @@ export class HeaderNavigationComponent {
   ];
 
   constructor(
-    private config: ConfigService,
+    public config: ConfigService,
     private translate: TranslateService,
   ) {}
 
@@ -226,9 +215,8 @@ export class HeaderNavigationComponent {
     this.notificationsType = 'default';
     this.shoppingBasketType = 'default';
     this.showNotifButtons = false;
-    this.envLabel = '';
-    this.envModel = this.config.envName;
-    this.envGroup = envMapper[this.envModel];
+    this.envName = this.config.envName;
+    this.envGroup = envMapper[this.envName];
   }
 
   selectSearch(searchResult: any) {
@@ -272,7 +260,7 @@ export class HeaderNavigationComponent {
   }
 
   setEnvGroup() {
-    this.envGroup = envMapper[this.envModel];
+    this.envGroup = envMapper[this.envName];
   }
   private randomDate(start: Date, end: Date) {
     return new Date(
