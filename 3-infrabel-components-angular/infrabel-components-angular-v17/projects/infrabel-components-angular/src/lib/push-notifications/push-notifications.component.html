@@ -17,12 +17,12 @@
     [ariaCloseLabel]="ariaCloseLabel"
     [dismissable]="true"
     [appendTo]="appendTo"
-    [autoZIndex]="autoZIndex"
-    [baseZIndex]="baseZIndex"
     [showCloseIcon]="true"
   >
-    <h2 class="p-overlaypanel-title">{{ 'infrabel.notifications' | translate }}</h2>
-   
+    <h2 class="p-overlaypanel-title">
+      {{ 'infrabel.notifications' | translate }}
+    </h2>
+
     @if (!notifications || !notifications.length) {
       <div class="p-overlaypanel-body">
         {{ 'infrabel.noNotifications' | translate }}
@@ -37,39 +37,52 @@
           <ul class="p-overlaypanel-nav">
             @for (item of notifications; track item.id) {
               <li class="p-overlaypanel-navitem">
-              @if (item.url) {
-                <inf-link [url]="item.url" styleClass="p-overlaypanel-navlink">
-                  <div class="flex-align-center" #customTemplate>
-                    <div class="p-overlaypanel-navlinkicon">
+                @if (item.url) {
+                  <inf-link
+                    [url]="item.url"
+                    styleClass="p-overlaypanel-navlink"
+                  >
+                    <div
+                      class="flex-align-center"
+                      #customTemplate
+                    >
+                      <div class="p-overlaypanel-navlinkicon">
                         <i class="fa fa-icons"></i>
                         <span>{{ 'infrabel.now' | translate }}</span>
+                      </div>
+                      <div>
+                        <h3>{{ item.title }}</h3>
+                        <small
+                          [innerHTML]="item.description | translate"
+                        ></small>
+                      </div>
                     </div>
-                    <div>
-                      <h3>{{ item.title }}</h3>
-                      <small [innerHTML]="item.description | translate"></small>
+                  </inf-link>
+                } @else {
+                  <p-button
+                    (click)="clickNotification(item)"
+                    styleClass="p-overlaypanel-navlink"
+                  >
+                    <div
+                      class="flex-align-center"
+                      #customTemplate
+                    >
+                      <div class="p-overlaypanel-navlinkicon">
+                        <i class="fa fa-icons"></i>
+                        <span>{{ 'infrabel.now' | translate }}</span>
+                      </div>
+                      <div>
+                        <h3>{{ item.title }}</h3>
+                        <small
+                          [innerHTML]="item.description | translate"
+                        ></small>
+                      </div>
                     </div>
-                  </div>
-                </inf-link>
-              } @else {
-                <p-button 
-                (click)="clickNotification(item)"
-                styleClass="p-overlaypanel-navlink"
-                >
-                <div class="flex-align-center" #customTemplate>
-                  <div class="p-overlaypanel-navlinkicon">
-                      <i class="fa fa-icons"></i>
-                      <span>{{ 'infrabel.now' | translate }}</span>
-                  </div>
-                  <div>
-                    <h3>{{ item.title }}</h3>
-                    <small [innerHTML]="item.description | translate"></small>
-                  </div>
-                </div>
-              </p-button>
+                  </p-button>
+                }
+              </li>
             }
-          </li>
-          }
-        </ul>
+          </ul>
         </div>
       }
       @if (showButtons) {
@@ -80,12 +93,11 @@
               [buttonText]="true"
               linkLabel="infrabel.seeAll"
             ></inf-link>
-            <p-button 
-            [text]="true"
-            (click)="clear($event)"
-            >{{
-              'infrabel.clearAll' | translate
-            }}</p-button>
+            <p-button
+              [text]="true"
+              (click)="clear($event)"
+              >{{ 'infrabel.clearAll' | translate }}</p-button
+            >
           </div>
         </div>
       }

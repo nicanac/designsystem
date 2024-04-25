@@ -107,11 +107,10 @@ export class PositionDirective {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
         this.checkTrigger();
-        this.overlay =
-          this.el.querySelector('.p-overlaypanel') ||
-          this.document.body.querySelector('.p-overlaypanel');
-        this.centerOverlay();
+        this.overlay = this.host.container;
+
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
@@ -119,11 +118,9 @@ export class PositionDirective {
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
-        this.overlay =
-          this.el.querySelector('.p-tieredmenu-overlay') ||
-          this.document.body.querySelector('.p-tieredmenu-overlay');
-        this.centerOverlay();
+        this.overlay = this.host.container;
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
