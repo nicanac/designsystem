@@ -11,18 +11,13 @@ export class FallbackImageDirective {
   @Input()
   src: string;
 
-  @HostBinding('default')
-  @Input()
+  @Input({required: true})
   default: string;
 
-  @HostBinding('default')
   @Input()
   size: string;
 
   
-
-  
-
   private checkdefault = true;
 
   private localStorageThemeKey = 'inf-theme';
@@ -104,7 +99,7 @@ export class FallbackImageDirective {
 
     
   }
-  }
+   }
 
   private gettheme(): string{
 
