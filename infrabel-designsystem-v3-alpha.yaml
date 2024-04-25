@@ -57,4 +57,4 @@ steps:
     customCommand: run publishAlphaPackage
     workingDir: $(angularProject)
     publishRegistry: useFeed
-    publishFeed: i-ict-213/tt22
+    publishFeed: a1830-libraries/tt33
