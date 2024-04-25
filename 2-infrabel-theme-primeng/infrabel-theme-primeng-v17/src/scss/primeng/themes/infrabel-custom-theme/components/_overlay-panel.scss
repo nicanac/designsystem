@@ -1,5 +1,6 @@
 .p-overlaypanel {
     --overlaypanel-padding: var(--spacing-xxl);
+    --trigger-size: 0px;
 
     background-color: var(--theme-bg-page-lvl-100);
     border-radius: var(--radius-l);
@@ -7,6 +8,7 @@
     box-shadow: var(--shadow-l);
     border-color: transparent;
     padding: var(--overlaypanel-padding);
+    transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
 
     &:has(.p-overlaypanel-footer) {
         padding-bottom: var(--spacing-m);
