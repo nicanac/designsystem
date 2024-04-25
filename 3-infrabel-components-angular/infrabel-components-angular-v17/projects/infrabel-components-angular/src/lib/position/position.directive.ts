@@ -4,6 +4,7 @@ import {
   Inject,
   Input,
   Renderer2,
+  RendererStyleFlags2,
 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { TieredMenu } from 'primeng/tieredmenu';
@@ -109,6 +110,7 @@ export class PositionDirective {
         this.overlay =
           this.el.querySelector('.p-overlaypanel') ||
           this.document.body.querySelector('.p-overlaypanel');
+        this.centerOverlayPanel();
         this.getPositionRelativeToTrigger();
       });
     });
@@ -180,5 +182,14 @@ export class PositionDirective {
 
   private getHorizontalClass(isLeft = false) {
     return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
+  }
+
+  private centerOverlayPanel() {
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-size',
+      `${this.overlay.getBoundingClientRect().width}px`,
+      RendererStyleFlags2.DashCase,
+    );
   }
 }
