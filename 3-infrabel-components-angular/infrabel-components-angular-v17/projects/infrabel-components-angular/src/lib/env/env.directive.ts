@@ -33,8 +33,8 @@ export class EnvDirective implements AfterViewInit {
 
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
-      envColor: 'var(--theme-env-bld)',
-      envOpacity: '0',
+      envColor: 'var(--theme-env-dev)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
     tst: {
       envColor: 'var(--theme-functional-warning)',
