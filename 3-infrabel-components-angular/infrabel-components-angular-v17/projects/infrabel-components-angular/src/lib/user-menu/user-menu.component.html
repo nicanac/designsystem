@@ -6,7 +6,7 @@
     type="button"
     [text]="true"
     (click)="menu.toggle($event)"
-    styleClass="--action-button"
+    styleClass="header-user-button"
   >
     <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
     <i class="fas fa-caret-down"></i>
@@ -41,7 +41,7 @@
     } -->
   </p-tieredMenu>
   } @else {
-  <div class="p-button --action-button">
+  <div class="p-button  header-user-button">
     <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
   </div>
   }
@@ -51,6 +51,6 @@
       [image]="user?.picture"
       shape="circle"
     ></p-avatar>
-    {{ user?.fullname }}
+    <span>{{ user?.fullname }}</span> 
   </ng-template>
 </div>

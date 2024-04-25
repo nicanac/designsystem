@@ -88,6 +88,10 @@ header {
   max-width: var(--main-grid-maxwidth);
   margin-left: auto;
   margin-right: auto;
+
+  & > * {
+    flex-shrink: 0;
+  }
 }
 
 .header-logo {
