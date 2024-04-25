@@ -1,46 +1,36 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
-import { AppnameLogoComponent } from '../appname-logo/appname-logo.component';
-import { EnvDirective } from './env.directive';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { mockLocalStorage, mockSessionStorage } from '../test-utils.storage';
+import { AppnameLogoComponent } from '../appname-logo/appname-logo.component';
+import { EnvDirective, EnvironmentGroup } from './env.directive';
 import { By } from '@angular/platform-browser';
-import { Environment } from '../config.service';
-import { FirstCapPipe } from '../pipes/first-cap.pipe';
 
 @Component({
   template: `<header
     infEnv
-    [envName]="this.envName"
+    [envGroup]="this.envGroup"
+    [label]="label"
     #header
   >
-    <inf-appname-logo></inf-appname-logo>
+    <div class="header-logo">
+      <inf-appname-logo></inf-appname-logo>
+    </div>
   </header>`,
   standalone: true,
   imports: [EnvDirective, AppnameLogoComponent],
 })
 class TestComponent {
   @ViewChild('header') header: ElementRef;
-  envName: string;
+  envGroup: EnvironmentGroup;
+  label: string;
 }
 describe('EnvDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
   let component: TestComponent;
   let directive: EnvDirective;
 
-  const fqs = (selector: string) =>
-    fixture.nativeElement.querySelector(selector);
-
   beforeEach(async () => {
-    Object.defineProperty(window, 'sessionStorage', {
-      value: mockSessionStorage,
-      writable: true,
-    });
-    Object.defineProperty(window, 'localStorage', {
-      value: mockLocalStorage,
-      writable: true,
-    });
     TestBed.configureTestingModule({
-      imports: [AppnameLogoComponent, EnvDirective, TestComponent],
+      imports: [EnvDirective, TestComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestComponent);
@@ -52,22 +42,36 @@ describe('EnvDirective', () => {
 
     fixture.detectChanges();
   });
-  xit('should create a test component instance with style', () => {
+
+  const fqs = (selector: string) =>
+    fixture.nativeElement.querySelector(selector);
+
+  it('should create a test component instance with default env as none (Prod)', () => {
     expect(component).toBeTruthy();
-    expect(component.header.nativeElement.getAttribute('style')).toBeDefined();
-    expect(component.header.nativeElement.getAttribute('style')).toContain(
-      directive.cssEnvVars[directive.key].mainColor,
-    );
+    expect(component.header.nativeElement.getAttribute('style')).toBeFalsy();
+    // @ts-ignore
+    expect(directive._envGroup).toBe(EnvironmentGroup.NONE);
+    expect(directive.label()).toBeFalsy();
   });
   it('should create a chip element', () => {
     expect(fqs('.p-chip')).toBeDefined();
-    expect(fqs('.p-chip').innerText).toBe(
-      new FirstCapPipe().transform(Environment.ACC.toLowerCase()),
-    );
-  });
-  xit('should update values', () => {
-    component.envName = Environment.PRD;
-    fixture.detectChanges();
     expect(fqs('.p-chip').classList).toContain('hidden');
+  });
+  it('should update envgroup and style', () => {
+    component.envGroup = EnvironmentGroup.PRE;
+    fixture.detectChanges();
+    expect(fqs('.p-chip').classList).not.toContain('hidden');
+    expect(component.header.nativeElement.getAttribute('style')).toContain(
+      directive.cssEnvVars[directive.key].envColor,
+    );
+    expect(directive.tag.innerText).toBe(EnvironmentGroup.PRE);
+  });
+  it('should update label', () => {
+    component.envGroup = EnvironmentGroup.PRE;
+    component.label = 'Some Label';
+    fixture.detectChanges();
+    expect(fqs('.p-chip').classList).not.toContain('hidden');
+
+    expect(directive.tag.innerText).toBe(component.label);
   });
 });
