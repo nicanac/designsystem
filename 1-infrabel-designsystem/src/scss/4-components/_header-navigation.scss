@@ -2,7 +2,8 @@ header {
   --env-color: var(--color-cyan);
   --env-opacity: 0;
 
-  &:not([ng-reflect-env-name="PRD"]) {
+  &:not([ng-reflect-env-group=""]) {
+
     .--action-button {
       background-color: var(--theme-bg-items);
     }

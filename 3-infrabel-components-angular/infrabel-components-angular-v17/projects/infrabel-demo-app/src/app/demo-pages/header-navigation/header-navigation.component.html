@@ -6,10 +6,12 @@
 >
   <div class="header-navigation-wrapper">
     <div class="header-logo">
-      <inf-appname-logo
+      <a href="">
+        <inf-appname-logo
         title="Design System V3"
         shortTitle="DS.V3"
-      ></inf-appname-logo>
+        ></inf-appname-logo>
+      </a>
     </div>
 
     <!-- Catalog -->
@@ -17,8 +19,10 @@
       [btnLabel]="'app.itBackOffice' | translate"
       [btnSmallLabel]="'app.catalog' | translate"
       [model]="catalogItems"
+
+      class="header-navigation-spacer"
     />
-    <span class="header-navigation-spacer"></span>
+
     <!-- Search -->
     @switch (searchType) {
       @case ('link') {
@@ -44,6 +48,7 @@
         />
       }
     }
+    
     <!-- Shopping basket -->
     @switch (shoppingBasketType) {
       @case ('custom') {

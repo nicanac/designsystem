@@ -8,8 +8,12 @@
    border-radius: var(--radius-l);
    border: none;
    box-shadow: var(--shadow-l);
-
    @include text-small;
+
+   &--small {
+    min-width: 10rem;
+    width: auto;
+   }
 
    .p-menuitem {
     margin-bottom: var(--spacing-xs);
