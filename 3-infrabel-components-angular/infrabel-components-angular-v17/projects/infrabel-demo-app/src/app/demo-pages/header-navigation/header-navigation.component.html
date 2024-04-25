@@ -2,14 +2,14 @@
   class="header-navigation"
   infEnv
   [envGroup]="envGroup"
-  [label]="envName"
+  [label]="envNameInput"
 >
   <div class="header-navigation-wrapper">
     <div class="header-logo">
       <a href="">
         <inf-appname-logo
-        title="Design System V3"
-        shortTitle="DS.V3"
+          title="Design System V3"
+          shortTitle="DS.V3"
         ></inf-appname-logo>
       </a>
     </div>
@@ -25,7 +25,10 @@
     <!-- Search -->
     @switch (searchType) {
       @case ('link') {
-        <inf-search-bar url="https://infrabel.be" class="max-phone:hidden"/>
+        <inf-search-bar
+          url="https://infrabel.be"
+          class="max-phone:hidden"
+        />
       }
       @case ('custom') {
         <inf-search-bar
@@ -49,7 +52,7 @@
         />
       }
     }
-    
+
     <!-- Shopping basket -->
     @switch (shoppingBasketType) {
       @case ('custom') {
@@ -172,10 +175,13 @@
 
     <span class="header-navigation-separator"></span>
     <!-- Language switch -->
-    <inf-language-switch context="header" class="max-desktop:hidden" />
+    <inf-language-switch
+      context="header"
+      class="max-desktop:hidden"
+    />
 
     <!-- Theme switch -->
-    <inf-theme-switch class="max-tablet:hidden"/>
+    <inf-theme-switch class="max-tablet:hidden" />
 
     <button class="header-burger tablet:hidden">
       <span class="header-burger-line"></span>
@@ -206,14 +212,14 @@
         type="text"
         id="envLabel"
         pInputText
-        [(ngModel)]="envName"
+        [(ngModel)]="envNameInput"
       />
       @if (envName) {
         <i
           class="far fa-times cursor-pointer"
           role="button"
           tabindex="-1"
-          (click)="envName = config.envName"
+          (click)="envNameInput = envName"
         ></i>
       }
     </div>

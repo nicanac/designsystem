@@ -65,6 +65,7 @@ type NavType = 'default' | 'custom' | 'link';
 export class HeaderNavigationComponent {
   envMapper = envMapper;
   envName = this.config.envName;
+  envNameInput = this.envName;
   envGroup = envMapper[this.envName];
   environment = Environment;
   environmentGroup = EnvironmentGroup as Record<string, string>;
@@ -216,6 +217,7 @@ export class HeaderNavigationComponent {
     this.shoppingBasketType = 'default';
     this.showNotifButtons = false;
     this.envName = this.config.envName;
+    this.envNameInput = this.envName;
     this.envGroup = envMapper[this.envName];
   }
 
@@ -260,6 +262,7 @@ export class HeaderNavigationComponent {
   }
 
   setEnvGroup() {
+    this.envNameInput = this.envName;
     this.envGroup = envMapper[this.envName];
   }
   private randomDate(start: Date, end: Date) {
