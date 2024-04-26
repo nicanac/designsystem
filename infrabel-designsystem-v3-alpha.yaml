@@ -54,7 +54,7 @@ steps:
   displayName: 'publish the infrabel designsystem package'
   inputs:
     command: 'custom'
-    customCommand: run publishAlphaPackage
-    workingDir: $(angularProject)
+    customCommand: run publishAlphaPackageAzure
+    workingDir: $(resultFolder)
     publishRegistry: useFeed
     publishFeed: a1830-libraries/tt33
