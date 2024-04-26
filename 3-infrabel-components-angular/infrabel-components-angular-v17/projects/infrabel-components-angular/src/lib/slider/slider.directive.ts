@@ -123,20 +123,29 @@ export class SliderDirective implements AfterViewInit {
 
   private createTooltips(): void {
     const valueArray = this.range
-      ? <Array<number>>[this.slider.min, this.slider.max]
+      ? [this.slider.min, this.slider.max]
       : [0];
-    this.cursorElements = Array.from(
-      this.slider.el.nativeElement.querySelectorAll(
-        '.p-slider-handle',
-      ) as HTMLSpanElement[],
-    );
 
-    for (
-      let i = 0;
-      i < valueArray.length && i < this.cursorElements.length;
-      i++
-    ) {
-      this.createTooltipForCursor(this.cursorElements[i]);
+    const cursorElements = Array.from(
+      this.slider.el.nativeElement.querySelectorAll('.p-slider-handle')
+    ) as HTMLSpanElement[];
+
+    if (cursorElements.length !== valueArray.length) {
+      console.warn(
+        `Number of cursor elements (${cursorElements.length}) does not match the number of values (${valueArray.length}) in slider`,
+      );
+      return;
+    }
+
+    this.cursorElements = cursorElements;
+
+    for (let i = 0; i < valueArray.length; i++) {
+      const cursorElement = this.cursorElements[i];
+      if (!cursorElement) {
+        console.warn(`Cursor element for value ${valueArray[i]} not found`);
+        continue;
+      }
+      this.createTooltipForCursor(cursorElement);
     }
   }
 
