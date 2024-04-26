@@ -1,3 +1,4 @@
+import { CounterDirective } from './../../../../../../../infrabel-components-angular/src/lib/counter/counter.directive';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -13,7 +14,13 @@ import {
   standalone: true,
   templateUrl: './sb-template.component.html',
   styles: '',
-  imports: [InputNumberModule, ButtonModule, FormsModule, TranslateModule],
+  imports: [
+    CounterDirective,
+    InputNumberModule,
+    ButtonModule,
+    FormsModule,
+    TranslateModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SBTemplateComponent {

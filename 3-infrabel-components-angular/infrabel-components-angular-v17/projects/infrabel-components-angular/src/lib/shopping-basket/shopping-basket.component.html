@@ -43,21 +43,15 @@
                   <small [innerHTML]="item.description"></small>
                   @if (item.maxNumberOfItems > 1) {
                     <p-inputNumber
+                      infCounter
                       [(ngModel)]="item.numberOfItems"
                       [ngModelOptions]="{ standalone: true }"
-                      inputId="integeronly"
-                      inputId="horizontal"
-                      [showButtons]="true"
-                      buttonLayout="horizontal"
-                      spinnerMode="horizontal"
-                      incrementButtonIcon="fa fa-plus"
-                      decrementButtonIcon="fa fa-minus"
+                      [inputId]="item.id"
                       (onInput)="changeNumberOfItems($event, item.id)"
                       [min]="0"
                       [max]="item.maxNumberOfItems"
-                      infCounter
                       styleClass="p-inputnumber--small"
-                    ></p-inputNumber>
+                    />
                   }
                 </div>
                 <p-button

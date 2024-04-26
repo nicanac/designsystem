@@ -17,6 +17,7 @@ import { PositionDirective } from '../position/position.directive';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 import { LinkComponent } from '../link/link.component';
+import { CounterDirective } from '../counter/counter.directive';
 
 export interface ShoppingBasketItem {
   id: string;
@@ -35,6 +36,7 @@ export interface ShoppingBasketItem {
     ButtonModule,
     FormsModule,
     InfBadgeDirective,
+    CounterDirective,
     LinkComponent,
     InputNumberModule,
     PositionDirective,
