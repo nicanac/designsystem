@@ -11,6 +11,12 @@
     border-radius: var(--radius-l);
     box-shadow: var(--shadow-l);
 
+    &.p-overlaypanel-flipped {
+        &.p-overlay--left {
+            transform: translateX(calc(50% - (#{var(--trigger-size)} / 2))) !important;
+        }
+    }
+
     &:has(.p-overlaypanel-footer) {
         padding-bottom: var(--spacing-m);
     }
