@@ -109,6 +109,7 @@ export class SliderDirective implements AfterViewInit {
     let regexp = this.range
       ? `^-?\\d+ ?- ?-?\\d+${this.unit}$`
       : `^-?\\d+${this.unit}$`;
+
     if (this.unit.includes('€')) this.unit = this.unit.replace(' ', '');
     if (this.unit === '€') {
       regexp = regexp.replace(this.unit, '').replace('^', `^${this.unit} `);
@@ -217,7 +218,6 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private attachInputEvents() {
-    const inputEvent = !this.step && !this.range ? 'keyup' : 'blur';
     fromEvent(this.input, 'keydown')
       .pipe(
         filter((e: KeyboardEvent) =>
@@ -256,15 +256,39 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private handleWrongCharacters(e: Event) {
-    if (!this.regexp.test((<HTMLInputElement>e.target).value)) {
+    this.handleZeroValues();
+    if (!this.regexp.test(this.input.value)) {
       this.input.value = this.prevInputValue;
       this.onWrongCharacters.emit();
-      return;
+      return true;
+    }
+    return false;
+  }
+  private handleZeroValues() {
+    const rawValue = this.getValueFromInput();
+    let formatToZero = false;
+
+    if (rawValue === 0) {
+      this.value = rawValue;
+      formatToZero = true;
+    }
+    if (typeof rawValue !== 'number' && rawValue.some((x) => x === 0)) {
+      if (rawValue.length < 2) rawValue.push(this.max);
+      if (rawValue[1] <= rawValue[0]) rawValue[1] = this.max;
+      this.value = rawValue;
+      formatToZero = true;
+    }
+    if (formatToZero) {
+      this.updateInputValue();
+      this.prevInputValue = this.input.value;
+      this.prevValue = this.value;
+      this.slider.writeValue(this.value);
+      this.updateTooltipsValues();
     }
   }
 
   private handleInputValueChange(e: Event) {
-    this.handleWrongCharacters(e);
+    if (this.handleWrongCharacters(e)) return;
     this.value = this.getNewValue();
     this.slider.writeValue(this.value);
     this.updateTooltipsValues();
@@ -309,7 +333,9 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private getRawNumberValue(val: string) {
-    return parseInt(val.replace(this.unit, ''));
+    val = val.replace(new RegExp(`[ +]?${this.unit}[ +]?`), '');
+    if (!val) val = '0';
+    return parseInt(val);
   }
 
   private getSteppedValue(value: number) {
@@ -323,20 +349,20 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private getGappedValue(val: number[]) {
-    const gap = this.step
-      ? this.step
-      : this.slider.el.nativeElement
-          .querySelector('.p-slider-handle')
-          .getBoundingClientRect().width * 1.5; // WHY * 1.5 ?? Please explain, anybody O_o
-
+    const handleElement = this.slider.el.nativeElement.querySelector(
+      '.p-slider-handle',
+    ) as HTMLDivElement;
+    const gap = this.step || handleElement.offsetWidth * 1.5;
     if (val[1] - val[0] <= gap) {
-      val[this.slider.handleIndex] =
-        this.slider.handleIndex === 1
-          ? Math.min(val[0] + gap, this.slider.max)
-          : Math.max(val[1] - gap, this.slider.min);
-      this.slider.writeValue(val);
+      const minVal = this.slider.handleIndex === 1 ? val[0] + gap : val[0];
+      const maxVal = this.slider.handleIndex === 0 ? val[1] - gap : val[1];
+      const newVal = [
+        Math.max(minVal, this.slider.min),
+        Math.min(maxVal, this.slider.max),
+      ];
+      this.slider.writeValue(newVal);
+      return newVal;
     }
-
     return val;
   }
 
