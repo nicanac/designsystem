@@ -150,10 +150,10 @@ export class PositionDirective {
     this.host.onHide
       .pipe(take(1))
       .subscribe(() =>
-        this.renderer.removeClass(this.triggerEl, 'is-modal-open'),
+        this.renderer.removeClass(this.triggerEl, '--extended'),
       );
 
-    this.renderer.addClass(this.triggerEl, 'is-modal-open');
+    this.renderer.addClass(this.triggerEl, '--extended');
     const refData = this.triggerEl.getBoundingClientRect();
     const overlayData = this.overlay.getBoundingClientRect();
     this.renderer.addClass(
