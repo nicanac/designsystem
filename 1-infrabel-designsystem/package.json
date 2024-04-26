@@ -12,6 +12,8 @@
     "buildAlphaPackage": "npm version prerelease --preid=alpha && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd dist && npm publish",
     "publishAlphaPackage": "cd dist && npm publish --tag alpha",
+    "publishAlphaPackageAzure": "npm publish --tag alpha",
+
     "icons": "npx tsx icons.ts"
   },
   "author": "",
