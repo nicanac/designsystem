@@ -49,12 +49,9 @@ steps:
     customCommand: run buildAlphaPackage
     workingDir: $(angularProject)
  
-- task: Npm@1
-  condition: succeeded()
-  displayName: 'publish the infrabel designsystem package'
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish artifact'
   inputs:
-    command: 'custom'
-    customCommand: run publishAlphaPackageAzure
-    workingDir: $(resultFolder)
-    publishRegistry: useFeed
-    publishFeed: a1830-libraries/tt33
+    ArtifactName: '$(ArtifactName)'
+    PathtoPublish: '$(resultFolder)'
