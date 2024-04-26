@@ -49,6 +49,7 @@ export class AppComponent {
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     private config: ConfigService,
+
   ) {
     InfUtils.handleInputFocus(this.document, this.renderer);
     this.envName = this.config.envName;

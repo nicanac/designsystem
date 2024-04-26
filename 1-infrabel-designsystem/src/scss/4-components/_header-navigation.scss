@@ -2,9 +2,12 @@ header {
   --env-color: var(--color-cyan);
   --env-opacity: 0;
 
-  &:not([ng-reflect-env-name="PRD"]) {
+  &:not([ng-reflect-env-group=""]) {
+
     .--action-button {
-      background-color: var(--theme-bg-items);
+      &, &:hover {
+        background-color: var(--theme-bg-items);
+      }
     }
   }
 
@@ -50,11 +53,28 @@ header {
   .p-button,
   .p-dropdown {
     height: 4rem;
+}
 
-    .p-inputtext {
-      padding-top: 1rem;
-      padding-bottom: 1rem;
-      height: 100%;
+.header-navigation-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-l);
+    width: 100%;
+    max-width: var(--main-grid-maxwidth);
+    margin-left: auto;
+    margin-right: auto;
+
+    
+    .p-button,
+    .p-dropdown {
+        height: 4rem;
+
+        .p-inputtext {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            height: 100%;
+        }
     }
   }
 }
@@ -68,6 +88,10 @@ header {
   max-width: var(--main-grid-maxwidth);
   margin-left: auto;
   margin-right: auto;
+
+  & > * {
+    flex-shrink: 0;
+  }
 }
 
 .header-logo {
@@ -79,4 +103,17 @@ header {
 
 .header-navigation-spacer {
   margin-right: auto;
+}
+
+
+.header-navigation-separator {
+  display: inline-block;
+  width: 1px;
+  height: 2rem;
+  background-color: var(--theme-border-divider);
+  
+  &:has(+ inf-language-switch)  {
+    margin-right: -.4rem;
+  }
+
 }

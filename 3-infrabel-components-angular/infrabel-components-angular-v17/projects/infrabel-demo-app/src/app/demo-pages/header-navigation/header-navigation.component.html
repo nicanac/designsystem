@@ -2,14 +2,16 @@
   class="header-navigation"
   infEnv
   [envGroup]="envGroup"
-  [label]="envName"
+  [label]="envNameInput"
 >
   <div class="header-navigation-wrapper">
     <div class="header-logo">
-      <inf-appname-logo
-        title="Design System V3"
-        shortTitle="DS.V3"
-      ></inf-appname-logo>
+      <a href="">
+        <inf-appname-logo
+          title="Design System V3"
+          shortTitle="DS.V3"
+        ></inf-appname-logo>
+      </a>
     </div>
 
     <!-- Catalog -->
@@ -17,12 +19,16 @@
       [btnLabel]="'app.itBackOffice' | translate"
       [btnSmallLabel]="'app.catalog' | translate"
       [model]="catalogItems"
+      class="max-desktop:hidden"
     />
     <span class="header-navigation-spacer"></span>
     <!-- Search -->
     @switch (searchType) {
       @case ('link') {
-        <inf-search-bar url="https://infrabel.be" />
+        <inf-search-bar
+          url="https://infrabel.be"
+          class="max-phone:hidden"
+        />
       }
       @case ('custom') {
         <inf-search-bar
@@ -30,6 +36,7 @@
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
           (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
+          class="max-phone:hidden"
         >
           <search-template
             #customTemplate
@@ -41,9 +48,11 @@
         <inf-search-bar
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
+          class="max-phone:hidden"
         />
       }
     }
+
     <!-- Shopping basket -->
     @switch (shoppingBasketType) {
       @case ('custom') {
@@ -57,6 +66,7 @@
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
+          class="max-phone:hidden"
         >
           <sb-template
             #customTemplate
@@ -75,6 +85,7 @@
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
+          class="max-phone:hidden"
         />
       }
     }
@@ -85,6 +96,7 @@
         <inf-push-notifications
           [notifications]="notifications"
           url="/header-navigation"
+          class="max-phone:hidden"
         />
       }
       @case ('custom') {
@@ -97,6 +109,7 @@
           (onClear)="clearNotifications()"
           (onShow)="showNotifications()"
           (onHide)="hideNotifications()"
+          class="max-phone:hidden"
         >
           <notifications-template
             #customTemplate
@@ -114,6 +127,7 @@
           (onClear)="clearNotifications()"
           (onShow)="showNotifications()"
           (onHide)="hideNotifications()"
+          class="max-phone:hidden"
         />
       }
     }
@@ -131,6 +145,7 @@
           icon="far fa-message-question"
           btnLabel="app.showFaq"
           url="https://infrabel.be"
+          class="max-desktop:hidden"
         ></inf-help>
       }
       @case ('custom') {
@@ -139,6 +154,7 @@
           icon="far fa-message-question"
           btnLabel="app.showFaq"
           (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+          class="max-desktop:hidden"
         >
           <help-template
             [faqItems]="faqItems"
@@ -152,15 +168,26 @@
           [faqItems]="faqItems"
           icon="far fa-message-question"
           btnLabel="app.showFaq"
+          class="max-desktop:hidden"
         />
       }
     }
 
+    <span class="header-navigation-separator"></span>
     <!-- Language switch -->
-    <inf-language-switch context="header" />
+    <inf-language-switch
+      context="header"
+      class="max-desktop:hidden"
+    />
 
     <!-- Theme switch -->
-    <inf-theme-switch />
+    <inf-theme-switch class="max-tablet:hidden" />
+
+    <button class="header-burger tablet:hidden">
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+    </button>
   </div>
 </header>
 
@@ -185,14 +212,14 @@
         type="text"
         id="envLabel"
         pInputText
-        [(ngModel)]="envName"
+        [(ngModel)]="envNameInput"
       />
       @if (envName) {
         <i
           class="far fa-times cursor-pointer"
           role="button"
           tabindex="-1"
-          (click)="envName = config.envName"
+          (click)="envNameInput = envName"
         ></i>
       }
     </div>
