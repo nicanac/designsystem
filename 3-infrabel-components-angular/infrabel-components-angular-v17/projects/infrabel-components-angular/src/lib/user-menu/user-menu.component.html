@@ -46,11 +46,19 @@
   </div>
   }
   <ng-template #userTemplate>
-    <p-avatar
-      [icon]="!user?.picture ? 'fa fa-user' : null"
-      [image]="user?.picture"
-      shape="circle"
-    ></p-avatar>
-    <span>{{ user?.fullname }}</span> 
+    @if(showIcon) {
+      <p-avatar
+        icon="fa fa-user"
+        shape="circle"
+      ></p-avatar>
+    } @else {
+      <p-avatar
+        [image]="user?.picture"
+        [label]="!user?.picture && initials"
+        shape="circle"
+      >
+      </p-avatar>
+    }
+    <span>{{ user?.fullname }}</span>
   </ng-template>
 </div>
