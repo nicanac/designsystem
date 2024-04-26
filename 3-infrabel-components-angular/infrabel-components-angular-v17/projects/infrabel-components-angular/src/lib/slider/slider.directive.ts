@@ -235,10 +235,18 @@ export class SliderDirective implements AfterViewInit {
               ? this.getSteppedValue(this.prevValue)
               : this.prevValue.map((v) => this.getSteppedValue(v));
       });
-
-    fromEvent(this.input, inputEvent)
+    fromEvent(this.input, 'keyup')
       .pipe(this.destroy$())
-      .subscribe((e: Event) => this.handleInputValueChange(e));
+      .subscribe((e: Event) =>
+        !this.step && !this.range
+          ? this.handleInputValueChange(e)
+          : this.handleWrongCharacters(e),
+      );
+    if (this.step || this.range) {
+      fromEvent(this.input, 'blur')
+        .pipe(this.destroy$())
+        .subscribe((e: Event) => this.handleInputValueChange(e));
+    }
   }
 
   private getValueFromInput() {
@@ -247,12 +255,16 @@ export class SliderDirective implements AfterViewInit {
       : this.getRawNumberValue(this.input.value);
   }
 
-  private handleInputValueChange(e: Event) {
+  private handleWrongCharacters(e: Event) {
     if (!this.regexp.test((<HTMLInputElement>e.target).value)) {
       this.input.value = this.prevInputValue;
       this.onWrongCharacters.emit();
       return;
     }
+  }
+
+  private handleInputValueChange(e: Event) {
+    this.handleWrongCharacters(e);
     this.value = this.getNewValue();
     this.slider.writeValue(this.value);
     this.updateTooltipsValues();
