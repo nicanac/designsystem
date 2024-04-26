@@ -93,10 +93,6 @@ export class ShoppingBasketComponent extends OverlayPanelWrapperBaseComponent {
     this.itemsChange.emit(items);
   }
   private removeItem(id: string, val: number) {
-    if (val <= 0) {
-      this.deleteItem(id);
-      return;
-    }
     const items = this.items.map((sbItem) =>
       sbItem.id !== id
         ? sbItem
