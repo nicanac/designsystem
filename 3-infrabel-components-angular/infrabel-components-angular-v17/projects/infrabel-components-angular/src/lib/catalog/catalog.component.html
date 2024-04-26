@@ -1,24 +1,27 @@
 <div #container>
-  <p-button
-    #btn
-    type="button"
-    [text]="true"
-    [plain]="true"
-    (click)="menu.toggle($event)"
-  >
-    <div class="p-link">
-      <small>{{ btnSmallLabel }}</small>
-      <div>{{ btnLabel }}</div>
+  <button #btn class="
+    p-button 
+    p-button-text 
+    flex-align-center 
+    gap-xs
+    p-s
+    no-border
+    color-text
+    " 
+    (click)="menu.toggle($event)">
+    <div style="text-align: left;">
+      <small class="color-text-light">{{ btnSmallLabel }}</small><br> 
+      <span class="flex gap-xs">{{ btnLabel }} <i class="fas fa-caret-down mb-xs ml-xs" style="align-self: flex-end"></i></span>
     </div>
-    <i class="fas fa-caret-down"></i>
-  </p-button>
-  <p-menu
+  </button>
+  <p-tieredMenu
     #menu
     [infPosition]="menu"
     [infPositionFrom]="btn"
     [model]="model"
     [popup]="true"
     appendTo="body"
+    styleClass="p-tieredmenu--small"
   >
     @if(itemTemplate) {
     <ng-template
@@ -29,14 +32,15 @@
         *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
       ></ng-template>
     </ng-template>
-    } @if(startTemplate) {
-    <ng-template pTemplate="start">
-      <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
-    </ng-template>
-    } @if(endTemplate) {
-    <ng-template pTemplate="end">
-      <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
-    </ng-template>
-    }
-  </p-menu>
+    } 
+    <!-- @if(startTemplate) {
+      <ng-template pTemplate="start">
+        <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
+      </ng-template>
+      } @if(endTemplate) {
+      <ng-template pTemplate="end">
+        <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
+      </ng-template>
+      } -->
+  </p-tieredMenu>
 </div>

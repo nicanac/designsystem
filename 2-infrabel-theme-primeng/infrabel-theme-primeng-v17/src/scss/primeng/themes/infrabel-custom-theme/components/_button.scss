@@ -103,11 +103,13 @@ p-button {
             color: var(--theme-disabled-text);
         }
     }
+
+
+    &:has(.p-avatar) {
+        padding-left: var(--spacing-s);
+    }
+
 }
-
-
-
-
 
 
 .p-button-label {

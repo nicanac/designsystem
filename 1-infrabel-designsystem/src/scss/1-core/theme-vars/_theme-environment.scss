@@ -1,0 +1,15 @@
+// Environment Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+  (
+    "env-dev": (
+      "light": var(--color-grey-500),
+      "dark": var(--color-grey-400)
+    ),
+    "env-opacity": (
+      "light": .12,
+      "dark": .15
+    ),
+  ),
+  $theme-colors
+);

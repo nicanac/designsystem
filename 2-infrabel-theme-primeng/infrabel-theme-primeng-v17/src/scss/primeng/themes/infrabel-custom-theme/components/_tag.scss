@@ -31,26 +31,11 @@ p-tag {
     padding: var(--spacing-xs) var(--spacing-s);
     border-radius: 10rem;
 
-    @include no-touch-device {
-        &:hover {
-            background-color: var(--theme-tag-hover-surface);
-            border-color: var(--theme-tag-hover-border);
-            color: var(--theme-tag-hover-text);            
-        }
-    }
 
     .p-highlight & {
         background-color: var(--theme-tag-active-surface);
         border-color: var(--theme-tag-active-border);
         color: var(--theme-tag-active-text);
-
-        @include no-touch-device {
-            &:hover {
-                background-color: var(--theme-tag-active-hover-surface);
-                border-color: var(--theme-tag-active-hover-border);
-                color: var(--theme-tag-active-hover-text);            
-            }
-        }
     }
 
     .p-disabled & {
@@ -82,24 +67,33 @@ p-tag {
 }
 
 .p-tag-set {
-    @include touch-device {
-        width: 100%;
-    }
-
+ 
     .p-tag {
         cursor: pointer;
         user-select: none;
 
-        // &:hover {
-        //     color: var(--theme-tag-hover-text);
-        // }
+        @include no-touch-device {
+            &:hover {
+                background-color: var(--theme-tag-hover-surface);
+                border-color: var(--theme-tag-hover-border);
+                color: var(--theme-tag-hover-text);            
+            }
+        }
+    }
+
+    .p-highlight .p-tag  {
+        @include no-touch-device {
+            &:hover {
+                background-color: var(--theme-tag-active-hover-surface);
+                border-color: var(--theme-tag-active-hover-border);
+                color: var(--theme-tag-active-hover-text);            
+            }
+        }
     }
 }
 
-.p-tag-list {
-    display: flex;
-    gap: var(--spacing-m);
-    flex-wrap: wrap;
+.p-tag-container {
+    width: 100%;
 
     @include touch-device {
         flex-wrap: nowrap;
@@ -109,5 +103,15 @@ p-tag {
         scroll-behavior: smooth;
         scroll-snap-align: start;
         @include hide-scrollbar;
+    }
+}
+
+.p-tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+
+  @include touch-device {
+      flex-wrap: nowrap;
     }
 }

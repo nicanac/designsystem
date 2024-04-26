@@ -27,6 +27,7 @@ import {
 })
 export class DemoActionMenuComponent {
   inputSwitchChecked: false;
+  inputSwitchChecked2: false;
   items: MenuItem[];
 
   constructor() {

@@ -1,6 +1,7 @@
 <!-- Button -->
 <section class="section">
-  <demo-page-title />
+  <h2 class="section-title">Overlays</h2>
+  <demo-page-title subtitle />
   <div class="section-box">
     <inf-push-notifications
       [notifications]="[]"
@@ -24,37 +25,41 @@
       (onHide)="hideNotifications()"
     >
       @if (notifications && notifications?.length) {
-        <ul #customTemplate>
+        <ul class="p-overlaypanel-nav" #customTemplate>
           @for (item of notifications; track item.id) {
-            <li class="flex">
-              <i class="far fa-sun-bright"></i>
-              <div>
+            <li class="p-overlaypanel-navitem">
                 @if (item.url) {
-                  <inf-link [url]="item.url">
-                    <div #customTemplate>
-                      <h4>{{ item.title }}</h4>
-                      <div [innerHTML]="item.description | translate"></div>
+                  <inf-link [url]="item.url"
+                  styleClass="p-overlaypanel-navlink"
+                  >
+                    <div class="flex-align-center" #customTemplate>
+                      <div class="p-overlaypanel-navlinkicon">
+                        <i class="fa fa-icons"></i>
+                        <span>{{ 'infrabel.now' | translate }}</span>
+                      </div>
+                      <div>
+                        <h3>{{ item.title }}</h3>
+                        <small [innerHTML]="item.description | translate"></small>
+                      </div>
                     </div>
                   </inf-link>
                 } @else {
                   <p-button
-                    [style]="{
-                      'flex-direction': 'column',
-                      'font-weight': 'inherit',
-                      'background-color': 'transparent',
-                      'color': 'black'
-                    }"
                     (click)="notificationsComponent.clickNotification(item)"
+                    styleClass="p-overlaypanel-navlink"
                   >
-                    <h4>{{ item.title }}</h4>
-                    <div [innerHTML]="item.description | translate"></div>
+                    <div class="flex-align-center" #customTemplate>
+                      <div class="p-overlaypanel-navlinkicon">
+                          <i class="fa fa-icons"></i>
+                          <span>{{ 'infrabel.now' | translate }}</span>
+                      </div>
+                      <div>
+                        <h3>{{ item.title }}</h3>
+                        <small [innerHTML]="item.description | translate"></small>
+                      </div>
+                    </div>
                   </p-button>
                 }
-                <p>
-                  Sometimes due to technical issues (translations etc), a custom
-                  template will be needed in the overlay panel.
-                </p>
-              </div>
             </li>
           }
         </ul>

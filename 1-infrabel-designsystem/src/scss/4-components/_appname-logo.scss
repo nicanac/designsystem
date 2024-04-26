@@ -1,5 +1,4 @@
 .appname-logo {
-  
     position: relative;
     display: flex;
     align-items: center;
@@ -13,6 +12,11 @@
         flex-direction: column;
         gap: 0;
     }
+}
+
+a:has(.appname-logo) {
+    text-decoration: none;
+    color: var(--theme-text);
 }
 
 .appname-logo-icon {

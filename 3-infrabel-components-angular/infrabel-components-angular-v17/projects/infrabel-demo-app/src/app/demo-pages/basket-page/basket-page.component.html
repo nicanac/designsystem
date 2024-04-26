@@ -1,0 +1,87 @@
+<!-- Button -->
+<section class="section">
+  <demo-page-title />
+  <div class="section-box">
+    <inf-shopping-basket
+      checkoutUrl="https://infrabel.be"
+      [(items)]="emptyBasket"
+      (itemsChange)="changeSBItems($event)"
+      (onAddItem)="addItemToBasket($event)"
+      (onDeleteItem)="deleteItemFromBasket($event)"
+      (onRemoveItem)="removeItemFromBasket($event)"
+      (onShow)="showBasket()"
+      (onHide)="hideBasket()"
+    />
+  </div>
+  <div class="section-box">
+    <inf-shopping-basket
+      [(items)]="shoppingBasketItems"
+      (itemsChange)="changeSBItems($event)"
+      (onAddItem)="addItemToBasket($event)"
+      (onDeleteItem)="deleteItemFromBasket($event)"
+      (onRemoveItem)="removeItemFromBasket($event)"
+      (onShow)="showBasket()"
+      (onHide)="hideBasket()"
+      #sb
+      checkoutUrl="/header-navigation"
+    >
+      Content is projected inside a predefined overlaypanel. You don't have any
+      choice on the type of overlay
+      @if (shoppingBasketItems && shoppingBasketItems?.length) {
+        <ul>
+          @for (item of shoppingBasketItems; track item.id) {
+            <li class="flex">
+              <i class="far fa-sun-bright"></i>
+              <div>
+                <h4>{{ item.title }}</h4>
+                <div [innerHTML]="item.description"></div>
+                <p>
+                  Sometimes due to technical issues (translations etc), a custom
+                  template will be needed in the overlay panel.
+                </p>
+                @if (item.maxNumberOfItems > 1) {
+                  <p-inputNumber
+                    [(ngModel)]="item.numberOfItems"
+                    [ngModelOptions]="{ standalone: true }"
+                    inputId="integeronly"
+                    inputId="horizontal"
+                    [showButtons]="true"
+                    buttonLayout="horizontal"
+                    spinnerMode="horizontal"
+                    decrementButtonClass="p-button-danger"
+                    incrementButtonClass="p-button-success"
+                    incrementButtonIcon="fa fa-plus"
+                    decrementButtonIcon="fa fa-minus"
+                    (onInput)="sb.changeNumberOfItems($event, item.id)"
+                    [min]="0"
+                    [max]="item.maxNumberOfItems"
+                  ></p-inputNumber>
+                }
+              </div>
+              <p-button
+                icon="far fa-trash"
+                [attr.aria-label]="'infrabel.delete' | translate"
+                (click)="sb.deleteItem(item.id)"
+              ></p-button>
+            </li>
+          }
+        </ul>
+      } @else {
+        {{ 'infrabel.shoppingBasket.empty' | translate }}
+      }
+    </inf-shopping-basket>
+  </div>
+  <div class="section-box">
+    <inf-shopping-basket
+      checkoutUrl="https://infrabel.be"
+      [(items)]="shoppingBasketItems"
+      (itemsChange)="changeSBItems($event)"
+      (onAddItem)="addItemToBasket($event)"
+      (onDeleteItem)="deleteItemFromBasket($event)"
+      (onRemoveItem)="removeItemFromBasket($event)"
+      (onShow)="showBasket()"
+      (onHide)="hideBasket()"
+    />
+  </div>
+</section>
+

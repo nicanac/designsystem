@@ -45,10 +45,10 @@ body:has(demo-menu.--is-hidden) {
 
 .section {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
+  grid-template-columns: 1fr;
 
-  @include media("max", 480) {
-    grid-template-columns: 1fr;
+  @include media("min", 480) {
+    grid-template-columns: repeat(auto-fill, minmax(34rem, 1fr));
   }
 
   grid-gap: 1rem;
@@ -101,6 +101,7 @@ body:has(demo-menu.--is-hidden) {
   border-radius: var(--radius-l);
   background-color: var(--theme-bg-page-lvl-100);
   border: solid var(--theme-border-divider) 1px;
+  // overflow: auto;
 
   &.--transparent {
     background-color: transparent;
