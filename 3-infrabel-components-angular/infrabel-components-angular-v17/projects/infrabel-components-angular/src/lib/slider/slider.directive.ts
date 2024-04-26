@@ -16,10 +16,6 @@ import { InfUtils } from '../inf-utils';
   selector: '[infSlider]',
   standalone: true,
 })
-/**
- * Directive for managing tooltips associated with a slider.
- * This directive listens for changes in the slider value and updates the tooltips accordingly.
- */
 export class SliderDirective implements AfterViewInit {
   @Input() unit = '';
   @Input() step: number;
@@ -185,15 +181,11 @@ export class SliderDirective implements AfterViewInit {
       value = `0${this.unit}`;
     }
     if (typeof this._value === 'number') {
-      if (keepMinus && Object.is(this.value, -0)) {
-        value = `-${this._value.toString()}${this.unit}`;
-      } else {
-        value = `${this._value.toString()}${this.unit}`;
-      }
+      value = this.getSingleValueAsString(this._value, keepMinus);
     } else {
       value =
         this._value
-          .map((x) => (keepMinus && Object.is(x, -0) ? `-${x}` : x.toString()))
+          .map((x) => this.getSingleValueAsString(x, keepMinus))
           .join(' - ') + this.unit;
     }
     if (this.unit === '€') {
@@ -201,6 +193,16 @@ export class SliderDirective implements AfterViewInit {
     }
 
     this.input.value = value;
+  }
+
+  private getSingleValueAsString(value: number, keepMinus = false) {
+    let stringValue = '';
+    if (keepMinus && Object.is(value, -0)) {
+      stringValue = `-${this._value.toString()}${this.unit}`;
+    } else {
+      stringValue = `${this._value.toString()}${this.unit}`;
+    }
+    return stringValue;
   }
 
   private createInput() {
