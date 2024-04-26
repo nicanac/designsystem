@@ -38,12 +38,10 @@ export class OverlayPanelWrapperBaseComponent
 
   ngAfterViewInit(): void {
     this.overlay.onShow.pipe(this.destroy$()).subscribe(() => {
-      const focusableElement = this.overlay.container.querySelector(
+       (this.overlay.container.querySelector(
         'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
-      ) as any;
-      if (focusableElement) {
-        focusableElement.focus();
-      }
+      ) as any)?.focus();
+      
     });
   }
   override show(event: any, target?: any) {
