@@ -28,7 +28,7 @@ export class SliderComponent {
   unit = '€';
   min = 0;
   max = 500;
-  value1 = 0;
+  value1 = -10;
   value2 = 0;
   value3!: number;
   value4 = 0;

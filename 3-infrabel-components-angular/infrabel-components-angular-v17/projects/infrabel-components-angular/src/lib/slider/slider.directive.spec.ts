@@ -259,7 +259,6 @@ describe('SliderDirective', () => {
 
     it('should go to min value if value[0] < to min is typed in input', () => {
       const expectedText = `${component.min}${component.unit}`;
-
       input.value = `-1 - 100${component.unit}`;
       input.dispatchEvent(new KeyboardEvent('keydown'));
       input.dispatchEvent(new FocusEvent('blur'));

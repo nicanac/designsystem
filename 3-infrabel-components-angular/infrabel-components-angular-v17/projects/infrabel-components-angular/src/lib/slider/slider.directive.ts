@@ -10,7 +10,8 @@ import {
 import { Slider } from 'primeng/slider';
 import { filter, fromEvent } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-
+// TODO: handle € -
+// TODO: gap broken
 @Directive({
   selector: '[infSlider]',
   standalone: true,
@@ -65,6 +66,7 @@ export class SliderDirective implements AfterViewInit {
   @Input('infSlider') set value(val: number | number[]) {
     if (this.isInitialized) {
       this._value = this.range ? this.getGappedValue(<Array<number>>val) : val;
+
       this.updateInputValue();
     } else {
       this._value = val;
@@ -176,15 +178,24 @@ export class SliderDirective implements AfterViewInit {
     }
   }
 
-  private updateInputValue() {
+  private updateInputValue(keepMinus = false) {
     if (!this.input) return;
-
-    let value =
-      typeof this._value === 'undefined'
-        ? `0${this.unit}`
-        : typeof this._value === 'number'
-          ? `${this._value.toString()}${this.unit}`
-          : `${this._value.join(' - ')}${this.unit}`;
+    let value;
+    if (typeof this._value === 'undefined') {
+      value = `0${this.unit}`;
+    }
+    if (typeof this._value === 'number') {
+      if (keepMinus && Object.is(this.value, -0)) {
+        value = `-${this._value.toString()}${this.unit}`;
+      } else {
+        value = `${this._value.toString()}${this.unit}`;
+      }
+    } else {
+      value =
+        this._value
+          .map((x) => (keepMinus && Object.is(x, -0) ? `-${x}` : x.toString()))
+          .join(' - ') + this.unit;
+    }
     if (this.unit === '€') {
       value = `${this.unit} ${value.replace(this.unit, '')}`;
     }
@@ -242,18 +253,22 @@ export class SliderDirective implements AfterViewInit {
               ? this.getSteppedValue(this.prevValue)
               : this.prevValue.map((v) => this.getSteppedValue(v));
       });
+
+    // Events can be different for single non stepped sliders
     fromEvent(this.input, 'keyup')
       .pipe(this.destroy$())
-      .subscribe((e: Event) =>
+      .subscribe(() =>
         !this.step && !this.range
-          ? this.handleInputValueChange(e)
-          : this.handleWrongCharacters(e),
+          ? this.handleInputValueChange()
+          : this.handleWrongCharacters(),
       );
-    if (this.step || this.range) {
-      fromEvent(this.input, 'blur')
-        .pipe(this.destroy$())
-        .subscribe((e: Event) => this.handleInputValueChange(e));
-    }
+    fromEvent(this.input, 'blur')
+      .pipe(this.destroy$())
+      .subscribe(() =>
+        !this.step && !this.range
+          ? this.updateValues()
+          : this.handleInputValueChange(),
+      );
   }
 
   private getValueFromInput() {
@@ -262,7 +277,7 @@ export class SliderDirective implements AfterViewInit {
       : this.getRawNumberValue(this.input.value);
   }
 
-  private handleWrongCharacters(e: Event) {
+  private handleWrongCharacters() {
     this.handleZeroValues();
     if (!this.regexp.test(this.input.value)) {
       this.input.value = this.prevInputValue;
@@ -275,30 +290,33 @@ export class SliderDirective implements AfterViewInit {
     const rawValue = this.getValueFromInput();
     let formatToZero = false;
 
-    if (rawValue === 0) {
-      this.value = rawValue;
+    if (Object.is(rawValue, 0)) {
+      this._value = rawValue;
       formatToZero = true;
     }
-    if (typeof rawValue !== 'number' && rawValue.some((x) => x === 0)) {
+    if (typeof rawValue !== 'number' && rawValue.some((x) => Object.is(x, 0))) {
       if (rawValue.length < 2) rawValue.push(this.max);
       if (rawValue[1] <= rawValue[0]) rawValue[1] = this.max;
-      this.value = rawValue;
+      this._value = rawValue;
       formatToZero = true;
     }
     if (formatToZero) {
-      this.updateInputValue();
-      this.prevInputValue = this.input.value;
-      this.prevValue = this.value;
-      this.slider.writeValue(this.value);
-      this.updateTooltipsValues();
+      this.updateValues(!this.range);
     }
   }
 
-  private handleInputValueChange(e: Event) {
-    if (this.handleWrongCharacters(e)) return;
-    this.value = this.getNewValue();
-    this.slider.writeValue(this.value);
+  private updateValues(keepMinus = false) {
+    this.updateInputValue(keepMinus);
+    this.prevInputValue = this.input.value;
+    this.prevValue = this._value;
+    this.slider.writeValue(this._value);
     this.updateTooltipsValues();
+  }
+
+  private handleInputValueChange() {
+    if (this.handleWrongCharacters()) return;
+    this._value = this.getNewValue();
+    this.updateValues(!this.range);
   }
 
   private getNewValue() {
@@ -342,7 +360,7 @@ export class SliderDirective implements AfterViewInit {
   private getRawNumberValue(val: string) {
     val = val.replace(new RegExp(`[ +]?${this.unit}[ +]?`), '');
     if (!val) val = '0';
-    return parseInt(val);
+    return parseFloat(val);
   }
 
   private getSteppedValue(value: number) {

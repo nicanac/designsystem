@@ -112,7 +112,6 @@ export class HeaderNavigationComponent {
   private randomNotifications = [
     {
       id: Math.random().toString(36).substring(2),
-      isRead: false,
       time: this.randomDate(new Date(2012, 0, 1), new Date()),
       title: 'Notification with RouterLink',
       description: 'app.notificationText',
@@ -121,7 +120,6 @@ export class HeaderNavigationComponent {
     },
     {
       id: Math.random().toString(36).substring(2),
-      isRead: false,
       time: this.randomDate(new Date(2012, 0, 1), new Date()),
       title: 'Notification with url',
       description: 'app.notificationText',
@@ -130,7 +128,6 @@ export class HeaderNavigationComponent {
     },
     {
       id: Math.random().toString(36).substring(2),
-      isRead: false,
       time: this.randomDate(new Date(2012, 0, 1), new Date()),
       title: 'Notification as actionButton',
       description: 'app.notificationText',

@@ -82,7 +82,6 @@ describe('PushNotificationsComponent', () => {
       {
         description: 'NOTIFICATION DESCRIPTION',
         id: '',
-        isRead: false,
         time: new Date(),
         title: 'NOTIFICATION TITLE',
       },
@@ -110,7 +109,6 @@ describe('PushNotificationsComponent', () => {
       {
         description: 'NOTIFICATION DESCRIPTION',
         id: '',
-        isRead: false,
         time: new Date(),
         title: 'NOTIFICATION TITLE',
       },
