@@ -93,14 +93,11 @@
             <ng-template pTemplate="body" let-users let-rowData let-columns="columns" let-index="rowIndex">
                 <tr [pSelectableRow]="users" [pSelectableRowIndex]="index" [pReorderableRow]="index"
                 (pReorderableRowChange)="onRowReorder($event)">
-                    <!-- <td>
-                        <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
-                    </td> -->
-                    <td  class="cell--shrink">
-                        <p-tableCheckbox [value]="users" (onChange)="updateSelectedRows($event, index)"></p-tableCheckbox>
-                    </td>
                     <td>
                         <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
+                    </td>
+                    <td  class="cell--shrink">
+                        <p-tableCheckbox [value]="users" (onChange)="updateSelectedRows($event, index)"></p-tableCheckbox>
                     </td>
                     <td>
                         <strong>{{ users.prod }}</strong> <br>
