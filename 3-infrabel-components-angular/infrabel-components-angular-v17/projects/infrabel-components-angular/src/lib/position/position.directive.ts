@@ -189,5 +189,11 @@ export class PositionDirective {
       `${this.triggerEl.getBoundingClientRect().width}px`,
       RendererStyleFlags2.DashCase,
     );
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-position-left',
+      `${this.triggerEl.getBoundingClientRect().left}px`,
+      RendererStyleFlags2.DashCase,
+    );
   }
 }

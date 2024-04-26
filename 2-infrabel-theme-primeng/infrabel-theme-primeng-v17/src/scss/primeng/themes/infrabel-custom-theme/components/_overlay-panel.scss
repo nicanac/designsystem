@@ -4,6 +4,7 @@
 
     padding: var(--overlaypanel-padding);
     margin: 0;
+    left: var(--trigger-position-left) !important;
     transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
     background-color: var(--theme-bg-page-lvl-100);
     color: var(--theme-text);
@@ -12,9 +13,9 @@
     box-shadow: var(--shadow-l);
 
     &.p-overlaypanel-flipped {
-        &.p-overlay--left {
-            transform: translateX(calc(50% - (#{var(--trigger-size)} / 2))) !important;
-        }
+        // &.p-overlay--left {
+        //     transform: translateX(calc(50% - (#{var(--trigger-size)} / 2))) !important;
+        // }
     }
 
     &:has(.p-overlaypanel-footer) {
