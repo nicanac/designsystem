@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
-import { Menu, MenuModule } from 'primeng/menu';
+import { TieredMenu, TieredMenuModule } from 'primeng/tieredmenu';
 import { PositionDirective } from '../position/position.directive';
 export interface User {
   [key: string]: string;
@@ -16,13 +16,13 @@ export interface User {
     AvatarModule,
     ButtonModule,
     NgTemplateOutlet,
-    MenuModule,
+    TieredMenuModule,
     PositionDirective,
   ],
   templateUrl: './user-menu.component.html',
   styleUrl: './user-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class UserMenuComponent extends Menu {
+export class UserMenuComponent extends TieredMenu {
   @Input() user: User;
 }

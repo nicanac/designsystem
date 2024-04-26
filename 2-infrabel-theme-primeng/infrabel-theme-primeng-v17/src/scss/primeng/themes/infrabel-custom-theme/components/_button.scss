@@ -104,6 +104,11 @@ p-button {
         }
     }
 
+
+    &:has(.p-avatar) {
+        padding-left: var(--spacing-s);
+    }
+
 }
 
 
