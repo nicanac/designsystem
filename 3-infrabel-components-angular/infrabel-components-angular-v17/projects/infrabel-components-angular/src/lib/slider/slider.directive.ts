@@ -357,7 +357,25 @@ export class SliderDirective implements AfterViewInit {
     return value;
   }
 
-  private getGappedValue(val: number[]) {
+private getGappedValue(val: number[]) {
+    const handleElement = this.slider.el.nativeElement
+      .querySelector('.p-slider-handle') as HTMLDivElement;
+    const gap = this.step || handleElement.offsetWidth * 1.5;
+
+    if (val[1] - val[0] <= gap) {
+      const minVal = this.slider.handleIndex === 1 ? val[0] + gap : val[0];
+      const maxVal = this.slider.handleIndex === 0 ? val[1] - gap : val[1];
+      const newVal = [
+        Math.max(minVal, this.slider.min),
+        Math.min(maxVal, this.slider.max),
+      ];
+
+      this.slider.writeValue(newVal);
+      return newVal;
+    }
+
+    return val;
+  }
     const handleElement = this.slider.el.nativeElement.querySelector(
       '.p-slider-handle',
     ) as HTMLDivElement;
