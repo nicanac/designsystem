@@ -135,6 +135,7 @@
     <!-- User menu -->
     <inf-user-menu
       [user]="user"
+      [showIcon]="showIcon"
       [model]="userMenuItems"
     />
 
@@ -298,10 +299,20 @@
   <div class="section-box">
     <p-button
       class="mb-2"
+      (click)="toggleUserIcon()"
+    >Toggle user icon</p-button
+    >
+    <p-button
+      class="mb-2"
       (click)="toggleUserPicture()"
       >Toggle user picture</p-button
     >
-    <p-button (click)="toggleUserMenu()">Toggle user menu</p-button>
+    <p-button
+      class="mb-2"
+      (click)="toggleUserMenu()"
+      >Toggle user menu</p-button
+    >
+    <p-button (click)="toggleUserInitials()">Toggle user initials</p-button>
   </div>
 
   <div class="section-box">
