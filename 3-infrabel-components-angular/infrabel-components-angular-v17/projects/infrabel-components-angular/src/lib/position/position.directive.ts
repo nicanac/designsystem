@@ -4,6 +4,7 @@ import {
   Inject,
   Input,
   Renderer2,
+  RendererStyleFlags2,
 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { TieredMenu } from 'primeng/tieredmenu';
@@ -106,10 +107,10 @@ export class PositionDirective {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
         this.checkTrigger();
-        this.overlay =
-          this.el.querySelector('.p-overlaypanel') ||
-          this.document.body.querySelector('.p-overlaypanel');
+        this.overlay = this.host.container;
+
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
@@ -117,10 +118,9 @@ export class PositionDirective {
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
-        this.overlay =
-          this.el.querySelector('.p-tieredmenu-overlay') ||
-          this.document.body.querySelector('.p-tieredmenu-overlay');
+        this.overlay = this.host.container;
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
@@ -180,5 +180,20 @@ export class PositionDirective {
 
   private getHorizontalClass(isLeft = false) {
     return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
+  }
+
+  private centerOverlay() {
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-size',
+      `${this.triggerEl.getBoundingClientRect().width}px`,
+      RendererStyleFlags2.DashCase,
+    );
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-position-left',
+      `${this.triggerEl.getBoundingClientRect().left}px`,
+      RendererStyleFlags2.DashCase,
+    );
   }
 }

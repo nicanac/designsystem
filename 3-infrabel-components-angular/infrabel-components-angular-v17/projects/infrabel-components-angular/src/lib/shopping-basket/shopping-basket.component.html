@@ -7,15 +7,15 @@
   [ariaCloseLabel]="ariaCloseLabel"
   [dismissable]="true"
   [appendTo]="appendTo"
-  [autoZIndex]="autoZIndex"
-  [baseZIndex]="baseZIndex"
   [showCloseIcon]="true"
 >
-  <h2 class="p-overlaypanel-title">{{ 'infrabel.shoppingBasket' | translate }}</h2>
+  <h2 class="p-overlaypanel-title">
+    {{ 'infrabel.shoppingBasket' | translate }}
+  </h2>
 
   @if (!items || !items?.length) {
     <div class="p-overlaypanel-body">
-    {{ 'infrabel.shoppingBasket.empty' | translate }}
+      {{ 'infrabel.shoppingBasket.empty' | translate }}
     </div>
   } @else {
     @if (customTemplate) {
@@ -25,47 +25,49 @@
     } @else {
       <div class="p-overlaypanel-body">
         <ul class="p-overlaypanel-nav">
-        @for (item of items; track item.id) {
-          <li class="p-overlaypanel-navitem">
-            
-            <div class="p-overlaypanel-navlink --basket flex-align-center" #customTemplate>
-            @if (item.icon) {
-              <div class="p-overlaypanel-navlinkicon --basket">
-                <i [class]="item.icon"></i>
+          @for (item of items; track item.id) {
+            <li class="p-overlaypanel-navitem">
+              <div
+                class="p-overlaypanel-navlink --basket flex-align-center"
+                #customTemplate
+              >
+                @if (item.icon) {
+                  <div class="p-overlaypanel-navlinkicon --basket">
+                    <i [class]="item.icon"></i>
+                  </div>
+                }
+                <div>
+                  <h3>{{ item.title }}</h3>
+                  <small [innerHTML]="item.description"></small>
+                  @if (item.maxNumberOfItems > 1) {
+                    <p-inputNumber
+                      [(ngModel)]="item.numberOfItems"
+                      [ngModelOptions]="{ standalone: true }"
+                      inputId="integeronly"
+                      inputId="horizontal"
+                      [showButtons]="true"
+                      buttonLayout="horizontal"
+                      spinnerMode="horizontal"
+                      incrementButtonIcon="fa fa-plus"
+                      decrementButtonIcon="fa fa-minus"
+                      (onInput)="changeNumberOfItems($event, item.id)"
+                      [min]="0"
+                      [max]="item.maxNumberOfItems"
+                      infCounter
+                      styleClass="p-inputnumber--small"
+                    ></p-inputNumber>
+                  }
+                </div>
+                <p-button
+                  icon="far fa-trash"
+                  [text]="true"
+                  class="p-overlaypanel-navitem-remove"
+                  [attr.aria-label]="'infrabel.delete' | translate"
+                  (click)="deleteItem(item.id)"
+                ></p-button>
               </div>
-            }
-              <div>
-                <h3>{{ item.title }}</h3>
-                <small [innerHTML]="item.description"></small>
-                @if (item.maxNumberOfItems > 1) {
-                  <p-inputNumber
-                  [(ngModel)]="item.numberOfItems"
-                  [ngModelOptions]="{ standalone: true }"
-                  inputId="integeronly"
-                  inputId="horizontal"
-                  [showButtons]="true"
-                  buttonLayout="horizontal"
-                  spinnerMode="horizontal"
-                  incrementButtonIcon="fa fa-plus"
-                  decrementButtonIcon="fa fa-minus"
-                  (onInput)="changeNumberOfItems($event, item.id)"
-                  [min]="0"
-                  [max]="item.maxNumberOfItems"
-                  infCounter
-                  styleClass="p-inputnumber--small"
-                ></p-inputNumber>
-              }
-              </div>
-              <p-button
-                icon="far fa-trash"
-                [text]="true"
-                class="p-overlaypanel-navitem-remove"
-                [attr.aria-label]="'infrabel.delete' | translate"
-                (click)="deleteItem(item.id)"
-              ></p-button>
-            </div>
-          </li>
-        }
+            </li>
+          }
         </ul>
       </div>
     }
