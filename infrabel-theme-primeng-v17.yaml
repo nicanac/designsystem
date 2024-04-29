@@ -25,7 +25,7 @@ variables:
 steps:
 - task: npmAuthenticate@0
   inputs:
-    workingFile: '$(angularProject)/.npmrc'
+    workingFile: '$(projectFolder)/.npmrc'
     
 - task: NodeTool@0
   inputs:
@@ -35,14 +35,14 @@ steps:
   displayName: 'Restore the package (npm install)'
   inputs:
     command: 'install'
-    workingDir: '$(angularProject)'
+    workingDir: '$(projectFolder)'
  
 - task: Npm@1
   displayName: 'Build the library'
   inputs:
     command: 'custom'
     customCommand: run buildPackage
-    workingDir: $(angularProject)
+    workingDir: $(projectFolder)
  
 - task: PublishBuildArtifacts@1
   displayName: 'Publish artifact'
