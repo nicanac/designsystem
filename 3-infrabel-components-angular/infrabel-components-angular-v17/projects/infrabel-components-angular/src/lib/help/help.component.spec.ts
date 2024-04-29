@@ -13,6 +13,7 @@ import { DialogModule } from 'primeng/dialog';
         <p-dialog
           #overlay
           [modal]="true"
+          [visible]="true"
           >Custom Template Content</p-dialog
         >
       </div>
@@ -54,12 +55,9 @@ describe('TestHostComponent includes HelpComponent with custom template', () => 
     expect(component).toBeTruthy();
   });
   it('should render a template when customTemplate is provided in HelpComponent', () => {
-    const infHelpElement = byCss('inf-help');
-    const customTemplateContent = byCss('div', infHelpElement);
-
     const expectedTemplateContent = 'Custom Template Content';
-
-    expect(customTemplateContent.nativeElement.innerText).toBe(
+    expect(byCss('.p-dialog')).toBeTruthy();
+    expect(byCss('.p-dialog-content').nativeElement.innerText).toBe(
       expectedTemplateContent,
     );
   });
