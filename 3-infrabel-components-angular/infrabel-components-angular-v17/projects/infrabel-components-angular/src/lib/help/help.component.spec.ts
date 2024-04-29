@@ -4,14 +4,21 @@ import { Component, DebugElement } from '@angular/core';
 import { HelpComponent } from './help.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
+import { DialogModule } from 'primeng/dialog';
 
 @Component({
   template: `
     <inf-help>
-      <div #customTemplate>Custom Template Content</div>
+      <div #customTemplate>
+        <p-dialog
+          #overlay
+          [modal]="true"
+          >Custom Template Content</p-dialog
+        >
+      </div>
     </inf-help>
   `,
-  imports: [HelpComponent],
+  imports: [HelpComponent, DialogModule],
   standalone: true,
 })
 class TestHostComponent {}
@@ -206,9 +213,9 @@ describe('HelpComponent', () => {
 
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       const accordionTabElement =
-      overlayPanelContentElement.nativeElement.querySelectorAll(
-        '.p-accordion-tab',
-      );
+        overlayPanelContentElement.nativeElement.querySelectorAll(
+          '.p-accordion-tab',
+        );
 
       expect(accordionTabElement).toBeTruthy();
       expect(accordionTabElement.length).toBe(component.faqItems.length);
