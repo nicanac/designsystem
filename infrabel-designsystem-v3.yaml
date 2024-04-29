@@ -33,7 +33,7 @@ steps:
 - task: NodeTool@0
   inputs:
     versionSource: 'spec'
-    versionSpec: '17.x'
+    versionSpec: '18.19'
 - task: Npm@1
   displayName: 'Restore the package (npm install)'
   inputs:
