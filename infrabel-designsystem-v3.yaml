@@ -23,7 +23,7 @@ pool:
 variables:
   angularProject: './1-infrabel-designsystem'
   resultFolder: './1-infrabel-designsystem/dist'
-  ArtifactName: 'infrabel-designsystem-prd'
+  artifactName: 'infrabel-designsystem'
 
 ###################
 # Restore - Build #
@@ -53,5 +53,5 @@ steps:
 - task: PublishBuildArtifacts@1
   displayName: 'Publish artifact'
   inputs:
-    ArtifactName: '$(ArtifactName)'
+    ArtifactName: '$(artifactName)'
     PathtoPublish: '$(resultFolder)'

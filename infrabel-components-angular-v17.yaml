@@ -20,7 +20,7 @@ pool:
 variables:
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
-  ArtifactName: 'infrabel-components-prd'
+  artifactName: 'infrabel-components'
 
 ###################
 # Restore - Build #
@@ -50,5 +50,5 @@ steps:
 - task: PublishBuildArtifacts@1
   displayName: 'Publish artifact'
   inputs:
-    ArtifactName: '$(ArtifactName)'
+    ArtifactName: '$(artifactName)'
     PathtoPublish: '$(resultFolder)'
