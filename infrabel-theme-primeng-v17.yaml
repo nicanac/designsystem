@@ -62,5 +62,5 @@ steps:
 - task: PublishBuildArtifacts@1
   displayName: 'Publish artifact'
   inputs:
-    ArtifactName: '$(artifactNames)'
+    ArtifactName: '$(artifactName)'
     PathtoPublish: '$(resultFolder)'
