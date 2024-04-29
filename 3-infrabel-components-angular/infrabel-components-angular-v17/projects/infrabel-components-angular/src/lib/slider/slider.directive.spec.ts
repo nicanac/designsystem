@@ -129,6 +129,18 @@ describe('SliderDirective', () => {
       expect(handle.style.left).toBe('40%');
     });
 
+    it('should go to zero if we delete value in input', () => {
+      const expectedText = `${component.unit} 0`;
+
+      input.value = `${component.unit} `;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new FocusEvent('keyup'));
+      fixture.detectChanges();
+      expect(input.value).toBe(expectedText);
+      expect(tooltip.innerText).toBe(expectedText);
+      expect(handle.style.left).toBe('0%');
+    });
+
     it('should come back to previous value if a letter is typed in input', () => {
       const expectedText = `${component.unit} 200`;
 
@@ -243,6 +255,18 @@ describe('SliderDirective', () => {
       expect(input.value).toBe(`200 - 400${component.unit}`);
       expect(tooltips[0].innerText).toBe(expectedText);
       expect(handles[0].style.left).toBe('40%');
+    });
+
+    it('should go to zero if we delete value[0] in input', () => {
+      const expectedText = `0 - ${component.max}${component.unit}`;
+
+      input.value = ` - ${component.max}${component.unit}`;
+      input.dispatchEvent(new KeyboardEvent('keydown'));
+      input.dispatchEvent(new KeyboardEvent('keyup'));
+      fixture.detectChanges();
+      expect(input.value).toBe(expectedText);
+      expect(tooltips[0].innerText).toBe('0%');
+      expect(handles[0].style.left).toBe('0%');
     });
 
     it('should go to max value if value[1] > to max is typed in input', () => {
