@@ -10,7 +10,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
       #input
       infCounter
       [(ngModel)]="value"
-      inputId="horizontal"
+      [min]="0"
+      [max]="5"
+      inputId="id"
       styleClass="p-inputnumber--small"
     />
   `,
@@ -20,7 +22,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 class TestComponent {
   @ViewChild('input')
   input: InputNumber;
-  acValue: string;
+  value = 3;
 }
 
 describe('CounterDirective', () => {
@@ -41,5 +43,24 @@ describe('CounterDirective', () => {
 
   it('should create a test component', () => {
     expect(component).toBeTruthy();
+    expect(component.input.showButtons).toBeTruthy();
+    expect(component.input.buttonLayout).toBe('horizontal');
+    expect(component.input.incrementButtonIcon).toBe('fa fa-plus');
+    expect(component.input.decrementButtonIcon).toBe('fa fa-minus');
+  });
+  it('should disable incrementing button', () => {
+    component.value = 5;
+    fixture.detectChanges();
+    expect(
+      fqs('.p-inputnumber-button-up').getAttribute('disabled'),
+    ).toBeTruthy();
+  });
+
+  it('should disable decrementing button', () => {
+    component.value = 0;
+    fixture.detectChanges();
+    expect(
+      fqs('.p-inputnumber-button-down').getAttribute('disabled'),
+    ).toBeTruthy();
   });
 });
