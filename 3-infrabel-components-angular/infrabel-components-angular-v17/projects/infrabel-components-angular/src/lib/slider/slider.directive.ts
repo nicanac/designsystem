@@ -8,10 +8,9 @@ import {
   Renderer2,
 } from '@angular/core';
 import { Slider } from 'primeng/slider';
-import { filter, fromEvent } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-// TODO: handle € -
-// TODO: gap broken
+import { filter, fromEvent } from 'rxjs';
+
 @Directive({
   selector: '[infSlider]',
   standalone: true,
@@ -60,12 +59,9 @@ export class SliderDirective implements AfterViewInit {
   }
 
   @Input('infSlider') set value(val: number | number[]) {
+    this._value = this.range ? this.getGappedValue(<Array<number>>val) : val;
     if (this.isInitialized) {
-      this._value = this.range ? this.getGappedValue(<Array<number>>val) : val;
-
       this.updateInputValue();
-    } else {
-      this._value = val;
     }
     this.updateTooltipsValues();
   }
@@ -181,7 +177,9 @@ export class SliderDirective implements AfterViewInit {
       value = `0${this.unit}`;
     }
     if (typeof this._value === 'number') {
-      value = this.getSingleValueAsString(this._value, keepMinus);
+      value = `${this.getSingleValueAsString(this._value, keepMinus)}${
+        this.unit
+      }`;
     } else {
       value =
         this._value
@@ -191,16 +189,15 @@ export class SliderDirective implements AfterViewInit {
     if (this.unit === '€') {
       value = `${this.unit} ${value.replace(this.unit, '')}`;
     }
-
     this.input.value = value;
   }
 
   private getSingleValueAsString(value: number, keepMinus = false) {
     let stringValue = '';
     if (keepMinus && Object.is(value, -0)) {
-      stringValue = `-${this._value.toString()}${this.unit}`;
+      stringValue = `-${value.toString()}`;
     } else {
-      stringValue = `${this._value.toString()}${this.unit}`;
+      stringValue = `${value.toString()}`;
     }
     return stringValue;
   }
@@ -361,7 +358,7 @@ export class SliderDirective implements AfterViewInit {
 
   private getRawNumberValue(val: string) {
     val = val.replace(new RegExp(`[ +]?${this.unit}[ +]?`), '');
-    if (!val) val = '0';
+    if (!val || val === '-') val = '0';
     return parseFloat(val);
   }
 
@@ -379,11 +376,11 @@ export class SliderDirective implements AfterViewInit {
     const handleElement = this.slider.el.nativeElement.querySelector(
       '.p-slider-handle',
     ) as HTMLDivElement;
-    const gap = this.step || handleElement.offsetWidth * 1.5;
+    const gap = this.step || handleElement.offsetWidth;
 
-    if (val[1] - val[0] <= gap) {
-      const minVal = this.slider.handleIndex === 1 ? val[0] + gap : val[0];
-      const maxVal = this.slider.handleIndex === 0 ? val[1] - gap : val[1];
+    if (val[1] - val[0] < gap) {
+      const minVal = this.slider.handleIndex === 1 ? val[1] - gap : val[0];
+      const maxVal = this.slider.handleIndex === 0 ? val[0] + gap : val[1];
       const newVal = [
         Math.max(minVal, this.slider.min),
         Math.min(maxVal, this.slider.max),
@@ -392,7 +389,6 @@ export class SliderDirective implements AfterViewInit {
       this.slider.writeValue(newVal);
       return newVal;
     }
-
     return val;
   }
 
