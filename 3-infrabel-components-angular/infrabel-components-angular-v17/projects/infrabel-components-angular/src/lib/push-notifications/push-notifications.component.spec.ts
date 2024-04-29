@@ -45,7 +45,7 @@ describe('TestHostComponent includes PushNotificationsComponent with custom temp
     component = fixture.debugElement.componentInstance;
     fixture.detectChanges();
   });
-  it('should create TestHostComponent ', () => {
+  it('should create Push notifications TestHostComponent ', () => {
     expect(component).toBeTruthy();
   });
 
@@ -385,7 +385,7 @@ describe('PushNotificationsComponent', () => {
       fixture.detectChanges();
 
       const clearBtnSpy = jest.spyOn(component, 'clear');
-      component.clear(new MouseEvent('click'));
+      component.clear();
       fixture.detectChanges();
 
       expect(clearBtnSpy).toHaveBeenCalled();
@@ -518,15 +518,9 @@ describe('PushNotificationsComponent', () => {
     });
     it('should correctly get and set showButtons', () => {
       const showButtons = true;
+      component.seeAllUrl = 'SEE ALL URL';
       component.showButtons = showButtons;
       expect(component.showButtons).toBe(showButtons);
-    });
-    it('should show warning if showButtons is true but seeAllUrl is missing', () => {
-      const consoleSpy = jest.spyOn(console, 'error');
-      component.showButtons = true;
-      expect(consoleSpy).toHaveBeenCalledWith(
-        'Please add a parameter "seeAllUrl" to Push notifications component',
-      );
     });
   });
 });

@@ -48,17 +48,19 @@ describe('CounterDirective', () => {
     expect(component.input.incrementButtonIcon).toBe('fa fa-plus');
     expect(component.input.decrementButtonIcon).toBe('fa fa-minus');
   });
-  it('should disable incrementing button', () => {
+  it('should disable incrementing button', async () => {
     component.value = 5;
     fixture.detectChanges();
+    await fixture.whenStable();
     expect(
       fqs('.p-inputnumber-button-up').getAttribute('disabled'),
     ).toBeTruthy();
   });
 
-  it('should disable decrementing button', () => {
+  it('should disable decrementing button', async () => {
     component.value = 0;
     fixture.detectChanges();
+    await fixture.whenStable();
     expect(
       fqs('.p-inputnumber-button-down').getAttribute('disabled'),
     ).toBeTruthy();

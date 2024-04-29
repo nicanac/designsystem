@@ -60,7 +60,7 @@
           #sb
           checkoutUrl="/header-navigation"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
@@ -79,7 +79,7 @@
         <inf-shopping-basket
           checkoutUrl="https://infrabel.be"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
@@ -300,7 +300,7 @@
     <p-button
       class="mb-2"
       (click)="toggleUserIcon()"
-    >Toggle user icon</p-button
+      >Toggle user icon</p-button
     >
     <p-button
       class="mb-2"

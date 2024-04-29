@@ -36,6 +36,7 @@ describe('TestHostComponent includes HelpComponent with custom template', () => 
     await TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
+        DialogModule,
         TestHostComponent,
         TranslateModule.forRoot(),
       ],
