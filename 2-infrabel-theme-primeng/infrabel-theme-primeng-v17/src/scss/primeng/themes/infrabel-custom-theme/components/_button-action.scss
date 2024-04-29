@@ -35,4 +35,11 @@
                 height: 5.6rem;
             }
         }
+
+        // Extended buttons (modal opened)
+        .--extended &,
+        &.--extended {
+            @include color-btn-transparent('active'); 
+            border-color: currentColor;   
+        }
     }
