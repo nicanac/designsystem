@@ -15,12 +15,14 @@
   <ng-content #content></ng-content>
   <p-skeleton
     #skeleton
+    [height]="testHeight"
+    [width]="testWidth"
     appRainbow
-    
+    [skeleton]="skeleton"
   ></p-skeleton>
 </div>
 
-<input type="text" appRainbow />
+<input #input type="text" appRainbow [skeleton]="input"/>
 
 <!--
 [style]="{

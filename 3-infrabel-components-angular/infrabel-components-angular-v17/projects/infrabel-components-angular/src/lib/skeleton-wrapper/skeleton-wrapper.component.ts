@@ -24,9 +24,13 @@ export class SkeletonWrapperComponent implements AfterViewInit {
   @ViewChild('contentDiv') contentDiv: ElementRef;
   @ViewChild('content') content: ElementRef;
   @ViewChild('skeleton') skeleton: Skeleton;
+  @ViewChild('skeleton') skeletonElementRef: ElementRef;
 
   @HostBinding('style.width') width = 'var(--skeleton-width)';
   @HostBinding('style.height') height = 'var(--skeleton-height)';
+
+  testWidth = '100%';
+  testHeight = '50px';
 
   constructor(private cd: ChangeDetectorRef) {}
 
@@ -40,11 +44,27 @@ export class SkeletonWrapperComponent implements AfterViewInit {
       'Content type ' + type + ' with rect ' + JSON.stringify(contentRect),
     );
 
+    this.testHeight = contentRect.height + 'px';
+    this.testWidth = contentRect.width + 'px';
+
     setTimeout(() => {
       this.width = contentRect.width + 'px';
       this.height = contentRect.height + 'px';
+      this.testHeight = contentRect.height + 'px';
+
       this.cd.detectChanges();
-    });
+    }, 5000);
+
+    console.log('Skeleton ' + JSON.stringify(this.skeleton));
+    this.skeleton.height = '500px';
+    
+    console.log('SkeletonElementRef ' + JSON.stringify(this.skeletonElementRef));
+    console.log('SkeletonElementRefNativeElem ' + JSON.stringify(this.skeletonElementRef.nativeElement));
+    this.skeletonElementRef.nativeElement
+      .querySelectorAll('.div')
+      .forEach(
+        (messageEl: HTMLDivElement) => console.log('Found div')
+      );
 
     this.cd.detectChanges();
     //     const contentWidth = this.renderer.selectRootElement(this.content.nativeElement).offsetWidth;
