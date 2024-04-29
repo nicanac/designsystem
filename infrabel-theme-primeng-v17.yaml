@@ -12,7 +12,7 @@ trigger:
       - ./2-infrabel-theme-primeng
   tags:
     include:
-    - 'release'
+    - 'release-alpha-*'
 
 pool:
   vmImage: "windows-latest"

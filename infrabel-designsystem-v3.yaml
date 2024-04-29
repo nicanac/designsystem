@@ -14,7 +14,7 @@ trigger:
       - ./1-infrabel-designsystem
   tags:
     include:
-    - 'release'
+    - 'release-alpha-*'
 
 pool:
   vmImage: 'windows-latest'
