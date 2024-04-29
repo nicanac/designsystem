@@ -108,6 +108,7 @@ export class HeaderNavigationComponent {
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
+  showIcon = true;
 
   private randomNotifications = [
     {
@@ -150,12 +151,15 @@ export class HeaderNavigationComponent {
     ];
   }
 
+  toggleUserIcon() {
+    this.showIcon = true;
+  }
+
   toggleUserPicture() {
+    this.showIcon = false;
     this.user = {
       ...this.user,
-      picture: !this.user.picture
-        ? '../../../assets/images/avatar-picture.png'
-        : undefined,
+      picture: '../../../assets/images/avatar-picture.png'
     };
   }
 
@@ -176,6 +180,14 @@ export class HeaderNavigationComponent {
             icon: 'fa fa-sign-out',
           },
         ];
+  }
+
+  toggleUserInitials(): void {
+    this.showIcon = false;
+    this.user = {
+      ...this.user,
+      picture: undefined
+    };
   }
 
   toggleShoppingBasketItems() {

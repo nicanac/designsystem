@@ -4,10 +4,11 @@ import {
   Inject,
   Input,
   Renderer2,
+  RendererStyleFlags2,
 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { TieredMenu } from 'primeng/tieredmenu';
-import { tap } from 'rxjs';
+import { take, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -28,7 +29,7 @@ export class PositionDirective {
   private _host: any;
   private el: HTMLElement;
   private triggerEl: HTMLElement;
-  private triggerEvent: EventEmitter<any>;
+  private onShowEvent: EventEmitter<any>;
   private overlay: Element;
   constructor(
     private renderer: Renderer2,
@@ -46,10 +47,10 @@ export class PositionDirective {
     if (!val) return;
     this._host = val;
     this.el = this._host.el.nativeElement;
-    this.triggerEvent = this.host.onShow;
+    this.onShowEvent = this.host.onShow;
 
     if (this.host instanceof MultiSelect) {
-      this.triggerEvent = this.host.onPanelShow;
+      this.onShowEvent = this.host.onPanelShow;
     }
 
     if (this.host instanceof TieredMenu) {
@@ -106,10 +107,10 @@ export class PositionDirective {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
         this.checkTrigger();
-        this.overlay =
-          this.el.querySelector('.p-overlaypanel') ||
-          this.document.body.querySelector('.p-overlaypanel');
+        this.overlay = this.host.container;
+
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
@@ -117,10 +118,9 @@ export class PositionDirective {
   private handleTieredMenu() {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
-        this.overlay =
-          this.el.querySelector('.p-tieredmenu-overlay') ||
-          this.document.body.querySelector('.p-tieredmenu-overlay');
+        this.overlay = this.host.container;
         this.getPositionRelativeToTrigger();
+        this.centerOverlay();
       });
     });
   }
@@ -138,7 +138,7 @@ export class PositionDirective {
   }
 
   private subscribeToShowEvent(callBackFn: () => void) {
-    this.triggerEvent.pipe(this.destroy$(), tap(callBackFn)).subscribe();
+    this.onShowEvent.pipe(this.destroy$(), tap(callBackFn)).subscribe();
   }
 
   private getPositionAndAddClass() {
@@ -147,6 +147,13 @@ export class PositionDirective {
   }
 
   private getPositionRelativeToTrigger() {
+    this.host.onHide
+      .pipe(take(1))
+      .subscribe(() =>
+        this.renderer.removeClass(this.triggerEl, '--extended'),
+      );
+
+    this.renderer.addClass(this.triggerEl, '--extended');
     const refData = this.triggerEl.getBoundingClientRect();
     const overlayData = this.overlay.getBoundingClientRect();
     this.renderer.addClass(
@@ -180,5 +187,20 @@ export class PositionDirective {
 
   private getHorizontalClass(isLeft = false) {
     return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
+  }
+
+  private centerOverlay() {
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-size',
+      `${this.triggerEl.getBoundingClientRect().width}px`,
+      RendererStyleFlags2.DashCase,
+    );
+    this.renderer.setStyle(
+      this.overlay,
+      '--trigger-position-left',
+      `${this.triggerEl.getBoundingClientRect().left}px`,
+      RendererStyleFlags2.DashCase,
+    );
   }
 }

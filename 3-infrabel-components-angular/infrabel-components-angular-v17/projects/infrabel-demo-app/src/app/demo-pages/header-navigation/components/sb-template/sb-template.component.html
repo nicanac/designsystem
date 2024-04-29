@@ -14,21 +14,15 @@ on the type of overlay
           </p>
           @if (item.maxNumberOfItems > 1) {
             <p-inputNumber
+              infCounter
               [(ngModel)]="item.numberOfItems"
               [ngModelOptions]="{ standalone: true }"
-              inputId="integeronly"
-              inputId="horizontal"
-              [showButtons]="true"
-              buttonLayout="horizontal"
-              spinnerMode="horizontal"
-              decrementButtonClass="p-button-danger"
-              incrementButtonClass="p-button-success"
-              incrementButtonIcon="fa fa-plus"
-              decrementButtonIcon="fa fa-minus"
+              [inputId]="item.id"
               (onInput)="sb.changeNumberOfItems($event, item.id)"
               [min]="0"
               [max]="item.maxNumberOfItems"
-            ></p-inputNumber>
+              styleClass="p-inputnumber--small"
+            />
           }
         </div>
         <p-button

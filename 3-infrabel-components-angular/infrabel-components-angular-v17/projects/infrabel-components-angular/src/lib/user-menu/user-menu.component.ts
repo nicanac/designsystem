@@ -24,5 +24,25 @@ export interface User {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserMenuComponent extends TieredMenu {
-  @Input() user: User;
+  @Input() showIcon = false;
+
+  public userInitials: string;
+  private _user: User;
+
+  public get initials(): string {
+    return this.userInitials;
+  }
+
+  public get user(): User {
+    return this._user;
+  }
+  @Input() set user(val: User) {
+    if(!val) {
+      return;
+    }
+    this._user = val;
+    if(!!this._user.fullname) {
+      this.userInitials = this._user.fullname.split(' ').slice(0, 2).map(name => name[0].toUpperCase()).join('');
+    }
+  }
 }
