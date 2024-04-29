@@ -9,6 +9,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
+import { DragDropModule } from 'primeng/dragdrop';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -42,6 +43,7 @@ enum Severity {
     DropdownModule,
     AvatarModule,
     ChipModule,
+    DragDropModule,
     TooltipModule,
   ],
   providers: [MessageService],
