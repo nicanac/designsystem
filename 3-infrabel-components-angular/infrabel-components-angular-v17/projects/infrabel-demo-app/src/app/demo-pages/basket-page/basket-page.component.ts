@@ -62,7 +62,7 @@ export class BasketPageComponent {
   hideBasket() {
     console.log('Hide Basket');
   }
-  changeSBItems(sbItems: ShoppingBasketItem[]) {
+  changeSBItems() {
     // console.log('Shopping basket items changed');
     // console.table(sbItems);
   }
