@@ -5,6 +5,8 @@
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';
+export * from './lib/breadcrumb/breadcrumb';
+export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/calendar/calendar.directive';
 export * from './lib/carousel-nav-buttons-directive/carousel-nav-buttons.directive';
 export * from './lib/catalog/catalog.component';
@@ -42,6 +44,7 @@ export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-choice/tag-set-choice.component';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
+export * from './lib/slider/slider.directive';
 export * from './lib/toast/toast.severity';
 export * from './lib/toast/toast.component';
 export * from './lib/upload/upload.interface';
@@ -49,6 +52,4 @@ export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
 export * from './lib/tabs-directives/tab-view-directive';
 export * from './lib/tabs-directives/tabs-nav-button-directive';
-export * from './lib/breadcrumb/breadcrumb';
-export * from './lib/breadcrumb/breadcrumb.component';
 

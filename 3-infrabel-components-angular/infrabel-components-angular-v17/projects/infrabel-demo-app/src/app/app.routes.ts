@@ -54,6 +54,7 @@ import {
   TimePickerPageComponent,
   ToasterPageComponent,
   TooltipComponent,
+  SliderComponent,
   CarouselComponent,
   ContentLayoutComponent,
 } from './demo-pages';
@@ -211,9 +212,9 @@ export const formRoutes: Routes = [
   },
   {
     path: 'input-slider',
-    component: EmptyPageComponent,
+    component: SliderComponent,
     title: 'Slider',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   // {
   //  path: 'input-files',

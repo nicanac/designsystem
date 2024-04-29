@@ -54,8 +54,10 @@ export * from './theme-switch/theme-switch.component';
 export * from './tile/tile.component';
 export * from './time-picker/time-picker-page.component';
 export * from './search-bar/search-bar.component';
-export * from './time-picker/time-picker-page.component';
 export * from './tooltip/tooltip.component';
+export * from './icons/icons.component';
+export * from './status/status.component';export * from './tabs/tabs.component';
+export * from './slider/slider.component';
 export * from './carousel/carousel.component';
 
 export * from './toaster/toasterpage.component';
