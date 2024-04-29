@@ -18,6 +18,7 @@ pool:
   vmImage: "windows-latest"
 
 variables:
+  projectFolder1: './1-infrabel-designsystem'
   projectFolder: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
   resultFolder: "./2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17"
   artifactName: 'infrabel-theme-primeng'
@@ -31,11 +32,25 @@ steps:
   inputs:
     versionSource: 'spec'
     versionSpec: '18.19'
+
 - task: Npm@1
   displayName: 'Restore the package (npm install)'
   inputs:
     command: 'install'
     workingDir: '$(projectFolder)'
+
+- task: Npm@1
+  displayName: 'Restore the package (npm install)'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder1)'
+
+- task: Npm@1
+  displayName: 'Build the library'
+  inputs:
+    command: 'custom'
+    customCommand: run buildPackage
+    workingDir: $(projectFolder1)
  
 - task: Npm@1
   displayName: 'Build the library'
