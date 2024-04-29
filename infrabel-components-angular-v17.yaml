@@ -41,7 +41,7 @@ steps:
   displayName: 'Build the library'
   inputs:
     command: 'custom'
-    customCommand: run buildPackage
+    customCommand: run buildAlphaPackage
     workingDir: $(projectFolder)
  
 - task: PublishBuildArtifacts@1
