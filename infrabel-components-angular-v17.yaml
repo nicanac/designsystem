@@ -7,9 +7,12 @@ trigger:
   branches:
     include:
     - develop
+  paths:
+    include:
+      - ./3-infrabel-components-angular
   tags:
     include:
-    - 'release-*'
+    - 'release'
 
 pool:
   vmImage: "windows-latest"
@@ -17,6 +20,7 @@ pool:
 variables:
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
+  ArtifactName: 'infrabel-components-prd'
 
 ###################
 # Restore - Build #
@@ -43,11 +47,8 @@ steps:
     customCommand: run buildPackage
     workingDir: $(angularProject)
  
-- task: Npm@1
-  condition: succeeded()
-  displayName: 'publish the infrabel components package'
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish artifact'
   inputs:
-    command: publish
-    workingDir: $(resultFolder)
-    publishRegistry: useFeed
-    publishFeed: i-ict-213/test-dsv3
+    ArtifactName: '$(ArtifactName)'
+    PathtoPublish: '$(resultFolder)'
