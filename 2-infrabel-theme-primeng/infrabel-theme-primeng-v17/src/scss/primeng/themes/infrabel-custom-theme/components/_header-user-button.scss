@@ -1,0 +1,23 @@
+.header-user-button {
+    @extend .--action-button;
+
+    & > span {
+        white-space: nowrap;
+    }
+
+    @include media('max', 'tablet') {
+        &.p-button {
+            border-radius: 100rem;
+            padding-left: var(--spacing-xs);
+            padding-right: var(--spacing-xs);
+            
+            &:has(i:last-child) {
+                padding-right: var(--spacing-s);
+            }
+        }
+
+        & > span {
+            display: none;
+        }
+    }
+}

@@ -78,3 +78,8 @@ p {
 strong, b {
   font-weight: 600;
 }
+
+
+small {
+  @include text-xs;
+}

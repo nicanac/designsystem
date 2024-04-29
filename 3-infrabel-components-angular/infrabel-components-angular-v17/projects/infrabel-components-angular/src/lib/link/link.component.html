@@ -20,7 +20,8 @@
     [ngClass]="{
       'p-button': !customTemplate,
       'p-button-icon-only': !linkLabel && !customTemplate,
-      'p-button-text': buttonText
+      'p-button-text': buttonText && !customTemplate,
+      ' p-button-outlined': outlined  && !customTemplate,
     }"
     [class]="styleClass"
     (click)="onClick.emit()"

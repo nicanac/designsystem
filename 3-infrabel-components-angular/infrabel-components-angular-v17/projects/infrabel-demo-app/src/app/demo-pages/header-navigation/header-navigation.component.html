@@ -1,157 +1,195 @@
 <header
+  class="header-navigation"
   infEnv
-  [envName]="envName"
+  [envGroup]="envGroup"
+  [label]="envNameInput"
 >
-  <inf-appname-logo title="DS.V3" />
-  <!-- Catalog -->
-  <inf-catalog
-    [btnLabel]="'app.itBackOffice' | translate"
-    [btnSmallLabel]="'app.catalog' | translate"
-    [model]="catalogItems"
-  />
+  <div class="header-navigation-wrapper">
+    <div class="header-logo">
+      <a href="">
+        <inf-appname-logo
+          title="Design System V3"
+          shortTitle="DS.V3"
+        ></inf-appname-logo>
+      </a>
+    </div>
 
-  <!-- Search -->
-  @switch (searchType) {
-    @case ('link') {
-      <inf-search-bar url="https://infrabel.be" />
-    }
-    @case ('custom') {
-      <inf-search-bar
-        #search
-        [dataToFilter]="searchDataToFilter"
-        (onSelect)="selectSearch($event)"
-        (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
-      >
-        <search-template
-          #customTemplate
-          [searchComponent]="search"
-        ></search-template>
-      </inf-search-bar>
-    }
-    @default {
-      <inf-search-bar
-        [dataToFilter]="searchDataToFilter"
-        (onSelect)="selectSearch($event)"
-      />
-    }
-  }
-  <!-- Shopping basket -->
-  @switch (shoppingBasketType) {
-    @case ('custom') {
-      <inf-shopping-basket
-        #sb
-        checkoutUrl="/header-navigation"
-        [(items)]="shoppingBasketItems"
-        (itemsChange)="changeSBItems($event)"
-        (onAddItem)="addItemToBasket($event)"
-        (onDeleteItem)="deleteItemFromBasket($event)"
-        (onRemoveItem)="removeItemFromBasket($event)"
-        (onShow)="showBasket()"
-        (onHide)="hideBasket()"
-      >
-        <sb-template
-          #customTemplate
-          [items]="shoppingBasketItems"
-          [sb]="sb"
+    <!-- Catalog -->
+    <inf-catalog
+      [btnLabel]="'app.itBackOffice' | translate"
+      [btnSmallLabel]="'app.catalog' | translate"
+      [model]="catalogItems"
+      class="max-desktop:hidden"
+    />
+    <span class="header-navigation-spacer"></span>
+    <!-- Search -->
+    @switch (searchType) {
+      @case ('link') {
+        <inf-search-bar
+          url="https://infrabel.be"
+          class="max-phone:hidden"
         />
-      </inf-shopping-basket>
+      }
+      @case ('custom') {
+        <inf-search-bar
+          #search
+          [dataToFilter]="searchDataToFilter"
+          (onSelect)="selectSearch($event)"
+          (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
+          class="max-phone:hidden"
+        >
+          <search-template
+            #customTemplate
+            [searchComponent]="search"
+          ></search-template>
+        </inf-search-bar>
+      }
+      @default {
+        <inf-search-bar
+          [dataToFilter]="searchDataToFilter"
+          (onSelect)="selectSearch($event)"
+          class="max-phone:hidden"
+        />
+      }
     }
-    @default {
-      <inf-shopping-basket
-        checkoutUrl="https://infrabel.be"
-        [(items)]="shoppingBasketItems"
-        (itemsChange)="changeSBItems($event)"
-        (onAddItem)="addItemToBasket($event)"
-        (onDeleteItem)="deleteItemFromBasket($event)"
-        (onRemoveItem)="removeItemFromBasket($event)"
-        (onShow)="showBasket()"
-        (onHide)="hideBasket()"
-      />
-    }
-  }
 
-  <!-- Notifications -->
-  @switch (notificationsType) {
-    @case ('link') {
-      <inf-push-notifications
-        [notifications]="notifications"
-        url="/header-navigation"
-      />
+    <!-- Shopping basket -->
+    @switch (shoppingBasketType) {
+      @case ('custom') {
+        <inf-shopping-basket
+          #sb
+          checkoutUrl="/header-navigation"
+          [(items)]="shoppingBasketItems"
+          (itemsChange)="changeSBItems($event)"
+          (onAddItem)="addItemToBasket($event)"
+          (onDeleteItem)="deleteItemFromBasket($event)"
+          (onRemoveItem)="removeItemFromBasket($event)"
+          (onShow)="showBasket()"
+          (onHide)="hideBasket()"
+          class="max-phone:hidden"
+        >
+          <sb-template
+            #customTemplate
+            [items]="shoppingBasketItems"
+            [sb]="sb"
+          />
+        </inf-shopping-basket>
+      }
+      @default {
+        <inf-shopping-basket
+          checkoutUrl="https://infrabel.be"
+          [(items)]="shoppingBasketItems"
+          (itemsChange)="changeSBItems($event)"
+          (onAddItem)="addItemToBasket($event)"
+          (onDeleteItem)="deleteItemFromBasket($event)"
+          (onRemoveItem)="removeItemFromBasket($event)"
+          (onShow)="showBasket()"
+          (onHide)="hideBasket()"
+          class="max-phone:hidden"
+        />
+      }
     }
-    @case ('custom') {
-      <inf-push-notifications
-        #pn
-        [notifications]="notifications"
-        [showButtons]="showNotifButtons"
-        seeAllUrl="https://infrabel.be"
-        (onClickNotification)="clickNotification($event)"
-        (onClear)="clearNotifications()"
-        (onShow)="showNotifications()"
-        (onHide)="hideNotifications()"
-      >
-        <notifications-template
-          #customTemplate
-          [notificationsComponent]="pn"
+
+    <!-- Notifications -->
+    @switch (notificationsType) {
+      @case ('link') {
+        <inf-push-notifications
           [notifications]="notifications"
+          url="/header-navigation"
+          class="max-phone:hidden"
         />
-      </inf-push-notifications>
+      }
+      @case ('custom') {
+        <inf-push-notifications
+          #pn
+          [notifications]="notifications"
+          [showButtons]="showNotifButtons"
+          seeAllUrl="https://infrabel.be"
+          (onClickNotification)="clickNotification($event)"
+          (onClear)="clearNotifications()"
+          (onShow)="showNotifications()"
+          (onHide)="hideNotifications()"
+          class="max-phone:hidden"
+        >
+          <notifications-template
+            #customTemplate
+            [notificationsComponent]="pn"
+            [notifications]="notifications"
+          />
+        </inf-push-notifications>
+      }
+      @default {
+        <inf-push-notifications
+          [notifications]="notifications"
+          [showButtons]="showNotifButtons"
+          seeAllUrl="/header-navigation"
+          (onClickNotification)="clickNotification($event)"
+          (onClear)="clearNotifications()"
+          (onShow)="showNotifications()"
+          (onHide)="hideNotifications()"
+          class="max-phone:hidden"
+        />
+      }
     }
-    @default {
-      <inf-push-notifications
-        [notifications]="notifications"
-        [showButtons]="showNotifButtons"
-        seeAllUrl="/header-navigation"
-        (onClickNotification)="clickNotification($event)"
-        (onClear)="clearNotifications()"
-        (onShow)="showNotifications()"
-        (onHide)="hideNotifications()"
-      />
-    }
-  }
 
-  <!-- User menu -->
-  <inf-user-menu
-    [user]="user"
-    [model]="userMenuItems"
-  />
+    <!-- User menu -->
+    <inf-user-menu
+      [user]="user"
+      [showIcon]="showIcon"
+      [model]="userMenuItems"
+    />
 
-  <!-- Help -->
-  @switch (helpType) {
-    @case ('link') {
-      <inf-help
-        icon="far fa-message-question"
-        btnLabel="app.showFaq"
-        url="https://infrabel.be"
-      ></inf-help>
-    }
-    @case ('custom') {
-      <inf-help
-        [faqItems]="faqItems"
-        icon="far fa-message-question"
-        btnLabel="app.showFaq"
-        (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
-      >
-        <help-template
+    <!-- Help -->
+    @switch (helpType) {
+      @case ('link') {
+        <inf-help
+          icon="far fa-message-question"
+          btnLabel="app.showFaq"
+          url="https://infrabel.be"
+          class="max-desktop:hidden"
+        ></inf-help>
+      }
+      @case ('custom') {
+        <inf-help
           [faqItems]="faqItems"
-          [(visible)]="isHelpDialogVisible"
-          #customTemplate
+          icon="far fa-message-question"
+          btnLabel="app.showFaq"
+          (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+          class="max-desktop:hidden"
+        >
+          <help-template
+            [faqItems]="faqItems"
+            [(visible)]="isHelpDialogVisible"
+            #customTemplate
+          />
+        </inf-help>
+      }
+      @default {
+        <inf-help
+          [faqItems]="faqItems"
+          icon="far fa-message-question"
+          btnLabel="app.showFaq"
+          class="max-desktop:hidden"
         />
-      </inf-help>
+      }
     }
-    @default {
-      <inf-help
-        [faqItems]="faqItems"
-        icon="far fa-message-question"
-        btnLabel="app.showFaq"
-      />
-    }
-  }
 
-  <!-- Language switch -->
-  <inf-language-switch context="header" />
+    <span class="header-navigation-separator"></span>
+    <!-- Language switch -->
+    <inf-language-switch
+      context="header"
+      class="max-desktop:hidden"
+    />
 
-  <!-- Theme switch -->
-  <inf-theme-switch />
+    <!-- Theme switch -->
+    <inf-theme-switch class="max-tablet:hidden" />
+
+    <button class="header-burger tablet:hidden">
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+    </button>
+  </div>
 </header>
 
 <section class="section">
@@ -163,11 +201,29 @@
     Environment:
     @for (key of environmentKeys; track key) {
       <p-radioButton
-        [value]="environment[key]"
+        [value]="key"
         [(ngModel)]="envName"
-        [label]="environment[key] | firstCap"
+        (ngModelChange)="setEnvGroup()"
+        [label]="key !== environment.PRD ? (key | firstCap) : 'NONE (= Prod)'"
       ></p-radioButton>
     }
+    <label for="envLabel">Environment tag label</label>
+    <div class="p-input-icon-right">
+      <input
+        type="text"
+        id="envLabel"
+        pInputText
+        [(ngModel)]="envNameInput"
+      />
+      @if (envName) {
+        <i
+          class="far fa-times cursor-pointer"
+          role="button"
+          tabindex="-1"
+          (click)="envNameInput = envName"
+        ></i>
+      }
+    </div>
   </div>
   <div class="section-box align-left">
     <legend><strong>Search type:</strong></legend>
@@ -243,10 +299,20 @@
   <div class="section-box">
     <p-button
       class="mb-2"
+      (click)="toggleUserIcon()"
+    >Toggle user icon</p-button
+    >
+    <p-button
+      class="mb-2"
       (click)="toggleUserPicture()"
       >Toggle user picture</p-button
     >
-    <p-button (click)="toggleUserMenu()">Toggle user menu</p-button>
+    <p-button
+      class="mb-2"
+      (click)="toggleUserMenu()"
+      >Toggle user menu</p-button
+    >
+    <p-button (click)="toggleUserInitials()">Toggle user initials</p-button>
   </div>
 
   <div class="section-box">

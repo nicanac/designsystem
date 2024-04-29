@@ -2,16 +2,22 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
-  HostBinding,
   Renderer2,
   effect,
   input,
 } from '@angular/core';
-import { ConfigService, Environment, FirstCapPipe } from '../../public-api';
+
+export enum EnvironmentGroup {
+  NONE = '',
+  DEV = 'DEV',
+  TST = 'TST',
+  QAT = 'QAT',
+  PRE = 'PRE',
+}
 
 interface CssEnvVar {
-  mainColor: string;
-  mainOpacity: string;
+  envColor: string;
+  envOpacity: string;
 }
 
 @Directive({
@@ -19,72 +25,43 @@ interface CssEnvVar {
   standalone: true,
 })
 export class EnvDirective implements AfterViewInit {
-  @HostBinding('class')
-  className = 'header-navigation';
-  key = this.config.envName?.toLowerCase() || Environment.PRD.toLowerCase();
+  key = EnvironmentGroup.NONE.toLowerCase();
   tag: HTMLDivElement;
 
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    int: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    deg: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    bld: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-env-dev)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
     tst: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-functional-warning)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
-    acc: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+    qat: {
+      envColor: 'var(--theme-functional-error)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
     pre: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    eva: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    edu: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
-    },
-    prd: {
-      mainColor: 'var(--theme-functional-warning)',
-      mainOpacity: 'var(--theme-functional-opacity)',
+      envColor: 'var(--theme-functional-success)',
+      envOpacity: 'var(--theme-env-opacity)',
     },
   };
-  envName = input<Environment>(this.config?.envName || Environment.PRD);
-  appendTo = input<string>('inf-appname-logo');
-
-  private _envName: Environment = this.config?.envName || Environment.PRD;
-
-  private firstCap = new FirstCapPipe();
+  envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
+  label = input<string>(undefined);
+  private _envGroup = EnvironmentGroup.NONE;
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private config: ConfigService,
   ) {
     effect(() => {
-      if (this.envName() && <string>this.envName() !== '') {
-        this._envName = this.envName();
-        this.key = this._envName.toLowerCase();
-        this.handleTag();
-        this.updateStyle();
-      }
+      // when input is === '', !this.envGroup() returns true so we have to check the type O_o
+      if (typeof this.envGroup() !== 'string') return;
+      this._envGroup = this.envGroup();
+      this.key = this.envGroup()?.toLowerCase();
+
+      this.handleTag();
+      this.updateStyle();
     });
   }
 
@@ -95,39 +72,39 @@ export class EnvDirective implements AfterViewInit {
   }
 
   private updateStyle() {
-    if (this.el) {
-      this.renderer.removeAttribute(this.el.nativeElement, 'style');
-      this.renderer.setAttribute(
-        this.el.nativeElement,
-        'style',
-        `--main-color: ${this.cssEnvVars[this.key].mainColor};
-        --main-opacity: ${this.cssEnvVars[this.key].mainOpacity}`,
-      );
-    }
+    if (!this.el) return;
+    this.renderer.removeAttribute(this.el.nativeElement, 'style');
+    if (!this.key || this.key === '') return;
+    this.renderer.setAttribute(
+      this.el.nativeElement,
+      'style',
+      `--env-color: ${this.cssEnvVars[this.key].envColor};
+        --env-opacity: ${this.cssEnvVars[this.key].envOpacity}`,
+    );
   }
 
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
-    const logo = this.el.nativeElement.querySelector(this.appendTo());
+    const logoContainer = this.el.nativeElement.querySelector('.header-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
-    if (logo)
-      this.renderer.insertBefore(
-        this.el.nativeElement,
-        this.tag,
-        this.renderer.nextSibling(logo),
-      );
-    else console.error('inf-appname-logo is missing in header');
+    this.renderer.addClass(this.tag, 'p-chip--solid');
+    if (logoContainer) this.renderer.appendChild(logoContainer, this.tag);
+    else console.error('Wrapper ".header-logo" should be added in header');
   }
 
   private handleTag() {
     if (!this.tag) return;
-    if (this._envName === Environment.PRD) {
+    if (this._envGroup === EnvironmentGroup.NONE) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
     this.renderer.removeClass(this.tag, 'hidden');
-    this.tag.innerText = this.firstCap.transform(this.key);
-    return;
+    this.tag.innerText =
+      this.label() && this.label() !== ''
+        ? this.label()
+        : this._envGroup
+          ? this._envGroup
+          : '';
   }
 }

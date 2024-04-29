@@ -104,6 +104,11 @@ p-button {
         }
     }
 
+
+    &:has(.p-avatar) {
+        padding-left: var(--spacing-s);
+    }
+
 }
 
 
@@ -114,4 +119,13 @@ p-button {
 .p-button-icon {
     margin-left: 0;
     margin-right: 0;
+}
+
+
+// Extended buttons (modal opened)
+.--extended .p-button,
+.p-button.--extended {
+    .fa-caret-down {
+        transform: scaleY(-1);
+    }
 }

@@ -3,7 +3,6 @@
 
 @mixin btn-reset {
   text-decoration: none;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   outline: none;
@@ -11,6 +10,13 @@
   border: none;
   background-color: transparent;
   @include text-default;
+  cursor: default;
+  
+  &:is(a),
+  &:is(button),
+  &:is(input) {
+    cursor: pointer;
+  }
 }
 
 @mixin btn-base {
