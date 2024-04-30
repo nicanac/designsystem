@@ -1,22 +1,92 @@
-<inf-skeleton-wrapper [loaded]="loaded">
-  <p>{{ loadingParagraph }}</p>
-</inf-skeleton-wrapper>
+<section class="section">
+  <h2 class="section-title">Indicators</h2>
+  <!-- Skeleton -->
+  <demo-page-title subtitle></demo-page-title>
 
-<br />
+  <div class="section-box">
+    <h4 class="section-title --subtitle">Rectangle</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <p-skeleton height="100px"></p-skeleton>
+    </div>
+  </div>
 
-<inf-skeleton-wrapper [loaded]="loaded">
-  <h1>{{ loadingH1 }}</h1>
-</inf-skeleton-wrapper>
+  <div class="section-box">
+    <h4 class="section-title --subtitle">Rounded</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <p-skeleton
+        height="100px"
+        borderRadius="16px"
+      ></p-skeleton>
+    </div>
+  </div>
 
-<br />
+  <div class="section-box">
+    <h4 class="section-title --subtitle">Square</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <p-skeleton
+        width="100px"
+        height="100px"
+      ></p-skeleton>
+    </div>
+  </div>
 
-<inf-skeleton-wrapper [loaded]="loaded">
-  <h2>{{ loadingH2 }}</h2>
-</inf-skeleton-wrapper>
+  <div class="section-box">
+    <h4 class="section-title --subtitle">Circle</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <p-skeleton
+        width="100px"
+        height="100px"
+        shape="circle"
+      ></p-skeleton>
+    </div>
+  </div>
 
-<br />
+  <div class="section-box --large">
+    <h4 class="section-title --subtitle">Group</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <!-- TODO @Gaetan Do Spacing and Padding here -->
+      <p-skeleton height="25px" borderRadius="16px"></p-skeleton>
+      <p-skeleton height="25px" borderRadius="16px"></p-skeleton>
+      <p-skeleton height="25px" borderRadius="16px"></p-skeleton>
+    </div>
+  </div>
 
-<inf-skeleton-wrapper [loaded]="loaded">
-  <h3>{{ loadingH3 }}</h3>
-</inf-skeleton-wrapper>
+  <div class="section-box --large">
+    <h4 class="section-title --subtitle">Loading deferred by {{loadTimeInSeconds}} seconds</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      @defer(when loaded) {
+        <div style="height: 100px; background: red">
+          <p>Loaded content</p>
+        </div>
+      } @placeholder {
+        <p-skeleton height="100px"></p-skeleton>
+      }
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <h4 class="section-title --subtitle">Load by clicking</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      @if (loadingToggle) {
+        <div style="height: 100px; background: red">
+          <p>Loaded content</p>
+        </div>
+      } @else {
+        <p-skeleton height="100px"></p-skeleton>
+      }
+    </div>
+    <p-button
+      type="button"
+      (click)="loadingToggle = !loadingToggle"
+      >{{ loadingToggle ? 'Reset' : 'Load' }}</p-button
+    >
+  </div>
+</section>
 
