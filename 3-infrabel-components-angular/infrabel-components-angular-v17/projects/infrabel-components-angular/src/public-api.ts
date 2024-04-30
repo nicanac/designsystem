@@ -53,3 +53,4 @@ export * from './lib/tabs-directives/tab-view-directive';
 export * from './lib/tabs-directives/tabs-nav-button-directive';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/breadcrumb/breadcrumb.component';
+export * from './lib/validators/date.validator';
