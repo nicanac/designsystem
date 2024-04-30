@@ -1,0 +1,67 @@
+<div class="breadcrumb"
+  #breadcrumb >
+  <!-- Desktop variant -->
+  <ol class="breadcrumb-list"
+    #breadcrumbDesktop
+    [class.hidden]="!fits"
+  >
+    @for (
+      item of breadcrumbMenuItems;
+      track item;
+      let index = $index, length = $count
+    ) {
+      <li class="breadcrumb-item">
+        <a class="breadcrumb-link"
+          [href]="item.url"
+          [ngClass]="{'breadcrumb-link--current': index === length - 1}"
+          >{{ item.label }}</a>
+      </li>
+    } @empty {
+      <li class="breadcrumb-item">
+        <span>Home</span>
+      </li>
+    }
+  </ol>
+
+  <!-- Mobile variant -->
+  <ol class="breadcrumb-list"
+    #breadcrumbMobile
+    [class.hidden]="fits"
+    >
+    <li class="breadcrumb-item">
+      <a class="breadcrumb-link" [href]="breadcrumbMenuItems[0].url">{{
+        breadcrumbMenuItems[0].label
+      }}</a>
+    </li>
+      
+    @if (breadcrumbMenuItems.length > 1) {
+      <li class="breadcrumb-item">
+        <p-button
+          #breadcrumbMobileButton
+          label="..."
+          [outlined]="true"
+          styleClass="breadcrumb-dropdown"
+          (click)="menu.toggle($event)"
+        ></p-button>
+  
+        <!-- Mobile Submenu -->
+        <p-tieredMenu
+          #menu
+          [model]="breadcrumbMenuItemsMidSection"
+          [popup]="true"
+          appendTo="body"
+          [infPosition]="menu"
+          [infPositionFrom]="breadcrumbMobileButton"
+        />
+      </li>
+  
+      <li class="breadcrumb-item">
+        <a  class="breadcrumb-link breadcrumb-link--current"  [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url">{{
+          breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label
+        }}</a>
+      </li>
+  
+    }
+  </ol>
+</div>
+

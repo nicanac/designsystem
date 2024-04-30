@@ -3,9 +3,12 @@
     [routerLink]="routerLink"
     [ngClass]="{
       'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate
+      'p-button-icon-only': !linkLabel && !customTemplate,
+      'p-button-text': buttonText
     }"
+    [class]="styleClass"
     [attr.aria-label]="ariaLabel | translate"
+    (click)="onClick.emit($event)"
   >
     <ng-container *ngTemplateOutlet="linkContent"></ng-container>
   </a>
@@ -16,8 +19,12 @@
     [attr.href]="url"
     [ngClass]="{
       'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate
+      'p-button-icon-only': !linkLabel && !customTemplate,
+      'p-button-text': buttonText && !customTemplate,
+      ' p-button-outlined': outlined  && !customTemplate,
     }"
+    [class]="styleClass"
+    (click)="onClick.emit()"
   >
     <ng-container *ngTemplateOutlet="linkContent"></ng-container>
   </a>

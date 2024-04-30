@@ -30,7 +30,7 @@ p-accordion {
   }
 
   &:has(.p-accordion-header.p-highlight) {
-    overflow: visible;
+    // overflow: visible;
   }
 
   .p-accordion-toggle-icon {
@@ -39,6 +39,10 @@ p-accordion {
 
   &.p-accordion-tab-active {
     @include tile-selected;
+  }
+
+  &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
+        border-color: var(--theme-border-items-hover);
   }
 
   &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
@@ -64,6 +68,10 @@ p-accordion {
   .p-accordion-header.p-highlight & {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
+
+    &:hover {
+      background-color: var(--theme-bg-items-hover-100);
+    }
   }
 
   &::after {
@@ -88,6 +96,7 @@ p-accordion {
   border: none;
   border-radius: 0;
   background-color: transparent;
+  
   // padding-top: 0;
 
   @include media('max', 'phone') {
@@ -98,6 +107,10 @@ p-accordion {
   p {
     @include text-small;
     margin-top: 0;
+  }
+
+  &:has(> p-accordion:last-child) {
+    padding-bottom: 0;
   }
 }
 
@@ -116,10 +129,22 @@ p-accordion {
   padding-top: var(--spacing-l);
   padding-bottom: var(--spacing-l);
   padding-left: var(--spacing-xl);
+  padding-right: var(--spacing-xl);
   width: calc(100% + (#{var(--spacing-xl)} * 2));
-  background-color: var(--theme-accordion-hover);
+  border-top: solid var(--theme-borders) 1px;
   border-bottom-left-radius: var(--radius-l);
   border-bottom-right-radius: var(--radius-l);
+
+  
+  .p-accordion-tab-active & {
+    @include tile-selected;
+  }
+
+  &:has(input[type="checkbox"]),
+  &:has(input[type="radio"]) {
+    padding-top: var(--spacing-s);
+    padding-bottom: var(--spacing-s);
+  }
 }
 
 // Borderless accordion
@@ -138,11 +163,13 @@ p-accordion {
     }
 
     &.p-accordion-tab-active {
-      border-color: var(--theme-border-divider);
+      border-color: var(--theme-borders);
+    }
+  }
 
-      & > .p-accordion-header > .p-accordion-header-link {
-        background-color: var(--theme-bg-page);
-      }
+  &:has(+ p-accordiontab > .p-accordion-tab.p-accordion-tab-active) {
+    & > .p-accordion-tab {
+      border-color: var(--theme-borders);
     }
   }
 }
@@ -192,21 +219,26 @@ p-accordion {
       gap: 0;
     }
     p-accordiontab {
+      &:has(.p-accordion-tab-active) + p-accordiontab > .p-accordion-tab {
+          border-color: var(--theme-borders) !important;
+      }
       & > .p-accordion-tab {
         border-radius: 0;
-        border-top: 0;
         border-left: 0;
         border-right: 0;
+        border-bottom: 0;
         margin-bottom: 0;
-
+        border-color: var(--theme-border-divider);
+        margin-left: calc(#{var(--spacing-xl)} * -1);
+        margin-right: calc(#{var(--spacing-xl)} * -1);
+      
         & > .p-accordion-header {
           .p-accordion-header-link {
-            padding-left: var(--spacing-m);
             padding-top: var(--spacing-l);
             padding-bottom: var(--spacing-l);
             border-radius: 0;
             min-height: 5.6rem;
-
+        
             .p-accordion-header-text {
               @include text-default;
               font-weight: 600;
@@ -214,6 +246,8 @@ p-accordion {
           }
 
           &.p-highlight .p-accordion-header-link {
+            background-color: var(--theme-bg-page-lvl-80);
+
             &::after {
               background-color: var(--theme-bg-page);
             }
@@ -221,15 +255,29 @@ p-accordion {
         }
 
         & > .p-toggleable-content > .p-accordion-content {
-          @include media('max', 'phone') {
-            padding-left: 0;
-            padding-right: 0;
+          background-color: var(--theme-bg-page-lvl-50);
+
+          // @include media('max', 'phone') {
+          //   padding-left: 0;
+          //   padding-right: 0;
+          // }
+
+          &:has(> p-accordion:last-child) {
+            padding-bottom: var(--spacing-l);
           }
         }
+
+        &.p-accordion-tab-active {
+          border-color: var(--theme-borders);
+        }
+
+        &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
+          border-color: var(--theme-border-divider);
+    }
       }
 
       &:last-child > .p-accordion-tab {
-        border-bottom: 0;
+        border-bottom-width: 0;
       }
     }
   }
@@ -248,6 +296,10 @@ p-accordion {
       p-accordiontab {
         .p-accordion-tab {
           @include tile-base;
+          margin-left: 0;
+          margin-right: 0;
+
+
           .p-accordion-header {
             .p-accordion-header-link {
               padding-top: var(--spacing-l);
@@ -257,16 +309,13 @@ p-accordion {
               color: currentColor;
               transition: border-radius 0.4s ease;
    
-              .p-accordion-header-text {
-                @include text-default;
-                font-weight: 400;
-              }
             }
 
             &.p-highlight .p-accordion-header-link {
               border-bottom-left-radius: 0;
               border-bottom-right-radius: 0;
-              
+              background-color: var(--theme-bg-page-lvl-80);
+
               &::after {
                 background-color: var(--theme-bg-page-lvl-100);
               }
@@ -275,6 +324,9 @@ p-accordion {
           & > .p-toggleable-content > .p-accordion-content {
             padding-left: var(--spacing-xl);
             padding-right: var(--spacing-xl);
+            background-color: var(--theme-bg-items);
+            border-bottom-left-radius: var(--radius-l);
+            border-bottom-right-radius: var(--radius-l);
 
             @include media('max', 'phone') {
               padding: var(--spacing-l) var(--spacing-xl);
@@ -282,15 +334,11 @@ p-accordion {
           }
 
           &.p-accordion-tab-active {
-            border-color: var(--theme-border-divider);
-
-            & > .p-accordion-header > .p-accordion-header-link {
-              background-color: var(--theme-accordion-hover);
-            }
+            @include tile-selected;
           }
         }
         &:last-child > .p-accordion-tab {
-          border-bottom: solid var(--theme-border-divider) 1px;
+          border-bottom-width: 1px;
         }
       }
     }

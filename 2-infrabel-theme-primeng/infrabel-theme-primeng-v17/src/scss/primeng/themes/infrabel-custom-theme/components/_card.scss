@@ -8,25 +8,31 @@ p-card {
 }
 
 .p-card {
+    --card-padding : var(--spacing-l);
+    
+    @include media('min', 'phone') {
+         --card-padding : var(--spacing-xxl);
+     }
+
     position: relative;
     display: flex;
     flex-direction: column;
-    border-radius: var(--radius-l);
     overflow: hidden;
-    border: solid 1px var(--theme-borders);
     width: 100%;
-    background-color: var(--theme-bg-page-lvl-100);
+    @include tile-base;
 
     img {
         display: block;
-        aspect-ratio: 456/256;
+        aspect-ratio: 16/9;
         object-fit: cover;
+        margin-bottom: var(--card-padding);
     }
 
     .p-chip {
         position: absolute;
-        top: var(--spacing-s);
-        left: var(--spacing-s);
+        top: var(--card-padding);
+        left: var(--card-padding);
+        z-index: 1;
     }
 
     .p-card-title {
@@ -43,6 +49,7 @@ p-card {
         display: flex;
         flex-direction: column;
         flex-grow: 1;
+        padding-top: var(--spacing-s);
         @include text-small;
     }
 
@@ -59,20 +66,31 @@ p-card {
     }
 
     .p-card-date {
-        position: absolute;
-        top: var(--spacing-s);
-        right: var(--spacing-xl);
-        @include text-xs;
+        @include text-small;
         color: var(--theme-text-subdued);
+        margin: 0 var(--card-padding);
+        margin-bottom: var(--spacing-s);
+        line-height: 2rem;
     }
 
     .p-card-footer {
         @include make-btn-group;
         justify-content: flex-end;
+        padding-top: var(--card-padding);
+    }
+
+    .p-tag-container {
     }
 
     .p-tag-list {
-        margin-top: var(--spacing-l);
+        margin: 0 var(--card-padding);
+        margin-bottom: var(--spacing-s);
+
+        @include touch-device {
+            p-tag:last-child .p-tag {
+                margin-right: var(--card-padding);
+            }
+        }
     }
 
     // Tile card
@@ -81,6 +99,7 @@ p-card {
         padding: var(--spacing-xl);
         background-color: var(--theme-bg-items);
         border-color: var(--theme-tile-border);
+
         .p-card-body {
             padding: 0;
 
@@ -175,6 +194,16 @@ p-card {
 
         .p-card {
             @include tile-disabled;
+        }
+
+        .p-card-img {
+            filter: grayscale(1);
+            opacity: .6;
+        }
+
+        .p-chip, 
+        .p-card-date {
+            color: var(--theme-disabled-text);
         }
 
         .p-card-icon {

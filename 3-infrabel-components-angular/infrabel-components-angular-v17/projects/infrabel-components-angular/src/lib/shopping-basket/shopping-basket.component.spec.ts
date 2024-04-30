@@ -6,16 +6,13 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule, Routes } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { highlight } from 'pretty-html-log';
 import { ShoppingBasketComponent } from './shopping-basket.component';
-
 
 describe('ShoppingBasketComponent', () => {
   let component: ShoppingBasketComponent;
   let fixture: ComponentFixture<ShoppingBasketComponent>;
 
   beforeEach(async () => {
-
     const routes: Routes = [
       {
         path: 'dummy',
@@ -50,36 +47,58 @@ describe('ShoppingBasketComponent', () => {
     component.show(new MouseEvent('click'), component.btn.el.nativeElement);
     fixture.detectChanges();
 
-    const divElement = fixture.debugElement.query(By.css('.p-overlaypanel-content'));
-
-    console.log(highlight(divElement.nativeElement.outerHTML));
+    const divElement = fixture.debugElement.query(
+      By.css('.p-overlaypanel-content'),
+    );
 
     expect(
-      divElement.nativeElement.innerText.includes('infrabel.shoppingBasket.empty')
+      divElement.nativeElement.innerText.includes(
+        'infrabel.shoppingBasket.empty',
+      ),
     ).toBe(true);
   });
 
   it('Should have a shopping basket text when item', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     component.items = [
-      { id: 'item', title: 'item', description: 'item', maxNumberOfItems: 0, numberOfItems: 0 },
+      {
+        id: 'item',
+        title: 'item',
+        description: 'item',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
     ];
 
     component.show(new MouseEvent('click'), component.btn.el.nativeElement);
     fixture.detectChanges();
 
-    const divElement = fixture.debugElement.query(By.css('.p-overlaypanel-content'));
+    const divElement = fixture.debugElement.query(
+      By.css('.p-overlaypanel-content'),
+    );
 
     expect(
-      divElement.nativeElement.innerText.includes('infrabel.shoppingBasket')
+      divElement.nativeElement.innerText.includes('infrabel.shoppingBasket'),
     ).toBe(true);
   });
 
   it('Should have a items list when items', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     component.items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 0, numberOfItems: 0 },
-      { id: 'item2', title: 'item2', description: 'item2', maxNumberOfItems: 0, numberOfItems: 0 }
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
+      {
+        id: 'item2',
+        title: 'item2',
+        description: 'item2',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
     ];
 
     component.show(new MouseEvent('click'), component.btn.el.nativeElement);
@@ -93,14 +112,28 @@ describe('ShoppingBasketComponent', () => {
 
     expect(liElements.length).toEqual(2);
 
-    liElements.forEach((liElement) => { expect(liElement).toBeTruthy(); });
+    liElements.forEach((liElement) => {
+      expect(liElement).toBeTruthy();
+    });
   });
 
   it('should emit onDeleteItem and onEmitChange events', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     const items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 0, numberOfItems: 0 },
-      { id: 'item2', title: 'item2', description: 'item2', maxNumberOfItems: 0, numberOfItems: 0 }
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
+      {
+        id: 'item2',
+        title: 'item2',
+        description: 'item2',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
     ];
 
     component.items = JSON.parse(JSON.stringify(items));
@@ -111,19 +144,35 @@ describe('ShoppingBasketComponent', () => {
     const emitOnDeleteItemSpy = jest.spyOn(component.onDeleteItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = { originalEvent: new Event('test'), value: 0, formattedValue: 0};
+    const mockEvent = {
+      originalEvent: new Event('test'),
+      value: 0,
+      formattedValue: 0,
+    };
 
     component.changeNumberOfItems(mockEvent, 'item1');
 
     expect(emitOnDeleteItemSpy).toHaveBeenCalledWith('item1');
-    expect(emitItemsChangeSpy).toHaveBeenCalledWith([ items[1] ]);
+    expect(emitItemsChangeSpy).toHaveBeenCalledWith([items[1]]);
   });
 
   it('should emit onRemoveItem and onEmitChange events', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     const items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 0, numberOfItems: 0 },
-      { id: 'item2', title: 'item2', description: 'item2', maxNumberOfItems: 0, numberOfItems: 0 }
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
+      {
+        id: 'item2',
+        title: 'item2',
+        description: 'item2',
+        maxNumberOfItems: 0,
+        numberOfItems: 0,
+      },
     ];
 
     component.items = JSON.parse(JSON.stringify(items));
@@ -135,7 +184,11 @@ describe('ShoppingBasketComponent', () => {
     const emitOnRemoveItemSpy = jest.spyOn(component.onRemoveItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = { originalEvent: new Event('test'), value: 2, formattedValue: 2};
+    const mockEvent = {
+      originalEvent: new Event('test'),
+      value: 2,
+      formattedValue: 2,
+    };
 
     component.changeNumberOfItems(mockEvent, 'item1');
 
@@ -144,9 +197,15 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events with number items greater than max number items', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     const items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 2, numberOfItems: 3 },
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 2,
+        numberOfItems: 3,
+      },
     ];
 
     component.items = JSON.parse(JSON.stringify(items));
@@ -157,7 +216,11 @@ describe('ShoppingBasketComponent', () => {
     const emitOnAddItemSpy = jest.spyOn(component.onAddItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = { originalEvent: new Event('test'), value: 2, formattedValue: 1};
+    const mockEvent = {
+      originalEvent: new Event('test'),
+      value: 2,
+      formattedValue: 1,
+    };
 
     component.changeNumberOfItems(mockEvent, 'item1');
 
@@ -166,9 +229,15 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events with number items less than max number items', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     const items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 3, numberOfItems: 1 },
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 3,
+        numberOfItems: 1,
+      },
     ];
 
     component.items = JSON.parse(JSON.stringify(items));
@@ -180,7 +249,11 @@ describe('ShoppingBasketComponent', () => {
     const emitOnAddItemSpy = jest.spyOn(component.onAddItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = { originalEvent: new Event('test'), value: 2, formattedValue: 1};
+    const mockEvent = {
+      originalEvent: new Event('test'),
+      value: 2,
+      formattedValue: 1,
+    };
 
     component.changeNumberOfItems(mockEvent, 'item1');
 
@@ -189,9 +262,15 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events on items unchanged', () => {
-    component.checkoutUrl='/test';
+    component.checkoutUrl = '/test';
     const items = [
-      { id: 'item1', title: 'item1', description: 'item1', maxNumberOfItems: 3, numberOfItems: 1 },
+      {
+        id: 'item1',
+        title: 'item1',
+        description: 'item1',
+        maxNumberOfItems: 3,
+        numberOfItems: 1,
+      },
     ];
 
     component.items = JSON.parse(JSON.stringify(items));
@@ -202,7 +281,11 @@ describe('ShoppingBasketComponent', () => {
     const emitOnAddItemSpy = jest.spyOn(component.onAddItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = { originalEvent: new Event('test'), value: 2, formattedValue: 1};
+    const mockEvent = {
+      originalEvent: new Event('test'),
+      value: 2,
+      formattedValue: 1,
+    };
 
     component.changeNumberOfItems(mockEvent, 'item2');
 

@@ -4,7 +4,15 @@
 # https://aka.ms/yaml
 
 trigger:
-  - main
+  branches:
+    include:
+    - develop
+  paths:
+    include:
+      - ./3-infrabel-components-angular
+  tags:
+    include:
+    - 'release-alpha-*'
 
 pool:
   vmImage: "windows-latest"
@@ -12,19 +20,32 @@ pool:
 variables:
   projectFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17"
   resultFolder: "./3-infrabel-components-angular/dist/infrabel-components-angular-v17"
+  artifactName: 'infrabel-components'
 
 steps:
-  - task: Npm@1
-    displayName: "Build the library"
-    inputs:
-      command: "custom"
-      customCommand: run buildPackage
-      workingDir: $(projectFolder)
-
-  - task: Npm@1
-    displayName: "publish the package"
-    inputs:
-      command: publishPackage
-      workingDir: $(resultFolder)
-      publishRegistry: useFeed
-      publishFeed: designsystem-v3
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '$(projectFolder)/.npmrc'
+    
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '18.19'
+- task: Npm@1
+  displayName: 'Restore the package (npm install)'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder)'
+ 
+- task: Npm@1
+  displayName: 'Build the library'
+  inputs:
+    command: 'custom'
+    customCommand: run buildAlphaPackage
+    workingDir: $(projectFolder)
+ 
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish artifact'
+  inputs:
+    ArtifactName: '$(artifactName)'
+    PathtoPublish: '$(resultFolder)'
