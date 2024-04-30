@@ -189,14 +189,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.isKeydown = false;
     const text = (<HTMLInputElement>event.target).value;
     const value = this.parseFromInputField(text);
-    if (this.isSingleSelection() && !!value) {
-      this.onValueChange(value);
-    } else if (this.isRangeSelection() && !!value) {
-      const dates = value as Date[];
-      if (!!dates?.[0] && !!dates?.[1]) {
-        this.onValueChange(value);
-      }
-    }
+    this.onValueChange(value);
     this.onInput.emit(event);
   }
 
@@ -239,7 +232,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return this.selectionMode === 'range';
   }
 
-  transform(value: Date | Date[] | null): string {
+  transform(value: Date | Date[] | undefined): string {
     if (this.isSingleSelection()) {
       const date = value as Date;
       return !!date ? this.datePipe.transform(date, this.dateFormat) : '';
@@ -258,7 +251,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   private parseFromInputField(text: string): Date | Date[] | null {
     if (!text || text.trim().length === 0) {
-      return null;
+      return undefined;
     }
     if (this.isSingleSelection()) {
       return this.parseDate(text);
@@ -266,24 +259,24 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     if (this.isRangeSelection) {
       const tokens = text.split(this.rangeSeparator);
       if (tokens?.length !== 2) {
-        return null;
+        return undefined;
       }
       if (!tokens[0] || !tokens[1]) {
-        return null;
+        return undefined;
       }
       return [
         this.parseDate(tokens[0].trim()),
         this.parseDate(tokens[1].trim())
       ];
     }
-    return null;
+    return undefined;
   }
 
-  private parseDate(text: string): Date | null {
+  private parseDate(text: string): Date | undefined {
     const regex = new RegExp(this._pattern);
     const match = text.match(regex);
     if (!match) {
-      return null;
+      return undefined;
     }
     const [, day, month, year] = match.map(Number);
     const date = new Date(year, month - 1, day);
@@ -292,7 +285,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
       date.getMonth() + 1 !== month ||
       date.getDate() !== day
     ) {
-      return null;
+      return undefined;
     }
     return date;
   }
