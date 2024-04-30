@@ -19,7 +19,7 @@ import { By } from '@angular/platform-browser';
       infFallbackImage
       src="notexistingImg.jpg"
       [default]="default"
-      [size]="size"
+      [size]="'M'"
       class="image"
     />
 
@@ -103,6 +103,21 @@ fdescribe('Testomponent with FallbackImageDirective', () => {
 
     expect(thirdImg.src).toContain('Image');
   });
+
+
+  it('should have an image size of M', () => {
+    const secondImg = fixture.debugElement.queryAll(By.css('img'))[2]
+      .nativeElement;
+
+    secondImg.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    secondImg.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+
+    expect(TestComponent.size).toContain('M');
+  });
+
+
 
   // localHost in the url for the cong;
   // dispatch event two times weird.

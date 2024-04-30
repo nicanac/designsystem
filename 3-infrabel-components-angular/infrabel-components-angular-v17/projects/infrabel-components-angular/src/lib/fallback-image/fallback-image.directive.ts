@@ -5,17 +5,17 @@ import {
   HostBinding,
   Inject,
   ElementRef,
+  AfterViewInit,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-
 @Directive({
   selector: '[infFallbackImage]',
   standalone: true,
 })
-export class FallbackImageDirective {
+export class FallbackImageDirective{
   @HostBinding('src')
   @Input()
-  src: string;
+  public src: string;
 
   @Input({ required: true })
   default: string;
@@ -28,6 +28,7 @@ export class FallbackImageDirective {
   private localStorageThemeKey = 'inf-theme';
 
   private window: Window;
+
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private el: ElementRef,
@@ -89,6 +90,7 @@ export class FallbackImageDirective {
         default: {
           this.src = 'assets/images/Light_Image-L.png';
           this.checkdefault = true;
+
           break;
         }
       }
