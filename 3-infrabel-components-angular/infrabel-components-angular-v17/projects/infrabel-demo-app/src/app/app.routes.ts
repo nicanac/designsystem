@@ -57,8 +57,8 @@ import {
   SliderComponent,
   CarouselComponent,
   ContentLayoutComponent,
+  SkeletonPageComponent
 } from './demo-pages';
-import { SkeletonPageComponent } from './demo-pages/skeleton-page/skeleton-page.component';
 
 export enum StatusClass {
   TO_DEVELOP,
