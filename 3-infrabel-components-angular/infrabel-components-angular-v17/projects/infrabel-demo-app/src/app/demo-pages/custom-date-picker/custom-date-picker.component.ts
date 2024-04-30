@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule, JsonPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   FormControl,
@@ -9,9 +9,9 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CustomCalendarComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { CalendarModule } from 'primeng/calendar';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { CustomCalendarComponent, DateValidators } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-custom-date-picker',
@@ -27,7 +27,7 @@ import { CalendarModule } from 'primeng/calendar';
   templateUrl: './custom-date-picker.component.html',
   styleUrl: './custom-date-picker.component.scss'
 })
-export class CustomDatePickerComponent {
+export class CustomDatePickerComponent implements OnInit {
   @ViewChild('infcal1form') infCal1Form: NgForm;
   @ViewChild('infcal2form') infCal2Form: NgForm;
 
@@ -37,10 +37,41 @@ export class CustomDatePickerComponent {
   infCal1Value = new Date();
   infCal2Values: Date[];
 
-  constructor() {
+  dateFormGroup: FormGroup;
+  datesFormGroup: FormGroup;
+
+  displayFormatDate = 'dd/MM/YYYY';
+
+  constructor(private formBuilder: FormBuilder) {
     this.minDate = new Date(2024, this.infCal1Value.getMonth(), 1);
-    this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 1, 1);
+    this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 3, 1);
     this.infCal2Values = [new Date(), this.tomorrow()];
+  }
+
+  get dateFormControl(): FormControl {
+    return this.dateFormGroup.get('date') as FormControl;
+  }
+
+  get datesFormControl(): FormControl {
+    return this.datesFormGroup.get('dates') as FormControl;
+  }
+
+  ngOnInit(): void {
+    this.dateFormGroup = this.formBuilder.group({
+      date: [new Date(), [
+        Validators.required,
+        // DateValidators.validate(),
+        DateValidators.between(this.minDate, this.maxDate)
+      ]]
+    });
+    this.datesFormGroup = this.formBuilder.group({
+      dates: [ [ this.yesterday(), this.tomorrow() ], [
+        Validators.required,
+        // DateValidators.validate(),
+        DateValidators.between(this.minDate, this.maxDate),
+        DateValidators.range()
+      ]]
+    });
   }
 
   onSubmit(f: NgForm) {
@@ -48,6 +79,14 @@ export class CustomDatePickerComponent {
       console.log('Valid', this.infCal1Value);
     } else {
       console.log('Invalid', this.infCal1Value);
+    }
+  }
+
+  onReactiveFormSubmit(c: FormControl) {
+    if (c.valid) {
+      console.log('Valid', c.value);
+    } else {
+      console.log('Invalid', c.value, c.errors);
     }
   }
 

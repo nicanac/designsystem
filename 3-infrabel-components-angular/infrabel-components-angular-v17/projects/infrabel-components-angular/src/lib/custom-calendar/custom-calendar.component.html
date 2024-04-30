@@ -10,6 +10,7 @@
     type="text"
     pInputText
     #refinputfield
+    [ngClass]="{ 'error': valid === false }"
     [disabled]="disabled"
     [value]="transform(selectedValue)"
     [placeholder]="placeholder || ''"

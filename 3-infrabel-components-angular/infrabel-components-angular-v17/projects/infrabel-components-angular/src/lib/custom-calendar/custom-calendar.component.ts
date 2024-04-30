@@ -107,16 +107,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     }
   };
 
-  determineSpanInputStyleClass(): string {
-    if (!!this.inputStyleClass) {
-      return this.inputStyleClass;
-    }
-    if (!this.valid) {
-      return 'ng-dirty ng-invalid';
-    }
-    return '';
-  }
-
   onChange: (dates: Date | Date[] | undefined) => void = () => {};
   onTouched: (dates: Date | Date[] | undefined) => void = () => {};
 
