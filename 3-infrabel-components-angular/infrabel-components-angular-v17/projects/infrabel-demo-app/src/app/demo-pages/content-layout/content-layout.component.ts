@@ -11,7 +11,7 @@ interface Item{
 @Component({
   selector: 'content-layout',
   standalone: true,
-  imports: [DemoPageTitleComponent, ButtonModule,FallbackImageDirective],
+  imports: [DemoPageTitleComponent, ButtonModule, FallbackImageDirective],
   templateUrl: './content-layout.component.html',
   styleUrl: './content-layout.component.scss'
 })

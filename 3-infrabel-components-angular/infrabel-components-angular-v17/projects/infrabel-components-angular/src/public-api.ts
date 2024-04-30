@@ -46,6 +46,7 @@ export * from './lib/tag-set/tag-set-choice/tag-choice';
 export * from './lib/tag-set/tag-set-choice/tag-set-choice.component';
 export * from './lib/tag-set/tag-set-edit/tag-set-edit.component';
 export * from './lib/theme-switch/theme-switch.component';
+export * from './lib/theme-switch/theme-switch.service';
 export * from './lib/slider/slider.directive';
 export * from './lib/toast/toast.severity';
 export * from './lib/toast/toast.component';
