@@ -1,0 +1,118 @@
+<div class="inf-mega-menu">
+  <ul class="flex">
+    @for (rootItem of model; track rootItem) {
+      <li class="root-item if-you-change-this-class-change-it-in-ts-too">
+        @if (rootItem.url && rootItem.url !== '') {
+          <inf-link
+            displayAsButton
+            [url]="rootItem.url"
+            [icon]="rootItem.icon"
+            [linkLabel]="rootItem.label"
+          />
+        } @else {
+          <button
+            pButton
+            #btn
+            type="button"
+            [disabled]="rootItem.disabled"
+            [attr.aria-expanded]="rootItem.expanded"
+            [label]="rootItem.label | translate"
+            icon="fas fa-caret-down"
+            iconPos="right"
+            (click)="toggleMegaMenuItem(rootItem.id)"
+          ></button>
+          @if (rootItem.items) {
+            <div
+              class="sub-menu-container"
+              hidden
+              [hidden]="!rootItem.expanded"
+              (keydown)="keydown($event, btn)"
+            >
+              @if (rootItem.summaryText) {
+                <div class="summary">
+                  <h3>
+                    @if (rootItem.summaryIcon) {
+                      <i [class]="rootItem.summaryIcon"></i>
+                    }
+                    {{ rootItem.label | translate }}
+                  </h3>
+                  <div [innerHTML]="rootItem.summaryText | translate"></div>
+                  @if (
+                    rootItem.summaryBtnUrl && rootItem.summaryBtnUrl !== ''
+                  ) {
+                    <inf-link
+                      displayAsButton
+                      [url]="rootItem.summaryBtnUrl"
+                      [linkLabel]="rootItem.summaryBtnText"
+                      (onClick)="closeMegaMenu()"
+                    />
+                  }
+                </div>
+              }
+              @if (rootItem.items) {
+                <ul class="child-list-groups">
+                  @for (subItemGroup of rootItem.items; track subItemGroup) {
+                    <ng-container
+                      *ngTemplateOutlet="
+                        itemTemplate;
+                        context: { item: subItemGroup }
+                      "
+                    />
+                  }
+                </ul>
+              }
+            </div>
+          }
+        }
+      </li>
+    }
+  </ul>
+</div>
+
+<ng-template
+  #itemTemplate
+  let-item="item"
+>
+  @if (item.url && item.url !== '') {
+    <li role="menuitem">
+      <inf-link
+        [url]="item.url"
+        [icon]="item.icon"
+        [linkLabel]="item.label"
+      ></inf-link>
+      <ng-container
+        *ngTemplateOutlet="submenuListTemplate; context: { subItemGroup: item }"
+      />
+    </li>
+  } @else {
+    <li role="presentation">
+      <strong
+        >{{ item.label }}
+        @if (item.icon) {
+          <i [class]="item.icon"></i>
+        }
+      </strong>
+      <ng-container
+        *ngTemplateOutlet="submenuListTemplate; context: { subItemGroup: item }"
+      />
+    </li>
+  }
+</ng-template>
+<ng-template
+  #submenuListTemplate
+  let-subItemGroup="subItemGroup"
+>
+  @if (subItemGroup.items) {
+    <ul class="sub-menu-list">
+      @for (
+        subItem of subItemGroup.items;
+        track subItem;
+        let index = $index, length = $count
+      ) {
+        <ng-container
+          *ngTemplateOutlet="itemTemplate; context: { item: subItem }"
+        ></ng-container>
+      }
+    </ul>
+  }
+</ng-template>

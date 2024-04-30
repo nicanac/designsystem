@@ -5,6 +5,7 @@
     styleClass="--action-button"
     [url]="url"
     infBadge
+    displayAsButton
     [value]="unreadNumber()"
     (onClick)="onClickToggleBtn.emit($event)"
   ></inf-link>
@@ -90,6 +91,7 @@
         <div class="p-overlaypanel-footer">
           <div class="p-overlaypanel-buttons">
             <inf-link
+              displayAsButton
               [url]="seeAllUrl"
               [buttonText]="true"
               linkLabel="infrabel.seeAll"

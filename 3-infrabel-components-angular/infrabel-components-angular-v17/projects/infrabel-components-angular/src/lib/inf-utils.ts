@@ -23,6 +23,26 @@ export class InfUtils {
     return { width: w, height: h };
   }
 
+  public static isDate(input: any) {
+    return Object.prototype.toString.call(input) === '[object Date]';
+  }
+
+  public static isEmpty(value: any) {
+    return (
+      value === null ||
+      value === undefined ||
+      value === '' ||
+      (Array.isArray(value) && value.length === 0) ||
+      (!this.isDate(value) &&
+        typeof value === 'object' &&
+        Object.keys(value).length === 0)
+    );
+  }
+
+  public static isNotEmpty(value: any) {
+    return !this.isEmpty(value);
+  }
+
   public static handleInputFocus(document: Document, renderer: Renderer2) {
     let focusedElement: HTMLDivElement | null = null;
     let focusFired = false;
