@@ -41,12 +41,32 @@
       novalidate
     >
       <inf-custom-calendar
-        name="infcal2"
+        name="infCal2"
         selectionMode="range"
         [(ngModel)]="infCal2Values"
+        [infDatesBetween]="[ minDate, maxDate ]"
+        infDatesRange
+        #infCal2="ngModel"
       >
       </inf-custom-calendar>
       <button type="submit">Submit</button>
+      <div>
+        <br/>
+        <p [ngClass]="{ 'error': infCal2.invalid === true }">
+          Values: {{ infCal2Values?.[0] | date : displayFormatDate }} {{ infCal2Values?.[1] | date : displayFormatDate }}
+        </p>
+        <p [ngClass]="{ 'error': infCal2.invalid === true }">
+          Valid: {{ infCal2.invalid === false }}
+        </p>
+        @if(infCal2.touched && !!infCal2.errors?.['between']?.value) {
+          <p class="error">Error: {{ infCal2.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
+        }
+        @if(infCal2.touched && infCal2.errors?.['range']) {
+          <p class="error">
+            Error: {{ infCal2Values?.[0] | date : displayFormatDate }} greater than {{ infCal2Values?.[1] | date : displayFormatDate }}
+          </p>
+        }
+      </div>
     </form>
   </div>
   <div class="section-box">

@@ -42,6 +42,7 @@ export class CustomDatePickerComponent implements OnInit {
   infCal2Values: Date[];
 
   infCal1: NgModel;
+  infCal2: NgModel;
 
   dateFormGroup: FormGroup;
   datesFormGroup: FormGroup;
