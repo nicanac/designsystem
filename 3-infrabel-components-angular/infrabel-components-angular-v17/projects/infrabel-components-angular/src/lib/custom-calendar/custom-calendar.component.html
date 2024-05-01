@@ -38,6 +38,7 @@
       [dateFormat]='dateFormat'
       [ngModel]="selectedValue"
       (ngModelChange)="onValueChange($event)"
+      #model="ngModel"
       [readonlyInput]="true"
       [disabled]="disabled"
       [inline]="true"

@@ -9,14 +9,28 @@
       novalidate
     >
       <inf-custom-calendar
-        name="infcal1"
+        name="infCal1"
         selectionMode="single"
         [minDate]="minDate"
         [maxDate]="maxDate"
         [(ngModel)]="infCal1Value"
+        [infDatesBetween]="[ minDate, maxDate ]"
+        #infCal1="ngModel"
       >
       </inf-custom-calendar>
       <button type="submit">Submit</button>
+      <div>
+        <br/>
+        <p [ngClass]="{ 'error': infCal1.invalid === true }">
+          Value: {{ infCal1Value | date : displayFormatDate }}
+        </p>
+        <p [ngClass]="{ 'error': infCal1.invalid === true }">
+          Valid: {{ infCal1.invalid === false }}
+        </p>
+        @if(infCal1.touched && !!infCal1.errors?.['between']?.value) {
+          <p class="error">Error: {{ infCal1.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
+        }
+      </div>
     </form>
   </div>
   <div class="section-box">
@@ -77,9 +91,6 @@
       @if (dateFormControl.hasError('required')) {
         <p class="error">Error: Date required</p>
       }
-      @if(dateFormControl.hasError('invalid')) {
-        <p class="error">Error: {{ dateFormControl.value | date : displayFormatDate }} invalid</p>
-      }
       @if(dateFormControl.hasError('between')) {
         <p class="error">Error: {{ dateFormControl.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
       }
@@ -109,9 +120,6 @@
       <p [ngClass]="{ 'error': datesFormControl.valid === false }">Valid: {{ datesFormControl.valid }}</p>
       @if(datesFormControl.hasError('required')) {
         <p class="error">Error: Dates required</p>
-      }
-      @if(datesFormControl.hasError('invalid')) {
-        <p class="error">Error: {{ datesFormControl.getError('invalid').value }} invalid</p>
       }
       @if(datesFormControl.hasError('between')) {
         <p class="error">Error: {{ datesFormControl.getError('between').value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>

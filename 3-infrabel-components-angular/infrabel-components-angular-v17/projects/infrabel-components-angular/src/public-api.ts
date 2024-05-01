@@ -54,3 +54,5 @@ export * from './lib/tabs-directives/tabs-nav-button-directive';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/validators/dates.validator';
+export * from './lib/validators-directives/dates-between.directive';
+export * from './lib/validators-directives/dates-range.directive';

@@ -1,17 +1,18 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, JsonPipe } from '@angular/common';
 import {
   FormBuilder,
   FormControl,
   FormGroup,
   FormsModule,
   NgForm,
+  NgModel,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CustomCalendarComponent, DatesValidators } from '../../../../../infrabel-components-angular/src/public-api';
+import { CustomCalendarComponent, DatesBetweenDirective, DatesRangeDirective, DatesValidators } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-custom-date-picker',
@@ -23,6 +24,9 @@ import { CustomCalendarComponent, DatesValidators } from '../../../../../infrabe
     CalendarModule,
     DemoPageTitleComponent,
     CustomCalendarComponent,
+    DatesBetweenDirective,
+    DatesRangeDirective,
+    JsonPipe
   ],
   templateUrl: './custom-date-picker.component.html',
   styleUrl: './custom-date-picker.component.scss'
@@ -36,6 +40,8 @@ export class CustomDatePickerComponent implements OnInit {
 
   infCal1Value = new Date();
   infCal2Values: Date[];
+
+  infCal1: NgModel;
 
   dateFormGroup: FormGroup;
   datesFormGroup: FormGroup;
@@ -66,7 +72,6 @@ export class CustomDatePickerComponent implements OnInit {
     this.datesFormGroup = this.formBuilder.group({
       dates: [ [ this.yesterday(), this.tomorrow() ], [
         Validators.required,
-        // DateValidators.validate(),
         DatesValidators.between(this.minDate, this.maxDate),
         DatesValidators.range()
       ]]
@@ -74,7 +79,7 @@ export class CustomDatePickerComponent implements OnInit {
   }
 
   onSubmit(f: NgForm) {
-    if (f.valid) {
+     if (f.valid) {
       console.log('Valid', this.infCal1Value);
     } else {
       console.log('Invalid', this.infCal1Value);

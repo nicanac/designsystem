@@ -19,7 +19,6 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { PositionDirective } from '../position/position.directive';
-import { DatesRangePipe } from '../pipes/dates-range.pipe';
 
 @Component({
   selector: 'inf-custom-calendar',
@@ -35,12 +34,10 @@ import { DatesRangePipe } from '../pipes/dates-range.pipe';
     TranslateModule,
     CalendarDirective,
     PositionDirective,
-    DatePipe,
-    DatesRangePipe
+    DatePipe
   ],
   providers: [
     DatePipe,
-    DatesRangePipe,
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => CustomCalendarComponent),
@@ -95,7 +92,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
       return this.formControl.valid;
     }
     if (this.required) {
-      return ( !!this.selectedValue );
+      return !!this.selectedValue;
     }
     return true;
   }
