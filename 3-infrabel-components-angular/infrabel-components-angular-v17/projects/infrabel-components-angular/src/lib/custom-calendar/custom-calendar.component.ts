@@ -63,7 +63,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
   @Input() inputStyleClass: string | undefined;
-  @Input() required: boolean | undefined;
   @Input() formControl: FormControl;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
@@ -90,9 +89,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   get valid(): boolean {
     if (!!this.formControl) {
       return this.formControl.valid;
-    }
-    if (this.required) {
-      return !!this.selectedValue;
     }
     return true;
   }

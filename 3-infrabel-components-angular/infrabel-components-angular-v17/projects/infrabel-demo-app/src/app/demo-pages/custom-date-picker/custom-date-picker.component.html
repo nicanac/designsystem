@@ -14,6 +14,7 @@
         [minDate]="minDate"
         [maxDate]="maxDate"
         [(ngModel)]="infCal1Value"
+        required
         [infDatesBetween]="[ minDate, maxDate ]"
         #infCal1="ngModel"
       >
@@ -27,6 +28,9 @@
         <p [ngClass]="{ 'error': infCal1.invalid === true }">
           Valid: {{ infCal1.invalid === false }}
         </p>
+        @if(infCal1.touched && !!infCal1.errors?.['required']) {
+          <p class="error">Error: Date required</p>
+        }
         @if(infCal1.touched && !!infCal1.errors?.['between']?.value) {
           <p class="error">Error: {{ infCal1.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
         }
@@ -44,6 +48,7 @@
         name="infCal2"
         selectionMode="range"
         [(ngModel)]="infCal2Values"
+        required
         [infDatesBetween]="[ minDate, maxDate ]"
         infDatesRange
         #infCal2="ngModel"
@@ -58,6 +63,9 @@
         <p [ngClass]="{ 'error': infCal2.invalid === true }">
           Valid: {{ infCal2.invalid === false }}
         </p>
+        @if(infCal2.touched && !!infCal2.errors?.['required']) {
+          <p class="error">Error: Dates required</p>
+        }
         @if(infCal2.touched && !!infCal2.errors?.['between']?.value) {
           <p class="error">Error: {{ infCal2.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
         }
