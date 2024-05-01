@@ -11,7 +11,7 @@ import {
 } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { CustomCalendarComponent, DateValidators } from '../../../../../infrabel-components-angular/src/public-api';
+import { CustomCalendarComponent, DatesValidators } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-custom-date-picker',
@@ -43,7 +43,7 @@ export class CustomDatePickerComponent implements OnInit {
   displayFormatDate = 'dd/MM/YYYY';
 
   constructor(private formBuilder: FormBuilder) {
-    this.minDate = new Date(2024, this.infCal1Value.getMonth(), 1);
+    this.minDate = new Date(2024, this.infCal1Value.getMonth() - 1, 1);
     this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 3, 1);
     this.infCal2Values = [new Date(), this.tomorrow()];
   }
@@ -60,16 +60,15 @@ export class CustomDatePickerComponent implements OnInit {
     this.dateFormGroup = this.formBuilder.group({
       date: [new Date(), [
         Validators.required,
-        // DateValidators.validate(),
-        DateValidators.between(this.minDate, this.maxDate)
+        DatesValidators.between(this.minDate, this.maxDate)
       ]]
     });
     this.datesFormGroup = this.formBuilder.group({
       dates: [ [ this.yesterday(), this.tomorrow() ], [
         Validators.required,
         // DateValidators.validate(),
-        DateValidators.between(this.minDate, this.maxDate),
-        DateValidators.range()
+        DatesValidators.between(this.minDate, this.maxDate),
+        DatesValidators.range()
       ]]
     });
   }

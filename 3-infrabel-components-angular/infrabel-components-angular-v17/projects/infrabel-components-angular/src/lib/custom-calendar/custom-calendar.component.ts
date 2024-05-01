@@ -137,6 +137,9 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   onInputBlur(event: Event) {
+    if (!this.selectedValue) {
+      this.clearInput();
+    }
     this.focus = false;
     this.onBlur.emit(event);
     this.onChange(this.selectedValue);
@@ -190,7 +193,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   cancel() {
-    this.selectedValue = null;
+    this.selectedValue = undefined;
     if (!!this.formControl) {
       this.formControl.setValue(this.selectedValue);
     }
@@ -206,6 +209,10 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
+  }
+
+  clearInput() {
+    this.inputfield.nativeElement.value = '';
   }
 
   showPanel(event: Event) {

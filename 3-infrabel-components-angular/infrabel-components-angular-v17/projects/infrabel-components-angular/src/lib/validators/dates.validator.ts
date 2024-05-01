@@ -1,29 +1,12 @@
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 
-export class DateValidators {
+export class DatesValidators {
 
   static isArrayofDates(value: any): boolean {
     if (Array.isArray(value)) {
       return value.every(item => item instanceof Date);
     }
     return false;
-  }
-
-  static validate(): ValidatorFn {
-    return (c: AbstractControl): { [key: string]: any } | null => {
-      if (c.value instanceof Date) {
-        if (!isNaN(c.value.getTime())) {
-          return { invalidDate: { value: c.value } };
-        }
-      } else if (Array.isArray(c.value)) {
-        for (const date of c.value) {
-          if (!isNaN(date.getTime(c.value))) {
-            return { invalidDate: { value: date } };
-          }
-        }
-      }
-      return null;
-    };
   }
 
   static between(min: Date, max: Date): ValidatorFn {
