@@ -60,7 +60,7 @@
           #sb
           checkoutUrl="/header-navigation"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
@@ -79,7 +79,7 @@
         <inf-shopping-basket
           checkoutUrl="https://infrabel.be"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
@@ -300,19 +300,23 @@
     <p-button
       class="mb-2"
       (click)="toggleUserIcon()"
-    >Toggle user icon</p-button
+      >Show user icon</p-button
     >
     <p-button
       class="mb-2"
       (click)="toggleUserPicture()"
-      >Toggle user picture</p-button
+      >Show user picture</p-button
+    >
+    <p-button
+      (click)="toggleUserInitials()"
+      class="mb-2"
+      >Show user initials</p-button
     >
     <p-button
       class="mb-2"
       (click)="toggleUserMenu()"
       >Toggle user menu</p-button
     >
-    <p-button (click)="toggleUserInitials()">Toggle user initials</p-button>
   </div>
 
   <div class="section-box">

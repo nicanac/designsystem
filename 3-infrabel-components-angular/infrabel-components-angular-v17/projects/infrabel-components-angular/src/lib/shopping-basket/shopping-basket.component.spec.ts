@@ -144,13 +144,7 @@ describe('ShoppingBasketComponent', () => {
     const emitOnDeleteItemSpy = jest.spyOn(component.onDeleteItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    const mockEvent = {
-      originalEvent: new Event('test'),
-      value: 0,
-      formattedValue: 0,
-    };
-
-    component.changeNumberOfItems(mockEvent, 'item1');
+    component.deleteItem('item1');
 
     expect(emitOnDeleteItemSpy).toHaveBeenCalledWith('item1');
     expect(emitItemsChangeSpy).toHaveBeenCalledWith([items[1]]);

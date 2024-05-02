@@ -16,7 +16,7 @@ import { InfUtils } from '../inf-utils';
 import { ToastSeverity } from './toast.severity';
 import { LinkComponent } from '../link/link.component';
 
-interface LinkData { 
+interface LinkData {
   link?: string;
   action?: () => void;
 }
@@ -92,7 +92,7 @@ export class ToastComponent {
     detail: string,
     icon?: string,
     link?: string,
-    action?: () => void
+    action?: () => void,
   ): void {
     const id = Math.random().toString(36).substring(2);
     this.elapsedTimesByMessage().set(id, 0);
@@ -107,15 +107,15 @@ export class ToastComponent {
       detail,
       data: {
         link,
-        action
-      } as LinkData
+        action,
+      } as LinkData,
     });
   }
 
   public delayToast(e: MouseEvent, message: Message): void {
     this.isToastPaused = true;
     this.toast.containerViewChild.nativeElement
-      .querySelectorAll(`.p-toast-message`)
+      .querySelectorAll('.p-toast-message')
       .forEach(
         (messageEl: HTMLDivElement) =>
           messageEl.id !== message.id &&
@@ -124,7 +124,7 @@ export class ToastComponent {
   }
 
   public closeToast(message: Message): void {
-        const index = this.toast.messages.findIndex((x) => x.id === message.id);
+    const index = this.toast.messages.findIndex((x) => x.id === message.id);
     this.toast.onMessageClose({ message, index });
     this.elapsedTimesByMessage().delete(message.id);
     this.isToastPaused = false;
@@ -155,8 +155,13 @@ export class ToastComponent {
                 elapsedTime + this.updateElapsedTimeInterval,
               );
             } else {
-              const expiredMessageIndex = this.toast.messages.findIndex( (msg) => msg.id === messageId);
-              this.toast.onMessageClose({ message: this.toast.messages[expiredMessageIndex],index: expiredMessageIndex });
+              const expiredMessageIndex = this.toast.messages.findIndex(
+                (msg) => msg.id === messageId,
+              );
+              this.toast.onMessageClose({
+                message: this.toast.messages[expiredMessageIndex],
+                index: expiredMessageIndex,
+              });
             }
           });
           this.elapsedTimesByMessage.set(newMap);

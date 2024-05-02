@@ -1,15 +1,15 @@
-import { Directive, Input } from "@angular/core";
-import { TabView, TabPanel } from "primeng/tabview";
+import { Directive, Input } from '@angular/core';
+import { TabView, TabPanel } from 'primeng/tabview';
 
 @Directive({
   selector: '[infTabView]',
-  standalone: true
+  standalone: true,
 })
 export class TabViewDirective {
-  @Input() scrollable: boolean = true
+  @Input() scrollable = true;
   constructor(private tabView: TabView) {
     this.tabView.scrollable = this.scrollable;
-    this.tabView.onTabKeyDown = this.onTabKeyDown.bind(this)
+    this.tabView.onTabKeyDown = this.onTabKeyDown.bind(this);
   }
 
   onTabKeyDown(event: KeyboardEvent, tab: TabPanel): void {
@@ -44,12 +44,10 @@ export class TabViewDirective {
         break;
 
       case 'Delete':
-        if (tab.closable)
-          this.tabView.close(event, tab);
+        if (tab.closable) this.tabView.close(event, tab);
         break;
       default:
         break;
     }
   }
-
 }

@@ -4,14 +4,22 @@ import { Component, DebugElement } from '@angular/core';
 import { HelpComponent } from './help.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
+import { DialogModule } from 'primeng/dialog';
 
 @Component({
   template: `
     <inf-help>
-      <div #customTemplate>Custom Template Content</div>
+      <div #customTemplate>
+        <p-dialog
+          #overlay
+          [modal]="true"
+          [visible]="true"
+          >Custom Template Content</p-dialog
+        >
+      </div>
     </inf-help>
   `,
-  imports: [HelpComponent],
+  imports: [HelpComponent, DialogModule],
   standalone: true,
 })
 class TestHostComponent {}
@@ -29,6 +37,7 @@ describe('TestHostComponent includes HelpComponent with custom template', () => 
     await TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
+        DialogModule,
         TestHostComponent,
         TranslateModule.forRoot(),
       ],
@@ -46,12 +55,9 @@ describe('TestHostComponent includes HelpComponent with custom template', () => 
     expect(component).toBeTruthy();
   });
   it('should render a template when customTemplate is provided in HelpComponent', () => {
-    const infHelpElement = byCss('inf-help');
-    const customTemplateContent = byCss('div', infHelpElement);
-
     const expectedTemplateContent = 'Custom Template Content';
-
-    expect(customTemplateContent.nativeElement.innerText).toBe(
+    expect(byCss('.p-dialog')).toBeTruthy();
+    expect(byCss('.p-dialog-content').nativeElement.innerText).toBe(
       expectedTemplateContent,
     );
   });
@@ -206,9 +212,9 @@ describe('HelpComponent', () => {
 
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       const accordionTabElement =
-      overlayPanelContentElement.nativeElement.querySelectorAll(
-        '.p-accordion-tab',
-      );
+        overlayPanelContentElement.nativeElement.querySelectorAll(
+          '.p-accordion-tab',
+        );
 
       expect(accordionTabElement).toBeTruthy();
       expect(accordionTabElement.length).toBe(component.faqItems.length);

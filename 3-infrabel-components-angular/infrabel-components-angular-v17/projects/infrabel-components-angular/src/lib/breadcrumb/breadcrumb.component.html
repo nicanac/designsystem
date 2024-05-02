@@ -1,7 +1,10 @@
-<div class="breadcrumb"
-  #breadcrumb >
+<div
+  class="breadcrumb"
+  #breadcrumb
+>
   <!-- Desktop variant -->
-  <ol class="breadcrumb-list"
+  <ol
+    class="breadcrumb-list"
     #breadcrumbDesktop
     [class.hidden]="!fits"
   >
@@ -11,10 +14,12 @@
       let index = $index, length = $count
     ) {
       <li class="breadcrumb-item">
-        <a class="breadcrumb-link"
-          [href]="item.url"
-          [ngClass]="{'breadcrumb-link--current': index === length - 1}"
-          >{{ item.label }}</a>
+        <a
+          class="breadcrumb-link"
+          [routerLink]="item.routerLink"
+          [ngClass]="{ 'breadcrumb-link--current': index === length - 1 }"
+          >{{ item.label }}</a
+        >
       </li>
     } @empty {
       <li class="breadcrumb-item">
@@ -24,16 +29,19 @@
   </ol>
 
   <!-- Mobile variant -->
-  <ol class="breadcrumb-list"
+  <ol
+    class="breadcrumb-list"
     #breadcrumbMobile
     [class.hidden]="fits"
-    >
+  >
     <li class="breadcrumb-item">
-      <a class="breadcrumb-link" [href]="breadcrumbMenuItems[0].url">{{
-        breadcrumbMenuItems[0].label
-      }}</a>
+      <a
+        class="breadcrumb-link"
+        [href]="breadcrumbMenuItems[0].url"
+        >{{ breadcrumbMenuItems[0].label }}</a
+      >
     </li>
-      
+
     @if (breadcrumbMenuItems.length > 1) {
       <li class="breadcrumb-item">
         <p-button
@@ -43,7 +51,7 @@
           styleClass="breadcrumb-dropdown"
           (click)="menu.toggle($event)"
         ></p-button>
-  
+
         <!-- Mobile Submenu -->
         <p-tieredMenu
           #menu
@@ -54,13 +62,14 @@
           [infPositionFrom]="breadcrumbMobileButton"
         />
       </li>
-  
+
       <li class="breadcrumb-item">
-        <a  class="breadcrumb-link breadcrumb-link--current"  [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url">{{
-          breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label
-        }}</a>
+        <a
+          class="breadcrumb-link breadcrumb-link--current"
+          [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url"
+          >{{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}</a
+        >
       </li>
-  
     }
   </ol>
 </div>
