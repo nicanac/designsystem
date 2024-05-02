@@ -58,8 +58,8 @@ export class OverlayPanelWrapperBaseComponent
   override toggle(e: any, target?: any) {
     this.target = target || e.currentTarget || e.target;
     this.onClickToggleBtn.emit(e);
-    this.overlay.toggle(e);
-    if (this.overlay.overlayVisible) this.onShow.emit();
+    this.overlay?.toggle(e);
+    if (this.overlay?.overlayVisible) this.onShow.emit();
     else this.onHide.emit();
   }
 }
