@@ -10,7 +10,7 @@ import {
   forwardRef,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
@@ -63,7 +63,8 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
   @Input() inputStyleClass: string | undefined;
-  @Input() formControl: FormControl;
+  @Input() formControl: FormControl | undefined;
+  @Input() model: NgModel | undefined;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onInput: EventEmitter<any> = new EventEmitter<any>();
@@ -89,6 +90,9 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   get valid(): boolean {
     if (!!this.formControl) {
       return this.formControl.valid;
+    }
+    if (!!this.model) {
+      return this.model.valid;
     }
     return true;
   }
