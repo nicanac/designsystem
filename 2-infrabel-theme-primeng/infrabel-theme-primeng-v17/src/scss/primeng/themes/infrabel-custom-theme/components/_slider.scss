@@ -1,0 +1,96 @@
+.p-slider {
+    border-radius: 10rem;
+    background-color: var(--theme-border-divider);
+
+    &:not(:first-child) {
+        margin-top: var(--spacing-l);
+    }
+}
+
+.p-slider-handle {
+    width: 1.6rem;
+    height: 1.6rem;
+    background-color: var(--color-white);
+    border: solid 2px var(--color-cyan);
+    margin-top: -.7rem;
+    z-index: 1;
+}
+
+.p-slider-range {
+    background-color: var(--color-cyan);
+    border-radius: 10rem;
+}
+
+.tooltip-slider {
+    position: absolute;
+    bottom: calc(100% + #{var(--spacing-s)} + .9rem);
+    left: 50%;
+    transform: translate(-50%, 0);
+    background-color: $tooltipBg;
+    color: $tooltipTextColor;
+    padding: $tooltipPadding;
+    white-space: nowrap;
+    line-height: 1;
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow-s);
+    pointer-events: none;
+    opacity: 0;
+
+    .p-slider-handle:hover & {
+        opacity: 1;
+    }
+
+    &::before {
+        content:"";
+        display: block;
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: .3rem 0;
+        background-color: $tooltipBg;
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        transform: translate(-50%, -50%) rotate(45deg) ;
+        transform-origin: center center;
+        margin: 0;
+        border: none;
+        box-shadow: var(--shadow-s);
+        clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
+    }
+}
+
+.p-slider-steps {
+    position: relative;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    color: var(--color-grey-300);
+    @include text-xs;
+    padding-top: .2rem;
+    
+    
+    .step {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xs);
+        min-width: 2.2rem;
+
+        &::before {
+            order: -1;
+            content:"";
+            display: block;
+            width: 1px;
+            height: .4rem;
+            background-color: currentColor;
+            
+        }
+    }
+}
+
+// Disabled
+p-slider:has(.p-disabled) {
+    .p-slider-handle {
+        border-color: var(--theme-disabled-surface);
+    }
+}   

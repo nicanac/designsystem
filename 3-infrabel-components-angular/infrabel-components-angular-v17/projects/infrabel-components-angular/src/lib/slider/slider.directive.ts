@@ -204,7 +204,8 @@ export class SliderDirective implements AfterViewInit {
 
   private createInput() {
     const div = <HTMLLabelElement>this.renderer.createElement('div');
-    this.renderer.addClass(div, 'flex');
+    this.renderer.addClass(div, 'flex-align-center');
+    this.renderer.addClass(div, 'gap-l');
     const label = <HTMLLabelElement>this.renderer.createElement('label');
     label.innerText = this.label;
     this.renderer.setAttribute(label, 'for', this.inputId);
