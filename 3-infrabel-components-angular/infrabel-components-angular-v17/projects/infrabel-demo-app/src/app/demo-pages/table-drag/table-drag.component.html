@@ -73,9 +73,9 @@
         </p-table>
     </div>
 
-    <h3 class="section-title --subtitle">Drag Table/Reorder Table Multiple Elements</h3>
+    <h3 class="section-title --subtitle">Hover</h3>
     <div class="section-box --large --extended --transparent">
-        <p-table [value]="users" [columns]="cols" [reorderableColumns]="true" [tableStyle]="{ 'min-width': '50rem' }">
+        <p-table [value]="users" [columns]="cols" [reorderableColumns]="true" (onRowReorder)="onRowReorder($event)" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template pTemplate="header" let-columns>
                 <tr>
                     <th style="width:3rem"></th>
@@ -91,13 +91,12 @@
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users let-rowData let-columns="columns" let-index="rowIndex">
-                <tr [pSelectableRow]="users" [pSelectableRowIndex]="index" [pReorderableRow]="index"
-                (pReorderableRowChange)="onRowReorder($event)">
+                <tr [pReorderableRow]="index">
                     <td>
                         <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
                     </td>
                     <td  class="cell--shrink">
-                        <p-tableCheckbox [value]="users" (onChange)="updateSelectedRows($event, index)"></p-tableCheckbox>
+                        <p-tableCheckbox [value]="users"></p-tableCheckbox>
                     </td>
                     <td>
                         <strong>{{ users.prod }}</strong> <br>

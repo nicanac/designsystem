@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
@@ -8,6 +7,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
+import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
 import { DragDropModule } from 'primeng/dragdrop';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
@@ -43,10 +43,10 @@ enum Severity {
     DropdownModule,
     AvatarModule,
     ChipModule,
+    CommonModule,
     DragDropModule,
     TooltipModule,
   ],
-  providers: [MessageService],
   templateUrl: './table-drag.component.html',
   styleUrl: './table-drag.component.scss',
 })
@@ -127,12 +127,6 @@ export class TableDragComponent {
 
   selectedUser!: User;
 
-  selectedRowsIndices: number[] = [];
-
-  constructor(private messageService: MessageService) {
-    this.loading = false;
-  }
-
   getSeverity(status: string): string {
     const classMap: { [key: string]: Severity } = {
       Error: Severity.Error,
@@ -143,48 +137,8 @@ export class TableDragComponent {
     return classMap[status] || Severity.Info;
   }
 
-  onRowSelect(event: any) {
-    this.messageService.add({
-      severity: 'info',
-      summary: 'User Selected',
-      detail: event.data.name,
-    });
+  onRowReorder(event: any){
+    console.log(event);
   }
-
-  onRowUnselect(event: any) {
-    this.messageService.add({
-      severity: 'info',
-      summary: 'User Unselected',
-      detail: event.data.name,
-    });
-  }
-
-  updateSelectedRows(event: any, index: number) {
-    if (event.checked) {
-        this.selectedRowsIndices.push(index);
-    } else {
-        const selectedIndex = this.selectedRowsIndices.indexOf(index);
-        if (selectedIndex !== -1) {
-            this.selectedRowsIndices.splice(selectedIndex, 1);
-        }
-    }
-  }
-
-  onRowReorder(event: any) {
-    // Regroupez les lignes sélectionnées
-    const selectedRows = this.selectedRowsIndices.map(index => this.users[index]);
-
-    // Supprimez les lignes sélectionnées de la liste actuelle
-    this.users = this.users.filter((user, index) => !this.selectedRowsIndices.includes(index));
-
-    // Calculez la nouvelle position pour insérer les lignes sélectionnées
-    const newIndex = event.dropIndex >= event.rows.length ? event.rows.length : event.dropIndex;
-
-    // Insérez les lignes sélectionnées à la nouvelle position
-    this.users.splice(newIndex, 0, ...selectedRows);
-
-    // Effacez la sélection des lignes après le déplacement
-    this.selectedRowsIndices = [];
-  }   
 }
 
