@@ -93,7 +93,6 @@ export class LanguageSwitchComponent implements OnInit {
     this.translate.onLangChange
       .pipe(this.destroy$())
       .subscribe(({ lang }: LangChangeEvent) => {
-        console.log(lang);
         if (this.languageService.getLanguage() !== lang) {
           this.languageService.setLanguage(lang);
         }

@@ -159,7 +159,7 @@ export class HeaderNavigationComponent {
     this.showIcon = false;
     this.user = {
       ...this.user,
-      picture: '../../../assets/images/avatar-picture.png',
+      picture: './assets/images/avatar-picture.png',
     };
   }
 
