@@ -114,7 +114,7 @@ fdescribe('Testomponent with FallbackImageDirective', () => {
     secondImg.dispatchEvent(new Event('error'));
     fixture.detectChanges();
 
-    expect(TestComponent.size).toContain('M');
+    expect(secondImg.size).toContain('M');
   });
 
 

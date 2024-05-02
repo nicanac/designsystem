@@ -25,50 +25,44 @@ export class FallbackImageDirective {
   @Input()
   size: string;
 
-  private checkDefault = true;
+  private checkedDefault = false;
 
   private window: Window;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private el: ElementRef,
-    private themeSwitchService: ThemeSwitchService
+    private themeSwitchService: ThemeSwitchService,
   ) {
     this.window = document.defaultView;
-    this.themeSwitchService.themeChanged$.subscribe(() => this.onError());
-
-
+    this.themeSwitchService.themeChanged$.subscribe(() => this.changeImg());
   }
 
   @HostListener('error')
   onError() {
-    if (this.checkDefault) {
+    if (!this.checkedDefault) {
       this.src = this.default;
-      this.checkDefault = false;
+      this.checkedDefault = true;
       this.el.nativeElement.style.height = '100%';
       this.el.nativeElement.style.width = '100%';
-    } else if (!this.checkDefault && this.getTheme() === 'dark') {
+    } else if (this.checkedDefault && this.getTheme() === 'dark') {
       switch (this.size) {
         case 'S' || 's': {
           this.src = 'assets/images/Dark_Image-S.png';
-          this.checkDefault = true;
           break;
         }
         case 'M' || 'm': {
           this.src = 'assets/images/Light_Image-M.png';
-          this.checkDefault = true;
           break;
         }
 
         case 'L' || 'l': {
           this.src = 'assets/images/Dark_Image-L.png';
-          this.checkDefault = true;
           break;
         }
 
         default: {
           this.src = 'assets/images/Dark_Image-L.png';
-          this.checkDefault = true;
           break;
         }
       }
@@ -76,30 +70,59 @@ export class FallbackImageDirective {
       switch (this.size) {
         case 'S' || 's': {
           this.src = 'assets/images/Light_Image-S.png';
-          this.checkDefault = true;
           break;
         }
         case 'M' || 'm': {
           this.src = 'assets/images/Light_Image-M.png';
-          this.checkDefault = true;
           break;
         }
 
         case 'L' || 'l': {
           this.src = 'assets/images/Light_Image-L.png';
-          this.checkDefault = true;
           break;
         }
 
         default: {
           this.src = 'assets/images/Light_Image-L.png';
-          this.checkDefault = true;
           break;
         }
       }
     }
   }
 
+  private changeImg() {
+    switch (this.src) {
+      case 'assets/images/Dark_Image-S.png': {
+        this.src = 'assets/images/Light_Image-S.png';
+        break;
+      }
+
+      case 'assets/images/Light_Image-S.png': {
+        this.src = 'assets/images/Dark_Image-S.png';
+        break;
+      }
+
+      case 'assets/images/Dark_Image-M.png': {
+        this.src = 'assets/images/Light_Image-M.png';
+        break;
+      }
+
+      case 'assets/images/Light_Image-M.png': {
+        this.src = 'assets/images/Dark_Image-M.png';
+        break;
+      }
+
+      case 'assets/images/Dark_Image-L.png': {
+        this.src = 'assets/images/Light_Image-L.png';
+        break;
+      }
+
+      case 'assets/images/Light_Image-L.png': {
+        this.src = 'assets/images/Dark_Image-L.png';
+        break;
+      }
+    }
+  }
   private getTheme(): string {
     return this.window.localStorage.getItem(StorageKey.THEME);
   }
