@@ -40,14 +40,13 @@ export class InputWrapperComponent implements AfterContentInit {
   @ContentChild('descriptionContent') descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
-
   @HostBinding('class')
-  className = 'class.input-wrapper';
-  @HostBinding('class.input-wrapper--error')
-  classErrorName = this.isDirty && !this.isValid;
+  className = 'input-wrapper';
+
   optional = input<boolean>(false);
 
   ariaDescribedby?: string;
+
   private _labelFor: string;
   private _isValid: boolean;
   private _isDirty: boolean;
@@ -57,6 +56,9 @@ export class InputWrapperComponent implements AfterContentInit {
     private renderer: Renderer2,
   ) {}
 
+  @HostBinding('class.input-wrapper--error') get classErrorName() {
+    return this.isDirty && !this.isValid;
+  }
   get labelFor() {
     return this._labelFor;
   }
