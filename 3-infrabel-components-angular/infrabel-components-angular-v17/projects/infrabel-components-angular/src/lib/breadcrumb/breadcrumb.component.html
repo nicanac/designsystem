@@ -14,12 +14,19 @@
       let index = $index, length = $count
     ) {
       <li class="breadcrumb-item">
-        <a
-          class="breadcrumb-link"
-          [routerLink]="item.routerLink"
-          [ngClass]="{ 'breadcrumb-link--current': index === length - 1 }"
-          >{{ item.label }}</a
-        >
+        @if (index === length - 1){
+          <span
+            class="breadcrumb-link breadcrumb-link--current"
+            >{{ item.label }}</span
+          >
+        }
+        @else {
+          <a
+            class="breadcrumb-link"
+            [routerLink]="item.routerLink"
+            >{{ item.label }}</a
+          >
+        }
       </li>
     } @empty {
       <li class="breadcrumb-item">
@@ -64,11 +71,10 @@
       </li>
 
       <li class="breadcrumb-item">
-        <a
-          class="breadcrumb-link breadcrumb-link--current"
-          [href]="breadcrumbMenuItems[breadcrumbMenuItems.length - 1].url"
-          >{{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}</a
-        >
+        <span
+          class="breadcrumb-link breadcrumb-link--current">
+          {{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}
+          </span>
       </li>
     }
   </ol>

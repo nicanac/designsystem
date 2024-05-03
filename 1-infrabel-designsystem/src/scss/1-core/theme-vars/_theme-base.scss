@@ -47,6 +47,10 @@ $theme-colors: map-extend(
       "light": var(--color-bluish-300),
       "dark": var(--color-grey-800)
     ),
+    "bg-page-lvl-70": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
+    ),
     "bg-page-lvl-60": (
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-900)
@@ -75,6 +79,10 @@ $theme-colors: map-extend(
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-700)
     ),
+    "bg-items-hover-70": (
+      "light": var(--color-bluish-300),
+      "dark": var(--color-grey-700)
+    ),
     "bg-items-hover-100": (
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-800)
@@ -97,7 +105,7 @@ $theme-colors: map-extend(
     ),
     "disabled-surface": (
       "light": #EDEDED,
-      "dark": #2D2E33
+      "dark": var(--color-grey-900)
     ),
     "disabled-text": (
       "light": #9A9898,
