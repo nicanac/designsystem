@@ -91,7 +91,7 @@
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users let-rowData let-columns="columns" let-index="rowIndex">
-                <tr [pReorderableRow]="index" [style.opacity]="buttonOpacity">
+                <tr [pReorderableRow]="index" [style.opacity]="buttonOpacities[index] || 1">
                     <td>
                         <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
                     </td>

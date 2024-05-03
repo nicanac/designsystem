@@ -119,7 +119,10 @@ export class TableDragComponent {
   ];
 
   selectedUser!: User;
+
   buttonOpacity = 1;
+  buttonOpacities: number[] = []; // Tableau pour stocker les opacités individuelles
+
   dragging: boolean;
 
   getSeverity(status: string): string {
@@ -133,14 +136,19 @@ export class TableDragComponent {
   }
   
 
+  
+
   onRowReorder(event: any) {
-    this.dragging = true;
-    this.buttonOpacity = 0.2; // Réduit l'opacité de l'élément à déplacer
+    const draggedRowIndex = event.dragIndex;
+    this.buttonOpacities[draggedRowIndex] = 0.1; // Définit l'opacité de l'élément déplacé à 0.5
   }
 
   onRowReorderEnd(event: any) {
-    this.dragging = false;
-    this.buttonOpacity = 1; // Réduit l'opacité de l'élément à déplacer
+    const draggedRowIndex = event.dragIndex;
+    this.buttonOpacities[draggedRowIndex] = 1; // Rétablit l'opacité de l'élément déplacé à 1
+
+    // Réinitialise l'opacité de tous les autres éléments
+    this.buttonOpacities = this.buttonOpacities.map((opacity, index) => index !== draggedRowIndex ? 1 : opacity);
   }
 }
 
