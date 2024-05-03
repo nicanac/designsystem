@@ -142,13 +142,13 @@ p-multiselectitem .p-multiselect-item {
         pointer-events: none;
         
         & + label {
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
         }
     }
 
     &.p-disabled label {
         pointer-events: none;
-        color: var(--theme-text-disabled);
+        color: var(--theme-disabled-text);
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {

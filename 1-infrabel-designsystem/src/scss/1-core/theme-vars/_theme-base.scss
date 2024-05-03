@@ -31,10 +31,6 @@ $theme-colors: map-extend(
       "light": var(--color-grey-500),
       "dark": #b4b3b3
     ),
-    "text-disabled": (
-      "light": var(--color-grey-300),
-      "dark": var(--color-grey-400)
-    ),
     "bg-page": (
       "light": var(--color-bluish-200),
       "dark": var(--color-grey-black)
@@ -100,12 +96,16 @@ $theme-colors: map-extend(
       "dark": var(--color-grey-100)
     ),
     "disabled-surface": (
-      "light": var(--color-grey-200),
-      "dark": var(--color-disabled)
+      "light": #EDEDED,
+      "dark": #2D2E33
     ),
     "disabled-text": (
-      "light": var(--color-disabled-light),
-      "dark": var(--color-disabled-light)
+      "light": #9A9898,
+      "dark": #8B8A8F
+    ),
+    "disabled-border": (
+      "light": var(--color-grey-200),
+      "dark": #484C51
     ),
     "functional-success": (
       "light": var(--color-green),
