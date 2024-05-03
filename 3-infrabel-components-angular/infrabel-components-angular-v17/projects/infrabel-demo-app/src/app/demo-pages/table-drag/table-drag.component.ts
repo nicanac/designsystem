@@ -120,10 +120,7 @@ export class TableDragComponent {
 
   selectedUser!: User;
 
-  buttonOpacity = 1;
   buttonOpacities: number[] = []; // Tableau pour stocker les opacités individuelles
-
-  dragging: boolean;
 
   getSeverity(status: string): string {
     const classMap: { [key: string]: Severity } = {
@@ -135,33 +132,13 @@ export class TableDragComponent {
     return classMap[status] || Severity.Info;
   }
   
-
-  
-
   onRowReorder(event: any) {
-    console.log(event);
     const draggedRowIndex = event.dragIndex;
-    const droppedRowIndex = event.dropIndex;
     this.buttonOpacities[draggedRowIndex] = 1; // Définit l'opacité de l'élément déplacé à 0.5
   }
 
-  onRowReorderEnd(event: any) {
-    console.log(event);
-    const draggedRowIndex = event.dragIndex;
-    const droppedRowIndex = event.dropIndex;
-    this.buttonOpacities[draggedRowIndex] = 1; // Rétablit l'opacité de l'élément déplacé à 1
-    this.buttonOpacities[droppedRowIndex] = 1; // Rétablit l'opacité de l'élément déplacé à 1
-
-    // Réinitialise l'opacité de tous les autres éléments
-    this.buttonOpacities = this.buttonOpacities.map((opacity, index) => index !== draggedRowIndex ? 1 : opacity);
-  }
-
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
-    // Accédez à l'élément correspondant dans le tableau users
-    const clickedUser = this.users[rowIndex];
-    // Vous pouvez maintenant faire quelque chose avec clickedUser
-    console.log('Clic sur l\'icône de réorganisation pour : ', clickedUser);
-    this.buttonOpacities[rowIndex] = 0.1;
+    this.buttonOpacities[rowIndex] = 0.1; // Ajuste l'opacité uniquement si la réorganisation n'est pas en cours
   }
 }
 
