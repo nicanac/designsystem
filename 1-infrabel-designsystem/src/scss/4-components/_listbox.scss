@@ -98,6 +98,10 @@
     }
     
     .p-checkbox-box {
+        &:not(.p-highlight) {
+            background-color: transparent;
+        }
+
         &::before {
             content: '';
             position: absolute;
