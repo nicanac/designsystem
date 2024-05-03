@@ -15,7 +15,6 @@ p-multiselectitem .p-multiselect-item {
 
     &:has(input:focus-visible) {
         @include button-focus;
-        outline-offset: 0rem;
 
         &:has(.is-focused) {
             outline: none !important;
@@ -199,6 +198,10 @@ p-multiselectitem .p-multiselect-item {
     &:has(.p-radiobutton + label) {
         padding-left: var(--chexboxlist-extra-padding-x);
         margin-left: calc(#{var(--chexboxlist-extra-padding-x)} * -1);
+
+        &:has(input:focus-visible) {
+            outline-offset: 0rem;
+        }    
 
         .p-checkbox,
         .p-radiobutton {
