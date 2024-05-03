@@ -3,13 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
-import { DropdownModule } from 'primeng/dropdown';
-import { MultiSelectModule } from 'primeng/multiselect';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
-import { DragDropModule } from 'primeng/dragdrop';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -39,19 +36,15 @@ enum Severity {
     FormsModule,
     ButtonModule,
     TagModule,
-    MultiSelectModule,
-    DropdownModule,
     AvatarModule,
     ChipModule,
     CommonModule,
-    DragDropModule,
     TooltipModule,
   ],
   templateUrl: './table-drag.component.html',
   styleUrl: './table-drag.component.scss',
 })
 export class TableDragComponent {
-  loading: boolean;
 
   users = [
     {
@@ -126,6 +119,8 @@ export class TableDragComponent {
   ];
 
   selectedUser!: User;
+  buttonOpacity = 1;
+  dragging: boolean;
 
   getSeverity(status: string): string {
     const classMap: { [key: string]: Severity } = {
@@ -136,9 +131,16 @@ export class TableDragComponent {
     };
     return classMap[status] || Severity.Info;
   }
+  
 
-  onRowReorder(event: any){
-    console.log(event);
+  onRowReorder(event: any) {
+    this.dragging = true;
+    this.buttonOpacity = 0.2; // Réduit l'opacité de l'élément à déplacer
+  }
+
+  onRowReorderEnd(event: any) {
+    this.dragging = false;
+    this.buttonOpacity = 1; // Réduit l'opacité de l'élément à déplacer
   }
 }
 

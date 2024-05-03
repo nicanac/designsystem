@@ -75,7 +75,7 @@
 
     <h3 class="section-title --subtitle">Hover</h3>
     <div class="section-box --large --extended --transparent">
-        <p-table [value]="users" [columns]="cols" [reorderableColumns]="true" (onRowReorder)="onRowReorder($event)" [tableStyle]="{ 'min-width': '50rem' }">
+        <p-table [value]="users" [columns]="cols" [reorderableColumns]="true" (onRowReorder)="onRowReorder($event)" (onRowReorderEnd)="onRowReorderEnd($event)" [tableStyle]="{ 'min-width': '50rem' }">
             <ng-template pTemplate="header" let-columns>
                 <tr>
                     <th style="width:3rem"></th>
@@ -91,7 +91,7 @@
                 </tr>
             </ng-template>
             <ng-template pTemplate="body" let-users let-rowData let-columns="columns" let-index="rowIndex">
-                <tr [pReorderableRow]="index">
+                <tr [pReorderableRow]="index" [style.opacity]="buttonOpacity">
                     <td>
                         <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
                     </td>
