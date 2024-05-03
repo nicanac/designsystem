@@ -15,6 +15,7 @@ p-multiselectitem .p-multiselect-item {
 
     &:has(input:focus-visible) {
         @include button-focus;
+        outline-offset: 0rem;
 
         &:has(.is-focused) {
             outline: none !important;
@@ -189,6 +190,19 @@ p-multiselectitem .p-multiselect-item {
             // border: solid red 1px;
             padding: var(--chexboxlist-extra-padding-y) var(--chexboxlist-extra-padding-x);
             padding-left: calc(#{$checkboxWidth} + #{var(--chexboxlist-extra-padding-x)} + #{var(--spacing-s)});
+        }
+
+
+    }
+
+    &:has(.p-checkbox + label),
+    &:has(.p-radiobutton + label) {
+        padding-left: var(--chexboxlist-extra-padding-x);
+        margin-left: calc(#{var(--chexboxlist-extra-padding-x)} * -1);
+
+        .p-checkbox,
+        .p-radiobutton {
+            left: var(--chexboxlist-extra-padding-x);
         }
     }
 
