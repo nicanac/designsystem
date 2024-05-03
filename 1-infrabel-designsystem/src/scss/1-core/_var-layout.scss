@@ -11,7 +11,6 @@
 
 
     @include media('min', 'maxlayout') {
-        // --main-grid-margin: 60px;
         --main-grid-gap : var(--spacing-xl);
     }
 
