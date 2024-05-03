@@ -149,7 +149,7 @@ export const formRoutes: Routes = [
     path: 'text-area',
     component: TextAreaComponent,
     title: 'Text area',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'dropdown',
@@ -209,7 +209,7 @@ export const formRoutes: Routes = [
     path: 'input-search',
     component: SearchBarComponent,
     title: 'Search',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-slider',
@@ -272,7 +272,7 @@ export const navigationRoutes: Routes = [
     path: 'footer-navigation',
     component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'stepper',

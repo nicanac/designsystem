@@ -27,7 +27,7 @@
       @case ('link') {
         <inf-search-bar
           url="https://infrabel.be"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
       @case ('custom') {
@@ -36,7 +36,7 @@
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
           (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         >
           <search-template
             #customTemplate
@@ -48,7 +48,7 @@
         <inf-search-bar
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
     }
@@ -66,7 +66,7 @@
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         >
           <sb-template
             #customTemplate
@@ -85,7 +85,7 @@
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
     }
@@ -182,9 +182,9 @@
     />
 
     <!-- Theme switch -->
-    <inf-theme-switch class="max-tablet:hidden" />
+    <inf-theme-switch class="max-desktop:hidden" />
 
-    <button class="header-burger tablet:hidden">
+    <button class="header-burger desktop:hidden">
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>

@@ -6,15 +6,11 @@
 
 
     @include media('min', 'tablet') {
-        --main-grid-margin: var(--spacing-section-s); //40px
-    }
-
-    @include media('min', 'desktop') {
         --main-grid-margin: var(--spacing-xl); //20px
     }
 
+
     @include media('min', 'maxlayout') {
-        --main-grid-margin: 60px;
         --main-grid-gap : var(--spacing-xl);
     }
 
