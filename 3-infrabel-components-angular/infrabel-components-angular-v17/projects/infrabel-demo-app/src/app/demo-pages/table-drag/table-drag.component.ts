@@ -133,8 +133,8 @@ export class TableDragComponent {
   }
 
   onRowReorder(event: any) {
-    const draggededRowIndex = event.dragIndex;
-    this.buttonOpacities[draggededRowIndex] = 1;
+    const draggedRowIndex = event.dragIndex;
+    this.buttonOpacities[draggedRowIndex] = 1;
   }
 
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
