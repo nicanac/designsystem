@@ -8,7 +8,8 @@
             @include color-btn-transparent('hover');
             border: solid 1px;
             border-color: transparent;
-    
+            font-size: var(--fz-text-m);
+
             &:hover {
                 &:is(button),
                 &:is(a) {

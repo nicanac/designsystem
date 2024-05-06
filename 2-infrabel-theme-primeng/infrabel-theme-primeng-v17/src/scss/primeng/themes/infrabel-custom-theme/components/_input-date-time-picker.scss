@@ -109,7 +109,7 @@ p-calendar {
       td.p-datepicker-other-month > span {
         &.p-disabled {
           opacity: 1;
-          color: var(--theme-text-disabled);
+          color: var(--theme-disabled-text);
         }
       }
 
@@ -173,7 +173,7 @@ p-calendar {
       }
 
       @mixin hiddenday {
-        color: var(--theme-text-disabled);
+        color: var(--theme-disabled-text);
 
         &::before {
           opacity: 0.6;

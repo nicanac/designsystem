@@ -122,33 +122,39 @@ p-multiselectitem .p-multiselect-item {
         
         .p-radiobutton-box,
         .p-checkbox-box {
-            background-color: var(--theme-border-divider);
-            border-color: var(--theme-borders);
+            background-color: var(--theme-disabled-surface);
+            border-color: var(--theme-disabled-text);
 
             .p-radiobutton-icon {
-                background-color: var(--theme-borders);
+                background-color: var(--theme-disabled-text);
             }
-            .p-checkbox-icon {
-                color: var(--theme-borders);
-
-                &.fa-hyphen::before {
-                    color: var(--theme-borders);
-                }
+            .p-checkbox-icon,
+            .p-checkbox-icon.fa-hyphen::before {
+                color: var(--theme-disabled-text);
             }
          }
+
+            .p-checkbox-box.p-highlight:not(:has(.fa-hyphen)) {
+                background-color: var(--theme-disabled-text);
+
+                .p-checkbox-icon,
+                .p-checkbox-icon.fa-hyphen::before {
+                    color: var(--theme-disabled-surface);
+                }
+            }
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled, .p-disabled) {
         pointer-events: none;
         
         & + label {
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
         }
     }
 
     &.p-disabled label {
         pointer-events: none;
-        color: var(--theme-text-disabled);
+        color: var(--theme-disabled-text);
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled) {
@@ -189,6 +195,23 @@ p-multiselectitem .p-multiselect-item {
             // border: solid red 1px;
             padding: var(--chexboxlist-extra-padding-y) var(--chexboxlist-extra-padding-x);
             padding-left: calc(#{$checkboxWidth} + #{var(--chexboxlist-extra-padding-x)} + #{var(--spacing-s)});
+        }
+
+
+    }
+
+    &:has(.p-checkbox + label),
+    &:has(.p-radiobutton + label) {
+        padding-left: var(--chexboxlist-extra-padding-x);
+        margin-left: calc(#{var(--chexboxlist-extra-padding-x)} * -1);
+
+        &:has(input:focus-visible) {
+            outline-offset: 0rem;
+        }    
+
+        .p-checkbox,
+        .p-radiobutton {
+            left: var(--chexboxlist-extra-padding-x);
         }
     }
 

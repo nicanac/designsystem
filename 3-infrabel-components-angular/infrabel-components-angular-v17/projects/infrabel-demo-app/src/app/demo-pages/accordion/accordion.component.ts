@@ -37,6 +37,8 @@ interface ListElement {
   styleUrl: './accordion.component.scss',
 })
 export class AccordionComponent {
+  simpleCheckbox = true;
+
   cities: ListElement[];
   selectedCity1: ListElement;
   constructor() {

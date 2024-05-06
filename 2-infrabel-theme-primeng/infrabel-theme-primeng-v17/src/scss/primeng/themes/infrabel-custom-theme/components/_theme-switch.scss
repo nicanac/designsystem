@@ -6,7 +6,7 @@ inf-theme-switch p-inputSwitch {
 
     .p-inputswitch-slider {
       color: var(--theme-text);
-      border: solid 1px var(--theme-text-disabled);
+      border: solid 1px var(--theme-disabled-text);
       background-color: transparent;
 
       &:hover {
