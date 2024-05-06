@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
-import { FallbackImageDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { ButtonModule } from 'primeng/button';
 
 interface Item{
@@ -11,7 +10,7 @@ interface Item{
 @Component({
   selector: 'content-layout',
   standalone: true,
-  imports: [DemoPageTitleComponent, ButtonModule, FallbackImageDirective],
+  imports: [DemoPageTitleComponent, ButtonModule],
   templateUrl: './content-layout.component.html',
   styleUrl: './content-layout.component.scss'
 })
