@@ -117,9 +117,4 @@ fdescribe('Testomponent with FallbackImageDirective', () => {
     expect(secondImg.size).toContain('M');
   });
 
-
-
-  // localHost in the url for the cong;
-  // dispatch event two times weird.
-  // load the right img when toggle mode.
 });
