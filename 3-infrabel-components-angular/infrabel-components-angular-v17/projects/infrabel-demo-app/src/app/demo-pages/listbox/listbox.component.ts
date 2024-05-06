@@ -7,7 +7,6 @@ import {
 } from '@angular/forms';
 import { AvatarModule } from 'primeng/avatar';
 import { ListboxModule } from 'primeng/listbox';
-import { MultiSelectModule } from 'primeng/multiselect';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface City {
@@ -99,7 +98,7 @@ export class ListboxComponent {
   }
 
   onChange(event: any) {
-    const { originalEvent, value } = event;
+    const { value } = event;
     if (value) this.selectAll = value.length === this.items.length;
   }
 

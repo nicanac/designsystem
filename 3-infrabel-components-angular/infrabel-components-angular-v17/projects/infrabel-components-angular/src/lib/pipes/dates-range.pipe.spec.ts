@@ -28,9 +28,12 @@ describe('DatesRangePipe', () => {
 
   it('should transform input correctly if range of two dates not null', () => {
     const dateFormat = 'dd-MM-yyyy';
-    const datesRange = [ new Date(2024, 2, 18), new Date(2024, 2, 20) ];
-    const expectedValue =
-      `${datePipe.transform(datesRange[0], dateFormat)} - ${datePipe.transform(datesRange[1], dateFormat)}`
+    const datesRange = [new Date(2024, 2, 18), new Date(2024, 2, 20)];
+    const expectedValue = `${datePipe.transform(
+      datesRange[0],
+      dateFormat,
+    )} - ${datePipe.transform(datesRange[1], dateFormat)}`;
     expect(pipe.transform(datesRange)).toEqual(expectedValue);
   });
 });
+

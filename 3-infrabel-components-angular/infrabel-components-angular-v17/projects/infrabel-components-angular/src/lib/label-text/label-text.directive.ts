@@ -1,9 +1,7 @@
-import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
   Directive,
   ElementRef,
-  Inject,
   Input,
   Renderer2,
   booleanAttribute,
@@ -22,7 +20,6 @@ export class LabelTextDirective implements AfterViewInit {
   constructor(
     private renderer: Renderer2,
     public elementRef: ElementRef<any>,
-    @Inject(DOCUMENT) private doc: any,
   ) {
     this.el = this.elementRef.nativeElement;
   }
@@ -37,7 +34,7 @@ export class LabelTextDirective implements AfterViewInit {
   }
 
   @Input() set infLabelText(val: string) {
-    this.label = <HTMLLabelElement>this.doc.createElement('label');
+    this.label = <HTMLLabelElement>this.renderer.createElement('label');
     this.label.innerText = val;
     if (this._inputId)
       this.renderer.setAttribute(this.label, 'for', this._inputId);
@@ -52,12 +49,12 @@ export class LabelTextDirective implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.el.parentNode.insertBefore(this.label, this.el);
+    this.renderer.insertBefore(this.el.parentNode, this.label, this.el);
   }
 
   private createWrapper(reverse: boolean = false) {
     if (this.el.tagName === 'P-INPUTSWITCH') {
-      this.wrapper = <HTMLDivElement>this.doc.createElement('div');
+      this.wrapper = <HTMLDivElement>this.renderer.createElement('div');
       this.renderer.addClass(this.wrapper, 'p-inputswitch-wrapper');
       if (reverse) this.renderer.addClass(this.wrapper, '--reverse');
       this.el.parentNode.insertBefore(this.wrapper, this.el);

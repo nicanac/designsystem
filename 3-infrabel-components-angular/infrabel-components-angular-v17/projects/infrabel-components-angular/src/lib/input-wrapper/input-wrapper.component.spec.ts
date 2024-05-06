@@ -6,7 +6,6 @@ import {
   Component,
   Renderer2,
   ViewChild,
-  input,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputWrapperComponent } from './input-wrapper.component';
@@ -16,6 +15,7 @@ import { InputWrapperComponent } from './input-wrapper.component';
     #wrapper
     labelText="Label Text"
     labelFor="label-input"
+    [optional]="optional"
   >
     <input
       id="label-input"
@@ -29,6 +29,7 @@ import { InputWrapperComponent } from './input-wrapper.component';
 })
 class TestComponent {
   @ViewChild('wrapper') wrapper: InputWrapperComponent;
+  optional = false;
 }
 
 describe('InputWrapperComponent', () => {
@@ -98,7 +99,7 @@ describe('InputWrapperComponent', () => {
   });
 
   it('when label text specified and not required, should add (optional) text to the label', () => {
-    component.wrapper.optional = input(true);
+    component.optional = true;
     fixture.detectChanges();
 
     const label = fqs<HTMLLabelElement>('label');

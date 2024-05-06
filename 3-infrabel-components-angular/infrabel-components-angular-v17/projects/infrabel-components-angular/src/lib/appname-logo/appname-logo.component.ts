@@ -1,4 +1,4 @@
-import { Component, Input, booleanAttribute } from '@angular/core';
+import { Component, HostBinding, Input, booleanAttribute } from '@angular/core';
 
 @Component({
   selector: 'inf-appname-logo',
@@ -6,16 +6,17 @@ import { Component, Input, booleanAttribute } from '@angular/core';
   imports: [],
   templateUrl: './appname-logo.component.html',
   styleUrl: './appname-logo.component.scss',
-  host: {
-    '[class.appname-logo]': 'true',
-    '[class.appname-logo--acro]': 'showLogoAcro'
-  },
 })
 export class AppnameLogoComponent {
   @Input() title: string;
   @Input() shortTitle: string;
   @Input() acroTitle: string;
   @Input({ transform: booleanAttribute }) showLogoAcro = false;
-  @Input() logoColor: string = '#02BCF0';
+  @Input() logoColor = '#02BCF0';
+  @HostBinding('class')
+  className = 'appname-logo';
+  @HostBinding('class.appname-logo--acro') get classAcroName() {
+    return this.showLogoAcro;
+  }
 }
 

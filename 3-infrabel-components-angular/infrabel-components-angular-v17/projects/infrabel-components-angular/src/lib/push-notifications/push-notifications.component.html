@@ -2,6 +2,7 @@
   <inf-link
     ariaLabel="infrabel.showNotifications"
     icon="far fa-bell"
+    styleClass="--action-button"
     [url]="url"
     infBadge
     [value]="unreadNumber()"
@@ -95,7 +96,7 @@
             ></inf-link>
             <p-button
               [text]="true"
-              (click)="clear($event)"
+              (click)="clear()"
               >{{ 'infrabel.clearAll' | translate }}</p-button
             >
           </div>

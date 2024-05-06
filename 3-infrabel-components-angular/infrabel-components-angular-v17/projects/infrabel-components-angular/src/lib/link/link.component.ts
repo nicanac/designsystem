@@ -27,6 +27,7 @@ export class LinkComponent {
   @Input() buttonText: boolean;
   @Input() outlined: boolean;
   @Input() styleClass: string;
+  @Input() iconPos: string = 'left';
 
   @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
 

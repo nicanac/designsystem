@@ -84,7 +84,7 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
     this.onClickNotification.emit(notification);
   }
 
-  clear(e: any) {
+  clear() {
     this.onClear.emit();
   }
 }

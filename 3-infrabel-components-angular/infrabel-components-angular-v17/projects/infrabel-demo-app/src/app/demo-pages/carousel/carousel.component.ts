@@ -10,7 +10,7 @@ import {
   CarouselNavButtonsDirective,
   Tag,
 } from '../../../../../infrabel-components-angular/src/public-api';
-// TODO: improve with swipe?
+
 export interface Element {
   header?: string;
   subheader?: string;

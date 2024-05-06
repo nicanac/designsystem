@@ -4,6 +4,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ContentChild,
+  HostBinding,
   Inject,
   Input,
   Renderer2,
@@ -26,10 +27,6 @@ import { TooltipModule } from 'primeng/tooltip';
   ],
   templateUrl: './input-wrapper.component.html',
   styleUrl: './input-wrapper.component.scss',
-  host: {
-    '[class.input-wrapper]': 'true',
-    '[class.input-wrapper--error]': 'isDirty && !isValid'
-  },
   changeDetection: ChangeDetectionStrategy.OnPush, // greatly improve the performance
 })
 export class InputWrapperComponent implements AfterContentInit {
@@ -43,10 +40,13 @@ export class InputWrapperComponent implements AfterContentInit {
   @ContentChild('descriptionContent') descriptionContent?: TemplateRef<any>;
   @ContentChild('successContent') successContent?: TemplateRef<any>;
   @ContentChild('errorContent') errorContent?: TemplateRef<any>;
+  @HostBinding('class')
+  className = 'input-wrapper';
 
   optional = input<boolean>(false);
 
   ariaDescribedby?: string;
+
   private _labelFor: string;
   private _isValid: boolean;
   private _isDirty: boolean;
@@ -56,6 +56,9 @@ export class InputWrapperComponent implements AfterContentInit {
     private renderer: Renderer2,
   ) {}
 
+  @HostBinding('class.input-wrapper--error') get classErrorName() {
+    return this.isDirty && !this.isValid;
+  }
   get labelFor() {
     return this._labelFor;
   }

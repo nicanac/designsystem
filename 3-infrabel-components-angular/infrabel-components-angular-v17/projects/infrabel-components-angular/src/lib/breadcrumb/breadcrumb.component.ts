@@ -57,8 +57,7 @@ export class BreadcrumbComponent implements AfterViewInit {
     newBreadcrumbs.forEach((breadcrumb) =>
       this.breadcrumbMenuItems.push({
         label: breadcrumb.label,
-        url: breadcrumb.routerLink,
-        command: () => this.router.navigate([breadcrumb.routerLink]),
+        routerLink: breadcrumb.routerLink,
       } as MenuItem),
     );
 
