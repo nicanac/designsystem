@@ -131,6 +131,10 @@ p-card {
 
 .p-card-list {
     @include make-card-list;
+
+    &.--fluid {
+        grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    }
  
     .p-card {
         width: 100%;
