@@ -45,6 +45,7 @@ import {
   StatusComponent,
   StepperComponent,
   TableComponent,
+  SubNavigationComponent,
   TableDragComponent,
   TablePaginatorComponent,
   TabsComponent,
@@ -266,6 +267,12 @@ export const navigationRoutes: Routes = [
     path: 'header-navigation',
     component: HeaderNavigationComponent,
     title: 'Header navigation',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'sub-navigation',
+    component: SubNavigationComponent,
+    title: 'Sub navigation',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {

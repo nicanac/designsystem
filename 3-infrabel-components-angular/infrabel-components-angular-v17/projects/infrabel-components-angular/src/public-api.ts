@@ -25,6 +25,7 @@ export * from './lib/language-switch/language.service';
 export * from './lib/language-switch/language-switch.component';
 export * from './lib/link/link.component';
 export * from './lib/loader/loader.component';
+export * from './lib/mega-menu/mega-menu.component';
 export * from './lib/overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
