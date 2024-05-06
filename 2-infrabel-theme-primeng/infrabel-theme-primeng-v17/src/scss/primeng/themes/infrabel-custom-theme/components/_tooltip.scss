@@ -1,5 +1,5 @@
 .p-tooltip {
-    --tooltip-offset: var(--spacing-s);
+    --tooltip-offset: var(--spacing-m);
 
     max-width: 20rem;
     padding: 0;
@@ -32,7 +32,9 @@
 
 .p-tooltip-arrow {
     border: none;
-    transform: translate(0) scaleY(.8);
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 0);
     transform-origin: center center;
     scale: 1;
     margin: 0;
@@ -41,22 +43,49 @@
     &::before {
         content:"";
         display: block;
-        width: 1rem;
-        height: 1rem;
+        width: 1.4rem;
+        height: 1.4rem;
         border-radius: .3rem 0;
         background-color: var(--theme-tooltip-surface);
-        transform: translate(-50%, -50%) rotate(-45deg);
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(45deg) scale(-1) ;
         transform-origin: center center;
+        margin: 0;
+        border: none;
+        box-shadow: var(--shadow-s);
+        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
+    }
+    
 
+
+    .p-tooltip-bottom & {
+        left: 50%;
+        top: 0;
+        transform: translate(-50%, 0);
+    
+    
+        &::before {
+            transform: translate(-50%, -50%) rotate(45deg) ;
+        }
     }
 
-
-    .p-tooltip-top &,
-    .p-tooltip-bottom & {
-        transform: translate(0) scaleX(.8);
-
+    .p-tooltip-right & {
+        left: 0%;
+        top: 50%;
+        transform: translate(0, -50%);
+    
         &::before {
-            transform: translate(-50%, -50%) rotate(45deg);
+            transform: translate(-50%, -50%) rotate(-45deg) ;
+        }
+    }
+
+    .p-tooltip-left & {
+        left: 100%;
+        top: 50%;
+        transform: translate(0, -50%);
+    
+        &::before {
+            transform: translate(-50%, -50%) rotate(135deg) ;
         }
     }
 }
