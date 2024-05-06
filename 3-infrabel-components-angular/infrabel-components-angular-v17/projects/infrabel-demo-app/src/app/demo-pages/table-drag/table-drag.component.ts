@@ -133,8 +133,8 @@ export class TableDragComponent {
   }
   
   onRowReorder(event: any) {
-    const draggedRowIndex = event.dragIndex;
-    this.buttonOpacities[draggedRowIndex] = 1; // Définit l'opacité de l'élément déplacé à 0.5
+    const drroppedRowIndex = event.dropIndex;
+    this.buttonOpacities[drroppedRowIndex] = 1; 
   }
 
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
