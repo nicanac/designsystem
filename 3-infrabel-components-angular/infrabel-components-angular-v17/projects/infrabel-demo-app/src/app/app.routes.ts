@@ -123,7 +123,7 @@ export const actionRoutes: Routes = [
     path: 'action-button',
     component: ActionButtonPageComponent,
     title: 'Action Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'action-menu',
@@ -410,7 +410,7 @@ export const indicatorsRoutes: Routes = [
     path: 'badge',
     component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'status-chip',
