@@ -45,7 +45,6 @@ enum Severity {
   styleUrl: './table-drag.component.scss',
 })
 export class TableDragComponent {
-
   users = [
     {
       prod: 'Brussels',
@@ -111,10 +110,6 @@ export class TableDragComponent {
     { field: 'loc', header: 'Location' },
     { field: 'time', header: 'Time' },
     { field: 'user', header: 'Participants' },
-    { field: 'stat2', header: 'Status' },
-    { field: 'loc2', header: 'Location' },
-    { field: 'time2', header: 'Time' },
-    { field: 'user2', header: 'Participants' },
     { field: 'act', header: 'Action' },
   ];
 
@@ -136,15 +131,14 @@ export class TableDragComponent {
   resetOpacities() {
     this.buttonOpacities = this.users.map(() => 1);
   }
-  
+
   onRowReorder(event: any) {
     const draggededRowIndex = event.dragIndex;
-    this.buttonOpacities[draggededRowIndex] = 1; 
+    this.buttonOpacities[draggededRowIndex] = 1;
   }
 
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
     this.buttonOpacities[rowIndex] = 0.1; // set the ghost element
   }
-
 }
 
