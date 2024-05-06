@@ -29,9 +29,7 @@ export class CounterDirective implements AfterViewInit {
     this.inputNumber.decrementButtonIcon = 'fa fa-minus';
 
     this.ngModel.valueChanges.pipe(this.destroy$()).subscribe((value) => {
-      setTimeout(() => {
-        this.handleBtns(value);
-      });
+      this.handleBtns(value);
     });
   }
 

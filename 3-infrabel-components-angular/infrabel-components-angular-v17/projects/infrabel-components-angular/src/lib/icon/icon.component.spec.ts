@@ -13,9 +13,6 @@ describe('InfIconComponent', () => {
     fixture.detectChanges();
   });
 
-  const fqs = (selector: string) =>
-    fixture.nativeElement.querySelector(selector);
-
   it('should create component instance', () => {
     const component = fixture.componentInstance;
     fixture.detectChanges();

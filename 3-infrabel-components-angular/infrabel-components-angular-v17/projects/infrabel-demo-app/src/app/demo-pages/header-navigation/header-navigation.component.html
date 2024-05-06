@@ -27,7 +27,7 @@
       @case ('link') {
         <inf-search-bar
           url="https://infrabel.be"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
       @case ('custom') {
@@ -36,7 +36,7 @@
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
           (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         >
           <search-template
             #customTemplate
@@ -48,7 +48,7 @@
         <inf-search-bar
           [dataToFilter]="searchDataToFilter"
           (onSelect)="selectSearch($event)"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
     }
@@ -60,13 +60,13 @@
           #sb
           checkoutUrl="/header-navigation"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         >
           <sb-template
             #customTemplate
@@ -79,13 +79,13 @@
         <inf-shopping-basket
           checkoutUrl="https://infrabel.be"
           [(items)]="shoppingBasketItems"
-          (itemsChange)="changeSBItems($event)"
+          (itemsChange)="changeSBItems()"
           (onAddItem)="addItemToBasket($event)"
           (onDeleteItem)="deleteItemFromBasket($event)"
           (onRemoveItem)="removeItemFromBasket($event)"
           (onShow)="showBasket()"
           (onHide)="hideBasket()"
-          class="max-phone:hidden"
+          class="max-tablet:hidden"
         />
       }
     }
@@ -182,9 +182,9 @@
     />
 
     <!-- Theme switch -->
-    <inf-theme-switch class="max-tablet:hidden" />
+    <inf-theme-switch class="max-desktop:hidden" />
 
-    <button class="header-burger tablet:hidden">
+    <button class="header-burger desktop:hidden">
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>
@@ -300,19 +300,23 @@
     <p-button
       class="mb-2"
       (click)="toggleUserIcon()"
-    >Toggle user icon</p-button
+      >Show user icon</p-button
     >
     <p-button
       class="mb-2"
       (click)="toggleUserPicture()"
-      >Toggle user picture</p-button
+      >Show user picture</p-button
+    >
+    <p-button
+      (click)="toggleUserInitials()"
+      class="mb-2"
+      >Show user initials</p-button
     >
     <p-button
       class="mb-2"
       (click)="toggleUserMenu()"
       >Toggle user menu</p-button
     >
-    <p-button (click)="toggleUserInitials()">Toggle user initials</p-button>
   </div>
 
   <div class="section-box">

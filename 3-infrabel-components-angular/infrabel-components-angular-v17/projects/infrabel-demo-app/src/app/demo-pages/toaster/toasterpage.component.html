@@ -4,25 +4,24 @@
     <demo-page-title subtitle></demo-page-title>
 
     <div class="section-box">
-        <p-button (click)="showToastDefaultIcon(toastSeverity.WARNING)" label="Show toast warning"></p-button>
+        <p-button (click)="showToastDefaultIcon(toastSeverity.INFO)" label="Info toast"></p-button>
     </div>
     <div class="section-box">
-        <p-button (click)="showToastDefaultIcon(toastSeverity.INFO)" label="Show toast info"></p-button>
+        <p-button (click)="showToastDefaultIcon(toastSeverity.SUCCESS)" label="Success toast"></p-button>
     </div>
     <div class="section-box">
-        <p-button (click)="showToastDefaultIcon(toastSeverity.ERROR)" label="Show toast Error"></p-button>
+        <p-button (click)="showToastDefaultIcon(toastSeverity.WARNING)" label="Warning toast"></p-button>
     </div>
     <div class="section-box">
-        <p-button (click)="showToastDefaultIcon(toastSeverity.SUCCESS)" label="Show toast Success"></p-button>
+        <p-button (click)="showToastDefaultIcon(toastSeverity.ERROR)" label="Error toast"></p-button>
+    </div>
+
+    <h3 class="section-title --subtitle">Variations</h3>
+    <div class="section-box">
+        <p-button (click)="showToastWithoutIcon(toastSeverity.SUCCESS)" label="No icon toast"></p-button>
     </div>
     <div class="section-box">
-        <p-button (click)="showToastWithoutIcon(toastSeverity.SUCCESS)" label="Success toast without icon"></p-button>
-    </div>
-    <div class="section-box">
-        <p-button (click)="showToastWithIconAndLink(toastSeverity.SUCCESS)" label="Success toast with link"></p-button>
-    </div> 
-    <div class="section-box">
-        <p-button (click)="showToastWithAction(toastSeverity.ERROR)" label="Error toast with action"></p-button>
+        <p-button (click)="showToastWithAction(toastSeverity.ERROR)" label="With action button"></p-button>
     </div>
    
 </section>

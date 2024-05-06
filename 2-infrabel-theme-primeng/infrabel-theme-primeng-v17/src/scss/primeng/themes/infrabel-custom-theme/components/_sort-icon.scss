@@ -23,12 +23,13 @@ p-sorticon {
             font-weight: normal;
             display: inline-block;
             transform: translateY(-.2em);
+            font-weight: bold;
         }
         svg {
             display: none;
         }  
     }
-
+    
     sortamountdownicon {
         &::after {
             content:"\f0de";
@@ -36,6 +37,7 @@ p-sorticon {
             font-weight: normal;
             display: inline-block;
             transform: translateY(.3em);
+            font-weight: bold;
         }
         svg {
             display: none;

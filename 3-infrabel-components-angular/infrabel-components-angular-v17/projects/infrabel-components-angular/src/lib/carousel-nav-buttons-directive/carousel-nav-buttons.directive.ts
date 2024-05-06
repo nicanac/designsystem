@@ -48,3 +48,4 @@ export class CarouselNavButtonsDirective implements AfterViewInit {
       .append(navWrapper);
   }
 }
+

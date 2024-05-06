@@ -159,7 +159,7 @@ export class HeaderNavigationComponent {
     this.showIcon = false;
     this.user = {
       ...this.user,
-      picture: '../../../assets/images/avatar-picture.png'
+      picture: './assets/images/avatar-picture.png',
     };
   }
 
@@ -186,7 +186,7 @@ export class HeaderNavigationComponent {
     this.showIcon = false;
     this.user = {
       ...this.user,
-      picture: undefined
+      picture: undefined,
     };
   }
 
@@ -239,7 +239,7 @@ export class HeaderNavigationComponent {
       `Notification clicked: ${notification.id} - ${notification.title}`,
     );
   }
-  changeSBItems(sbItems: ShoppingBasketItem[]) {
+  changeSBItems() {
     console.log('Shopping basket items changed');
   }
   showBasket() {

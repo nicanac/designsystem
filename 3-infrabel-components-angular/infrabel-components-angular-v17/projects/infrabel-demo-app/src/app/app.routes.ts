@@ -57,6 +57,7 @@ import {
   SliderComponent,
   CarouselComponent,
   ContentLayoutComponent,
+  SkeletonPageComponent
 } from './demo-pages';
 import { FallbackImageComponent } from './demo-pages/fallback-image/fallback-image.component';
 
@@ -123,7 +124,7 @@ export const actionRoutes: Routes = [
     path: 'action-button',
     component: ActionButtonPageComponent,
     title: 'Action Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'action-menu',
@@ -149,7 +150,7 @@ export const formRoutes: Routes = [
     path: 'text-area',
     component: TextAreaComponent,
     title: 'Text area',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'dropdown',
@@ -209,7 +210,7 @@ export const formRoutes: Routes = [
     path: 'input-search',
     component: SearchBarComponent,
     title: 'Search',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-slider',
@@ -272,7 +273,7 @@ export const navigationRoutes: Routes = [
     path: 'footer-navigation',
     component: FooterComponent,
     title: 'Footer navigation',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'stepper',
@@ -410,7 +411,7 @@ export const indicatorsRoutes: Routes = [
     path: 'badge',
     component: BadgeComponent,
     title: 'Badge',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'status-chip',
@@ -426,9 +427,9 @@ export const indicatorsRoutes: Routes = [
   },
   {
     path: 'skeleton-loading',
-    component: EmptyPageComponent,
+    component: SkeletonPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'progress-bar',

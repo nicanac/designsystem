@@ -54,6 +54,9 @@
                 background-color: var(--color-cyan);
             }
         }
+        &:has(.p-submenu-list) > .p-menuitem-content .p-menuitem-link::before {
+                background-color: transparent;
+        }
     }
    }
 
@@ -122,7 +125,7 @@
             display: inline-block;
             text-align: right;
             margin-left: auto;
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
         }
     }
 

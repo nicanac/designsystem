@@ -37,11 +37,12 @@ export class OverlayPanelWrapperBaseComponent
   private destroy$ = InfUtils.destroy();
 
   ngAfterViewInit(): void {
-    this.overlay.onShow.pipe(this.destroy$()).subscribe(() => {
-       (this.overlay.container.querySelector(
-        'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
-      ) as any)?.focus();
-      
+    this.overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
+      (
+        this.overlay.container.querySelector(
+          'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        ) as any
+      )?.focus();
     });
   }
   override show(event: any, target?: any) {
