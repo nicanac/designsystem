@@ -122,20 +122,26 @@ p-multiselectitem .p-multiselect-item {
         
         .p-radiobutton-box,
         .p-checkbox-box {
-            background-color: var(--theme-border-divider);
-            border-color: var(--theme-borders);
+            background-color: var(--theme-disabled-surface);
+            border-color: var(--theme-disabled-text);
 
             .p-radiobutton-icon {
-                background-color: var(--theme-borders);
+                background-color: var(--theme-disabled-text);
             }
-            .p-checkbox-icon {
-                color: var(--theme-borders);
-
-                &.fa-hyphen::before {
-                    color: var(--theme-borders);
-                }
+            .p-checkbox-icon,
+            .p-checkbox-icon.fa-hyphen::before {
+                color: var(--theme-disabled-text);
             }
          }
+
+            .p-checkbox-box.p-highlight:not(:has(.fa-hyphen)) {
+                background-color: var(--theme-disabled-text);
+
+                .p-checkbox-icon,
+                .p-checkbox-icon.fa-hyphen::before {
+                    color: var(--theme-disabled-surface);
+                }
+            }
     }
 
     &:has(.p-checkbox-disabled, .p-radiobutton-disabled, .p-disabled) {
