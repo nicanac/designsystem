@@ -5,17 +5,17 @@ import { CheckboxModule } from 'primeng/checkbox';
 import { FieldsetModule } from 'primeng/fieldset';
 import { InputTextModule } from 'primeng/inputtext';
 import { SidebarModule } from 'primeng/sidebar';
-import { SwipeComponent } from '../../../../../infrabel-components-angular/src/lib/swipe/swipe.component';
 import {
   InputWrapperComponent,
   ScrollDetectDirective,
+  SwipeDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-sheet-dialog',
   standalone: true,
   imports: [
-    SwipeComponent,
+    SwipeDirective,
     FormsModule,
     SidebarModule,
     ButtonModule,
@@ -29,7 +29,7 @@ import {
   styleUrl: './sheet-dialog.component.scss',
 })
 export class SheetDialogComponent {
-  sidebarVisible = true;
+  sidebarVisible = false;
   checkbox1 = false;
   checkbox2 = false;
   checkbox3 = false;
@@ -42,5 +42,8 @@ export class SheetDialogComponent {
   textInput2 = '';
   textInput3 = '';
   textInput4 = '';
+  toggleSheet() {
+    this.sidebarVisible = !this.sidebarVisible;
+  }
 }
 

@@ -31,7 +31,6 @@ export const envMapper = {
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
-    lib.SwipeComponent,
     DemoMenuComponent,
     ...primeNGModules,
     TranslateModule,
@@ -49,7 +48,6 @@ export class AppComponent {
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     private config: ConfigService,
-
   ) {
     InfUtils.handleInputFocus(this.document, this.renderer);
     this.envName = this.config.envName;

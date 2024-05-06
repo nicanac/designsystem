@@ -184,14 +184,24 @@
     <!-- Theme switch -->
     <inf-theme-switch class="max-desktop:hidden" />
 
-    <button class="header-burger desktop:hidden">
+    <button
+      class="header-burger tablet:hidden"
+      (click)="toggleMobile()"
+    >
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>
       <span class="header-burger-line"></span>
     </button>
   </div>
 </header>
-
+<p-sidebar
+  [(visible)]="isMobileNavVisible"
+  infSwipe
+  styleClass="mobile-navigation"
+>
+  mobile
+  <inf-language-switch />
+</p-sidebar>
 <section class="section">
   <demo-page-title></demo-page-title>
   <h3 class="section-title --subtitle">

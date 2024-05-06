@@ -20,6 +20,7 @@ import {
   SearchBarComponent,
   ShoppingBasketComponent,
   ShoppingBasketItem,
+  SwipeDirective,
   ThemeSwitchComponent,
   User,
   UserMenuComponent,
@@ -30,6 +31,7 @@ import { SBTemplateComponent } from './components/sb-template/sb-template.compon
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
 import { InputTextModule } from 'primeng/inputtext';
 import { envMapper } from 'src/app/app.component';
+import { SidebarModule } from 'primeng/sidebar';
 type NavType = 'default' | 'custom' | 'link';
 
 @Component({
@@ -55,6 +57,8 @@ type NavType = 'default' | 'custom' | 'link';
     SearchTemplateComponent,
     SBTemplateComponent,
     ShoppingBasketComponent,
+    SidebarModule,
+    SwipeDirective,
     PushNotificationsComponent,
     ThemeSwitchComponent,
     TranslateModule,
@@ -109,6 +113,7 @@ export class HeaderNavigationComponent {
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
   showIcon = true;
+  isMobileNavVisible = false;
 
   private randomNotifications = [
     {
@@ -273,6 +278,10 @@ export class HeaderNavigationComponent {
   setEnvGroup() {
     this.envNameInput = this.envName;
     this.envGroup = envMapper[this.envName];
+  }
+
+  toggleMobile() {
+    this.isMobileNavVisible = !this.isMobileNavVisible;
   }
   private randomDate(start: Date, end: Date) {
     return new Date(
