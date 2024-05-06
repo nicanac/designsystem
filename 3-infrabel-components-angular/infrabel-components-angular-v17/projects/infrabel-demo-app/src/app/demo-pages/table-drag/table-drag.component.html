@@ -92,7 +92,7 @@
             </ng-template>
             <ng-template pTemplate="body" let-users let-rowData let-columns="columns" let-index="rowIndex">
                 <tr [pReorderableRow]="index" [style.opacity]="buttonOpacities[index] || 1">
-                    <td (mousedown)="onReorderIconMouseDown($event, index)">
+                    <td (mousedown)="onReorderIconMouseDown($event, index)" (mouseup)="resetOpacities()">
                         <span class="fa fa-grip-vertical" pReorderableRowHandle></span>
                     </td>
                     <td  class="cell--shrink">

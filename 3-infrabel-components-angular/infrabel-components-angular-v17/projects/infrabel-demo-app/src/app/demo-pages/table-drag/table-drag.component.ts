@@ -131,14 +131,20 @@ export class TableDragComponent {
     };
     return classMap[status] || Severity.Info;
   }
+
+  // reset all opacities
+  resetOpacities() {
+    this.buttonOpacities = this.users.map(() => 1);
+  }
   
   onRowReorder(event: any) {
-    const drroppedRowIndex = event.dropIndex;
-    this.buttonOpacities[drroppedRowIndex] = 1; 
+    const draggededRowIndex = event.dragIndex;
+    this.buttonOpacities[draggededRowIndex] = 1; 
   }
 
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
-    this.buttonOpacities[rowIndex] = 0.1; // Ajuste l'opacité uniquement si la réorganisation n'est pas en cours
+    this.buttonOpacities[rowIndex] = 0.1; // set the ghost element
   }
+
 }
 
