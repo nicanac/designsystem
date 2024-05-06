@@ -24,7 +24,7 @@ p-accordion {
   background-color: var(--theme-bg-page-lvl-70);
   border-radius: var(--radius-l);
   transition: border-radius 0.4s ease;
-  overflow: hidden;
+  overflow: visible;
 
   .p-accordion & {
     margin-bottom: 0;
