@@ -152,6 +152,7 @@
       @case ('custom') {
         <inf-help
           [faqItems]="faqItems"
+          #helpComponent
           icon="far fa-message-question"
           btnLabel="app.showFaq"
           (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
@@ -160,6 +161,7 @@
           <help-template
             [faqItems]="faqItems"
             [(visible)]="isHelpDialogVisible"
+            [helpComponent]="helpComponent"
             #customTemplate
           />
         </inf-help>

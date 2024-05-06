@@ -149,13 +149,12 @@ export class PositionDirective {
   private getPositionRelativeToTrigger() {
     this.host.onHide
       .pipe(take(1))
-      .subscribe(() =>
-        this.renderer.removeClass(this.triggerEl, '--extended'),
-      );
+      .subscribe(() => this.renderer.removeClass(this.triggerEl, '--extended'));
 
     this.renderer.addClass(this.triggerEl, '--extended');
     const refData = this.triggerEl.getBoundingClientRect();
-    const overlayData = this.overlay.getBoundingClientRect();
+    const overlayData = this.overlay?.getBoundingClientRect();
+    if (!overlayData) return;
     this.renderer.addClass(
       this.overlay,
       this.getVerticalClass(overlayData.top < refData.bottom),
