@@ -144,7 +144,7 @@ export const formRoutes: Routes = [
     path: 'input-text',
     component: InputTextComponent,
     title: 'Input Text',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'text-area',
@@ -162,13 +162,13 @@ export const formRoutes: Routes = [
     path: 'checkbox',
     component: CheckboxComponent,
     title: 'Checkbox',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'checkbox-3-state',
     component: Checkbox3StateComponent,
     title: 'Checkbox (3 states)',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'radio-button',
@@ -339,7 +339,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'card',
     component: CardComponent,
     title: 'Card',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'accordion',
@@ -351,7 +351,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'carousel',
@@ -363,7 +363,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'content-layout',
     component: ContentLayoutComponent,
     title: 'Content Layout',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
