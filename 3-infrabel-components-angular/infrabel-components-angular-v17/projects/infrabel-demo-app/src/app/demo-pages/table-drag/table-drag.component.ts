@@ -115,8 +115,6 @@ export class TableDragComponent {
 
   selectedUser!: User;
 
-  buttonOpacities: number[] = []; // Tableau pour stocker les opacités individuelles
-
   getSeverity(status: string): string {
     const classMap: { [key: string]: Severity } = {
       Error: Severity.Error,
@@ -127,18 +125,8 @@ export class TableDragComponent {
     return classMap[status] || Severity.Info;
   }
 
-  // reset all opacities
-  resetOpacities() {
-    this.buttonOpacities = this.users.map(() => 1);
-  }
-
-  onRowReorder(event: any) {
-    const draggedRowIndex = event.dragIndex;
-    this.buttonOpacities[draggedRowIndex] = 1;
-  }
-
-  onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
-    this.buttonOpacities[rowIndex] = 0.32; // set the ghost element
+  onMouseUp(event: MouseEvent) {
+    (<HTMLElement>event.currentTarget).draggable = false;
   }
 }
 
