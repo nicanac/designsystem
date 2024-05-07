@@ -9,6 +9,7 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { ThemeSwitchService } from '../theme-switch/theme-switch.service';
 import { StorageKey } from '../storage-key.enum';
+import { InfUtils } from '../inf-utils';
 
 @Directive({
   selector: '[infFallbackImage]',
@@ -28,6 +29,7 @@ export class FallbackImageDirective {
   private checkedDefault = false;
 
   private window: Window;
+  private destroy$ = InfUtils.destroy();
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
@@ -35,8 +37,7 @@ export class FallbackImageDirective {
     private themeSwitchService: ThemeSwitchService,
   ) {
     this.window = document.defaultView;
-    this.themeSwitchService.themeChanged$.subscribe(() => this.changeImg());
-  }
+    this.themeSwitchService.themeChanged$.pipe(this.destroy$()).subscribe(() => this.changeImg());  }
 
   @HostListener('error')
   onError() {
@@ -91,38 +92,16 @@ export class FallbackImageDirective {
   }
 
   private changeImg() {
-    switch (this.src) {
-      case 'assets/images/Dark_Image-S.png': {
-        this.src = 'assets/images/Light_Image-S.png';
-        break;
-      }
-
-      case 'assets/images/Light_Image-S.png': {
-        this.src = 'assets/images/Dark_Image-S.png';
-        break;
-      }
-
-      case 'assets/images/Dark_Image-M.png': {
-        this.src = 'assets/images/Light_Image-M.png';
-        break;
-      }
-
-      case 'assets/images/Light_Image-M.png': {
-        this.src = 'assets/images/Dark_Image-M.png';
-        break;
-      }
-
-      case 'assets/images/Dark_Image-L.png': {
-        this.src = 'assets/images/Light_Image-L.png';
-        break;
-      }
-
-      case 'assets/images/Light_Image-L.png': {
-        this.src = 'assets/images/Dark_Image-L.png';
-        break;
-      }
+ 
+    if(this.getTheme() ==='dark'){
+      this.src = this.src.replace('/Light_', '/Dark_');
+    }
+    else{
+      this.src = this.src.replace('/Dark_', '/Light_');
     }
   }
+
+  
   private getTheme(): string {
     return this.window.localStorage.getItem(StorageKey.THEME);
   }
