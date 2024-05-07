@@ -7,14 +7,21 @@ import {
   Input,
   Output,
   TemplateRef,
+  booleanAttribute,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'inf-link',
   standalone: true,
-  imports: [NgClass, NgTemplateOutlet, TranslateModule, RouterLink],
+  imports: [
+    NgClass,
+    NgTemplateOutlet,
+    TranslateModule,
+    RouterLink,
+    RouterLinkActive,
+  ],
   templateUrl: './link.component.html',
   styleUrl: './link.component.scss',
 })
@@ -27,6 +34,8 @@ export class LinkComponent {
   @Input() buttonText: boolean;
   @Input() outlined: boolean;
   @Input() styleClass: string;
+  @Input() iconPos = 'left';
+  @Input({ transform: booleanAttribute }) displayAsButton: boolean;
 
   @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();
 

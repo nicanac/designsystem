@@ -14,8 +14,9 @@ export class AppnameLogoComponent {
   @Input({ transform: booleanAttribute }) showLogoAcro = false;
   @Input() logoColor = '#02BCF0';
   @HostBinding('class')
-  className = 'class.appname-logo';
-  @HostBinding('class.appname-logo--acro')
-  classArcoName = this.showLogoAcro;
+  className = 'appname-logo';
+  @HostBinding('class.appname-logo--acro') get classAcroName() {
+    return this.showLogoAcro;
+  }
 }
 

@@ -1,10 +1,12 @@
 @if (routerLink && routerLink !== '') {
   <a
     [routerLink]="routerLink"
+    routerLinkActive="--active"
+    [routerLinkActiveOptions]="{ exact: true }"
     [ngClass]="{
-      'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate,
-      'p-button-text': buttonText
+      'p-button': displayAsButton,
+      'p-button-icon-only': !linkLabel && displayAsButton,
+      'p-button-text': buttonText && displayAsButton
     }"
     [class]="styleClass"
     [attr.aria-label]="ariaLabel | translate"
@@ -18,10 +20,10 @@
     rel="noopener"
     [attr.href]="url"
     [ngClass]="{
-      'p-button': !customTemplate,
-      'p-button-icon-only': !linkLabel && !customTemplate,
-      'p-button-text': buttonText && !customTemplate,
-      ' p-button-outlined': outlined  && !customTemplate,
+      'p-button': displayAsButton,
+      'p-button-icon-only': !linkLabel && displayAsButton,
+      'p-button-text': buttonText && displayAsButton,
+      ' p-button-outlined': outlined && displayAsButton
     }"
     [class]="styleClass"
     (click)="onClick.emit()"
@@ -33,9 +35,12 @@
   @if (customTemplate) {
     <ng-content></ng-content>
   } @else {
-    @if (icon) {
+    @if (icon && iconPos === 'left') {
       <i [class]="icon"></i>
     }
     {{ linkLabel | translate }}
+    @if (icon && iconPos === 'right') {
+      <i [class]="icon"></i>
+    }
   }
 </ng-template>

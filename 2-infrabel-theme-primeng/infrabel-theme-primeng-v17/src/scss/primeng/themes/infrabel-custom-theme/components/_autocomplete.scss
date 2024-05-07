@@ -35,7 +35,7 @@
     @extend .p-dropdown-item;
 
     &:has(strong) {
-        color: var(--theme-text-disabled);
+        color: var(--theme-disabled-text);
 
         strong {
             color: var(--theme-text);

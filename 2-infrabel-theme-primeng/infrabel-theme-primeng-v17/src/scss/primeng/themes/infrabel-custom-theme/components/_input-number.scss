@@ -60,7 +60,7 @@ p-inputnumber {
 
         &:disabled {
             pointer-events: none;
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
             background-color: var(--theme-disabled-surface);
             border: solid currentColor 1px;
         }
@@ -68,7 +68,7 @@ p-inputnumber {
 
     &:has(input[disabled] ){
         & > * {
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
             background-color: var(--theme-disabled-surface);
             border: solid currentColor 1px;
             pointer-events: none;

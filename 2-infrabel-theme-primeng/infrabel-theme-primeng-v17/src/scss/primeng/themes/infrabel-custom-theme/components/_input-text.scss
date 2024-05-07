@@ -43,14 +43,14 @@
     }
 
     &:disabled {
-        border-color: var(--theme-disabled-text);
-        background-color: var(--theme-input-disabled-surface);
+        border-color: var(--theme-disabled-border);
+        background-color: var(--theme-disabled-surface);
         color: var(--theme-disabled-text);
         pointer-events: none;
         
         &::placeholder {
-            color: var(--theme-input-disabled-placeholder);
-            opacity: 1;
+            color: var(--theme-disabled-text);
+            opacity: .7;
         }
 
         & + .far {
@@ -60,6 +60,14 @@
 
     .--input-small & {
         min-width: auto;
+    }
+
+    &.ng-dirty.ng-invalid {
+        border-color: var(--theme-functional-error);
+        
+        &:hover {
+            border-color: var(--theme-functional-error);
+        }
     }
 }
 

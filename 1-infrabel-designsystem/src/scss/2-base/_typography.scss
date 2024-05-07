@@ -79,7 +79,15 @@ strong, b {
   font-weight: 600;
 }
 
+.text-small {
+  @include text-small;
+}
 
-small {
+small,
+.text-xs {
   @include text-xs;
+}
+
+button {
+  font-family: var(--font-family-main);
 }
