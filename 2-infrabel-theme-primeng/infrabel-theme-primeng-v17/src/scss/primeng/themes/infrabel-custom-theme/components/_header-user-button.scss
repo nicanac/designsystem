@@ -1,5 +1,10 @@
 .header-user-button {
     @extend .--action-button;
+    &:not(:is(button)) {
+        background-color: transparent !important;
+        padding-left: 0;
+        padding-right: 0;
+    }
 
     & > span {
         white-space: nowrap;
@@ -19,5 +24,10 @@
         & > span {
             display: none;
         }
+    }
+
+    .p-avatar {
+        background-color: var(--color-cyan);
+        color: var(--color-white);
     }
 }
