@@ -97,6 +97,7 @@ export class SearchBarComponent implements AfterContentInit {
     this.bindDocumentClickListener();
     setTimeout(() => {
       this.ac.inputEL?.nativeElement.focus();
+      this.ac.inputEL?.nativeElement.classList.add('is-focused');
     });
   }
 
