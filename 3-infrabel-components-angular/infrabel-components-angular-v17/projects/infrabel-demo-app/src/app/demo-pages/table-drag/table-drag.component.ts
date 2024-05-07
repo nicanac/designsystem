@@ -138,7 +138,7 @@ export class TableDragComponent {
   }
 
   onReorderIconMouseDown(event: MouseEvent, rowIndex: number) {
-    this.buttonOpacities[rowIndex] = 0.1; // set the ghost element
+    this.buttonOpacities[rowIndex] = 0.32; // set the ghost element
   }
 }
 
