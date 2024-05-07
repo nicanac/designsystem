@@ -28,6 +28,13 @@
 
 .p-overlaypanel-body {
     @include text-small;
+
+    &:has(.p-overlaypanel-nav .p-overlaypanel-navitem:nth-child(6)) {
+        max-height: 40.8rem;
+       @include make-custom-scrollbar;
+       margin-right: -1.2rem;
+       padding-right: 1.2rem;
+    } 
 }
 
 .p-overlaypanel-title {
@@ -100,11 +107,19 @@
     &:has(.p-overlaypanel-navitem-remove) {
         padding-right: var(--spacing-xs);
     }
+
+    &:focus-visible {
+        @include button-focus;
+    }
     
     &:is(button),
     &:is(a) {
         border-radius: var(--radius-m);
         border: none;
+
+        &:focus {
+            background-color: transparent;
+        }
 
         &:hover {
             background-color: var(--theme-bg-page-lvl-60);
@@ -213,6 +228,11 @@
 
     svg path {
         fill: var(--theme-text);
+    }
+
+    
+    &:focus-visible {
+        @include button-focus;
     }
 }
 

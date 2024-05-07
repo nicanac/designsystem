@@ -1,47 +1,53 @@
-<div class="inf-mega-menu">
-  <ul class="flex">
-    @for (rootItem of model; track rootItem) {
-      <li class="root-item if-you-change-this-class-change-it-in-ts-too">
-        @if (rootItem.url && rootItem.url !== '') {
-          <inf-link
-            displayAsButton
-            [url]="rootItem.url"
-            [icon]="rootItem.icon"
-            [linkLabel]="rootItem.label"
-          />
-        } @else {
-          <button
-            pButton
-            #btn
-            type="button"
-            [disabled]="rootItem.disabled"
-            [attr.aria-expanded]="rootItem.expanded"
-            [label]="rootItem.label | translate"
-            icon="fas fa-caret-down"
-            iconPos="right"
-            (click)="toggleMegaMenuItem(rootItem.id)"
-          ></button>
-          @if (rootItem.items) {
-            <div
-              class="sub-menu-container"
-              hidden
-              [hidden]="!rootItem.expanded"
-              (keydown)="keydown($event, btn)"
-            >
+<ul class="header-menu-list">
+  @for (rootItem of model; track rootItem) {
+    <li class="root-item header-menu-item">
+      @if (rootItem.url && rootItem.url !== '') {
+        <inf-link
+          displayAsButton
+          [url]="rootItem.url"
+          [icon]="rootItem.icon"
+          [linkLabel]="rootItem.label"
+          styleClass="header-menu-link"
+        />
+      } @else {
+        <button
+          pButton
+          #btn
+          type="button"
+          [disabled]="rootItem.disabled"
+          [attr.aria-expanded]="rootItem.expanded"
+          [label]="rootItem.label | translate"
+          icon="fas fa-caret-down"
+          iconPos="right"
+          class="header-menu-link"
+          [class]="{ '--expanded': rootItem.expanded }"
+          (click)="toggleMegaMenuItem(rootItem.id)"
+        ></button>
+        @if (rootItem.items) {
+          <div
+            class="header-submenu"
+            [hidden]="!rootItem.expanded"
+            (keydown)="keydown($event, btn)"
+          >
+            <div class="header-submenu-wrapper">
               @if (rootItem.summaryText) {
-                <div class="summary">
-                  <h3>
+                <div class="header-submenu-summary">
+                  <h3 class="header-submenu-title">
                     @if (rootItem.summaryIcon) {
                       <i [class]="rootItem.summaryIcon"></i>
                     }
                     {{ rootItem.label | translate }}
                   </h3>
-                  <div [innerHTML]="rootItem.summaryText | translate"></div>
+                  <p
+                    [innerHTML]="rootItem.summaryText | translate"
+                    class="color-text-light text-small mb-l"
+                  ></p>
                   @if (
                     rootItem.summaryBtnUrl && rootItem.summaryBtnUrl !== ''
                   ) {
                     <inf-link
                       displayAsButton
+                      styleClass="p-button-link"
                       [url]="rootItem.summaryBtnUrl"
                       [linkLabel]="rootItem.summaryBtnText"
                       (onClick)="closeMegaMenu()"
@@ -58,12 +64,12 @@
                 />
               }
             </div>
-          }
+          </div>
         }
-      </li>
-    }
-  </ul>
-</div>
+      }
+    </li>
+  }
+</ul>
 
 <ng-template
   #itemTemplate
@@ -76,6 +82,7 @@
         [url]="item.url"
         [icon]="item.icon"
         [linkLabel]="item.label"
+        styleClass="submenu-link"
       ></inf-link>
       <ng-container
         *ngTemplateOutlet="
@@ -86,12 +93,12 @@
     </li>
   } @else {
     <li role="presentation">
-      <strong
-        >{{ item.label }}
+      <div class="submenu-title">
+        {{ item.label }}
         @if (item.icon) {
           <i [class]="item.icon"></i>
         }
-      </strong>
+      </div>
       <ng-container
         *ngTemplateOutlet="
           submenuListTemplate;
@@ -107,7 +114,12 @@
   let-level="level"
 >
   @if (item.items) {
-    <ul [class]="'mega-menu-level' + level">
+    <ul
+      [ngClass]="{
+        'header-submenu-list': level === 2,
+        'submenu-list': level === 3
+      }"
+    >
       @for (subItem of item.items; track subItem) {
         <ng-container
           *ngTemplateOutlet="

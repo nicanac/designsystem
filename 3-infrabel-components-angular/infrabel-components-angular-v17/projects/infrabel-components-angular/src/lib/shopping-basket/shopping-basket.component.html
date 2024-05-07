@@ -29,7 +29,7 @@
         {{ 'infrabel.shoppingBasket.empty' | translate }}
       </div>
     } @else {
-      @if (customTemplate) {
+      @if (type === 'custom' && !!customTemplate) {
         <div class="p-overlaypanel-body">
           <ng-content></ng-content>
         </div>

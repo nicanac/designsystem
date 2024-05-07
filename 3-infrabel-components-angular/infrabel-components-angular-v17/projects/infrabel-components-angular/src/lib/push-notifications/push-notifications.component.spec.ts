@@ -129,6 +129,7 @@ describe('PushNotificationsComponent', () => {
 
     fixture = TestBed.createComponent(PushNotificationsComponent);
     component = fixture.componentInstance;
+    component.url = 'SEE ALL URL';
     fixture.detectChanges();
   });
 
@@ -350,11 +351,8 @@ describe('PushNotificationsComponent', () => {
     });
   });
 
-  describe('HelpComponent with showButtons (seeAll Button, clearAll Button):', () => {
-    it('should render one InfLinkComponent and one clear button when showButtons is true and seeAllUrl is provided', () => {
-      const seeAllUrl = 'some/url';
-      component.seeAllUrl = seeAllUrl;
-      component.showButtons = true;
+  describe('HelpComponent with seeAll Button, clearAll Button:', () => {
+    it('should render one InfLinkComponent and one clear button when url is provided and type is default or custom', () => {
       component.notifications = [
         {
           description: 'DESCRIPTION',
@@ -384,9 +382,7 @@ describe('PushNotificationsComponent', () => {
         buttonElement.nativeElement.innerText.includes('infrabel.clearAll'),
       ).toBe(true);
     });
-    it('should emit clear event when click on clearAll button and showButtons is true', () => {
-      component.seeAllUrl = 'SEE ALL URL';
-      component.showButtons = true;
+    it('should emit clear event when click on clearAll button', () => {
       component.notifications = [
         {
           description: 'DESCRIPTION',
@@ -511,7 +507,7 @@ describe('PushNotificationsComponent', () => {
       });
     });
   });
-  describe('HelpComponent handles the input :notifications, showButtons, seeAllUrl:', () => {
+  describe('HelpComponent handles the input :notifications', () => {
     it('should correctly get and set notifications', () => {
       const notifications = [
         {
@@ -530,12 +526,6 @@ describe('PushNotificationsComponent', () => {
 
       component.notifications = notifications;
       expect(component.notifications).toEqual(notifications);
-    });
-    it('should correctly get and set showButtons', () => {
-      const showButtons = true;
-      component.seeAllUrl = 'SEE ALL URL';
-      component.showButtons = showButtons;
-      expect(component.showButtons).toBe(showButtons);
     });
   });
 });

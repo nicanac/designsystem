@@ -7,7 +7,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 @Component({
   template: `
-    <inf-search-bar>
+    <inf-search-bar type="custom">
       <div #customTemplate>Custom Template Content</div>
     </inf-search-bar>
   `,

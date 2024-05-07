@@ -1,5 +1,14 @@
 :root {
     --header-height : 6.5rem;
+    --header-bar-height : 6.5rem;
+    --header-menu-height : 4.4rem;
+
+    &:has(header .header-menu) {
+        @include media ('min', 'tablet') {
+            --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
+          }
+    }
+
     --main-grid-maxwidth : 1920px;
     --main-grid-gap : var(--spacing-l);
     --main-grid-margin: var(--spacing-l); //16px
@@ -8,7 +17,6 @@
     @include media('min', 'tablet') {
         --main-grid-margin: var(--spacing-xl); //20px
     }
-
 
     @include media('min', 'maxlayout') {
         --main-grid-gap : var(--spacing-xl);

@@ -38,8 +38,8 @@
         }
 
         // Extended buttons (modal opened)
-        .--extended &,
-        &.--extended {
+        .--expanded &,
+        &.--expanded {
             @include color-btn-transparent('active'); 
             border-color: currentColor;   
         }
