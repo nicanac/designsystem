@@ -1,0 +1,45 @@
+@if (reinit) {
+  <ng-container
+    *ngTemplateOutlet="
+      itemAccordionTemplate;
+      context: {
+        items: model,
+        level: 1
+      }
+    "
+  />
+}
+<ng-template
+  #itemAccordionTemplate
+  let-items="items"
+  let-level="level"
+>
+  <p-accordion [styleClass]="'p-accordion--level' + level">
+    @for (itemsGroup of items; track itemsGroup) {
+      @if (itemsGroup.url && itemsGroup.url !== '') {
+        <inf-link
+          [url]="itemsGroup.url"
+          [icon]="itemsGroup.icon"
+          [linkLabel]="itemsGroup.label"
+          (onClick)="closeSidebar()"
+        />
+      } @else {
+        <p-accordionTab [header]="itemsGroup.label">
+          <ng-template pTemplate="content">
+            @if (itemsGroup.items) {
+              <ng-container
+                *ngTemplateOutlet="
+                  itemAccordionTemplate;
+                  context: {
+                    items: itemsGroup.items,
+                    level: level + 1
+                  }
+                "
+              />
+            }
+          </ng-template>
+        </p-accordionTab>
+      }
+    }
+  </p-accordion>
+</ng-template>

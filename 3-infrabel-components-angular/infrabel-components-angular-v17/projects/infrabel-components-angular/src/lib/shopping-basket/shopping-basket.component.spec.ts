@@ -59,7 +59,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('Should have a shopping basket text when item', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     component.items = [
       {
         id: 'item',
@@ -83,7 +83,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('Should have a items list when items', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     component.items = [
       {
         id: 'item1',
@@ -118,7 +118,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onDeleteItem and onEmitChange events', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     const items = [
       {
         id: 'item1',
@@ -151,7 +151,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onRemoveItem and onEmitChange events', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     const items = [
       {
         id: 'item1',
@@ -191,7 +191,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events with number items greater than max number items', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     const items = [
       {
         id: 'item1',
@@ -223,7 +223,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events with number items less than max number items', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     const items = [
       {
         id: 'item1',
@@ -256,7 +256,7 @@ describe('ShoppingBasketComponent', () => {
   });
 
   it('should emit onAddItem and onEmitChange events on items unchanged', () => {
-    component.checkoutUrl = '/test';
+    component.url = '/test';
     const items = [
       {
         id: 'item1',

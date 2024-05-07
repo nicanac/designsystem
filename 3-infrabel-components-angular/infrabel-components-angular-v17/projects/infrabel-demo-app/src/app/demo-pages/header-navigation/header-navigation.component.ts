@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
@@ -7,23 +7,22 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { ConfigService, Environment } from 'src/app/services/config.service';
 import {
-  AppnameLogoComponent,
   CatalogComponent,
-  EnvDirective,
   EnvironmentGroup,
-  FaqItem,
-  FirstCapPipe,
-  HelpComponent,
-  LanguageSwitchComponent,
   Notification,
-  PushNotificationsComponent,
+  ShoppingBasketItem,
   SearchBarComponent,
   ShoppingBasketComponent,
-  ShoppingBasketItem,
-  SwipeDirective,
-  ThemeSwitchComponent,
-  User,
+  PushNotificationsComponent,
   UserMenuComponent,
+  HelpComponent,
+  FirstCapPipe,
+  ThemeSwitchComponent,
+  LanguageSwitchComponent,
+  AppnameLogoComponent,
+  EnvDirective,
+  SwipeDirective,
+  ScrollDetectDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { HelpTemplateComponent } from './components/help-template/help-template.component';
 import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
@@ -31,6 +30,16 @@ import { SBTemplateComponent } from './components/sb-template/sb-template.compon
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
 import { InputTextModule } from 'primeng/inputtext';
 import { envMapper } from 'src/app/app.component';
+import {
+  catalogItems,
+  faqItems,
+  randomNotifications,
+  searchDataToFilter,
+  userMenuItems,
+  user,
+  shoppingBasketItems,
+} from '../../../../../infrabel-components-angular/src/lib/data-utils';
+import { NgTemplateOutlet } from '@angular/common';
 import { SidebarModule } from 'primeng/sidebar';
 type NavType = 'default' | 'custom' | 'link';
 
@@ -44,22 +53,24 @@ type NavType = 'default' | 'custom' | 'link';
     ButtonModule,
     CatalogComponent,
     DemoPageTitleComponent,
+    EnvDirective,
     FirstCapPipe,
     FormsModule,
-    EnvDirective,
     HelpComponent,
     HelpTemplateComponent,
     InputTextModule,
     LanguageSwitchComponent,
+    NgTemplateOutlet,
     NotificationsTemplateComponent,
+    PushNotificationsComponent,
     RadioButtonModule,
+    ScrollDetectDirective,
     SearchBarComponent,
     SearchTemplateComponent,
-    SBTemplateComponent,
-    ShoppingBasketComponent,
     SidebarModule,
+    ShoppingBasketComponent,
     SwipeDirective,
-    PushNotificationsComponent,
+    SBTemplateComponent,
     ThemeSwitchComponent,
     TranslateModule,
     UserMenuComponent,
@@ -67,6 +78,13 @@ type NavType = 'default' | 'custom' | 'link';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderNavigationComponent {
+  @ViewChild('searchBarComponent') searchBarComponent: SearchBarComponent;
+  @ViewChild('shoppingBasketComponent')
+  shoppingBasketComponent: ShoppingBasketComponent;
+  @ViewChild('notificationsComponent')
+  notificationsComponent: PushNotificationsComponent;
+  @ViewChild('helpComponent') helpComponent: HelpComponent;
+
   envMapper = envMapper;
   envName = this.config.envName;
   envNameInput = this.envName;
@@ -78,33 +96,11 @@ export class HeaderNavigationComponent {
   isSearchDialogVisible = false;
   showNotifButtons = false;
   searchResult: string;
-  catalogItems: MenuItem[] = [
-    {
-      label: 'ICT',
-      url: 'https://servicecatalog.infrabel.be/web/',
-    },
-  ];
-
-  searchDataToFilter = ['Search', 'Infrabel', 'abcdefghijklmnopqrstuvwxyz'];
-
-  user: User = {
-    fullname: 'John Doe',
-  };
-
-  faqItems: FaqItem[] = [
-    {
-      title: 'app.faq',
-      description: 'app.faqText',
-    },
-    {
-      title: 'app.faq',
-      description: 'app.faqText',
-    },
-    {
-      title: 'app.faq',
-      description: 'app.faqText',
-    },
-  ];
+  searchDataToFilter = searchDataToFilter;
+  user = user;
+  faqItems = faqItems;
+  catalogItems = catalogItems;
+  randomNotifications = randomNotifications;
   userMenuItems: MenuItem[] = [];
   shoppingBasketItems: ShoppingBasketItem[] = [];
   notifications: Notification[] = [];
@@ -114,32 +110,6 @@ export class HeaderNavigationComponent {
   searchType: NavType = 'default';
   showIcon = true;
   isMobileNavVisible = false;
-
-  private randomNotifications = [
-    {
-      id: Math.random().toString(36).substring(2),
-      time: this.randomDate(new Date(2012, 0, 1), new Date()),
-      title: 'Notification with RouterLink',
-      description: 'app.notificationText',
-      icon: 'far fa-sun',
-      url: '/header-navigation',
-    },
-    {
-      id: Math.random().toString(36).substring(2),
-      time: this.randomDate(new Date(2012, 0, 1), new Date()),
-      title: 'Notification with url',
-      description: 'app.notificationText',
-      icon: 'far fa-bell',
-      url: 'https://infrabel.be',
-    },
-    {
-      id: Math.random().toString(36).substring(2),
-      time: this.randomDate(new Date(2012, 0, 1), new Date()),
-      title: 'Notification as actionButton',
-      description: 'app.notificationText',
-      icon: 'far fa-sun',
-    },
-  ];
 
   constructor(
     public config: ConfigService,
@@ -171,20 +141,7 @@ export class HeaderNavigationComponent {
   toggleUserMenu() {
     this.userMenuItems = this.userMenuItems.length
       ? []
-      : [
-          ...this.userMenuItems,
-          {
-            label: this.translate.instant('app.preferences'),
-            url: 'https://infrabel.be',
-            icon: 'far fa-cog',
-          },
-          { separator: true },
-          {
-            label: this.translate.instant('app.logout'),
-            url: 'https://infrabel.be',
-            icon: 'fa fa-sign-out',
-          },
-        ];
+      : [...this.userMenuItems, ...userMenuItems(this.translate)];
   }
 
   toggleUserInitials(): void {
@@ -198,25 +155,7 @@ export class HeaderNavigationComponent {
   toggleShoppingBasketItems() {
     this.shoppingBasketItems = this.shoppingBasketItems.length
       ? []
-      : [
-          ...this.shoppingBasketItems,
-          <ShoppingBasketItem>{
-            id: Math.random().toString(36).substring(2),
-            title: 'Shopping basket item',
-            description: 'This is some description',
-            icon: 'far fa-train',
-            numberOfItems: 1,
-            maxNumberOfItems: 1,
-          },
-          <ShoppingBasketItem>{
-            id: Math.random().toString(36).substring(2),
-            title: 'Multipliable shopping basket item',
-            description: 'You can add multiple items of this SB item.',
-            icon: 'far fa-train',
-            numberOfItems: 2,
-            maxNumberOfItems: 10,
-          },
-        ];
+      : [...this.shoppingBasketItems, ...shoppingBasketItems];
   }
   reset() {
     this.user.picture = undefined;
@@ -282,11 +221,6 @@ export class HeaderNavigationComponent {
 
   toggleMobile() {
     this.isMobileNavVisible = !this.isMobileNavVisible;
-  }
-  private randomDate(start: Date, end: Date) {
-    return new Date(
-      start.getTime() + Math.random() * (end.getTime() - start.getTime()),
-    );
   }
 }
 

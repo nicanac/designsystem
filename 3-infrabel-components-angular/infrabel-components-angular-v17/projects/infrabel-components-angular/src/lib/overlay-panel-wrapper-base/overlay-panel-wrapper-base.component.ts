@@ -8,6 +8,7 @@ import {
   Output,
   TemplateRef,
   ViewChild,
+  booleanAttribute,
 } from '@angular/core';
 import { Button } from 'primeng/button';
 import { OverlayPanel } from 'primeng/overlaypanel';
@@ -26,7 +27,9 @@ export class OverlayPanelWrapperBaseComponent
   implements AfterViewInit
 {
   @Input() url: string;
+  @Input() type: string;
   @Input() icon: string;
+  @Input({ transform: booleanAttribute }) isOnMobileNav = false;
 
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
@@ -37,6 +40,12 @@ export class OverlayPanelWrapperBaseComponent
   private destroy$ = InfUtils.destroy();
 
   ngAfterViewInit(): void {
+    if (this.type === 'link' && !this.url) {
+      console.error('Please add an url to the search component');
+    }
+    if (this.type === 'custom' && !this.customTemplate) {
+      console.error('Please add a custom template to the search component');
+    }
     this.overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
       (
         this.overlay.container.querySelector(

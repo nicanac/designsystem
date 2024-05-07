@@ -1,4 +1,4 @@
-import { Directive, OnChanges, SimpleChanges } from '@angular/core';
+import { AfterViewInit, Directive, Input } from '@angular/core';
 import { BadgeDirective } from 'primeng/badge';
 import { DomHandler } from 'primeng/dom';
 
@@ -6,28 +6,49 @@ import { DomHandler } from 'primeng/dom';
   selector: '[infBadge]',
   standalone: true,
 })
-export class InfBadgeDirective extends BadgeDirective implements OnChanges {
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['value']) {
-      const val = isNaN(parseInt(changes['value'].currentValue))
-        ? 0
-        : parseInt(changes['value'].currentValue);
-      if (val > 99) {
-        this.value = '99+';
+export class InfBadgeDirective extends BadgeDirective implements AfterViewInit {
+  @Input()
+  override set value(val: string) {
+    if (val !== this._value) {
+      const nval = isNaN(parseInt(val)) ? 0 : parseInt(val);
+      if (nval > 99) {
+        val = '99+';
       }
+      this._value = val;
 
-      setTimeout(() => {
-        const badge: HTMLElement = document.getElementById(
-          // @ts-ignore
-          this.id,
+      if (this.initialized) {
+        const badge: HTMLElement = this.el.nativeElement.querySelector(
+          '.p-badge',
         ) as HTMLElement;
-        if (val <= 0 || this.el.nativeElement.tagName === 'P-BADGE') {
-          DomHandler.addClass(badge, 'hidden');
-          return;
-        } else {
+        if (!badge) return;
+        if (this._value && this._value !== '0') {
+          if (String(this._value).length === 1) {
+            DomHandler.addClass(badge, 'p-badge-no-gutter');
+          } else {
+            DomHandler.removeClass(badge, 'p-badge-no-gutter');
+          }
           DomHandler.removeClass(badge, 'hidden');
+        } else {
+          DomHandler.addClass(badge, 'hidden');
         }
-      });
+
+        badge.innerHTML = '';
+        // @ts-ignore
+        this.renderer.appendChild(badge, document.createTextNode(this._value));
+      }
     }
+  }
+
+  override ngAfterViewInit() {
+    super.ngAfterViewInit();
+    const badge: HTMLElement = this.el.nativeElement.querySelector(
+      '.p-badge',
+    ) as HTMLElement;
+    if (!badge) return;
+    if (this._value && this._value !== '0') {
+      DomHandler.removeClass(badge, 'hidden');
+      // @ts-ignore
+      this.renderer.appendChild(badge, document.createTextNode(this._value));
+    } else DomHandler.addClass(badge, 'hidden');
   }
 }
