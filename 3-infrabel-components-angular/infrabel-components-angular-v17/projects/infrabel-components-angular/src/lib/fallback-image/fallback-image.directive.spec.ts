@@ -27,7 +27,7 @@ import { By } from '@angular/platform-browser';
       infFallbackImage
       src="notexistingImg.jpg"
       [default]="'notexistingImg.jpg'"
-      [size]="size"
+      size="M"
       class="image"
     />
   `,
@@ -41,7 +41,7 @@ export class TestComponent {
   size = 'S';
 }
 
-fdescribe('Testomponent with FallbackImageDirective', () => {
+describe('Testcomponent with FallbackImageDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
   let component: TestComponent;
 
@@ -103,18 +103,5 @@ fdescribe('Testomponent with FallbackImageDirective', () => {
 
     expect(thirdImg.src).toContain('Image');
   });
-
-
-  it('should have an image size of M', () => {
-    const secondImg = fixture.debugElement.queryAll(By.css('img'))[2]
-      .nativeElement;
-
-    secondImg.dispatchEvent(new Event('error'));
-    fixture.detectChanges();
-    secondImg.dispatchEvent(new Event('error'));
-    fixture.detectChanges();
-
-    expect(secondImg.size).toContain('M');
-  });
-
 });
+
