@@ -193,6 +193,7 @@ p-accordion {
 .p-accordion-tab:has(.p-accordion-header.p-disabled) {
   pointer-events: none;
   border-color: var(--theme-disabled-border);
+  background-color: var(--theme-disabled-surface);
 
   .p-chip {
     color: currentColor;
@@ -200,7 +201,6 @@ p-accordion {
   }
 
   .p-accordion--borderless & {
-    background-color: transparent;
     border-color: var(--theme-disabled-border);
   }
 }
