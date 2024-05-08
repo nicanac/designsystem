@@ -7,7 +7,7 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
-import { ReorderTableDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { ReorderableRowDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -38,7 +38,7 @@ enum Severity {
     ButtonModule,
     TagModule,
     AvatarModule,
-    ReorderTableDirective,
+    ReorderableRowDirective,
     ChipModule,
     CommonModule,
     TooltipModule,
