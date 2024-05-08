@@ -1,10 +1,22 @@
-<header infEnv>
-  <inf-appname-logo
-    title="Design System V3"
-    shortTitle="DS.V3"
-  ></inf-appname-logo>
-  <inf-language-switch context="header" />
-  <inf-theme-switch />
+<header
+  class="header-navigation"
+  infEnv
+  [envGroup]="envGroup"
+  [label]="envName"
+>
+  <div class="header-navigation-wrapper">
+    <div class="header-logo">
+      <inf-appname-logo
+        title="Design System V3"
+        shortTitle="DS.V3"
+      ></inf-appname-logo>
+    </div>
+
+    <span class="header-navigation-spacer"></span>
+
+    <inf-language-switch context="header" />
+    <inf-theme-switch />
+  </div>
 </header>
 
 <div class="container">
@@ -12,25 +24,7 @@
   <div class="page-content">
     <main class="main">
       <router-outlet />
-
-      <!-- Template to add a component section -->
-      <!--
-
-    <section class="section">
-        <h2 class="section-title">
-            Button
-        </h2>
-        <div class="section-box --large">
-            <p-mycomponent></p-mycomponent>
-        </div>
-        <div class="section-box">
-            <p-mycomponent></p-mycomponent>
-        </div>
-        <div class="section-box">
-            <p-mycomponent></p-mycomponent>
-        </div>
-    </section>
-    --></main>
+    </main>
   </div>
 </div>
 

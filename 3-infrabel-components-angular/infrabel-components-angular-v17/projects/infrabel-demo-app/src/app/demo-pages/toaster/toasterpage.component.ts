@@ -38,14 +38,6 @@ export class ToasterPageComponent {
       );
   }
 
-  public showToastWithIconAndLink(severity: ToastSeverity ){
-    this.toaster.showToast(
-      severity,'Toast title',  
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
-      'fa fa-icons',
-      'http://www.infrabel.be' );
-  }
-
   public showToastWithAction( severity: ToastSeverity, icon?: string ) {
     this.toaster.showToast(
       severity,

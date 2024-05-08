@@ -47,6 +47,7 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
     new EventEmitter();
   @Output() onClear: EventEmitter<any> = new EventEmitter();
   unreadNumber = signal('0');
+  append = this;
   private _notifications: Notification[];
   private _showButtons = false;
 
@@ -83,7 +84,7 @@ export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent
     this.onClickNotification.emit(notification);
   }
 
-  clear(e: any) {
+  clear() {
     this.onClear.emit();
   }
 }

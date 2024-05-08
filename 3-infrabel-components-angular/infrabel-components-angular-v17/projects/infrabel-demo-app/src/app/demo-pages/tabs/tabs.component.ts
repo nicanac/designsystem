@@ -2,29 +2,32 @@ import { TabViewModule } from 'primeng/tabview';
 import { NgTemplateOutlet } from '@angular/common';
 import { BadgeModule } from 'primeng/badge';
 import { ChipModule } from 'primeng/chip';
-import {
-  Component,
-  ViewChildren,
-  TemplateRef,
-  QueryList
-} from '@angular/core';
+import { Component, ViewChildren, TemplateRef, QueryList } from '@angular/core';
 import {
   DynamicTabDirective,
   TabViewDirective,
   Tag,
-  TagSetEditComponent
+  TagSetEditComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-tabs',
   standalone: true,
-  imports: [TabViewModule, BadgeModule, TagSetEditComponent, NgTemplateOutlet, DynamicTabDirective, ChipModule, TabViewDirective],
+  imports: [
+    TabViewModule,
+    BadgeModule,
+    TagSetEditComponent,
+    NgTemplateOutlet,
+    DynamicTabDirective,
+    ChipModule,
+    TabViewDirective,
+  ],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',
 })
 export class TabsComponent {
   @ViewChildren(TemplateRef) templates: QueryList<TemplateRef<Object>>;
-  index: number = 0;
+  index = 0;
   singleDemo: Tag[] = [{ label: 'Technician', icon: null, disabled: false }];
   defaultTabs: any = [
     {
@@ -60,8 +63,8 @@ export class TabsComponent {
     this.tabs.push({
       header: 'Added Tab' + this.lastIndex++,
       content: 'Default content ' + this.lastIndex,
-      template: this.templates.toArray()[((Math.random() >= 0.5) ? 1 : 0)],
-    },);
+      template: this.templates.toArray()[Math.random() >= 0.5 ? 1 : 0],
+    });
     setTimeout(() => {
       this.index = this.tabs.length - 1;
     }, 0);
@@ -72,5 +75,4 @@ export class TabsComponent {
     this.index = this.tabs.length;
   }
 }
-
 

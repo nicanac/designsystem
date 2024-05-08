@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.11-alpha.1",
+  "version": "3.0.11-alpha.2",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -12,6 +12,8 @@
     "buildAlphaPackage": "npm version prerelease --preid=alpha && webpack build --config webpack.config.js --mode production",
     "publishPackage": "cd dist && npm publish",
     "publishAlphaPackage": "cd dist && npm publish --tag alpha",
+    "publishAlphaPackageAzure": "npm publish --tag alpha",
+
     "icons": "npx tsx icons.ts"
   },
   "author": "",

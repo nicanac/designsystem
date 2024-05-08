@@ -31,10 +31,6 @@ $theme-colors: map-extend(
       "light": var(--color-grey-500),
       "dark": #b4b3b3
     ),
-    "text-disabled": (
-      "light": var(--color-grey-300),
-      "dark": var(--color-grey-400)
-    ),
     "bg-page": (
       "light": var(--color-bluish-200),
       "dark": var(--color-grey-black)
@@ -50,6 +46,10 @@ $theme-colors: map-extend(
     "bg-page-lvl-80": (
       "light": var(--color-bluish-300),
       "dark": var(--color-grey-800)
+    ),
+    "bg-page-lvl-70": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
     ),
     "bg-page-lvl-60": (
       "light": var(--color-bluish-100),
@@ -79,6 +79,10 @@ $theme-colors: map-extend(
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-700)
     ),
+    "bg-items-hover-70": (
+      "light": var(--color-bluish-300),
+      "dark": var(--color-grey-700)
+    ),
     "bg-items-hover-100": (
       "light": var(--color-bluish-100),
       "dark": var(--color-grey-800)
@@ -100,12 +104,16 @@ $theme-colors: map-extend(
       "dark": var(--color-grey-100)
     ),
     "disabled-surface": (
-      "light": var(--color-grey-200),
-      "dark": var(--color-disabled)
+      "light": #EDEDED,
+      "dark": var(--color-grey-900)
     ),
     "disabled-text": (
-      "light": var(--color-disabled-light),
-      "dark": var(--color-disabled-light)
+      "light": #9A9898,
+      "dark": #8B8A8F
+    ),
+    "disabled-border": (
+      "light": var(--color-grey-200),
+      "dark": #484C51
     ),
     "functional-success": (
       "light": var(--color-green),
@@ -133,10 +141,10 @@ $theme-colors: map-extend(
     ),
     "binary-light": (
       "light": var(--color-white),
-      "dark": var(--color-black)
+      "dark": var(--color-grey-black)
     ),
     "binary-dark": (
-      "light": var(--color-black),
+      "light": var(--color-grey-black),
       "dark": var(--color-white)
     ),
     "transparent-hover": (

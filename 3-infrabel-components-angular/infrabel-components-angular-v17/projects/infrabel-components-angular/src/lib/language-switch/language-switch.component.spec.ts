@@ -11,8 +11,8 @@ import {
 } from '@ngx-translate/core';
 import { DropdownModule } from 'primeng/dropdown';
 import { StorageKey } from '../storage-key.enum';
-import { runOnPushChangeDetection } from '../theme-switch/theme-switch.component.spec';
 import { LanguageService } from './language.service';
+import { Language } from './language.enum';
 
 describe('LanguageSwitchComponent', () => {
   let component: LanguageSwitchComponent;
@@ -35,7 +35,7 @@ describe('LanguageSwitchComponent', () => {
       ],
       providers: [
         TranslateService,
-        { provide: LanguageService, use: languageService}
+        { provide: LanguageService, use: languageService },
       ],
     }).compileComponents();
 
@@ -43,29 +43,32 @@ describe('LanguageSwitchComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
+  afterEach(async () => {
+    window.localStorage.removeItem(StorageKey.LANG);
+  });
 
   it('should have English as default', () => {
-    expect(component.selectedLang).toEqual('en');
+    expect(component.selectedLang).toEqual(Language.EN);
   });
 
   it('should switch to French', async () => {
-    component.selectedLang = 'fr';
+    component.selectedLang = Language.FR;
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(component.selectedLang).toEqual('fr');
+    expect(component.selectedLang).toEqual(Language.FR);
     // @ts-ignore
-    expect(component.translate.currentLang).toEqual('fr');
+    expect(component.translate.currentLang).toEqual(Language.FR);
     // @ts-ignore
-    expect(component.document.querySelector('html').lang).toEqual('fr');
+    expect(component.document.querySelector('html').lang).toEqual(Language.FR);
   });
 
   it('should save the selected language in the localStorage', async () => {
     // LocalStorage should have default language saved
-    expect(window.localStorage.getItem(StorageKey.LANG)).toBe('en');
-    component.selectedLang = 'fr';
+    expect(window.localStorage.getItem(StorageKey.LANG)).toBe(Language.EN);
+    component.selectedLang = Language.FR;
     // @ts-ignore
-    expect(window.localStorage.getItem(StorageKey.LANG)).toBe('fr');
+    expect(window.localStorage.getItem(StorageKey.LANG)).toBe(Language.FR);
     // @ts-ignore
   });
 });

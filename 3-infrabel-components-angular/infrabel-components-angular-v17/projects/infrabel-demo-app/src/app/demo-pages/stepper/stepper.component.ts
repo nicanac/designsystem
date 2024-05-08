@@ -13,9 +13,10 @@ import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { InputTextModule } from 'primeng/inputtext';
 import { StepperModule } from 'primeng/stepper';
-import { CircleStepperComponent, InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
-
-// TODO: this component might be improved to simplify the end dev life
+import {
+  CircleStepperComponent,
+  InputWrapperComponent,
+} from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-stepper',
@@ -29,7 +30,7 @@ import { CircleStepperComponent, InputWrapperComponent } from '../../../../../in
     InputTextModule,
     NgClass,
     InputWrapperComponent,
-    CircleStepperComponent
+    CircleStepperComponent,
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
@@ -43,20 +44,19 @@ export class StepperComponent implements OnInit {
   activeCircleIndex: number | undefined = 0;
   horizontalStepValidations: boolean[] = [false, false, false];
   verticalStepValidations: boolean[] = [false, false, false];
-  circleStepperStepTitles: {title: string; subtitle?: string}[] = [
+  circleStepperStepTitles: { title: string; subtitle?: string }[] = [
     {
       title: 'Step 1 title',
-      subtitle: 'Next: Step 1 subtitle'
+      subtitle: 'Next: Step 1 subtitle',
     },
     {
-      title: 'Step 2 title'
+      title: 'Step 2 title',
     },
     {
       title: 'Step 3 title',
-      subtitle: 'Next: Step 3 subtitle'
-    }
+      subtitle: 'Next: Step 3 subtitle',
+    },
   ];
-
 
   constructor(private fb: FormBuilder) {}
 
@@ -115,7 +115,7 @@ export class StepperComponent implements OnInit {
   moveToNextVerticalStep(): void {
     if (this.isVerticalFormArrayValid()) {
       this.verticalStepValidations[this.activeVerticalIndex] = true;
-      this.activeVerticalIndex +=1;
+      this.activeVerticalIndex += 1;
     }
   }
 
@@ -169,3 +169,4 @@ export class StepperComponent implements OnInit {
     return formArray.touched && formArray.valid;
   }
 }
+

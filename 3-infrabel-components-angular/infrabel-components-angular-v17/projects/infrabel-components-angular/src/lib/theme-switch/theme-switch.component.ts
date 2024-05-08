@@ -14,6 +14,7 @@ import { InputSwitchModule } from 'primeng/inputswitch';
 import { fromEvent } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { StorageKey } from '../storage-key.enum';
+import { ThemeSwitchService } from './theme-switch.service';
 type Theme = 'dark' | 'light';
 
 @Component({
@@ -36,6 +37,7 @@ export class ThemeSwitchComponent implements OnInit {
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
+    private themeSwitchService: ThemeSwitchService,
   ) {
     this.window = document.defaultView;
   }
@@ -101,6 +103,7 @@ export class ThemeSwitchComponent implements OnInit {
     this.isLightTheme = theme === 'light';
     this.window.localStorage.setItem(StorageKey.THEME, theme);
     this.setStylesheet(theme);
+    this.themeSwitchService.themeChanged$.next(true);
   }
 
   private createStyleSheetHTMLTag() {

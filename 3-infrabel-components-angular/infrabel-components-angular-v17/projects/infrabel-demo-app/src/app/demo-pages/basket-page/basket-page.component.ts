@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {
+  CounterDirective,
   ShoppingBasketComponent,
   ShoppingBasketItem,
 } from '../../../../../infrabel-components-angular/src/public-api';
@@ -14,6 +15,7 @@ import { ButtonModule } from 'primeng/button';
   standalone: true,
   imports: [
     ButtonModule,
+    CounterDirective,
     ShoppingBasketComponent,
     FormsModule,
     InputNumberModule,
@@ -60,9 +62,8 @@ export class BasketPageComponent {
   hideBasket() {
     console.log('Hide Basket');
   }
-  changeSBItems(sbItems: ShoppingBasketItem[]) {
-    // console.log('Shopping basket items changed');
-    // console.table(sbItems);
+  changeSBItems() {
+    console.log('Shopping basket items changed');
   }
 
   addItemToBasket(e: any) {

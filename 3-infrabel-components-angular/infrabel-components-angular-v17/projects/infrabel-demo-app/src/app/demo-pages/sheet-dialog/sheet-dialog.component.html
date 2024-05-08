@@ -4,13 +4,11 @@
   <!-- Radio Button -->
   <div class="section-box --large">
     <p-sidebar
-      #sidebar
+      infSwipe
       [(visible)]="sidebarVisible"
-      position="right"
       infScrollDetect=".p-sidebar-content"
     >
       <ng-template pTemplate="header">
-        <inf-swipe [target]="sidebar"></inf-swipe>
         <span class="far fa-icons mr-s"></span>
         <h2>Filters</h2>
       </ng-template>
@@ -136,7 +134,7 @@
     </p-sidebar>
     <p-button
       type="button"
-      (click)="sidebarVisible = true"
+      (click)="toggleSheet()"
       icon="far fa-plus"
     ></p-button>
   </div>

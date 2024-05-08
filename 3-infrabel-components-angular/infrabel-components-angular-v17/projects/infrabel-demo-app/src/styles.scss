@@ -101,7 +101,7 @@ body:has(demo-menu.--is-hidden) {
   border-radius: var(--radius-l);
   background-color: var(--theme-bg-page-lvl-100);
   border: solid var(--theme-border-divider) 1px;
-  overflow: auto;
+  // overflow: auto;
 
   &.--transparent {
     background-color: transparent;
@@ -143,4 +143,3 @@ p-button.menu-trigger button.p-button {
 .using-mouse:focus {
   outline: none !important;
 }
-

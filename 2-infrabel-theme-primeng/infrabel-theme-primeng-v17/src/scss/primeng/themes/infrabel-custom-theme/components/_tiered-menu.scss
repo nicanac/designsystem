@@ -4,12 +4,16 @@
    padding-top: var(--spacing-s);
    padding-bottom: var(--spacing-s);
    padding-left: 1.35rem;
-   padding-right: 1.75rem;
+   padding-right: 1.35rem;
    border-radius: var(--radius-l);
    border: none;
    box-shadow: var(--shadow-l);
-
    @include text-small;
+
+   &--small {
+    min-width: 10rem;
+    width: auto;
+   }
 
    .p-menuitem {
     margin-bottom: var(--spacing-xs);
@@ -50,6 +54,9 @@
                 background-color: var(--color-cyan);
             }
         }
+        &:has(.p-submenu-list) > .p-menuitem-content .p-menuitem-link::before {
+                background-color: transparent;
+        }
     }
    }
 
@@ -58,7 +65,7 @@
         padding-top: var(--spacing-s);
         padding-bottom: var(--spacing-s);
         padding-left: var(--spacing-s);
-        padding-right: 0;
+        padding-right: var(--spacing-s);
         background-color: transparent;
         border-radius: var(--radius-s);
         color: var(--theme-text);
@@ -118,7 +125,7 @@
             display: inline-block;
             text-align: right;
             margin-left: auto;
-            color: var(--theme-text-disabled);
+            color: var(--theme-disabled-text);
         }
     }
 

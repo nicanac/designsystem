@@ -2,13 +2,13 @@
   --sidebar-padding: var(--spacing-l);
   width: 100%;
   background: var(--theme-bg-page-lvl-50);
-  outline: solid 150vw var(--theme-overlay-transparent);
+  // outline: solid 150vw var(--theme-overlay-transparent);
   transition: all 0.4s ease;
 
   @include media("max", "phone") {
     @include touch-device {
       margin-top: 3.4rem;
-      height: calc(100% - 3.4rem);
+      height: calc(100% - var(--header-height));
       border-radius: var(--radius-l) var(--radius-l) 0 0;
 
       &:has(.--scrolling) {
@@ -72,24 +72,26 @@
     display: none;
   }
 }
-inf-swipe {
-  display: none;
+[infSwipe] .p-sidebar-bottom .p-sidebar-header {
   @include media("max", "phone") {
     @include touch-device {
-      display: block;
-      height: 0.4rem;
-      width: 100%;
-      position: relative;
-      &:after {
+      margin-top: 0.4rem;
+      &:before {
         content: "";
         position: absolute;
         width: 4.4rem;
-        height: 100%;
+        height: 0.4rem;
         border-radius: 0.2rem;
         background-color: var(--theme-borders);
         left: 50%;
         transform: translateX(-50%);
+        top: var(--spacing-xxl);
       }
     }
   }
+}
+.mobile-navigation {
+  max-width: 100%;
+  margin-top: var(--header-height);
+  outline: none;
 }

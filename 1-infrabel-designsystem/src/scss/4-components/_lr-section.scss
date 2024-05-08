@@ -3,6 +3,7 @@
     grid-template-columns: 1fr;
     align-items: center;
     gap: var(--main-grid-gap) var(--spacing-xxl);
+    max-width: var(--main-grid-maxwidth);
     margin-bottom: var(--spacing-section-m);
 
     @include media('min', 'tablet') {

@@ -1,0 +1,113 @@
+p-skeleton {
+    --skeleton-height: 2rem;
+    display: block;
+
+    .p-skeleton-group & + & {
+        margin-top: var(--spacing-m);
+    }
+}
+
+.p-skeleton {
+    background-color:var(--theme-bg-page-lvl-90);
+
+    &:not(.p-skeleton.p-skeleton-circle) {
+        border-radius: var(--radius-s);
+    }
+
+    &:after {
+        width: 200%;
+        right: auto;
+        background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
+        animation-duration: 2s;
+        animation: skeleton-animation 1.5s infinite;
+    }
+}
+
+@keyframes skeleton-animation {
+    0% {
+        transform: translate(-100%);
+    }
+
+    100% {
+        transform: translate(50%);
+    }
+}
+
+
+p-skeleton:not([height]) {
+    .p-skeleton {
+        height: var(--skeleton-height) !important;
+    }
+
+    &.p-skeleton {
+        &--small {
+            --skeleton-height: 1.4rem;
+        }
+      
+        &--h1 {
+            --skeleton-height: 4rem;
+        }
+      
+        &--h2 {
+            --skeleton-height: 3.2rem;
+        }
+      
+        &--h3 {
+            --skeleton-height: 2.8rem;
+        }
+      
+        &--h4 {
+            --skeleton-height: 2.4rem;
+        }
+      
+        &--h5 {
+            --skeleton-height: 2.2rem;
+        }
+      
+        &--h6 {
+            --skeleton-height: 2rem;
+        }
+
+        &--avatar {
+            --skeleton-height: 3.6rem;
+        }
+
+        &--avatar-small {
+            --skeleton-height: 3.2rem;
+        }
+
+        &--avatar-large {
+            --skeleton-height: 4.8rem;
+        }
+
+        &--card {
+            .p-skeleton {
+                width: 100% !important;
+                aspect-ratio: 4/5;
+                height: auto !important;
+                border-radius: var(--radius-l);
+            }
+        }
+
+        &--image {
+            --skeleton-height: 20rem;
+        }
+    }
+
+    &.p-skeleton--avatar,
+    &.p-skeleton--avatar-small,
+    &.p-skeleton--avatar-large {
+        .p-skeleton {
+            width: var(--skeleton-height) !important;
+            border-radius: 50%;
+        }
+    }
+
+}
+
+p-skeleton.p-skeleton--image {
+    .p-skeleton {
+        width: auto !important;
+        aspect-ratio: 16/9;
+    }
+}

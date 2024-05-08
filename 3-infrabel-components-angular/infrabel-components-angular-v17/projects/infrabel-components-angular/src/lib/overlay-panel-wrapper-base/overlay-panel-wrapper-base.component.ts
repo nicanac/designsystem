@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ContentChild,
@@ -10,6 +11,7 @@ import {
 } from '@angular/core';
 import { Button } from 'primeng/button';
 import { OverlayPanel } from 'primeng/overlaypanel';
+import { InfUtils } from '../inf-utils';
 
 @Component({
   selector: 'inf-overlay-panel-wrapper-base',
@@ -19,7 +21,10 @@ import { OverlayPanel } from 'primeng/overlaypanel';
   styles: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
+export class OverlayPanelWrapperBaseComponent
+  extends OverlayPanel
+  implements AfterViewInit
+{
   @Input() url: string;
   @Input() icon: string;
 
@@ -29,6 +34,17 @@ export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
 
   @ViewChild('overlay') overlay: OverlayPanel;
   @ViewChild('btn') btn: Button;
+  private destroy$ = InfUtils.destroy();
+
+  ngAfterViewInit(): void {
+    this.overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
+      (
+        this.overlay.container.querySelector(
+          'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
+        ) as any
+      )?.focus();
+    });
+  }
   override show(event: any, target?: any) {
     this.target = target || event.currentTarget || event.target;
     this.overlay?.show(event, target);
@@ -42,8 +58,8 @@ export class OverlayPanelWrapperBaseComponent extends OverlayPanel {
   override toggle(e: any, target?: any) {
     this.target = target || e.currentTarget || e.target;
     this.onClickToggleBtn.emit(e);
-    this.overlay.toggle(e);
-    if (this.overlay.overlayVisible) this.onShow.emit();
+    this.overlay?.toggle(e);
+    if (this.overlay?.overlayVisible) this.onShow.emit();
     else this.onHide.emit();
   }
 }

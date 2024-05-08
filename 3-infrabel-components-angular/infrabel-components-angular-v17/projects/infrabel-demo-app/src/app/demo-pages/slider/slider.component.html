@@ -1,0 +1,153 @@
+<section class="section">
+  <h2 class="section-title">Form Elements</h2>
+  <demo-page-title subtitle></demo-page-title>
+  
+  <p style="color: var(--theme-functional-error); grid-column: 1 / -1">
+    Note: If you type a value in the input of Sliders with snapping steps, the
+    value might be updated on blur to correspond to the step: ex: if the value
+    is 151 and steps are 100, value will be adapted to 200. if the value is 249,
+    value will be rounded to 200.
+  </p>
+  <!-- Sliders -->
+  <div class="section-box">
+    <h6>Slider with single value</h6> <br>
+    <p-slider
+      [(ngModel)]="value1"
+      [infSlider]="value1"
+      label="Price"
+      inputId="id1"
+      [unit]="unit"
+      [min]="-10"
+      [max]="max"
+    />
+  </div>
+  <div class="section-box">
+    <h6>Slider with single value, min and max displayed (no steps)</h6> <br>
+    <p-slider
+      [(ngModel)]="value2"
+      [infSlider]="value2"
+      label="Price"
+      inputId="id2"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [displaySteps]="true"
+    />
+  </div>
+  <div class="section-box">
+    <h6>Slider with single value and snapped steps (not displayed)</h6> <br>
+    <p-slider
+      [(ngModel)]="value3"
+      [infSlider]="value3"
+      label="Price"
+      inputId="id3"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [step]="100"
+    />
+  </div>
+  <div class="section-box">
+    <h6>Slider with single value and a determined number of steps, no snap</h6> <br>
+    <p-slider
+      [(ngModel)]="value4"
+      [infSlider]="value4"
+      label="Price"
+      inputId="id4"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [displaySteps]="6"
+    />
+  </div>
+
+  <div class="section-box">
+    <h6>Slider with single value and displayed snapped steps</h6> <br>
+    <p-slider
+      [(ngModel)]="value5"
+      [infSlider]="value5"
+      label="Price"
+      inputId="id5"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [step]="100"
+      [displaySteps]="true"
+    />
+  </div>
+
+  <div class="section-box">
+    <h6>Range slider, min and max displayed (no steps)</h6> <br>
+    <p-slider
+      label="Price"
+      [(ngModel)]="rangeValues1"
+      [infSlider]="rangeValues1"
+      inputId="id6"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+      [range]="true"
+      [displaySteps]="true"
+    />
+  </div>
+
+  <div class="section-box">
+    <h6>Range slider, snapped steps (not displayed)</h6> <br>
+    <p-slider
+      label="Price"
+      [(ngModel)]="rangeValues2"
+      [infSlider]="rangeValues2"
+      inputId="id7"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+      [range]="true"
+      [step]="100"
+    />
+  </div>
+
+  <div class="section-box">
+    <h6>Range slider with a determined number of steps, no snap</h6> <br>
+    <p-slider
+      label="Price"
+      [(ngModel)]="rangeValues3"
+      [infSlider]="rangeValues3"
+      inputId="id8"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [range]="true"
+      [displaySteps]="6"
+    />
+  </div>
+  
+  <div class="section-box">
+    <h6>Range slider with displayed snapped steps</h6> <br>
+    <p-slider
+      [(ngModel)]="rangeValues4"
+      [infSlider]="rangeValues4"
+      label="Price"
+      inputId="id9"
+      [unit]="unit"
+      [min]="0"
+      [max]="max"
+      [step]="100"
+      [range]="true"
+      [displaySteps]="true"
+    />
+  </div>
+  <div class="section-box">
+    <h6>Disabled slider</h6>
+    <p-slider
+      label="Price"
+      [(ngModel)]="rangeValues6"
+      [infSlider]="rangeValues6"
+      inputId="id9"
+      [disabled]="true"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+    />
+  </div>
+</section>
+

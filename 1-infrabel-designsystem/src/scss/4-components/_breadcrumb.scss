@@ -63,9 +63,15 @@
 .breadcrumb-dropdown {
     &,
     &:is(button).p-button {
-        height: 1.6rem;
-        padding-left: var(--spacing-s);
-        padding-right: var(--spacing-s);
+        height: 1.8rem;
+        width: 2.6rem;
         border-radius: var(--radius-s);
+        border-color: var(--theme-disabled-border);
+        padding: var(--spacing-s) var(--spacing-xs);
+        font-size: var(--fz-text-xs);
+
+        .--extended & {
+            border-color: currentColor;
+        }
     }
 }

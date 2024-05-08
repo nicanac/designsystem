@@ -10,25 +10,26 @@
       (touchstart)="touchstart($event, message)"
     >
       <div>
-        <div
-        >
+        <div>
           <div class="p-toastmessage-header">
-            @if(message.icon) {
-            <span class="{{ message.icon }}"></span>
+            @if (message.icon) {
+              <span class="{{ message.icon }}"></span>
             }
             <span>{{ message.summary }}</span>
           </div>
 
           <div class="p-toastmessage-close">
             <svg
-            class="progress-ring"
-            width="34"
-            height="34"
-            [style.--circumference]="progressCircleCircumference"
-            [style.--percentage]="
-              (progressCircleCircumference *
-                elapsedTimesByMessage().get(message.id)) /
-              messageLife">
+              class="progress-ring"
+              width="34"
+              height="34"
+              [style.--circumference]="progressCircleCircumference"
+              [style.--percentage]="
+                (progressCircleCircumference *
+                  elapsedTimesByMessage().get(message.id)) /
+                messageLife
+              "
+            >
               <circle
                 class="circle-bkg"
                 stroke-width="2"
@@ -50,19 +51,25 @@
               [text]="true"
             ></p-button>
           </div>
-
         </div>
       </div>
       <div>
         <div>
           <p>{{ message.detail }}</p>
-          @if ( message.data.link && !message.data.action) {
-          <inf-link [url]="message.data.link" [linkLabel]="message.data.link" styleClass="p-button-link" />
-          }
-          @else if ( message.data.action !== undefined && message.data.action !== null ) {
-          <p-button  (click)="message.data.action()"
-            [link]="true"
-            [label]="message.data.link"
+          @if (message.data.link && !message.data.action) {
+            <inf-link
+              [url]="message.data.link"
+              [linkLabel]="message.data.link"
+              styleClass="p-button-link"
+              displayAsButton
+            />
+          } @else if (
+            message.data.action !== undefined && message.data.action !== null
+          ) {
+            <p-button
+              (click)="message.data.action()"
+              [link]="true"
+              [label]="message.data.link"
             ></p-button>
           }
         </div>

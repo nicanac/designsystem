@@ -62,8 +62,10 @@ export class LanguageSwitchComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (!this.selectedLang) this.selectedLang = this.languageService.getLanguage();
-    if (!this.langs) this.langs = this.languageService.getDefaultConfig().languages;
+    if (!this.selectedLang)
+      this.selectedLang = this.languageService.getLanguage();
+    if (!this.langs)
+      this.langs = this.languageService.getDefaultConfig().languages;
 
     this.initTranslateService();
     this.changeLang();

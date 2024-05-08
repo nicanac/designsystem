@@ -8,9 +8,13 @@
             @include color-btn-transparent('hover');
             border: solid 1px;
             border-color: transparent;
-    
+            font-size: var(--fz-text-m);
+
             &:hover {
-                border-color: currentColor;   
+                &:is(button),
+                &:is(a) {
+                    border-color: currentColor;   
+                }
             }
 
             &:active {
@@ -22,7 +26,7 @@
             }
         }
 
-        &.p-button {
+        &.p-button.p-button-icon-only {
             overflow: visible;
             width: 4rem;
             height: 4rem;
@@ -31,5 +35,12 @@
                 width: 5.6rem;
                 height: 5.6rem;
             }
+        }
+
+        // Extended buttons (modal opened)
+        .--extended &,
+        &.--extended {
+            @include color-btn-transparent('active'); 
+            border-color: currentColor;   
         }
     }
