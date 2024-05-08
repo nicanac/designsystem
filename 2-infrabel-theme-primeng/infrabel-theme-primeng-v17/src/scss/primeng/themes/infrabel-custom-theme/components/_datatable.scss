@@ -13,6 +13,10 @@
     tr {
         margin-bottom: 2rem;
         padding-bottom: 2rem;
+
+        &[draggable="true"] {
+            opacity: .32 !important;        
+        }
     }
 
     th {

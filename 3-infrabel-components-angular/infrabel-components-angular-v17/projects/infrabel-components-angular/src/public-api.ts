@@ -36,6 +36,7 @@ export * from './lib/pipes/highlight-ac.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position/position.directive';
 export * from './lib/push-notifications/push-notifications.component';
+export * from './lib/reorderable-row/reorderable-row.directive';
 export * from './lib/range-calendar/range-calendar.component';
 export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/search-bar/search-bar.component';

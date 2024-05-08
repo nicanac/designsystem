@@ -1,14 +1,13 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MessageService } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
-import { DropdownModule } from 'primeng/dropdown';
-import { MultiSelectModule } from 'primeng/multiselect';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
+import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
+import { ReorderableRowDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -38,19 +37,16 @@ enum Severity {
     FormsModule,
     ButtonModule,
     TagModule,
-    MultiSelectModule,
-    DropdownModule,
     AvatarModule,
+    ReorderableRowDirective,
     ChipModule,
+    CommonModule,
     TooltipModule,
   ],
-  providers: [MessageService],
   templateUrl: './table-drag.component.html',
   styleUrl: './table-drag.component.scss',
 })
 export class TableDragComponent {
-  loading: boolean;
-
   users = [
     {
       prod: 'Brussels',
@@ -116,18 +112,10 @@ export class TableDragComponent {
     { field: 'loc', header: 'Location' },
     { field: 'time', header: 'Time' },
     { field: 'user', header: 'Participants' },
-    { field: 'stat2', header: 'Status' },
-    { field: 'loc2', header: 'Location' },
-    { field: 'time2', header: 'Time' },
-    { field: 'user2', header: 'Participants' },
     { field: 'act', header: 'Action' },
   ];
 
   selectedUser!: User;
-
-  constructor(private messageService: MessageService) {
-    this.loading = false;
-  }
 
   getSeverity(status: string): string {
     const classMap: { [key: string]: Severity } = {
@@ -139,20 +127,8 @@ export class TableDragComponent {
     return classMap[status] || Severity.Info;
   }
 
-  onRowSelect(event: any) {
-    this.messageService.add({
-      severity: 'info',
-      summary: 'User Selected',
-      detail: event.data.name,
-    });
-  }
-
-  onRowUnselect(event: any) {
-    this.messageService.add({
-      severity: 'info',
-      summary: 'User Unselected',
-      detail: event.data.name,
-    });
+  onMouseUp(event: MouseEvent) {
+    (<HTMLElement>event.currentTarget).draggable = false;
   }
 }
 
