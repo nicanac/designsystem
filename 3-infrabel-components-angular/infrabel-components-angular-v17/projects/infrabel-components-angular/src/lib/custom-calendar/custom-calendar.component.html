@@ -6,20 +6,21 @@
     class="fa fa-calendar"
     (click)="showPanel($event)"
   ></i>
-  <input
+
+  <p-inputMask
     type="text"
-    pInputText
     #refinputfield
+    [mask]='mask'
+    [ngModel]="selectedInputValue"
+    (ngModelChange)="onInputValueChange($event)"
     [ngClass]="{ 'error': valid === false }"
     [disabled]="disabled"
-    [value]="transform(selectedValue)"
     [placeholder]="placeholder || ''"
-    (focus)="onInputFocus($event)"
-    (keydown)="onInputKeydown($event)"
     (click)="showPanel($event)"
-    (blur)="onInputBlur($event)"
-    (input)="onInputField($event)"
-  />
+    (onFocus)="onInputFocus($event)"
+    (onKeydown)="onInputKeydown($event)"
+    (onComplete)="onInputComplete($event)"
+    (onBlur)="onInputBlur($event)"/>
 </span>
 <p-overlayPanel
   #refoverlaypanel

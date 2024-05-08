@@ -14,6 +14,7 @@ import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
+import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
@@ -31,6 +32,7 @@ import { PositionDirective } from '../position/position.directive';
     FormsModule,
     ReactiveFormsModule,
     InputTextModule,
+    InputMaskModule,
     TranslateModule,
     CalendarDirective,
     PositionDirective,
@@ -49,11 +51,10 @@ import { PositionDirective } from '../position/position.directive';
 })
 export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
-  @ViewChild('refinputfield') inputfield!: ElementRef;
+  @ViewChild('refinputfield') inputMaskField!: InputMask;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
 
   @Input() name: string | undefined;
-  @Input() selectionMode: 'single' | 'range' | undefined = 'single';
   @Input() placeholder: string | undefined;
   @Input() minDate: Date;
   @Input() maxDate: Date;
@@ -67,24 +68,33 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() model: NgModel | undefined;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
-  @Output() onInput: EventEmitter<any> = new EventEmitter<any>();
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
+  @Output() onComplete: EventEmitter<any> = new EventEmitter<any>();
 
   focus: boolean | null;
 
-  isKeydown: boolean | null;
-
   selectedValue: Date | Date[] | undefined;
 
-  rangeSeparator = ' - ';
+  selectedInputValue: string | undefined;
 
+  private _rangeSeparator = ' - ';
+  private _mask = '99/99/9999';
   private _dateFormat = 'dd/MM/yyyy';
+  private _selectionMode: 'single' | 'range' = 'single';
   private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
 
   constructor(private datePipe: DatePipe) {}
 
   get dateFormat(): string {
     return this._dateFormat;
+  }
+
+  get selectionMode(): 'single' | 'range' {
+    return this._selectionMode;
+  }
+
+  get mask(): string {
+    return this._mask;
   }
 
   get valid(): boolean {
@@ -97,12 +107,13 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return true;
   }
 
-  @Input() set dateSeparator(value: string | undefined) {
+  @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
-      this._dateFormat = `dd${value}MM${value}yyyy`;
-      this._pattern = `^(\\d{2})\\${value}(\\d{2})\\${value}(\\d{4})$`;
+      this._selectionMode = value;
+      this._mask = this.isRangeSelection() ?
+        `99/99/9999${this._rangeSeparator}99/99/9999` : '99/99/9999';
     }
-  };
+  }
 
   onChange: (dates: Date | Date[] | undefined) => void = () => {};
   onTouched: (dates: Date | Date[] | undefined) => void = () => {};
@@ -110,6 +121,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   writeValue(value: Date | Date[] | undefined): void {
     if (!!value) {
       this.selectedValue = value;
+      this.selectedInputValue = this.transform(value);
     }
   }
 
@@ -127,16 +139,25 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   onValueChange(value: Date | Date[] | undefined) {
     this.selectedValue = value;
+    this.selectedInputValue = this.transform(value);
+  }
+
+  onInputValueChange(value: string | undefined) {
+    this.selectedInputValue = value;
+    this.selectedValue = this.parseFromInputField(value);
   }
 
   onHide(event: Event) {
     this.onClose.emit(event);
   }
 
+  onInputComplete(event: any) {
+    this.selectedValue = this.parseFromInputField(this.selectedInputValue);
+    this.selectedInputValue = this.transform(this.selectedValue);
+    this.onComplete.emit(event);
+  }
+
   onInputBlur(event: Event) {
-    if (!this.selectedValue) {
-      this.clearInput();
-    }
     this.focus = false;
     this.onBlur.emit(event);
     this.onChange(this.selectedValue);
@@ -149,11 +170,10 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   onInputKeydown(event: any) {
-    this.isKeydown = true;
     if (this.overlayPanel.overlayVisible) {
       if (event.keyCode === 27) {
         // ESC
-        this.inputfield.nativeElement.focus();
+        this.inputMaskField.focus();
         this.overlayPanel.overlayVisible = false;
         event.preventDefault();
         return;
@@ -172,17 +192,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
-  onInputField(event: KeyboardEvent | any) {
-    if (!this.isKeydown) {
-        return;
-    }
-    this.isKeydown = false;
-    const text = (<HTMLInputElement>event.target).value;
-    const value = this.parseFromInputField(text);
-    this.onValueChange(value);
-    this.onInput.emit(event);
-  }
-
   ngOnInit() {
     if (!!this.formControl) {
       this.selectedValue = this.formControl.value;
@@ -190,7 +199,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   cancel() {
-    this.selectedValue = undefined;
+    this.onValueChange(undefined);
     if (!!this.formControl) {
       this.formControl.setValue(this.selectedValue);
     }
@@ -200,6 +209,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   done() {
+    this.selectedInputValue = this.transform(this.selectedValue);
     if (!!this.formControl) {
       this.formControl.setValue(this.selectedValue);
     }
@@ -208,17 +218,13 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.overlayPanel.hide();
   }
 
-  clearInput() {
-    this.inputfield.nativeElement.value = '';
-  }
-
   showPanel(event: Event) {
     if (!this.disabled) {
       this.overlayPanel.show(event);
     }
   }
 
-  isSingleSelection(): boolean {
+   isSingleSelection(): boolean {
     return this.selectionMode === 'single';
   }
 
@@ -226,7 +232,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return this.selectionMode === 'range';
   }
 
-  transform(value: Date | Date[] | undefined): string {
+  transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
       return !!date ? this.datePipe.transform(date, this.dateFormat) : '';
@@ -234,13 +240,13 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     if (this.isRangeSelection()) {
       const datesRange = value as Date[];
       if (!datesRange?.[0] || !datesRange?.[1]) {
-        return '';
+        return undefined;
       }
       const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);
       const endDate = this.datePipe.transform(datesRange[1], this.dateFormat);
       return `${startDate} - ${endDate}`;
     }
-    return '';
+    return undefined;
   }
 
   private parseFromInputField(text: string): Date | Date[] | null {
@@ -251,17 +257,19 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
       return this.parseDate(text);
     }
     if (this.isRangeSelection) {
-      const tokens = text.split(this.rangeSeparator);
+      const tokens = text.split(this._rangeSeparator);
       if (tokens?.length !== 2) {
         return undefined;
       }
       if (!tokens[0] || !tokens[1]) {
         return undefined;
       }
-      return [
-        this.parseDate(tokens[0].trim()),
-        this.parseDate(tokens[1].trim())
-      ];
+      const date1 = this.parseDate(tokens[0].trim());
+      const date2 = this.parseDate(tokens[1].trim());
+      if (!date1 || !date2) {
+        return undefined;
+      }
+      return [ date1, date2 ];
     }
     return undefined;
   }
