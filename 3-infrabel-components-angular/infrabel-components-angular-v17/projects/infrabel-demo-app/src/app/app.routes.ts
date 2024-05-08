@@ -60,6 +60,7 @@ import {
   ContentLayoutComponent,
   SkeletonPageComponent
 } from './demo-pages';
+import { FallbackImageComponent } from './demo-pages/fallback-image/fallback-image.component';
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -463,6 +464,15 @@ export const indicatorsRoutes: Routes = [
   },
 ];
 
+export const directivesRoutes: Routes = [
+  {
+    path: 'fallback-image',
+    component: FallbackImageComponent,
+    title: 'Fallback image directive',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
+
 export const routes: Routes = [
   ...navigationRoutes,
   ...visualsMediaRoutes,
@@ -473,6 +483,7 @@ export const routes: Routes = [
   ...contentBlocksRoutes,
   ...overlaysRoutes,
   ...indicatorsRoutes,
+  ...directivesRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
