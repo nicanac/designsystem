@@ -36,3 +36,8 @@ $utils-colors: (
         color: $value !important ;
     }
 } 
+@each $class, $value in $utils-colors {
+    .border-#{$class} {
+        border-color: $value !important ;
+    }
+} 

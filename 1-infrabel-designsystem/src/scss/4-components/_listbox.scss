@@ -25,8 +25,7 @@
         padding-bottom: calc(#{var(--spacing-m)} - .1rem);
     }
 
-    &:has(.listbox-item-remove),
-    &:has(.listbox-item-meta) {
+    &:has(.listbox-item-remove) {
         padding-right: calc(#{var(--spacing-xxl)} + 4rem);
     }
 
@@ -139,10 +138,7 @@
 }
 
 .listbox-item-meta {
-    position: absolute;
-    top: 50%;
-    right: var(--spacing-xxl);
-    transform: translateY(-50%);
+    margin-left: auto;
 
     .fa, .far {
         font-size: 2rem;

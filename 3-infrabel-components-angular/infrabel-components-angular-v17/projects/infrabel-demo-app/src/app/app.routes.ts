@@ -219,18 +219,6 @@ export const formRoutes: Routes = [
     title: 'Slider',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
-  // {
-  //  path: 'input-files',
-  //  component: EmptyPageComponent,
-  //  title: 'Upload',
-  //  data: { statusClass: StatusClass.TO_DEVELOP },
-  // },
-  // {
-  //   path: 'list-select',
-  //   component: ListboxComponent,
-  //   title: 'List select',
-  //   data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  // },
   {
     path: 'upload',
     component: FileUploadComponent,

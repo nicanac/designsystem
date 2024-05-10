@@ -38,8 +38,8 @@
     <ng-template pTemplate="content">
       <div class="default-container">
         <i class="fa-regular fa-cloud-arrow-up"></i>
-        <p>{{ 'infrabel.upload.defaultLabel' | translate }}</p>
         <p>
+          {{ 'infrabel.upload.defaultLabel' | translate }} <br>
           {{ 'infrabel.upload.or' | translate }}
           <p-button
             [disabled]="disabled"
@@ -53,10 +53,10 @@
             {{ 'infrabel.upload.browse' | translate }}
           </p-button>
         </p>
-        <p>
+        <small class="color-text-light">
           {{ 'infrabel.upload.supportedFiles' | translate
           }}{{ filesSupportedText }}
-        </p>
+        </small>
       </div>
       <div class="dragged-container nodisplay">
         <p>{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
@@ -65,6 +65,7 @@
     </ng-template>
   </p-fileUpload>
 </div>
+<br><br>
 <form [formGroup]="uploadForm">
   <div
     class="upload-file-url-document"
@@ -78,9 +79,12 @@
         [formControl]="urlDocumentFormControl"
       />
       @if (hasUrlDocumentInError) {
-        <span class="url-document-error-message">{{
-          'infrabel.upload.invalidUrlDocumentPattern' | translate
-        }}</span>
+        <div class="input-helper">
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{
+            'infrabel.upload.invalidUrlDocumentPattern' | translate
+          }}</p>
+        </div>
       }
     </span>
     <p-button
@@ -92,15 +96,15 @@
       {{ 'infrabel.upload.addNewUrlDocument' | translate }}
     </p-button>
   </div>
-  <div class="upload-files-summary">
+  <div class="file-upload-summary">
     @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {
-      <h3 class="section-title">
+      <h3 class="file-upload-list-title">
         {{ 'infrabel.upload.uploading' | translate }} -
         {{ uploadedFiles.length }}/{{ total }}
         {{ 'infrabel.upload.files' | translate }}
       </h3>
       @if (inProgressFiles?.length > 0) {
-        <ul class="inprogress-files listbox">
+        <ul class="file-upload-list inprogress-files listbox">
           @for (file of inProgressFiles; track file; let i1 = $index) {
             <li class="inprogress-row listbox-item">
               <span class="listbox-item-content">
@@ -143,9 +147,9 @@
       }
     }
     @if (fileUpload?.msgs?.length > 0) {
-      <ul class="uploaded-failed-files listbox">
+      <ul class="file-upload-list uploaded-failed-files listbox">
         @for (message of messages; track message; let i2 = $index) {
-          <li class="uploaded-failed-row listbox-item">
+          <li class="listbox-item border-error">
             <span class="listbox-item-content">
               {{ getFailedFileName(i2) }}
               <small class="listbox-item-description">{{
@@ -161,28 +165,26 @@
             >
             </p-button>
           </li>
-          <span class="upload-error-message">{{
-            getErrorMessage(i2) | translate
-          }}</span>
+          <div class="input-helper">
+            <i class="fa-regular fa-exclamation --error"></i>
+            <p>{{
+              getErrorMessage(i2) | translate
+            }}</p>
+          </div> 
         }
       </ul>
     }
     @if (uploadedFiles.length > 0) {
-      <h3 class="section-title">
+      <h3 class="file-upload-list-title">
         {{ 'infrabel.upload.uploaded' | translate }}
       </h3>
-      <ul class="uploaded-success-files listbox">
-        <div formArrayName="namesArray">
+      <ul class="file-upload-list uploaded-success-files listbox">
           @for (file of uploadedFiles; track file; let i3 = $index) {
             <li
-              class="uploaded-success-row listbox-item"
+              class="uploaded-success-row listbox-item border-success"
               [ngClass]="{ 'ng-invalid': hasNameInErrors(i3) }"
-            >
-              <p-avatar
-                icon="fa fa-check"
-                size="xlarge"
-                shape="circle"
-              ></p-avatar>
+            > 
+              <i class="fas fa-circle-check color-success"></i>
               <span class="listbox-item-content">
                 <input
                   pInputText
@@ -195,43 +197,40 @@
                   {{ formatSize(file.fileUploaded.size) }}
                 </small>
               </span>
-              <span class="p-buttonset listbox-item-remove">
+              <div class="listbox-item-meta">
                 <p-button
-                  pRipple
                   icon="far fa-pen"
                   [text]="true"
-                  [ngClass]="{ 'nodisplay': file.inputReadonly === false }"
+                  [ngClass]="{ 'hidden': file.inputReadonly === false }"
                   (click)="editUploadedFile(i3)"
-                  class="p-button-icon-only"
                 >
                 </p-button>
                 <p-button
-                  pRipple
                   icon="fa fa-trash"
                   [text]="true"
-                  [ngClass]="{ 'nodisplay': file.inputReadonly === false }"
+                  [ngClass]="{ 'hidden': file.inputReadonly === false }"
                   (click)="deleteUploadedFile($event, i3)"
-                  class="p-button-icon-only"
                 >
                 </p-button>
                 <p-button
-                  pRipple
                   icon="fa fa-check"
                   [text]="true"
-                  [ngClass]="{ 'nodisplay': file.inputReadonly === true }"
+                  [ngClass]="{ 'hidden': file.inputReadonly === true }"
                   (click)="checkUploadedFile($event, i3)"
-                  class="p-button-icon-only"
                 >
                 </p-button>
-              </span>
+              </div>
+        
             </li>
             @if (hasNameInErrors(i3)) {
-              <span class="rename-file-error-message">{{
-                getNameError(i3) | translate
-              }}</span>
+              <div class="input-helper">
+                <i class="fa-regular fa-exclamation --error"></i>
+                <p>{{
+                  getErrorMessage(i3) | translate
+                }}</p>
+              </div>
             }
           }
-        </div>
       </ul>
     }
   </div>
