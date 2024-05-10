@@ -55,6 +55,9 @@ export interface InfMegaMenuItem {
   ],
   templateUrl: './mega-menu.component.html',
   styleUrl: './mega-menu.component.scss',
+  host: {
+    'class': 'header-menu'
+  }
 })
 export class MegaMenuComponent implements OnDestroy {
   private _model: InfMegaMenuItem[];

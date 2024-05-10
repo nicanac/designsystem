@@ -8,6 +8,10 @@
     width: 4rem;
     height: 4rem;
     border-radius: 100rem;
+
+    @include media ('min', 'tablet') {
+        display: none;
+    }
 }
 
 .header-burger-line {

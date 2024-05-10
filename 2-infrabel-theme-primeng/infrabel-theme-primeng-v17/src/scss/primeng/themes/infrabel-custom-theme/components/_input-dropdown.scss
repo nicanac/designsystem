@@ -183,6 +183,7 @@ p-dropdown.--input-small .p-dropdown .p-inputtext {
 p-dropdown.--dropdown-language-header .p-dropdown {
     .p-inputtext {
         @include color-btn-transparent;
+        @include text-small;
         border-color: transparent;
         font-weight: 600;
         text-transform: uppercase;

@@ -244,7 +244,7 @@ export const navigationRoutes: Routes = [
     path: 'breadcrumb',
     component: BreadcrumbPageComponent,
     title: 'Breadcrumb',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'language-switch',
@@ -268,13 +268,13 @@ export const navigationRoutes: Routes = [
     path: 'header-navigation',
     component: HeaderNavigationComponent,
     title: 'Header navigation',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'sub-navigation',
     component: SubNavigationComponent,
     title: 'Sub navigation',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'footer-navigation',

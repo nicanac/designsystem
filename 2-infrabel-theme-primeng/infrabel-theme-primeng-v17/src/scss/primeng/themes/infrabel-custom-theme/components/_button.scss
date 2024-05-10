@@ -123,8 +123,8 @@ p-button {
 
 
 // Extended buttons (modal opened)
-.--extended .p-button,
-.p-button.--extended {
+.--expanded .p-button,
+.p-button.--expanded {
     .fa-caret-down {
         transform: scaleY(-1);
     }
