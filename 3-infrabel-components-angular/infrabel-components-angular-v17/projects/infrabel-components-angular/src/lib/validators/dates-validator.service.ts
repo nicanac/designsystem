@@ -1,15 +1,13 @@
+import { Injectable } from '@angular/core';
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 
-export class DatesValidators {
+@Injectable({
+  providedIn: 'root'
+})
 
-  static isArrayofDates(value: any): boolean {
-    if (Array.isArray(value)) {
-      return value.every(item => item instanceof Date);
-    }
-    return false;
-  }
+export class DatesValidatorService {
 
-  static between(min: Date, max: Date): ValidatorFn {
+  between(min: Date, max: Date): ValidatorFn {
     return (c: AbstractControl): { [key: string]: any } | null => {
       if (c.value instanceof Date) {
         if (c.value && (c.value < min || c.value > max)) {
@@ -30,7 +28,7 @@ export class DatesValidators {
     };
   }
 
-  static range(): ValidatorFn {
+  range(): ValidatorFn {
     return (c: AbstractControl): { [key: string]: boolean } | null => {
       if (this.isArrayofDates(c.value)) {
         const dates = c.value as Date[];
@@ -45,5 +43,12 @@ export class DatesValidators {
       }
       return null;
     };
+  }
+
+  private isArrayofDates(value: any): boolean {
+    if (Array.isArray(value)) {
+      return value.every(item => item instanceof Date);
+    }
+    return false;
   }
 }

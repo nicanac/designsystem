@@ -1,7 +1,7 @@
 /* eslint-disable no-use-before-define */
 import { Directive, Input } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, Validator } from '@angular/forms';
-import { DatesValidators } from './../validators/dates.validator';
+import { DatesValidatorService } from '../validators/dates-validator.service';
 
 @Directive({
   selector: '[infDatesBetween]',
@@ -17,7 +17,9 @@ import { DatesValidators } from './../validators/dates.validator';
 export class DatesBetweenDirective implements Validator {
   @Input('infDatesBetween') range: Date[] = [];
 
+  constructor(private datesValidator: DatesValidatorService) {}
+
   validate(control: AbstractControl): { [key: string]: any } | null {
-    return DatesValidators.between(this.range[0], this.range[1])(control);
+    return this.datesValidator.between(this.range[0], this.range[1])(control);
   }
 }

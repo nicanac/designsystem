@@ -137,16 +137,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     this.disabled = isDisabled;
   }
 
-  onValueChange(value: Date | Date[] | undefined) {
-    this.selectedValue = value;
-    this.selectedInputValue = this.transform(value);
-  }
-
-  onInputValueChange(value: string | undefined) {
-    this.selectedInputValue = value;
-    this.selectedValue = this.parseFromInputField(value);
-  }
-
   onHide(event: Event) {
     this.onClose.emit(event);
   }
@@ -199,7 +189,8 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   cancel() {
-    this.onValueChange(undefined);
+    this.selectedValue = undefined;
+    this.selectedInputValue = undefined;
     if (!!this.formControl) {
       this.formControl.setValue(this.selectedValue);
     }
@@ -224,7 +215,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
-   isSingleSelection(): boolean {
+  isSingleSelection(): boolean {
     return this.selectionMode === 'single';
   }
 
@@ -232,7 +223,14 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return this.selectionMode === 'range';
   }
 
-  transform(value: Date | Date[] | undefined): string | undefined {
+  determineSpanInputStyleClass(): string {
+    if (!!this.inputStyleClass) {
+      return !this.valid ? `${this.inputStyleClass} ng-invalid` : this.inputStyleClass;
+    }
+    return !this.valid ? 'ng-invalid' : '';
+  }
+
+  private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
       return !!date ? this.datePipe.transform(date, this.dateFormat) : '';

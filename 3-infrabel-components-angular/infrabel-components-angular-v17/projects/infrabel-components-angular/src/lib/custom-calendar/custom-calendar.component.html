@@ -1,19 +1,17 @@
 <span
   #refspanelement
   class="p-input-icon-right"
+  [ngClass]="determineSpanInputStyleClass()"
 >
   <i
     class="fa fa-calendar"
     (click)="showPanel($event)"
   ></i>
-
   <p-inputMask
     type="text"
     #refinputfield
     [mask]='mask'
-    [ngModel]="selectedInputValue"
-    (ngModelChange)="onInputValueChange($event)"
-    [ngClass]="{ 'error': valid === false }"
+    [(ngModel)]="selectedInputValue"
     [disabled]="disabled"
     [placeholder]="placeholder || ''"
     (click)="showPanel($event)"
@@ -37,11 +35,11 @@
       name="inputcalendar"
       [selectionMode]='selectionMode'
       [dateFormat]='dateFormat'
-      [ngModel]="selectedValue"
-      (ngModelChange)="onValueChange($event)"
+      [(ngModel)]="selectedValue"
       #model="ngModel"
       [readonlyInput]="true"
       [disabled]="disabled"
+      [styleClass]="inputStyleClass"
       [inline]="true"
       [minDate]="minDate"
       [maxDate]="maxDate"

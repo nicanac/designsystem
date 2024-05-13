@@ -39,7 +39,6 @@ import {
   PopupDialogComponent,
   ProgressBarDemoComponent,
   RadioButtonComponent,
-  RangeDatePickerComponent,
   ScrollbarPageComponent,
   SearchBarComponent,
   SheetDialogComponent,
@@ -188,12 +187,6 @@ export const formRoutes: Routes = [
     path: 'custom-date-picker',
     component: CustomDatePickerComponent,
     title: 'Custom Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'range-date-picker',
-    component: RangeDatePickerComponent,
-    title: 'Range Date Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {

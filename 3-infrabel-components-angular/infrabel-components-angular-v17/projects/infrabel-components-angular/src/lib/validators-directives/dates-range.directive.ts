@@ -1,7 +1,7 @@
 /* eslint-disable no-use-before-define */
 import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, Validator } from '@angular/forms';
-import { DatesValidators } from '../validators/dates.validator';
+import { DatesValidatorService } from '../validators/dates-validator.service';
 
 @Directive({
   selector: '[infDatesRange]',
@@ -15,7 +15,10 @@ import { DatesValidators } from '../validators/dates.validator';
   ]
 })
 export class DatesRangeDirective implements Validator {
+
+  constructor(private datesValidator: DatesValidatorService) {}
+
   validate(control: AbstractControl): { [key: string]: any } | null {
-    return DatesValidators.range()(control);
+    return this.datesValidator.range()(control);
   }
 }

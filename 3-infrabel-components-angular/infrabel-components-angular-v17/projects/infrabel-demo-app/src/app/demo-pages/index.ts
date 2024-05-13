@@ -40,7 +40,6 @@ export * from './notifications-page/notifications-page.component';
 export * from './popup-dialog/popup-dialog.component';
 export * from './progress-bar/progress-bar.component';
 export * from './radio-button/radio-button.component';
-export * from './range-date-picker/range-date-picker.component';
 export * from './search-bar/search-bar.component';
 export * from './scrollbar-page/scrollbar-page.component';
 export * from './sheet-dialog/sheet-dialog.component';
