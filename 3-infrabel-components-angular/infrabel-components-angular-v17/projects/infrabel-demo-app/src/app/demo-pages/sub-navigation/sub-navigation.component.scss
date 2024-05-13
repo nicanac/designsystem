@@ -1,5 +1,8 @@
 :host {
-  --header-height: 13rem;
+  @media (min-width: 768px) {
+    --header-height: 13rem;
+  }
+
   ::ng-deep {
     ul {
       list-style: none;
@@ -27,7 +30,7 @@
     .summary {
       width: 25%;
     }
-    .child-list-groups {
+    .mega-menu-level2 {
       flex-grow: 1;
       display: flex;
       gap: 1rem;

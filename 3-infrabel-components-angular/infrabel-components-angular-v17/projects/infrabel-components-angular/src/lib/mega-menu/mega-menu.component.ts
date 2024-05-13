@@ -1,7 +1,6 @@
 import { ButtonModule } from 'primeng/button';
 import { LinkComponent } from './../link/link.component';
 import {
-  ChangeDetectorRef,
   Component,
   ElementRef,
   Inject,
@@ -15,7 +14,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import {
   DOCUMENT,
-  JsonPipe,
+  NgClass,
   NgTemplateOutlet,
   isPlatformBrowser,
 } from '@angular/common';
@@ -50,9 +49,9 @@ export interface InfMegaMenuItem {
   imports: [
     ButtonModule,
     LinkComponent,
+    NgClass,
     NgTemplateOutlet,
     TranslateModule,
-    JsonPipe,
   ],
   templateUrl: './mega-menu.component.html',
   styleUrl: './mega-menu.component.scss',
@@ -71,7 +70,6 @@ export class MegaMenuComponent implements OnDestroy {
     @Inject(PLATFORM_ID) private platformId: any,
     public el: ElementRef,
     public renderer: Renderer2,
-    public cd: ChangeDetectorRef,
   ) {
     effect(() => {
       const activeItem = this.activeItem();

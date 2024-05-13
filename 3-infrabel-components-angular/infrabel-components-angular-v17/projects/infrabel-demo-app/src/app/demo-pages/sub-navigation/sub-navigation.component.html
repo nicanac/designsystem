@@ -15,13 +15,86 @@
       </a>
     </div>
     <span class="header-navigation-spacer"> </span>
+    <!-- Search -->
+    <inf-search-bar
+      [dataToFilter]="searchDataToFilter"
+      class="max-tablet:hidden"
+    />
+    <!-- Shopping basket -->
+    <inf-shopping-basket
+      [(items)]="shoppingBasketItems"
+      url="https://infrabel.be"
+      class="max-tablet:hidden"
+    />
+    <!-- Notifications -->
+    <inf-push-notifications
+      [notifications]="notifications"
+      class="max-phone:hidden"
+    />
+    <!-- User menu -->
+    <inf-user-menu
+      [user]="user"
+      [model]="userMenuItems"
+    />
 
+    <!-- Help -->
+    <inf-help
+      icon="far fa-message-question"
+      btnLabel="app.showFaq"
+      url="https://infrabel.be"
+      class="max-desktop:hidden"
+    ></inf-help>
     <inf-language-switch context="header" />
     <inf-theme-switch />
+
+    <button
+      class="header-burger tablet:hidden"
+      (click)="toggleMobile()"
+    >
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+      <span class="header-burger-line"></span>
+    </button>
   </div>
-  <div class="header-navigation-wrapper">
+  <div class="header-navigation-wrapper max-tablet:hidden">
     <div class="header-sub-navigation">
-      <inf-mega-menu [model]="items"></inf-mega-menu>
+      <inf-mega-menu [model]="subnavItems" />
     </div>
   </div>
 </header>
+<p-sidebar
+  #sidebar
+  infSwipe
+  infScrollDetect=".p-sidebar-content"
+  [(visible)]="isMobileNavVisible"
+  styleClass="mobile-navigation"
+>
+  <inf-mega-menu-mobile
+    [model]="subnavItems"
+    [(visible)]="isMobileNavVisible"
+  />
+  <div class="flex">
+    <inf-shopping-basket
+      url="https://infrabel.be"
+      [(items)]="shoppingBasketItems"
+      type="link"
+    />
+    <inf-push-notifications
+      url="https://infrabel.be"
+      [notifications]="notifications"
+      type="link"
+    />
+    <inf-search-bar
+      url="https://infrabel.be"
+      type="link"
+    />
+    <inf-help
+      styleClass="--action-button"
+      icon="far fa-message-question"
+      url="https://infrabel.be"
+      type="link"
+    />
+    <inf-theme-switch />
+  </div>
+  <inf-language-switch />
+</p-sidebar>

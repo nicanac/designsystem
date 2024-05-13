@@ -1,5 +1,6 @@
 import { DOCUMENT, NgClass, isPlatformBrowser } from '@angular/common';
 import {
+  AfterContentInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -13,6 +14,7 @@ import {
   Renderer2,
   TemplateRef,
   ViewChild,
+  booleanAttribute,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -40,10 +42,12 @@ import { PositionDirective } from '../position/position.directive';
   styleUrl: './search-bar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchBarComponent {
+export class SearchBarComponent implements AfterContentInit {
   @Input() routerLink: string;
   @Input() url: string;
+  @Input() type: string;
   @Input() dataToFilter: string[];
+  @Input({ transform: booleanAttribute }) isOnMobileNav = false;
 
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
@@ -65,6 +69,15 @@ export class SearchBarComponent {
     private renderer: Renderer2,
     private cd: ChangeDetectorRef,
   ) {}
+
+  ngAfterContentInit(): void {
+    if (this.type === 'link' && !this.url) {
+      console.error('Please add an url to the search component');
+    }
+    if (this.type === 'custom' && !this.customTemplate) {
+      console.error('Please add a custom template to the search component');
+    }
+  }
 
   toggle(e: any) {
     if (this.customTemplate) {

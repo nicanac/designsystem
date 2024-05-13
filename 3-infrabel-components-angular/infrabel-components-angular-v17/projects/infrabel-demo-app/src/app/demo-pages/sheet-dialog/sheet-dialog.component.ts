@@ -10,11 +10,13 @@ import {
   ScrollDetectDirective,
   SwipeDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
+import { AccordionModule } from 'primeng/accordion';
 
 @Component({
   selector: 'demo-sheet-dialog',
   standalone: true,
   imports: [
+    AccordionModule,
     SwipeDirective,
     FormsModule,
     SidebarModule,
