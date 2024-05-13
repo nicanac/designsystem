@@ -1,5 +1,5 @@
 .p-avatar {
-
+    display: inline-flex;
     @include make-circle-avatar;
     border-radius: 50%;
     overflow: hidden;
@@ -36,4 +36,9 @@
         background-color: var(--color-cyan);
         color: var(--color-white)
     }
+}
+
+
+p-avatar {
+    display: inline-flex;
 }
