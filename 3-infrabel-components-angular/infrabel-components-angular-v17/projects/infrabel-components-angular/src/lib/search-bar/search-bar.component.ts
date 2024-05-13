@@ -80,7 +80,7 @@ export class SearchBarComponent implements AfterContentInit {
   }
 
   toggle(e: any) {
-    if (this.customTemplate) {
+    if (this.type === 'custom' && !!this.customTemplate) {
       this.onClickToggleBtn.emit(e);
       return;
     }

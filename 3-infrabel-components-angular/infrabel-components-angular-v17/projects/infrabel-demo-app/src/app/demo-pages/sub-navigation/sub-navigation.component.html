@@ -18,7 +18,7 @@
       <span class="header-navigation-spacer"> </span>
       <!-- Search -->
       <inf-search-bar
-        [dataToFilter]="searchDataToFilter"
+        type="link"
         class="max-tablet:hidden"
       />
       <!-- Shopping basket -->
@@ -29,7 +29,9 @@
       />
       <!-- Notifications -->
       <inf-push-notifications
+        #notificationsComponent
         [notifications]="notifications"
+        url="https://infrabel.be"
         class="max-phone:hidden"
       />
       <!-- User menu -->
@@ -83,6 +85,7 @@
     />
     <inf-push-notifications
       url="https://infrabel.be"
+      [url]="notificationsComponent.url"
       [notifications]="notifications"
       type="link"
     />

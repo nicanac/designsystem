@@ -30,7 +30,9 @@
         url="https://infrabel.be"
         [dataToFilter]="searchDataToFilter"
         (onSelect)="selectSearch($event)"
-        (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
+        (onClickToggleBtn)="
+          searchType === 'custom' && customTemplate.overlay.toggle($event)
+        "
         class="max-tablet:hidden flex gap-s"
       >
         <search-template
@@ -65,10 +67,8 @@
       <inf-push-notifications
         #notificationsComponent
         [type]="notificationsType"
-        url="https://infrabel.be"
         [notifications]="notifications"
-        [showButtons]="showNotifButtons"
-        seeAllUrl="https://infrabel.be"
+        url="https://infrabel.be"
         (onClickNotification)="clickNotification($event)"
         (onClear)="clearNotifications()"
         (onShow)="showNotifications()"

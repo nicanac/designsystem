@@ -99,7 +99,63 @@ export const randomNotifications = [
 ];
 export const subnavItems: InfMegaMenuItem[] = [
   {
+    label: 'Products',
+    items: [
+      {
+        label: 'Laptops',
+        items: [
+          { label: 'Gaming Laptops', url: '/' },
+          { label: 'Business Laptops', url: '/' },
+          { label: 'Ultra-thin Laptops', url: '/' },
+          { label: 'Convertible Laptops', url: '/' },
+          { label: 'Professional Laptops', url: '/' },
+        ],
+      },
+      {
+        label: 'Smartphones',
+        items: [
+          { label: 'Android Phones', url: '/' },
+          { label: 'iOS Phones', url: '/' },
+          { label: 'Budget Phones', url: '/' },
+          { label: 'Flagship Phones', url: '/' },
+          { label: 'Rugged Phones', url: '/' },
+        ],
+      },
+      {
+        label: 'Tablets',
+        items: [
+          { label: 'Android Tablets', url: '/' },
+          { label: 'iPad & iOS Tablets', url: '/' },
+          { label: 'Windows Tablets', url: '/' },
+          { label: '2-in-1 Tablets', url: '/' },
+          { label: 'Educational Tablets', url: '/' },
+        ],
+      },
+      {
+        label: 'Accessories',
+        items: [
+          { label: 'Keyboards & Mice', url: '/' },
+          { label: 'Headphones', url: '/' },
+          { label: 'Phone Cases', url: '/' },
+          { label: 'Chargers & Cables', url: '/' },
+          { label: 'Screen Protectors', url: '/' },
+        ],
+      },
+      {
+        label: 'Services',
+        items: [
+          { label: 'Device Repair', url: '/' },
+          { label: 'Technical Support', url: '/' },
+          { label: 'Warranty Information', url: '/' },
+          { label: 'Trade-in Services', url: '/' },
+          { label: 'Installation Services', url: '/' },
+        ],
+      },
+    ],
+  },
+  {
     label: 'Root item',
+    icon: 'far fa-camera',
     summaryIcon: 'far fa-camera',
     summaryText: 'app.faqText',
     summaryBtnText: 'app.viewAll',
@@ -191,40 +247,9 @@ export const subnavItems: InfMegaMenuItem[] = [
           { label: 'Lorem ipsum 2.2', url: '/' },
         ],
       },
-
-      {
-        label: 'Some subItem group 7',
-        items: [
-          { label: 'Lorem ipsum 3.1', url: '/' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'Lorem ipsum 3.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Some subItem group 8',
-        items: [
-          { label: 'Lorem ipsum 4.1', url: '/' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'Lorem ipsum 4.2', url: '/' },
-        ],
-      },
     ],
   },
 
-  {
-    label: 'Root item External link',
-    url: 'https://infrabel.be',
-  },
-
-  {
-    label: 'Root item Internal link',
-    url: '/header-navigation',
-  },
   {
     label: 'Dolor sit',
     summaryText: 'This is some summary',
@@ -387,70 +412,14 @@ export const subnavItems: InfMegaMenuItem[] = [
       },
     ],
   },
+
   {
-    label: 'elit',
-    items: [
-      {
-        label: 'Elit 1',
-        items: [
-          { label: 'Elit 1.1', url: '/' },
-          { label: 'Elit 1.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Elit 2',
-        items: [
-          { label: 'Elit 2.1', url: '/' },
-          { label: 'Elit 2.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Elit 3',
-        items: [
-          { label: 'Elit 3.1', url: '/' },
-          { label: 'Elit 3.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Elit 4',
-        items: [
-          { label: 'Elit 4.1', url: '/' },
-          { label: 'Elit 4.2', url: '/' },
-        ],
-      },
-    ],
+    label: 'Link with icon',
+    icon: 'far fa-camera',
+    url: 'https://infrabel.be',
   },
   {
-    label: 'Vestibulum mollis',
-    items: [
-      {
-        label: 'Vestibulum mollis 1',
-        items: [
-          { label: 'Vestibulum mollis 1.1', url: '/' },
-          { label: 'Vestibulum mollis 1.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Vestibulum mollis 2',
-        items: [
-          { label: 'Vestibulum mollis 2.1', url: '/' },
-          { label: 'Vestibulum mollis 2.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Vestibulum mollis 3',
-        items: [
-          { label: 'Vestibulum mollis 3.1' },
-          { label: 'Vestibulum mollis 3.2', url: '/' },
-        ],
-      },
-      {
-        label: 'Technology 4',
-        items: [
-          { label: 'Vestibulum mollis 4.1', url: '/' },
-          { label: 'Vestibulum mollis 4.2', url: '/' },
-        ],
-      },
-    ],
+    label: 'External link',
+    url: 'https://infrabel.be',
   },
 ];
