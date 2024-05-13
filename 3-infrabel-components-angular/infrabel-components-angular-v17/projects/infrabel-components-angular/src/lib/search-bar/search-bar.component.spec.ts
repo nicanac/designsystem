@@ -83,21 +83,21 @@ describe('SearchBarComponent', () => {
   });
 
   describe('SearchBarComponent should display or not InfLinkComponent:', () => {
-    it('should render InfLinkComponent when URL is provided', () => {
-      component.url = 'http://example.com';
-
+    it('should render InfLinkComponent when URL & type are provided', () => {
+      const expectedUrl = 'https://example.com';
+      component.url = expectedUrl;
+      component.type = 'link';
       fixture.detectChanges();
 
       const infLinkElement = byCss('inf-link');
-      const expectedUrl = 'http://example.com';
-
       expect(infLinkElement).toBeTruthy();
       expect(infLinkElement.componentInstance.url).toBe(expectedUrl);
     });
 
     it('should render InfLinkComponent and not autoComplete when both dataToFilter and URL are provided', () => {
       component.dataToFilter = ['data'];
-      component.url = 'http://example.com';
+      component.url = 'https://example.com';
+      component.type = 'link';
 
       fixture.detectChanges();
 
@@ -110,6 +110,7 @@ describe('SearchBarComponent', () => {
 
     it('should not render InfLinkComponent when URL is empty', () => {
       component.url = '';
+      component.type = 'link';
 
       fixture.detectChanges();
 
@@ -157,7 +158,8 @@ describe('SearchBarComponent', () => {
 
     it('should not render autoComplete when dataToFilter is empty array and URL is not empty', () => {
       component.dataToFilter = [];
-      component.url = 'http://example.com';
+      component.type = 'link';
+      component.url = 'https://example.com';
 
       fixture.detectChanges();
 
@@ -167,7 +169,8 @@ describe('SearchBarComponent', () => {
 
     it('should not render autoComplete when dataToFilter is null and URL is not empty', () => {
       component.dataToFilter = null;
-      component.url = 'http://example.com';
+      component.type = 'link';
+      component.url = 'https://example.com';
 
       fixture.detectChanges();
 
@@ -177,7 +180,8 @@ describe('SearchBarComponent', () => {
 
     it('should not render autoComplete when dataToFilter is undefined and URL is not empty', () => {
       component.dataToFilter = undefined;
-      component.url = 'http://example.com';
+      component.url = 'https://example.com';
+      component.type = 'link';
 
       fixture.detectChanges();
 

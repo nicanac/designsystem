@@ -136,6 +136,7 @@ export class SwipeDirective implements AfterViewInit {
         this.window.matchMedia('(hover: none)').matches
       ) {
         this._position = 'bottom';
+        this.isVertical = true;
       } else {
         this._position = this.initialPos;
       }
@@ -157,7 +158,6 @@ export class SwipeDirective implements AfterViewInit {
         this.endPos = this.endPos < 0 ? 0 : this.endPos;
       else this.endPos = this.endPos > 0 ? 0 : this.endPos;
     }
-
     const style = this.isVertical
       ? `translateY(${this.endPos}px)`
       : `translateX(${this.endPos}px)`;
