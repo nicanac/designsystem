@@ -50,5 +50,9 @@ export class InfBadgeDirective extends BadgeDirective implements AfterViewInit {
       // @ts-ignore
       this.renderer.appendChild(badge, document.createTextNode(this._value));
     } else DomHandler.addClass(badge, 'hidden');
+
+    if (this.el.nativeElement.tagName === 'P-BADGE') {
+      DomHandler.addClass(badge.querySelector('.p-badge'), 'hidden');
+    }
   }
 }

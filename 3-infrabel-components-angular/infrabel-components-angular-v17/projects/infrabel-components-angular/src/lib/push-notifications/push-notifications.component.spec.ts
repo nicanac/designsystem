@@ -49,7 +49,8 @@ describe('TestHostComponent includes PushNotificationsComponent with custom temp
     expect(component).toBeTruthy();
   });
 
-  it('should render a template when a customTemplate and notifications are provided in PushNotificationsComponent', () => {
+  it('should render a template when type is custom, a customTemplate and notifications are provided in PushNotificationsComponent', () => {
+    component.pushNotificationsComponentRef.type = 'custom';
     component.pushNotificationsComponentRef.notifications = [
       {
         description: 'NOTIFICATION DESCRIPTION',
@@ -73,7 +74,8 @@ describe('TestHostComponent includes PushNotificationsComponent with custom temp
       expectedTemplateContent,
     );
   });
-  it('should not render a template when customTemplate is provided and notifcations are empty', () => {
+  it('should not render a template when type is custom, customTemplate is provided and notifcations are empty', () => {
+    component.pushNotificationsComponentRef.type = 'custom';
     component.pushNotificationsComponentRef.notifications = [];
 
     component.pushNotificationsComponentRef.show(
@@ -134,21 +136,22 @@ describe('PushNotificationsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('HelpComponent should display or not InfLinkComponent out of the overlayPanel:', () => {
-    it('should render InfLinkComponent when URL is provided', () => {
-      component.url = 'http://example.com';
+  describe('should display or not InfLinkComponent out of the overlayPanel:', () => {
+    it('should render InfLinkComponent when URL and type are provided', () => {
+      const expectedUrl = 'https://example.com';
+      component.url = expectedUrl;
+      component.type = 'link';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
 
       const infLinkElement = byCss('inf-link');
-      const expectedUrl = 'http://example.com';
 
       expect(infLinkElement).toBeTruthy();
       expect(infLinkElement.componentInstance.url).toBe(expectedUrl);
     });
 
-    it('should render InfLinkComponent and not overlayPanel when both notifications and URL are provided', () => {
+    it('should render InfLinkComponent and not overlayPanel when type, notifications and URL are provided', () => {
       component.notifications = [
         {
           description: 'NOTIFICATION DESCRIPTION',
@@ -157,7 +160,8 @@ describe('PushNotificationsComponent', () => {
           title: 'NOTIFICATION TITLE',
         },
       ];
-      component.url = 'http://example.com';
+      component.type = 'link';
+      component.url = 'https://example.com';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
@@ -171,7 +175,7 @@ describe('PushNotificationsComponent', () => {
 
     it('should not render InfLinkComponent when URL is empty', () => {
       component.url = '';
-
+      component.type = 'link';
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
 
@@ -181,6 +185,7 @@ describe('PushNotificationsComponent', () => {
 
     it('should not render InfLinkComponent when URL is null', () => {
       component.url = null;
+      component.type = 'link';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
@@ -198,9 +203,19 @@ describe('PushNotificationsComponent', () => {
       const infLinkElement = byCss('inf-link');
       expect(infLinkElement).toBeFalsy();
     });
+
+    it('should not render InfLinkComponent when type is undefined', () => {
+      component.type = undefined;
+
+      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
+      fixture.detectChanges();
+
+      const infLinkElement = byCss('inf-link');
+      expect(infLinkElement).toBeFalsy();
+    });
   });
 
-  describe('HelpComponent should display or not OverlayPanel:', () => {
+  describe('should display or not OverlayPanel:', () => {
     it('should render unreadNumber with value 0 when emit show event and have notifications', () => {
       component.notifications = [
         {
