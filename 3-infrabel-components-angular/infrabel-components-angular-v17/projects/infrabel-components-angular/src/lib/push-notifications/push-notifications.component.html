@@ -1,4 +1,4 @@
-@if (url && url !== '') {
+@if (type === 'link' && url && url !== '') {
   <inf-link
     ariaLabel="infrabel.showNotifications"
     icon="far fa-bell"
@@ -30,7 +30,7 @@
         {{ 'infrabel.noNotifications' | translate }}
       </div>
     } @else {
-      @if (customTemplate) {
+      @if (type === 'custom' && customTemplate) {
         <div class="p-overlaypanel-body">
           <ng-content></ng-content>
         </div>

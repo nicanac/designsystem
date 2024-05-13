@@ -1,6 +1,5 @@
 import { DOCUMENT } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Inject,
@@ -13,16 +12,13 @@ import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { fromEvent } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { StorageKey } from '../storage-key.enum';
-import { ThemeSwitchService } from './theme-switch.service';
-type Theme = 'dark' | 'light';
+import { Theme, ThemeSwitchService } from './theme-switch.service';
 
 @Component({
   selector: 'inf-theme-switch',
   standalone: true,
   imports: [InputSwitchModule, FormsModule],
   templateUrl: './theme-switch.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSwitchComponent implements OnInit {
   @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();
@@ -36,8 +32,8 @@ export class ThemeSwitchComponent implements OnInit {
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
+    private themeService: ThemeSwitchService,
     private renderer: Renderer2,
-    private themeSwitchService: ThemeSwitchService,
   ) {
     this.window = document.defaultView;
   }
@@ -68,9 +64,7 @@ export class ThemeSwitchComponent implements OnInit {
       return;
     }
 
-    const localStorageThemePref = <Theme>(
-      this.window.localStorage.getItem(StorageKey.THEME)
-    );
+    const localStorageThemePref = this.themeService.getTheme();
     const themeMediaPreference = this.window.matchMedia(
       '(prefers-color-scheme: light)',
     ).matches
@@ -83,27 +77,29 @@ export class ThemeSwitchComponent implements OnInit {
         this.listenOSModeChanges(e);
       });
 
+    this.themeService.theme$.pipe(this.destroy$()).subscribe((t: Theme) => {
+      this.setTheme(t, false);
+    });
+
     if (!!localStorageThemePref) {
-      this.setTheme(localStorageThemePref);
+      this.setTheme(localStorageThemePref, false);
       return;
     }
     if (!!themeMediaPreference) {
       this.setTheme(themeMediaPreference);
       return;
     }
-    this.isLightTheme = true;
-    this.setStylesheet('light');
+    this.setTheme('light');
   }
 
   private listenOSModeChanges(e: MediaQueryListEvent) {
     this.setTheme(e.matches ? 'light' : 'dark');
   }
 
-  private setTheme(theme: Theme) {
+  private setTheme(theme: Theme, changeLocalStorage = true) {
     this.isLightTheme = theme === 'light';
-    this.window.localStorage.setItem(StorageKey.THEME, theme);
     this.setStylesheet(theme);
-    this.themeSwitchService.themeChanged$.next(true);
+    if (changeLocalStorage) this.themeService.setTheme(theme);
   }
 
   private createStyleSheetHTMLTag() {

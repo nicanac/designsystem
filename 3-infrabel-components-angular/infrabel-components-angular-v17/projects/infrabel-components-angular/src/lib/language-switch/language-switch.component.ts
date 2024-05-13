@@ -1,6 +1,5 @@
 import { DOCUMENT, NgClass } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -25,12 +24,10 @@ import { LanguageOption, LanguageService } from './language.service';
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
   @Input() context: any = null;
-
   private _langs: Array<LanguageOption>;
   private destroy$ = InfUtils.destroy();
 

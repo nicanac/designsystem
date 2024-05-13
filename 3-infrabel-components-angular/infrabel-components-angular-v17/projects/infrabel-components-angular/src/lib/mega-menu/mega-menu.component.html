@@ -50,16 +50,12 @@
                 </div>
               }
               @if (rootItem.items) {
-                <ul class="child-list-groups">
-                  @for (subItemGroup of rootItem.items; track subItemGroup) {
-                    <ng-container
-                      *ngTemplateOutlet="
-                        itemTemplate;
-                        context: { item: subItemGroup }
-                      "
-                    />
-                  }
-                </ul>
+                <ng-container
+                  *ngTemplateOutlet="
+                    submenuListTemplate;
+                    context: { item: rootItem, level: 2 }
+                  "
+                />
               }
             </div>
           }
@@ -72,6 +68,7 @@
 <ng-template
   #itemTemplate
   let-item="item"
+  let-level="level"
 >
   @if (item.url && item.url !== '') {
     <li role="menuitem">
@@ -81,7 +78,10 @@
         [linkLabel]="item.label"
       ></inf-link>
       <ng-container
-        *ngTemplateOutlet="submenuListTemplate; context: { subItemGroup: item }"
+        *ngTemplateOutlet="
+          submenuListTemplate;
+          context: { item: item, level: level + 1 }
+        "
       />
     </li>
   } @else {
@@ -93,24 +93,27 @@
         }
       </strong>
       <ng-container
-        *ngTemplateOutlet="submenuListTemplate; context: { subItemGroup: item }"
+        *ngTemplateOutlet="
+          submenuListTemplate;
+          context: { item: item, level: level + 1 }
+        "
       />
     </li>
   }
 </ng-template>
 <ng-template
   #submenuListTemplate
-  let-subItemGroup="subItemGroup"
+  let-item="item"
+  let-level="level"
 >
-  @if (subItemGroup.items) {
-    <ul class="sub-menu-list">
-      @for (
-        subItem of subItemGroup.items;
-        track subItem;
-        let index = $index, length = $count
-      ) {
+  @if (item.items) {
+    <ul [class]="'mega-menu-level' + level">
+      @for (subItem of item.items; track subItem) {
         <ng-container
-          *ngTemplateOutlet="itemTemplate; context: { item: subItem }"
+          *ngTemplateOutlet="
+            itemTemplate;
+            context: { item: subItem, level: level }
+          "
         ></ng-container>
       }
     </ul>

@@ -3,7 +3,7 @@
   <demo-page-title />
   <div class="section-box">
     <inf-shopping-basket
-      checkoutUrl="https://infrabel.be"
+      url="https://infrabel.be"
       [(items)]="emptyBasket"
       (itemsChange)="changeSBItems()"
       (onAddItem)="addItemToBasket($event)"
@@ -23,7 +23,7 @@
       (onShow)="showBasket()"
       (onHide)="hideBasket()"
       #sb
-      checkoutUrl="/header-navigation"
+      url="/header-navigation"
     >
       Content is projected inside a predefined overlaypanel. You don't have any
       choice on the type of overlay

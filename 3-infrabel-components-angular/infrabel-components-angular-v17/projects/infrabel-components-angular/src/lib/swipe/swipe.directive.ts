@@ -6,9 +6,10 @@ import {
   Renderer2,
   AfterViewInit,
   HostBinding,
+  HostListener,
 } from '@angular/core';
 import { InfUtils } from '../inf-utils';
-import { Subscription, fromEvent } from 'rxjs';
+import { Subject, Subscription, debounceTime, fromEvent } from 'rxjs';
 import { Sidebar } from 'primeng/sidebar';
 
 @Directive({
@@ -16,16 +17,16 @@ import { Sidebar } from 'primeng/sidebar';
   standalone: true,
 })
 export class SwipeDirective implements AfterViewInit {
+  resize$ = new Subject<void>();
   private window: Window;
-  // private _host: any;
   private destroy$ = InfUtils.destroy();
 
   private touching = false;
-  private min = 0;
   private max = 0;
   private startPos = 0;
   private endPos = 0;
   private _position: 'left' | 'right' | 'top' | 'bottom' = 'right';
+  private initialPos = this._position;
   private isVertical = false;
 
   private onTouchMoveListener: Subscription;
@@ -40,24 +41,28 @@ export class SwipeDirective implements AfterViewInit {
     this.window = document.defaultView;
     this._host.modal = false;
     this._transitionOptions = this._host.transitionOptions;
-    if (this.position === 'right') {
-      if (this._host.styleClass !== 'mobile-navigation') {
-        this.position = 'bottom';
-      }
-      this._host.position = this.position;
-    }
 
-    if (this._host.styleClass === 'mobile-navigation')
-      this._host.showCloseIcon = false;
+    this.resize$
+      .pipe(debounceTime(100), this.destroy$())
+      .subscribe(() => this.resize());
+
+    this.resize();
   }
   get position() {
     return this._position;
   }
+  @HostBinding('position')
   @Input()
-  @HostBinding()
   set position(val: 'left' | 'right' | 'top' | 'bottom') {
+    if (!val) return;
     this._position = val;
+    this.initialPos = this._position;
+    this._host.position = this.position;
     this.isVertical = this._position === 'top' || this._position === 'bottom';
+  }
+  @HostListener('window:resize')
+  onResize(): void {
+    this.resize$.next();
   }
 
   ngAfterViewInit(): void {
@@ -121,6 +126,26 @@ export class SwipeDirective implements AfterViewInit {
     this.onTouchMoveListener.unsubscribe();
     this.onTouchEndListener.unsubscribe();
     this.animate();
+  }
+
+  private resize() {
+    if (this.initialPos === 'right') {
+      if (
+        this._host.styleClass !== 'mobile-navigation' &&
+        this.window.outerWidth <= 479 &&
+        this.window.matchMedia('(hover: none)').matches
+      ) {
+        this._position = 'bottom';
+      } else {
+        this._position = this.initialPos;
+      }
+      this._host.position = this._position;
+    }
+
+    if (this._host.styleClass === 'mobile-navigation') {
+      this._host.showCloseIcon = false;
+      if (this.window.outerWidth > 479) this._host.visible = false;
+    }
   }
 
   private animate() {

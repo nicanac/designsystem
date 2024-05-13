@@ -7,11 +7,14 @@ import { FallbackImageDirective } from '../../../../../infrabel-components-angul
 @Component({
   selector: 'fallback-image',
   standalone: true,
-  imports: [CardModule, ButtonModule, DemoPageTitleComponent, FallbackImageDirective],
+  imports: [
+    CardModule,
+    ButtonModule,
+    DemoPageTitleComponent,
+    FallbackImageDirective,
+  ],
   templateUrl: './fallback-image.component.html',
-  styleUrl: './fallback-image.component.scss'
+  styleUrl: './fallback-image.component.scss',
 })
-export class FallbackImageComponent {
+export class FallbackImageComponent {}
 
-
-}
