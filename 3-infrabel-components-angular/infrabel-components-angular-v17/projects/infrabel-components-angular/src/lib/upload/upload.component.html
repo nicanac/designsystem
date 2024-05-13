@@ -1,76 +1,75 @@
-<div class="file-upload-container">
-  <p-fileUpload
-    #fileupload
-    [name]="name"
-    mode="advanced"
-    [auto]="false"
-    [url]="url"
-    [method]="method"
-    [multiple]="true"
-    [accept]="accept"
-    [maxFileSize]="maxFileSize"
-    [disabled]="disabled"
-    [fileLimit]="fileLimit"
-    [customUpload]="true"
-    [invalidFileLimitMessageDetail]="
-      'infrabel.upload.invalidFileSizeMessageDetail' | translate
-    "
-    [invalidFileLimitMessageSummary]="
-      'infrabel.upload.invalidFileLimitMessageSummary' | translate
-    "
-    [invalidFileSizeMessageDetail]="
-      'infrabel.upload.invalidFileSizeMessageDetail' | translate
-    "
-    [invalidFileSizeMessageSummary]="
-      'infrabel.upload.invalidFileSizeMessageSummary' | translate
-    "
-    [invalidFileTypeMessageDetail]="
-      'infrabel.upload.invalidFileTypeMessageDetail' | translate
-    "
-    [invalidFileTypeMessageSummary]="
-      'infrabel.upload.invalidFileTypeMessageSummary' | translate
-    "
-    (onSelect)="onFileUploadSelect($event)"
-    (uploadHandler)="uploadHandler($event)"
-    (onClear)="clear()"
-    infFileUploadDragDrop
-  >
-    <ng-template pTemplate="content">
-      <div class="default-container">
-        <i class="fa-regular fa-cloud-arrow-up"></i>
-        <p>
-          {{ 'infrabel.upload.defaultLabel' | translate }} <br>
-          {{ 'infrabel.upload.or' | translate }}
-          <p-button
-            [disabled]="disabled"
-            [link]="true"
-            pRipple
-            (focus)="onFocus()"
-            (blur)="onBlur()"
-            (click)="choose()"
-            (keydown.enter)="choose()"
-          >
-            {{ 'infrabel.upload.browse' | translate }}
-          </p-button>
-        </p>
-        <small class="color-text-light">
-          {{ 'infrabel.upload.supportedFiles' | translate
-          }}{{ filesSupportedText }}
-        </small>
-      </div>
-      <div class="dragged-container nodisplay">
-        <p>{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
-        <p>{{ 'infrabel.upload.draggedLabel2' | translate }}</p>
-      </div>
-    </ng-template>
-  </p-fileUpload>
-</div>
+<p-fileUpload
+  #fileupload
+  [name]="name"
+  mode="advanced"
+  [auto]="false"
+  [url]="url"
+  [method]="method"
+  [multiple]="true"
+  [accept]="accept"
+  [maxFileSize]="maxFileSize"
+  [disabled]="disabled"
+  [fileLimit]="fileLimit"
+  [customUpload]="true"
+  [invalidFileLimitMessageDetail]="
+    'infrabel.upload.invalidFileSizeMessageDetail' | translate
+  "
+  [invalidFileLimitMessageSummary]="
+    'infrabel.upload.invalidFileLimitMessageSummary' | translate
+  "
+  [invalidFileSizeMessageDetail]="
+    'infrabel.upload.invalidFileSizeMessageDetail' | translate
+  "
+  [invalidFileSizeMessageSummary]="
+    'infrabel.upload.invalidFileSizeMessageSummary' | translate
+  "
+  [invalidFileTypeMessageDetail]="
+    'infrabel.upload.invalidFileTypeMessageDetail' | translate
+  "
+  [invalidFileTypeMessageSummary]="
+    'infrabel.upload.invalidFileTypeMessageSummary' | translate
+  "
+  (onSelect)="onFileUploadSelect($event)"
+  (uploadHandler)="uploadHandler($event)"
+  (onClear)="clear()"
+  infFileUploadDragDrop
+>
+  <ng-template pTemplate="content">
+    <div class="default-container">
+      <i class="fa-regular fa-cloud-arrow-up"></i>
+      <p>
+        {{ 'infrabel.upload.defaultLabel' | translate }} <br>
+        {{ 'infrabel.upload.or' | translate }}
+        <p-button
+          [disabled]="disabled"
+          [link]="true"
+          pRipple
+          (focus)="onFocus()"
+          (blur)="onBlur()"
+          (click)="choose()"
+          (keydown.enter)="choose()"
+        >
+          {{ 'infrabel.upload.browse' | translate }}
+        </p-button>
+      </p>
+      <small class="color-text-light">
+        {{ 'infrabel.upload.supportedFiles' | translate
+        }}{{ filesSupportedText }}
+      </small>
+    </div>
+    <div class="dragged-container hidden">
+      <p>{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
+      <p>{{ 'infrabel.upload.draggedLabel2' | translate }}</p>
+    </div>
+  </ng-template>
+</p-fileUpload>
 <br><br>
 <form [formGroup]="uploadForm">
   <div
-    class="upload-file-url-document"
-    [ngClass]="{ 'nodisplay': disabled === true }"
+    class="input-wrapper"
+    [ngClass]="{ 'hidden': disabled === true }"
   >
+  <label for="">URL Document</label>
     <span class="p-input-icon-right">
       <input
         pInputText
@@ -110,7 +109,7 @@
               <span class="listbox-item-content">
                 {{ file.name }}
                 <small
-                  [ngClass]="{ 'nodisplay': file.start === false }"
+                  [ngClass]="{ 'hidden': file.start === false }"
                   class="listbox-item-description"
                 >
                   {{ file.progress }}% ({{ file.estimatedTimeRemaining }}
@@ -127,7 +126,7 @@
                   pRipple
                   icon="fa fa-check"
                   [text]="true"
-                  [ngClass]="{ 'nodisplay': auto === true }"
+                  [ngClass]="{ 'hidden': auto === true }"
                   (click)="uploadFile(file.name)"
                   class="p-button-icon-only"
                 >

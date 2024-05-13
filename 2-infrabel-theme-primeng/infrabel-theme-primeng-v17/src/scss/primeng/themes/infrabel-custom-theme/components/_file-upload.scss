@@ -1,9 +1,18 @@
+p-fileupload {
+    display: block;
+    width: 100%;
+}
+
+.file-upload-container {
+
+}
+
 .p-fileupload-content {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-s);
+    padding: var(--spacing-s) var(--spacing-xxl);
     min-height: 20rem;
     border: dashed 1px var(--theme-borders);
     border-radius: var(--radius-s);
