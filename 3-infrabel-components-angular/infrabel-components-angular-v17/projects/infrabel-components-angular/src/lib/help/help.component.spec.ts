@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { Component, DebugElement } from '@angular/core';
+import { Component, DebugElement, ViewChild } from '@angular/core';
 import { HelpComponent } from './help.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
@@ -8,7 +8,7 @@ import { DialogModule } from 'primeng/dialog';
 
 @Component({
   template: `
-    <inf-help>
+    <inf-help type="custom">
       <div #customTemplate>
         <p-dialog
           #overlay
@@ -22,7 +22,9 @@ import { DialogModule } from 'primeng/dialog';
   imports: [HelpComponent, DialogModule],
   standalone: true,
 })
-class TestHostComponent {}
+class TestHostComponent {
+  @ViewChild('help') help: HelpComponent;
+}
 
 describe('TestHostComponent includes HelpComponent with custom template', () => {
   let fixture: ComponentFixture<TestHostComponent>;
@@ -90,7 +92,7 @@ describe('HelpComponent', () => {
   describe('HelpComponent should display or not InfLinkComponent:', () => {
     it('should render InfLinkComponent when URL is provided', () => {
       component.url = 'http://example.com';
-
+      component.type = 'link';
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
 
@@ -104,6 +106,7 @@ describe('HelpComponent', () => {
     it('should render InfLinkComponent and not overlayPanel when both faqItems and URL are provided', () => {
       component.faqItems = [{ title: 'Question 1', description: 'Answer 1' }];
       component.url = 'http://example.com';
+      component.type = 'link';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
@@ -117,6 +120,7 @@ describe('HelpComponent', () => {
 
     it('should not render InfLinkComponent when URL is empty', () => {
       component.url = '';
+      component.type = 'link';
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
