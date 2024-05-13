@@ -26,7 +26,6 @@
         @if (rootItem.items) {
           <div
             class="header-submenu"
-            hidden
             [hidden]="!rootItem.expanded"
             (keydown)="keydown($event, btn)"
           >
@@ -57,16 +56,12 @@
                 </div>
               }
               @if (rootItem.items) {
-                <ul class="header-submenu-list">
-                  @for (subItemGroup of rootItem.items; track subItemGroup) {
-                    <ng-container
-                      *ngTemplateOutlet="
-                        itemTemplate;
-                        context: { item: subItemGroup }
-                      "
-                    />
-                  }
-                </ul>
+                <ng-container
+                  *ngTemplateOutlet="
+                    submenuListTemplate;
+                    context: { item: rootItem, level: 2 }
+                  "
+                />
               }
             </div>
           </div>
@@ -119,7 +114,12 @@
   let-level="level"
 >
   @if (item.items) {
-    <ul [class]="'mega-menu-level' + level">
+    <ul
+      [ngClass]="{
+        'header-submenu-list': level === 2,
+        'submenu-list': level === 3
+      }"
+    >
       @for (subItem of item.items; track subItem) {
         <ng-container
           *ngTemplateOutlet="

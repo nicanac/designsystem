@@ -5,126 +5,128 @@
   [label]="envNameInput"
 >
   <div class="header-navigation-wrapper">
-    <div class="header-logo">
-      <a href="">
-        <inf-appname-logo
-          title="Design System V3"
-          shortTitle="DS.V3"
-        ></inf-appname-logo>
-      </a>
-    </div>
-    <!-- Catalog -->
-    <inf-catalog
-      #catalog
-      [btnLabel]="'app.itBackOffice' | translate"
-      [btnSmallLabel]="'app.catalog' | translate"
-      [model]="catalogItems"
-      class="max-desktop:hidden"
-    />
-    <span class="header-navigation-spacer"></span>
-
-    <inf-search-bar
-      #searchBarComponent
-      [type]="searchType"
-      url="https://infrabel.be"
-      [dataToFilter]="searchDataToFilter"
-      (onSelect)="selectSearch($event)"
-      (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
-      class="max-tablet:hidden"
-    >
-      <search-template
-        #customTemplate
-        #searchCustomTemplate
-        [searchComponent]="searchBarComponent"
-      ></search-template>
-    </inf-search-bar>
-    <inf-shopping-basket
-      #shoppingBasketComponent
-      url="https://infrabel.be"
-      [type]="shoppingBasketType"
-      [(items)]="shoppingBasketItems"
-      (itemsChange)="changeSBItems()"
-      (onAddItem)="addItemToBasket($event)"
-      (onDeleteItem)="deleteItemFromBasket($event)"
-      (onRemoveItem)="removeItemFromBasket($event)"
-      (onShow)="showBasket()"
-      (onHide)="hideBasket()"
-      class="max-tablet:hidden"
-    >
-      <sb-template
-        #customTemplate
-        #sbCustomTemplate
-        [items]="shoppingBasketItems"
-        [sb]="shoppingBasketComponent"
+    <div class="header-navigation-bar">
+      <div class="header-logo">
+        <a href="">
+          <inf-appname-logo
+            title="Design System V3"
+            shortTitle="DS.V3"
+          ></inf-appname-logo>
+        </a>
+      </div>
+      <!-- Catalog -->
+      <inf-catalog
+        #catalog
+        [btnLabel]="'app.itBackOffice' | translate"
+        [btnSmallLabel]="'app.catalog' | translate"
+        [model]="catalogItems"
+        class="max-desktop:hidden"
       />
-    </inf-shopping-basket>
+      <span class="header-navigation-spacer"></span>
 
-    <!-- Notifications -->
+      <inf-search-bar
+        #searchBarComponent
+        [type]="searchType"
+        url="https://infrabel.be"
+        [dataToFilter]="searchDataToFilter"
+        (onSelect)="selectSearch($event)"
+        (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
+        class="max-tablet:hidden flex gap-s"
+      >
+        <search-template
+          #customTemplate
+          #searchCustomTemplate
+          [searchComponent]="searchBarComponent"
+        ></search-template>
+      </inf-search-bar>
+      <inf-shopping-basket
+        #shoppingBasketComponent
+        url="https://infrabel.be"
+        [type]="shoppingBasketType"
+        [(items)]="shoppingBasketItems"
+        (itemsChange)="changeSBItems()"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
+        class="max-tablet:hidden"
+      >
+        <sb-template
+          #customTemplate
+          #sbCustomTemplate
+          [items]="shoppingBasketItems"
+          [sb]="shoppingBasketComponent"
+        />
+      </inf-shopping-basket>
 
-    <inf-push-notifications
-      #notificationsComponent
-      [type]="notificationsType"
-      url="https://infrabel.be"
-      [notifications]="notifications"
-      [showButtons]="showNotifButtons"
-      seeAllUrl="https://infrabel.be"
-      (onClickNotification)="clickNotification($event)"
-      (onClear)="clearNotifications()"
-      (onShow)="showNotifications()"
-      (onHide)="hideNotifications()"
-      class="max-phone:hidden"
-    >
-      <notifications-template
-        #customTemplate
-        #notificationsCustomTemplate
-        [notificationsComponent]="notificationsComponent"
+      <!-- Notifications -->
+
+      <inf-push-notifications
+        #notificationsComponent
+        [type]="notificationsType"
+        url="https://infrabel.be"
         [notifications]="notifications"
+        [showButtons]="showNotifButtons"
+        seeAllUrl="https://infrabel.be"
+        (onClickNotification)="clickNotification($event)"
+        (onClear)="clearNotifications()"
+        (onShow)="showNotifications()"
+        (onHide)="hideNotifications()"
+        class="max-phone:hidden"
+      >
+        <notifications-template
+          #customTemplate
+          #notificationsCustomTemplate
+          [notificationsComponent]="notificationsComponent"
+          [notifications]="notifications"
+        />
+      </inf-push-notifications>
+
+      <!-- User menu -->
+      <inf-user-menu
+        [user]="user"
+        [showIcon]="showIcon"
+        [model]="userMenuItems"
       />
-    </inf-push-notifications>
 
-    <!-- User menu -->
-    <inf-user-menu
-      [user]="user"
-      [showIcon]="showIcon"
-      [model]="userMenuItems"
-    />
-
-    <!-- Help -->
-    <inf-help
-      #helpComponent
-      [faqItems]="faqItems"
-      [type]="helpType"
-      url="https://infrabel.be"
-      icon="far fa-message-question"
-      btnLabel="app.showFaq"
-      (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
-      class="max-desktop:hidden"
-    >
-      <help-template
-        #customTemplate
-        #helpCustomTemplate
+      <!-- Help -->
+      <inf-help
+        #helpComponent
         [faqItems]="faqItems"
-        [(visible)]="isHelpDialogVisible"
-        [helpComponent]="helpComponent"
+        [type]="helpType"
+        url="https://infrabel.be"
+        icon="far fa-message-question"
+        btnLabel="app.showFaq"
+        (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
+        class="max-desktop:hidden"
+      >
+        <help-template
+          #customTemplate
+          #helpCustomTemplate
+          [faqItems]="faqItems"
+          [(visible)]="isHelpDialogVisible"
+          [helpComponent]="helpComponent"
+        />
+      </inf-help>
+      <span class="header-navigation-separator"></span>
+      <!-- Language switch -->
+      <inf-language-switch
+        context="header"
+        class="max-desktop:hidden text-small"
       />
-    </inf-help>
-    <span class="header-navigation-separator"></span>
-    <!-- Language switch -->
-    <inf-language-switch
-      context="header"
-      class="max-desktop:hidden"
-    />
 
-    <!-- Theme switch -->
-    <inf-theme-switch class="max-desktop:hidden" />
-    <button
-      class="header-burger tablet:hidden"
-      (click)="toggleMobile()"
-    >
-      <span class="header-burger-line"></span>
-      <span class="header-burger-line"></span>
-      <span class="header-burger-line"></span>
-    </button>
+      <!-- Theme switch -->
+      <inf-theme-switch class="max-desktop:hidden" />
+      <button
+        class="header-burger"
+        (click)="toggleMobile()"
+      >
+        <span class="header-burger-line"></span>
+        <span class="header-burger-line"></span>
+        <span class="header-burger-line"></span>
+      </button>
+    </div>
   </div>
 </header>
 <p-sidebar
