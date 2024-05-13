@@ -5,7 +5,6 @@ import {
   EventEmitter,
   Input,
   Output,
-  booleanAttribute,
   signal,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
@@ -42,34 +41,23 @@ export interface Notification {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
-  @Input() seeAllUrl: string;
   @Output() onClickNotification: EventEmitter<Notification> =
     new EventEmitter();
   @Output() onClear: EventEmitter<any> = new EventEmitter();
   unreadNumber = signal('0');
   append = this;
   private _notifications: Notification[];
-  private _showButtons = false;
 
   get notifications() {
     return this._notifications;
   }
-  get showButtons() {
-    return this._showButtons;
-  }
+
   @Input({ required: true }) set notifications(val: Notification[]) {
     if (!val) return;
     this._notifications = val;
     this.unreadNumber.set(this._notifications.length.toString());
   }
-  @Input({ transform: booleanAttribute }) set showButtons(val: boolean) {
-    this._showButtons = val;
-    if (this._showButtons && !this.seeAllUrl) {
-      console.error(
-        'Please add a parameter "seeAllUrl" to Push notifications component',
-      );
-    }
-  }
+
   override show(event: any, target?: any) {
     super.show(event, target);
     this.unreadNumber.set('0');

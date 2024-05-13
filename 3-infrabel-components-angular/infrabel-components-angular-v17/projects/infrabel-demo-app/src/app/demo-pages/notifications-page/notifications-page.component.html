@@ -5,8 +5,7 @@
   <div class="section-box">
     <inf-push-notifications
       [notifications]="[]"
-      [showButtons]="true"
-      seeAllUrl="/header-navigation"
+      url="/header-navigation"
       (onClickNotification)="clickNotification($event)"
       (onClear)="clearNotifications()"
       (onShow)="showNotifications()"
@@ -17,49 +16,58 @@
     <inf-push-notifications
       #notificationsComponent
       [notifications]="notifications"
-      [showButtons]="false"
-      seeAllUrl="https://infrabel.be"
+      url="https://infrabel.be"
       (onClickNotification)="clickNotification($event)"
       (onClear)="clearNotifications()"
       (onShow)="showNotifications()"
       (onHide)="hideNotifications()"
     >
       @if (notifications && notifications?.length) {
-        <ul class="p-overlaypanel-nav" #customTemplate>
+        <ul
+          class="p-overlaypanel-nav"
+          #customTemplate
+        >
           @for (item of notifications; track item.id) {
             <li class="p-overlaypanel-navitem">
-                @if (item.url) {
-                  <inf-link [url]="item.url"
+              @if (item.url) {
+                <inf-link
+                  [url]="item.url"
                   styleClass="p-overlaypanel-navlink"
+                >
+                  <div
+                    class="flex-align-center"
+                    #customTemplate
                   >
-                    <div class="flex-align-center" #customTemplate>
-                      <div class="p-overlaypanel-navlinkicon">
-                        <i class="fa fa-icons"></i>
-                        <span>{{ 'infrabel.now' | translate }}</span>
-                      </div>
-                      <div>
-                        <h3>{{ item.title }}</h3>
-                        <small [innerHTML]="item.description | translate"></small>
-                      </div>
+                    <div class="p-overlaypanel-navlinkicon">
+                      <i class="fa fa-icons"></i>
+                      <span>{{ 'infrabel.now' | translate }}</span>
                     </div>
-                  </inf-link>
-                } @else {
-                  <p-button
-                    (click)="notificationsComponent.clickNotification(item)"
-                    styleClass="p-overlaypanel-navlink"
+                    <div>
+                      <h3>{{ item.title }}</h3>
+                      <small [innerHTML]="item.description | translate"></small>
+                    </div>
+                  </div>
+                </inf-link>
+              } @else {
+                <p-button
+                  (click)="notificationsComponent.clickNotification(item)"
+                  styleClass="p-overlaypanel-navlink"
+                >
+                  <div
+                    class="flex-align-center"
+                    #customTemplate
                   >
-                    <div class="flex-align-center" #customTemplate>
-                      <div class="p-overlaypanel-navlinkicon">
-                          <i class="fa fa-icons"></i>
-                          <span>{{ 'infrabel.now' | translate }}</span>
-                      </div>
-                      <div>
-                        <h3>{{ item.title }}</h3>
-                        <small [innerHTML]="item.description | translate"></small>
-                      </div>
+                    <div class="p-overlaypanel-navlinkicon">
+                      <i class="fa fa-icons"></i>
+                      <span>{{ 'infrabel.now' | translate }}</span>
                     </div>
-                  </p-button>
-                }
+                    <div>
+                      <h3>{{ item.title }}</h3>
+                      <small [innerHTML]="item.description | translate"></small>
+                    </div>
+                  </div>
+                </p-button>
+              }
             </li>
           }
         </ul>
@@ -69,8 +77,7 @@
   <div class="section-box">
     <inf-push-notifications
       [notifications]="notifications"
-      [showButtons]="false"
-      seeAllUrl="/header-navigation"
+      url="/header-navigation"
       (onClickNotification)="clickNotification($event)"
       (onClear)="clearNotifications()"
       (onShow)="showNotifications()"
@@ -80,8 +87,7 @@
   <div class="section-box">
     <inf-push-notifications
       [notifications]="notifications"
-      [showButtons]="true"
-      seeAllUrl="/header-navigation"
+      url="/header-navigation"
       (onClickNotification)="clickNotification($event)"
       (onClear)="clearNotifications()"
       (onShow)="showNotifications()"

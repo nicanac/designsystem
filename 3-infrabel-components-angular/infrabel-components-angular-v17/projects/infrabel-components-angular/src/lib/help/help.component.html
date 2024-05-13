@@ -9,7 +9,7 @@
     [url]="url"
   ></inf-link>
 } @else {
-  @if (customTemplate) {
+  @if (type === 'custom' && customTemplate) {
     <ng-content></ng-content>
   } @else {
     <p-overlayPanel

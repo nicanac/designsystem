@@ -80,7 +80,7 @@ export class SearchBarComponent implements AfterContentInit {
   }
 
   toggle(e: any) {
-    if (this.customTemplate) {
+    if (this.type === 'custom' && !!this.customTemplate) {
       this.onClickToggleBtn.emit(e);
       return;
     }
@@ -97,6 +97,7 @@ export class SearchBarComponent implements AfterContentInit {
     this.bindDocumentClickListener();
     setTimeout(() => {
       this.ac.inputEL?.nativeElement.focus();
+      this.ac.inputEL?.nativeElement.classList.add('is-focused');
     });
   }
 

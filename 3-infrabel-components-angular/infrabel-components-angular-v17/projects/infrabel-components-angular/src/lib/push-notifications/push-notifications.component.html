@@ -87,23 +87,21 @@
           </ul>
         </div>
       }
-      @if (showButtons) {
-        <div class="p-overlaypanel-footer">
-          <div class="p-overlaypanel-buttons">
-            <inf-link
-              displayAsButton
-              [url]="seeAllUrl"
-              [buttonText]="true"
-              linkLabel="infrabel.seeAll"
-            ></inf-link>
-            <p-button
-              [text]="true"
-              (click)="clear()"
-              >{{ 'infrabel.clearAll' | translate }}</p-button
-            >
-          </div>
+      <div class="p-overlaypanel-footer">
+        <div class="p-overlaypanel-buttons">
+          <inf-link
+            displayAsButton
+            [url]="url"
+            [buttonText]="true"
+            linkLabel="infrabel.seeAll"
+          ></inf-link>
+          <p-button
+            [text]="true"
+            (click)="clear()"
+            >{{ 'infrabel.clearAll' | translate }}</p-button
+          >
         </div>
-      }
+      </div>
     }
   </p-overlayPanel>
 
