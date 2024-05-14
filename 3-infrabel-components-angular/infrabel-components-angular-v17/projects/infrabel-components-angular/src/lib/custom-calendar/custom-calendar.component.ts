@@ -26,17 +26,17 @@ import { PositionDirective } from '../position/position.directive';
   standalone: true,
   imports: [
     ButtonModule,
+    CalendarDirective,
     CalendarModule,
-    NgClass,
-    OverlayPanelModule,
+    DatePipe,
     FormsModule,
-    ReactiveFormsModule,
     InputTextModule,
     InputMaskModule,
-    TranslateModule,
-    CalendarDirective,
+    NgClass,
+    OverlayPanelModule,
     PositionDirective,
-    DatePipe
+    ReactiveFormsModule,
+    TranslateModule
   ],
   providers: [
     DatePipe,
@@ -54,8 +54,8 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refinputfield') inputMaskField!: InputMask;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
 
-  @Input() name: string | undefined;
-  @Input() placeholder: string | undefined;
+  @Input() name?: string;
+  @Input() placeholder?: string;
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths = 1;
@@ -63,19 +63,18 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabledDays: number[];
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
-  @Input() inputStyleClass: string | undefined;
-  @Input() formControl: FormControl | undefined;
-  @Input() model: NgModel | undefined;
+  @Input() inputStyleClass?: string;
+  @Input() formControl?: FormControl;
+  @Input() model?: NgModel;
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onComplete: EventEmitter<any> = new EventEmitter<any>();
 
-  focus: boolean | null;
+  focus: boolean | null = null;
 
-  selectedValue: Date | Date[] | undefined;
-
-  selectedInputValue: string | undefined;
+  selectedValue?: Date | Date[];
+  selectedInputValue?: string;
 
   private _rangeSeparator = ' - ';
   private _mask = '99/99/9999';
@@ -98,20 +97,14 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   get valid(): boolean {
-    if (!!this.formControl) {
-      return this.formControl.valid;
-    }
-    if (!!this.model) {
-      return this.model.valid;
-    }
-    return true;
+    return this.formControl?.valid ?? this.model?.valid ?? true;
   }
-
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
       this._selectionMode = value;
-      this._mask = this.isRangeSelection() ?
-        `99/99/9999${this._rangeSeparator}99/99/9999` : '99/99/9999';
+      this._mask = this.isRangeSelection()
+        ? `99/99/9999${this._rangeSeparator}99/99/9999`
+        : '99/99/9999';
     }
   }
 
@@ -119,10 +112,8 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   onTouched: (dates: Date | Date[] | undefined) => void = () => {};
 
   writeValue(value: Date | Date[] | undefined): void {
-    if (!!value) {
-      this.selectedValue = value;
-      this.selectedInputValue = this.transform(value);
-    }
+    this.selectedValue = value;
+    this.selectedInputValue = this.transform(value);
   }
 
   registerOnChange(fn: (value: Date | Date[] | undefined) => void): void {
@@ -230,44 +221,30 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     return !this.valid ? 'ng-invalid' : '';
   }
 
-  private transform(value: Date | Date[] | undefined): string | undefined {
-    if (this.isSingleSelection()) {
-      const date = value as Date;
-      return !!date ? this.datePipe.transform(date, this.dateFormat) : '';
-    }
-    if (this.isRangeSelection()) {
-      const datesRange = value as Date[];
-      if (!datesRange?.[0] || !datesRange?.[1]) {
-        return undefined;
-      }
-      const startDate = this.datePipe.transform(datesRange[0], this.dateFormat);
-      const endDate = this.datePipe.transform(datesRange[1], this.dateFormat);
-      return `${startDate} - ${endDate}`;
+  private parseFromInputField(text: string | undefined): Date | Date[] | null {
+    if (!text?.trim())
+      return undefined;
+    if (this.isSingleSelection())
+      return this.parseDate(text);
+    const tokens = text.split(this._rangeSeparator);
+    if (tokens?.length === 2) {
+      const [date1, date2] = tokens.map(t => this.parseDate(t.trim()));
+      return date1 && date2 ? [date1, date2] : undefined;
     }
     return undefined;
   }
 
-  private parseFromInputField(text: string): Date | Date[] | null {
-    if (!text || text.trim().length === 0) {
-      return undefined;
-    }
+  private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
-      return this.parseDate(text);
+      const date = value as Date;
+      return date ? this.datePipe.transform(date, this.dateFormat) : '';
     }
-    if (this.isRangeSelection) {
-      const tokens = text.split(this._rangeSeparator);
-      if (tokens?.length !== 2) {
-        return undefined;
+    if (this.isRangeSelection()) {
+      const datesRange = value as Date[];
+      if (datesRange?.length === 2) {
+        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this.dateFormat));
+        return `${startDate} - ${endDate}`;
       }
-      if (!tokens[0] || !tokens[1]) {
-        return undefined;
-      }
-      const date1 = this.parseDate(tokens[0].trim());
-      const date2 = this.parseDate(tokens[1].trim());
-      if (!date1 || !date2) {
-        return undefined;
-      }
-      return [ date1, date2 ];
     }
     return undefined;
   }
