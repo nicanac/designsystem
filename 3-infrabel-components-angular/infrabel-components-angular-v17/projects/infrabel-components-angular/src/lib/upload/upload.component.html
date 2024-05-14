@@ -35,8 +35,8 @@
   infFileUploadDragDrop
 >
   <ng-template pTemplate="content">
-    <div class="default-container">
-      <i class="fa-regular fa-cloud-arrow-up"></i>
+    <div class="file-upload-container default-container">
+      <i class="file-upload-icon fa fa-folder-upload"></i>
       <p>
         {{ 'infrabel.upload.defaultLabel' | translate }} <br>
         {{ 'infrabel.upload.or' | translate }}
@@ -52,25 +52,25 @@
           {{ 'infrabel.upload.browse' | translate }}
         </p-button>
       </p>
-      <small class="color-text-light">
+      <small [ngClass]="{ 'color-text-light': disabled === false }">
         {{ 'infrabel.upload.supportedFiles' | translate
         }}{{ filesSupportedText }}
       </small>
     </div>
-    <div class="dragged-container hidden">
-      <p>{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
-      <p>{{ 'infrabel.upload.draggedLabel2' | translate }}</p>
+    <div class="file-upload-container --dragged dragged-container hidden">
+      <p class="mb-0">{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
+      <small>{{ 'infrabel.upload.draggedLabel2' | translate }}</small>
     </div>
   </ng-template>
 </p-fileUpload>
-<br><br>
-<form [formGroup]="uploadForm">
+<form [formGroup]="uploadForm" [ngClass]="{ 'mt-l': disabled === false }" >
   <div
     class="input-wrapper"
     [ngClass]="{ 'hidden': disabled === true }"
   >
   <label for="">URL Document</label>
     <span class="p-input-icon-right">
+      <i class="far fa-arrow-up-from-bracket"></i>
       <input
         pInputText
         class="input-url-document"
