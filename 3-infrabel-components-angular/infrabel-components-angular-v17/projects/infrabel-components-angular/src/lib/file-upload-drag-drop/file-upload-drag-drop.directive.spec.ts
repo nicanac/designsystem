@@ -54,8 +54,8 @@ describe('FileUploadDragDropDirective', () => {
     expect(targetElement).toBeTruthy();
     const defaultElement = fqs<HTMLElement>('.default-container');
     const draggedElement = fqs<HTMLElement>('.dragged-container');
-    expect(defaultElement.classList).not.toContain('nodisplay');
-    expect(draggedElement.classList).toContain('nodisplay');
+    expect(defaultElement.classList).not.toContain('hidden');
+    expect(draggedElement.classList).toContain('hidden');
   });
 
   it('should show dragged and hide default containers if trigger dragover event', () => {
@@ -64,8 +64,8 @@ describe('FileUploadDragDropDirective', () => {
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
     const draggedElement = fqs('.dragged-container') as HTMLElement;
-    expect(defaultElement.classList).toContain('nodisplay');
-    expect(draggedElement.classList).not.toContain('nodisplay');
+    expect(defaultElement.classList).toContain('hidden');
+    expect(draggedElement.classList).not.toContain('hidden');
   });
 
   it('should show default and hide dragged containers if trigger drop event', () => {
@@ -74,8 +74,8 @@ describe('FileUploadDragDropDirective', () => {
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
     const draggedElement = fqs('.dragged-container') as HTMLElement;
-    expect(defaultElement.classList).not.toContain('nodisplay');
-    expect(draggedElement.classList).toContain('nodisplay');
+    expect(defaultElement.classList).not.toContain('hidden');
+    expect(draggedElement.classList).toContain('hidden');
   });
 
   it('should show default and hide dragged containers if trigger blur event', () => {
@@ -84,7 +84,7 @@ describe('FileUploadDragDropDirective', () => {
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
     const draggedElement = fqs('.dragged-container') as HTMLElement;
-    expect(defaultElement.classList).not.toContain('nodisplay');
-    expect(draggedElement.classList).toContain('nodisplay');
+    expect(defaultElement.classList).not.toContain('hidden');
+    expect(draggedElement.classList).toContain('hidden');
   });
 });

@@ -1,3 +1,8 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
 ::ng-deep {
 
   .p-fileupload-buttonbar {
@@ -16,27 +21,6 @@
     display: none;
   }
 }
-
-.nodisplay {
-  display: none;
-}
-
-.uploaded-failed-row {
-  border-color: red;
-}
-
-.upload-error-message {
-  color: red;
-}
-
-.rename-file-error-message {
-  color: red;
-}
-
-.url-document-error-message {
-  color: red;
-}
-
 .input-success-file {
   border-width: 0;
 }

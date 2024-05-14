@@ -8,7 +8,7 @@ import { FileUpload } from 'primeng/fileupload';
   standalone: true
 })
 export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
-  private noDisplayClass = 'nodisplay';
+  private noDisplayClass = 'hidden';
 
   private defaultElement: HTMLElement | undefined;
   private draggedElement: HTMLElement | undefined;

@@ -47,6 +47,11 @@
         top: 0;
         right: 0;
     }
+
+    
+    .p-button {
+        margin-top: var(--spacing-l);
+    }
 }
 
 .input-helper {
@@ -89,6 +94,8 @@
 
     .p-radiobutton-list + &,
     .p-checkbox-list + & {
-            margin-top: calc(#{var(--spacing-l)} - .6rem);
+        margin-top: calc(#{var(--spacing-l)} - .6rem);
     }
+
 }
+
