@@ -12,6 +12,7 @@ export * from './lib/carousel-nav-buttons-directive/carousel-nav-buttons.directi
 export * from './lib/catalog/catalog.component';
 export * from './lib/circle-stepper/circle-stepper.component';
 export * from './lib/counter/counter.directive';
+export * from './lib/custom-calendar/custom-calendar.component';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
 export * from './lib/env/env.directive';
@@ -38,7 +39,6 @@ export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/position/position.directive';
 export * from './lib/push-notifications/push-notifications.component';
 export * from './lib/reorderable-row/reorderable-row.directive';
-export * from './lib/range-calendar/range-calendar.component';
 export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/search-bar/search-bar.component';
 export * from './lib/shopping-basket/shopping-basket.component';
@@ -59,4 +59,7 @@ export * from './lib/upload/upload.component';
 export * from './lib/user-menu/user-menu.component';
 export * from './lib/tabs-directives/tab-view-directive';
 export * from './lib/tabs-directives/tabs-nav-button-directive';
+export * from './lib/validators/dates-validator.service';
+export * from './lib/validators-directives/dates-between.directive';
+export * from './lib/validators-directives/dates-range.directive';
 
