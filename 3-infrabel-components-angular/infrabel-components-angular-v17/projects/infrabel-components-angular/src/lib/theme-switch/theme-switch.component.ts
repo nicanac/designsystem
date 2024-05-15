@@ -27,6 +27,8 @@ export class ThemeSwitchComponent implements OnInit {
 
   private window: Window;
   private stylesheet: HTMLLinkElement;
+  private styleTag: HTMLStyleElement;
+  private isAnimationForced = false;
   private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
 
@@ -54,9 +56,15 @@ export class ThemeSwitchComponent implements OnInit {
   }
 
   switchTheme() {
+    this.resetAnimationTiming();
+    
     const theme = this.isLightTheme ? 'light' : 'dark';
     this.setTheme(theme);
     this.changeTheme.emit(theme);
+    
+    setTimeout(() => {
+      this.resetAnimationTiming(false);
+    }, 1000);
   }
 
   private initTheme(): void {
@@ -107,6 +115,22 @@ export class ThemeSwitchComponent implements OnInit {
     this.stylesheet.id = 'style-mode';
     this.stylesheet.rel = 'stylesheet';
     this.document.head.appendChild(this.stylesheet);
+  }
+
+  private resetAnimationTiming(init = true) {
+    if (!init) {
+      this.styleTag.remove();
+      this.isAnimationForced = false;
+    }
+    else {
+      if(!this.isAnimationForced) {
+        this.styleTag = this.document.createElement('style');
+        this.styleTag.id = 'style-reset-animation';
+        this.styleTag.innerHTML = ' * { transition: all 0s linear !important; } ';
+        this.document.head.appendChild(this.styleTag);
+        this.isAnimationForced = true;
+      }
+    }
   }
 
   private setStylesheet(theme: Theme) {
