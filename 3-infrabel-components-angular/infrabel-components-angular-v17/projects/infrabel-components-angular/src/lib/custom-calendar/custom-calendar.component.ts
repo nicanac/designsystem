@@ -12,7 +12,7 @@ import {
 import { DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
@@ -20,6 +20,7 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { PositionDirective } from '../position/position.directive';
+import { InfUtils } from '../inf-utils';
 
 @Component({
   selector: 'inf-custom-calendar',
@@ -59,6 +60,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths = 1;
+  @Input() hourFormat = '24';
   @Input() disabledDates: Date[];
   @Input() disabledDays: number[];
   @Input() defaultDate: Date;
@@ -76,13 +78,35 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   selectedValue?: Date | Date[];
   selectedInputValue?: string;
 
+  private _showTime = false;
+  private _showSeconds = false;
   private _rangeSeparator = ' - ';
   private _mask = '99/99/9999';
   private _dateFormat = 'dd/MM/yyyy';
   private _selectionMode: 'single' | 'range' = 'single';
-  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
+  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})(?: (\\d{2})\\:(\\d{2})(?:\\:(\\d{2}))?)?$';
 
-  constructor(private datePipe: DatePipe) {}
+  private _hourSpanUnit = 'h';
+  private _minuteSpanUnit = 'm';
+  private _secondSpanUnit = 's';
+
+  private _currentFormat: string;
+
+  private destroy$ = InfUtils.destroy();
+
+  constructor(private datePipe: DatePipe, private translate: TranslateService) {
+    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
+      this._hourSpanUnit = this.translate.instant('infrabel.units.hour.short');
+    });
+  }
+
+  get showTime(): boolean {
+    return this._showTime;
+  }
+
+  get showSeconds(): boolean {
+    return this._showSeconds;
+  }
 
   get dateFormat(): string {
     return this._dateFormat;
@@ -99,12 +123,36 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   get valid(): boolean {
     return this.formControl?.valid ?? this.model?.valid ?? true;
   }
+
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
       this._selectionMode = value;
+      this._currentFormat = this.dateFormat;
       this._mask = this.isRangeSelection()
         ? `99/99/9999${this._rangeSeparator}99/99/9999`
         : '99/99/9999';
+    }
+  }
+
+  @Input() set showTime(showTime: boolean) {
+    this._showTime = showTime;
+    if (showTime) {
+      this._currentFormat = `${this.dateFormat} HH:mm`;
+      const dateTimeMask = '99/99/9999 99:99';
+      this._mask = this.isRangeSelection()
+        ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
+        : dateTimeMask;
+    }
+  }
+
+  @Input() set showSeconds(showSeconds: boolean) {
+    this._showSeconds = showSeconds;
+    if (showSeconds) {
+      this._currentFormat = `${this.dateFormat} HH:mm:ss`;
+      const dateTimeMask = '99/99/9999 99:99:99';
+      this._mask = this.isRangeSelection()
+        ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
+        : dateTimeMask;
     }
   }
 
@@ -237,12 +285,12 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
-      return date ? this.datePipe.transform(date, this.dateFormat) : '';
+      return date ? this.datePipe.transform(date, this._currentFormat) : '';
     }
     if (this.isRangeSelection()) {
       const datesRange = value as Date[];
       if (datesRange?.length === 2) {
-        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this.dateFormat));
+        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this._currentFormat));
         return `${startDate} - ${endDate}`;
       }
     }
@@ -255,12 +303,19 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     if (!match) {
       return undefined;
     }
-    const [, day, month, year] = match.map(Number);
-    const date = new Date(year, month - 1, day);
+    const [, day, month, year, hour, min, sec] = match.map(Number);
+    const hours = !hour ? 0 : hour;
+    const minutes = !min ? 0 : min;
+    const seconds = !sec ? 0 : sec;
+    const date = new Date(year, month - 1, day, hours, minutes, seconds);
+
     if (
       date.getFullYear() !== year ||
       date.getMonth() + 1 !== month ||
-      date.getDate() !== day
+      date.getDate() !== day  ||
+      date.getHours() !== hours ||
+      date.getMinutes() !== minutes ||
+      date.getSeconds() !== seconds
     ) {
       return undefined;
     }
