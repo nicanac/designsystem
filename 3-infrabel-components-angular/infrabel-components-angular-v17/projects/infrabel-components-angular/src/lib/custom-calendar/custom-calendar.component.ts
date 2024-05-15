@@ -12,7 +12,7 @@ import {
 import { DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
@@ -20,7 +20,6 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { PositionDirective } from '../position/position.directive';
-import { InfUtils } from '../inf-utils';
 
 @Component({
   selector: 'inf-custom-calendar',
@@ -60,7 +59,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() minDate: Date;
   @Input() maxDate: Date;
   @Input() numberOfMonths = 1;
-  @Input() hourFormat = '24';
   @Input() disabledDates: Date[];
   @Input() disabledDays: number[];
   @Input() defaultDate: Date;
@@ -83,22 +81,13 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   private _rangeSeparator = ' - ';
   private _mask = '99/99/9999';
   private _dateFormat = 'dd/MM/yyyy';
+  private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
   private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})(?: (\\d{2})\\:(\\d{2})(?:\\:(\\d{2}))?)?$';
 
-  private _hourSpanUnit = 'h';
-  private _minuteSpanUnit = 'm';
-  private _secondSpanUnit = 's';
-
   private _currentFormat: string;
 
-  private destroy$ = InfUtils.destroy();
-
-  constructor(private datePipe: DatePipe, private translate: TranslateService) {
-    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
-      this._hourSpanUnit = this.translate.instant('infrabel.units.hour.short');
-    });
-  }
+  constructor(private datePipe: DatePipe) {}
 
   get showTime(): boolean {
     return this._showTime;
@@ -110,6 +99,10 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   get dateFormat(): string {
     return this._dateFormat;
+  }
+
+  get hourFormat(): string {
+    return this._hourFormat;
   }
 
   get selectionMode(): 'single' | 'range' {
