@@ -1,6 +1,7 @@
 .p-inputswitch-wrapper {
     display: flex;
     align-items: center;
+    justify-content: start;
     gap: var(--spacing-m);
 
     &.--reverse {

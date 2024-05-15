@@ -18,8 +18,14 @@
 
     @include media('min', 'phone') {
         width: 35rem;
+
+        &:has(.action-menu) {
+            --overlaypanel-padding: var(--spacing-s);
+
+            width: 30rem;
+        }
     }
-    
+
 }
 
 .p-overlaypanel-content {

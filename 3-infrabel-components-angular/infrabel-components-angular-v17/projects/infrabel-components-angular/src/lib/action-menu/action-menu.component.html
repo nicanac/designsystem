@@ -1,0 +1,110 @@
+@if (popup) {
+  <p-overlayPanel
+    #overlay
+    [infPosition]="overlay"
+    [infPositionFrom]="target"
+    [dismissable]="true"
+    styleClass="action-menu"
+  >
+    <ng-container
+      *ngTemplateOutlet="
+        groupTemplate;
+        context: {
+          items: model,
+          level: 1
+        }
+      "
+    />
+  </p-overlayPanel>
+} @else {
+  <ng-container
+    *ngTemplateOutlet="
+      groupTemplate;
+      context: {
+        items: model,
+        level: 1
+      }
+    "
+  />
+}
+<ng-template
+  #groupTemplate
+  let-items="items"
+  let-level="level"
+  ><ul
+    role="menu"
+    [class]="'action-menu action-menu--level-' + level"
+  >
+    @for (item of items; track item) {
+      @if (item.separator) {
+        <li
+          class="action-menu-separator"
+          role="separator"
+        ></li>
+      } @else {
+        <li>
+          @if (item.inputSwitch) {
+            @if (itemSwitchTemplate) {
+              <ng-template
+                *ngTemplateOutlet="
+                  itemSwitchTemplate;
+                  context: { $implicit: item }
+                "
+              ></ng-template>
+            } @else {
+              Please add &lt;ng-template infTemplate="itemSwitch"&gt;
+            }
+          } @else if (item.routerLink || item.url) {
+            <inf-link
+              [url]="item.url ?? item.routerLink"
+              [icon]="item.icon"
+              [iconPos]="item.iconPos"
+              [linkLabel]="item.label"
+              (onClick)="closeMenu()"
+              styleClass="action-menu-link"
+            />
+          } @else if (item.items) {
+            <button
+              pButton
+              #btn
+              type="button"
+              [disabled]="item.disabled"
+              [attr.aria-expanded]="item.expanded"
+              [label]="item.label | translate"
+              [icon]="item.icon"
+              [iconPos]="item.iconPos"
+              class="action-menu-link"
+              [class]="{ '--expanded': item.expanded }"
+              (click)="toggleMenuItem(item, subMenu)"
+            ></button>
+            <div
+              #subMenu
+              class="action-submenu"
+              [hidden]="!item.expanded"
+              (keydown)="keydown($event, btn)"
+            >
+              <ng-container
+                *ngTemplateOutlet="
+                  groupTemplate;
+                  context: {
+                    items: item.items,
+                    level: level + 1
+                  }
+                "
+              />
+            </div>
+          } @else {
+            <p-button
+              [icon]="item.icon"
+              [label]="item.label"
+              [iconPos]="item.iconPos"
+              [disabled]="item.disabled"
+              styleClass="action-menu-link"
+              (click)="!item.disabled && clickItem($event, item)"
+            ></p-button>
+          }
+        </li>
+      }
+    }
+  </ul>
+</ng-template>

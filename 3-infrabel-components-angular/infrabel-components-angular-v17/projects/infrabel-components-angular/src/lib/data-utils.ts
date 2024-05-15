@@ -1,10 +1,5 @@
 import { MenuItem } from 'primeng/api';
-import {
-  User,
-  FaqItem,
-  InfMegaMenuItem,
-  ShoppingBasketItem,
-} from '../public-api';
+import { User, FaqItem, ShoppingBasketItem, InfMenuItem } from '../public-api';
 import { TranslateService } from '@ngx-translate/core';
 const randomDate = (start: Date, end: Date) =>
   new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
@@ -97,7 +92,7 @@ export const randomNotifications = [
     icon: 'far fa-sun',
   },
 ];
-export const subnavItems: InfMegaMenuItem[] = [
+export const subnavItems: InfMenuItem[] = [
   {
     label: 'Products',
     items: [
