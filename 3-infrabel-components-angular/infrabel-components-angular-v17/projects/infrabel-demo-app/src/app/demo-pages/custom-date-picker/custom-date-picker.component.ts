@@ -67,6 +67,9 @@ export class CustomDatePickerComponent implements OnInit {
   dateTimeFormGroup: FormGroup;
   dateTimesFormGroup: FormGroup;
 
+  dateTimeSecondFormGroup: FormGroup;
+  dateTimeSecondsFormGroup: FormGroup;
+
   displayFormatDate = 'dd/MM/YYYY';
   displayFormatDateTime = 'dd/MM/yyyy HH:mm:ss';
 
@@ -96,6 +99,14 @@ export class CustomDatePickerComponent implements OnInit {
     return this.dateTimesFormGroup.get('dateTimes') as FormControl;
   }
 
+  get dateTimeSecondFormControl(): FormControl {
+    return this.dateTimeSecondFormGroup.get('dateTime') as FormControl;
+  }
+
+  get dateTimeSecondsFormControl(): FormControl {
+    return this.dateTimeSecondsFormGroup.get('dateTimes') as FormControl;
+  }
+
   ngOnInit(): void {
     this.dateFormGroup = this.formBuilder.group({
       date: [ new Date(), [
@@ -117,6 +128,19 @@ export class CustomDatePickerComponent implements OnInit {
       ]]
     });
     this.dateTimesFormGroup = this.formBuilder.group({
+      dateTimes: [ [ this.yesterday(), this.tomorrow() ], [
+        Validators.required,
+        this.datesValidator.between(this.minDate, this.maxDate),
+        this.datesValidator.range()
+      ]]
+    });
+    this.dateTimeSecondFormGroup = this.formBuilder.group({
+      dateTime: [ new Date(), [
+        Validators.required,
+        this.datesValidator.between(this.minDate, this.maxDate)
+      ]]
+    });
+    this.dateTimeSecondsFormGroup = this.formBuilder.group({
       dateTimes: [ [ this.yesterday(), this.tomorrow() ], [
         Validators.required,
         this.datesValidator.between(this.minDate, this.maxDate),

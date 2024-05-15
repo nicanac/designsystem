@@ -241,7 +241,7 @@
     </form>
   </div>
   <div class="section-box">
-    <h5>Reactive Forms For Single Custom Calendar With Time</h5>
+    <h5>Reactive Forms For Single Custom Calendar And Time</h5>
     <form
       [formGroup]="dateTimeFormGroup"
       (ngSubmit)="onReactiveFormSubmit(dateTimeFormControl)"
@@ -270,7 +270,7 @@
     </div>
   </div>
   <div class="section-box">
-    <h5>Reactive Forms For Range Custom Calendar With Time</h5>
+    <h5>Reactive Forms For Range Custom Calendar And Time</h5>
     <form
       [formGroup]="dateTimesFormGroup"
       (ngSubmit)="onReactiveFormSubmit(dateTimesFormControl)"
@@ -385,8 +385,69 @@
       </div>
     </form>
   </div>
-
-
-
-
+  <div class="section-box --large">
+    <h5>Reactive Forms For Single Custom Calendar And Time With Seconds</h5>
+    <form
+      [formGroup]="dateTimeSecondFormGroup"
+      (ngSubmit)="onReactiveFormSubmit(dateTimeSecondFormControl)"
+      novalidate
+    >
+      <inf-custom-calendar
+        name="infcal13"
+        selectionMode="single"
+        [showTime]="true"
+        [showSeconds]="true"
+        [minDate]="minDate"
+        [maxDate]="maxDate"
+        [formControl]="dateTimeSecondFormControl">
+      </inf-custom-calendar>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <br/>
+      <p [ngClass]="{ 'error': dateTimeSecondFormControl.valid === false }">Value: {{ dateTimeSecondFormControl.value | date : displayFormatDateTime }}</p>
+      <p [ngClass]="{ 'error': dateTimeSecondFormControl.valid === false }">Valid: {{ dateTimeSecondFormControl.valid }}</p>
+      @if (dateTimeSecondFormControl.hasError('required')) {
+        <p class="error">Error: Date required</p>
+      }
+      @if(dateTimeSecondFormControl.hasError('between')) {
+        <p class="error">Error: {{ dateTimeSecondFormControl.value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+      }
+    </div>
+  </div>
+  <div class="section-box --large">.
+    <h5>Reactive Forms For Range Custom Calendar And Time With Seconds</h5>
+    <form
+      [formGroup]="dateTimeSecondsFormGroup"
+      (ngSubmit)="onReactiveFormSubmit(dateTimeSecondsFormControl)"
+      novalidate
+    >
+      <inf-custom-calendar
+        name="infcal14"
+        selectionMode="range"
+        [showTime]="true"
+        [showSeconds]="true"
+        [minDate]="minDate"
+        [maxDate]="maxDate"
+        [formControl]="dateTimeSecondsFormControl">
+      </inf-custom-calendar>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <br/>
+      <p [ngClass]="{ 'error': dateTimeSecondsFormControl.valid === false }">
+        Value: {{ dateTimeSecondsFormControl.value?.[0] | date : displayFormatDateTime }} {{ dateTimeSecondsFormControl.value?.[1] | date : displayFormatDateTime }}
+      </p>
+      <p [ngClass]="{ 'error': dateTimeSecondsFormControl.valid === false }">Valid: {{ dateTimeSecondsFormControl.valid }}</p>
+      @if(dateTimeSecondsFormControl.hasError('required')) {
+        <p class="error">Error: Dates required</p>
+      }
+      @if(dateTimeSecondsFormControl.hasError('between')) {
+        <p class="error">Error: {{ dateTimeSecondsFormControl.getError('between').value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+      }
+      @if(dateTimeSecondsFormControl.hasError('range')) {
+        <p class="error">Error: {{ dateTimeSecondsFormControl.value?.[0] | date : displayFormatDateTime }} greater than {{ dateTimeSecondsFormControl.value?.[1] | date : displayFormatDateTime }}</p>
+      }
+    </div>
+  </div>
 </section>
