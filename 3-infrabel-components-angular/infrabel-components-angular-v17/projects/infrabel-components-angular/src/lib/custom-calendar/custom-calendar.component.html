@@ -5,8 +5,8 @@
 >
   <i
     [ngClass]="{
-      'fa fa-calendar': (showTime === false) && (showSeconds === false),
-      'far fa-timer pointer-events-none': (showTime === true) || (showSeconds === true)
+      'fa fa-calendar': showTime === false,
+      'far fa-timer pointer-events-none': showTime === true
     }"
     (click)="showPanel($event)"
   ></i>
