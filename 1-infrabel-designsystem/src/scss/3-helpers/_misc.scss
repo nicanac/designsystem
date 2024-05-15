@@ -1,0 +1,6 @@
+body.freeze-animation {
+    &,
+    * {
+        transition-property: none !important;
+    }
+}

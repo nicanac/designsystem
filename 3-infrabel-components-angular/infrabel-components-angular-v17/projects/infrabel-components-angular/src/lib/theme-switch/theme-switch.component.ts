@@ -27,8 +27,7 @@ export class ThemeSwitchComponent implements OnInit {
 
   private window: Window;
   private stylesheet: HTMLLinkElement;
-  private styleTag: HTMLStyleElement;
-  private isAnimationForced = false;
+  private isAnimationFrozen = false;
   private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
 
@@ -56,14 +55,14 @@ export class ThemeSwitchComponent implements OnInit {
   }
 
   switchTheme() {
-    this.resetAnimationTiming();
+    this.freezeAnimations();
     
     const theme = this.isLightTheme ? 'light' : 'dark';
     this.setTheme(theme);
     this.changeTheme.emit(theme);
     
     setTimeout(() => {
-      this.resetAnimationTiming(false);
+      this.freezeAnimations(false);
     }, 1000);
   }
 
@@ -117,18 +116,15 @@ export class ThemeSwitchComponent implements OnInit {
     this.document.head.appendChild(this.stylesheet);
   }
 
-  private resetAnimationTiming(init = true) {
+  private freezeAnimations(init = true) {
     if (!init) {
-      this.styleTag.remove();
-      this.isAnimationForced = false;
+      this.renderer.removeClass(this.document.body, 'freeze-animation');
+      this.isAnimationFrozen = false;
     }
     else {
-      if(!this.isAnimationForced) {
-        this.styleTag = this.document.createElement('style');
-        this.styleTag.id = 'style-reset-animation';
-        this.styleTag.innerHTML = ' * { transition: all 0s linear !important; } ';
-        this.document.head.appendChild(this.styleTag);
-        this.isAnimationForced = true;
+      if(!this.isAnimationFrozen) {
+        this.renderer.addClass(this.document.body, 'freeze-animation');
+        this.isAnimationFrozen = true;
       }
     }
   }
