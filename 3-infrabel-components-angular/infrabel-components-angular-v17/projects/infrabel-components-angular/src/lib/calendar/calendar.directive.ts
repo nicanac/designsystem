@@ -35,7 +35,7 @@ export class CalendarDirective implements AfterViewInit {
       this.minuteSpanUnit.innerText = 'm';
       this.secondSpanUnit.innerText = 's';
 
-      if (this.overlayPanel) {
+      if (this.overlayPanel && this.calendar.inline) {
         this.overlayPanel.onShow
           .pipe(this.destroy$())
           .subscribe(() => this.insertUnits());
