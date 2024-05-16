@@ -13,7 +13,7 @@ import { Menu } from 'primeng/menu';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
 import { TieredMenu } from 'primeng/tieredmenu';
-import { take, tap } from 'rxjs';
+import { filter, fromEvent, take, takeUntil, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 export enum overlayCls {
   TOP = 'p-overlay--top',
@@ -31,6 +31,7 @@ export class OverlayDirective {
   private el: HTMLElement;
   private triggerEl: HTMLElement;
   private onShowEvent: EventEmitter<any>;
+  private onHideEvent: EventEmitter<any>;
   private overlay: Element;
   constructor(
     private renderer: Renderer2,
@@ -49,9 +50,11 @@ export class OverlayDirective {
     this._host = val;
     this.el = this._host.el.nativeElement;
     this.onShowEvent = this.host.onShow;
+    this.onHideEvent = this.host.onHide;
 
     if (this.host instanceof MultiSelect) {
       this.onShowEvent = this.host.onPanelShow;
+      this.onHideEvent = this.host.onPanelHide;
     }
 
     if (this.host instanceof TieredMenu) {
@@ -92,19 +95,46 @@ export class OverlayDirective {
           this.el.querySelector('.p-overlay') ||
           this.document.body.querySelector('.p-overlay');
         this.getPositionAndAddClass();
-        if (
-          this._host instanceof Dropdown ||
-          this._host instanceof MultiSelect
-        ) {
-          const itemsWrapper =
-            this._host.itemsWrapper ?? this._host.itemsViewChild.nativeElement;
-          this.renderer.addClass(
-            itemsWrapper.querySelector('.p-focus'),
-            'is-focused',
-          );
-        }
+        this.handleFocus();
       });
     });
+  }
+
+  private handleFocus() {
+    if (this._host instanceof Dropdown || this._host instanceof MultiSelect) {
+      const overlay = this._host.overlayViewChild?.el?.nativeElement;
+      const filterInput = overlay?.querySelector('.p-dropdown-filter');
+      this.addFocusedClass(overlay?.querySelector('.p-focus'), filterInput);
+      if (filterInput)
+        fromEvent(filterInput, 'mousedown')
+          .pipe(takeUntil(this.onHideEvent))
+          .subscribe(() =>
+            this.addFocusedClass(
+              overlay?.querySelector('.p-focus'),
+              filterInput,
+            ),
+          );
+    }
+  }
+
+  private addFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.addClass(focusedEl, 'is-focused');
+    if (filterInput) this.renderer.addClass(filterInput, 'is-focused');
+
+    fromEvent(document, 'keydown')
+      .pipe(
+        filter(
+          (e: KeyboardEvent) => e.key === 'ArrowUp' || e.key === 'ArrowDown',
+        ),
+        takeUntil(this.onHideEvent),
+        take(1),
+      )
+      .subscribe(() => this.removeFocusedClass(focusedEl, filterInput));
+  }
+
+  private removeFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.removeClass(focusedEl, 'is-focused');
+    if (filterInput) this.renderer.removeClass(filterInput, 'is-focused');
   }
 
   private handleMenu() {
