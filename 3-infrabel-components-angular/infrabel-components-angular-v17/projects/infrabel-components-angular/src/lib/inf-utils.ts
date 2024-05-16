@@ -47,19 +47,6 @@ export class InfUtils {
     let clickFired = false;
     const destroy$ = this.destroy();
 
-    const handleDropdown = () => {
-      setTimeout(() => {
-        const focused = document.querySelector('.p-dropdown-item.p-focus');
-        if (!focused) return;
-        renderer.addClass(focused, 'is-focused');
-        fromEvent(document, 'keydown')
-          .pipe(take(1))
-          .subscribe((e: KeyboardEvent) => {
-            if (e.key === 'ArrowDown' || e.key === 'ArrowUp')
-              renderer.removeClass(focused, 'is-focused');
-          });
-      }, 150);
-    };
     const handleInputs = (focused: HTMLElement) => {
       renderer.addClass(focused, 'is-focused');
       fromEvent(focused, 'blur')
@@ -80,11 +67,7 @@ export class InfUtils {
       .subscribe((e: PointerEvent) => {
         if (clickFired) {
           const focused = <HTMLElement>e.target;
-          if (focused.role === 'combobox') {
-            handleDropdown();
-          } else {
-            handleInputs(focused);
-          }
+          handleInputs(focused);
           clickFired = false;
         }
       });

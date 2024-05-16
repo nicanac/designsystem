@@ -13,7 +13,7 @@
   <p-inputMask
     type="text"
     #refinputfield
-    [mask]='mask'
+    [mask]="mask"
     [(ngModel)]="selectedInputValue"
     [disabled]="disabled"
     [placeholder]="placeholder || ''"
@@ -21,13 +21,14 @@
     (onFocus)="onInputFocus($event)"
     (onKeydown)="onInputKeydown($event)"
     (onComplete)="onInputComplete($event)"
-    (onBlur)="onInputBlur($event)"/>
+    (onBlur)="onInputBlur($event)"
+  />
 </span>
 <p-overlayPanel
   #refoverlaypanel
   appendTo="body"
-  [infPosition]="refoverlaypanel"
-  [infPositionFrom]="refinputfield"
+  [infOverlay]="refoverlaypanel"
+  [infOverlayTrigger]="refinputfield"
   [dismissable]="true"
   (onHide)="onHide($event)"
   styleClass="p-dialog--calendar"
@@ -37,11 +38,11 @@
       #refcalendar
       infCalendar
       name="inputcalendar"
-      [selectionMode]='selectionMode'
+      [selectionMode]="selectionMode"
       [showTime]="showTime"
       [showSeconds]="showSeconds"
       [hourFormat]="hourFormat"
-      [dateFormat]='dateFormat'
+      [dateFormat]="dateFormat"
       [(ngModel)]="selectedValue"
       #model="ngModel"
       [readonlyInput]="true"
@@ -71,3 +72,4 @@
     </p-footer>
   </ng-template>
 </p-overlayPanel>
+

@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
-import { PositionDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { OverlayDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface ListElement {
@@ -19,7 +19,7 @@ interface ListElement {
     DropdownModule,
     MultiSelectModule,
     DemoPageTitleComponent,
-    PositionDirective,
+    OverlayDirective,
   ],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',

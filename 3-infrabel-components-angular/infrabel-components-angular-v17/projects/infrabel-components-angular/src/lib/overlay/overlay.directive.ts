@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   Directive,
   EventEmitter,
@@ -7,13 +8,13 @@ import {
   RendererStyleFlags2,
 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
+import { Dropdown } from 'primeng/dropdown';
+import { Menu } from 'primeng/menu';
+import { MultiSelect } from 'primeng/multiselect';
+import { OverlayPanel } from 'primeng/overlaypanel';
 import { TieredMenu } from 'primeng/tieredmenu';
 import { take, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { MultiSelect } from 'primeng/multiselect';
-import { OverlayPanel } from 'primeng/overlaypanel';
-import { DOCUMENT } from '@angular/common';
-import { Menu } from 'primeng/menu';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -21,10 +22,10 @@ export enum overlayCls {
   LEFT = 'p-overlay--left',
 }
 @Directive({
-  selector: '[infPosition]',
+  selector: '[infOverlay]',
   standalone: true,
 })
-export class PositionDirective {
+export class OverlayDirective {
   private destroy$ = InfUtils.destroy();
   private _host: any;
   private el: HTMLElement;
@@ -39,11 +40,11 @@ export class PositionDirective {
     return this._host;
   }
 
-  @Input() set infPositionFrom(val: any) {
+  @Input() set infOverlayTrigger(val: any) {
     this.triggerEl = val?.el?.nativeElement || val;
   }
 
-  @Input({ alias: 'infPosition', required: true }) set host(val: any) {
+  @Input({ alias: 'infOverlay', required: true }) set host(val: any) {
     if (!val) return;
     this._host = val;
     this.el = this._host.el.nativeElement;
@@ -80,7 +81,7 @@ export class PositionDirective {
   private checkTrigger() {
     if (!this.triggerEl)
       console.error(
-        'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
+        'please add the parameter [infOverlayTrigger] in order to position the menu relative to its trigger',
       );
   }
 
@@ -91,6 +92,17 @@ export class PositionDirective {
           this.el.querySelector('.p-overlay') ||
           this.document.body.querySelector('.p-overlay');
         this.getPositionAndAddClass();
+        if (
+          this._host instanceof Dropdown ||
+          this._host instanceof MultiSelect
+        ) {
+          const itemsWrapper =
+            this._host.itemsWrapper ?? this._host.itemsViewChild.nativeElement;
+          this.renderer.addClass(
+            itemsWrapper.querySelector('.p-focus'),
+            'is-focused',
+          );
+        }
       });
     });
   }

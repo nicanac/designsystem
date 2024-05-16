@@ -8,7 +8,7 @@ import {
   DismissAutoCloseDirective,
   InfMenuItem,
   LabelTextDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 
@@ -24,7 +24,7 @@ import { InfTemplateDirective } from '../../../../../infrabel-components-angular
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
-    PositionDirective,
+    OverlayDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',

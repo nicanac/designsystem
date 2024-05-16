@@ -7,7 +7,7 @@
     <p-calendar
       #cal1
       infCalendar
-      [infPosition]="cal1"
+      [infOverlay]="cal1"
       inputId="datepicker-footer"
     >
       <p-footer>
@@ -28,7 +28,7 @@
     <p-calendar
       #cal2
       infCalendar
-      [infPosition]="cal2"
+      [infOverlay]="cal2"
       [ngModel]="selectedDate"
       [disabled]="true"
       inputId="datepicker-disabled"
@@ -52,7 +52,7 @@
     <p-calendar
       #rangecal1
       infCalendar
-      [infPosition]="rangecal1"
+      [infOverlay]="rangecal1"
       selectionMode="range"
       [readonlyInput]="true"
       inputId="datepicker-range"
@@ -76,7 +76,7 @@
     <p-calendar
       #multical1
       infCalendar
-      [infPosition]="multical1"
+      [infOverlay]="multical1"
       selectionMode="multiple"
       [readonlyInput]="true"
       inputId="datepicker-multiple"
@@ -100,7 +100,7 @@
     <p-calendar
       #multical2
       infCalendar
-      [infPosition]="multical2"
+      [infOverlay]="multical2"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="multiple"
@@ -125,7 +125,7 @@
     <p-calendar
       #rangecal2
       infCalendar
-      [infPosition]="rangecal2"
+      [infOverlay]="rangecal2"
       [numberOfMonths]="2"
       [readonlyInput]="true"
       selectionMode="range"

@@ -9,7 +9,7 @@ import {
 import {
   FaqItem,
   HelpComponent,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { DialogModule } from 'primeng/dialog';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,7 +20,7 @@ import { OverlayPanelWrapperBaseComponent } from '../../../../../../../infrabel-
   standalone: true,
   templateUrl: './help-template.component.html',
   styles: '',
-  imports: [DialogModule, TranslateModule, PositionDirective],
+  imports: [DialogModule, TranslateModule, OverlayDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HelpTemplateComponent extends OverlayPanelWrapperBaseComponent {
