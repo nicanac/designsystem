@@ -1,13 +1,11 @@
 <ng-template>
   <div>
     Custom Component
-    <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
   </div>
 </ng-template>
 <ng-template>
   <div>
     Custom Component
-    <p-chip label="New" class="default"></p-chip>
   </div>
 </ng-template>
 
@@ -137,6 +135,10 @@
       </p-tabPanel>
     </p-tabView>
   </div>
+
+
+
+  <h3 class="section-title --subtitle">Add tab</h3>
   <div class="section-box --large">
     <p-tabView infTabView infAddTab [(activeIndex)]="index" [scrollable]="false" (newTabEvent)="addTab()"
       (onClose)="handleClose($event)">
