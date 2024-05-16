@@ -280,7 +280,7 @@ export const navigationRoutes: Routes = [
     path: 'tabs',
     component: TabsComponent,
     title: 'Tabs',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
