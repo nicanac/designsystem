@@ -141,6 +141,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() set showSeconds(showSeconds: boolean) {
     this._showSeconds = showSeconds;
     if (showSeconds) {
+      this._showTime = true;
       this._currentFormat = `${this.dateFormat} HH:mm:ss`;
       const dateTimeMask = '99/99/9999 99:99:99';
       this._mask = this.isRangeSelection()
