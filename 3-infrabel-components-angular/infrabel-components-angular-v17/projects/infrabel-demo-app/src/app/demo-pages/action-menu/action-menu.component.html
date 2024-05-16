@@ -29,21 +29,5 @@
     </inf-action-menu>
   </div>
 
-  <div class="section-box --large">
-    <inf-action-menu [model]="items">
-      <ng-template
-        infTemplate="itemSwitch"
-        let-item
-      >
-        <div class="p-menuitem-switch">
-          <p-inputSwitch
-            inputId="inputId2"
-            [infLabelText]="item.label"
-            infHasLabelRight
-            [(ngModel)]="inputSwitchChecked"
-          /></div
-      ></ng-template>
-    </inf-action-menu>
-  </div>
 </section>
 
