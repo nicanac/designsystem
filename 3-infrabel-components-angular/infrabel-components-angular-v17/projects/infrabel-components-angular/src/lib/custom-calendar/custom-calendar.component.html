@@ -38,6 +38,7 @@
       infCalendar
       name="inputcalendar"
       [selectionMode]='selectionMode'
+      [timeOnly]="timeOnly"
       [showTime]="showTime"
       [showSeconds]="showSeconds"
       [hourFormat]="hourFormat"
@@ -55,19 +56,22 @@
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
+      (onSelect)="onSelect($event)"
     >
     </p-calendar>
-    <p-footer>
-      <p-button
-        (click)="cancel()"
-        label="Cancel"
-        [outlined]="true"
-      ></p-button>
-      <p-button
-        (click)="done()"
-        label="Done"
-        pAutoFocus
-      ></p-button>
-    </p-footer>
+    @if (timeOnly === false) {
+      <p-footer>
+        <p-button
+          (click)="cancel()"
+          label="Cancel"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="done()"
+          label="Done"
+          pAutoFocus
+        ></p-button>
+      </p-footer>
+    }
   </ng-template>
 </p-overlayPanel>

@@ -14,6 +14,7 @@ import {
   CheckboxComponent,
   CounterComponent,
   CustomDatePickerComponent,
+  CustomTimePickerComponent,
   DatePickerComponent,
   DemoActionMenuComponent,
   DemoInputWrapperComponent,
@@ -187,6 +188,12 @@ export const formRoutes: Routes = [
     path: 'custom-date-picker',
     component: CustomDatePickerComponent,
     title: 'Custom Date Picker',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'custom-time-picker',
+    component: CustomTimePickerComponent,
+    title: 'Custom Time Picker',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
