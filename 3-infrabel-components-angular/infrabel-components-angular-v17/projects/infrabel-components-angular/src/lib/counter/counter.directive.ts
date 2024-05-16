@@ -27,7 +27,9 @@ export class CounterDirective implements AfterViewInit {
     this.inputNumber.buttonLayout = 'horizontal';
     this.inputNumber.incrementButtonIcon = 'fa fa-plus';
     this.inputNumber.decrementButtonIcon = 'fa fa-minus';
-
+    // remove focused style on click
+    this.inputNumber.onUpButtonMouseDown = this.onUpButtonMouseDown.bind(this);
+    this.inputNumber.onUpButtonMouseDown = this.onUpButtonMouseDown.bind(this);
     this.ngModel.valueChanges.pipe(this.destroy$()).subscribe((value) => {
       this.handleBtns(value);
     });
@@ -44,6 +46,26 @@ export class CounterDirective implements AfterViewInit {
     this.plusBtn = this.inputNumber.el.nativeElement.querySelector(
       '.p-inputnumber-button-up',
     );
+  }
+
+  onDownButtonMouseDown(event: MouseEvent) {
+    if (event.button === 2) {
+      this.inputNumber.clearTimer();
+      return;
+    }
+
+    this.inputNumber.repeat(event, null, -1);
+    event.preventDefault();
+  }
+
+  onUpButtonMouseDown(event: MouseEvent) {
+    if (event.button === 2) {
+      this.inputNumber.clearTimer();
+      return;
+    }
+
+    this.inputNumber.repeat(event, null, 1);
+    event.preventDefault();
   }
 
   private handleBtns(currentValue: number) {
