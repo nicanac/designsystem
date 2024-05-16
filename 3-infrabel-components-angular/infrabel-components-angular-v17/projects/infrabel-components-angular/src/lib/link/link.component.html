@@ -35,10 +35,10 @@
   @if (customTemplate) {
     <ng-content></ng-content>
   } @else {
-    @if (icon && iconPos === 'left') {
+    @if (icon && iconPos !== 'right') {
       <i [class]="icon"></i>
     }
-    {{ linkLabel | translate }}
+    <span [innerHTML]="linkLabel | translate"></span>
     @if (icon && iconPos === 'right') {
       <i [class]="icon"></i>
     }

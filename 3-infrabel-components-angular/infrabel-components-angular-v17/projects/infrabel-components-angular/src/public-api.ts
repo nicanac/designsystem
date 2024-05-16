@@ -2,6 +2,7 @@
  * Public API Surface of infrabel-library
  */
 
+export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';
@@ -17,9 +18,10 @@ export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
 export * from './lib/env/env.directive';
 export * from './lib/help/help.component';
-export * from './lib/icon/icon.component';
 export * from './lib/fallback-image/fallback-image.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
+export * from './lib/icon/icon.component';
+export * from './lib/inf-template/inf-template.directive';
 export * from './lib/inf-utils';
 export * from './lib/input-wrapper/input-wrapper.component';
 export * from './lib/label-text/label-text.directive';
