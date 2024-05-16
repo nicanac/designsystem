@@ -1,4 +1,5 @@
 p-tabview {
+    --tabview-background-color: var(--theme-bg-page-lvl-100);
     width: 100%;
 }
 
@@ -29,11 +30,18 @@ p-tabview {
     }
 
     &:focus-visible {
-        outline: dashed var(--theme-focus-outline) 1.5px;
+        @include button-focus;
+        outline-offset: -1px;
     }
 
     .p-disabled & {
         color: var(--theme-disabled-text);
+        opacity: .7;
+
+        &::before {
+            background-color: var(--theme-disabled-border);
+            height: 1px;
+        }
     }
 
     &::before {
@@ -45,7 +53,6 @@ p-tabview {
         right: 0;
         height: 2px;
         background-color: transparent;
-        background-repeat: 100;
     }
 
     .p-highlight > & {
@@ -53,5 +60,40 @@ p-tabview {
             background-color: var(--theme-primary);
         }
     }
+}
 
+
+.p-tabview-nav-btn {
+    position: absolute;
+    top: calc(50% - .1rem);
+    transform: translate(0, -50%);
+    width: 4rem;
+    height: 4rem;
+    box-shadow: none;
+    overflow: visible;
+
+    path {
+        fill: var(--theme-text);
+    }
+    
+    &::before {
+        content:'';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 6rem;
+        background: linear-gradient(90deg, var(--tabview-background-color) 50%, transparent 100%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    &.p-tabview-nav-next {
+
+        &::before {
+            left: auto;
+            right: 0;
+            background: linear-gradient(-90deg, var(--tabview-background-color) 50%, transparent 100%);
+        }
+    }
 }

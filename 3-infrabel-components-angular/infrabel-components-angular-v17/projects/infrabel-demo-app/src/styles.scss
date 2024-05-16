@@ -138,6 +138,18 @@ body:has(demo-menu.--is-hidden) {
 p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);
   border-color: var(--theme-border-divider);
+
+  &::before {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background-color: var(--theme-bg-page-lvl-100);
+    z-index: -1;
+  }
 }
 
 .using-mouse:focus {
