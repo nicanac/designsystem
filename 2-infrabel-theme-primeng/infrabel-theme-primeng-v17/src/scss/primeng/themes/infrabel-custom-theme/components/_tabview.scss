@@ -16,13 +16,20 @@ p-tabview {
 
 .p-tabview-nav-link {
     display: inline-flex;
+    justify-content: center;
     gap: var(--spacing-xs);
     padding: var(--spacing-s) var(--spacing-l);
     height: 4.4rem;
+    min-width: 5.2rem;
     border: none;
     overflow: visible;
     border-radius: var(--radius-m) var(--radius-m) 0 0; 
     @include text-small;
+
+    &:is(button) {
+        background-color: transparent;
+        color: var(--theme-text-subdued);
+    }
 
     
     &:hover {
