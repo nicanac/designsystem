@@ -15,7 +15,7 @@ export class DatesValidatorService {
         }
       } else if (this.isArrayofDates(c.value)) {
         const dates = c.value as Date[];
-        if (!dates || dates.length !== 2) {
+        if (dates?.length !== 2) {
           return { between: { value: c.value } };
         }
         for (const date of c.value) {
@@ -32,7 +32,7 @@ export class DatesValidatorService {
     return (c: AbstractControl): { [key: string]: boolean } | null => {
       if (this.isArrayofDates(c.value)) {
         const dates = c.value as Date[];
-        if (!dates || dates.length !== 2) {
+        if (dates?.length !== 2) {
           return { range: true };
         }
         const date1 = dates[0];

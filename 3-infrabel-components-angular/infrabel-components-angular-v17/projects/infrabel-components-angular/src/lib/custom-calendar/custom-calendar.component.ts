@@ -76,16 +76,33 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   selectedValue?: Date | Date[];
   selectedInputValue?: string;
 
+  private _showTime = false;
+  private _showSeconds = false;
   private _rangeSeparator = ' - ';
   private _mask = '99/99/9999';
   private _dateFormat = 'dd/MM/yyyy';
+  private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
-  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
+  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})(?: (\\d{2})\\:(\\d{2})(?:\\:(\\d{2}))?)?$';
+
+  private _currentFormat: string;
 
   constructor(private datePipe: DatePipe) {}
 
+  get showTime(): boolean {
+    return this._showTime;
+  }
+
+  get showSeconds(): boolean {
+    return this._showSeconds;
+  }
+
   get dateFormat(): string {
     return this._dateFormat;
+  }
+
+  get hourFormat(): string {
+    return this._hourFormat;
   }
 
   get selectionMode(): 'single' | 'range' {
@@ -99,12 +116,37 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   get valid(): boolean {
     return this.formControl?.valid ?? this.model?.valid ?? true;
   }
+
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
       this._selectionMode = value;
+      this._currentFormat = this.dateFormat;
       this._mask = this.isRangeSelection()
         ? `99/99/9999${this._rangeSeparator}99/99/9999`
         : '99/99/9999';
+    }
+  }
+
+  @Input() set showTime(showTime: boolean) {
+    this._showTime = showTime;
+    if (showTime) {
+      this._currentFormat = `${this.dateFormat} HH:mm`;
+      const dateTimeMask = '99/99/9999 99:99';
+      this._mask = this.isRangeSelection()
+        ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
+        : dateTimeMask;
+    }
+  }
+
+  @Input() set showSeconds(showSeconds: boolean) {
+    this._showSeconds = showSeconds;
+    if (showSeconds) {
+      this._showTime = true;
+      this._currentFormat = `${this.dateFormat} HH:mm:ss`;
+      const dateTimeMask = '99/99/9999 99:99:99';
+      this._mask = this.isRangeSelection()
+        ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
+        : dateTimeMask;
     }
   }
 
@@ -237,12 +279,12 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
-      return date ? this.datePipe.transform(date, this.dateFormat) : '';
+      return date ? this.datePipe.transform(date, this._currentFormat) : '';
     }
     if (this.isRangeSelection()) {
       const datesRange = value as Date[];
       if (datesRange?.length === 2) {
-        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this.dateFormat));
+        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this._currentFormat));
         return `${startDate} - ${endDate}`;
       }
     }
@@ -255,12 +297,19 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
     if (!match) {
       return undefined;
     }
-    const [, day, month, year] = match.map(Number);
-    const date = new Date(year, month - 1, day);
+    const [, day, month, year, hour, min, sec] = match.map(Number);
+    const hours = !hour ? 0 : hour;
+    const minutes = !min ? 0 : min;
+    const seconds = !sec ? 0 : sec;
+    const date = new Date(year, month - 1, day, hours, minutes, seconds);
+
     if (
       date.getFullYear() !== year ||
       date.getMonth() + 1 !== month ||
-      date.getDate() !== day
+      date.getDate() !== day  ||
+      date.getHours() !== hours ||
+      date.getMinutes() !== minutes ||
+      date.getSeconds() !== seconds
     ) {
       return undefined;
     }

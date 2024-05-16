@@ -4,7 +4,10 @@
   [ngClass]="determineSpanInputStyleClass()"
 >
   <i
-    class="fa fa-calendar"
+    [ngClass]="{
+      'fa fa-calendar': showTime === false,
+      'far fa-timer pointer-events-none': showTime === true
+    }"
     (click)="showPanel($event)"
   ></i>
   <p-inputMask
@@ -32,8 +35,12 @@
   <ng-template pTemplate="content">
     <p-calendar
       #refcalendar
+      infCalendar
       name="inputcalendar"
       [selectionMode]='selectionMode'
+      [showTime]="showTime"
+      [showSeconds]="showSeconds"
+      [hourFormat]="hourFormat"
       [dateFormat]='dateFormat'
       [(ngModel)]="selectedValue"
       #model="ngModel"
@@ -48,7 +55,6 @@
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
-      infCalendar
     >
     </p-calendar>
     <p-footer>
