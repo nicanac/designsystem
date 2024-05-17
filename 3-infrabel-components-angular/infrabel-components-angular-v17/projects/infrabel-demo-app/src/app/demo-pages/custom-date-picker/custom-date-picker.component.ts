@@ -78,9 +78,10 @@ export class CustomDatePickerComponent implements OnInit {
     private datesValidator: DatesValidatorService) {
     this.minDate = new Date(2024, this.infCal1Value.getMonth() - 1, 1);
     this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 3, 1);
-    this.infCal2Values = [new Date(), this.tomorrow()];
-    this.infCal8Values = [new Date(), this.tomorrow()];
-    this.infCal12Values = [new Date(), this.tomorrow()];
+    const defaultDates = [new Date(), this.tomorrow()];
+    this.infCal2Values = [...defaultDates];
+    this.infCal8Values = [...defaultDates];
+    this.infCal12Values = [...defaultDates];
   }
 
   get dateFormControl(): FormControl {
@@ -92,61 +93,30 @@ export class CustomDatePickerComponent implements OnInit {
   }
 
   get dateTimeFormControl(): FormControl {
-    return this.dateTimeFormGroup.get('dateTime') as FormControl;
+    return this.dateTimeFormGroup.get('date') as FormControl;
   }
 
   get dateTimesFormControl(): FormControl {
-    return this.dateTimesFormGroup.get('dateTimes') as FormControl;
+    return this.dateTimesFormGroup.get('dates') as FormControl;
   }
 
   get dateTimeSecondFormControl(): FormControl {
-    return this.dateTimeSecondFormGroup.get('dateTime') as FormControl;
+    return this.dateTimeSecondFormGroup.get('date') as FormControl;
   }
 
   get dateTimeSecondsFormControl(): FormControl {
-    return this.dateTimeSecondsFormGroup.get('dateTimes') as FormControl;
+    return this.dateTimeSecondsFormGroup.get('dates') as FormControl;
   }
 
   ngOnInit(): void {
-    this.dateFormGroup = this.formBuilder.group({
-      date: [ new Date(), [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate)
-      ]]
-    });
-    this.datesFormGroup = this.formBuilder.group({
-      dates: [ [ this.yesterday(), this.tomorrow() ], [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate),
-        this.datesValidator.range()
-      ]]
-    });
-    this.dateTimeFormGroup = this.formBuilder.group({
-      dateTime: [ new Date(), [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate)
-      ]]
-    });
-    this.dateTimesFormGroup = this.formBuilder.group({
-      dateTimes: [ [ this.yesterday(), this.tomorrow() ], [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate),
-        this.datesValidator.range()
-      ]]
-    });
-    this.dateTimeSecondFormGroup = this.formBuilder.group({
-      dateTime: [ new Date(), [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate)
-      ]]
-    });
-    this.dateTimeSecondsFormGroup = this.formBuilder.group({
-      dateTimes: [ [ this.yesterday(), this.tomorrow() ], [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate),
-        this.datesValidator.range()
-      ]]
-    });
+    const currentDate = new Date();
+    const defaultDates = [this.yesterday(), this.tomorrow()];
+    this.dateFormGroup = this.createDateFormGroup(currentDate);
+    this.datesFormGroup = this.createDatesFormGroup(defaultDates);
+    this.dateTimeFormGroup = this.createDateFormGroup(currentDate);
+    this.dateTimesFormGroup = this.createDatesFormGroup(defaultDates);
+    this.dateTimeSecondFormGroup = this.createDateFormGroup(currentDate);
+    this.dateTimeSecondsFormGroup = this.createDatesFormGroup(defaultDates);
   }
 
   onSubmit(f: NgForm) {
@@ -163,6 +133,25 @@ export class CustomDatePickerComponent implements OnInit {
     } else {
       console.log('Invalid', c.value, c.errors);
     }
+  }
+
+  private createDateFormGroup(date: Date): FormGroup {
+    return this.formBuilder.group({
+      date: [ date, [
+        Validators.required,
+        this.datesValidator.between(this.minDate, this.maxDate)
+      ]]
+    });
+  }
+
+  private createDatesFormGroup(dates: Date[]): FormGroup {
+    return this.formBuilder.group({
+      dates: [dates, [
+        Validators.required,
+        this.datesValidator.between(this.minDate, this.maxDate),
+        this.datesValidator.range()
+      ]],
+    });
   }
 
   private tomorrow(): Date {
