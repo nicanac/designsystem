@@ -41,6 +41,7 @@ describe('ScrollDetectDirective', () => {
   it('should not have scrolling class by default', () => {
     expect(sidebarContent).toBeTruthy();
     expect(sidebarContent.classList).not.toContain('--scrolling');
+    expect(sidebarContent.classList).not.toContain('--scrolling-x');
   });
 
   const scrollBottom = async () => {
@@ -52,9 +53,18 @@ describe('ScrollDetectDirective', () => {
     jest.useRealTimers();
   };
 
-  const scrollToTop = async () => {
+  const scrollReset = async () => {
     jest.useFakeTimers();
     sidebarContent.scrollTo({ left: 0, top: 0 });
+    sidebarContent.dispatchEvent(new Event('scroll'));
+    jest.advanceTimersByTime(100);
+    await fixture.detectChanges();
+    jest.useRealTimers();
+  };
+
+  const scrollRight = async () => {
+    jest.useFakeTimers();
+    sidebarContent.scrollTo({ left: 24, top: 0 });
     sidebarContent.dispatchEvent(new Event('scroll'));
     jest.advanceTimersByTime(100);
     await fixture.detectChanges();
@@ -68,7 +78,18 @@ describe('ScrollDetectDirective', () => {
 
   it('should remove scrolling class when back to top', async () => {
     await scrollBottom();
-    await scrollToTop();
+    await scrollReset();
     expect(sidebarContent.classList).not.toContain('--scrolling');
+  });
+
+  it('should add scrolling-x class when scrolling horizontally', async () => {
+    await scrollRight();
+    expect(sidebarContent.classList).toContain('--scrolling-x');
+  });
+
+  it('should remove scrolling-x class when scrolling horizontally back to left', async () => {
+    await scrollRight();
+    await scrollReset();
+    expect(sidebarContent.classList).not.toContain('--scrolling-x');
   });
 });
