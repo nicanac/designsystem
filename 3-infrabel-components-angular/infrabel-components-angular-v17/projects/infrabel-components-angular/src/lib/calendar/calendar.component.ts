@@ -15,7 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
-import { CalendarModule } from 'primeng/calendar';
+import { Calendar, CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
@@ -86,9 +86,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
 
-  // private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})(?: (\\d{2})\\:(\\d{2})(?:\\:(\\d{2}))?)?$';
-
-  private _pattern = '^(?:(\\d{2}\\/\\d{2}\\/\\d{4})(?: (\\d{2}:\\d{2}(?::\\d{2})?)?)?)|(?:\\d{2}:\\d{2}(?::\\d{2})?)$';
+  private _pattern = '^(?:(\\d{2})\\/(\\d{2})\\/(\\d{4}))?(?:\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
 
   private _mask = this._dateMask;
   private _currentFormat = this._dateFormat;
@@ -135,15 +133,17 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   @Input() set showTime(showTime: boolean) {
     this._showTime = showTime;
-    if (showTime)
+    if (showTime) {
       this.formatAndMask('HH:mm', '99:99');
+    }
   }
 
   @Input() set showSeconds(showSeconds: boolean) {
     this._showSeconds = showSeconds;
-    if (showSeconds)
-      this._showTime = true;
-      this.formatAndMask('HH:mm:ss', '99:99:99');
+    if (showSeconds) {
+        this._showTime = true;
+        this.formatAndMask('HH:mm:ss', '99:99:99');
+    }
   }
 
   onChange: (dates: Date | Date[] | undefined) => void = () => {};
@@ -315,41 +315,26 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     if (!match)
       return undefined;
 
-    const [, datePart, timePart] = match;
+    const [, strDay, strMonth, strYear, strHours, strMinutes, strSeconds ] = match;
 
-    const date = new Date();
+    const now = new Date();
+    const day = this.timeOnly ? now.getDay() : parseInt(strDay);
+    const month = this.timeOnly ? now.getMonth() : parseInt(strMonth) - 1;
+    const year = this.timeOnly ? now.getFullYear() : parseInt(strYear);
+    const hours = parseInt(strHours || '0');
+    const minutes = parseInt(strMinutes || '0');
+    const seconds = parseInt(strSeconds || '0');
+    const date = new Date(year, month, day, hours, minutes, seconds);
 
-    if (datePart) {
-      const [day, month, year] = datePart.split('/').map(Number);
-      date.setDate(day);
-      date.setMonth(month - 1);
-      date.setFullYear(year);
-      date.setHours(0);
-      date.setMinutes(0);
-      date.setSeconds(0);
-
-      if (
-        date.getFullYear() !== year ||
-        date.getMonth() + 1 !== month ||
-        date.getDate() !== day
-      ) {
-          return undefined;
-      }
-    }
-
-    if (timePart) {
-      const [hours, minutes, seconds] = timePart.split(':').map(Number);
-      date.setHours(hours);
-      date.setMinutes(minutes);
-      date.setSeconds(seconds || 0);
-
-      if (
-        date.getHours() !== hours ||
-        date.getMinutes() !== minutes ||
-        date.getSeconds() !== (seconds || 0)
-      ) {
+    if (
+      date.getFullYear() !== year ||
+      date.getMonth() !== month ||
+      date.getDate() !== day ||
+      date.getHours() !== hours ||
+      date.getMinutes() !== minutes ||
+      date.getSeconds() !== seconds
+    ) {
         return undefined;
-      }
     }
     return date;
   }

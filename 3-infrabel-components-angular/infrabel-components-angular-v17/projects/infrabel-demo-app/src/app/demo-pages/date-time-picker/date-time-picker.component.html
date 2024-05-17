@@ -1,77 +1,6 @@
 <section class="section">
   <h2 class="section-title">Calendar Custom Component</h2>
   <demo-page-title subtitle></demo-page-title>
-
-  <div class="section-box">
-    <h5>Template Driven Forms For Single Custom Calendar Only Time</h5>
-    <form
-      #infcal11form="ngForm"
-      (ngSubmit)="onSubmit(infcal1form)"
-      novalidate
-    >
-      <inf-calendar
-        name="infCal11"
-        [timeOnly]="true"
-        [showTime]="true"
-        [(ngModel)]="infCal11Value"
-        [model]="infCal11"
-        required
-        #infCal11="ngModel"
-      >
-      </inf-calendar>
-      <button type="submit">Submit</button>
-      <div>
-        <br/>
-        <p [ngClass]="{ 'error': infCal11.invalid === true }">
-          Value: {{ infCal11Value | date : displayFormatTime }}
-        </p>
-        <p [ngClass]="{ 'error': infCal11.invalid === true }">
-          Valid: {{ infCal11.invalid === false }}
-        </p>
-        @if(infCal11.touched && !!infCal11.errors?.['required']) {
-          <p class="error">Error: Date required</p>
-        }
-      </div>
-    </form>
-  </div>
-
-
-  <div class="section-box">
-    <h5>Template Driven Forms For Single Custom Calendar Only Time And Seconds</h5>
-    <form
-      #infcal13form="ngForm"
-      (ngSubmit)="onSubmit(infcal13form)"
-      novalidate
-    >
-      <inf-calendar
-        name="infCal13"
-        [timeOnly]="true"
-        [showTime]="true"
-        [showSeconds]="true"
-        [(ngModel)]="infCal13Value"
-        [model]="infCal13"
-        required
-        #infCal13="ngModel"
-      >
-      </inf-calendar>
-      <button type="submit">Submit</button>
-      <div>
-        <br/>
-        <p [ngClass]="{ 'error': infCal13.invalid === true }">
-          Value: {{ infCal13Value | date : displayFormatTime }}
-        </p>
-        <p [ngClass]="{ 'error': infCal13.invalid === true }">
-          Valid: {{ infCal13.invalid === false }}
-        </p>
-        @if(infCal13.touched && !!infCal13.errors?.['required']) {
-          <p class="error">Error: Date required</p>
-        }
-      </div>
-    </form>
-  </div>
-
-
-
   <div class="section-box">
     <h5>Template Driven Forms For Single Custom Calendar</h5>
     <form
@@ -364,4 +293,145 @@
       }
     </div>
   </div>
+  <div class="section-box">
+    <h5>Template Driven Forms For Single Custom Calendar Only Time</h5>
+    <form
+      #infcal11form="ngForm"
+      (ngSubmit)="onSubmit(infcal1form)"
+      novalidate
+    >
+      <inf-calendar
+        name="infCal11"
+        [timeOnly]="true"
+        [showTime]="true"
+        [(ngModel)]="infCal11Value"
+        [model]="infCal11"
+        required
+        #infCal11="ngModel"
+      >
+      </inf-calendar>
+      <button type="submit">Submit</button>
+      <div>
+        <br/>
+        <p [ngClass]="{ 'error': infCal11.invalid === true }">
+          Value: {{ infCal11Value | date : displayFormatTime }}
+        </p>
+        <p [ngClass]="{ 'error': infCal11.invalid === true }">
+          Valid: {{ infCal11.invalid === false }}
+        </p>
+        @if(infCal11.touched && !!infCal11.errors?.['required']) {
+          <p class="error">Error: Time required</p>
+        }
+      </div>
+    </form>
+  </div>
+  <div class="section-box">
+    <h5>Reactive Forms For Single Custom Calendar Only Time</h5>
+    <form
+      [formGroup]="timeFormGroup"
+      (ngSubmit)="onReactiveFormSubmit(timeFormControl)"
+      novalidate
+    >
+      <inf-calendar
+        name="infcal12"
+        [timeOnly]="true"
+        [showTime]="true"
+        [formControl]="timeFormControl">
+      </inf-calendar>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <br/>
+      <p [ngClass]="{ 'error': timeFormControl.valid === false }">Value: {{ timeFormControl.value | date : displayFormatTime }}</p>
+      <p [ngClass]="{ 'error': timeFormControl.valid === false }">Valid: {{ timeFormControl.valid }}</p>
+      @if (timeFormControl.hasError('required')) {
+        <p class="error">Error: Time required</p>
+      }
+    </div>
+  </div>
+  <div class="section-box">
+    <h5>Template Driven Forms For Single Custom Calendar Only Time And Seconds</h5>
+    <form
+      #infcal13form="ngForm"
+      (ngSubmit)="onSubmit(infcal13form)"
+      novalidate
+    >
+      <inf-calendar
+        name="infCal13"
+        [timeOnly]="true"
+        [showTime]="true"
+        [showSeconds]="true"
+        [(ngModel)]="infCal13Value"
+        [model]="infCal13"
+        required
+        #infCal13="ngModel"
+      >
+      </inf-calendar>
+      <button type="submit">Submit</button>
+      <div>
+        <br/>
+        <p [ngClass]="{ 'error': infCal13.invalid === true }">
+          Value: {{ infCal13Value | date : displayFormatTime }}
+        </p>
+        <p [ngClass]="{ 'error': infCal13.invalid === true }">
+          Valid: {{ infCal13.invalid === false }}
+        </p>
+        @if(infCal13.touched && !!infCal13.errors?.['required']) {
+          <p class="error">Error: Time required</p>
+  .      }
+      </div>
+    </form>
+  </div>
+  <div class="section-box">
+    <h5>Reactive Forms For Single Custom Calendar Only Time And Seconds</h5>
+    <form
+      [formGroup]="timeSecondFormGroup"
+      (ngSubmit)="onReactiveFormSubmit(timeSecondFormControl)"
+      novalidate
+    >
+      <inf-calendar
+        name="infcal14"
+        [timeOnly]="true"
+        [showTime]="true"
+        [showSeconds]="true"
+        [formControl]="timeSecondFormControl">
+      </inf-calendar>
+      <button type="submit">Submit</button>
+    </form>
+    <div>
+      <br/>
+      <p [ngClass]="{ 'error': timeSecondFormControl.valid === false }">Value: {{ timeSecondFormControl.value | date : displayFormatTime }}</p>
+      <p [ngClass]="{ 'error': timeSecondFormControl.valid === false }">Valid: {{ timeSecondFormControl.valid }}</p>
+      @if (timeSecondFormControl.hasError('required')) {
+        <p class="error">Error: Time required</p>
+      }
+    </div>
+  </div>
+  <div class="section-box">
+    <h5>Disabled For Single Custom Calendar Only Time</h5>
+    <inf-calendar
+      name="infcal15"
+      [timeOnly]="true"
+      [showTime]="true"
+      [(ngModel)]="infCal11Value"
+      [disabled]="true"
+    >
+    </inf-calendar>
+  </div>
+  <div class="section-box">
+    <h5>Disabled For Single Custom Calendar Only Time And Seconds</h5>
+    <inf-calendar
+      name="infcal16"
+      [timeOnly]="true"
+      [showTime]="true"
+      [showSeconds]="true"
+      [(ngModel)]="infCal13Value"
+      [disabled]="true"
+    >
+    </inf-calendar>
+  </div>
+
+
+
+
  </section>

@@ -51,7 +51,6 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TileComponent,
-  TimePickerPageComponent,
   ToasterPageComponent,
   TooltipComponent,
   SliderComponent,
@@ -180,13 +179,7 @@ export const formRoutes: Routes = [
     path: 'date-time-picker',
     component: DateTimePickerComponent,
     title: 'Date Time Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'time-picker',
-    component: TimePickerPageComponent,
-    title: 'Time picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-switch',

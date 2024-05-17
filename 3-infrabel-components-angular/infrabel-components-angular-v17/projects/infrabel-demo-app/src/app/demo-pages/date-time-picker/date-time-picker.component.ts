@@ -151,7 +151,7 @@ export class DateTimePickerComponent implements OnInit {
 
   private createTimeFormGroup(time: Date): FormGroup {
     return this.formBuilder.group({
-      date: [ time, Validators.required ]
+      time: [ time, Validators.required ]
     });
   }
 

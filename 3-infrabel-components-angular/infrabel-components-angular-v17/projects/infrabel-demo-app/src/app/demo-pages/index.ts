@@ -52,7 +52,6 @@ export * from './tag/tag-page.component';
 export * from './text-area/text-area.component';
 export * from './theme-switch/theme-switch.component';
 export * from './tile/tile.component';
-export * from './time-picker/time-picker-page.component';
 export * from './search-bar/search-bar.component';
 export * from './tooltip/tooltip.component';
 export * from './icons/icons.component';
