@@ -21,7 +21,7 @@
           iconPos="right"
           class="header-menu-link"
           [class]="{ '--expanded': rootItem.expanded }"
-          (click)="toggleMegaMenuItem(rootItem.id)"
+          (click)="toggleMenuItem(rootItem)"
         ></button>
         @if (rootItem.items) {
           <div
@@ -50,7 +50,7 @@
                       styleClass="p-button-link"
                       [url]="rootItem.summaryBtnUrl"
                       [linkLabel]="rootItem.summaryBtnText"
-                      (onClick)="closeMegaMenu()"
+                      (onClick)="closeMenu()"
                     />
                   }
                 </div>

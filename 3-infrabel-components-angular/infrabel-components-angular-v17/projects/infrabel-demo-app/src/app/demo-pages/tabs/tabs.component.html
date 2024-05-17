@@ -1,13 +1,11 @@
 <ng-template>
   <div>
     Custom Component
-    <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
   </div>
 </ng-template>
 <ng-template>
   <div>
     Custom Component
-    <p-chip label="New" class="default"></p-chip>
   </div>
 </ng-template>
 
@@ -23,18 +21,6 @@
       <p-tabPanel [header]="tab.header">
       </p-tabPanel>
       }
-    </p-tabView>
-
-    <p-tabView infTabView>
-      <!-- Existing tabs -->
-      <p-tabPanel header="Static Tab 1">
-        Static Content 1
-      </p-tabPanel>
-      <p-tabPanel header="Static Tab 2">
-        Static Content 2
-      </p-tabPanel>
-
-      <!-- Dynamic tab -->
     </p-tabView>
   </div>
 
@@ -69,6 +55,27 @@
       </p-tabPanel>
     </p-tabView>
   </div>
+  <div class="section-box --large --transparent">
+    <p-tabView infTabView [style]="{'--tabview-background-color': 'var(--theme-bg-page)'}"
+      > 
+      <p-tabPanel header="Long tab name 1">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 2">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 3">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 4">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 5">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 6">
+      </p-tabPanel>
+      <p-tabPanel header="Long tab name 7">
+      </p-tabPanel>
+    </p-tabView>
+  </div>
+
+
 
   <h3 class="section-title --subtitle">Tabs Variations</h3>
   <!-- Tabs with icons -->
@@ -128,11 +135,15 @@
       </p-tabPanel>
     </p-tabView>
   </div>
-  <div class="section-box">
+
+
+
+  <h3 class="section-title --subtitle">Add tab</h3>
+  <div class="section-box --large">
     <p-tabView infTabView infAddTab [(activeIndex)]="index" [scrollable]="false" (newTabEvent)="addTab()"
       (onClose)="handleClose($event)">
       @for(tab of tabs; track tab) {
-      <p-tabPanel [header]="tab.header" [closable]=true>
+      <p-tabPanel [header]="tab.header" [closable]=false>
         @if(tab.template){
         Static content
         }

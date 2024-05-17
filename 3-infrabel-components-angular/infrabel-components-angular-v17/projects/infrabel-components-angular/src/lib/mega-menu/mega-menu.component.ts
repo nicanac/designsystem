@@ -3,6 +3,7 @@ import { LinkComponent } from './../link/link.component';
 import {
   Component,
   ElementRef,
+  HostBinding,
   Inject,
   Input,
   OnDestroy,
@@ -20,28 +21,27 @@ import {
 } from '@angular/common';
 import { VoidListener } from 'primeng/ts-helpers';
 import { InfUtils } from '../inf-utils';
+import { MenuItemCommandEvent } from 'primeng/api';
 
 export interface InfMenuItem {
-  label: string;
+  label?: string;
+  id?: string;
+  index?: number;
   url?: string;
+  routerLink?: string;
   icon?: string;
   items?: InfMenuItem[];
+  level?: number;
   expanded?: boolean;
   disabled?: boolean;
   visible?: boolean;
-}
-export interface InfMegaMenuItem {
-  label: string;
-  id?: string;
-  url?: string;
-  icon?: string;
-  items?: InfMenuItem[];
-  expanded?: boolean;
-  disabled?: boolean;
+  separator?: boolean;
+  inputSwitch?: boolean;
   summaryIcon?: string;
   summaryText?: string;
   summaryBtnText?: string;
   summaryBtnUrl?: string;
+  command?(event: MenuItemCommandEvent): void;
 }
 @Component({
   selector: 'inf-mega-menu',
@@ -56,24 +56,24 @@ export interface InfMegaMenuItem {
   templateUrl: './mega-menu.component.html',
   styleUrl: './mega-menu.component.scss',
   host: {
-    'class': 'header-menu'
-  }
+    'class': 'header-menu',
+  },
 })
 export class MegaMenuComponent implements OnDestroy {
-  private _model: InfMegaMenuItem[];
-
-  private activeItem = signal<any>(null);
-
-  private outsideClickListener: VoidListener;
-
-  private resizeListener: VoidListener;
+  @HostBinding('class.header-menu') headerMenu = true;
+  protected _model: InfMenuItem[];
+  protected activeItem = signal<any>(null);
+  protected outsideClickListener: VoidListener;
+  protected resizeListener: VoidListener;
+  protected window: Window;
 
   constructor(
-    @Inject(DOCUMENT) private document: Document,
-    @Inject(PLATFORM_ID) private platformId: any,
+    @Inject(DOCUMENT) protected document: Document,
+    @Inject(PLATFORM_ID) protected platformId: any,
     public el: ElementRef,
     public renderer: Renderer2,
   ) {
+    this.window = document.defaultView;
     effect(() => {
       const activeItem = this.activeItem();
       if (InfUtils.isNotEmpty(activeItem)) {
@@ -85,10 +85,10 @@ export class MegaMenuComponent implements OnDestroy {
       }
     });
   }
-  get model(): InfMegaMenuItem[] {
+  get model(): InfMenuItem[] {
     return this._model;
   }
-  @Input() set model(value: InfMegaMenuItem[]) {
+  @Input() set model(value: InfMenuItem[]) {
     if (!value || !value.length) return;
     value.forEach(
       (menuItem) =>
@@ -97,30 +97,40 @@ export class MegaMenuComponent implements OnDestroy {
     this._model = value;
   }
 
-  toggleMegaMenuItem(id?: string) {
-    this._model.forEach((item) => {
-      item.expanded = item.id === id ? !item.expanded : false;
-      if (item.id === id) {
-        this.activeItem.set(item);
+  toggleMenuItem(item?: InfMenuItem, subMenu?: HTMLElement) {
+    const itemId = item?.id;
+    if (item && item.disabled) return;
+    this._model.forEach((itemModel) => {
+      itemModel.expanded =
+        itemModel.id === itemId ? !itemModel.expanded : false;
+      if (itemModel.id === itemId) {
+        this.activeItem.set(itemModel);
       }
     });
-    if (!id) this.activeItem.set(null);
+    if (!itemId) this.activeItem.set(null);
   }
 
   keydown(e: KeyboardEvent, btn: HTMLButtonElement) {
     if (e.key === 'Escape') {
-      this.closeMegaMenu();
+      this.closeMenu();
       btn.focus();
     }
   }
 
-  closeMegaMenu() {
-    this.toggleMegaMenuItem();
+  closeMenu(item?: InfMenuItem) {
+    this.toggleMenuItem(item);
   }
 
   ngOnDestroy() {
     this.unbindOutsideClickListener();
     this.unbindResizeListener();
+  }
+
+  protected getClickedTargetisFromComponent(event: PointerEvent) {
+    return (
+      this.el.nativeElement !== event.target &&
+      !this.el.nativeElement.contains(event.target)
+    );
   }
 
   private bindOutsideClickListener() {
@@ -131,11 +141,10 @@ export class MegaMenuComponent implements OnDestroy {
           'click',
           (event: PointerEvent) => {
             const isOutsideContainer =
-              this.el.nativeElement !== event.target &&
-              !this.el.nativeElement.contains(event.target);
+              this.getClickedTargetisFromComponent(event);
 
             if (isOutsideContainer) {
-              this.closeMegaMenu();
+              this.closeMenu();
             }
           },
         );
@@ -157,7 +166,7 @@ export class MegaMenuComponent implements OnDestroy {
           this.document.defaultView,
           'resize',
           () => {
-            this.closeMegaMenu();
+            this.closeMenu();
           },
         );
       }

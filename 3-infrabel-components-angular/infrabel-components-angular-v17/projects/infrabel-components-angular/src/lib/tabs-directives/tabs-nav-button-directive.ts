@@ -27,17 +27,12 @@ export class DynamicTabDirective implements AfterViewInit, OnDestroy {
 
   addButtonToNav() {
     const tabNav = this.el.nativeElement.querySelector(
-      '.p-tabview-nav-container',
+      '.p-tabview-nav',
     );
-    const addButtonWrapper = this.rn.createElement('div');
-    const addButton = this.rn.createElement('button');
-    const icon = this.rn.createElement('i');
-    icon.className = 'fa-solid fa-plus';
-    addButton.append(icon);
-    addButtonWrapper.className = 'p-tabview-add-container';
-    addButton.className = 'p-tabview-add';
-    addButtonWrapper.append(addButton);
-    tabNav.append(addButtonWrapper);
+    const addButton = this.rn.createElement('button') as HTMLButtonElement;
+    addButton.innerHTML = '<i class="far fa-plus"></i>';
+    addButton.className = 'p-tabview-nav-link p-tabview-nav-link--add';
+    tabNav.append(addButton);
     this.listenFunc = this.rn.listen(addButton, 'click', () =>
       this.newTabEvent.emit('new Tab'),
     );

@@ -34,7 +34,7 @@ export class LinkComponent {
   @Input() buttonText: boolean;
   @Input() outlined: boolean;
   @Input() styleClass: string;
-  @Input() iconPos = 'left';
+  @Input() iconPos: 'left' | 'right' = 'left';
   @Input({ transform: booleanAttribute }) displayAsButton: boolean;
 
   @Output() onClick: EventEmitter<MouseEvent> = new EventEmitter();

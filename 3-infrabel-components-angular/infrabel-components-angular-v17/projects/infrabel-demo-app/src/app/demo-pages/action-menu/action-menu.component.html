@@ -7,84 +7,27 @@
       icon="fas fa-ellipsis-vertical"
       iconPos="right"
       styleClass="--action-button"
-      (click)="menu.toggle($event)"
+      (click)="actionMenu.toggle($event)"
     ></p-button>
-    <p-tieredMenu
-      #menu
+    <inf-action-menu
+      #actionMenu
       [model]="items"
       [popup]="true"
-      appendTo="body"
-      [infPosition]="menu"
-      [infPositionFrom]="btn"
     >
       <ng-template
-        pTemplate="item"
+        infTemplate="itemSwitch"
         let-item
       >
-        @if(item.inputSwitch) {
-        <div
-          class="p-menuitem-switch"
-          [infDismissAutoClose]="menu"
-        >
+        <div class="action-menu-switch">
           <p-inputSwitch
             inputId="inputId"
             [infLabelText]="item.label"
             infHasLabelRight
             [(ngModel)]="inputSwitchChecked"
-          />
-        </div>
-        } @else {
-        <a class="p-menuitem-link">
-          @if(item.icon) {
-          <span
-            [class]="item.icon"
-            class="p-menuitem-icon"
-          ></span>
-          }
-          <span
-            class="p-menuitem-text"
-            [innerHTML]="item.label"
-          ></span>
-        </a>
-        }
-      </ng-template>
-    </p-tieredMenu>
+          /></div
+      ></ng-template>
+    </inf-action-menu>
   </div>
 
-  <div class="section-box --large">
-    <p-tieredMenu
-      #menu
-      [model]="items"
-    >
-      <ng-template
-        pTemplate="item"
-        let-item
-      >
-        @if(item.inputSwitch) {
-        <div class="p-menuitem-switch">
-          <p-inputSwitch
-            inputId="inputId"
-            [infLabelText]="item.label"
-            infHasLabelRight
-            [(ngModel)]="inputSwitchChecked2"
-          />
-        </div>
-        } @else {
-        <a class="p-menuitem-link">
-          @if(item.icon) {
-          <span
-            [class]="item.icon"
-            class="p-menuitem-icon"
-          ></span>
-          }
-          <span
-            class="p-menuitem-text"
-            [innerHTML]="item.label"
-          ></span>
-        </a>
-        }
-      </ng-template>
-    </p-tieredMenu>
-  </div>
 </section>
 
