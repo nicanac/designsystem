@@ -22,7 +22,7 @@ import { CalendarDirective } from '../calendar/calendar.directive';
 import { PositionDirective } from '../position/position.directive';
 
 @Component({
-  selector: 'inf-custom-calendar',
+  selector: 'inf-calendar',
   standalone: true,
   imports: [
     ButtonModule,
@@ -42,14 +42,14 @@ import { PositionDirective } from '../position/position.directive';
     DatePipe,
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => CustomCalendarComponent),
+      useExisting: forwardRef(() => CalendarComponent),
       multi: true,
     },
   ],
-  templateUrl: './custom-calendar.component.html',
-  styleUrl: './custom-calendar.component.scss'
+  templateUrl: './calendar.component.html',
+  styleUrl: './calendar.component.scss'
 })
-export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
+export class CalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
   @ViewChild('refinputfield') inputMaskField!: InputMask;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
@@ -171,7 +171,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   onInputComplete(event: any) {
-    alert('onInputComplete');
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
     this.onComplete.emit(event);
