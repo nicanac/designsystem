@@ -68,12 +68,6 @@
                 }
             }
 
-            // &:has(p-tablecheckbox input:focus-visible) {
-            //     p-tablecheckbox {
-            //         outline: none;
-            //     }
-            // }
-
             &:has(p-tablecheckbox input:checked) {
                 td::after {
                     border-color: var(--theme-text); 
@@ -138,8 +132,6 @@
         }
     }
 
-
-    
     //  Column sizing 
     td, th {
         &.cell--shrink {
@@ -165,11 +157,39 @@
             &:first-child:has(p-tableheadercheckbox) +  .cell--sticky,
             &:first-child:has(p-tablecheckbox) +  .cell--sticky {
                 left: 4.2rem;
+
+
             }
     
             &:last-child {
                 right: 0;
             }
+        }
+    }
+}
+
+
+
+
+//  Column sticky Shadow 
+.p-datatable-wrapper.--scrolling-x td {
+
+    // start of row
+    &.cell--sticky:has(+ td:not(.cell--sticky)) {
+        padding-right: var(--spacing-xxl);
+
+        &::after {
+            border-right: solid var(--theme-border-divider) 1px;
+        }
+        
+    }
+    
+    // end of row
+    &.cell--sticky:last-child {
+        padding-left: var(--spacing-xl);
+
+        &::after {
+            border-left: solid var(--theme-border-divider) 1px;        
         }
     }
 }
