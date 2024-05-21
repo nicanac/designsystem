@@ -39,7 +39,6 @@ export class ScrollDetectDirective implements AfterViewInit {
 
   observeScroll() {
     const $scroll = fromEvent(this.element, 'scroll').pipe(
-      debounceTime(50),
       this.destroy$(),
     );
     $scroll.subscribe(() => {
@@ -47,6 +46,7 @@ export class ScrollDetectDirective implements AfterViewInit {
         this.element.scrollLeft > 0,
         this.element.scrollTop > 0,
       );
+      debounceTime(50)
     });
   }
 
