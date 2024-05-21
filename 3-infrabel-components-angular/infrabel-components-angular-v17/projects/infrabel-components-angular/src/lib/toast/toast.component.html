@@ -30,20 +30,22 @@
                 messageLife
               "
             >
-              <circle
-                class="circle-bkg"
-                stroke-width="2"
-                [attr.r]="progressCircleRadius"
-                cx="50%"
-                cy="50%"
-              />
-              <circle
-                class="circle"
-                stroke-width="2"
-                [attr.r]="progressCircleRadius"
-                cx="50%"
-                cy="50%"
-              />
+              @if (!message.sticky) {
+                <circle
+                  class="circle-bkg"
+                  stroke-width="2"
+                  [attr.r]="progressCircleRadius"
+                  cx="50%"
+                  cy="50%"
+                />
+                <circle
+                  class="circle"
+                  stroke-width="2"
+                  [attr.r]="progressCircleRadius"
+                  cx="50%"
+                  cy="50%"
+                />
+              }
             </svg>
             <p-button
               icon="fa fa-close"
@@ -77,4 +79,3 @@
     </div>
   </ng-template>
 </p-toast>
-
