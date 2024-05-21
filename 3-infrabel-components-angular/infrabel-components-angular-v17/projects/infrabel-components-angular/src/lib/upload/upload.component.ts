@@ -58,6 +58,7 @@ export class UploadComponent implements OnInit {
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
+  renameFileOption = false;
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
   private urlDocumentPatternRegex = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
