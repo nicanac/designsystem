@@ -13,7 +13,6 @@ import { DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { InputTextModule } from 'primeng/inputtext';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
@@ -30,7 +29,6 @@ import { PositionDirective } from '../position/position.directive';
     CalendarModule,
     DatePipe,
     FormsModule,
-    InputTextModule,
     InputMaskModule,
     NgClass,
     OverlayPanelModule,
