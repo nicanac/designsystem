@@ -238,7 +238,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.overlayPanel.hide();
   }
 
-  onSelect(date: Date) {
+  onDateSelectInCalendar(date: Date) {
     if (this.timeOnly) {
       this.selectedValue = date;
       this.selectedInputValue = this.transform(date);
