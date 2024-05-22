@@ -37,7 +37,6 @@ export class UploadComponent implements OnInit {
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
   @Input() disabled: boolean | undefined = false;
-  @Input() auto: boolean | undefined;
   @Input() withCredentials: boolean | undefined;
   @Input() maxFileSize: number | undefined = 1048576;
   @Input() headers: HttpHeaders | undefined;
@@ -53,12 +52,14 @@ export class UploadComponent implements OnInit {
   @Output() onRename: EventEmitter<FileRenameEvent> = new EventEmitter<FileRenameEvent>();
   @Output() onClear: EventEmitter<Event> = new EventEmitter<Event>();
 
+  auto = true;
   count = 0;
   total = 0;
   uploadedFiles: UploadFile[] = [];
   inProgressFiles: InProgressFile[] = [];
   uploadForm: FormGroup;
   renameFileOption = false;
+  uploadDocumentErrorMessage = '';
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
   private urlDocumentPatternRegex = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
@@ -105,8 +106,6 @@ export class UploadComponent implements OnInit {
   }
 
   onFileUploadSelect(event: FileSelectEvent) {
-    event.currentFiles?.forEach(file => console.log(file.name, file?.text, file?.arrayBuffer));
-
     this.onSelect.emit(event);
 
     if (this.fileUpload.customUpload) {
@@ -126,6 +125,7 @@ export class UploadComponent implements OnInit {
 
     this.count = 0;
     this.total = event.files.length + this.messages.length;
+    this.uploadDocumentErrorMessage = '';
 
     if (this.auto) {
       event.files.forEach(file => { this.uploadFile(file.name); });
@@ -352,20 +352,22 @@ export class UploadComponent implements OnInit {
   }
 
   private downloadUrlDocument(url: string) {
-    this.httpClient.get(url, { responseType: 'blob' }).subscribe(
-      (response: Blob) => {
+    const request = this.httpClient.get(url, { responseType: 'blob' });
+    request.subscribe({
+      next: (response: Blob) => {
         const filename = url.substring(url.lastIndexOf('/') + 1);
         const file = new File([response], filename, { type: response.type });
         this.onFileSelectEvent(file);
       },
-      (error: any) => {
+      error: error => {
         const message = this.translateService.instant('infrabel.upload.invalidUploadUrlDocument');
-        if (error.error instanceof ErrorEvent) {
-          // message = `Erreur: ${error.error.message}`;
-        } else {
-          // message = `Erreur du serveur: ${error.status}\nMessage: ${error.message}`;
+        if (error instanceof HttpErrorResponse) {
+          this.uploadDocumentErrorMessage = `${message} (${error.status}/${error.message})`;
+        } else if (error instanceof ErrorEvent) {
+          this.uploadDocumentErrorMessage = `${message} (${error.message})`;
         }
-      });
+      }
+    });
   }
 
   private onFileSelectEvent(file: File) {
@@ -375,6 +377,7 @@ export class UploadComponent implements OnInit {
     if (fileInput) {
       fileInput.files = dataTransfer.files;
       fileInput.dispatchEvent(new Event('change'));
+      this.urlDocumentFormControl.setValue('');
     }
   }
 }

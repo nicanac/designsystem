@@ -85,6 +85,12 @@
           }}</p>
         </div>
       }
+      @if (!!uploadDocumentErrorMessage) {
+        <div class="input-helper">
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{ uploadDocumentErrorMessage }}</p>
+        </div>
+      }
     </span>
     <p-button
       [link]="true"
