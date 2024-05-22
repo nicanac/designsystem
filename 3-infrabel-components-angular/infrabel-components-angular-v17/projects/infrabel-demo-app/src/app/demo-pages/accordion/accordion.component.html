@@ -3,40 +3,40 @@
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --transparent">
     <p-accordion>
-      @for(e of [].constructor(3); track e) {
-      <p-accordionTab header="Title 1">
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-        <div class="input-wrapper">
-          <input
-            type="text"
-            pInputText
-            inputId="input5"
-            infLabelText="Label"
-            placeholder="Placeholder"
-          />
-        </div>
-        <div class="input-wrapper">
-          <label for="host2">Label</label>
-          <p-dropdown
-            #host2
-            [infPosition]="host2"
-            [options]="cities"
-            [(ngModel)]="cities[1]"
-            optionLabel="name"
-          ></p-dropdown>
-        </div>
-        <div class="flex mt-3 gap-2 justify-content-end">
-          <p-button label="Next"></p-button>
-        </div>
-      </p-accordionTab>
+      @for (e of [].constructor(3); track e) {
+        <p-accordionTab header="Title 1">
+          <ng-template pTemplate="header">
+            <p-chip label="In progress"></p-chip>
+          </ng-template>
+          <p>
+            If you need to put anything else than text or form-field in this
+            opened accordion, you need to detach this component. You will be
+            able to slide in any component. Make sure to make them fill the
+            width of the container.
+          </p>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              pInputText
+              inputId="input5"
+              infLabelText="Label"
+              placeholder="Placeholder"
+            />
+          </div>
+          <div class="input-wrapper">
+            <label for="host2">Label</label>
+            <p-dropdown
+              #host2
+              [infOverlay]="host2"
+              [options]="cities"
+              [(ngModel)]="cities[1]"
+              optionLabel="name"
+            ></p-dropdown>
+          </div>
+          <div class="flex mt-3 gap-2 justify-content-end">
+            <p-button label="Next"></p-button>
+          </div>
+        </p-accordionTab>
       }
     </p-accordion>
   </div>
@@ -44,42 +44,41 @@
   <!-- Borderless version -->
   <div class="section-box px-0">
     <p-accordion styleClass="p-accordion--borderless">
-      @for(e of [].constructor(3); track e) {
-      <p-accordionTab header="Title 1">
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-        <div class="input-wrapper">
-          <input
-            type="text"
-            pInputText
-            inputId="input5"
-            infLabelText="Label"
-            placeholder="Placeholder"
-          />
-        </div>
-        <div class="input-wrapper">
-          <label for="host2">Label</label>
-          <p-dropdown
-            #host2
-            [infPosition]="host2"
-            [options]="cities"
-            [(ngModel)]="cities[1]"
-            optionLabel="name"
-          ></p-dropdown>
-        </div>
+      @for (e of [].constructor(3); track e) {
+        <p-accordionTab header="Title 1">
+          <ng-template pTemplate="header">
+            <p-chip label="In progress"></p-chip>
+          </ng-template>
+          <p>
+            If you need to put anything else than text or form-field in this
+            opened accordion, you need to detach this component. You will be
+            able to slide in any component. Make sure to make them fill the
+            width of the container.
+          </p>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              pInputText
+              inputId="input5"
+              infLabelText="Label"
+              placeholder="Placeholder"
+            />
+          </div>
+          <div class="input-wrapper">
+            <label for="host2">Label</label>
+            <p-dropdown
+              #host2
+              [infOverlay]="host2"
+              [options]="cities"
+              [(ngModel)]="cities[1]"
+              optionLabel="name"
+            ></p-dropdown>
+          </div>
 
-   
-        <div class="flex mt-3 gap-2 justify-content-end">
-          <p-button label="Next"></p-button>
-        </div>
-      </p-accordionTab>
+          <div class="flex mt-3 gap-2 justify-content-end">
+            <p-button label="Next"></p-button>
+          </div>
+        </p-accordionTab>
       }
     </p-accordion>
   </div>
@@ -113,13 +112,13 @@
           <label for="host2">Label</label>
           <p-dropdown
             #host2
-            [infPosition]="host2"
+            [infOverlay]="host2"
             [options]="cities"
             [(ngModel)]="cities[1]"
             optionLabel="name"
           ></p-dropdown>
         </div>
-        
+
         <div class="flex mt-3 gap-2 justify-content-end">
           <p-button label="Next"></p-button>
         </div>
@@ -156,7 +155,7 @@
           <label for="host2">Label</label>
           <p-dropdown
             #host2
-            [infPosition]="host2"
+            [infOverlay]="host2"
             [options]="cities"
             [(ngModel)]="cities[1]"
             optionLabel="name"
@@ -189,40 +188,40 @@
         </p>
 
         <p-accordion styleClass="p-accordion--level2">
-          @for(e of [].constructor(2); track e) {
-          <p-accordionTab header="Title 2">
-            <ng-template pTemplate="header">
-              <p-chip label="In progress"></p-chip>
-            </ng-template>
-            <p>
-              If you need to put anything else than text or form-field in this
-              opened accordion, you need to detach this component. You will be
-              able to slide in any component. Make sure to make them fill the
-              width of the container.
-            </p>
-            <div class="input-wrapper">
-              <input
-                type="text"
-                pInputText
-                inputId="input5"
-                infLabelText="Label"
-                placeholder="Placeholder"
-              />
-            </div>
-            <div class="input-wrapper">
-              <label for="host2">Label</label>
-              <p-dropdown
-                #host2
-                [infPosition]="host2"
-                [options]="cities"
-                [(ngModel)]="cities[1]"
-                optionLabel="name"
-              ></p-dropdown>
-            </div>
-            <div class="flex mt-3 gap-2 justify-content-end">
-              <p-button label="Next"></p-button>
-            </div>
-          </p-accordionTab>
+          @for (e of [].constructor(2); track e) {
+            <p-accordionTab header="Title 2">
+              <ng-template pTemplate="header">
+                <p-chip label="In progress"></p-chip>
+              </ng-template>
+              <p>
+                If you need to put anything else than text or form-field in this
+                opened accordion, you need to detach this component. You will be
+                able to slide in any component. Make sure to make them fill the
+                width of the container.
+              </p>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  pInputText
+                  inputId="input5"
+                  infLabelText="Label"
+                  placeholder="Placeholder"
+                />
+              </div>
+              <div class="input-wrapper">
+                <label for="host2">Label</label>
+                <p-dropdown
+                  #host2
+                  [infOverlay]="host2"
+                  [options]="cities"
+                  [(ngModel)]="cities[1]"
+                  optionLabel="name"
+                ></p-dropdown>
+              </div>
+              <div class="flex mt-3 gap-2 justify-content-end">
+                <p-button label="Next"></p-button>
+              </div>
+            </p-accordionTab>
           }
         </p-accordion>
       </p-accordionTab>
@@ -247,40 +246,40 @@
         </p>
 
         <p-accordion styleClass="p-accordion--level2">
-          @for(e of [].constructor(2); track e) {
-          <p-accordionTab header="Title 2">
-            <ng-template pTemplate="header">
-              <p-chip label="In progress"></p-chip>
-            </ng-template>
-            <p>
-              If you need to put anything else than text or form-field in this
-              opened accordion, you need to detach this component. You will be
-              able to slide in any component. Make sure to make them fill the
-              width of the container.
-            </p>
-            <div class="input-wrapper">
-              <input
-                type="text"
-                pInputText
-                inputId="input5"
-                infLabelText="Label"
-                placeholder="Placeholder"
-              />
-            </div>
-            <div class="input-wrapper">
-              <label for="host2">Label</label>
-              <p-dropdown
-                #host2
-                [infPosition]="host2"
-                [options]="cities"
-                [(ngModel)]="cities[1]"
-                optionLabel="name"
-              ></p-dropdown>
-            </div>
-            <div class="flex mt-3 gap-2 justify-content-end">
-              <p-button label="Next"></p-button>
-            </div>
-          </p-accordionTab>
+          @for (e of [].constructor(2); track e) {
+            <p-accordionTab header="Title 2">
+              <ng-template pTemplate="header">
+                <p-chip label="In progress"></p-chip>
+              </ng-template>
+              <p>
+                If you need to put anything else than text or form-field in this
+                opened accordion, you need to detach this component. You will be
+                able to slide in any component. Make sure to make them fill the
+                width of the container.
+              </p>
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  pInputText
+                  inputId="input5"
+                  infLabelText="Label"
+                  placeholder="Placeholder"
+                />
+              </div>
+              <div class="input-wrapper">
+                <label for="host2">Label</label>
+                <p-dropdown
+                  #host2
+                  [infOverlay]="host2"
+                  [options]="cities"
+                  [(ngModel)]="cities[1]"
+                  optionLabel="name"
+                ></p-dropdown>
+              </div>
+              <div class="flex mt-3 gap-2 justify-content-end">
+                <p-button label="Next"></p-button>
+              </div>
+            </p-accordionTab>
           }
         </p-accordion>
       </p-accordionTab>
@@ -306,40 +305,40 @@
         </p>
 
         <p-accordion styleClass="p-accordion--level2">
-          @for(e of [].constructor(2); track e) {
-          <p-accordionTab header="Title 2">
-            <ng-template pTemplate="header">
-              <p-chip label="In progress"></p-chip>
-            </ng-template>
-            <p>
-              If you need to put anything else than text or form-field in this
-              opened accordion, you need to detach this component. You will be
-              able to slide in any component. Make sure to make them fill the
-              width of the container.
-            </p>
+          @for (e of [].constructor(2); track e) {
+            <p-accordionTab header="Title 2">
+              <ng-template pTemplate="header">
+                <p-chip label="In progress"></p-chip>
+              </ng-template>
+              <p>
+                If you need to put anything else than text or form-field in this
+                opened accordion, you need to detach this component. You will be
+                able to slide in any component. Make sure to make them fill the
+                width of the container.
+              </p>
 
-            <p-accordion styleClass="p-accordion--level3">
-              @for(e of [].constructor(2); track e) {
-              <p-accordionTab header="Title 3">
-                <ng-template pTemplate="header">
-                  <p-chip label="In progress"></p-chip>
-                </ng-template>
-                <p>
-                  If you need to put anything else than text or form-field in
-                  this opened accordion, you need to detach this component. You
-                  will be able to slide in any component. Make sure to make them
-                  fill the width of the container.
-                </p>
-                <div class="p-accordion-footer">
-                  <p-checkbox
-                    [binary]="true"
-                    label="La catégorie est correctement complétée"
-                  ></p-checkbox>
-                </div>
-              </p-accordionTab>
-              }
-            </p-accordion>
-          </p-accordionTab>
+              <p-accordion styleClass="p-accordion--level3">
+                @for (e of [].constructor(2); track e) {
+                  <p-accordionTab header="Title 3">
+                    <ng-template pTemplate="header">
+                      <p-chip label="In progress"></p-chip>
+                    </ng-template>
+                    <p>
+                      If you need to put anything else than text or form-field
+                      in this opened accordion, you need to detach this
+                      component. You will be able to slide in any component.
+                      Make sure to make them fill the width of the container.
+                    </p>
+                    <div class="p-accordion-footer">
+                      <p-checkbox
+                        [binary]="true"
+                        label="La catégorie est correctement complétée"
+                      ></p-checkbox>
+                    </div>
+                  </p-accordionTab>
+                }
+              </p-accordion>
+            </p-accordionTab>
           }
         </p-accordion>
       </p-accordionTab>
@@ -364,40 +363,40 @@
         </p>
 
         <p-accordion styleClass="p-accordion--level2">
-          @for(e of [].constructor(2); track e) {
-          <p-accordionTab header="Title 2">
-            <ng-template pTemplate="header">
-              <p-chip label="In progress"></p-chip>
-            </ng-template>
-            <p>
-              If you need to put anything else than text or form-field in this
-              opened accordion, you need to detach this component. You will be
-              able to slide in any component. Make sure to make them fill the
-              width of the container.
-            </p>
+          @for (e of [].constructor(2); track e) {
+            <p-accordionTab header="Title 2">
+              <ng-template pTemplate="header">
+                <p-chip label="In progress"></p-chip>
+              </ng-template>
+              <p>
+                If you need to put anything else than text or form-field in this
+                opened accordion, you need to detach this component. You will be
+                able to slide in any component. Make sure to make them fill the
+                width of the container.
+              </p>
 
-            <p-accordion styleClass="p-accordion--level3">
-              @for(s of [].constructor(2); track s) {
-              <p-accordionTab header="Title 3">
-                <ng-template pTemplate="header">
-                  <p-chip label="In progress"></p-chip>
-                </ng-template>
-                <p>
-                  If you need to put anything else than text or form-field in
-                  this opened accordion, you need to detach this component. You
-                  will be able to slide in any component. Make sure to make them
-                  fill the width of the container.
-                </p>
-                <div class="p-accordion-footer">
-                  <p-checkbox
-                    [binary]="true"
-                    label="La catégorie est correctement complétée"
-                  ></p-checkbox>
-                </div>
-              </p-accordionTab>
-              }
-            </p-accordion>
-          </p-accordionTab>
+              <p-accordion styleClass="p-accordion--level3">
+                @for (s of [].constructor(2); track s) {
+                  <p-accordionTab header="Title 3">
+                    <ng-template pTemplate="header">
+                      <p-chip label="In progress"></p-chip>
+                    </ng-template>
+                    <p>
+                      If you need to put anything else than text or form-field
+                      in this opened accordion, you need to detach this
+                      component. You will be able to slide in any component.
+                      Make sure to make them fill the width of the container.
+                    </p>
+                    <div class="p-accordion-footer">
+                      <p-checkbox
+                        [binary]="true"
+                        label="La catégorie est correctement complétée"
+                      ></p-checkbox>
+                    </div>
+                  </p-accordionTab>
+                }
+              </p-accordion>
+            </p-accordionTab>
           }
         </p-accordion>
       </p-accordionTab>

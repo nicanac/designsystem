@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   Directive,
   EventEmitter,
@@ -7,13 +8,13 @@ import {
   RendererStyleFlags2,
 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
-import { TieredMenu } from 'primeng/tieredmenu';
-import { take, tap } from 'rxjs';
-import { InfUtils } from '../inf-utils';
+import { Dropdown } from 'primeng/dropdown';
+import { Menu } from 'primeng/menu';
 import { MultiSelect } from 'primeng/multiselect';
 import { OverlayPanel } from 'primeng/overlaypanel';
-import { DOCUMENT } from '@angular/common';
-import { Menu } from 'primeng/menu';
+import { TieredMenu } from 'primeng/tieredmenu';
+import { filter, fromEvent, take, takeUntil, tap } from 'rxjs';
+import { InfUtils } from '../inf-utils';
 export enum overlayCls {
   TOP = 'p-overlay--top',
   RIGHT = 'p-overlay--right',
@@ -21,15 +22,16 @@ export enum overlayCls {
   LEFT = 'p-overlay--left',
 }
 @Directive({
-  selector: '[infPosition]',
+  selector: '[infOverlay]',
   standalone: true,
 })
-export class PositionDirective {
+export class OverlayDirective {
   private destroy$ = InfUtils.destroy();
   private _host: any;
   private el: HTMLElement;
   private triggerEl: HTMLElement;
   private onShowEvent: EventEmitter<any>;
+  private onHideEvent: EventEmitter<any>;
   private overlay: Element;
   constructor(
     private renderer: Renderer2,
@@ -39,18 +41,20 @@ export class PositionDirective {
     return this._host;
   }
 
-  @Input() set infPositionFrom(val: any) {
+  @Input() set infOverlayTrigger(val: any) {
     this.triggerEl = val?.el?.nativeElement || val;
   }
 
-  @Input({ alias: 'infPosition', required: true }) set host(val: any) {
+  @Input({ alias: 'infOverlay', required: true }) set host(val: any) {
     if (!val) return;
     this._host = val;
     this.el = this._host.el.nativeElement;
     this.onShowEvent = this.host.onShow;
+    this.onHideEvent = this.host.onHide;
 
     if (this.host instanceof MultiSelect) {
       this.onShowEvent = this.host.onPanelShow;
+      this.onHideEvent = this.host.onPanelHide;
     }
 
     if (this.host instanceof TieredMenu) {
@@ -80,7 +84,7 @@ export class PositionDirective {
   private checkTrigger() {
     if (!this.triggerEl)
       console.error(
-        'please add the parameter [infPositionFrom] in order to position the menu relative to its trigger',
+        'please add the parameter [infOverlayTrigger] in order to position the menu relative to its trigger',
       );
   }
 
@@ -91,8 +95,46 @@ export class PositionDirective {
           this.el.querySelector('.p-overlay') ||
           this.document.body.querySelector('.p-overlay');
         this.getPositionAndAddClass();
+        this.handleFocus();
       });
     });
+  }
+
+  private handleFocus() {
+    if (this._host instanceof Dropdown || this._host instanceof MultiSelect) {
+      const overlay = this._host.overlayViewChild?.el?.nativeElement;
+      const filterInput = overlay?.querySelector('.p-dropdown-filter');
+      this.addFocusedClass(overlay?.querySelector('.p-focus'), filterInput);
+      if (filterInput)
+        fromEvent(filterInput, 'mousedown')
+          .pipe(takeUntil(this.onHideEvent))
+          .subscribe(() =>
+            this.addFocusedClass(
+              overlay?.querySelector('.p-focus'),
+              filterInput,
+            ),
+          );
+    }
+  }
+
+  private addFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.addClass(focusedEl, 'is-focused');
+    if (filterInput) this.renderer.addClass(filterInput, 'is-focused');
+
+    fromEvent(document, 'keydown')
+      .pipe(
+        filter(
+          (e: KeyboardEvent) => e.key === 'ArrowUp' || e.key === 'ArrowDown',
+        ),
+        takeUntil(this.onHideEvent),
+        take(1),
+      )
+      .subscribe(() => this.removeFocusedClass(focusedEl, filterInput));
+  }
+
+  private removeFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.removeClass(focusedEl, 'is-focused');
+    if (filterInput) this.renderer.removeClass(filterInput, 'is-focused');
   }
 
   private handleMenu() {

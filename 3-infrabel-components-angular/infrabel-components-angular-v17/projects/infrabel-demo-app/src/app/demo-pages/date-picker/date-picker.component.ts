@@ -4,7 +4,7 @@ import { Calendar, CalendarModule } from 'primeng/calendar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {
   CalendarDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -15,7 +15,7 @@ import { TranslateModule } from '@ngx-translate/core';
     CalendarModule,
     DemoPageTitleComponent,
     FormsModule,
-    PositionDirective,
+    OverlayDirective,
     CalendarDirective,
     TranslateModule,
   ],

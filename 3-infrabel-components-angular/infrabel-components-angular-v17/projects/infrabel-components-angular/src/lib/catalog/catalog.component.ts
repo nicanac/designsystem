@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { TieredMenu, TieredMenuModule } from 'primeng/tieredmenu';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 
 @Component({
   selector: 'inf-catalog',
   standalone: true,
-  imports: [ ButtonModule, TieredMenuModule, PositionDirective],
+  imports: [ButtonModule, TieredMenuModule, OverlayDirective],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
