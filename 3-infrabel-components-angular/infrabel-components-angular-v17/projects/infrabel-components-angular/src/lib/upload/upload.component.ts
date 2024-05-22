@@ -88,7 +88,7 @@ export class UploadComponent implements OnInit {
   ngOnInit() {
     this.uploadForm = this.formBuilder.group(
       { namesArray: this.formBuilder.array([]),
-      urlDocument: ['', Validators.pattern(this.urlDocumentPatternRegex)] }
+        urlDocument: ['', Validators.pattern(this.urlDocumentPatternRegex)] }
     );
   }
 
@@ -105,6 +105,8 @@ export class UploadComponent implements OnInit {
   }
 
   onFileUploadSelect(event: FileSelectEvent) {
+    event.currentFiles?.forEach(file => console.log(file.name, file?.text, file?.arrayBuffer));
+
     this.onSelect.emit(event);
 
     if (this.fileUpload.customUpload) {
@@ -113,10 +115,6 @@ export class UploadComponent implements OnInit {
   }
 
   uploadHandler(event: FileUploadHandlerEvent) {
-    this.uploadedFiles = [];
-    this.inProgressFiles = [];
-    this.namesFormArray.clear();
-
     this.inProgressFiles = event.files.map(file => ({
       name: file.name,
       size: file.size,
@@ -320,19 +318,12 @@ export class UploadComponent implements OnInit {
 
   addNewUrlDocument() {
     const control = this.urlDocumentFormControl;
-    if (control.invalid) {
+    if (control.valid) {
+      this.downloadUrlDocument(control.value);
+    } else {
       control.markAsTouched();
     }
   }
-
-  /* downloadUrlDocument(event: Event) {
-    const url = this.urlDocumentFormControl.value;
-    this.httpClient.get(url, { responseType: 'blob' }).subscribe((response: Blob) => {
-      const filename = url.substring(url.lastIndexOf('/') + 1);
-      const file = new File([response], filename, { type: response.type });
-      this.onFileUploadSelect({ originalEvent: event, files: [ file ], currentFiles: [ file ] });
-    });
-  } */
 
   formatSize(bytes: number) {
     return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
@@ -358,5 +349,32 @@ export class UploadComponent implements OnInit {
     }
     const control = this.formBuilder.control(name, [Validators.required, Validators.pattern(patternRegex)]);
     this.namesFormArray.push(control);
+  }
+
+  private downloadUrlDocument(url: string) {
+    this.httpClient.get(url, { responseType: 'blob' }).subscribe(
+      (response: Blob) => {
+        const filename = url.substring(url.lastIndexOf('/') + 1);
+        const file = new File([response], filename, { type: response.type });
+        this.onFileSelectEvent(file);
+      },
+      (error: any) => {
+        const message = this.translateService.instant('infrabel.upload.invalidUploadUrlDocument');
+        if (error.error instanceof ErrorEvent) {
+          // message = `Erreur: ${error.error.message}`;
+        } else {
+          // message = `Erreur du serveur: ${error.status}\nMessage: ${error.message}`;
+        }
+      });
+  }
+
+  private onFileSelectEvent(file: File) {
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(file);
+    const fileInput = this.fileUpload?.advancedFileInput?.nativeElement;
+    if (fileInput) {
+      fileInput.files = dataTransfer.files;
+      fileInput.dispatchEvent(new Event('change'));
+    }
   }
 }
