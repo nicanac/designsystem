@@ -17,7 +17,11 @@ export class ScrollDetectDirective implements AfterViewInit {
   private _host: any;
   private element: HTMLElement;
   private scrollingClassY = '--scrolling';
+  private scrollingEndClassY = '--scrolling-end';
+  private scrollableClassY = '--scrollable';
   private scrollingClassX = '--scrolling-x';
+  private scrollingEndClassX = '--scrolling-x-end';
+  private scrollableClassX = '--scrollable-x';
   private destroy$ = InfUtils.destroy();
 
   constructor(
@@ -37,27 +41,47 @@ export class ScrollDetectDirective implements AfterViewInit {
     }
   }
 
-  observeScroll() {
-    const $scroll = fromEvent(this.element, 'scroll').pipe(
-      this.destroy$(),
-    );
+  private observeScroll() {
+    const $scroll = fromEvent(this.element, 'scroll').pipe(this.destroy$());
     $scroll.subscribe(() => {
-      this.toggleScrollClass(
-        this.element.scrollLeft > 0,
-        this.element.scrollTop > 0,
+      const isScrollingX = this.element.scrollLeft > 0;
+      const isScrollingY = this.element.scrollTop > 0;
+
+      this.toggleIf(
+        this.element.scrollWidth !== this.element.clientWidth,
+        this.scrollableClassX,
       );
-      debounceTime(50)
+      this.toggleIf(
+        this.element.scrollHeight !== this.element.clientHeight,
+        this.scrollableClassY,
+      );
+      this.toggleIf(isScrollingX, this.scrollingClassX);
+      this.toggleIf(isScrollingY, this.scrollingClassY);
+      this.toggleIf(
+        isScrollingX &&
+          this.element.scrollLeft + this.element.clientWidth >=
+            this.element.scrollWidth,
+        this.scrollingEndClassX,
+      );
+      this.toggleIf(
+        isScrollingY &&
+          this.element.scrollTop + this.element.clientHeight >=
+            this.element.scrollHeight,
+        this.scrollingEndClassY,
+      );
+
+      debounceTime(50);
     });
   }
 
-  handleSelector(selector: string) {
+  private handleSelector(selector: string) {
     this.element = this.el.nativeElement.querySelector(selector) as HTMLElement;
     if (this.element) {
       this.observeScroll();
     }
   }
 
-  handleSidebar(host: any) {
+  private handleSidebar(host: any) {
     if (!(host instanceof Sidebar)) return false;
 
     host.onShow.pipe(this.destroy$()).subscribe(() => {
@@ -67,18 +91,11 @@ export class ScrollDetectDirective implements AfterViewInit {
     return true;
   }
 
-  toggleScrollClass(isScrollingX: boolean, isScrollingY: boolean) {
-    if (isScrollingX) {
-      this.renderer.addClass(this.element, this.scrollingClassX);
+  private toggleIf(add: boolean, classToAdd: string) {
+    if (add) {
+      this.renderer.addClass(this.element, classToAdd);
     } else {
-      this.renderer.removeClass(this.element, this.scrollingClassX);
-    }
-
-    if (isScrollingY) {
-      this.renderer.addClass(this.element, this.scrollingClassY);
-    } else {
-      this.renderer.removeClass(this.element, this.scrollingClassY);
+      this.renderer.removeClass(this.element, classToAdd);
     }
   }
 }
-

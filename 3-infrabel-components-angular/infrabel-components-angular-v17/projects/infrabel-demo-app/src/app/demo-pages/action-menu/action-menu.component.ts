@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
+import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 import {
   ActionMenuComponent,
   DismissAutoCloseDirective,
@@ -10,7 +11,6 @@ import {
   LabelTextDirective,
   PositionDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 
 @Component({
   selector: 'demo-action-menu',
@@ -94,4 +94,3 @@ export class DemoActionMenuComponent {
     ];
   }
 }
-
