@@ -93,13 +93,12 @@
       }
     </span>
     <p-button
-      [link]="true"
-      [disabled]="hasUrlDocumentInError"
+      [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
       pRipple
-      (click)="addNewUrlDocument()"
-    >
-      {{ 'infrabel.upload.addNewUrlDocument' | translate }}
-    </p-button>
+      (click)="uploadDocument()"
+      label="Submit"
+      pAutoFocus
+    ></p-button>
   </div>
   <div class="file-upload-summary">
     @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {

@@ -316,9 +316,9 @@ export class UploadComponent implements OnInit {
     }
   }
 
-  addNewUrlDocument() {
+  uploadDocument() {
     const control = this.urlDocumentFormControl;
-    if (control.valid) {
+    if (!!control.value && control.valid) {
       this.downloadUrlDocument(control.value);
     } else {
       control.markAsTouched();
