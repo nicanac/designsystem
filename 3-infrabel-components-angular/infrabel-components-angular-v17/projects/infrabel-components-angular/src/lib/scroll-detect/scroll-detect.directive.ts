@@ -45,6 +45,7 @@ export class ScrollDetectDirective implements AfterViewInit {
     if (!this.handleSidebar(this._host)) {
       this.handleSelector(this._host);
     }
+    this.toggleScrollable();
   }
 
   private toggleScrollable() {
