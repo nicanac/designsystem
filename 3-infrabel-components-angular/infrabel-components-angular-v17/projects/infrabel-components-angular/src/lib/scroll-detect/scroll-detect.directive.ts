@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
+  HostListener,
   Input,
   Renderer2,
 } from '@angular/core';
@@ -33,6 +34,11 @@ export class ScrollDetectDirective implements AfterViewInit {
     this._host = val;
   }
 
+  @HostListener('window:resize')
+  onResize(): void {
+    this.toggleScrollable();
+  }
+
   ngAfterViewInit(): void {
     if (!this._host) return;
 
@@ -41,32 +47,40 @@ export class ScrollDetectDirective implements AfterViewInit {
     }
   }
 
+  private toggleScrollable() {
+    this.toggleIf(this.isScrollableX(), this.scrollableClassX);
+    this.toggleIf(this.isScrollableY(), this.scrollableClassY);
+  }
+
+  private isScrollableX = () =>
+    this.element.scrollWidth !== this.element.clientWidth;
+  private isScrollableY = () =>
+    this.element.scrollHeight !== this.element.clientHeight;
+
+  private isScrollingX = () => this.element.scrollLeft > 0;
+  private isScrollingY = () => this.element.scrollTop > 0;
+
+  private isScrollXEnded = () =>
+    this.element.scrollLeft + this.element.clientWidth >=
+    this.element.scrollWidth;
+  private isScrollYEnded = () =>
+    this.element.scrollTop + this.element.clientHeight >=
+    this.element.scrollHeight;
+
   private observeScroll() {
     const $scroll = fromEvent(this.element, 'scroll').pipe(this.destroy$());
     $scroll.subscribe(() => {
-      const isScrollingX = this.element.scrollLeft > 0;
-      const isScrollingY = this.element.scrollTop > 0;
+      const isScrollingX = this.isScrollableX() && this.isScrollingX();
+      const isScrollingY = this.isScrollableY() && this.isScrollingY();
 
-      this.toggleIf(
-        this.element.scrollWidth !== this.element.clientWidth,
-        this.scrollableClassX,
-      );
-      this.toggleIf(
-        this.element.scrollHeight !== this.element.clientHeight,
-        this.scrollableClassY,
-      );
       this.toggleIf(isScrollingX, this.scrollingClassX);
       this.toggleIf(isScrollingY, this.scrollingClassY);
       this.toggleIf(
-        isScrollingX &&
-          this.element.scrollLeft + this.element.clientWidth >=
-            this.element.scrollWidth,
+        isScrollingX && this.isScrollXEnded(),
         this.scrollingEndClassX,
       );
       this.toggleIf(
-        isScrollingY &&
-          this.element.scrollTop + this.element.clientHeight >=
-            this.element.scrollHeight,
+        isScrollingY && this.isScrollYEnded(),
         this.scrollingEndClassY,
       );
 
