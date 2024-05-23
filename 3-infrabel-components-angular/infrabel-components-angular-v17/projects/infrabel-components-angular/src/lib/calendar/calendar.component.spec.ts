@@ -10,7 +10,6 @@ import {
   FormsModule,
 } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 
