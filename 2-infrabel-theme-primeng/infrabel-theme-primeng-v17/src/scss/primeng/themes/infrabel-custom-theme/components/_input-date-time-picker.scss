@@ -488,6 +488,13 @@ p-calendar .p-datepicker {
 } 
 
 // Monthpicker
+p-calendar .p-monthpicker,
+p-calendar .p-yearpicker {
+  margin-top: calc(#{var(--spacing-m)} * -1);
+  padding-top: calc(#{var(--spacing-s)});
+  border-top: solid var(--theme-border-divider) 1px;
+}
+
 p-calendar .p-monthpicker {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

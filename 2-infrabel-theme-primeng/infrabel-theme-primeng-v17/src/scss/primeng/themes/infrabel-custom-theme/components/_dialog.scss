@@ -161,7 +161,7 @@ border-radius: 50%;
   }
 
   .p-dialog-footer {
-    margin-top: var(--spacing-xxl);
+    margin-top: var(--spacing-l);
     padding-top: 0;
     border: none;
   }
@@ -169,7 +169,7 @@ border-radius: 50%;
   p-footer {
     @include make-btn-group;
     justify-content: flex-end;
-    margin-top: var(--spacing-xxl);
+    margin-top: var(--spacing-l);
   }
   .p-overlaypanel-content {
     padding: 0;
