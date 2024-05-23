@@ -9,7 +9,7 @@ import {
   DismissAutoCloseDirective,
   InfMenuItem,
   LabelTextDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -24,7 +24,7 @@ import {
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
-    PositionDirective,
+    OverlayDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',

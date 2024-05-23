@@ -9,7 +9,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import {
   AutocompleteDirective,
-  PositionDirective,
+  OverlayDirective,
   SearchBarComponent,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { FormsModule } from '@angular/forms';
@@ -24,7 +24,7 @@ import { FormsModule } from '@angular/forms';
     AutoCompleteModule,
     FormsModule,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

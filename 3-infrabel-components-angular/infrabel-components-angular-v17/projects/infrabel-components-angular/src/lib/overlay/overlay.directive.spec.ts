@@ -15,7 +15,7 @@ import {
   TieredMenuModule,
   TieredMenuSub,
 } from 'primeng/tieredmenu';
-import { PositionDirective, overlayCls } from './position.directive';
+import { OverlayDirective, overlayCls } from './overlay.directive';
 const fakeActivatedRoute = {
   snapshot: { data: {} },
 } as ActivatedRoute;
@@ -23,12 +23,12 @@ const fakeActivatedRoute = {
   template: `
     <p-dropdown
       #dd
-      [infPosition]="dd"
+      [infOverlay]="dd"
       [options]="[1, 2, 3, 4]"
     ></p-dropdown>
   `,
   standalone: true,
-  imports: [DropdownModule, PositionDirective],
+  imports: [DropdownModule, OverlayDirective],
 
   providers: [provideAnimations()],
 })
@@ -44,14 +44,14 @@ class TestDDComponent {
     ></button>
     <p-tieredMenu
       #menu
-      [infPosition]="menu"
-      [infPositionFrom]="btn"
+      [infOverlay]="menu"
+      [infOverlayTrigger]="btn"
       [model]="items"
       [popup]="true"
     ></p-tieredMenu>
   `,
   standalone: true,
-  imports: [TieredMenuModule, ButtonModule, PositionDirective],
+  imports: [TieredMenuModule, ButtonModule, OverlayDirective],
 
   providers: [provideAnimations()],
 })
@@ -67,13 +67,13 @@ class TestTieredComponent {
     ];
   }
 }
-describe('PositionDirective', () => {
+describe('OverlayDirective', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
         OverlayModule,
-        PositionDirective,
+        OverlayDirective,
         TestDDComponent,
         TestTieredComponent,
       ],

@@ -132,7 +132,9 @@
         }
     }
 
-    //  Column sizing 
+
+    
+    //  Column sizing + sticky
     td, th {
         &.cell--shrink {
             width: 1%;
@@ -158,7 +160,17 @@
             &:first-child:has(p-tablecheckbox) +  .cell--sticky {
                 left: 4.2rem;
             }
-    
+            
+            &:first-child:has(.p-datatable-reorderableheader) +  .cell--sticky,
+            &:first-child:has(.p-datatable-reorderablerow-handle) +  .cell--sticky {
+                left: 4.8rem;
+
+                &:has(p-tableheadercheckbox) +  .cell--sticky,
+                &:has(p-tablecheckbox) +  .cell--sticky {
+                    left: calc(4.8rem + 3.6rem);
+                }   
+            }   
+
             &:last-child {
                 right: 0;
             }
@@ -212,5 +224,30 @@
             }
         }
         
+    }
+}
+
+
+//  Drag n Drop - Reorder handle
+.p-datatable-reorderablerow-handle {
+    @include btn-reset;
+    font-weight: bold;
+    position: relative;
+    cursor: grab;
+
+    &:is(button) {
+        cursor: grab;
+    }
+    &::after {
+        content:'';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: block;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: transparent;
     }
 }

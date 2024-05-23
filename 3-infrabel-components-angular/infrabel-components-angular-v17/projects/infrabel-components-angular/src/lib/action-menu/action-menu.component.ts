@@ -19,15 +19,15 @@ import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { Nullable } from 'primeng/ts-helpers';
+import { InfTemplateDirective } from '../inf-template/inf-template.directive';
+import { InfUtils } from '../inf-utils';
 import { LabelTextDirective } from '../label-text/label-text.directive';
 import { LinkComponent } from '../link/link.component';
-import { PositionDirective } from '../position/position.directive';
-import { InfTemplateDirective } from '../inf-template/inf-template.directive';
 import {
   InfMenuItem,
   MegaMenuComponent,
 } from '../mega-menu/mega-menu.component';
-import { InfUtils } from '../inf-utils';
+import { OverlayDirective } from '../overlay/overlay.directive';
 
 @Component({
   selector: 'inf-action-menu',
@@ -40,7 +40,7 @@ import { InfUtils } from '../inf-utils';
     NgClass,
     NgTemplateOutlet,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   templateUrl: './action-menu.component.html',
@@ -111,7 +111,10 @@ export class ActionMenuComponent
         const { top, left, right, bottom } = subMenu.getBoundingClientRect();
         if (right > this.window.outerWidth) {
           if (left < 0)
-            this.renderer.addClass(subMenu, 'action-submenu--center-horizontal');
+            this.renderer.addClass(
+              subMenu,
+              'action-submenu--center-horizontal',
+            );
           else this.renderer.addClass(subMenu, 'action-submenu--left');
         }
         if (bottom > this.window.outerWidth) {

@@ -16,11 +16,17 @@
         let-columns
       >
         <tr>
-          <th colspan="2"></th>
+          <th class=" cell--sticky">
+            <span class="p-datatable-reorderableheader"></span>
+          </th>
+          <th class="cell--sticky">
+            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+          </th>
           <th
-            *ngFor="let col of columns"
+            *ngFor="let col of columns; let i = index"
             pReorderableColumn
             [pSortableColumn]="col.field"
+            [ngClass]="{ 'cell--sticky': i === 0 }"
           >
             {{ col.header }}&nbsp;<p-sortIcon [field]="col.field"></p-sortIcon>
           </th>
@@ -34,16 +40,16 @@
         let-index="rowIndex"
       >
         <tr infReorderableRow [pReorderableRow]="index">
-          <td>
-            <span
-              class="fa fa-grip-vertical"
+          <td class="cell--shrink cell--sticky">
+            <button
+              class="fas fa-grip-vertical"
               pReorderableRowHandle
-            ></span>
+            ></button>
           </td>
-          <td class="cell--shrink">
+          <td class="cell--shrink cell--sticky">
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </td>
-          <td>
+          <td class="cell--sticky">
             <strong>{{ users.prod }}</strong> <br />
             <small>{{ users.loc }}</small>
           </td>

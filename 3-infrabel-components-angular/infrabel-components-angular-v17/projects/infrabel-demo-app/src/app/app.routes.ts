@@ -346,7 +346,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'carousel',
     component: CarouselComponent,
     title: 'Carousel',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'content-layout',

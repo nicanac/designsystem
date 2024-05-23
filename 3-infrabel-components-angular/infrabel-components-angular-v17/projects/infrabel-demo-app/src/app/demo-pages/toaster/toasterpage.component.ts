@@ -14,42 +14,56 @@ import {
   styleUrl: './toasterpage.component.css',
 })
 export class ToasterPageComponent {
-
-  
-  @ViewChild(ToastComponent) 
+  @ViewChild(ToastComponent)
   toaster: ToastComponent;
-  
 
   public toastSeverity = ToastSeverity;
-  
-  public showToastDefaultIcon( severity: ToastSeverity) {
-      this.toaster.showToast(
-        severity,'Toast title',  
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
-        'far fa-icons'
-        );
-  }
 
-  public showToastWithoutIcon(severity: ToastSeverity ){
-    this.toaster.showToast(
-      severity,'Toast title',  
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
-      undefined 
-      );
-  }
-
-  public showToastWithAction( severity: ToastSeverity, icon?: string ) {
+  public showToastDefaultIconWithoutTimer(severity: ToastSeverity) {
     this.toaster.showToast(
       severity,
-      'Toast with action', 
-      'The action creates a new toast of the same severity', 
-      icon, 
-      'Replicate Toast!', () => {
-        this.toaster.showToast(severity,'Action created toast',null,'Lorem ipsum dolor sit amet');
-      });
-  };
-  
+      'Toast title',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
+      'far fa-icons',
+      null,
+      null,
+      true,
+    );
+  }
 
-  
+  public showToastDefaultIcon(severity: ToastSeverity) {
+    this.toaster.showToast(
+      severity,
+      'Toast title',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
+      'far fa-icons',
+    );
+  }
+
+  public showToastWithoutIcon(severity: ToastSeverity) {
+    this.toaster.showToast(
+      severity,
+      'Toast title',
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
+      undefined,
+    );
+  }
+
+  public showToastWithAction(severity: ToastSeverity, icon?: string) {
+    this.toaster.showToast(
+      severity,
+      'Toast with action',
+      'The action creates a new toast of the same severity',
+      icon,
+      'Replicate Toast!',
+      () => {
+        this.toaster.showToast(
+          severity,
+          'Action created toast',
+          null,
+          'Lorem ipsum dolor sit amet',
+        );
+      },
+    );
+  }
 }
-

@@ -24,7 +24,7 @@ import { DomHandler } from 'primeng/dom';
 import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { LinkComponent } from '../link/link.component';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 @Component({
   selector: 'inf-search-bar',
   standalone: true,
@@ -35,7 +35,7 @@ import { PositionDirective } from '../position/position.directive';
     FormsModule,
     LinkComponent,
     NgClass,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   templateUrl: './search-bar.component.html',
