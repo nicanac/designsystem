@@ -10,7 +10,12 @@ import {
   forwardRef,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormsModule,
+  NgModel,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
@@ -18,7 +23,7 @@ import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 
 @Component({
   selector: 'inf-calendar',
@@ -32,9 +37,9 @@ import { PositionDirective } from '../position/position.directive';
     InputMaskModule,
     NgClass,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     ReactiveFormsModule,
-    TranslateModule
+    TranslateModule,
   ],
   providers: [
     DatePipe,
@@ -259,7 +264,9 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   determineSpanInputStyleClass(): string {
     if (!!this.inputStyleClass) {
-      return !this.valid ? `${this.inputStyleClass} ng-invalid` : this.inputStyleClass;
+      return !this.valid
+        ? `${this.inputStyleClass} ng-invalid`
+        : this.inputStyleClass;
     }
     return !this.valid ? 'ng-invalid' : '';
   }
@@ -280,13 +287,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   private parseFromInputField(text: string | undefined): Date | Date[] | null {
-    if (!text?.trim())
-      return undefined;
-    if (this.isSingleSelection())
-      return this.parseDate(text);
+    if (!text?.trim()) return undefined;
+    if (this.isSingleSelection()) return this.parseDate(text);
     const tokens = text.split(this._rangeSeparator);
     if (tokens?.length === 2) {
-      const [date1, date2] = tokens.map(t => this.parseDate(t.trim()));
+      const [date1, date2] = tokens.map((t) => this.parseDate(t.trim()));
       return date1 && date2 ? [date1, date2] : undefined;
     }
     return undefined;
@@ -300,7 +305,9 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     if (this.isRangeSelection()) {
       const datesRange = value as Date[];
       if (datesRange?.length === 2) {
-        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this._currentFormat));
+        const [startDate, endDate] = datesRange.map((date) =>
+          this.datePipe.transform(date, this._currentFormat),
+        );
         return `${startDate} - ${endDate}`;
       }
     }
@@ -337,3 +344,4 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return date;
   }
 }
+

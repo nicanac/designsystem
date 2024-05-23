@@ -4,7 +4,7 @@ import { AccordionModule } from 'primeng/accordion';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { LinkComponent } from '../link/link.component';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 export interface FaqItem {
   title: string;
@@ -18,7 +18,7 @@ export interface FaqItem {
     ButtonModule,
     LinkComponent,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   templateUrl: './help.component.html',

@@ -4,7 +4,8 @@
   <div class="section-box">
     <p-dropdown
       #host1
-      [infPosition]="host1"
+      [infOverlay]="host1"
+      [autofocusFilter]="false"
       [options]="cities"
       [(ngModel)]="selectedCity1"
       placeholder="Select a City"
@@ -14,7 +15,7 @@
   <div class="section-box">
     <p-dropdown
       #host2
-      [infPosition]="host2"
+      [infOverlay]="host2"
       [options]="cities"
       [(ngModel)]="cities[1]"
       [disabled]="true"
@@ -26,20 +27,20 @@
   <div class="section-box --large">
     <p-dropdown
       #host3
-      [infPosition]="host3"
+      [infOverlay]="host3"
       [options]="countries"
       [(ngModel)]="selectedCountry"
       optionLabel="name"
       placeholder="Select a Country"
     >
       <ng-template pTemplate="selectedItem">
-        @if(selectedCountry) {
-        <div class="flex align-items-center gap-2">
-          <span
-            [class]="'mr-s flag flag-' + selectedCountry.code.toLowerCase()"
-          ></span>
-          <div>{{ selectedCountry.name }}</div>
-        </div>
+        @if (selectedCountry) {
+          <div class="flex align-items-center gap-2">
+            <span
+              [class]="'mr-s flag flag-' + selectedCountry.code.toLowerCase()"
+            ></span>
+            <div>{{ selectedCountry.name }}</div>
+          </div>
         }
       </ng-template>
       <ng-template
@@ -57,7 +58,7 @@
   <div class="section-box --large">
     <p-dropdown
       #host4
-      [infPosition]="host4"
+      [infOverlay]="host4"
       [options]="countries"
       [(ngModel)]="selectedCountry1"
       optionLabel="name"
@@ -92,7 +93,7 @@
   <div class="section-box">
     <p-multiSelect
       #host5
-      [infPosition]="host5"
+      [infOverlay]="host5"
       [options]="countriesDisabledItem"
       [(ngModel)]="selectedItemMulti"
       placeholder="Select a City"
@@ -113,7 +114,7 @@
   <div class="section-box">
     <p-multiSelect
       #host6
-      [infPosition]="host6"
+      [infOverlay]="host6"
       [options]="countries"
       [(ngModel)]="selectedItemMulti1"
       placeholder="Select a City"

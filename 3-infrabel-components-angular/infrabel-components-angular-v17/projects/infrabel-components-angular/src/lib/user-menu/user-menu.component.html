@@ -1,36 +1,35 @@
 <div #container>
-  @if(model && model.length){
-
-  <p-button
-    #btn
-    type="button"
-    [text]="true"
-    (click)="menu.toggle($event)"
-    styleClass="header-user-button"
-  >
-    <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
-    <i class="fas fa-caret-down"></i>
-  </p-button>
-  <p-tieredMenu
-    #menu
-    [infPosition]="menu"
-    [infPositionFrom]="btn"
-    [model]="model"
-    [popup]="true"
-    appendTo="body"
-    styleClass="p-tieredmenu--small"
-  >
-    @if(itemTemplate) {
-    <ng-template
-      pTemplate="item"
-      let-item
+  @if (model && model.length) {
+    <p-button
+      #btn
+      type="button"
+      [text]="true"
+      (click)="menu.toggle($event)"
+      styleClass="header-user-button"
     >
-      <ng-template
-        *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
-      ></ng-template>
-    </ng-template>
-    }
-    <!-- @if(startTemplate) {
+      <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
+      <i class="fas fa-caret-down"></i>
+    </p-button>
+    <p-tieredMenu
+      #menu
+      [infOverlay]="menu"
+      [infOverlayTrigger]="btn"
+      [model]="model"
+      [popup]="true"
+      appendTo="body"
+      styleClass="p-tieredmenu--small"
+    >
+      @if (itemTemplate) {
+        <ng-template
+          pTemplate="item"
+          let-item
+        >
+          <ng-template
+            *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
+          ></ng-template>
+        </ng-template>
+      }
+      <!-- @if(startTemplate) {
     <ng-template pTemplate="start">
       <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
     </ng-template>
@@ -39,14 +38,14 @@
       <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
     </ng-template>
     } -->
-  </p-tieredMenu>
+    </p-tieredMenu>
   } @else {
-  <div class="p-button  header-user-button">
-    <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
-  </div>
+    <div class="p-button header-user-button">
+      <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
+    </div>
   }
   <ng-template #userTemplate>
-    @if(showIcon) {
+    @if (showIcon) {
       <p-avatar
         icon="fa fa-user"
         shape="circle"

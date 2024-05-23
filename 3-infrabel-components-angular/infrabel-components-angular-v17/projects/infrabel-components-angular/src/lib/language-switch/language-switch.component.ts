@@ -13,14 +13,14 @@ import { FormsModule } from '@angular/forms';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 import { InfUtils } from './../inf-utils';
 import { LanguageOption, LanguageService } from './language.service';
 
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
-  imports: [NgClass, DropdownModule, FormsModule, PositionDirective],
+  imports: [NgClass, DropdownModule, FormsModule, OverlayDirective],
   providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
