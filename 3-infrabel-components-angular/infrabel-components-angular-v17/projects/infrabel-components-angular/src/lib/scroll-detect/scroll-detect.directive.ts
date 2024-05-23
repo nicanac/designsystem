@@ -42,15 +42,35 @@ export class ScrollDetectDirective implements AfterViewInit {
   ngAfterViewInit(): void {
     if (!this._host) return;
 
-    if (!this.handleSidebar(this._host)) {
-      this.handleSelector(this._host);
-    }
+    this.handleHost(this._host);
     this.toggleScrollable();
   }
 
   private toggleScrollable() {
-    this.toggleIf(this.isScrollableX(), this.scrollableClassX);
-    this.toggleIf(this.isScrollableY(), this.scrollableClassY);
+    this.toggleOn(this.isScrollableX(), this.scrollableClassX);
+    this.toggleOn(this.isScrollableY(), this.scrollableClassY);
+  }
+
+  private toggleScrolling() {
+    this.toggleOn(
+      this.isScrollableX() && this.isScrollingX(),
+      this.scrollingClassX,
+    );
+    this.toggleOn(
+      this.isScrollableY() && this.isScrollingY(),
+      this.scrollingClassY,
+    );
+  }
+
+  private toggleScrollEnded() {
+    this.toggleOn(
+      this.isScrollableX() && this.isScrollingX() && this.isScrollXEnded(),
+      this.scrollingEndClassX,
+    );
+    this.toggleOn(
+      this.isScrollableY() && this.isScrollingY() && this.isScrollYEnded(),
+      this.scrollingEndClassY,
+    );
   }
 
   private isScrollableX = () =>
@@ -69,48 +89,38 @@ export class ScrollDetectDirective implements AfterViewInit {
     this.element.scrollHeight;
 
   private observeScroll() {
-    const $scroll = fromEvent(this.element, 'scroll').pipe(this.destroy$());
-    $scroll.subscribe(() => {
-      const isScrollingX = this.isScrollableX() && this.isScrollingX();
-      const isScrollingY = this.isScrollableY() && this.isScrollingY();
+    fromEvent(this.element, 'scroll')
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.toggleScrolling();
+        this.toggleScrollEnded();
 
-      this.toggleIf(isScrollingX, this.scrollingClassX);
-      this.toggleIf(isScrollingY, this.scrollingClassY);
-      this.toggleIf(
-        isScrollingX && this.isScrollXEnded(),
-        this.scrollingEndClassX,
-      );
-      this.toggleIf(
-        isScrollingY && this.isScrollYEnded(),
-        this.scrollingEndClassY,
-      );
-
-      debounceTime(50);
-    });
+        debounceTime(50);
+      });
   }
 
-  private handleSelector(selector: string) {
+  private handleSelector = (selector: string) => {
     this.element = this.el.nativeElement.querySelector(selector) as HTMLElement;
     if (this.element) {
       this.observeScroll();
     }
-  }
+  };
+  private handleHost(host: any) {
+    if (host instanceof Sidebar) {
+      host.onShow.pipe(this.destroy$()).subscribe(() => {
+        this.handleSelector('.p-sidebar-content');
+        this.toggleScrollable();
+      });
 
-  private handleSidebar(host: any) {
-    if (!(host instanceof Sidebar)) return false;
-
-    host.onShow.pipe(this.destroy$()).subscribe(() => {
-      this.handleSelector('.p-sidebar-content');
-    });
-
-    return true;
-  }
-
-  private toggleIf(add: boolean, classToAdd: string) {
-    if (add) {
-      this.renderer.addClass(this.element, classToAdd);
-    } else {
-      this.renderer.removeClass(this.element, classToAdd);
+      return;
     }
+
+    this.handleSelector(host);
+  }
+
+  private toggleOn(add: boolean, classToAdd: string) {
+    add
+      ? this.renderer.addClass(this.element, classToAdd)
+      : this.renderer.removeClass(this.element, classToAdd);
   }
 }
