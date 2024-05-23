@@ -8,7 +8,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
 import {
   LabelTextDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -29,7 +29,7 @@ interface ListElement {
     ButtonModule,
     LabelTextDirective,
     InputTextModule,
-    PositionDirective,
+    OverlayDirective,
     DropdownModule,
     CheckboxModule,
   ],

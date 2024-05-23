@@ -13,7 +13,7 @@ import { ButtonModule } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 import { LinkComponent } from '../link/link.component';
@@ -39,7 +39,7 @@ export interface ShoppingBasketItem {
     CounterDirective,
     LinkComponent,
     InputNumberModule,
-    PositionDirective,
+    OverlayDirective,
     OverlayPanelModule,
     TranslateModule,
   ],

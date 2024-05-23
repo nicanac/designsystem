@@ -1,7 +1,7 @@
 <p-overlayPanel
   #overlay
-  [infPosition]="overlay"
-  [infPositionFrom]="searchComponent.btn"
+  [infOverlay]="overlay"
+  [infOverlayTrigger]="searchComponent.btn"
   header="Search"
 >
   <p class="text-small">
@@ -11,7 +11,7 @@
   <p-autoComplete
     #ac
     [infAutocomplete]="searchComponent.dataToFilter"
-    [infPosition]="ac"
+    [infOverlay]="ac"
     [(ngModel)]="searchComponent.value"
     [ngModelOptions]="{ standalone: true }"
     [placeholder]="'infrabel.search' | translate"

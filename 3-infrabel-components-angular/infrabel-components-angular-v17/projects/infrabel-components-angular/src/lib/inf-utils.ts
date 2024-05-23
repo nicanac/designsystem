@@ -1,5 +1,5 @@
 import { inject, DestroyRef, Renderer2 } from '@angular/core';
-import { fromEvent, Subject, takeUntil } from 'rxjs';
+import { fromEvent, Subject, take, takeUntil } from 'rxjs';
 
 export class InfUtils {
   public static destroy() {
@@ -44,22 +44,16 @@ export class InfUtils {
   }
 
   public static handleInputFocus(document: Document, renderer: Renderer2) {
-    let focusedElement: HTMLDivElement | null = null;
-    let focusFired = false;
     let clickFired = false;
     const destroy$ = this.destroy();
 
-    const checkEvents = () => {
-      if (focusFired && clickFired) {
-        renderer.addClass(focusedElement, 'is-focused');
-        focusFired = false;
-        clickFired = false;
-        fromEvent(focusedElement, 'blur')
-          .pipe(destroy$())
-          .subscribe(() => {
-            renderer.removeClass(focusedElement, 'is-focused');
-          });
-      }
+    const handleInputs = (focused: HTMLElement) => {
+      renderer.addClass(focused, 'is-focused');
+      fromEvent(focused, 'blur')
+        .pipe(take(1))
+        .subscribe(() => {
+          renderer.removeClass(focused, 'is-focused');
+        });
     };
 
     fromEvent(document, 'mousedown')
@@ -72,9 +66,9 @@ export class InfUtils {
       .pipe(destroy$())
       .subscribe((e: PointerEvent) => {
         if (clickFired) {
-          focusedElement = e.target as HTMLDivElement;
-          focusFired = true;
-          checkEvents();
+          const focused = <HTMLElement>e.target;
+          handleInputs(focused);
+          clickFired = false;
         }
       });
 

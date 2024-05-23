@@ -7,7 +7,7 @@ import {
 import { ButtonModule } from 'primeng/button';
 import {
   AutocompleteDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TranslateModule } from '@ngx-translate/core';
@@ -21,7 +21,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ButtonModule,
     DemoPageTitleComponent,
     FormsModule,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   templateUrl: './search-bar.component.html',
