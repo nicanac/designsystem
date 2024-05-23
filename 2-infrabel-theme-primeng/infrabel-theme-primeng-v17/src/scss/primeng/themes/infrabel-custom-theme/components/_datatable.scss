@@ -157,8 +157,6 @@
             &:first-child:has(p-tableheadercheckbox) +  .cell--sticky,
             &:first-child:has(p-tablecheckbox) +  .cell--sticky {
                 left: 4.2rem;
-
-
             }
     
             &:last-child {
@@ -171,25 +169,48 @@
 
 
 
-//  Column sticky Shadow 
-.p-datatable-wrapper.--scrolling-x td {
+//  Column sticky separator 
+.p-datatable-wrapper {
+    &.--scrollable-x:not(.--scrolling-x) td {
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
+    
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
 
-    // start of row
-    &.cell--sticky:has(+ td:not(.cell--sticky)) {
-        padding-right: var(--spacing-xxl);
-
-        &::after {
-            border-right: solid var(--theme-border-divider) 1px;
+    &.--scrolling-x:not(.--scrolling-x-end) td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
         }
         
-    }
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
     
-    // end of row
-    &.cell--sticky:last-child {
-        padding-left: var(--spacing-xl);
-
-        &::after {
-            border-left: solid var(--theme-border-divider) 1px;        
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
         }
+    }
+
+    &.--scrolling-x.--scrolling-x-end td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
     }
 }
