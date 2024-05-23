@@ -158,6 +158,7 @@
 @mixin make-btn-group($align:"left") {
   display: flex;
   gap: var(--spacing-l);
+  flex-wrap: wrap;
   
   @if($align == 'center') {
     justify-content: center;

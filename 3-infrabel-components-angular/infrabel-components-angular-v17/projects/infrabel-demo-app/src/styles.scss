@@ -118,7 +118,7 @@ body:has(demo-menu.--is-hidden) {
 
     --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--side-navigation-width)}) / -2);
 
-    @include media("min", 1124) {
+    @include media("min", 912) {
       margin-left: var(--extended-box-offset);
       margin-right: var(--extended-box-offset);
     }
