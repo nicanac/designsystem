@@ -53,17 +53,7 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
     }
   }
 
-  private showDraggedElement(dragOver: boolean | undefined) {
-    if (dragOver) {
-      this.renderer.addClass(this.defaultElement, this.noDisplayClass);
-      this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
-    } else {
-      this.renderer.removeClass(this.defaultElement, this.noDisplayClass);
-      this.renderer.addClass(this.draggedElement, this.noDisplayClass);
-    }
-  }
-
-  private isMouseInDropZone(event: DragEvent): boolean {
+  isMouseInDropZone(event: DragEvent): boolean {
     const targetElement = this.fileUpload.content.nativeElement;
     const rect = targetElement.getBoundingClientRect();
 
@@ -76,6 +66,16 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
       mouseY >= rect.top &&
       mouseY <= rect.bottom
     );
+  }
+
+  private showDraggedElement(dragOver: boolean | undefined) {
+    if (dragOver) {
+      this.renderer.addClass(this.defaultElement, this.noDisplayClass);
+      this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
+    } else {
+      this.renderer.removeClass(this.defaultElement, this.noDisplayClass);
+      this.renderer.addClass(this.draggedElement, this.noDisplayClass);
+    }
   }
 
   private handleDragOver(event: DragEvent) {
