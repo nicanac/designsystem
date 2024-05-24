@@ -11,12 +11,8 @@
       <inf-calendar
         name="infCal1"
         selectionMode="single"
-        [minDate]="minDate"
-        [maxDate]="maxDate"
         [(ngModel)]="infCal1Value"
         [model]="infCal1"
-        required
-        [infDatesBetween]="[ minDate, maxDate ]"
         #infCal1="ngModel"
       >
       </inf-calendar>

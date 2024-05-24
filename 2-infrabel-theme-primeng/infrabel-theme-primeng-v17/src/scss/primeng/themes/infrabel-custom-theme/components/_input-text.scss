@@ -95,6 +95,7 @@
         top: 50%;
         transform: translateY(-50%);
         color: var(--theme-text-subdued);
+        pointer-events: none;
     }
 
     &:has(input:hover, input:focus, input:focus-visible) {

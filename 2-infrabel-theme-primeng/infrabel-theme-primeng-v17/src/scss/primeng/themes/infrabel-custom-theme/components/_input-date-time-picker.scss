@@ -426,14 +426,11 @@ p-calendar {
 
 p-calendar .p-datepicker {
 
-  &.p-datepicker-timeonly {
-    width: auto;
-    padding: var(--spacing-l) var(--spacing-xxl);
-  }
-
   .p-timepicker {
-      padding: 0;
+      margin-top: var(--spacing-xxl);
+      padding: var(--spacing-xxl) 0 var(--spacing-l) 0 ;
       user-select: none;
+      border-top: solid var(--theme-border-divider) 1px;
 
       & > div {
           display: block;
@@ -485,6 +482,18 @@ p-calendar .p-datepicker {
       }
 
     }
+
+    &.p-datepicker-timeonly {
+      width: auto;
+      padding: var(--spacing-l) var(--spacing-xxl);
+      
+      .p-timepicker {
+        border: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  
 } 
 
 // Monthpicker

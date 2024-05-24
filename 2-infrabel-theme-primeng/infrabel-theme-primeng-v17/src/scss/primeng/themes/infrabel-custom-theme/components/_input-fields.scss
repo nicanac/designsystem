@@ -51,21 +51,3 @@
     resize: none;
     height: var(--spacing-section-xxl);
 }
-
-.p-input-icon-left,
-.p-input-icon-right {
-    width: 100%;
-
-    i {
-        margin-top: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--theme-text-subdued);
-    }
-
-    &:has(input:hover, input:focus, input:focus-visible) {
-        i {
-            color: var(--theme-text);
-        }
-    }
-}
