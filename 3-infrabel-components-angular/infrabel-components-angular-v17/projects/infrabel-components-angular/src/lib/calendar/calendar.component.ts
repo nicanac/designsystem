@@ -83,7 +83,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   private _showTime = false;
   private _showSeconds = false;
-  private _rangeSeparator = ' > ';
+  private _rangeSeparator = ' - ';
   private _dateMask = '99-99-9999';
   private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
@@ -96,21 +96,21 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   constructor(private datePipe: DatePipe) {}
 
-  get getDateTimePlaceholder(): string {
+  /* get getDateTimePlaceholder(): string {
     var pl = '01-03-2022';
 
 
     if(this._showTime) {
       if(this.timeOnly) {
         pl = '12:00'
-  
+
         if(this.showSeconds) {
           pl = pl + ':00'
         }
       }
       else {
         pl = pl + ' | 12:00'
-          
+
           if(this._showSeconds) {
             pl = pl + ':00'
           }
@@ -121,7 +121,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
       pl ='29-10-2004 > ' + pl
     }
     return pl;
-  }
+  } */
 
   get showTime(): boolean {
     return this._showTime;
