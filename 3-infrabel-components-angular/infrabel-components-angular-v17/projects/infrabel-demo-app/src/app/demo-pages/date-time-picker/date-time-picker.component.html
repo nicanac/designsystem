@@ -1,6 +1,7 @@
 <section class="section">
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
+
   <div class="section-box">
     <small>Template Driven Forms For Single Custom Calendar</small> <br>  
     <form style="width:100%"
@@ -430,7 +431,59 @@
     </inf-calendar>
   </div>
 
+  <div class="section-box">
+    <h5>Single Without initial value</h5>
+    <inf-calendar
+      name="infCal14"
+      selectionMode="single"
+      [(ngModel)]="infCal14Value"
+      [model]="infCal14"
+      #infCal14="ngModel"
+    >
+    </inf-calendar>
+  </div>
+
+  <div class="section-box">
+    <h5>Range Without initial value</h5>
+    <inf-calendar
+      name="infCal15"
+      selectionMode="range"
+      [numberOfMonths]="2"
+      [(ngModel)]="infCal15Values"
+      [model]="infCal15"
+      infDatesRange
+      #infCal15="ngModel"
+    >
+    </inf-calendar>
+  </div>
+
+  <div class="section-box">
+    <h5>Date Time Without initial value</h5>
+    <inf-calendar
+      name="infCal16"
+      [showTime]="true"
+      [showSeconds]="true"
+      [(ngModel)]="infCal16Value"
+      [model]="infCal16"
+      #infCal16="ngModel"
+    >
+    </inf-calendar>
+  </div>
+
+  <div class="section-box">
+    <h5>Time Without initial value</h5>
+    <inf-calendar
+      name="infCal17"
+      [timeOnly]="true"
+      [showTime]="true"
+      [showSeconds]="true"
+      [(ngModel)]="infCal17Value"
+      [model]="infCal17"
+      #infCal17="ngModel"
+    >
+    </inf-calendar>
+  </div>
 
 
 
- </section>
+</section>
