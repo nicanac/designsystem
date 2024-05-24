@@ -83,13 +83,13 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   private _showTime = false;
   private _showSeconds = false;
-  private _rangeSeparator = ' - ';
-  private _dateMask = '99/99/9999';
-  private _dateFormat = 'dd/MM/yyyy';
+  private _rangeSeparator = ' > ';
+  private _dateMask = '99-99-9999';
+  private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
 
-  private _pattern = '^(?:(\\d{2})\\/(\\d{2})\\/(\\d{4}))?(?:\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
+  private _pattern = '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
 
   private _mask = this._dateMask;
   private _currentFormat = this._dateFormat;
