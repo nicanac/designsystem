@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { CustomCalendarComponent } from './custom-calendar.component';
+import { CalendarComponent } from './calendar.component';
 import {
   FormGroup,
   FormBuilder,
@@ -10,20 +10,19 @@ import {
   FormsModule,
 } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { DatesRangePipe } from '../pipes/dates-range.pipe';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 
-describe('CustomCalendarComponent', () => {
-  let component: CustomCalendarComponent;
-  let fixture: ComponentFixture<CustomCalendarComponent>;
+describe('CalendarComponent', () => {
+  let component: CalendarComponent;
+  let fixture: ComponentFixture<CalendarComponent>;
   let formBuilder: FormBuilder;
   let datePipe: DatePipe;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        CustomCalendarComponent,
+        CalendarComponent,
         ReactiveFormsModule,
         FormsModule,
         OverlayPanelModule,
@@ -33,7 +32,7 @@ describe('CustomCalendarComponent', () => {
       providers: [TranslateService],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CustomCalendarComponent);
+    fixture = TestBed.createComponent(CalendarComponent);
     component = fixture.componentInstance;
     datePipe = new DatePipe('en-US');
     formBuilder = TestBed.inject(FormBuilder);
