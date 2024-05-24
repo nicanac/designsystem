@@ -83,7 +83,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   private _showTime = false;
   private _showSeconds = false;
-  private _rangeSeparator = ' - ';
+  private _rangeSeparator = ' > ';
   private _dateMask = '99-99-9999';
   private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
@@ -118,7 +118,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
 
     if(this._selectionMode == 'range') {
-      pl = pl + ' | 09-04-2022'
+      pl ='29-10-2004 > ' + pl
     }
     return pl;
   }
