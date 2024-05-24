@@ -50,6 +50,10 @@
                 transform: translate(0) !important;
                 width: auto;
             }
+
+            &:has(.p-datepicker-multiple-month) {
+                width: auto;
+            }
         }
     }
 
@@ -344,16 +348,31 @@
     }
   
     p-footer {
-      @include make-btn-group('center');
-      margin-top: var(--spacing-l);
-      & > * {
-        flex-grow: 1;
-        
+        @include make-btn-group($align:"left") ;
+        flex-wrap: nowrap;
+        width: 100%;
+        margin-top: var(--spacing-xl);
+
         & > * {
-            width: 100%;
+            flex-basis: 50%;
         }
-      }
+
+        .p-button {
+        width: 100%;
+        }
     }
+
+    &:has(.p-datepicker-multiple-month) {
+        p-footer {
+            justify-content: flex-end;
+            
+            & > * {
+            flex-basis: auto;
+            }
+    
+        }
+    }
+
     .p-overlaypanel-content {
       padding: 0;
     }

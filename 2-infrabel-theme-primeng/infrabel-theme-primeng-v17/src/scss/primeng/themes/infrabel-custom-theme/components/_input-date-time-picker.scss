@@ -1,3 +1,5 @@
+
+
 p-calendar {
   --p-calendar-width: 36rem;
 
@@ -36,6 +38,15 @@ p-calendar {
 
         &:not(:last-child) {
           margin-right: var(--spacing-s);
+        }
+
+        &:disabled {
+          padding-bottom: 0;
+          background-color: transparent;
+          &::before {
+            display: none;
+
+          }
         }
       }
       
@@ -325,14 +336,6 @@ p-calendar {
           right: calc(($calendarPadding + 0.1rem) * -1);
         }
       }
-
-      p-footer {
-        justify-content: flex-end;
-
-        & > * {
-          flex-basis: auto;
-        }
-      }
     }
   }
 
@@ -354,21 +357,6 @@ p-calendar {
     }
   }
 
-  p-footer {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-m);
-    margin-top: var(--spacing-xxl);
-
-    & > * {
-      flex-basis: 50%;
-    }
-
-    .p-button {
-      width: 100%;
-    }
-  }
 
   calendaricon {
     display: none;

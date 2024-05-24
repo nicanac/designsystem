@@ -70,6 +70,9 @@ export class DateTimePickerComponent implements OnInit {
   infCal17Value?: Date;
   infCal17: NgModel;
 
+  infCal18Values?: Date[];
+  infCal18: NgModel;
+
   dateFormGroup: FormGroup;
   datesFormGroup: FormGroup;
 

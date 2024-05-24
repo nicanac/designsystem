@@ -3,7 +3,7 @@
   <demo-page-title subtitle></demo-page-title>
 
   <div class="section-box">
-    <small>Single Without initial value</small> <br>  
+    <small>Single Date</small> <br>  
     <inf-calendar
       name="infCal14"
       selectionMode="single"
@@ -15,11 +15,10 @@
   </div>
 
   <div class="section-box">
-    <small>Range Without initial value</small> <br>  
+    <small>Range Dates</small> <br>  
     <inf-calendar
       name="infCal15"
       selectionMode="range"
-      [numberOfMonths]="2"
       [(ngModel)]="infCal15Values"
       [model]="infCal15"
       infDatesRange
@@ -29,11 +28,10 @@
   </div>
 
   <div class="section-box">
-    <small>Date Time Without initial value</small> <br>  
+    <small>Date & Time</small> <br>  
     <inf-calendar
       name="infCal16"
       [showTime]="true"
-      [showSeconds]="true"
       [(ngModel)]="infCal16Value"
       [model]="infCal16"
       #infCal16="ngModel"
@@ -41,8 +39,9 @@
     </inf-calendar>
   </div>
 
+  
   <div class="section-box">
-    <small>Time Without initial value</small> <br>  
+    <small>Time</small> <br>  
     <inf-calendar
       name="infCal17"
       [timeOnly]="true"
@@ -54,6 +53,23 @@
     >
     </inf-calendar>
   </div>
+
+  <div class="section-box --large">
+    <small>2 Months view</small> <br>  
+    <inf-calendar
+      name="infCal18"
+      selectionMode="range"
+      [(ngModel)]="infCal18Values"
+      [numberOfMonths]="2"
+      [model]="infCal18"
+      infDatesRange
+      #infCal15="ngModel"
+    >
+    </inf-calendar>
+  </div>
+
+
+  <h3 class="section-title --subtitle">Form control</h3>
 
 
   <div class="section-box">
