@@ -86,6 +86,14 @@ p-calendar {
               background-color: var(--theme-primary);
             }
           }
+
+          &.p-disabled {
+            opacity: .6;
+          }
+        }
+
+        &:has(span.p-disabled) {
+          pointer-events: none;
         }
 
         &:hover {
@@ -115,14 +123,14 @@ p-calendar {
         pointer-events: none;
         
         & > span.p-disabled {
-            opacity: 1;
+            opacity: .5;
             color: var(--theme-disabled-text);
           }
       } 
 
       tbody tr:first-child {
         td.p-datepicker-other-month > span.p-disabled {
-          text-decoration: line-through;
+          // text-decoration: line-through;
         }
       }
 
