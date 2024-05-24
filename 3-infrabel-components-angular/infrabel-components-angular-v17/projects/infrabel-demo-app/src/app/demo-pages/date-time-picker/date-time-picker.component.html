@@ -29,22 +29,42 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Time</small> <br>
+    <small>Date & Time & Seconds</small> <br>
     <inf-calendar
       name="infCal4"
-      [timeOnly]="true"
       [showTime]="true"
       [showSeconds]="true"
       [(ngModel)]="infCal4Value"
     >
     </inf-calendar>
   </div>
+  <div class="section-box">
+    <small>Time</small> <br>
+    <inf-calendar
+      name="infCal5"
+      [timeOnly]="true"
+      [showTime]="true"
+      [(ngModel)]="infCal5Value"
+    >
+    </inf-calendar>
+  </div>
+  <div class="section-box">
+    <small>Time & Seconds</small> <br>
+    <inf-calendar
+      name="infCal6"
+      [timeOnly]="true"
+      [showTime]="true"
+      [showSeconds]="true"
+      [(ngModel)]="infCal6Value"
+    >
+    </inf-calendar>
+  </div>
   <div class="section-box --large">
     <small>2 Months view</small> <br>
     <inf-calendar
-      name="infCal5"
+      name="infCal7"
       selectionMode="range"
-      [(ngModel)]="infCal5Values"
+      [(ngModel)]="infCal7Values"
       [numberOfMonths]="2"
     >
     </inf-calendar>
