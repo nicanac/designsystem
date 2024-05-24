@@ -205,6 +205,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
+    this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
   }
@@ -246,9 +247,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -256,9 +254,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
