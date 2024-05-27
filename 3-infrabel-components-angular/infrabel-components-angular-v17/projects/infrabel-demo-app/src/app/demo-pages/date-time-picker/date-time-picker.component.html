@@ -69,6 +69,32 @@
   </div>
 
 
+
+  
+  <h3 class="section-title --subtitle">Disabled state</h3>
+  <div class="section-box">
+    <small>Disabled For Single Custom Calendar</small> <br>
+    <inf-calendar
+      name="infcal3"
+      selectionMode="single"
+      [(ngModel)]="infCal1Value"
+      [disabled]="true"
+    >
+    </inf-calendar>
+  </div>
+  <div class="section-box">
+    <small>Disabled For Range Custom Calendar</small> <br>
+    <inf-calendar
+      name="infcal4"
+      selectionMode="range"
+      [(ngModel)]="infCal2Values"
+      [disabled]="true"
+    >
+    </inf-calendar>
+  </div>
+
+
+  
   <h3 class="section-title --subtitle">Form control</h3>
 
 
@@ -148,26 +174,7 @@
       </div>
     </form>
   </div>
-  <div class="section-box">
-    <small>Disabled For Single Custom Calendar</small> <br>
-    <inf-calendar
-      name="infcal3"
-      selectionMode="single"
-      [(ngModel)]="infCal1Value"
-      [disabled]="true"
-    >
-    </inf-calendar>
-  </div>
-  <div class="section-box">
-    <small>Disabled For Range Custom Calendar</small> <br>
-    <inf-calendar
-      name="infcal4"
-      selectionMode="range"
-      [(ngModel)]="infCal2Values"
-      [disabled]="true"
-    >
-    </inf-calendar>
-  </div>
+
   <div class="section-box">
     <small>Reactive Forms For Single Custom Calendar</small> <br>
     <form style="width:100%"
