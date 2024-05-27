@@ -50,10 +50,10 @@
                 }
     
                 &:has(.p-datepicker-timeonly) {
-                    --trigger-size: 0px !important;
                     --p-calendar-width: auto;
-                    transform: translate(0) !important;
+                    transform: translate(-100%, 0) !important;
                     width: auto;
+                    left: calc(#{var(--trigger-size)} + #{var(--trigger-position-left)}) !important;
                 }
     
                 &:has(.p-datepicker-multiple-month) {
