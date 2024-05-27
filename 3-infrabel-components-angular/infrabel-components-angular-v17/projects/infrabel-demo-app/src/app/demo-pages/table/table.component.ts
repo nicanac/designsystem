@@ -9,6 +9,7 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
+import { ScrollDetectDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 interface User {
@@ -43,6 +44,7 @@ enum Severity {
     AvatarModule,
     ChipModule,
     TooltipModule,
+    ScrollDetectDirective,
   ],
   providers: [MessageService],
   templateUrl: './table.component.html',
@@ -155,4 +157,3 @@ export class TableComponent {
     });
   }
 }
-

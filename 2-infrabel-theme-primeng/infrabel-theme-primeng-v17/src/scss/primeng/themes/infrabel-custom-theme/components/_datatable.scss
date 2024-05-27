@@ -178,6 +178,57 @@
     }
 }
 
+
+
+
+//  Column sticky separator 
+.p-datatable-wrapper {
+    &.--scrollable-x:not(.--scrolling-x) td {
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
+    
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x:not(.--scrolling-x-end) td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
+    
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x.--scrolling-x-end td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+    }
+}
+
+
+//  Drag n Drop - Reorder handle
 .p-datatable-reorderablerow-handle {
     @include btn-reset;
     font-weight: bold;
