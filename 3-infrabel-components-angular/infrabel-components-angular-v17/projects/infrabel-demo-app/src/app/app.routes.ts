@@ -347,7 +347,7 @@ export const overlaysRoutes: Routes = [
     path: 'tooltip',
     component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'notifications',
@@ -410,7 +410,7 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: SkeletonPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'progress-bar',

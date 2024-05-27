@@ -170,6 +170,16 @@ p-accordion {
       border-color: var(--theme-text);
     }
   }
+
+  & > .p-accordion-tab > .p-toggleable-content > .p-accordion-content > p-accordion > .p-accordion > p-accordiontab:last-child{
+    &:last-child > .p-accordion-tab {
+      &:not(.p-accordion-tab-active) .p-accordion-header-link,
+      .p-accordion-content {
+        border-bottom-right-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+  }
 }
 
 // FAQ accordion
@@ -230,6 +240,7 @@ p-accordion {
         margin-left: calc(#{var(--spacing-xl)} * -1);
         margin-right: calc(#{var(--spacing-xl)} * -1);
         background-color: transparent;
+        
       
         & > .p-accordion-header {
           .p-accordion-header-link {
@@ -273,6 +284,12 @@ p-accordion {
 
       &:last-child > .p-accordion-tab {
         border-bottom-width: 0;
+        
+        &:not(.p-accordion-tab-active) .p-accordion-header-link,
+        .p-accordion-content {
+          border-bottom-right-radius: var(--radius-l);
+          border-bottom-left-radius: var(--radius-l);
+        }
       }
     }
   }
