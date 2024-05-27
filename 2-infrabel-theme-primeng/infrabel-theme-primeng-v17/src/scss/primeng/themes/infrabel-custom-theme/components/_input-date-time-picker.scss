@@ -1,9 +1,15 @@
+$datepickerBreakpoint: 'phone';
 
 
 p-calendar {
   --p-calendar-width: 36rem;
+  --datepicker-cell-size: 4.4rem;
 
   width: 100%;
+
+  @include media('max', $datepickerBreakpoint) {
+    min-height: 34rem;
+  }
 
   table {
     border-collapse: collapse;
@@ -59,13 +65,26 @@ p-calendar {
       @include text-small;
       margin: 0;
 
+      th {
+        height: var(--datepicker-cell-size);
+      }
+
       td {
+        @include media('max', $datepickerBreakpoint) {
+          height: var(--datepicker-cell-size);
+        }
+      
+
         > span {
           position: relative;
           margin: 0;
           background-color: transparent;
           overflow: visible;
           z-index: 0;
+
+          @include media('max', $datepickerBreakpoint) {
+            margin: 0 auto;
+          }
 
           &::before {
             content: "";
@@ -127,12 +146,6 @@ p-calendar {
             color: var(--theme-disabled-text);
           }
       } 
-
-      tbody tr:first-child {
-        td.p-datepicker-other-month > span.p-disabled {
-          // text-decoration: line-through;
-        }
-      }
 
       // Style Range Days - From To Datepicker
 
@@ -362,6 +375,11 @@ p-calendar {
     .p-yearpicker-year {
       padding-top: var(--spacing-s);
       padding-bottom: var(--spacing-s);
+
+      
+      @include media('max', $datepickerBreakpoint) {
+        height: 4.4rem;
+      }
     }
   }
 
@@ -502,12 +520,16 @@ p-calendar .p-yearpicker {
 
 p-calendar .p-monthpicker {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: .6rem;
+
+  @include media('min', $datepickerBreakpoint) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 
     .p-monthpicker-month {
       width: 100%;
-      height: 4.4rem;
+      height: var(--datepicker-cell-size);
       @include text-small;
       
       &:hover {
@@ -551,4 +573,6 @@ p-calendar .p-monthpicker {
         background-color: var(--theme-primary);
       }
     }
+    
+
 }
