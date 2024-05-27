@@ -9,12 +9,14 @@
         display: none;
     }
 
-    &--bottom {
-        margin-top: var(--spacing-s) !important;
-    }
-
-    &--top {
-        margin-top: calc(#{var(--spacing-s)} * -1) !important;
+    &:not(.p-overlay--calendar) {
+        &.p-overlay--bottom {
+            margin-top: var(--spacing-s) !important;
+        }
+        
+        &.p-overlay--top {
+            margin-top: calc(#{var(--spacing-s)} * -1) !important;
+        }
     }
 }
 

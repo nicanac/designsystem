@@ -40,6 +40,14 @@
                 display: none;
             }
             
+                
+            &:has(.p-datepicker-timeonly) {
+                --p-calendar-width: auto;
+                transform: translate(-100%, 0) !important;
+                width: auto;
+                left: calc(#{var(--trigger-size)} + #{var(--trigger-position-left)}) !important;
+            }
+
             @include media('min', $datepickerBreakpoint) {
                 &:has(.p-yearpicker),
                 &:has(.p-monthpicker) {
@@ -47,13 +55,6 @@
                     --p-calendar-width: 28rem;
                     width: var(--p-calendar-width);
                     padding-bottom: var(--spacing-xxl);
-                }
-    
-                &:has(.p-datepicker-timeonly) {
-                    --p-calendar-width: auto;
-                    transform: translate(-100%, 0) !important;
-                    width: auto;
-                    left: calc(#{var(--trigger-size)} + #{var(--trigger-position-left)}) !important;
                 }
     
                 &:has(.p-datepicker-multiple-month) {
@@ -329,10 +330,15 @@
 
     &.p-overlay--top {
         margin-top: var(--spacing-xxl) !important;
-
+        
         &.p-overlaypanel-flipped {
             margin-top: calc(#{var(--spacing-xxl)} * -1) !important;
         }
+    }
+    
+    &.p-overlay--bottom {
+        margin-top: var(--spacing-xxl) !important;
+
     }
 
     &:has(.p-datepicker-timeonly) {
@@ -401,7 +407,8 @@
 
     // Mobile Full screen
     @include media('max', $datepickerBreakpoint) {
-        &:has(.p-datepicker-calendar) {
+        &:has(.p-calendar:not(.p-calendar-timeonly)) {
+
             display: block !important;
             position: fixed;
             z-index: zindex('modal') !important;

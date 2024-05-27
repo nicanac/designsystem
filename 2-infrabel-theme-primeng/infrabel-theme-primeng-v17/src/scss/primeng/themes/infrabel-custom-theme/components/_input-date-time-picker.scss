@@ -1,4 +1,4 @@
-$datepickerBreakpoint: 'phone';
+$datepickerBreakpoint: 520;
 
 
 p-calendar {
@@ -449,7 +449,8 @@ p-calendar .p-datepicker {
       & > div {
           display: block;
           padding: 0;
-
+          width: 3.6rem;
+          
           span {
             @include text-default;
             display: inline-flex;
