@@ -327,6 +327,14 @@
     box-shadow: var(--shadow-l);
     overflow: hidden;
 
+    &.p-overlay--top {
+        margin-top: var(--spacing-xxl) !important;
+
+        &.p-overlaypanel-flipped {
+            margin-top: calc(#{var(--spacing-xxl)} * -1) !important;
+        }
+    }
+
     &:has(.p-datepicker-timeonly) {
         padding: 0;
     }
