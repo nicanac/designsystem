@@ -86,4 +86,4 @@ steps:
   inputs:
     targetPath: $(resultFolder)
     artifactName: '$(artifactName)'
-  condition:  succeededOrFailed()
+  condition:  succeeded()
