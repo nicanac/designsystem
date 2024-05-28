@@ -17,7 +17,7 @@ export class DynamicTabDirective implements AfterViewInit, OnDestroy {
   listenFunc: Function;
 
   constructor(
-    private el: ElementRef,
+    public el: ElementRef,
     private rn: Renderer2,
   ) {}
 
