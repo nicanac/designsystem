@@ -83,18 +83,25 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   private _showTime = false;
   private _showSeconds = false;
-  private _rangeSeparator = ' - ';
-  private _dateMask = '99/99/9999';
-  private _dateFormat = 'dd/MM/yyyy';
+  private _rangeSeparator = ' > ';
+  private _dateTimeSeparator = ' | ';
+  private _dateMask = '99-99-9999';
+  private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
 
-  private _pattern = '^(?:(\\d{2})\\/(\\d{2})\\/(\\d{4}))?(?:\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
+  private _pattern = '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
 
   private _mask = this._dateMask;
   private _currentFormat = this._dateFormat;
 
-  constructor(private datePipe: DatePipe) {}
+  private _strDateTo: string;
+  private _strDateFrom: string;
+
+  constructor(private datePipe: DatePipe) {
+    this._strDateFrom = this.datePipe.transform(new Date(2004, 9, 29), this._dateFormat);
+    this._strDateTo = this.datePipe.transform(new Date(2022, 2, 1), this._dateFormat);
+  }
 
   get showTime(): boolean {
     return this._showTime;
@@ -122,6 +129,22 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   get valid(): boolean {
     return this.formControl?.valid ?? this.model?.valid ?? true;
+  }
+
+  get dateTimePlaceholder(): string {
+    if (!!this.placeholder) {
+      return this.placeholder;
+    }
+    if (this.isRangeSelection()) {
+      return `${this._strDateFrom}${this._rangeSeparator}${this._strDateTo}`;
+    }
+    if (this._showTime) {
+      const strTime = this._showSeconds ? '12:00:00' : '12:00';
+      return this.timeOnly ?
+        strTime :
+        `${this._strDateTo}${this._dateTimeSeparator}${strTime}`;
+    }
+    return this._strDateTo;
   }
 
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
@@ -182,6 +205,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
+    this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
   }
@@ -223,9 +247,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -233,9 +254,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
 
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -279,8 +297,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
         : maskValue;
       return;
     }
-    this._currentFormat = `${this.dateFormat} ${formatValue}`;
-    const dateTimeMask = `${this._dateMask} ${maskValue}`;
+    this._currentFormat = `${this.dateFormat}${this._dateTimeSeparator}${formatValue}`;
+    const dateTimeMask = `${this._dateMask}${this._dateTimeSeparator}${maskValue}`;
     this._mask = this.isRangeSelection()
       ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
       : dateTimeMask;

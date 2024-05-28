@@ -4,3 +4,7 @@ body.freeze-animation {
         transition-property: none !important;
     }
 }
+
+.pointer-events-none {
+    pointer-events: none !important;
+}

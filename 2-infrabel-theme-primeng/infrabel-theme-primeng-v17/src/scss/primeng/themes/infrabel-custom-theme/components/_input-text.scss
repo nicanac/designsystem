@@ -11,6 +11,7 @@
 // Styles
 // ----------------------------------------------------------------
 
+p-inputmask,
 .p-inputwrapper {
     width: 100%;
 }
@@ -95,11 +96,18 @@
         top: 50%;
         transform: translateY(-50%);
         color: var(--theme-text-subdued);
+        pointer-events: none;
     }
 
     &:has(input:hover, input:focus, input:focus-visible) {
         i {
             color: var(--theme-text);
+        }
+    }
+
+    &:has(input[disabled]) {
+        i {
+            color: var(--theme-disabled-text);
         }
     }
 }

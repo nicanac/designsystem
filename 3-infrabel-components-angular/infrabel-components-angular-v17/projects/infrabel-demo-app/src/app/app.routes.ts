@@ -209,7 +209,7 @@ export const formRoutes: Routes = [
     path: 'upload',
     component: FileUploadComponent,
     title: 'Upload',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
