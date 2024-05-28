@@ -44,6 +44,10 @@ export class CalendarDirective implements AfterViewInit {
           .pipe(this.destroy$())
           .subscribe(() => this.insertUnits());
       }
+
+      this.calendar.onMonthChange
+        .pipe(this.destroy$())
+        .subscribe(() => this.insertUnits());
     }
   }
 
