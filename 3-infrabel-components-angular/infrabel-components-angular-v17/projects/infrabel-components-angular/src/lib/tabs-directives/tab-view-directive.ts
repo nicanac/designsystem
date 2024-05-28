@@ -30,8 +30,8 @@ export class TabViewDirective {
   updateButtonState() {
     const content = (this.tabView.content as ElementRef).nativeElement;
     const width = DomHandler.getWidth(content);
-    const pos = content.scrollWidth + width;
-    this.tabView.backwardIsDisabled = content.scrollWidth === 0;
+    const pos = content.scrollLeft + width;
+    this.tabView.backwardIsDisabled = content.scrollLeft === 0;
     this.tabView.forwardIsDisabled = Math.round(content.children[0].scrollWidth) <= (!this.addDirective ? Math.round(pos) : (Math.round(pos) + (DomHandler.getWidth(this.addDirective.el.nativeElement) / 2)));
 
   }
