@@ -69,29 +69,31 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
   }
 
   private showDraggedElement(dragOver: boolean | undefined) {
-    if (dragOver) {
-      this.renderer.addClass(this.defaultElement, this.noDisplayClass);
-      this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
-    } else {
-      this.renderer.removeClass(this.defaultElement, this.noDisplayClass);
-      this.renderer.addClass(this.draggedElement, this.noDisplayClass);
+    if (this.defaultElement && this.draggedElement) {
+      if (dragOver) {
+        this.renderer.addClass(this.defaultElement, this.noDisplayClass);
+        this.renderer.removeClass(this.draggedElement, this.noDisplayClass);
+      } else {
+        this.renderer.removeClass(this.defaultElement, this.noDisplayClass);
+        this.renderer.addClass(this.draggedElement, this.noDisplayClass);
+      }
     }
   }
 
   private handleDragOver(event: DragEvent) {
-    if (this.isMouseInDropZone(event)) {
+    if (this.isMouseInDropZone(event) && this.defaultElement && this.draggedElement) {
       this.dragOver.set(true);
     }
   }
 
   private handleDragLeave(event: DragEvent) {
-    if (!this.isMouseInDropZone(event)) {
+    if (!this.isMouseInDropZone(event) && this.defaultElement && this.draggedElement) {
       this.dragOver.set(false);
     }
   }
 
   private handleDrop(event: DragEvent) {
-    if (this.isMouseInDropZone(event)) {
+    if (this.isMouseInDropZone(event) && this.defaultElement && this.draggedElement) {
       this.dragOver.set(false);
     }
   }
