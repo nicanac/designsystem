@@ -209,7 +209,7 @@ export const formRoutes: Routes = [
     path: 'upload',
     component: FileUploadComponent,
     title: 'Upload',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -320,7 +320,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'accordionfaq',
