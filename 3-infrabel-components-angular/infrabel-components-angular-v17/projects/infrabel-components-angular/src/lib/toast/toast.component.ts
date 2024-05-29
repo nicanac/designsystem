@@ -32,7 +32,7 @@ interface LinkData {
 export class ToastComponent {
   @ViewChild(Toast) toast!: Toast;
 
-  messageLife = 2000;
+  messageLife = 10000;
   elapsedTimesByMessage: WritableSignal<Map<string, number>> = signal(
     new Map(),
   );
