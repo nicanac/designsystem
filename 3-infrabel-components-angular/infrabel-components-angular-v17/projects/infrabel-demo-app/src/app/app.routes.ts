@@ -129,7 +129,7 @@ export const actionRoutes: Routes = [
     path: 'action-menu',
     component: DemoActionMenuComponent,
     title: 'Action menu',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 export const formRoutes: Routes = [
