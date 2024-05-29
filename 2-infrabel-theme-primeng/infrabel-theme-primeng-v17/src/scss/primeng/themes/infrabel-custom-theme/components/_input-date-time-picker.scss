@@ -1,7 +1,15 @@
+$datepickerBreakpoint: 520;
+
+
 p-calendar {
   --p-calendar-width: 36rem;
+  --datepicker-cell-size: 4.4rem;
 
   width: 100%;
+
+  @include media('max', $datepickerBreakpoint) {
+    min-height: 34rem;
+  }
 
   table {
     border-collapse: collapse;
@@ -24,29 +32,32 @@ p-calendar {
         @extend .p-button-text;
         height: 3rem;
         width: 3rem;
+        padding: 0;
       }
     }
 
     .p-datepicker-title {
       button {
-        border: solid 1px var(--theme-borders);
-        padding: var(--spacing-m);
-
-        &::after {
-          content: "\f0d7";
-          font-family: "Font Awesome 6 Pro";
-          margin-left: var(--spacing-m);
-          font-weight: normal;
-        }
-
-        &:hover {
-          color: var(--theme-text);
-          background-color: var(--theme-bg-items-hover);
-        }
+        @extend .p-button;
+        @extend .p-button-link;
+        font-size: var(--fz-text-m);
 
         &:not(:last-child) {
           margin-right: var(--spacing-s);
         }
+
+        &:disabled {
+          padding-bottom: 0;
+          background-color: transparent;
+          &::before {
+            display: none;
+
+          }
+        }
+      }
+      
+      span {
+        opacity: .7;
       }
     }
 
@@ -54,13 +65,26 @@ p-calendar {
       @include text-small;
       margin: 0;
 
+      th {
+        height: var(--datepicker-cell-size);
+      }
+
       td {
+        @include media('max', $datepickerBreakpoint) {
+          height: var(--datepicker-cell-size);
+        }
+      
+
         > span {
           position: relative;
           margin: 0;
           background-color: transparent;
           overflow: visible;
           z-index: 0;
+
+          @include media('max', $datepickerBreakpoint) {
+            margin: 0 auto;
+          }
 
           &::before {
             content: "";
@@ -81,6 +105,14 @@ p-calendar {
               background-color: var(--theme-primary);
             }
           }
+
+          &.p-disabled {
+            opacity: .6;
+          }
+        }
+
+        &:has(span.p-disabled) {
+          pointer-events: none;
         }
 
         &:hover {
@@ -106,18 +138,14 @@ p-calendar {
         }
       }
 
-      td.p-datepicker-other-month > span {
-        &.p-disabled {
-          opacity: 1;
-          color: var(--theme-disabled-text);
-        }
-      }
-
-      tbody tr:first-child {
-        td.p-datepicker-other-month > span.p-disabled {
-          text-decoration: line-through;
-        }
-      }
+      td.p-datepicker-other-month {
+        pointer-events: none;
+        
+        & > span.p-disabled {
+            opacity: .5;
+            color: var(--theme-disabled-text);
+          }
+      } 
 
       // Style Range Days - From To Datepicker
 
@@ -329,14 +357,6 @@ p-calendar {
           right: calc(($calendarPadding + 0.1rem) * -1);
         }
       }
-
-      p-footer {
-        justify-content: flex-end;
-
-        & > * {
-          flex-basis: auto;
-        }
-      }
     }
   }
 
@@ -355,24 +375,14 @@ p-calendar {
     .p-yearpicker-year {
       padding-top: var(--spacing-s);
       padding-bottom: var(--spacing-s);
+
+      
+      @include media('max', $datepickerBreakpoint) {
+        height: 4.4rem;
+      }
     }
   }
 
-  p-footer {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-m);
-    margin-top: var(--spacing-xxl);
-
-    & > * {
-      flex-basis: 50%;
-    }
-
-    .p-button {
-      width: 100%;
-    }
-  }
 
   calendaricon {
     display: none;
@@ -428,18 +438,19 @@ p-calendar {
 
 
 
-p-calendar .p-datepicker.p-datepicker-timeonly {
-  width: auto;
-  padding: var(--spacing-l) var(--spacing-xxl);
+p-calendar .p-datepicker {
 
   .p-timepicker {
-      padding: 0;
+      margin-top: var(--spacing-xxl);
+      padding: var(--spacing-xxl) 0 var(--spacing-l) 0 ;
       user-select: none;
+      border-top: solid var(--theme-border-divider) 1px;
 
       & > div {
           display: block;
           padding: 0;
-
+          width: 3.6rem;
+          
           span {
             @include text-default;
             display: inline-flex;
@@ -486,4 +497,83 @@ p-calendar .p-datepicker.p-datepicker-timeonly {
       }
 
     }
+
+    &.p-datepicker-timeonly {
+      width: auto;
+      padding: var(--spacing-l) var(--spacing-xxl);
+      
+      .p-timepicker {
+        border: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  
 } 
+
+// Monthpicker
+p-calendar .p-monthpicker,
+p-calendar .p-yearpicker {
+  margin-top: calc(#{var(--spacing-m)} * -1);
+  padding-top: calc(#{var(--spacing-s)});
+  border-top: solid var(--theme-border-divider) 1px;
+}
+
+p-calendar .p-monthpicker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .6rem;
+
+  @include media('min', $datepickerBreakpoint) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+    .p-monthpicker-month {
+      width: 100%;
+      height: var(--datepicker-cell-size);
+      @include text-small;
+      
+      &:hover {
+        background-color: var(--theme-bg-items-hover);
+      }
+      
+      &.p-disabled {
+        opacity: 1;
+        color: var(--theme-disabled-text);
+      }
+      
+      &.p-highlight {
+        background-color: var(--theme-primary);
+      }
+    }
+  }
+  
+  // Yearpicker
+  p-calendar .p-yearpicker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-xs);
+    
+    .p-yearpicker-year {
+      width: 7.4rem;
+      height: 3.8rem;
+      margin-left: auto;
+      margin-right: auto;
+      @include text-small;
+      
+      &:hover {
+        background-color: var(--theme-bg-items-hover);
+      }
+
+      &.p-disabled {
+        opacity: 1;
+        color: var(--theme-disabled-text);
+      }
+
+      &.p-highlight {
+        background-color: var(--theme-primary);
+      }
+    }
+    
+
+}

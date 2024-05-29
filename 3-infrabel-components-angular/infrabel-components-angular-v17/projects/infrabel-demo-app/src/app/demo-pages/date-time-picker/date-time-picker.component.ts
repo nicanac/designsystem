@@ -40,23 +40,31 @@ export class DateTimePickerComponent implements OnInit {
   minDate: Date;
   maxDate: Date;
 
-  infCal1Value = new Date();
-  infCal2Values: Date[];
+  infCal1Value?: Date;
+  infCal2Values?: Date[];
+  infCal3Value?: Date;
+  infCal4Value?: Date;
+  infCal5Value?: Date;
+  infCal6Value?: Date;
+  infCal7Values?: Date[];
 
-  infCal7Value = new Date();
-  infCal9Value = new Date();
+  infCal10Value = new Date();
+  infCal10: NgModel;
 
-  infCal11Value = new Date();
-  infCal13Value = new Date();
+  infCal20Values: Date[];
+  infCal20: NgModel;
 
-  infCal1: NgModel;
-  infCal2: NgModel;
+  infCal30Value = new Date();
+  infCal30: NgModel;
 
-  infCal7: NgModel;
-  infCal9: NgModel;
+  infCal40Value?: Date;
+  infCal40: NgModel;
 
-  infCal11: NgModel;
-  infCal13: NgModel;
+  infCal50Value = new Date();
+  infCal50: NgModel;
+
+  infCal60Value?: Date;
+  infCal60: NgModel;
 
   dateFormGroup: FormGroup;
   datesFormGroup: FormGroup;
@@ -74,9 +82,9 @@ export class DateTimePickerComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private datesValidator: DatesValidatorService) {
-    this.minDate = new Date(2024, this.infCal1Value.getMonth() - 1, 1);
-    this.maxDate = new Date(2024, this.infCal1Value.getMonth() + 3, 1);
-    this.infCal2Values = [new Date(), this.tomorrow()];
+    this.minDate = new Date(2024, this.infCal10Value.getMonth() - 1, 1);
+    this.maxDate = new Date(2024, this.infCal10Value.getMonth() + 3, 1);
+    this.infCal20Values = [new Date(), this.tomorrow()];
   }
 
   get dateFormControl(): FormControl {

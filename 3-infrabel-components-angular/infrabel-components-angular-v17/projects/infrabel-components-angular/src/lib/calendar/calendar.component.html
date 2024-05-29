@@ -5,8 +5,8 @@
 >
   <i
     [ngClass]="{
-      'fa fa-calendar': showTime === false,
-      'far fa-timer pointer-events-none': showTime === true
+      'fa fa-calendar': timeOnly === false,
+      'far fa-timer': timeOnly === true
     }"
     (click)="showPanel($event)"
   ></i>
@@ -16,7 +16,7 @@
     [mask]="mask"
     [(ngModel)]="selectedInputValue"
     [disabled]="disabled"
-    [placeholder]="placeholder || ''"
+    [placeholder]="dateTimePlaceholder"
     (click)="showPanel($event)"
     (onFocus)="onInputFocus($event)"
     (onKeydown)="onInputKeydown($event)"
@@ -31,7 +31,7 @@
   [infOverlayTrigger]="refinputfield"
   [dismissable]="true"
   (onHide)="onHide($event)"
-  styleClass="p-dialog--calendar"
+  styleClass="p-overlaypanel--calendar"
 >
   <ng-template pTemplate="content">
     <p-calendar
