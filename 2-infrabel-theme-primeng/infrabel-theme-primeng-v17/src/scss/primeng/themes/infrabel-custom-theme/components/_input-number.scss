@@ -9,6 +9,7 @@ p-inputnumber {
     width: 100%;
 
     .p-inputtext {
+        text-align: center;
         min-width: auto;
         border-radius: 0;
         border-left: none;
@@ -21,7 +22,6 @@ p-inputnumber {
         .p-inputtext {
             width: 4.6rem;
             flex-grow: 0;
-            text-align: center;
             padding-left: var(--spacing-xs);
             padding-right: var(--spacing-xs);
         } 

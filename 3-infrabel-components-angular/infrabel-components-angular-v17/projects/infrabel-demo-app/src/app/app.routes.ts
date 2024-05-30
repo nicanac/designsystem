@@ -129,7 +129,7 @@ export const actionRoutes: Routes = [
     path: 'action-menu',
     component: DemoActionMenuComponent,
     title: 'Action menu',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 export const formRoutes: Routes = [
@@ -275,7 +275,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'table',
@@ -299,7 +299,7 @@ export const listTablesRoutes: Routes = [
     path: 'drag-drop-table',
     component: TableDragComponent,
     title: 'Table Drag & Drop',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -320,7 +320,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'accordionfaq',
@@ -332,7 +332,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'carousel',
     component: CarouselComponent,
     title: 'Carousel',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'content-layout',
@@ -347,13 +347,13 @@ export const overlaysRoutes: Routes = [
     path: 'tooltip',
     component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'notifications',
     component: NotificationsPageComponent,
     title: 'Notifications Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'basket',
@@ -410,7 +410,7 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: SkeletonPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'progress-bar',

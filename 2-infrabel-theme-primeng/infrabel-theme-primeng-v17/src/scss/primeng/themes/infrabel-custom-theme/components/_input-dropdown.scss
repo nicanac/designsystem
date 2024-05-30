@@ -134,9 +134,13 @@ p-dropdownitem {
             background-color: var(--color-cyan);
         }
 
-        &.p-focus {
+        &:hover {
             background-color: var(--theme-bg-items-hover);
         }
+
+        // &.p-focus:not(.is-focused) {
+        //     background-color: var(--theme-bg-items-hover);
+        // }
     }
 }
 
