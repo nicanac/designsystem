@@ -14,7 +14,8 @@ import {
   contentBlocksRoutes,
   overlaysRoutes,
   indicatorsRoutes,
-  directivesRoutes
+  directivesRoutes,
+  layoutsRoutes
 } from '../app.routes';
 import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
@@ -85,6 +86,10 @@ export class DemoMenuComponent implements OnInit {
       {
         label: '📌 ' + 'Directives',
         items: this.mapRoutes(directivesRoutes),
+      },
+      {
+        label: '🖥️ ' + 'Layouts',
+        items: this.mapRoutes(layoutsRoutes),
       },
     ];
   }
