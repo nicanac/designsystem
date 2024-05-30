@@ -55,9 +55,13 @@ export * from './tile/tile.component';
 export * from './search-bar/search-bar.component';
 export * from './tooltip/tooltip.component';
 export * from './icons/icons.component';
-export * from './status/status.component';export * from './tabs/tabs.component';
+export * from './status/status.component';
+export * from './tabs/tabs.component';
 export * from './slider/slider.component';
 export * from './carousel/carousel.component';
 export * from './skeleton-page/skeleton-page.component';
 export * from './toaster/toasterpage.component';
 export * from './sub-navigation/sub-navigation.component';
+export * from './fallback-image/fallback-image.component';
+export * from './error-page/error-page.component';
+
