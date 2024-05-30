@@ -1,6 +1,8 @@
 {
   "infrabel": {
     "add": "Ajouter",
+    "calendar.cancel": "Annuler",
+    "calendar.done": "Valider",
     "cancel": "Annuler",
     "delete": "Supprimer",
     "done": "Fait",

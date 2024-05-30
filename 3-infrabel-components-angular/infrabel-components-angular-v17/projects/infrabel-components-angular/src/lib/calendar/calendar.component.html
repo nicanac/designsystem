@@ -64,12 +64,12 @@
       <p-footer>
         <p-button
           (click)="cancel()"
-          label="Cancel"
+          [label]="'infrabel.calendar.cancel' | translate"
           [outlined]="true"
         ></p-button>
         <p-button
           (click)="done()"
-          label="Done"
+          [label]="'infrabel.calendar.done' | translate"
           pAutoFocus
         ></p-button>
       </p-footer>
