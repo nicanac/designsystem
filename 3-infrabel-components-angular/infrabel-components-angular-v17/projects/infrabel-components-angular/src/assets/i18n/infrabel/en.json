@@ -43,7 +43,7 @@
       "invalidFileNamePattern": "file name (or extension) is invalid",
       "invalidFileNameRequired": "file name is required",
       "invalidUrlDocumentPattern": "url document is invalid",
-      "invalidUploadUrlDocument": "document (url) download error",
+      "invalidUploadUrlDocument": "Error: document download ({0}) failed.",
       "defaultLabel": "Drag and drop one or more files to upload",
       "draggedLabel1": "Drop your files here",
       "draggedLabel2": "And your files will be added to the upload list",
