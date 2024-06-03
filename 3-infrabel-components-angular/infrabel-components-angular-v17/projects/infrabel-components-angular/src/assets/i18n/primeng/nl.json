@@ -40,7 +40,7 @@
       "Zaterdag"
     ],
     "dayNamesShort": ["zon", "ma", "dins", "woe", "do", "vr", "za"],
-    "dayNamesMin": ["Zo", "Ma", "Di", "We", "Do", "Vrij", "Za"],
+    "dayNamesMin": ["Zo", "Ma", "Di", "We", "Do", "Vr", "Za"],
     "monthNames": [
       "Januari",
       "Februari",

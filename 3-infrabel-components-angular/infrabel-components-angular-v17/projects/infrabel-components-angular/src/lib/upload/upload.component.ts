@@ -359,13 +359,9 @@ export class UploadComponent implements OnInit {
         const file = new File([response], filename, { type: response.type });
         this.onFileSelectEvent(file);
       },
-      error: error => {
+      error: () => {
         const message = this.translateService.instant('infrabel.upload.invalidUploadUrlDocument');
-        if (error instanceof HttpErrorResponse) {
-          this.uploadDocumentErrorMessage = `${message} (${error.status}/${error.message})`;
-        } else if (error instanceof ErrorEvent) {
-          this.uploadDocumentErrorMessage = `${message} (${error.message})`;
-        }
+        this.uploadDocumentErrorMessage = message.replace('{0}', url);
       }
     });
   }
