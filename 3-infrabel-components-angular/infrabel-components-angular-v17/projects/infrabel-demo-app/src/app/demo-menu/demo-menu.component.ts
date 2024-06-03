@@ -14,7 +14,7 @@ import {
   contentBlocksRoutes,
   overlaysRoutes,
   indicatorsRoutes,
-  directivesRoutes
+  directivesRoutes,
 } from '../app.routes';
 import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
 
