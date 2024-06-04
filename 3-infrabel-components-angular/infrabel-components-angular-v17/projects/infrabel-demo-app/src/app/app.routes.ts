@@ -155,7 +155,7 @@ export const formRoutes: Routes = [
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'checkbox',
@@ -191,7 +191,7 @@ export const formRoutes: Routes = [
     path: 'input-counter',
     component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-search',
@@ -224,7 +224,7 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'pagination',
@@ -377,7 +377,7 @@ export const overlaysRoutes: Routes = [
     path: 'toaster',
     component: ToasterPageComponent,
     title: 'Toaster',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
