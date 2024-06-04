@@ -5,8 +5,8 @@
   >
     @if (item?.routerLink || item?.routerLink === '') {
       <a
-        [attr.tabindex]="-1"
         class="p-menuitem-link p-3"
+        [id]="'menu' + item.routerLink"
         [routerLink]="item.routerLink"
         routerLinkActive="--active"
         [routerLinkActiveOptions]="{ exact: true }"
@@ -18,7 +18,6 @@
     }
     @if (item?.url) {
       <a
-        [attr.tabindex]="-1"
         class="p-menuitem-link"
         [attr.href]="item.url"
         target="_blank"
