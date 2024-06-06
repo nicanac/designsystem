@@ -3,18 +3,18 @@
         <img infFallbackImage default="./assets/images/avatar-picture.png" [src]="imageTop" alt="Error 404">
     </div>
     <div class="flex align-items-center justify-content-center">
-        <h3>{{subTitle}}</h3>
+        <h3>{{subTitle | translate}}</h3>
     </div>
     <div class="flex align-items-center justify-content-center">
-        <h1>{{title}}</h1>
+        <h1>{{title | translate}}</h1>
     </div>
     <div class="flex align-items-center justify-content-center">
-        <p>{{text}}</p>
+        <p>{{text | translate}}</p>
     </div>
     <div class="flex align-items-center justify-content-center">
-        <p-button [label]="buttonText" [routerLink]="[buttonLink]"></p-button>
+        <p-button [label]="buttonText | translate" [routerLink]="[buttonLink]"></p-button>
     </div>
     <div class="flex align-items-center justify-content-center">
-        <img [src]="imageBottom" alt="Error 404">
+        <img [src]="imageBottom | translate" alt="Error 404">
     </div>
 </div>

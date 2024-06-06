@@ -57,6 +57,38 @@
       "addNewUrlDocument": "Add a new URL document",
       "or": "or",
       "browse": "browse"
+    },
+    "error": {
+      "default": {
+        "title": "Sorry, something went wrong",
+        "subTitle": "Error",
+        "text": "",
+        "buttonText": "Go to homepage"
+      },
+      "401": {
+        "title": "Anonymous user",
+        "subTitle": "Error 401",
+        "text": "We have no way of knowing who you are! We have to run a new verification.Try login again",
+        "buttonText": "Try login again"
+      },
+      "404": {
+        "title": "Oops, we can’t find your destination",
+        "subTitle": "Error 404",
+        "text": "This page can’t be found. But don't panic, we’ll find a better place for you to go.",
+        "buttonText": "Go to homepage"
+      },
+      "500": {
+        "title": "Sorry, something went wrong",
+        "subTitle": "Error 500",
+        "text": "",
+        "buttonText": "Go to homepage"
+      },
+      "504": {
+        "title": "Server is not responding",
+        "subTitle": "Error 504",
+        "text": "We're experiencing an internal server problem. Please try again later.",
+        "buttonText": "Go to homepage"
+      }
     }
   }
 }
