@@ -54,6 +54,38 @@
       "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe",
       "or": "of",
       "browse": "bladeren"
+    },
+    "error": {
+      "default": {
+        "title": "Sorry, er ging iets mis",
+        "subTitle": "Fout",
+        "text": "",
+        "buttonText": "Ga naar homepage"
+      },
+      "401": {
+        "title": "Anonieme gebruiker",
+        "subTitle": "Fout 401",
+        "text": "We kunnen niet weten wie u bent! We moeten een nieuwe verificatie uitvoeren.Probeer opnieuw in te loggen",
+        "buttonText": "Probeer opnieuw in te loggen"
+      },
+      "404": {
+        "title": "Oeps, we kunnen uw bestemming niet vinden",
+        "subTitle": "Fout 404",
+        "text": "Deze pagina kan niet worden gevonden. Maar geen paniek, we zullen een betere plek voor je vinden.",
+        "buttonText": "Ga naar de homepage"
+      },
+      "500": {
+        "title": "Sorry, er is iets misgegaan",
+        "subTitle": "Error 500",
+        "text": "",
+        "buttonText": "Ga naar homepage"
+      },
+      "504": {
+        "title": "Server reageert niet",
+        "subTitle": "Error 504",
+        "text": "Er is een intern probleem met de server. Probeer het later nog eens.",
+        "buttonText": "Ga naar homepage"
+      }
     }
   }
 }

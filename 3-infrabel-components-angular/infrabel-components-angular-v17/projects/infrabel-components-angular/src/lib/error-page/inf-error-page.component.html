@@ -1,4 +1,4 @@
-<ng-container [ngTemplateOutlet]="errorTemplate"></ng-container>
+<ng-container [ngTemplateOutlet]="errorTemplate()"></ng-container>
 <ng-template infTemplateName="401"  #401error><inf-401-page [data]="data"></inf-401-page></ng-template>
 <ng-template infTemplateName="404" #404error><inf-404-page [data]="data"></inf-404-page></ng-template>
 <ng-template infTemplateName="500" #500error><inf-500-page [data]="data"></inf-500-page></ng-template>

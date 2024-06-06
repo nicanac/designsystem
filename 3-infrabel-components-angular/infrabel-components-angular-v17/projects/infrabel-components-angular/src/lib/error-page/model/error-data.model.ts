@@ -1,11 +1,11 @@
 export interface ErrorDataModel {
-    title: string;
+    title?: string;
     imageTop?: string;
     imageBottom?: string;
     image?: string;
-    subTitle: string;
+    subTitle?: string;
     text?: string;
     showButton: boolean;
-    buttonText: string;
-    buttonLink: string;
+    buttonText?: string;
+    buttonLink?: string;
 }
