@@ -1,8 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { InfMegaMenuItem } from '../mega-menu/mega-menu.component';
+
 import { AccordionModule } from 'primeng/accordion';
 import { LinkComponent } from '../link/link.component';
 import { NgTemplateOutlet } from '@angular/common';
+import { InfMenuItem } from '../mega-menu/mega-menu.component';
 
 @Component({
   selector: 'inf-mega-menu-mobile',
@@ -15,11 +16,11 @@ export class MegaMenuMobileComponent {
   @Output() visibleChange: EventEmitter<boolean> = new EventEmitter();
   reinit = true;
 
-  private _model: InfMegaMenuItem[];
-  get model(): InfMegaMenuItem[] {
+  private _model: InfMenuItem[];
+  get model(): InfMenuItem[] {
     return this._model;
   }
-  @Input() set model(value: InfMegaMenuItem[]) {
+  @Input() set model(value: InfMenuItem[]) {
     if (!value || !value.length) return;
     value.forEach(
       (menuItem) =>

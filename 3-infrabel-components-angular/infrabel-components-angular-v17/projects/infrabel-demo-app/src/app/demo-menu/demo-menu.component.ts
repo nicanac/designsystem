@@ -1,5 +1,12 @@
-import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, OnInit, Renderer2 } from '@angular/core';
+import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  Inject,
+  OnInit,
+  Renderer2,
+} from '@angular/core';
 import { Routes } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
@@ -33,7 +40,7 @@ import { InfUtils } from '../../../../infrabel-components-angular/src/public-api
   templateUrl: './demo-menu.component.html',
   styleUrls: ['./demo-menu.component.scss'],
 })
-export class DemoMenuComponent implements OnInit {
+export class DemoMenuComponent implements OnInit, AfterViewInit {
   items: MenuItem[] | undefined;
   private destroy$ = InfUtils.destroy();
 
@@ -41,6 +48,7 @@ export class DemoMenuComponent implements OnInit {
     private el: ElementRef,
     private renderer: Renderer2,
     private translate: TranslateService,
+    @Inject(DOCUMENT) private doc: Document,
   ) {
     // Primeng bug: no possibility to translate submenu headers
     this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
@@ -92,6 +100,17 @@ export class DemoMenuComponent implements OnInit {
         items: this.mapRoutes(layoutsRoutes),
       },
     ];
+  }
+
+  ngAfterViewInit(): void {
+    this.el.nativeElement.scrollTo({
+      top: this.doc
+        .getElementById(
+          'menu-' + this.doc.defaultView.location.pathname.replace('/', ''),
+        )
+        .closest('li').offsetTop,
+      behavior: 'smooth',
+    });
   }
 
   toggleMenu() {

@@ -545,7 +545,7 @@ describe('UploadComponent', () => {
   it('should mark control touch if url document is invalid', () => {
     component.ngOnInit();
     component.urlDocumentFormControl.setValue('test');
-    component.addNewUrlDocument();
+    component.uploadDocument();
     expect(component.urlDocumentFormControl.touched).toBeTruthy();
   });
 

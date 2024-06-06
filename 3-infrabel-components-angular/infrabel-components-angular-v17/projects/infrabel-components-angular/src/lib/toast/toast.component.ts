@@ -13,8 +13,8 @@ import { Toast, ToastModule } from 'primeng/toast';
 
 import { filter, interval, takeWhile, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { ToastSeverity } from './toast.severity';
 import { LinkComponent } from '../link/link.component';
+import { ToastSeverity } from './toast.severity';
 
 interface LinkData {
   link?: string;
@@ -93,9 +93,10 @@ export class ToastComponent {
     icon?: string,
     link?: string,
     action?: () => void,
+    sticky: boolean = false,
   ): void {
     const id = Math.random().toString(36).substring(2);
-    this.elapsedTimesByMessage().set(id, 0);
+    if (!sticky) this.elapsedTimesByMessage().set(id, 0);
     if (this.elapsedTimesByMessage().size === 1) {
       this._startIncrement();
     }
@@ -109,6 +110,7 @@ export class ToastComponent {
         link,
         action,
       } as LinkData,
+      sticky: sticky,
     });
   }
 
@@ -154,14 +156,6 @@ export class ToastComponent {
                 messageId,
                 elapsedTime + this.updateElapsedTimeInterval,
               );
-            } else {
-              const expiredMessageIndex = this.toast.messages.findIndex(
-                (msg) => msg.id === messageId,
-              );
-              this.toast.onMessageClose({
-                message: this.toast.messages[expiredMessageIndex],
-                index: expiredMessageIndex,
-              });
             }
           });
           this.elapsedTimesByMessage.set(newMap);
@@ -171,4 +165,3 @@ export class ToastComponent {
       .subscribe();
   }
 }
-

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { TieredMenu, TieredMenuModule } from 'primeng/tieredmenu';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 export interface User {
   [key: string]: string;
   fullname: string;
@@ -17,7 +17,7 @@ export interface User {
     ButtonModule,
     NgTemplateOutlet,
     TieredMenuModule,
-    PositionDirective,
+    OverlayDirective,
   ],
   templateUrl: './user-menu.component.html',
   styleUrl: './user-menu.component.scss',
@@ -37,12 +37,16 @@ export class UserMenuComponent extends TieredMenu {
     return this._user;
   }
   @Input() set user(val: User) {
-    if(!val) {
+    if (!val) {
       return;
     }
     this._user = val;
-    if(!!this._user.fullname) {
-      this.userInitials = this._user.fullname.split(' ').slice(0, 2).map(name => name[0].toUpperCase()).join('');
+    if (!!this._user.fullname) {
+      this.userInitials = this._user.fullname
+        .split(' ')
+        .slice(0, 2)
+        .map((name) => name[0].toUpperCase())
+        .join('');
     }
   }
 }

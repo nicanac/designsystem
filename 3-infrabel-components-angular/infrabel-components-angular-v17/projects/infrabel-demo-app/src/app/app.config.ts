@@ -9,7 +9,6 @@ import { routes } from './app.routes';
 
 declare const VERSION: string;
 export const httpLoaderFactory = (http: HttpBackend) => {
-
   let translations = [];
   if (!environment.production) {
     translations = [
@@ -19,7 +18,14 @@ export const httpLoaderFactory = (http: HttpBackend) => {
     ];
   } else
     translations = [
-      { prefix: './assets/i18n-ds3/', suffix: typeof VERSION !== 'undefined' ? `.json?v=${VERSION}` : '.json' },
+      {
+        prefix: './assets/i18n-ds3/',
+        suffix: typeof VERSION !== 'undefined' ? `.json?v=${VERSION}` : '.json',
+      },
+      {
+        prefix: './assets/i18n/app/',
+        suffix: typeof VERSION !== 'undefined' ? `.json?v=${VERSION}` : '.json',
+      },
     ];
 
   return new MultiTranslateHttpLoader(http, translations);

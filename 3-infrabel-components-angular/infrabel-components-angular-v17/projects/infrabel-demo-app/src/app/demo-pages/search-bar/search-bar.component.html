@@ -8,7 +8,7 @@
         <p-autoComplete
           #ac1
           [infAutocomplete]="dataToFilter"
-          [infPosition]="ac1"
+          [infOverlay]="ac1"
           [(ngModel)]="selectedItem1"
           [ngModelOptions]="{ standalone: true }"
           (onSelect)="select($event)"
@@ -33,7 +33,7 @@
         <p-autoComplete
           #ac2
           [infAutocomplete]="dataToFilter"
-          [infPosition]="ac2"
+          [infOverlay]="ac2"
           [(ngModel)]="selectedItem2"
           [ngModelOptions]="{ standalone: true }"
           (onSelect)="select($event)"
@@ -53,7 +53,7 @@
     <p-autoComplete
       #ac3
       [infAutocomplete]="dataToFilter"
-      [infPosition]="ac3"
+      [infOverlay]="ac3"
       [(ngModel)]="selectedItem3"
       [ngModelOptions]="{ standalone: true }"
       (onSelect)="select($event)"
@@ -64,7 +64,7 @@
     <p-autoComplete
       #ac4
       [infAutocomplete]="dataToFilter"
-      [infPosition]="ac4"
+      [infOverlay]="ac4"
       [(ngModel)]="selectedItem4"
       [ngModelOptions]="{ standalone: true }"
       (onSelect)="select($event)"

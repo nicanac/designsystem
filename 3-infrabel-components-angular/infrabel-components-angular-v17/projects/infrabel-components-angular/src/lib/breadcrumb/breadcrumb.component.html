@@ -14,13 +14,11 @@
       let index = $index, length = $count
     ) {
       <li class="breadcrumb-item">
-        @if (index === length - 1){
-          <span
-            class="breadcrumb-link breadcrumb-link--current"
-            >{{ item.label }}</span
-          >
-        }
-        @else {
+        @if (index === length - 1) {
+          <span class="breadcrumb-link breadcrumb-link--current">{{
+            item.label
+          }}</span>
+        } @else {
           <a
             class="breadcrumb-link"
             [routerLink]="item.routerLink"
@@ -65,16 +63,15 @@
           [model]="breadcrumbMenuItemsMidSection"
           [popup]="true"
           appendTo="body"
-          [infPosition]="menu"
-          [infPositionFrom]="breadcrumbMobileButton"
+          [infOverlay]="menu"
+          [infOverlayTrigger]="breadcrumbMobileButton"
         />
       </li>
 
       <li class="breadcrumb-item">
-        <span
-          class="breadcrumb-link breadcrumb-link--current">
+        <span class="breadcrumb-link breadcrumb-link--current">
           {{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}
-          </span>
+        </span>
       </li>
     }
   </ol>

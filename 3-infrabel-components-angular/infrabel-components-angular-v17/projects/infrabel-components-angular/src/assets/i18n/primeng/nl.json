@@ -40,7 +40,7 @@
       "Zaterdag"
     ],
     "dayNamesShort": ["zon", "ma", "dins", "woe", "do", "vr", "za"],
-    "dayNamesMin": ["Zo", "Ma", "Di", "We", "Do", "Vrij", "Za"],
+    "dayNamesMin": ["Zo", "Ma", "Di", "We", "Do", "Vr", "Za"],
     "monthNames": [
       "Januari",
       "Februari",
@@ -57,17 +57,17 @@
     ],
     "monthNamesShort": [
       "Jan",
-      "feb",
-      "maart",
-      "april",
+      "Feb",
+      "Maart",
+      "Apr",
       "Mei",
-      "juni",
+      "Juni",
       "Juli",
-      "aug",
-      "september",
-      "oktober",
-      "november",
-      "december"
+      "Aug",
+      "Sept",
+      "Okt",
+      "Nov",
+      "Dec"
     ],
     "dateFormat": "dd/mm/yy",
     "firstDayOfWeek": 1,

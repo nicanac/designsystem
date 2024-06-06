@@ -42,7 +42,7 @@ export class InfErrorPageComponent implements AfterViewInit {
   }
 
   getTemplate(id: string): TemplateRef<any> | null {
-    if (this.templates)
+    if (!this.templates)
       return null;
     const searchedTemplate = this.templates.toArray().find((template: any) => template.name === id);
     return searchedTemplate ? searchedTemplate.template : this.templates.last.template;

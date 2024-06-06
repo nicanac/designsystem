@@ -68,12 +68,6 @@
                 }
             }
 
-            // &:has(p-tablecheckbox input:focus-visible) {
-            //     p-tablecheckbox {
-            //         outline: none;
-            //     }
-            // }
-
             &:has(p-tablecheckbox input:checked) {
                 td::after {
                     border-color: var(--theme-text); 
@@ -140,7 +134,7 @@
 
 
     
-    //  Column sizing 
+    //  Column sizing + sticky
     td, th {
         &.cell--shrink {
             width: 1%;
@@ -166,10 +160,94 @@
             &:first-child:has(p-tablecheckbox) +  .cell--sticky {
                 left: 4.2rem;
             }
-    
+            
+            &:first-child:has(.p-datatable-reorderableheader) +  .cell--sticky,
+            &:first-child:has(.p-datatable-reorderablerow-handle) +  .cell--sticky {
+                left: 4.8rem;
+
+                &:has(p-tableheadercheckbox) +  .cell--sticky,
+                &:has(p-tablecheckbox) +  .cell--sticky {
+                    left: calc(4.8rem + 3.6rem);
+                }   
+            }   
+
             &:last-child {
                 right: 0;
             }
         }
+    }
+}
+
+
+
+
+//  Column sticky separator 
+.p-datatable-wrapper {
+    &.--scrollable-x:not(.--scrolling-x) td {
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
+    
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x:not(.--scrolling-x-end) td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+        // end of row
+        &.cell--sticky:last-child {
+            padding-left: var(--spacing-xl);
+    
+            &::after {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x.--scrolling-x-end td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            padding-right: var(--spacing-xxl);
+    
+            &::after {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+    }
+}
+
+
+//  Drag n Drop - Reorder handle
+.p-datatable-reorderablerow-handle {
+    @include btn-reset;
+    font-weight: bold;
+    position: relative;
+    cursor: grab;
+
+    &:is(button) {
+        cursor: grab;
+    }
+    &::after {
+        content:'';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: block;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 50%;
+        background-color: transparent;
     }
 }

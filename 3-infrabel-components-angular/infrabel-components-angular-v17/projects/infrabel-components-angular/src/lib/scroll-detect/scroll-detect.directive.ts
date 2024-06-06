@@ -2,9 +2,11 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
+  HostListener,
   Input,
   Renderer2,
 } from '@angular/core';
+import { Sidebar } from 'primeng/sidebar';
 import { debounceTime, fromEvent } from 'rxjs';
 import { InfUtils } from '../../public-api';
 
@@ -13,38 +15,112 @@ import { InfUtils } from '../../public-api';
   standalone: true,
 })
 export class ScrollDetectDirective implements AfterViewInit {
-  @Input({ alias: 'infScrollDetect', required: true }) targetClass: string;
-
-  private sidebarContent: HTMLElement;
-  private scrollingClass = '--scrolling';
+  private _host: any;
+  private element: HTMLElement;
+  private scrollingClassY = '--scrolling';
+  private scrollingEndClassY = '--scrolling-end';
+  private scrollableClassY = '--scrollable';
+  private scrollingClassX = '--scrolling-x';
+  private scrollingEndClassX = '--scrolling-x-end';
+  private scrollableClassX = '--scrollable-x';
   private destroy$ = InfUtils.destroy();
 
-  constructor(private renderer: Renderer2, private el: ElementRef) {}
+  constructor(
+    private renderer: Renderer2,
+    private el: ElementRef,
+  ) {}
 
-  ngAfterViewInit(): void {
-    this.sidebarContent = this.el.nativeElement.querySelector(
-      this.targetClass,
-    ) as HTMLElement | null;
-
-    if (this.sidebarContent) {
-      const $scroll = fromEvent(this.sidebarContent, 'scroll').pipe(
-        debounceTime(50),
-        this.destroy$(),
-      );
-      $scroll.subscribe(() => {
-        this.toggleScrollClass(this.sidebarContent.scrollTop === 0);
-      });
-    }
+  @Input({ alias: 'infScrollDetect', required: true }) set host(val: any) {
+    this._host = val;
   }
 
-  toggleScrollClass(isScrollOnTop: boolean) {
-    if (
-      isScrollOnTop &&
-      this.sidebarContent.classList.contains(this.scrollingClass)
-    ) {
-      this.renderer.removeClass(this.sidebarContent, this.scrollingClass);
-    } else {
-      this.renderer.addClass(this.sidebarContent, this.scrollingClass);
+  @HostListener('window:resize')
+  onResize(): void {
+    this.toggleScrollable();
+  }
+
+  ngAfterViewInit(): void {
+    if (!this._host) return;
+
+    this.handleHost(this._host);
+    this.toggleScrollable();
+  }
+
+  private toggleScrollable() {
+    this.toggleOn(this.isScrollableX(), this.scrollableClassX);
+    this.toggleOn(this.isScrollableY(), this.scrollableClassY);
+  }
+
+  private toggleScrolling() {
+    this.toggleOn(
+      this.isScrollableX() && this.isScrollingX(),
+      this.scrollingClassX,
+    );
+    this.toggleOn(
+      this.isScrollableY() && this.isScrollingY(),
+      this.scrollingClassY,
+    );
+  }
+
+  private toggleScrollEnded() {
+    this.toggleOn(
+      this.isScrollableX() && this.isScrollingX() && this.isScrollXEnded(),
+      this.scrollingEndClassX,
+    );
+    this.toggleOn(
+      this.isScrollableY() && this.isScrollingY() && this.isScrollYEnded(),
+      this.scrollingEndClassY,
+    );
+  }
+
+  private isScrollableX = () =>
+    this.element.scrollWidth !== this.element.clientWidth;
+  private isScrollableY = () =>
+    this.element.scrollHeight !== this.element.clientHeight;
+
+  private isScrollingX = () => this.element.scrollLeft > 0;
+  private isScrollingY = () => this.element.scrollTop > 0;
+
+  private isScrollXEnded = () =>
+    this.element.scrollLeft + this.element.clientWidth >=
+    this.element.scrollWidth;
+  private isScrollYEnded = () =>
+    this.element.scrollTop + this.element.clientHeight >=
+    this.element.scrollHeight;
+
+  private observeScroll() {
+    fromEvent(this.element, 'scroll')
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.toggleScrolling();
+        this.toggleScrollEnded();
+
+        debounceTime(50);
+      });
+  }
+
+  private handleSelector = (selector: string) => {
+    this.element = this.el.nativeElement.querySelector(selector) as HTMLElement;
+    if (this.element) {
+      this.observeScroll();
     }
+  };
+  private handleHost(host: any) {
+    if (host instanceof Sidebar) {
+      host.onShow.pipe(this.destroy$()).subscribe(() => {
+        this.handleSelector('.p-sidebar-content');
+        this.toggleScrollable();
+      });
+
+      return;
+    }
+
+    this.handleSelector(host);
+  }
+
+  private toggleOn(add: boolean, classToAdd: string) {
+    add
+      ? this.renderer.addClass(this.element, classToAdd)
+      : this.renderer.removeClass(this.element, classToAdd);
   }
 }

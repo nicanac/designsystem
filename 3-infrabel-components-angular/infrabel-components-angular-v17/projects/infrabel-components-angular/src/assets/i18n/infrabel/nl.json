@@ -1,6 +1,8 @@
 {
   "infrabel": {
     "add": "Toevoegen",
+    "calendar.cancel": "Annuleren",
+    "calendar.done": "Gereed",
     "cancel": "Annuleren",
     "delete": "Verwijderen",
     "done": "Gedaan",
@@ -41,6 +43,7 @@
       "invalidFileNamePattern": "Ongeldige bestandsnaam of extensie",
       "invalidFileNameRequired": "Bestandsnaam is vereist",
       "invalidUrlDocumentPattern": "Opgegeven URL is ongeldig",
+      "invalidUploadUrlDocument": "Error: de download van het document ({0}) is mislukt.",
       "defaultLabel": "Sleep bestanden naar hier om te uploaden",
       "draggedLabel1": "Sleep bestanden naar hier",
       "draggedLabel2": "en je bestanden zullen toegevoegd worden aan de upload-lijst ",

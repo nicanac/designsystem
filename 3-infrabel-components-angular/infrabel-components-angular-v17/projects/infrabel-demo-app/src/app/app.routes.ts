@@ -13,8 +13,7 @@ import {
   Checkbox3StateComponent,
   CheckboxComponent,
   CounterComponent,
-  CustomDatePickerComponent,
-  DatePickerComponent,
+  DateTimePickerComponent,
   DemoActionMenuComponent,
   DemoInputWrapperComponent,
   DemoLanguageSwitchComponent,
@@ -52,7 +51,6 @@ import {
   TagPageComponent,
   TextAreaComponent,
   TileComponent,
-  TimePickerPageComponent,
   ToasterPageComponent,
   TooltipComponent,
   SliderComponent,
@@ -134,7 +132,7 @@ export const actionRoutes: Routes = [
     path: 'action-menu',
     component: DemoActionMenuComponent,
     title: 'Action menu',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 export const formRoutes: Routes = [
@@ -160,7 +158,7 @@ export const formRoutes: Routes = [
     path: 'dropdown',
     component: DropdownComponent,
     title: 'Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'checkbox',
@@ -181,22 +179,10 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'date-picker',
-    component: DatePickerComponent,
-    title: 'Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'custom-date-picker',
-    component: CustomDatePickerComponent,
-    title: 'Custom Date Picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'time-picker',
-    component: TimePickerPageComponent,
-    title: 'Time picker',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    path: 'date-time-picker',
+    component: DateTimePickerComponent,
+    title: 'Date Time Picker',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-switch',
@@ -208,7 +194,7 @@ export const formRoutes: Routes = [
     path: 'input-counter',
     component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-search',
@@ -226,7 +212,7 @@ export const formRoutes: Routes = [
     path: 'upload',
     component: FileUploadComponent,
     title: 'Upload',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -241,7 +227,7 @@ export const navigationRoutes: Routes = [
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'pagination',
@@ -292,7 +278,7 @@ export const listTablesRoutes: Routes = [
     path: 'listbox',
     component: ListComponent,
     title: 'Listbox',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'table',
@@ -316,7 +302,7 @@ export const listTablesRoutes: Routes = [
     path: 'drag-drop-table',
     component: TableDragComponent,
     title: 'Table Drag & Drop',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -337,7 +323,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordion',
     component: AccordionComponent,
     title: 'Accordion',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'accordionfaq',
@@ -349,7 +335,7 @@ export const contentBlocksRoutes: Routes = [
     path: 'carousel',
     component: CarouselComponent,
     title: 'Carousel',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'content-layout',
@@ -364,13 +350,13 @@ export const overlaysRoutes: Routes = [
     path: 'tooltip',
     component: TooltipComponent,
     title: 'Tooltip',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'notifications',
     component: NotificationsPageComponent,
     title: 'Notifications Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'basket',
@@ -394,7 +380,7 @@ export const overlaysRoutes: Routes = [
     path: 'toaster',
     component: ToasterPageComponent,
     title: 'Toaster',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -427,7 +413,7 @@ export const indicatorsRoutes: Routes = [
     path: 'skeleton-loading',
     component: SkeletonPageComponent,
     title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'progress-bar',

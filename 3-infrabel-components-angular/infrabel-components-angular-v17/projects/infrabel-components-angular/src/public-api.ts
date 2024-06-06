@@ -2,24 +2,26 @@
  * Public API Surface of infrabel-library
  */
 
+export * from './lib/action-menu/action-menu.component';
 export * from './lib/appname-logo/appname-logo.component';
 export * from './lib/autocomplete/autocomplete.directive';
 export * from './lib/badge/badge.directive';
 export * from './lib/breadcrumb/breadcrumb';
 export * from './lib/breadcrumb/breadcrumb.component';
 export * from './lib/calendar/calendar.directive';
+export * from './lib/calendar/calendar.component';
 export * from './lib/carousel-nav-buttons-directive/carousel-nav-buttons.directive';
 export * from './lib/catalog/catalog.component';
 export * from './lib/circle-stepper/circle-stepper.component';
 export * from './lib/counter/counter.directive';
-export * from './lib/custom-calendar/custom-calendar.component';
 export * from './lib/dismiss-autoclose/dismiss-autoclose.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
 export * from './lib/env/env.directive';
 export * from './lib/help/help.component';
-export * from './lib/icon/icon.component';
 export * from './lib/fallback-image/fallback-image.directive';
 export * from './lib/file-upload-drag-drop/file-upload-drag-drop.directive';
+export * from './lib/icon/icon.component';
+export * from './lib/inf-template/inf-template.directive';
 export * from './lib/inf-utils';
 export * from './lib/input-wrapper/input-wrapper.component';
 export * from './lib/label-text/label-text.directive';
@@ -30,13 +32,13 @@ export * from './lib/link/link.component';
 export * from './lib/loader/loader.component';
 export * from './lib/mega-menu/mega-menu.component';
 export * from './lib/mega-menu-mobile/mega-menu-mobile.component';
+export * from './lib/overlay/overlay.directive';
 export * from './lib/overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/pipes/first-cap.pipe';
 export * from './lib/pipes/highlight-ac.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
-export * from './lib/position/position.directive';
 export * from './lib/push-notifications/push-notifications.component';
 export * from './lib/reorderable-row/reorderable-row.directive';
 export * from './lib/scroll-detect/scroll-detect.directive';

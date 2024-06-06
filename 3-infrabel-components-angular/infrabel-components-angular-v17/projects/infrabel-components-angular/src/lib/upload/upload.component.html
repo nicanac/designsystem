@@ -85,15 +85,20 @@
           }}</p>
         </div>
       }
+      @if (!!uploadDocumentErrorMessage) {
+        <div class="input-helper">
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{ uploadDocumentErrorMessage }}</p>
+        </div>
+      }
     </span>
     <p-button
-      [link]="true"
-      [disabled]="hasUrlDocumentInError"
+      [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
       pRipple
-      (click)="addNewUrlDocument()"
-    >
-      {{ 'infrabel.upload.addNewUrlDocument' | translate }}
-    </p-button>
+      (click)="uploadDocument()"
+      label="Submit"
+      pAutoFocus
+    ></p-button>
   </div>
   <div class="file-upload-summary">
     @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {
@@ -169,7 +174,7 @@
             <p>{{
               getErrorMessage(i2) | translate
             }}</p>
-          </div> 
+          </div>
         }
       </ul>
     }
@@ -182,7 +187,7 @@
             <li
               class="uploaded-success-row listbox-item border-success"
               [ngClass]="{ 'ng-invalid': hasNameInErrors(i3) }"
-            > 
+            >
               <i class="fas fa-circle-check color-success"></i>
               <span class="listbox-item-content">
                 <input
@@ -197,13 +202,15 @@
                 </small>
               </span>
               <div class="listbox-item-meta">
-                <p-button
-                  icon="far fa-pen"
-                  [text]="true"
-                  [ngClass]="{ 'hidden': file.inputReadonly === false }"
-                  (click)="editUploadedFile(i3)"
-                >
-                </p-button>
+                @if (renameFileOption === true) {.
+                  <p-button
+                    icon="far fa-pen"
+                    [text]="true"
+                    [ngClass]="{ 'hidden': file.inputReadonly === false }"
+                    (click)="editUploadedFile(i3)"
+                  >
+                  </p-button>
+                }
                 <p-button
                   icon="fa fa-trash"
                   [text]="true"
@@ -211,17 +218,19 @@
                   (click)="deleteUploadedFile($event, i3)"
                 >
                 </p-button>
-                <p-button
-                  icon="fa fa-check"
-                  [text]="true"
-                  [ngClass]="{ 'hidden': file.inputReadonly === true }"
-                  (click)="checkUploadedFile($event, i3)"
-                >
-                </p-button>
+                @if (renameFileOption === true) {
+                  <p-button
+                    icon="fa fa-check"
+                    [text]="true"
+                    [ngClass]="{ 'hidden': file.inputReadonly === true }"
+                    (click)="checkUploadedFile($event, i3)"
+                  >
+                  </p-button>
+                }
               </div>
-        
+
             </li>
-            @if (hasNameInErrors(i3)) {
+            @if ((renameFileOption === true) && hasNameInErrors(i3)) {
               <div class="input-helper">
                 <i class="fa-regular fa-exclamation --error"></i>
                 <p>{{

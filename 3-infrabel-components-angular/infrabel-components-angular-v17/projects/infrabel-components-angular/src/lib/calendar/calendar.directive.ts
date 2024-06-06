@@ -1,7 +1,8 @@
-import { AfterViewInit, Directive, Renderer2 } from '@angular/core';
+import { AfterViewInit, Directive, Host, Optional, Renderer2 } from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { InfUtils } from '../inf-utils';
 import { TranslateService } from '@ngx-translate/core';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Directive({
   selector: '[infCalendar]',
@@ -17,6 +18,7 @@ export class CalendarDirective implements AfterViewInit {
     private calendar: Calendar,
     private renderer: Renderer2,
     private translate: TranslateService,
+    @Host() @Optional() private overlayPanel: OverlayPanel
   ) {
     this.calendar.showIcon = true;
     this.calendar.iconDisplay = 'input';
@@ -24,6 +26,7 @@ export class CalendarDirective implements AfterViewInit {
     this.calendar.dateFormat = 'dd-mm-yy';
     this.calendar.firstDayOfWeek = 1;
   }
+
   ngAfterViewInit(): void {
     if (this.calendar.showTime) {
       this.hourSpanUnit = this.createSpanUnit();
@@ -31,7 +34,18 @@ export class CalendarDirective implements AfterViewInit {
       this.secondSpanUnit = this.createSpanUnit();
       this.minuteSpanUnit.innerText = 'm';
       this.secondSpanUnit.innerText = 's';
-      this.calendar.onShow
+
+      if (this.overlayPanel && this.calendar.inline) {
+        this.overlayPanel.onShow
+          .pipe(this.destroy$())
+          .subscribe(() => this.insertUnits());
+      } else {
+        this.calendar.onShow
+          .pipe(this.destroy$())
+          .subscribe(() => this.insertUnits());
+      }
+
+      this.calendar.onMonthChange
         .pipe(this.destroy$())
         .subscribe(() => this.insertUnits());
     }
@@ -42,6 +56,7 @@ export class CalendarDirective implements AfterViewInit {
     this.renderer.addClass(span, 'p-timepicker-unit');
     return span;
   }
+
   private insertUnits() {
     this.hourSpanUnit.innerText = this.translate.instant(
       'infrabel.units.hour.short',
@@ -61,4 +76,3 @@ export class CalendarDirective implements AfterViewInit {
     );
   }
 }
-

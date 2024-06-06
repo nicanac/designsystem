@@ -17,23 +17,23 @@
     /* width */
     &::-webkit-scrollbar {
       @if($direction == 'x') {
-        height: 6px;
+        height: 8px;
       }
       @else {
-        width: 6px;
+        width: 8px;
       }
     }
     
     /* Track */
     &::-webkit-scrollbar-track {
-        border-radius: 10rem;
-        background: var(--theme-bg-page-lvl-40);
+      border-radius: 10rem;
+      background: var(--theme-border-divider);
     }
     
     /* Handle */
     &::-webkit-scrollbar-thumb {
-        background: var(--theme-primary);
-        border-radius: 10rem;
+      background: var(--theme-primary);
+      border-radius: 10rem;
     }
     
     /* Handle on hover */

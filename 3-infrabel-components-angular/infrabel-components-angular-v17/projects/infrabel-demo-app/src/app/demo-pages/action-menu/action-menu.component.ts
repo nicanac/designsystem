@@ -1,26 +1,30 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { MenuItem } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
+import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 import {
+  ActionMenuComponent,
   DismissAutoCloseDirective,
+  InfMenuItem,
   LabelTextDirective,
-  PositionDirective,
+  OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
   selector: 'demo-action-menu',
   standalone: true,
   imports: [
+    ActionMenuComponent,
     DismissAutoCloseDirective,
     FormsModule,
+    InfTemplateDirective,
     TieredMenuModule,
     InputSwitchModule,
     ButtonModule,
     LabelTextDirective,
-    PositionDirective,
+    OverlayDirective,
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
@@ -28,23 +32,33 @@ import {
 export class DemoActionMenuComponent {
   inputSwitchChecked: false;
   inputSwitchChecked2: false;
-  items: MenuItem[];
+  items: InfMenuItem[];
 
   constructor() {
     this.items = [
       {
         icon: 'far fa-arrow-down-to-bracket',
         label: 'Download PDF <small>pdf (10Mb)</small>',
-        routerLink: '/action-menu',
+        routerLink: '/',
       },
       { separator: true },
       {
         icon: 'far fa-grid-2',
         label: 'Action with submenu',
         items: [
-          { icon: 'far fa-objects-align-left', label: 'Sub action 1' },
+          {
+            icon: 'far fa-objects-align-left',
+            label: 'Sub action 1',
+            routerLink: '/',
+          },
           { separator: true },
-          { icon: 'far fa-objects-align-right', label: 'Sub action 2' },
+          {
+            icon: 'far fa-objects-align-right',
+            label: 'Sub action 2',
+            command: () => {
+              console.log('command');
+            },
+          },
           { separator: true },
           {
             icon: 'far fa-objects-align-top',
@@ -57,6 +71,9 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-pen',
         label: 'Edit',
+        command: () => {
+          console.log('command');
+        },
       },
       {
         icon: 'far fa-paste',
@@ -77,4 +94,3 @@ export class DemoActionMenuComponent {
     ];
   }
 }
-

@@ -10,19 +10,23 @@ import {
   forwardRef,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
-import { FormControl, FormsModule, NgModel, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormControl,
+  FormsModule,
+  NgModel,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { InputTextModule } from 'primeng/inputtext';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ButtonModule } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 
 @Component({
-  selector: 'inf-custom-calendar',
+  selector: 'inf-calendar',
   standalone: true,
   imports: [
     ButtonModule,
@@ -30,26 +34,25 @@ import { PositionDirective } from '../position/position.directive';
     CalendarModule,
     DatePipe,
     FormsModule,
-    InputTextModule,
     InputMaskModule,
     NgClass,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     ReactiveFormsModule,
-    TranslateModule
+    TranslateModule,
   ],
   providers: [
     DatePipe,
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => CustomCalendarComponent),
+      useExisting: forwardRef(() => CalendarComponent),
       multi: true,
     },
   ],
-  templateUrl: './custom-calendar.component.html',
-  styleUrl: './custom-calendar.component.scss'
+  templateUrl: './calendar.component.html',
+  styleUrl: './calendar.component.scss'
 })
-export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
+export class CalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
   @ViewChild('refinputfield') inputMaskField!: InputMask;
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
@@ -63,9 +66,11 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   @Input() disabledDays: number[];
   @Input() defaultDate: Date;
   @Input() disabled: boolean;
+  @Input() timeOnly = false;
   @Input() inputStyleClass?: string;
   @Input() formControl?: FormControl;
   @Input() model?: NgModel;
+
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
@@ -76,16 +81,42 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   selectedValue?: Date | Date[];
   selectedInputValue?: string;
 
-  private _rangeSeparator = ' - ';
-  private _mask = '99/99/9999';
-  private _dateFormat = 'dd/MM/yyyy';
+  private _showTime = false;
+  private _showSeconds = false;
+  private _rangeSeparator = ' > ';
+  private _dateTimeSeparator = ' | ';
+  private _dateMask = '99-99-9999';
+  private _dateFormat = 'dd-MM-yyyy';
+  private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
-  private _pattern = '^(\\d{2})\\/(\\d{2})\\/(\\d{4})$';
 
-  constructor(private datePipe: DatePipe) {}
+  private _pattern = '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
+
+  private _mask = this._dateMask;
+  private _currentFormat = this._dateFormat;
+
+  private _strDateTo: string;
+  private _strDateFrom: string;
+
+  constructor(private datePipe: DatePipe) {
+    this._strDateFrom = this.datePipe.transform(new Date(2004, 9, 29), this._dateFormat);
+    this._strDateTo = this.datePipe.transform(new Date(2022, 2, 1), this._dateFormat);
+  }
+
+  get showTime(): boolean {
+    return this._showTime;
+  }
+
+  get showSeconds(): boolean {
+    return this._showSeconds;
+  }
 
   get dateFormat(): string {
     return this._dateFormat;
+  }
+
+  get hourFormat(): string {
+    return this._hourFormat;
   }
 
   get selectionMode(): 'single' | 'range' {
@@ -99,12 +130,45 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   get valid(): boolean {
     return this.formControl?.valid ?? this.model?.valid ?? true;
   }
+
+  get dateTimePlaceholder(): string {
+    if (!!this.placeholder) {
+      return this.placeholder;
+    }
+    if (this.isRangeSelection()) {
+      return `${this._strDateFrom}${this._rangeSeparator}${this._strDateTo}`;
+    }
+    if (this._showTime) {
+      const strTime = this._showSeconds ? '12:00:00' : '12:00';
+      return this.timeOnly ?
+        strTime :
+        `${this._strDateTo}${this._dateTimeSeparator}${strTime}`;
+    }
+    return this._strDateTo;
+  }
+
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
       this._selectionMode = value;
+      this._currentFormat = this.dateFormat;
       this._mask = this.isRangeSelection()
-        ? `99/99/9999${this._rangeSeparator}99/99/9999`
-        : '99/99/9999';
+        ? `${this._dateMask}${this._rangeSeparator}${this._dateMask}`
+        : this._dateMask;
+    }
+  }
+
+  @Input() set showTime(showTime: boolean) {
+    this._showTime = showTime;
+    if (showTime) {
+      this.formatAndMask('HH:mm', '99:99');
+    }
+  }
+
+  @Input() set showSeconds(showSeconds: boolean) {
+    this._showSeconds = showSeconds;
+    if (showSeconds) {
+        this._showTime = true;
+        this.formatAndMask('HH:mm:ss', '99:99:99');
     }
   }
 
@@ -141,6 +205,7 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
+    this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
   }
@@ -182,9 +247,6 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -192,12 +254,16 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
-    if (!!this.formControl) {
-      this.formControl.setValue(this.selectedValue);
-    }
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
+  }
+
+  onDateSelectInCalendar(date: Date) {
+    if (this.timeOnly) {
+      this.selectedValue = date;
+      this.selectedInputValue = this.transform(date);
+    }
   }
 
   showPanel(event: Event) {
@@ -216,19 +282,34 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
 
   determineSpanInputStyleClass(): string {
     if (!!this.inputStyleClass) {
-      return !this.valid ? `${this.inputStyleClass} ng-invalid` : this.inputStyleClass;
+      return !this.valid
+        ? `${this.inputStyleClass} ng-invalid`
+        : this.inputStyleClass;
     }
     return !this.valid ? 'ng-invalid' : '';
   }
 
+  private formatAndMask(formatValue: string, maskValue: string) {
+    if (this.timeOnly) {
+      this._currentFormat = formatValue;
+      this._mask = this.isRangeSelection()
+        ? `${maskValue}${this._rangeSeparator}${maskValue}`
+        : maskValue;
+      return;
+    }
+    this._currentFormat = `${this.dateFormat}${this._dateTimeSeparator}${formatValue}`;
+    const dateTimeMask = `${this._dateMask}${this._dateTimeSeparator}${maskValue}`;
+    this._mask = this.isRangeSelection()
+      ? `${dateTimeMask}${this._rangeSeparator}${dateTimeMask}`
+      : dateTimeMask;
+  }
+
   private parseFromInputField(text: string | undefined): Date | Date[] | null {
-    if (!text?.trim())
-      return undefined;
-    if (this.isSingleSelection())
-      return this.parseDate(text);
+    if (!text?.trim()) return undefined;
+    if (this.isSingleSelection()) return this.parseDate(text);
     const tokens = text.split(this._rangeSeparator);
     if (tokens?.length === 2) {
-      const [date1, date2] = tokens.map(t => this.parseDate(t.trim()));
+      const [date1, date2] = tokens.map((t) => this.parseDate(t.trim()));
       return date1 && date2 ? [date1, date2] : undefined;
     }
     return undefined;
@@ -237,12 +318,14 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
-      return date ? this.datePipe.transform(date, this.dateFormat) : '';
+      return date ? this.datePipe.transform(date, this._currentFormat) : '';
     }
     if (this.isRangeSelection()) {
       const datesRange = value as Date[];
       if (datesRange?.length === 2) {
-        const [startDate, endDate] = datesRange.map(date => this.datePipe.transform(date, this.dateFormat));
+        const [startDate, endDate] = datesRange.map((date) =>
+          this.datePipe.transform(date, this._currentFormat),
+        );
         return `${startDate} - ${endDate}`;
       }
     }
@@ -252,18 +335,31 @@ export class CustomCalendarComponent implements OnInit, ControlValueAccessor {
   private parseDate(text: string): Date | undefined {
     const regex = new RegExp(this._pattern);
     const match = text.match(regex);
-    if (!match) {
+    if (!match)
       return undefined;
-    }
-    const [, day, month, year] = match.map(Number);
-    const date = new Date(year, month - 1, day);
+
+    const [, strDay, strMonth, strYear, strHours, strMinutes, strSeconds ] = match;
+
+    const now = new Date();
+    const day = this.timeOnly ? now.getDay() : parseInt(strDay);
+    const month = this.timeOnly ? now.getMonth() : parseInt(strMonth) - 1;
+    const year = this.timeOnly ? now.getFullYear() : parseInt(strYear);
+    const hours = parseInt(strHours || '0');
+    const minutes = parseInt(strMinutes || '0');
+    const seconds = parseInt(strSeconds || '0');
+    const date = new Date(year, month, day, hours, minutes, seconds);
+
     if (
       date.getFullYear() !== year ||
-      date.getMonth() + 1 !== month ||
-      date.getDate() !== day
+      date.getMonth() !== month ||
+      date.getDate() !== day ||
+      date.getHours() !== hours ||
+      date.getMinutes() !== minutes ||
+      date.getSeconds() !== seconds
     ) {
-      return undefined;
+        return undefined;
     }
     return date;
   }
 }
+

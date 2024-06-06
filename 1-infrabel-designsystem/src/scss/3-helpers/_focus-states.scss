@@ -1,10 +1,16 @@
 @mixin button-focus($color: var(--theme-focus-outline)) {
-    outline: dashed $color 1.5px;
-    outline-offset: 0.2rem;
+  outline: dashed $color 1.5px;
+  outline-offset: 0.2rem;
 }
 
 @mixin dropdown-item-focus {
-    background-color: var(--theme-bg-items-hover);
-    outline: dashed var(--theme-text) 1.5px;
-    outline-offset: -1px;
+  outline: dashed var(--theme-text) 1.5px;
+  outline-offset: -1px;
+
+  &:not(:hover) {
+    background-color: transparent;
+  }
+  &.is-focused {
+    outline: none;
+  }
 }

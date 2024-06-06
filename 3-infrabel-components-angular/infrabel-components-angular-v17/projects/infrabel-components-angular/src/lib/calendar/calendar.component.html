@@ -4,37 +4,46 @@
   [ngClass]="determineSpanInputStyleClass()"
 >
   <i
-    class="fa fa-calendar"
+    [ngClass]="{
+      'fa fa-calendar': timeOnly === false,
+      'far fa-timer': timeOnly === true
+    }"
     (click)="showPanel($event)"
   ></i>
   <p-inputMask
     type="text"
     #refinputfield
-    [mask]='mask'
+    [mask]="mask"
     [(ngModel)]="selectedInputValue"
     [disabled]="disabled"
-    [placeholder]="placeholder || ''"
+    [placeholder]="dateTimePlaceholder"
     (click)="showPanel($event)"
     (onFocus)="onInputFocus($event)"
     (onKeydown)="onInputKeydown($event)"
     (onComplete)="onInputComplete($event)"
-    (onBlur)="onInputBlur($event)"/>
+    (onBlur)="onInputBlur($event)"
+  />
 </span>
 <p-overlayPanel
   #refoverlaypanel
   appendTo="body"
-  [infPosition]="refoverlaypanel"
-  [infPositionFrom]="refinputfield"
+  [infOverlay]="refoverlaypanel"
+  [infOverlayTrigger]="refinputfield"
   [dismissable]="true"
   (onHide)="onHide($event)"
-  styleClass="p-dialog--calendar"
+  styleClass="p-overlaypanel--calendar"
 >
   <ng-template pTemplate="content">
     <p-calendar
       #refcalendar
+      infCalendar
       name="inputcalendar"
       [selectionMode]='selectionMode'
-      [dateFormat]='dateFormat'
+      [timeOnly]="timeOnly"
+      [showTime]="showTime"
+      [showSeconds]="showSeconds"
+      [hourFormat]="hourFormat"
+      [dateFormat]="dateFormat"
       [(ngModel)]="selectedValue"
       #model="ngModel"
       [readonlyInput]="true"
@@ -48,20 +57,23 @@
       [disabledDates]="disabledDates"
       [disabledDays]="disabledDays"
       [defaultDate]="defaultDate"
-      infCalendar
+      (onSelect)="onDateSelectInCalendar($event)"
     >
     </p-calendar>
-    <p-footer>
-      <p-button
-        (click)="cancel()"
-        label="Cancel"
-        [outlined]="true"
-      ></p-button>
-      <p-button
-        (click)="done()"
-        label="Done"
-        pAutoFocus
-      ></p-button>
-    </p-footer>
+    @if (timeOnly === false) {
+      <p-footer>
+        <p-button
+          (click)="cancel()"
+          [label]="'infrabel.calendar.cancel' | translate"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="done()"
+          [label]="'infrabel.calendar.done' | translate"
+          pAutoFocus
+        ></p-button>
+      </p-footer>
+    }
   </ng-template>
 </p-overlayPanel>
+

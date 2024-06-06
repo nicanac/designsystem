@@ -14,7 +14,7 @@ import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
-import { PositionDirective } from '../position/position.directive';
+import { OverlayDirective } from '../overlay/overlay.directive';
 export interface Notification {
   id: string;
   time: Date;
@@ -33,7 +33,7 @@ export interface Notification {
     LinkComponent,
     NgClass,
     OverlayPanelModule,
-    PositionDirective,
+    OverlayDirective,
     TranslateModule,
   ],
   templateUrl: './push-notifications.component.html',
