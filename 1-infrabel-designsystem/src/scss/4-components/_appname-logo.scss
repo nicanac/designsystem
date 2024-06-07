@@ -3,25 +3,43 @@
     display: flex;
     align-items: center;
     font-weight: 800;
-    font-size: 2.8rem;
+    font-size: 2.1rem;
     line-height: 1;
     margin-bottom: 0;
     gap: calc(#{var(--spacing-xs)} * 1.5) ;
+    user-select: none;
+    
+    @include media('min', 'tablet') {
+        font-size: 2.8rem;
+    }
     
     &:has(svg + .appname-logo-code) {
         flex-direction: column;
         gap: 0;
+    }
+
+    
+    svg path {
+      fill: var(--env-color);
     }
 }
 
 a:has(.appname-logo) {
     text-decoration: none;
     color: var(--theme-text);
+    border-radius: var(--radius-s);
+    
+    &:focus {
+        outline: none;
+    }
+    &:focus-visible {
+        @include button-focus;  
+    }
 }
 
 .appname-logo-icon {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: .95em;
+    height: .95em;
     flex-grow: 0;
     flex-shrink: 0;
 }
@@ -55,7 +73,6 @@ a:has(.appname-logo) {
     }
 }
 
-
 .appname-logo-code {
     display: none;
     font-size: var(--fz-text-s);
@@ -77,6 +94,7 @@ a:has(.appname-logo) {
 }
 
 .appname-logo--acro {
+    font-size: 2.8rem;
     flex-direction: column;
     gap: 0;
 

@@ -16,6 +16,8 @@
     "notifications": "Meldingen",
     "now": "Nu",
     "optional": "Optioneel",
+    "openNav": "Open Navigation menu",
+    "closeNav": "Close Navigation menu",
     "pageReport": "{first} tot {last} weergegeven van {totalRecords}",
     "remove": "Verwijder",
     "search": "Zoek",
@@ -25,6 +27,7 @@
     "shoppingBasket": "Winkelmandje",
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
     "showBasket": "Winkelmandje tonen",
+    "showNotifications": "Show notifications",
     "units": {
       "hour": {
         "long": "uur",

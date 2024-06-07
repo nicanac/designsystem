@@ -1,12 +1,13 @@
 <header
   class="header-navigation"
+  #header
   infEnv
   [envGroup]="envGroup"
-  [label]="envNameInput"
+  [envLabel]="envNameInput"
 >
   <div class="header-navigation-wrapper">
     <div class="header-navigation-bar">
-      <div class="header-logo">
+      <div class="header-logo env-logo">
         <a href="">
           <inf-appname-logo
             title="Design System V3"
@@ -17,6 +18,7 @@
       <!-- Catalog -->
       <inf-catalog
         #catalog
+        [appendTo]="header"
         [btnLabel]="'app.itBackOffice' | translate"
         [btnSmallLabel]="'app.catalog' | translate"
         [model]="catalogItems"
@@ -24,6 +26,7 @@
       />
       <span class="header-navigation-spacer"></span>
 
+      <!-- Search -->
       <inf-search-bar
         #searchBarComponent
         [type]="searchType"
@@ -38,12 +41,16 @@
         <search-template
           #customTemplate
           #searchCustomTemplate
+          [appendTo]="header"
           [searchComponent]="searchBarComponent"
         ></search-template>
       </inf-search-bar>
+
+      <!-- Shopping basket -->
       <inf-shopping-basket
         #shoppingBasketComponent
         url="https://infrabel.be"
+        [appendTo]="header"
         [type]="shoppingBasketType"
         [(items)]="shoppingBasketItems"
         (itemsChange)="changeSBItems()"
@@ -63,17 +70,17 @@
       </inf-shopping-basket>
 
       <!-- Notifications -->
-
       <inf-push-notifications
         #notificationsComponent
         [type]="notificationsType"
+        [appendTo]="header"
         [notifications]="notifications"
         url="https://infrabel.be"
         (onClickNotification)="clickNotification($event)"
         (onClear)="clearNotifications()"
         (onShow)="showNotifications()"
         (onHide)="hideNotifications()"
-        class="max-phone:hidden"
+        class="max-tablet:hidden"
       >
         <notifications-template
           #customTemplate
@@ -86,77 +93,118 @@
       <!-- User menu -->
       <inf-user-menu
         [user]="user"
+        [appendTo]="header"
         [showIcon]="showIcon"
         [model]="userMenuItems"
       />
 
       <!-- Help -->
-      <inf-help
-        #helpComponent
-        [faqItems]="faqItems"
-        [type]="helpType"
-        url="https://infrabel.be"
-        icon="far fa-message-question"
-        btnLabel="app.showFaq"
-        (onClickToggleBtn)="isHelpDialogVisible = !isHelpDialogVisible"
-        class="max-desktop:hidden"
-      >
-        <help-template
-          #customTemplate
-          #helpCustomTemplate
-          [faqItems]="faqItems"
-          [(visible)]="isHelpDialogVisible"
-          [helpComponent]="helpComponent"
-        />
-      </inf-help>
-      <span class="header-navigation-separator"></span>
+      <inf-link
+        displayAsButton
+        [outlined]="true"
+        linkLabel="Need help?"
+        icon="fa fa-message-question"
+        iconPos="right"
+        url="/"
+        class="max-large:hidden"
+      />
+
+      <!-- Separator -->
+      <span class="header-navigation-separator max-phone:hidden"></span>
       <!-- Language switch -->
       <inf-language-switch
         context="header"
-        class="max-desktop:hidden text-small"
+        class="max-phone:hidden text-small"
       />
 
       <!-- Theme switch -->
       <inf-theme-switch class="max-desktop:hidden" />
-      <button
-        class="header-burger"
-        (click)="toggleMobile()"
-      >
-        <span class="header-burger-line"></span>
-        <span class="header-burger-line"></span>
-        <span class="header-burger-line"></span>
-      </button>
+
+      <!-- Burger icon -->
+      <inf-burger
+        #burger
+        [(isMobileNavVisible)]="isMobileNavVisible"
+      />
     </div>
   </div>
+  @if (navigationType !== 'default') {
+    <div class="header-navigation-wrapper max-desktop:hidden">
+      <div class="header-sub-navigation">
+        <inf-mega-menu
+          [model]="
+            navigationType === 'simple' ? simpleNavItems : complexNavItems
+          "
+        />
+      </div>
+    </div>
+  }
 </header>
 <p-sidebar
+  #sidebar
+  [infScrollDetect]="sidebar"
   [(visible)]="isMobileNavVisible"
   infSwipe
-  infScrollDetect=".p-sidebar-content"
   styleClass="mobile-navigation"
 >
-  <inf-shopping-basket
-    [url]="shoppingBasketComponent.url"
-    [(items)]="shoppingBasketComponent.items"
-    type="link"
+  <ng-template pTemplate="header">
+    <inf-search-nav [(term)]="searchTerm"></inf-search-nav>
+  </ng-template>
+  <inf-mega-menu-mobile
+    showSearchNav
+    [trigger]="burger"
+    [model]="navigationType === 'simple' ? simpleNavItems : complexNavItems"
+    [(visible)]="isMobileNavVisible"
+    [searchTerm]="searchTerm"
+    class="p-sidebar-content-main mega-menu-mobile"
   />
-  <inf-push-notifications
-    [url]="notificationsComponent.url"
-    [notifications]="notificationsComponent.notifications"
-    type="link"
-  />
-  <inf-search-bar
-    [url]="searchBarComponent.url"
-    type="link"
-  />
-  <inf-help
-    styleClass="--action-button"
-    [url]="helpComponent.url"
-    [icon]="helpComponent.icon"
-    type="link"
-  />
-  <inf-theme-switch />
-  <inf-language-switch />
+  <div class="p-sidebar-content-footer">
+    <ul class="mega-menu-mobile__list mega-menu-mobile__list--footer">
+      <li>
+        <a
+          routerLink="/header-navigation"
+          class="mega-menu-mobile__link p-button"
+        >
+          <i class="fa fa-search"></i>
+          {{ 'infrabel.search' | translate }}
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/header-navigation"
+          class="mega-menu-mobile__link p-button"
+        >
+          <i class="fa fa-shopping-cart"></i>
+          {{ 'infrabel.shoppingBasket' | translate }}
+          <p-badge
+            infBadge
+            class="ml-auto"
+            [value]="shoppingBasketItemsNumber"
+          ></p-badge>
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/header-navigation"
+          class="mega-menu-mobile__link p-button"
+        >
+          <i class="fa fa-bell"></i>
+          {{ 'infrabel.notifications' | translate }}
+
+          <p-badge
+            infBadge
+            class="ml-auto"
+            [value]="notificationsNumber"
+          ></p-badge>
+        </a>
+      </li>
+    </ul>
+    <div class="flex-align-center justify-content-between py-s">
+      <span class="text-small">Color Theme</span>
+      <inf-theme-switch />
+    </div>
+
+    <inf-language-switch class="phone:hidden" />
+  </div>
 </p-sidebar>
 
 <section class="section">
@@ -184,12 +232,32 @@
       />
       @if (envName) {
         <i
-          class="far fa-times cursor-pointer"
+          class="far fa-close cursor-pointer"
           role="button"
           tabindex="-1"
           (click)="envNameInput = envName"
         ></i>
       }
+    </div>
+  </div>
+  <div class="section-box align-left">
+    <legend><strong>Sub Navigation:</strong></legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="navigationType"
+        label="None"
+      ></p-radioButton>
+      <p-radioButton
+        value="simple"
+        [(ngModel)]="navigationType"
+        label="Simple"
+      ></p-radioButton>
+      <p-radioButton
+        value="complex"
+        [(ngModel)]="navigationType"
+        label="Mega Menu"
+      ></p-radioButton>
     </div>
   </div>
   <div class="section-box align-left">
@@ -285,7 +353,7 @@
     >
   </div>
 
-  <div class="section-box">
+  <!-- <div class="section-box">
     <legend>Help type:</legend>
     <div class="p-radiobutton-list">
       <p-radioButton
@@ -304,7 +372,7 @@
         label="Link"
       ></p-radioButton>
     </div>
-  </div>
+  </div> -->
   <div class="section-box">
     <p-button (click)="reset()">Reset</p-button>
   </div>

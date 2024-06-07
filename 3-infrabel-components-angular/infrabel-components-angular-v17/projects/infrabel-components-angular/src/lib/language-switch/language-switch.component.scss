@@ -4,4 +4,8 @@
     &:has(.--input-small) {
         width: auto;
     }
+
+    &:has(.--uc) {
+        text-transform: uppercase;
+    }
 }

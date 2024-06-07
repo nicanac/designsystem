@@ -184,25 +184,53 @@ p-dropdown.--input-small .p-dropdown .p-inputtext {
     padding-right: calc(var(--spacing-m) + .6rem + var(--spacing-m));
 }
 
-p-dropdown.--dropdown-language-header .p-dropdown {
+p-dropdown.--language-header .p-dropdown {
     .p-inputtext {
         @include color-btn-transparent;
         @include text-small;
+        display: flex;
+        align-items: center;
         border-color: transparent;
         font-weight: 600;
-        text-transform: uppercase;
+        min-width: 6.4rem;
 
         &:hover {
             @include color-btn-transparent('hover');
             border-color: transparent;
         }
     }
+
+        
+    &:has(.p-overlay) .p-inputtext {
+        @include color-btn-transparent('active');
+    }
+
+    .p-dropdown-item {
+        @include text-small;
+    }
+}
+
+p-dropdown.--language-header .p-dropdown,
+p-dropdown.--language-side-nav .p-dropdown {
     .p-overlay-content, .p-dropdown-items {
         padding-right: 0;
         text-transform: uppercase;
     }
+}
+
+p-dropdown.--language-side-nav .p-dropdown {
+    .p-inputtext {
+        display: flex;
+        align-items: center;
+        border-radius: var(--radius-m);
+        background-color: var(--theme-button-transparent-surface-hover);
+
+        &:not(:hover) {
+            border-color: transparent;
+        } 
+    }
 
     &:has(.p-overlay) .p-inputtext {
-        @include color-btn-transparent('active');
+        border-color: currentColor;
     }
 }

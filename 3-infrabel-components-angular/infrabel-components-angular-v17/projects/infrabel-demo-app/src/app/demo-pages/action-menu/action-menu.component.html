@@ -5,20 +5,19 @@
     <p-button
       #btn
       icon="fas fa-ellipsis-vertical"
-      iconPos="right"
       styleClass="--action-button"
-      (click)="actionMenu.toggle($event)"
-    ></p-button>
+      (click)="actionMenu.toggleOverlay($event)"
+    />
     <inf-action-menu
       #actionMenu
       [model]="items"
-      [popup]="true"
+      popup
     >
       <ng-template
         infTemplate="itemSwitch"
         let-item
       >
-        <div class="action-menu-switch">
+        <div class="action-menu__switch">
           <p-inputSwitch
             inputId="inputId"
             [infLabelText]="item.label"
@@ -29,5 +28,21 @@
     </inf-action-menu>
   </div>
 
+  <div class="section-box --large">
+    <inf-action-menu [model]="items">
+      <ng-template
+        infTemplate="itemSwitch"
+        let-item
+      >
+        <div class="action-menu__switch">
+          <p-inputSwitch
+            inputId="inputId2"
+            [infLabelText]="item.label"
+            infHasLabelRight
+            [(ngModel)]="inputSwitchChecked"
+          /></div
+      ></ng-template>
+    </inf-action-menu>
+  </div>
 </section>
 

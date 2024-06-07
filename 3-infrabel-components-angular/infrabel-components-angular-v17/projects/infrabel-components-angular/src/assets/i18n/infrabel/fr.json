@@ -16,6 +16,8 @@
     "notifications": "Notifications",
     "now": "Maintenant",
     "optional": "Optionnel",
+    "openNav": "Ouvrir le menu de navigation",
+    "closeNav": "Fermer le menu de navigation",
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
     "remove": "Retirer",
     "search": "Rechercher..",
@@ -25,6 +27,7 @@
     "shoppingBasket": "Panier",
     "shoppingBasket.empty": "Votre panier est vide",
     "showBasket": "Voir le panier",
+    "showNotifications": "Voir les notifications",
     "units": {
       "hour": {
         "long": "heure",

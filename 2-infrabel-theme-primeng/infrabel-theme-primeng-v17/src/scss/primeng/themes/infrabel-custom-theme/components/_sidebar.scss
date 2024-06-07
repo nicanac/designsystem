@@ -7,14 +7,16 @@
 
   @include media("max", "phone") {
     @include touch-device {
-      margin-top: 3.4rem;
-      height: calc(100% - var(--header-height));
-      border-radius: var(--radius-l) var(--radius-l) 0 0;
-
-      &:has(.--scrolling) {
-        margin-top: 0;
-        border-radius: 0;
-        height: 100%;
+      &:not(.mobile-navigation) {
+        margin-top: 3.4rem;
+        height: calc(100% - var(--header-height));
+        border-radius: var(--radius-l) var(--radius-l) 0 0;
+  
+        &:has(.--scrolling) {
+          margin-top: 0;
+          border-radius: 0;
+          height: 100%;
+        }
       }
     }
   }
@@ -90,8 +92,55 @@
     }
   }
 }
-.mobile-navigation {
+
+// Mobile Navigation
+.p-sidebar.mobile-navigation {
+  position: fixed;
+  top: var(--header-height);
+  z-index: zindex('mobile-menu') !important;
   max-width: 100%;
-  margin-top: var(--header-height);
+  height: calc(100dvh - #{var(--header-height)});
   outline: none;
+  background-color: var(--theme-menu-surface);
+  box-shadow: none;
+
+  .p-sidebar-header {
+    padding-top: var(--spacing-l);
+    padding-bottom: var(--spacing-m);
+
+    & > *:has(input) {
+      width: 100%;
+    }
+    
+    &:empty {
+      display: none;
+    }
+
+    &:not(:empty) + .p-sidebar-content {
+      padding-top: 0;
+    }
+  }
+
+  .mobile-navigation-header {
+    padding: .6rem 0 var(--spacing-m);
+    margin-bottom: var(--menu-list-spacing);
+  }
+
+  .p-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-m) var(--main-grid-margin) var(--spacing-section-s);
+
+    @include touch-device {
+      @include hide-scrollbar;
+    }
+
+    & > * {
+      width: 100%;
+    }
+  }
+
+  .p-sidebar-content-main {
+    flex-grow: 1;
+  }
 }

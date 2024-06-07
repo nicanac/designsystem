@@ -11,9 +11,12 @@
     "notification": "Notification",
     "notificationText": "Some translated text with <strong>html tags</strong>",
     "preferences": "Preferences",
+    "products": "Products",
     "showFaq": "Need help?",
     "test": "Test EN",
     "visuals": "Visuals & Media",
-    "viewAll": "Voir tout"
+    "viewAll": "See all",
+    "showAll": "Show all",
+    "entry1": "Entry 1"
   }
 }

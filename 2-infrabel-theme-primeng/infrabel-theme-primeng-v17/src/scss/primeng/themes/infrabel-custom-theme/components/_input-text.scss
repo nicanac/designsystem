@@ -96,7 +96,14 @@ p-inputmask,
         top: 50%;
         transform: translateY(-50%);
         color: var(--theme-text-subdued);
-        pointer-events: none;
+
+        &:not(.fa-close) {
+            pointer-events: none;
+        }
+
+        &.fa-close:hover {
+            color: var(--theme-text);
+        }
     }
 
     &:has(input:hover, input:focus, input:focus-visible) {
@@ -117,3 +124,36 @@ p-inputmask,
         @include color-btn-transparent('active');
     }
 } 
+
+
+
+
+
+
+.p-inputgroup {
+    position: relative;
+}
+
+.p-input-reset{
+    position: absolute;
+    top: 50%;
+    transform: translate(0, -50%);
+    right: var(--spacing-xs);
+
+    button.p-button {
+        height: 3.2rem;
+        width: 3.2rem;
+        opacity: .8;
+
+        &:hover {
+            background-color: transparent;
+            opacity: 1;
+        }
+    }
+}
+
+input:has(+ .p-input-reset),
+.p-input-icon-left:has(+ .p-input-reset) input,
+.p-input-icon-right:has(+ .p-input-reset) input {
+    padding-right: calc(#{var(--spacing-xs)} + 3.2rem + #{var(--spacing-xs)});
+}

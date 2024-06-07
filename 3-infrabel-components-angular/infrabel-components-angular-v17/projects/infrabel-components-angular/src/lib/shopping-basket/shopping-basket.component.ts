@@ -7,17 +7,17 @@ import {
   WritableSignal,
   signal,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { InfBadgeDirective } from '../badge/badge.directive';
-import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
-import { OverlayDirective } from '../overlay/overlay.directive';
 import { InputNumberModule } from 'primeng/inputnumber';
-import { FormsModule } from '@angular/forms';
-import { LinkComponent } from '../link/link.component';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
+import { BaseOverlayPanelWrapperComponent } from '../base-overlay-panel-wrapper/base-overlay-panel-wrapper.component';
+import { InfBadgeDirective } from '../badge/badge.directive';
 import { CounterDirective } from '../counter/counter.directive';
+import { LinkComponent } from '../link/link.component';
+import { OverlayDirective } from '../overlay/overlay.directive';
 
 export interface ShoppingBasketItem {
   id: string;
@@ -47,7 +47,7 @@ export interface ShoppingBasketItem {
   styleUrl: './shopping-basket.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ShoppingBasketComponent extends OverlayPanelWrapperBaseComponent {
+export class ShoppingBasketComponent extends BaseOverlayPanelWrapperComponent {
   @Output() itemsChange: EventEmitter<ShoppingBasketItem[]> =
     new EventEmitter();
   @Output() onAddItem: EventEmitter<string> = new EventEmitter();

@@ -1,7 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   Input,
+  TemplateRef,
   ViewChild,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
@@ -30,6 +32,14 @@ import { FormsModule } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchTemplateComponent {
+  @Input() appendTo:
+    | HTMLElement
+    | ElementRef
+    | TemplateRef<any>
+    | string
+    | null
+    | undefined
+    | any;
   @Input() searchComponent: SearchBarComponent;
   @ViewChild('overlay') overlay: OverlayPanel;
 }

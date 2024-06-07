@@ -18,9 +18,8 @@ p-calendar {
   .p-datepicker {
     width: var(--p-calendar-width);
     min-width: auto;
-    border-radius: var(--radius-l);
-    border: solid 1px var(--theme-border-divider);
-    box-shadow: var(--shadow-l);
+    border: none;
+    padding: 0;
 
     .p-datepicker-header {
       margin-bottom: var(--spacing-xxl);
@@ -500,8 +499,8 @@ p-calendar .p-datepicker {
 
     &.p-datepicker-timeonly {
       width: auto;
-      padding: var(--spacing-l) var(--spacing-xxl);
-      
+      padding: 0;
+
       .p-timepicker {
         border: none;
         margin: 0;

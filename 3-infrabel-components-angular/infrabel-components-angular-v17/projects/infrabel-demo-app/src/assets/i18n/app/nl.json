@@ -11,9 +11,12 @@
     "notification": "Notificatie ",
     "notificationText": "Vertaalde tekst met <strong>html-tags</strong>",
     "preferences": "Preferences",
+    "products": "Producten",
     "showFaq": "Hulp nodig?",
     "test": "Test NL",
     "visuals": "Visueel & Media",
-    "viewAll": "Voir tout"
+    "viewAll": "Alles zien",
+    "showAll": "Alles tonen",
+    "entry1": "Entry 1"
   }
 }

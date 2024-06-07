@@ -16,7 +16,7 @@
     }
 
     @include media('max', 'tablet') {
-        &.p-button {
+        &.p-button:is(button) {
             border-radius: 100rem;
             padding-left: var(--spacing-xs);
             padding-right: var(--spacing-xs);

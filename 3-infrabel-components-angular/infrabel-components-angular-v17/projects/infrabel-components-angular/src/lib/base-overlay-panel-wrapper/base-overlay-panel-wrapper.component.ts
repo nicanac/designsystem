@@ -22,7 +22,7 @@ import { InfUtils } from '../inf-utils';
   styles: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OverlayPanelWrapperBaseComponent
+export class BaseOverlayPanelWrapperComponent
   extends OverlayPanel
   implements AfterViewInit
 {

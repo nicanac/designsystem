@@ -17,6 +17,7 @@ import {
   DemoActionMenuComponent,
   DemoInputWrapperComponent,
   DemoLanguageSwitchComponent,
+  DemoSideNavigationComponent,
   DemoThemeSwitchComponent,
   DividerComponent,
   DropdownComponent,
@@ -44,7 +45,6 @@ import {
   StatusComponent,
   StepperComponent,
   TableComponent,
-  SubNavigationComponent,
   TableDragComponent,
   TablePaginatorComponent,
   TabsComponent,
@@ -58,10 +58,8 @@ import {
   ContentLayoutComponent,
   SkeletonPageComponent,
   ErrorPageComponent,
-  FallbackImageComponent
+  FallbackImageComponent,
 } from './demo-pages';
-
-
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -74,13 +72,7 @@ export const visualsMediaRoutes: Routes = [
   {
     path: '',
     component: AppnameLogoPageComponent,
-    title: 'Appname Logo',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'logo',
-    component: LogoPageComponent,
-    title: 'Logo',
+    title: 'App Name',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
@@ -95,33 +87,21 @@ export const visualsMediaRoutes: Routes = [
     title: 'Illustrative Icons',
     data: { statusClass: StatusClass.VALIDATED },
   },
+  {
+    path: 'fallback-image',
+    component: FallbackImageComponent,
+    title: 'Image',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'infrabel-logo',
+    component: LogoPageComponent,
+    title: 'Infrabel Logo',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
 ];
 
 export const actionRoutes: Routes = [
-  {
-    path: 'buttons',
-    component: ButtonComponent,
-    title: 'Button',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'icon-button',
-    component: IconButtonComponent,
-    title: 'Icon Button',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'link-button',
-    component: LinkButtonComponent,
-    title: 'Link Button',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'theme-switch',
-    component: DemoThemeSwitchComponent,
-    title: 'Theme switch',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
   {
     path: 'action-button',
     component: ActionButtonPageComponent,
@@ -131,7 +111,25 @@ export const actionRoutes: Routes = [
   {
     path: 'action-menu',
     component: DemoActionMenuComponent,
-    title: 'Action menu',
+    title: 'Action Menu',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'buttons',
+    component: ButtonComponent,
+    title: 'Button',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'icon-button',
+    component: IconButtonComponent,
+    title: 'Button Icon',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'link-button',
+    component: LinkButtonComponent,
+    title: 'Button Link',
     data: { statusClass: StatusClass.VALIDATED },
   },
 ];
@@ -173,27 +171,45 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'radio-button',
-    component: RadioButtonComponent,
-    title: 'Radio button',
+    path: 'input-counter',
+    component: CounterComponent,
+    title: 'Counter',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'date-time-picker',
     component: DateTimePickerComponent,
     title: 'Date Time Picker',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'input-switch',
-    component: InputSwitchComponent,
-    title: 'Switch',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'input-counter',
-    component: CounterComponent,
-    title: 'Counter',
+    path: 'upload',
+    component: FileUploadComponent,
+    title: 'File Upload',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input Wrapper',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'input-text',
+    component: InputTextComponent,
+    title: 'Input Text',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Select Dropdown',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'radio-button',
+    component: RadioButtonComponent,
+    title: 'Radio button',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
@@ -209,10 +225,16 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
-    path: 'upload',
-    component: FileUploadComponent,
-    title: 'Upload',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    path: 'input-switch',
+    component: InputSwitchComponent,
+    title: 'Switch',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'text-area',
+    component: TextAreaComponent,
+    title: 'Textarea',
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -224,10 +246,29 @@ export const navigationRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
+    path: 'footer-navigation',
+    component: FooterComponent,
+    title: 'Footer',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
     path: 'language-switch',
     component: DemoLanguageSwitchComponent,
     title: 'Language Switch',
     data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'header-navigation',
+    component: HeaderNavigationComponent,
+    title: 'Navigation Header',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+
+  {
+    path: 'side-navigation',
+    component: DemoSideNavigationComponent,
+    title: 'Navigation Side',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'pagination',
@@ -242,24 +283,6 @@ export const navigationRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'header-navigation',
-    component: HeaderNavigationComponent,
-    title: 'Header navigation',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'sub-navigation',
-    component: SubNavigationComponent,
-    title: 'Sub navigation',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'footer-navigation',
-    component: FooterComponent,
-    title: 'Footer navigation',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
     path: 'stepper',
     component: StepperComponent,
     title: 'Stepper',
@@ -269,7 +292,13 @@ export const navigationRoutes: Routes = [
     path: 'tabs',
     component: TabsComponent,
     title: 'Tabs',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'theme-switch',
+    component: DemoThemeSwitchComponent,
+    title: 'Theme switch',
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -287,12 +316,6 @@ export const listTablesRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'filters',
-    component: EmptyPageComponent,
-    title: 'Table Filters',
-    data: { statusClass: StatusClass.TO_DEVELOP },
-  },
-  {
     path: 'bulk-actions',
     component: EmptyPageComponent,
     title: 'Table Bulk Actions',
@@ -304,21 +327,15 @@ export const listTablesRoutes: Routes = [
     title: 'Table Drag & Drop',
     data: { statusClass: StatusClass.VALIDATED },
   },
+  {
+    path: 'filters',
+    component: EmptyPageComponent,
+    title: 'Table Filters',
+    data: { statusClass: StatusClass.TO_DEVELOP },
+  },
 ];
 
 export const contentBlocksRoutes: Routes = [
-  {
-    path: 'tile',
-    component: TileComponent,
-    title: 'Tile',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'card',
-    component: CardComponent,
-    title: 'Card',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
   {
     path: 'accordion',
     component: AccordionComponent,
@@ -329,6 +346,12 @@ export const contentBlocksRoutes: Routes = [
     path: 'accordionfaq',
     component: AccordionFAQComponent,
     title: 'Accordion FAQ',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'card',
+    component: CardComponent,
+    title: 'Card',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
@@ -343,26 +366,27 @@ export const contentBlocksRoutes: Routes = [
     title: 'Content Layout',
     data: { statusClass: StatusClass.VALIDATED },
   },
+  {
+    path: 'tile',
+    component: TileComponent,
+    title: 'Tile',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
 ];
 
 export const overlaysRoutes: Routes = [
-  {
-    path: 'tooltip',
-    component: TooltipComponent,
-    title: 'Tooltip',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'notifications',
-    component: NotificationsPageComponent,
-    title: 'Notifications Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
   {
     path: 'basket',
     component: BasketPageComponent,
     title: 'Basket Dropdown',
     data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+
+  {
+    path: 'notifications',
+    component: NotificationsPageComponent,
+    title: 'Notifications Dropdown',
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'popup-dialog',
@@ -382,6 +406,12 @@ export const overlaysRoutes: Routes = [
     title: 'Toaster',
     data: { statusClass: StatusClass.VALIDATED },
   },
+  {
+    path: 'tooltip',
+    component: TooltipComponent,
+    title: 'Tooltip',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
 ];
 
 export const indicatorsRoutes: Routes = [
@@ -398,6 +428,36 @@ export const indicatorsRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
+    path: 'divider',
+    component: DividerComponent,
+    title: 'Divider',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'loader',
+    component: LoaderSpinnerComponent,
+    title: 'Loader',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'progress-bar',
+    component: ProgressBarDemoComponent,
+    title: 'Progress Bar',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'scrollbar',
+    component: ScrollbarPageComponent,
+    title: 'Scrollbar',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'skeleton-loading',
+    component: SkeletonPageComponent,
+    title: 'Skeleton Loading',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
     path: 'status-chip',
     component: StatusComponent,
     title: 'Status/Chip',
@@ -408,45 +468,6 @@ export const indicatorsRoutes: Routes = [
     component: TagPageComponent,
     title: 'Tag',
     data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'skeleton-loading',
-    component: SkeletonPageComponent,
-    title: 'Skeleton Loading',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'progress-bar',
-    component: ProgressBarDemoComponent,
-    title: 'Progress Bar',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'loader',
-    component: LoaderSpinnerComponent,
-    title: 'Loader',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'scrollbar',
-    component: ScrollbarPageComponent,
-    title: 'Scrollbar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'divider',
-    component: DividerComponent,
-    title: 'Divider',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-];
-
-export const directivesRoutes: Routes = [
-  {
-    path: 'fallback-image',
-    component: FallbackImageComponent,
-    title: 'Fallback image directive',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 export const layoutsRoutes: Routes = [
@@ -468,7 +489,6 @@ export const routes: Routes = [
   ...contentBlocksRoutes,
   ...overlaysRoutes,
   ...indicatorsRoutes,
-  ...directivesRoutes,
   ...layoutsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

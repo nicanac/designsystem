@@ -1,439 +1,461 @@
-
-
 .p-overlaypanel {
-    --overlaypanel-padding: var(--spacing-xxl);
-    --trigger-size: 0px;
+  --overlaypanel-padding: var(--spacing-xxl);
+  --trigger-size: 0px;
 
-    padding: var(--overlaypanel-padding);
-    margin: 0;
-    left: var(--trigger-position-left) !important;
-    transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
-    background-color: var(--theme-bg-page-lvl-100);
-    color: var(--theme-text);
-    border-color: transparent;
-    border-radius: var(--radius-l);
-    box-shadow: var(--shadow-l);
+  padding: var(--overlaypanel-padding);
+  margin: 0;
+  left: var(--trigger-position-left) !important;
+  transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
+  background-color: var(--theme-bg-page-lvl-100);
+  color: var(--theme-text);
+  border-color: transparent;
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
 
-    &:has(.p-overlaypanel-footer) {
-        padding-bottom: var(--spacing-m);
+  &:has(.p-overlaypanel-footer) {
+    padding-bottom: var(--spacing-m);
+  }
+
+  &.p-overlaypanel--small {
+    padding: var(--spacing-s) var(--spacing-m);
+    width: auto;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &.p-overlay--force-align-left {
+    transform: none !important;
+  }
+
+  @include media("min", "phone") {
+    width: 35rem;
+
+    &:has(.action-menu__overlay) {
+      --overlaypanel-padding: var(--spacing-s);
+
+      width: 30rem;
     }
 
-    @include media('min', 'phone') {
-        width: 35rem;
+    @include media("min", "phone") {
+      width: 35rem;
 
-        &:has(.action-menu) {
-            --overlaypanel-padding: var(--spacing-s);
+      &:has(.action-menu) {
+        --overlaypanel-padding: var(--spacing-s);
 
-            width: 30rem;
-        }
+        width: 30rem;
+      }
 
+      &:has(.p-calendar) {
+        --overlaypanel-padding: var(--spacing-xxl);
+        --p-calendar-width: 36rem;
         
-        &:has(.p-calendar) {
-            --overlaypanel-padding: var(--spacing-xxl);
-            --p-calendar-width: 36rem;
-            
-            @include media('min', $datepickerBreakpoint) {
-                width: var(--p-calendar-width);
-            }
-            
-            &::before {
-                display: none;
-            }
-            
-                
-            &:has(.p-datepicker-timeonly) {
-                --p-calendar-width: auto;
-                transform: translate(-100%, 0) !important;
-                width: auto;
-                left: calc(#{var(--trigger-size)} + #{var(--trigger-position-left)}) !important;
-            }
-
-            @include media('min', $datepickerBreakpoint) {
-                &:has(.p-yearpicker),
-                &:has(.p-monthpicker) {
-                    --overlaypanel-padding: var(--spacing-m);
-                    --p-calendar-width: 28rem;
-                    width: var(--p-calendar-width);
-                    padding-bottom: var(--spacing-xxl);
-                }
-    
-                &:has(.p-datepicker-multiple-month) {
-                    width: auto;
-                }
-            }
+        @include media("min", $datepickerBreakpoint) {
+          width: var(--p-calendar-width);
         }
-    }
 
+        &::before {
+          display: none;
+        }
+
+        &:has(.p-datepicker-timeonly) {
+          --p-calendar-width: auto;
+          transform: translate(-100%, 0) !important;
+          width: auto;
+          padding: var(--spacing-l) var(--spacing-xxl);
+          left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+
+          @include media('min', 'tablet') {
+            transform: translate(0, 0) !important;
+            left: var(--trigger-position-left) !important;
+          }
+        }
+
+        @include media("min", $datepickerBreakpoint) {
+          &:has(.p-yearpicker),
+          &:has(.p-monthpicker) {
+            --overlaypanel-padding: var(--spacing-m);
+            --p-calendar-width: 28rem;
+            width: var(--p-calendar-width);
+            padding-bottom: var(--spacing-xxl);
+          }
+
+          &:has(.p-datepicker-multiple-month) {
+            width: auto;
+          }
+        }
+      }
+    }
+  }
+
+  .header-navigation & {
+    top: calc(var(--header-bar-height) + var(--spacing-s)) !important;
+
+    &.p-overlaypanel--small {
+
+      top: calc(var(--header-bar-height) - var(--spacing-s)) !important;
+
+      @include media('min', 'tablet') {
+        top: calc(var(--header-bar-height) - var(--spacing-m)) !important;
+      }
+    }
+  }
 }
 
 .p-overlaypanel-content {
-    padding: 0;
+  padding: 0;
 }
 
 .p-overlaypanel-body {
-    @include text-small;
+  @include text-small;
 
-    &:has(.p-overlaypanel-nav .p-overlaypanel-navitem:nth-child(6)) {
-        max-height: 40.8rem;
-       @include make-custom-scrollbar;
-       margin-right: -1.2rem;
-       padding-right: 1.2rem;
-    } 
+  &:has(.p-overlaypanel-nav .p-overlaypanel-navitem:nth-child(6)) {
+    max-height: 40.8rem;
+    @include make-custom-scrollbar;
+    margin-right: -1.2rem;
+    padding-right: 1.2rem;
+  }
 }
 
 .p-overlaypanel-title {
-    @include title('h5');
+  @include title("h5");
 }
 
 .p-overlaypanel-footer {
-    margin-top: var(--spacing-s);
-    border-top: solid 1px var(--theme-border-divider);
+  margin-top: var(--spacing-s);
+  border-top: solid 1px var(--theme-border-divider);
 }
 
 .p-overlaypanel-nav {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .p-overlaypanel-navitem {
+  &:not(:last-child) {
+    margin-bottom: var(--spacing-s);
+  }
+
+  & > * {
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @include text-small;
+    margin-bottom: var(--spacing-s);
+    font-weight: 600;
+    @include line-clamp(2);
+
+    &:has(+ small) {
+      margin-bottom: var(--spacing-xs);
+    }
+  }
+
+  small {
+    display: block;
+    @include line-clamp(1);
+    @include text-xs;
+    color: var(--theme-text-subdued);
+
     &:not(:last-child) {
-        margin-bottom: var(--spacing-s);
+      margin-bottom: var(--spacing-s);
     }
-
-    & > * {
-        display: block;
-    }
-
-    a {
-        color: inherit;
-        text-decoration: none;
-    }
-
-    h2,h3,h4,h5,h6 {
-        @include text-small;
-        margin-bottom: var(--spacing-s);
-        font-weight: 600;
-        @include line-clamp(2);
-        
-        &:has(+ small) {
-            margin-bottom: var(--spacing-xs);
-        }
-    }
-    
-    small {
-        display: block;
-        @include line-clamp(1);
-        @include text-xs;
-        color: var(--theme-text-subdued);
-
-        &:not(:last-child) {
-            margin-bottom: var(--spacing-s);
-        }
-    }
+  }
 }
-
 
 .p-overlaypanel-navlink {
-    position: relative;
-    display: block;
-    width: 100%;
-    @include text-small;
-    color: inherit;
-    padding: var(--spacing-m) var(--spacing-xs);
-    padding-right: var(--spacing-xxl);
-    background-color: transparent;
-    text-align: left;
-    align-items: flex-start;
-    border-radius: 0;
-    border-bottom: solid var(--theme-border-divider) 1px;
-    
-    &:has(.p-overlaypanel-navitem-remove) {
-        padding-right: var(--spacing-xs);
+  position: relative;
+  display: block;
+  width: 100%;
+  @include text-small;
+  color: inherit;
+  padding: var(--spacing-m) var(--spacing-xs);
+  padding-right: var(--spacing-xxl);
+  background-color: transparent;
+  text-align: left;
+  align-items: flex-start;
+  border-radius: 0;
+  border-bottom: solid var(--theme-border-divider) 1px;
+
+  &:has(.p-overlaypanel-navitem-remove) {
+    padding-right: var(--spacing-xs);
+  }
+
+  &:focus-visible {
+    @include button-focus;
+  }
+
+  &:is(button),
+  &:is(a) {
+    border-radius: var(--radius-m);
+    border: none;
+
+    &:focus {
+      background-color: transparent;
     }
 
-    &:focus-visible {
-        @include button-focus;
+    &:hover {
+      background-color: var(--theme-bg-page-lvl-60);
     }
-    
-    &:is(button),
-    &:is(a) {
-        border-radius: var(--radius-m);
-        border: none;
+  }
 
-        &:focus {
-            background-color: transparent;
-        }
+  &::after {
+    content: "\f054";
+    font-family: "Font Awesome 6 Pro";
+    position: absolute;
+    top: 50%;
+    right: var(--spacing-s);
+    transform: translate(0, -50%);
+    color: var(--theme-tag-text);
+  }
 
-        &:hover {
-            background-color: var(--theme-bg-page-lvl-60);
-        }
+  &:has(.p-overlaypanel-navitem-remove)::after {
+    display: none;
+  }
+
+  // Remove button in overlaypanel-navlink
+  .p-overlaypanel-navitem-remove {
+    margin-left: auto;
+
+    button.p-button-icon-only {
+      background-color: var(--theme-bg-items-hover);
+      margin-left: var(--spacing-m);
+      color: var(--theme-functional-info);
     }
-    
-
-    &::after {
-        content:'\f054';
-        font-family: 'Font Awesome 6 Pro';
-        position: absolute;
-        top: 50%;
-        right: var(--spacing-s);
-        transform: translate(0, -50%);
-        color: var(--theme-tag-text);
-    }
-
-    &:has(.p-overlaypanel-navitem-remove)::after {
-        display: none;
-    }
-
-
-    // Remove button in overlaypanel-navlink
-    .p-overlaypanel-navitem-remove {
-        margin-left: auto;
-
-        button.p-button-icon-only {
-            background-color: var(--theme-bg-items-hover);
-            margin-left: var(--spacing-m);
-            color: var(--theme-functional-info);
-        }
-    }
+  }
 }
 
-
 .p-overlaypanel-buttons {
+  display: flex;
+  padding-top: var(--spacing-s);
+
+  & > * {
+    position: relative;
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 100%;
     display: flex;
-    padding-top: var(--spacing-s);
+    align-items: center;
+    padding-left: var(--spacing-s);
+    padding-right: var(--spacing-s);
 
-    & > * {
-        position: relative;
-        flex-grow: 1;
+    &:not(:first-child) {
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translate(0, -50%);
+        flex-grow: 0;
         flex-shrink: 1;
-        flex-basis: 100%;
-        display: flex;
-        align-items: center;
-        padding-left: var(--spacing-s);
-        padding-right: var(--spacing-s);
-
-        &:not(:first-child) {
-            &::before {
-                content:'';
-                position: absolute;
-                top: 50%;
-                left: 0;
-                transform: translate(0,-50%);
-                flex-grow: 0;
-                flex-shrink: 1;
-                display: block;
-                height: 2.4rem;
-                width: 1px;
-                background-color: var(--theme-border-divider);
-            }
-
-        }
+        display: block;
+        height: 2.4rem;
+        width: 1px;
+        background-color: var(--theme-border-divider);
+      }
     }
+  }
 
-    .p-button {
-        width: 100%;
-        color: var(--theme-tag-text)
-    }
+  .p-button {
+    width: 100%;
+    color: var(--theme-tag-text);
+  }
 }
 
 .p-overlaypanel-navlinkicon {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    margin-right: var(--spacing-m);
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  margin-right: var(--spacing-m);
 
-    i {
-        @include make-circle-icon(3.2rem);
-        background-color: var(--color-cyan);
+  i {
+    @include make-circle-icon(3.2rem);
+    background-color: var(--color-cyan);
 
-        &:not(:only-child){
-            margin-bottom: var(--spacing-xs);
-        }
+    &:not(:only-child) {
+      margin-bottom: var(--spacing-xs);
     }
-    
-    span {
-        @include text-xs;
-        font-weight: 700;
-    }
+  }
+
+  span {
+    @include text-xs;
+    font-weight: 700;
+  }
 }
-
 
 .p-overlaypanel-close {
-    @include make-circle-icon(3.2rem);
+  @include make-circle-icon(3.2rem);
+  background-color: transparent;
+  top: calc(#{var(--overlaypanel-padding)} - 0.4rem);
+  right: calc(#{var(--overlaypanel-padding)} - 0.4rem);
+
+  &:hover {
     background-color: transparent;
-    top: calc(#{var(--overlaypanel-padding)} - .4rem);
-    right: calc(#{var(--overlaypanel-padding)} - .4rem);
+  }
 
-    &:hover {
-        background-color: transparent;
-    }
+  svg path {
+    fill: var(--theme-text);
+  }
 
-    svg path {
-        fill: var(--theme-text);
-    }
-
-    
-    &:focus-visible {
-        @include button-focus;
-    }
+  &:focus-visible {
+    @include button-focus;
+  }
 }
 
-
-// Arrow
 .p-overlaypanel {
-    &::before {
-        content:"";
-        display: block;
-        width: 1.4rem;
-        height: 1.4rem;
-        border-radius: .3rem 0;
-        background-color: var(--theme-bg-page-lvl-100);
-        left: 50%;
-        transform: translate(-50%, 50%) rotate(45deg) ;
-        transform-origin: center center;
-        margin: 0;
-        border: none;
-        box-shadow: var(--shadow-s);
-        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
-    }
-    
-    &::after {
-        display: none;
-    }
-    
-    &.p-overlaypanel-flipped::before {
-        transform: translate(-50%, -50%) rotate(45deg)  ;
-        clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
-    }
-}
+  // Arrow
+  &::before {
+    content: "";
+    display: block;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.3rem 0;
+    background-color: var(--theme-bg-page-lvl-100);
+    left: 50%;
+    transform: translate(-50%, 50%) rotate(45deg);
+    transform-origin: center center;
+    margin: 0;
+    border: none;
+    box-shadow: var(--shadow-s);
+    clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
+  }
 
-
-
-
-// Overlaypanel used for Calendar
-////////////////////////////
-.p-overlaypanel--calendar {
-
+  // Overlaypanel used for Calendar
+  ////////////////////////////
+  &.p-overlaypanel--calendar {
     margin: 0;
     max-width: none;
     max-height: none;
     width: auto;
     border-radius: 0;
-    
-    padding: var(--spacing-xxl);
+
     border-radius: var(--radius-l);
     border: solid 1px var(--theme-border-divider);
     box-shadow: var(--shadow-l);
     overflow: hidden;
 
     &.p-overlay--top {
-        margin-top: var(--spacing-xxl) !important;
-        
-        &.p-overlaypanel-flipped {
-            margin-top: calc(#{var(--spacing-xxl)} * -1) !important;
-        }
+      margin-top: var(--spacing-xxl) !important;
+
+      &.p-overlaypanel-flipped {
+        margin-top: calc(#{var(--spacing-xxl)} * -1) !important;
+      }
     }
-    
+
     &.p-overlay--bottom {
-        margin-top: var(--spacing-xxl) !important;
-
+      margin-top: var(--spacing-xxl) !important;
     }
 
-    &:has(.p-datepicker-timeonly) {
-        padding: 0;
-    }
-  
-    &::before, &::after {
+
+    &::before,
+    &::after {
       display: none;
     }
-  
+
     .p-datepicker {
-        padding: 0;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-        width: 100%;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      width: 100%;
 
-        @include media('min', $datepickerBreakpoint) {
-            width: calc(#{ var(--p-calendar-width)} - ( #{ var(--spacing-xxl)} * 2));
-    
-            &.p-datepicker-multiple-month {
-        
-                &:has(.p-datepicker-group:nth-child(2)) {
-                    width: calc((#{ var(--p-calendar-width)} * 2) - ( #{ var(--spacing-xxl)} * 2));
-                }
-        
-                &:has(.p-datepicker-group:nth-child(3)) {
-                    width: calc((#{ var(--p-calendar-width)} * 3) - ( #{ var(--spacing-xxl)} * 2));
-                }
-            }
+      @include media("min", $datepickerBreakpoint) {
+        width: calc(#{var(--p-calendar-width)} - (#{var(--spacing-xxl)} * 2));
+
+        &.p-datepicker-timeonly {
+          width: auto;
         }
+
+        &.p-datepicker-multiple-month {
+          &:has(.p-datepicker-group:nth-child(2)) {
+            width: calc((#{var(--p-calendar-width)} * 2) - (#{var(--spacing-xxl)} * 2));
+          }
+
+          &:has(.p-datepicker-group:nth-child(3)) {
+            width: calc((#{var(--p-calendar-width)} * 3) - (#{var(--spacing-xxl)} * 2));
+          }
+        }
+      }
     }
-  
+
     p-footer {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-l);
-        width: 100%;
-        margin-top: var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-l);
+      width: 100%;
+      margin-top: var(--spacing-xl);
 
-        & > * {
-            flex-basis: 50%;
-        }
+      & > * {
+        flex-basis: 50%;
+      }
 
-        .p-button {
+      .p-button {
         width: 100%;
-        }
+      }
     }
 
     &:has(.p-datepicker-multiple-month) {
-        p-footer {
-            justify-content: flex-end;
-            
-            & > * {
-            flex-basis: auto;
-            }
-    
+      p-footer {
+        justify-content: flex-end;
+
+        & > * {
+          flex-basis: auto;
         }
+      }
     }
 
     .p-overlaypanel-content {
       padding: 0;
     }
 
-    
-
     // Mobile Full screen
-    @include media('max', $datepickerBreakpoint) {
-        &:has(.p-calendar:not(.p-calendar-timeonly)) {
+    @include media("max", $datepickerBreakpoint) {
+      &:has(.p-calendar:not(.p-calendar-timeonly)) {
+        display: block !important;
+        position: fixed;
+        z-index: zindex("modal") !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        transform: translate(0, 0) !important ;
+        height: 100dvh;
+        overflow: auto;
+        @include hide-scrollbar;
 
-            display: block !important;
-            position: fixed;
-            z-index: zindex('modal') !important;
-            top: 0 !important;
-            left: 0 !important;
-            right: 0 !important;
-            transform: translate(0, 0) !important ;
-            height: 100dvh;
-            overflow: auto;
-            @include hide-scrollbar;
+        margin: 0 !important;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+        padding: var(--main-grid-margin);
 
-            margin: 0!important;
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-            border: none;
-            padding: var(--main-grid-margin);
-    
-            .p-overlaypanel-content {
-                display: flex;
-                flex-direction: column;
-                min-height: 100%;
-                padding-bottom: var(--overlaypanel-padding);
-            }
+        .p-overlaypanel-content {
+          display: flex;
+          flex-direction: column;
+          min-height: 100%;
+          padding-bottom: var(--overlaypanel-padding);
         }
-    
+      }
     }
   }
+  &::after {
+    display: none;
+  }
+
+  &.p-overlaypanel-flipped::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+    clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
+  }
+}

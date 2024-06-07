@@ -1,48 +1,33 @@
-<div #container>
-  <button
-    #btn
-    class="p-button p-button-text flex-align-center gap-xs p-s no-border color-text"
-    (click)="menu.toggle($event)"
-  >
-    <div style="text-align: left">
-      <small class="color-text-light">{{ btnSmallLabel }}</small
-      ><br />
-      <span class="flex gap-xs"
-        >{{ btnLabel }}
-        <i
-          class="fas fa-caret-down mb-xs ml-xs"
-          style="align-self: flex-end"
-        ></i
-      ></span>
-    </div>
-  </button>
-  <p-tieredMenu
-    #menu
-    [infOverlay]="menu"
-    [infOverlayTrigger]="btn"
-    [model]="model"
-    [popup]="true"
-    appendTo="body"
-    styleClass="p-tieredmenu--small"
-  >
-    @if (itemTemplate) {
-      <ng-template
-        pTemplate="item"
-        let-item
-      >
-        <ng-template
-          *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
-        ></ng-template>
-      </ng-template>
-    }
-    <!-- @if(startTemplate) {
-      <ng-template pTemplate="start">
-        <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
-      </ng-template>
-      } @if(endTemplate) {
-      <ng-template pTemplate="end">
-        <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
-      </ng-template>
-      } -->
-  </p-tieredMenu>
-</div>
+<button
+  #trigger
+  type="button"
+  class="p-button p-button-text flex-align-center gap-xs p-s no-border color-text"
+  (click)="overlay.toggle($event)"
+>
+  <div style="text-align: left">
+    <small class="color-text-light">{{ btnSmallLabel() }}</small
+    ><br />
+    <span class="flex gap-xs"
+      >{{ btnLabel() }}
+      <i
+        class="fas fa-caret-down mb-xs ml-xs"
+        style="align-self: flex-end"
+      ></i
+    ></span>
+  </div>
+</button>
+<p-overlayPanel
+  #overlay
+  [appendTo]="appendTo()"
+  [infOverlay]="overlay"
+  [infOverlayTrigger]="trigger"
+  [dismissable]="true"
+  styleClass="p-overlaypanel--small js-overlay"
+>
+  <inf-nav
+    classPrefix="action-menu"
+    [model]="model()"
+    (onClickItem)="clickItem($event)"
+    (onKeydown)="keydown($event)"
+  />
+</p-overlayPanel>
