@@ -174,13 +174,13 @@ export const formRoutes: Routes = [
     path: 'input-counter',
     component: CounterComponent,
     title: 'Counter',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'date-time-picker',
     component: DateTimePickerComponent,
     title: 'Date Time Picker',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'upload',
@@ -201,9 +201,9 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'input-counter',
-    component: CounterComponent,
-    title: 'Counter',
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Select Dropdown',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
@@ -292,7 +292,7 @@ export const navigationRoutes: Routes = [
     path: 'tabs',
     component: TabsComponent,
     title: 'Tabs',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'theme-switch',

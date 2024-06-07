@@ -45,9 +45,9 @@
   &__container {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xxl);
+    gap: var(--spacing-xl);
     height: 100%;
-    padding: var(--spacing-section-s) var(--spacing-xxl);
+    padding: var(--spacing-xl) var(--spacing-xxl);
     margin-bottom: var(--spacing-section-s) ;
     overflow-y: auto;
 
@@ -58,7 +58,7 @@
     }
   
     .--collapsed & {
-      padding: var(--spacing-section-s) var(--spacing-s);
+      padding: var(--spacing-xl) var(--spacing-s);
       overflow: visible;
     }
   }

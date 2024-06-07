@@ -264,8 +264,8 @@
   --icon-button-size: 2.4rem;
 
   &.--collapsed {
-    --menu-item-height: 3.2rem;
-    --menu-list-spacing: var(--spacing-xl);
+    --menu-item-height: 4rem;
+    --menu-list-spacing: var(--spacing-m);
     --icon-button-size: var(--menu-item-height);
   }
 
