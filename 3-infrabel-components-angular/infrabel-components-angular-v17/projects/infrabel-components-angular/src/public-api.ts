@@ -64,4 +64,12 @@ export * from './lib/tabs-directives/tabs-nav-button-directive';
 export * from './lib/validators/dates-validator.service';
 export * from './lib/validators-directives/dates-between.directive';
 export * from './lib/validators-directives/dates-range.directive';
+export * from './lib/name-directive/inf-name-directive'
+export * from './lib/error-page/default-error/default-error-page.component'
+export * from './lib/error-page/error-401-page/error-401-page.component'
+export * from './lib/error-page/error-404-page/error-404-page.component'
+export * from './lib/error-page/error-500-page/error-500-page.component'
+export * from './lib/error-page/error-504-page/error-504-page.component'
+export * from './lib/error-page/inf-error-page.component'
+export * from './lib/error-page/model/error-data.model'
 

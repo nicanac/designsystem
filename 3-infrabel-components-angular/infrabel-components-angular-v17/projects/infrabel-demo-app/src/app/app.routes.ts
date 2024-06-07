@@ -56,9 +56,12 @@ import {
   SliderComponent,
   CarouselComponent,
   ContentLayoutComponent,
-  SkeletonPageComponent
+  SkeletonPageComponent,
+  ErrorPageComponent,
+  FallbackImageComponent
 } from './demo-pages';
-import { FallbackImageComponent } from './demo-pages/fallback-image/fallback-image.component';
+
+
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -446,6 +449,14 @@ export const directivesRoutes: Routes = [
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
+export const layoutsRoutes: Routes = [
+  {
+    path: 'error-page',
+    component: ErrorPageComponent,
+    title: 'Error page layout',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+];
 
 export const routes: Routes = [
   ...navigationRoutes,
@@ -458,6 +469,7 @@ export const routes: Routes = [
   ...overlaysRoutes,
   ...indicatorsRoutes,
   ...directivesRoutes,
+  ...layoutsRoutes,
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
 
