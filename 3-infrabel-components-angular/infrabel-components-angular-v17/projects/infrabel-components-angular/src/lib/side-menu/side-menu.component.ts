@@ -36,6 +36,7 @@ import { FilterNavPipe } from '../pipes/filter-nav.pipe';
 import { ToggleItemEvent } from '../menu-resources/models';
 import { filter } from 'rxjs';
 import { InfUtils } from '../inf-utils';
+import { DividerModule } from 'primeng/divider';
 
 @Component({
   selector: 'inf-side-menu',
@@ -45,6 +46,7 @@ import { InfUtils } from '../inf-utils';
     InfBadgeDirective,
     ButtonModule,
     ChevronComponent,
+    DividerModule,
     FilterNavPipe,
     LanguageSwitchComponent,
     LinkComponent,

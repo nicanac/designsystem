@@ -50,7 +50,7 @@
       &:has(.p-calendar) {
         --overlaypanel-padding: var(--spacing-xxl);
         --p-calendar-width: 36rem;
-
+        
         @include media("min", $datepickerBreakpoint) {
           width: var(--p-calendar-width);
         }
@@ -63,7 +63,13 @@
           --p-calendar-width: auto;
           transform: translate(-100%, 0) !important;
           width: auto;
-          left: calc(#{var(--trigger-size)} + #{var(--trigger-position-left)}) !important;
+          padding: var(--spacing-l) var(--spacing-xxl);
+          left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+
+          @include media('min', 'tablet') {
+            transform: translate(0, 0) !important;
+            left: var(--trigger-position-left) !important;
+          }
         }
 
         @include media("min", $datepickerBreakpoint) {
@@ -303,8 +309,8 @@
   }
 }
 
-// Arrow
 .p-overlaypanel {
+  // Arrow
   &::before {
     content: "";
     display: block;
@@ -323,14 +329,13 @@
 
   // Overlaypanel used for Calendar
   ////////////////////////////
-  .p-overlaypanel--calendar {
+  &.p-overlaypanel--calendar {
     margin: 0;
     max-width: none;
     max-height: none;
     width: auto;
     border-radius: 0;
 
-    padding: var(--spacing-xxl);
     border-radius: var(--radius-l);
     border: solid 1px var(--theme-border-divider);
     box-shadow: var(--shadow-l);
@@ -348,9 +353,6 @@
       margin-top: var(--spacing-xxl) !important;
     }
 
-    &:has(.p-datepicker-timeonly) {
-      padding: 0;
-    }
 
     &::before,
     &::after {
@@ -366,6 +368,10 @@
 
       @include media("min", $datepickerBreakpoint) {
         width: calc(#{var(--p-calendar-width)} - (#{var(--spacing-xxl)} * 2));
+
+        &.p-datepicker-timeonly {
+          width: auto;
+        }
 
         &.p-datepicker-multiple-month {
           &:has(.p-datepicker-group:nth-child(2)) {
