@@ -7,9 +7,11 @@
     min-width: 1.8rem;
     height: 1.8rem;
     padding: .1rem;
+    margin: 0;
     background-color: var(--theme-functional-error);
     color: var(--color-white);
-
+    line-height: 1;
+    
     span {
         font-size: inherit;
         font-weight: inherit;
@@ -20,7 +22,7 @@
         right: -.3rem;
     }
 
-    .p-button &,
+    .p-button-icon-only &,
     .p-button.p-overlay-badge & {
         margin-left: 0;
         top: .6rem;

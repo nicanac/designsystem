@@ -105,7 +105,7 @@ p-button {
     }
 
 
-    &:has(.p-avatar) {
+    &:has(.p-avatar):is(button) {
         padding-left: var(--spacing-s);
     }
 

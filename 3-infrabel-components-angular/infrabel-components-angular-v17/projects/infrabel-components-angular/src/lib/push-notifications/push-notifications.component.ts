@@ -13,8 +13,8 @@ import { ButtonModule } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { LinkComponent } from '../link/link.component';
-import { OverlayPanelWrapperBaseComponent } from '../overlay-panel-wrapper-base/overlay-panel-wrapper-base.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
+import { BaseOverlayPanelWrapperComponent } from '../base-overlay-panel-wrapper/base-overlay-panel-wrapper.component';
 export interface Notification {
   id: string;
   time: Date;
@@ -40,7 +40,7 @@ export interface Notification {
   styleUrl: './push-notifications.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PushNotificationsComponent extends OverlayPanelWrapperBaseComponent {
+export class PushNotificationsComponent extends BaseOverlayPanelWrapperComponent {
   @Output() onClickNotification: EventEmitter<Notification> =
     new EventEmitter();
   @Output() onClear: EventEmitter<any> = new EventEmitter();

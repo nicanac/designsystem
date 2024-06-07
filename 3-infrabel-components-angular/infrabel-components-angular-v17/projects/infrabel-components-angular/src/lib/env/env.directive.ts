@@ -47,8 +47,7 @@ export class EnvDirective implements AfterViewInit {
     },
   };
   envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
-  label = input<string>(undefined);
-  private _envGroup = EnvironmentGroup.NONE;
+  envLabel = input<string>(undefined);
 
   constructor(
     private el: ElementRef,
@@ -57,7 +56,6 @@ export class EnvDirective implements AfterViewInit {
     effect(() => {
       // when input is === '', !this.envGroup() returns true so we have to check the type O_o
       if (typeof this.envGroup() !== 'string') return;
-      this._envGroup = this.envGroup();
       this.key = this.envGroup()?.toLowerCase();
 
       this.handleTag();
@@ -85,26 +83,27 @@ export class EnvDirective implements AfterViewInit {
 
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
-    const logoContainer = this.el.nativeElement.querySelector('.header-logo');
+    const logoContainer = this.el.nativeElement.querySelector('.env-logo');
     this.tag = this.renderer.createElement('div');
     this.renderer.addClass(this.tag, 'p-chip');
     this.renderer.addClass(this.tag, 'p-chip--solid');
+    this.renderer.addClass(this.tag, 'p-chip--env');
     if (logoContainer) this.renderer.appendChild(logoContainer, this.tag);
-    else console.error('Wrapper ".header-logo" should be added in header');
+    else console.error('Wrapper ".env-logo" should be added in header');
   }
 
   private handleTag() {
     if (!this.tag) return;
-    if (this._envGroup === EnvironmentGroup.NONE) {
+    if (!this.envGroup() || this.envGroup() === EnvironmentGroup.NONE) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
     this.renderer.removeClass(this.tag, 'hidden');
     this.tag.innerText =
-      this.label() && this.label() !== ''
-        ? this.label()
-        : this._envGroup
-          ? this._envGroup
+      this.envLabel() && this.envLabel() !== ''
+        ? this.envLabel()
+        : this.envGroup()
+          ? this.envGroup()
           : '';
   }
 }

@@ -1,44 +1,88 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FilterNavPipe } from '../pipes/filter-nav.pipe';
+import { NavComponent } from '../nav/nav.component';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  HostBinding,
+  OnDestroy,
+  effect,
+  input,
+  model,
+  viewChild,
+} from '@angular/core';
 
-import { AccordionModule } from 'primeng/accordion';
 import { LinkComponent } from '../link/link.component';
 import { NgTemplateOutlet } from '@angular/common';
-import { InfMenuItem } from '../mega-menu/mega-menu.component';
+import { HideMenuEvent } from '../menu-resources/models';
+import { BaseMenuComponent } from '../menu-resources/base-menu.component';
+import { MenuState } from '../menu-resources/menu-state';
+import { InfUtils } from '../inf-utils';
+import { filter } from 'rxjs';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { TranslateModule } from '@ngx-translate/core';
+import { SearchNavComponent } from '../search-nav/search-nav.component';
 
 @Component({
   selector: 'inf-mega-menu-mobile',
   standalone: true,
-  imports: [AccordionModule, LinkComponent, NgTemplateOutlet],
+  imports: [
+    LinkComponent,
+    FilterNavPipe,
+    NavComponent,
+    NgTemplateOutlet,
+    SearchNavComponent,
+    TranslateModule,
+  ],
   templateUrl: './mega-menu-mobile.component.html',
+  providers: [MenuState],
   styleUrl: './mega-menu-mobile.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MegaMenuMobileComponent {
-  @Output() visibleChange: EventEmitter<boolean> = new EventEmitter();
-  reinit = true;
-
-  private _model: InfMenuItem[];
-  get model(): InfMenuItem[] {
-    return this._model;
-  }
-  @Input() set model(value: InfMenuItem[]) {
-    if (!value || !value.length) return;
-    value.forEach(
-      (menuItem) =>
-        (menuItem.id = menuItem.id || Math.random().toString(36).substring(2)),
-    );
-    this._model = value;
-  }
-  @Input() set visible(val: boolean) {
-    // Bug in Angular nested animations: we have to reinit the nested element because it inherits void & visible
-    if (!val) {
-      this.reinit = false;
-      setTimeout(() => {
-        this.reinit = true;
+export class MegaMenuMobileComponent
+  extends BaseMenuComponent
+  implements OnDestroy
+{
+  searchTerm = input('');
+  visible = model(false);
+  visible$ = toObservable(this.visible);
+  trigger = input<any>();
+  megamenu = viewChild<NavComponent>('megaMenu');
+  protected destroy$ = InfUtils.destroy();
+  constructor(protected el: ElementRef) {
+    super();
+    this.menuState.bindResizeListener();
+    this.menuState.toggle$
+      .pipe(
+        filter((x) => !!x),
+        this.destroy$(),
+      )
+      .subscribe(() => {
+        this.toggleMenuItem(null);
+        this.visible.set(false);
       });
-    }
+    // Can't write model Signal in effects or computed so we need an observable
+    this.visible$.pipe(this.destroy$()).subscribe((visible) => {
+      if (!visible)
+        setTimeout(() => {
+          this.toggleMenuItem(null);
+        }, 100);
+    });
+    effect(() => {
+      this.isInputSearch = typeof this.searchTerm() === 'string';
+    });
+  }
+  @HostBinding('class.is-open') get isOpen() {
+    return this.visible();
   }
 
-  closeSidebar() {
-    this.visibleChange.emit(false);
+  override hideItem(e: HideMenuEvent) {
+    super.hideItem(e);
+    if (e.item?.items) return;
+    this.visible.set(false);
+  }
+
+  ngOnDestroy() {
+    this.menuState.unbindResizeListener();
   }
 }

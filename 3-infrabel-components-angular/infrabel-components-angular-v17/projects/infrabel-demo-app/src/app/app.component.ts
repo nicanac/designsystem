@@ -1,6 +1,7 @@
 import { Component, Inject, Renderer2 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../primeng-modules';
+import { ScrollDetectDirective } from '../../../infrabel-components-angular/src/public-api';
 
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -27,6 +28,7 @@ export const envMapper = {
   imports: [
     RouterOutlet,
     FormsModule,
+    ScrollDetectDirective,
     lib.EnvDirective,
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
-import { OverlayPanelWrapperBaseComponent } from './overlay-panel-wrapper-base.component';
+import { BaseOverlayPanelWrapperComponent } from './base-overlay-panel-wrapper.component';
 @Component({
   template: `<p-overlayPanel #overlay
       ><div class="test-div"></div></p-overlayPanel
@@ -15,9 +15,8 @@ import { OverlayPanelWrapperBaseComponent } from './overlay-panel-wrapper-base.c
   standalone: true,
   imports: [ButtonModule, OverlayPanelModule],
 })
-class TestComponent extends OverlayPanelWrapperBaseComponent {
-}
-describe('OverlayPanelWrapperBaseComponent', () => {
+class TestComponent extends BaseOverlayPanelWrapperComponent {}
+describe('BaseOverlayPanelWrapperComponent', () => {
   let fixture: ComponentFixture<TestComponent>;
   let component: TestComponent;
 

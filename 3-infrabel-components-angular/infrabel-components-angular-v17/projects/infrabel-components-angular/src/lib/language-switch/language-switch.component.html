@@ -5,19 +5,22 @@
   [(ngModel)]="selectedLang"
   (onChange)="changeLang()"
   [ngClass]="{
-    '--input-small': context === 'header',
-    '--dropdown-language-header': context === 'header',
-    '--action-button': context === null
+    '--input-small': !isFull,
+    '--uc': !isFull,
+    '--language-header': context == 'header',
+    '--language-side-nav': context == 'side-nav',
   }"
->
+  >
+  <!-- '--language-header': !isFull,
+  '--action-button': isFull -->
   <ng-template
     pTemplate="selectedItem"
     let-selected
   >
-    @if (context === 'header') {
-      {{ selected.value }}
-    } @else {
+    @if (isFull) {
       {{ selected.label }}
+    } @else {
+      {{ selected.value }}
     }
   </ng-template>
   <ng-template
@@ -25,10 +28,10 @@
     let-option
   >
     @if (option !== selectedLang) {
-      @if (context === 'header') {
-        {{ option.value }}
-      } @else {
+      @if (isFull) {
         {{ option.label }}
+      } @else {
+        {{ option.value }}
       }
     }
   </ng-template>

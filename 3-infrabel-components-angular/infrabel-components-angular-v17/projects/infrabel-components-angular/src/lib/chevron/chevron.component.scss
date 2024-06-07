@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.chevron {
+  overflow: visible !important;
+  &.is-vertical {
+    transform: rotate(-90deg);
+  }
+
+  &__line--left,
+  &__line--right {
+    transform: rotate(0);
+    transition: transform 0.15s ease-out;
+  }
+
+  &__line--left {
+    transform-origin: 10px 10px;
+    .is-open & {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &__line--right {
+    transform-origin: 22px 10px;
+    .is-open & {
+      transform: rotate(90deg);
+    }
+  }
+}

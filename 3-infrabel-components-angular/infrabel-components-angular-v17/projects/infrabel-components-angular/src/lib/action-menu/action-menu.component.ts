@@ -1,33 +1,31 @@
-import { NgClass, NgTemplateOutlet } from '@angular/common';
 import {
-  AfterContentInit,
-  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  ContentChildren,
-  EventEmitter,
-  HostBinding,
-  Input,
-  Output,
-  QueryList,
+  ElementRef,
+  Inject,
+  OnDestroy,
+  Renderer2,
   TemplateRef,
-  ViewChild,
-  booleanAttribute,
+  contentChildren,
+  effect,
+  input,
+  output,
+  viewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { Nullable } from 'primeng/ts-helpers';
 import { InfTemplateDirective } from '../inf-template/inf-template.directive';
-import { InfUtils } from '../inf-utils';
 import { LabelTextDirective } from '../label-text/label-text.directive';
 import { LinkComponent } from '../link/link.component';
-import {
-  InfMenuItem,
-  MegaMenuComponent,
-} from '../mega-menu/mega-menu.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
+import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
+import { ButtonModule } from 'primeng/button';
+import { NavComponent } from '../nav/nav.component';
+import { HideMenuEvent, ToggleItemEvent } from '../menu-resources/models';
+import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
+import { MenuState } from '../menu-resources/menu-state';
+import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 
 @Component({
   selector: 'inf-action-menu',
@@ -37,115 +35,104 @@ import { OverlayDirective } from '../overlay/overlay.directive';
     InfTemplateDirective,
     LabelTextDirective,
     LinkComponent,
+    NavComponent,
     NgClass,
     NgTemplateOutlet,
     OverlayPanelModule,
     OverlayDirective,
     TranslateModule,
   ],
+  providers: [MenuState, OverlayMenuState],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionMenuComponent
-  extends MegaMenuComponent
-  implements AfterContentInit, AfterViewInit
+  extends BaseMenuOverlayComponent
+  implements OnDestroy
 {
-  @HostBinding('class.header-menu') override headerMenu = false;
-  @Output() onShow: EventEmitter<any> = new EventEmitter();
-  @Output() onHide: EventEmitter<any> = new EventEmitter<any>();
-  @Output() onClickItem: EventEmitter<any> = new EventEmitter();
-  @ViewChild('overlay') overlay: OverlayPanel;
-  @ContentChildren(InfTemplateDirective)
-  infTemplates?: QueryList<InfTemplateDirective>;
-  @Input({ transform: booleanAttribute }) popup = false;
-  @Input() btnLabel: string;
-  @Input() iconPos: 'left' | 'right' = 'right';
+  infTemplates = contentChildren(InfTemplateDirective);
+  onShow = output<MouseEvent>();
+  onHide = output<MouseEvent>();
+  overlay = viewChild(OverlayPanel);
+  popup = input(false, {
+    transform: (value: boolean | string) =>
+      typeof value === 'string' ? value === '' : value,
+  });
+  btnLabel = input('');
   itemSwitchTemplate: Nullable<TemplateRef<any>>;
-  target: any;
-  private destroy$ = InfUtils.destroy();
+  private window: Window;
 
-  ngAfterViewInit(): void {
-    this.overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
-      (
-        this.overlay.container.querySelector(
-          'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',
-        ) as any
-      )?.focus();
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private renderer: Renderer2,
+    protected override el: ElementRef,
+  ) {
+    super(el);
+    this.window = document.defaultView;
+
+    this.menuState.subscribeToOverlay(this.overlay());
+    effect(() => {
+      this.infTemplates()?.forEach((item) => {
+        switch (item.getType()) {
+          case 'itemSwitch':
+            this.itemSwitchTemplate = item.template;
+            break;
+          default:
+            break;
+        }
+      });
     });
   }
 
-  ngAfterContentInit() {
-    this.infTemplates?.forEach((item) => {
-      switch (item.getType()) {
-        case 'itemSwitch':
-          this.itemSwitchTemplate = item.template;
-          break;
-        default:
-          break;
-      }
-    });
+  toggleOverlay(e: MouseEvent, trigger?: any) {
+    this.trigger = trigger || e.currentTarget || e.target;
+    this.menuState.toggleOverlay(e, this.trigger, this.overlay());
+    if (this.overlay()?.overlayVisible) this.onShow.emit(e);
+    else this.onHide.emit(e);
   }
 
-  toggle(e: any, target?: any) {
-    this.target = target || e.currentTarget || e.target;
-    if (this.overlay) this.overlay.toggle(e);
-    if (this.overlay?.overlayVisible) this.onShow.emit();
-    else this.onHide.emit();
+  override hideItem(e: HideMenuEvent) {
+    super.hideItem(e);
+    if (e.item?.items) return;
+    this.overlay()?.hide();
+    this.onHide.emit(e.event);
   }
 
-  show(event: any, target?: any) {
-    this.target = target || event.currentTarget || event.target;
-    this.overlay?.show(event, target);
-    this.onShow.emit();
-  }
-  hide() {
-    this.overlay?.hide();
-    this.onHide.emit();
-  }
-
-  override toggleMenuItem(item: MenuItem, subMenu: HTMLElement) {
-    super.toggleMenuItem(item, subMenu);
-    if (subMenu)
+  override toggleMenuItem(e?: ToggleItemEvent) {
+    const { subMenu } = e;
+    super.toggleMenuItem(e);
+    if (subMenu) {
+      this.renderer.removeAttribute(subMenu, 'class');
+      this.renderer.addClass(subMenu, 'action-menu__submenu-wrapper');
       setTimeout(() => {
         const { top, left, right, bottom } = subMenu.getBoundingClientRect();
+
         if (right > this.window.outerWidth) {
           if (left < 0)
             this.renderer.addClass(
               subMenu,
-              'action-submenu--center-horizontal',
+              'action-menu__submenu-wrapper--center-horizontal',
             );
-          else this.renderer.addClass(subMenu, 'action-submenu--left');
+          else
+            this.renderer.addClass(
+              subMenu,
+              'action-menu__submenu-wrapper--left',
+            );
         }
         if (bottom > this.window.outerWidth) {
           if (top < 0)
-            this.renderer.addClass(subMenu, 'action-submenu--center-vertical');
-          else this.renderer.addClass(subMenu, 'action-submenu--top');
+            this.renderer.addClass(
+              subMenu,
+              'action-menu__submenu-wrapper--center-vertical',
+            );
+          else
+            this.renderer.addClass(
+              subMenu,
+              'action-menu__submenu-wrapper--top',
+            );
         }
       });
-  }
-
-  clickItem(event: any, item: MenuItem) {
-    if (item.disabled) return;
-    this.closeMenu();
-    this.onClickItem.emit(item);
-    if (item.command)
-      return item.command({
-        originalEvent: event,
-        item,
-      });
-  }
-  override closeMenu(item?: InfMenuItem): void {
-    super.closeMenu(item);
-    if (this.overlay) this.overlay.hide();
-  }
-
-  protected override getClickedTargetisFromComponent(event: PointerEvent) {
-    const target = <HTMLElement>event.target;
-    return (
-      this.el.nativeElement !== target &&
-      !this.el.nativeElement.contains(target) &&
-      !target.closest('.action-menu')
-    );
+    }
   }
 }

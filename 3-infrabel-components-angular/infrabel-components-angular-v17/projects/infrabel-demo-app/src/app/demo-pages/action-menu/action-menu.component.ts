@@ -49,7 +49,7 @@ export class DemoActionMenuComponent {
           {
             icon: 'far fa-objects-align-left',
             label: 'Sub action 1',
-            routerLink: '/',
+            routerLink: '/action-menu',
           },
           { separator: true },
           {
@@ -78,6 +78,9 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-paste',
         label: 'Duplicate',
+        command: () => {
+          console.log('command');
+        },
       },
       { separator: true },
       {
@@ -88,9 +91,13 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-sparkles',
         label: 'More actions',
+        command: () => {
+          console.log('command');
+        },
       },
       { separator: true },
       { label: 'Disabled', disabled: true },
     ];
   }
 }
+

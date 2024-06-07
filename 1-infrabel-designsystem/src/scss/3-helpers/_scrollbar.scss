@@ -6,52 +6,52 @@
     display: none;
   }
   & {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
   }
 }
 
-@mixin make-custom-scrollbar($direction: 'y') {
-    overflow-#{$direction}: auto;
+@mixin make-custom-scrollbar($direction: "y") {
+  overflow-#{$direction}: auto;
 
+  @include no-touch-device {
     /* width */
     &::-webkit-scrollbar {
-      @if($direction == 'x') {
-        height: 8px;
-      }
-      @else {
-        width: 8px;
+      @if ($direction == "x") {
+        height: 12px;
+      } @else {
+        width: 12px;
       }
     }
-    
+  
     /* Track */
     &::-webkit-scrollbar-track {
       border-radius: 10rem;
       background: var(--theme-border-divider);
     }
-    
+  
     /* Handle */
     &::-webkit-scrollbar-thumb {
       background: var(--theme-primary);
       border-radius: 10rem;
     }
-    
+  
     /* Handle on hover */
     &::-webkit-scrollbar-thumb:hover {
-        background: var(--theme-primary);
+      background: var(--theme-primary);
     }
+  }
 }
-
 
 // Styles
 // ----------------------------------------------------------------
 
 .overflow-scroll-y {
   padding-right: var(--spacing-s);
-  @include make-custom-scrollbar('y');
+  @include make-custom-scrollbar("y");
 }
 
 .overflow-scroll-x {
   padding-bottom: var(--spacing-s);
-  @include make-custom-scrollbar('x');
+  @include make-custom-scrollbar("x");
 }

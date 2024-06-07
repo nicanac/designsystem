@@ -1,5 +1,5 @@
 import { MenuItem } from 'primeng/api';
-import { User, FaqItem, ShoppingBasketItem, InfMenuItem } from '../public-api';
+import { User, ShoppingBasketItem, InfMenuItem } from '../public-api';
 import { TranslateService } from '@ngx-translate/core';
 const randomDate = (start: Date, end: Date) =>
   new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
@@ -7,6 +7,10 @@ export const catalogItems: MenuItem[] = [
   {
     label: 'ICT',
     url: 'https://servicecatalog.infrabel.be/web/',
+  },
+  {
+    label: 'Current link',
+    url: '/header-navigation',
   },
 ];
 
@@ -45,28 +49,27 @@ export const userMenuItems = (translate: TranslateService) => [
     url: 'https://infrabel.be',
     icon: 'far fa-cog',
   },
-  { separator: true },
   {
     label: translate.instant('app.logout'),
     url: 'https://infrabel.be',
     icon: 'fa fa-sign-out',
   },
 ];
-
-export const faqItems: FaqItem[] = [
-  {
-    title: 'app.faq',
-    description: 'app.faqText',
-  },
-  {
-    title: 'app.faq',
-    description: 'app.faqText',
-  },
-  {
-    title: 'app.faq',
-    description: 'app.faqText',
-  },
-];
+//
+// export const faqItems: FaqItem[] = [
+//   {
+//     title: 'app.faq',
+//     description: 'app.faqText',
+//   },
+//   {
+//     title: 'app.faq',
+//     description: 'app.faqText',
+//   },
+//   {
+//     title: 'app.faq',
+//     description: 'app.faqText',
+//   },
+// ];
 export const randomNotifications = [
   {
     id: Math.random().toString(36).substring(2),
@@ -104,6 +107,11 @@ export const subnavItems: InfMenuItem[] = [
           { label: 'Ultra-thin Laptops', url: '/' },
           { label: 'Convertible Laptops', url: '/' },
           { label: 'Professional Laptops', url: '/' },
+          {
+            label: 'app.showAll',
+            url: '/',
+            isShowAll: true,
+          },
         ],
       },
       {
@@ -154,15 +162,14 @@ export const subnavItems: InfMenuItem[] = [
     summaryIcon: 'far fa-camera',
     summaryText: 'app.faqText',
     summaryBtnText: 'app.viewAll',
-    summaryBtnUrl: '/sub-navigation',
+    summaryBtnUrl: '/header-navigation',
     items: [
       {
         label: 'Some subItem group 1',
         items: [
           {
             label: 'Active internal link',
-            url: '/sub-navigation',
-            icon: 'far fa-sun',
+            url: '/header-navigation',
           },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
@@ -173,7 +180,11 @@ export const subnavItems: InfMenuItem[] = [
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'Show all', url: 'https://infrabel.be' },
+          {
+            label: 'app.showAll',
+            url: '/header-navigation',
+            isShowAll: true,
+          },
         ],
       },
       {
@@ -215,8 +226,7 @@ export const subnavItems: InfMenuItem[] = [
         items: [
           {
             label: 'Active internal link',
-            url: '/sub-navigation',
-            icon: 'far fa-sun',
+            url: '/header-navigation',
           },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
@@ -227,7 +237,11 @@ export const subnavItems: InfMenuItem[] = [
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'Show all', url: 'https://infrabel.be' },
+          {
+            label: 'app.showAll',
+            url: '/',
+            isShowAll: true,
+          },
         ],
       },
       {
@@ -252,7 +266,7 @@ export const subnavItems: InfMenuItem[] = [
       {
         label: 'Dolor sit 1',
         items: [
-          { label: 'Dolor sit 1.1', url: '/' },
+          { label: 'Dolor sit 1.1 with zy for search', url: '/' },
           { label: 'Dolor sit 1.2', url: '/' },
         ],
       },
@@ -409,9 +423,9 @@ export const subnavItems: InfMenuItem[] = [
   },
 
   {
-    label: 'Link with icon',
+    label: 'Current Link with icon',
     icon: 'far fa-camera',
-    url: 'https://infrabel.be',
+    url: '/header-navigation',
   },
   {
     label: 'External link',

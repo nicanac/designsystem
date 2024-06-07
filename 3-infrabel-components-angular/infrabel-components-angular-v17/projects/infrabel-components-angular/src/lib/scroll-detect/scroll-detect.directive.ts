@@ -7,7 +7,7 @@ import {
   Renderer2,
 } from '@angular/core';
 import { Sidebar } from 'primeng/sidebar';
-import { debounceTime, fromEvent } from 'rxjs';
+import { fromEvent, take } from 'rxjs';
 import { InfUtils } from '../../public-api';
 
 @Directive({
@@ -74,28 +74,33 @@ export class ScrollDetectDirective implements AfterViewInit {
   }
 
   private isScrollableX = () =>
-    this.element.scrollWidth !== this.element.clientWidth;
+    this.element?.scrollWidth !== this.element?.clientWidth;
   private isScrollableY = () =>
-    this.element.scrollHeight !== this.element.clientHeight;
+    this.element?.scrollHeight !== this.element?.clientHeight;
 
-  private isScrollingX = () => this.element.scrollLeft > 0;
-  private isScrollingY = () => this.element.scrollTop > 0;
+  private isScrollingX = () => this.element?.scrollLeft > 0;
+  private isScrollingY = () => this.element?.scrollTop > 0;
 
   private isScrollXEnded = () =>
-    this.element.scrollLeft + this.element.clientWidth >=
-    this.element.scrollWidth;
+    this.element?.scrollLeft + this.element?.clientWidth >=
+    this.element?.scrollWidth;
   private isScrollYEnded = () =>
-    this.element.scrollTop + this.element.clientHeight >=
+    this.element?.scrollTop + this.element?.clientHeight >=
     this.element.scrollHeight;
 
   private observeScroll() {
     fromEvent(this.element, 'scroll')
-      .pipe(this.destroy$())
+      .pipe(take(1), this.destroy$())
       .subscribe(() => {
+        fromEvent(this.element, 'scrollend')
+          .pipe(take(1), this.destroy$())
+          .subscribe(() => {
+            this.observeScroll();
+            this.toggleScrolling();
+            this.toggleScrollEnded();
+          });
         this.toggleScrolling();
         this.toggleScrollEnded();
-
-        debounceTime(50);
       });
   }
 
@@ -119,8 +124,15 @@ export class ScrollDetectDirective implements AfterViewInit {
   }
 
   private toggleOn(add: boolean, classToAdd: string) {
+    if (
+      !this.element ||
+      (add && this.element.classList.contains(classToAdd)) ||
+      (!add && !this.element.classList.contains(classToAdd))
+    )
+      return;
     add
       ? this.renderer.addClass(this.element, classToAdd)
       : this.renderer.removeClass(this.element, classToAdd);
   }
 }
+

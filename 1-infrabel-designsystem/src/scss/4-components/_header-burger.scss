@@ -1,23 +1,50 @@
 .header-burger {
+    position: relative;
     @include make-btn('text');
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--spacing-xs);
+    display: block;
     width: 4rem;
     height: 4rem;
     border-radius: 100rem;
 
-    @include media ('min', 'tablet') {
-        display: none;
+    &.--active {
+        background-color: var(--theme-button-transparent-surface-hover);
     }
 }
 
 .header-burger-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     display: block;
     width: 1.8rem;
     height: .2rem;
     border-radius: 10rem;
     background-color: var(--theme-text);
+    transition:  margin .1s .1s linear, opacity 0s 0s linear, transform .1s 0s linear ;
+
+    &:first-child {
+        margin-top: -.6rem;
+    }
+    
+    &:last-child {
+        margin-top: .6rem;
+    }
+    
+    .header-burger.--active & {
+        margin: 0;
+        transition:  margin .1s linear, opacity 0s .1s linear, transform .1s .1s linear ;
+
+        &:nth-child(2) {
+            opacity: 0;
+        }
+        
+        &:first-child {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        &:last-child {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+    }
+   
 }
