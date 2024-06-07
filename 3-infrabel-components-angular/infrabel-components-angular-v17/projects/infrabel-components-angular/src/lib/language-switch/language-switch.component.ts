@@ -8,6 +8,7 @@ import {
   OnInit,
   Output,
   Renderer2,
+  booleanAttribute,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
@@ -27,7 +28,8 @@ import { LanguageOption, LanguageService } from './language.service';
 })
 export class LanguageSwitchComponent implements OnInit {
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
-  @Input() context: any = null;
+  @Input({ transform: booleanAttribute }) isFull: boolean;
+  @Input() context: string;
   private _langs: Array<LanguageOption>;
   private destroy$ = InfUtils.destroy();
 

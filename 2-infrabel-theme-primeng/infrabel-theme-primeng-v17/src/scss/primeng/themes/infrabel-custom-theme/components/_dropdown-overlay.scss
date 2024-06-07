@@ -1,27 +1,36 @@
 .p-overlay {
-    background: var(--theme-bg-page-lvl-100);
-    box-shadow: var(--shadow-s);
-    border-radius: var(--radius-l);
-    padding: 0;
-    margin-bottom: 0;
+  background: var(--theme-bg-page-lvl-100);
+  box-shadow: var(--shadow-s);
+  border-radius: var(--radius-l);
+  padding: 0;
+  margin-bottom: 0;
 
-    &:has(.p-autocomplete-items:empty) {
-        display: none;
+  &:has(.p-autocomplete-items:empty) {
+    display: none;
+  }
+
+
+  &:not(.p-overlay--calendar) {
+    &.p-overlay--bottom {
+      margin-top: var(--spacing-s) !important;
     }
 
-    &:not(.p-overlay--calendar) {
-        &.p-overlay--bottom {
-            margin-top: var(--spacing-s) !important;
-        }
-        
-        &.p-overlay--top {
-            margin-top: calc(#{var(--spacing-s)} * -1) !important;
-        }
+    &.p-overlay--top {
+      margin-top: calc(#{var(--spacing-s)} * -1) !important;
     }
+  }
+  
+  &--is-bottom {
+    margin-top: var(--spacing-s) !important;
+  }
+
+  &--is-top {
+    margin-top: calc(#{var(--spacing-s)} * -1) !important;
+  }
 }
 
 .p-overlay-content {
-    padding-right: var(--spacing-s);
-    padding-top: var(--spacing-s);
-    padding-bottom: var(--spacing-s);
+  padding-right: var(--spacing-s);
+  padding-top: var(--spacing-s);
+  padding-bottom: var(--spacing-s);
 }

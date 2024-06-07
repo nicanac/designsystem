@@ -15,7 +15,6 @@ import {
   ShoppingBasketComponent,
   PushNotificationsComponent,
   UserMenuComponent,
-  HelpComponent,
   FirstCapPipe,
   ThemeSwitchComponent,
   LanguageSwitchComponent,
@@ -23,8 +22,14 @@ import {
   EnvDirective,
   SwipeDirective,
   ScrollDetectDirective,
+  BurgerComponent,
+  LinkComponent,
+  MegaMenuComponent,
+  SearchNavComponent,
+  MegaMenuMobileComponent,
+  InfBadgeDirective,
+  LabelTextDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { HelpTemplateComponent } from './components/help-template/help-template.component';
 import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
 import { SearchTemplateComponent } from './components/search-template/search-template.component';
@@ -32,15 +37,17 @@ import { InputTextModule } from 'primeng/inputtext';
 import { envMapper } from 'src/app/app.component';
 import {
   catalogItems,
-  faqItems,
   randomNotifications,
   searchDataToFilter,
   userMenuItems,
   user,
   shoppingBasketItems,
+  subnavItems,
 } from '../../../../../infrabel-components-angular/src/lib/data-utils';
 import { NgTemplateOutlet } from '@angular/common';
 import { SidebarModule } from 'primeng/sidebar';
+import { InputSwitchModule } from 'primeng/inputswitch';
+import { BadgeModule } from 'primeng/badge';
 type NavType = 'default' | 'custom' | 'link';
 
 @Component({
@@ -51,21 +58,29 @@ type NavType = 'default' | 'custom' | 'link';
   imports: [
     AppnameLogoComponent,
     ButtonModule,
+    BadgeModule,
+    BurgerComponent,
     CatalogComponent,
     DemoPageTitleComponent,
     EnvDirective,
     FirstCapPipe,
     FormsModule,
-    HelpComponent,
-    HelpTemplateComponent,
+    InfBadgeDirective,
     InputTextModule,
+    InputSwitchModule,
+    LabelTextDirective,
+    LinkComponent,
+    LabelTextDirective,
     LanguageSwitchComponent,
+    MegaMenuComponent,
+    MegaMenuMobileComponent,
     NgTemplateOutlet,
     NotificationsTemplateComponent,
     PushNotificationsComponent,
     RadioButtonModule,
     ScrollDetectDirective,
     SearchBarComponent,
+    SearchNavComponent,
     SearchTemplateComponent,
     SidebarModule,
     ShoppingBasketComponent,
@@ -83,8 +98,7 @@ export class HeaderNavigationComponent {
   shoppingBasketComponent: ShoppingBasketComponent;
   @ViewChild('notificationsComponent')
   notificationsComponent: PushNotificationsComponent;
-  @ViewChild('helpComponent') helpComponent: HelpComponent;
-
+  subnavItems = subnavItems;
   envMapper = envMapper;
   envName = this.config.envName;
   envNameInput = this.envName;
@@ -92,25 +106,25 @@ export class HeaderNavigationComponent {
   environment = Environment;
   environmentGroup = EnvironmentGroup as Record<string, string>;
   environmentKeys = Object.keys(envMapper) as Environment[];
-  isHelpDialogVisible = false;
   isSearchDialogVisible = false;
   showNotifButtons = false;
   searchResult: string;
   searchDataToFilter = searchDataToFilter;
   user = user;
-  faqItems = faqItems;
   catalogItems = catalogItems;
   randomNotifications = randomNotifications;
   userMenuItems: MenuItem[] = [];
   shoppingBasketItems: ShoppingBasketItem[] = [];
   notifications: Notification[] = [];
-  helpType: NavType = 'default';
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
   showIcon = true;
   isMobileNavVisible = false;
-
+  searchTerm = '';
+  shoppingBasketItemsNumber = shoppingBasketItems.length.toString();
+  notificationsNumber = this.notifications.length.toString();
+  showSubNav = false;
   constructor(
     public config: ConfigService,
     private translate: TranslateService,
@@ -162,10 +176,8 @@ export class HeaderNavigationComponent {
     this.userMenuItems = [];
     this.shoppingBasketItems = [];
     this.notifications = [];
-    this.isHelpDialogVisible = false;
     this.searchResult = undefined;
     this.searchType = 'default';
-    this.helpType = 'default';
     this.notificationsType = 'default';
     this.shoppingBasketType = 'default';
     this.showNotifButtons = false;
@@ -217,10 +229,6 @@ export class HeaderNavigationComponent {
   setEnvGroup() {
     this.envNameInput = this.envName;
     this.envGroup = envMapper[this.envName];
-  }
-
-  toggleMobile() {
-    this.isMobileNavVisible = !this.isMobileNavVisible;
   }
 }
 

@@ -12,7 +12,7 @@ export class AppnameLogoComponent {
   @Input() shortTitle: string;
   @Input() acroTitle: string;
   @Input({ transform: booleanAttribute }) showLogoAcro = false;
-  @Input() logoColor = '#02BCF0';
+  @Input() logoColor : string;
   @HostBinding('class')
   className = 'appname-logo';
   @HostBinding('class.appname-logo--acro') get classAcroName() {

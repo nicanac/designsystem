@@ -1,12 +1,27 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { UserMenuComponent } from './user-menu.component';
-import { DebugElement } from '@angular/core';
+import { User, UserMenuComponent } from './user-menu.component';
+import { Component, DebugElement, viewChild } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-
+@Component({
+  template: `<inf-user-menu
+    #userMenu
+    [user]="user"
+    [model]="model"
+    [showIcon]="showIcon"
+  />`,
+  standalone: true,
+  imports: [UserMenuComponent],
+})
+class UserWrapperComponent {
+  user: User;
+  showIcon = false;
+  userMenu = viewChild<UserMenuComponent>('userMenu');
+  model = <any>[];
+}
 describe('UserMenuComponent', () => {
-  let component: UserMenuComponent;
-  let fixture: ComponentFixture<UserMenuComponent>;
+  let component: UserWrapperComponent;
+  let fixture: ComponentFixture<UserWrapperComponent>;
   const mockUser = { fullname: 'John Doe' };
 
   const byCss = (
@@ -16,59 +31,59 @@ describe('UserMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, UserMenuComponent],
+      imports: [NoopAnimationsModule, UserMenuComponent, UserWrapperComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(UserMenuComponent);
+    fixture = TestBed.createComponent(UserWrapperComponent);
     component = fixture.componentInstance;
   });
 
   it('should create UserMenuComponent', () => {
     console.log('whitout INIT', fixture.debugElement.nativeElement.outerHTML);
-    expect(component).toBeTruthy();
+    expect(component.userMenu).toBeTruthy();
   });
 
-  describe('should display or not button and tieredMenu', () => {
-    it('should render button and tieredMenu when model is provided', () => {
+  describe('should display or not button and overlayPanel', () => {
+    it('should render button and overlayPanel when model is provided', () => {
       component.model = [{ label: 'Label', icon: ' Icon' }];
       fixture.detectChanges();
 
       const buttonElement = byCss('p-button');
-      const tieredMenuElement = byCss('p-tieredMenu');
+      const overlayPanelElement = byCss('p-overlayPanel');
 
       expect(buttonElement).toBeTruthy();
-      expect(tieredMenuElement).toBeTruthy();
+      expect(overlayPanelElement).toBeTruthy();
     });
-    it('should not render button and tieredMenu when model is empty', () => {
+    it('should not render button and overlayPanel when model is empty', () => {
       component.model = [];
       fixture.detectChanges();
 
       const buttonElement = byCss('p-button');
-      const tieredMenuElement = byCss('p-tieredMenu');
+      const overlayPanelElement = byCss('p-overlayPanel');
 
       expect(buttonElement).toBeFalsy();
-      expect(tieredMenuElement).toBeFalsy();
+      expect(overlayPanelElement).toBeFalsy();
     });
 
-    it('should not render button and tieredMenu when model is undefined', () => {
+    it('should not render button and overlayPanel when model is undefined', () => {
       component.model = undefined;
       fixture.detectChanges();
 
       const buttonElement = byCss('p-button');
-      const tieredMenuElement = byCss('p-tieredMenu');
+      const overlayPanelElement = byCss('p-overlayPanel');
 
       expect(buttonElement).toBeFalsy();
-      expect(tieredMenuElement).toBeFalsy();
+      expect(overlayPanelElement).toBeFalsy();
     });
-    it('should not render button and tieredMenu when model is null', () => {
+    it('should not render button and overlayPanel when model is null', () => {
       component.model = null;
       fixture.detectChanges();
 
       const buttonElement = byCss('p-button');
-      const tieredMenuElement = byCss('p-tieredMenu');
+      const overlayPanelElement = byCss('p-overlayPanel');
 
       expect(buttonElement).toBeFalsy();
-      expect(tieredMenuElement).toBeFalsy();
+      expect(overlayPanelElement).toBeFalsy();
     });
   });
 

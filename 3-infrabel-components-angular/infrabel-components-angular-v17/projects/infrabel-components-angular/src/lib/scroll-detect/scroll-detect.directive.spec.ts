@@ -6,7 +6,8 @@ import { ScrollDetectDirective } from './scroll-detect.directive';
 
 @Component({
   template: ` <p-sidebar
-    infScrollDetect=".p-sidebar-content"
+    #sidebar
+    [infScrollDetect]="sidebar"
     visible="true"
   >
     <ng-template pTemplate="content"> </ng-template>
@@ -93,3 +94,4 @@ describe('ScrollDetectDirective', () => {
     expect(sidebarContent.classList).not.toContain('--scrolling-x');
   });
 });
+

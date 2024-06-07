@@ -2,27 +2,29 @@
   class="header-navigation"
   infEnv
   [envGroup]="envGroup"
-  [label]="envName"
+  [envLabel]="envName"
 >
   <div class="header-navigation-wrapper">
     <div class="header-navigation-bar">
-      <div class="header-logo">
+      <div class="header-logo env-logo">
         <inf-appname-logo
           title="Design System V3"
           shortTitle="DS.V3"
         ></inf-appname-logo>
       </div>
-  
+
       <span class="header-navigation-spacer"></span>
-  
+
       <inf-language-switch context="header" />
       <inf-theme-switch />
     </div>
   </div>
 </header>
 
-<div class="container">
-  <demo-menu></demo-menu>
+<div class="page-container">
+  <demo-menu 
+  infScrollDetect=".menu-scroller"
+  ></demo-menu>
   <div class="page-content">
     <main class="main">
       <router-outlet />

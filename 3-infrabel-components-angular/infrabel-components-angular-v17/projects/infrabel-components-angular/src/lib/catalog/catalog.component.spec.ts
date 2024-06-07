@@ -8,12 +8,12 @@ describe('CatalogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CatalogComponent]
-    })
-    .compileComponents();
-    
+      imports: [CatalogComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(CatalogComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('btnLabel', 'Catalog');
     fixture.detectChanges();
   });
 

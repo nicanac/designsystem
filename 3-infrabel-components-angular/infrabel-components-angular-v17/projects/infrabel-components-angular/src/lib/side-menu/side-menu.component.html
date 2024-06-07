@@ -1,0 +1,84 @@
+<div class="side-menu__container">
+  <div class="side-menu__header">
+    <div class="side-menu__logo env-logo">
+      <a href="">
+        <inf-appname-logo
+          shortTitle="DS.V3"
+          acroTitle="DS"
+          [showLogoAcro]="!visible()"
+        ></inf-appname-logo>
+      </a>
+    </div>
+    <p-button
+      #btn
+      icon="fa fa-chevron-left"
+      styleClass="--action-button side-menu__toggle"
+      (click)="toggleMenu()"
+    ></p-button>
+  </div>
+
+  <nav class="side-menu__main">
+    @if (showSearchNav) {
+      <inf-search-nav
+        [(term)]="searchTerm"
+        class="collapsed-hidden"
+      ></inf-search-nav>
+    }
+    @if (
+      notifications &&
+      !!notificationsUrl &&
+      (!searchTerm() ||
+        ('infrabel.notifications' | translate | lowercase).includes(
+          searchTerm() | lowercase
+        ))
+    ) {
+      <div class="side-menu__item side-menu__item--level-0">
+        <inf-link
+          linkLabel="infrabel.notifications"
+          icon="far fa-bell"
+          [url]="notificationsUrl()"
+          infBadge
+          [value]="unreadNumber"
+          (onClick)="clickNotification()"
+          styleClass="side-menu__link side-menu__link--level-0"
+        ></inf-link>
+      </div>
+    }
+    @if (model) {
+      <inf-nav
+        classPrefix="side-menu"
+        #nav
+        [model]="processedModel() | filterNav: searchTerm() : isInputSearch"
+        [styleClass]="styleClass()"
+        (onClickItem)="clickItem($event)"
+        (onKeydown)="keydown($event)"
+      />
+    }
+  </nav>
+  <div
+    class="side-menu__footer flex flex-column gap-s"
+    #footer
+  >
+    <div class="flex-align-center justify-content-between py-m">
+      <span class="text-small collapsed-hidden">Color Theme</span>
+      <inf-theme-switch />
+    </div>
+
+    <div class="flex-align-center justify-content-between gap-s">
+      @if (user) {
+        <inf-user-menu
+          alignMenu="left"
+          [user]="user()"
+          [showIcon]="showUserIcon()"
+          [model]="userMenuItems()"
+          class="w-100"
+        />
+      }
+
+      <inf-language-switch
+        context="side-nav"
+        class="collapsed-hidden"
+      />
+    </div>
+  </div>
+</div>

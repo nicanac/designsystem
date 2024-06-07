@@ -1,63 +1,49 @@
-<div #container>
-  @if (model && model.length) {
-    <p-button
-      #btn
-      type="button"
-      [text]="true"
-      (click)="menu.toggle($event)"
-      styleClass="header-user-button"
-    >
-      <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
-      <i class="fas fa-caret-down"></i>
-    </p-button>
-    <p-tieredMenu
-      #menu
-      [infOverlay]="menu"
-      [infOverlayTrigger]="btn"
-      [model]="model"
-      [popup]="true"
-      appendTo="body"
-      styleClass="p-tieredmenu--small"
-    >
-      @if (itemTemplate) {
-        <ng-template
-          pTemplate="item"
-          let-item
-        >
-          <ng-template
-            *ngTemplateOutlet="itemTemplate; context: { $implicit: item }"
-          ></ng-template>
-        </ng-template>
-      }
-      <!-- @if(startTemplate) {
-    <ng-template pTemplate="start">
-      <ng-template *ngTemplateOutlet="startTemplate"></ng-template>
-    </ng-template>
-    } @if(endTemplate) {
-    <ng-template pTemplate="end">
-      <ng-template *ngTemplateOutlet="endTemplate"></ng-template>
-    </ng-template>
-    } -->
-    </p-tieredMenu>
+@if (model() && model().length) {
+  <p-button
+    #trigger
+    type="button"
+    [text]="true"
+    (click)="overlay.toggle($event)"
+    styleClass="header-user-button"
+  >
+    <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
+    <i class="fas fa-caret-down"></i>
+  </p-button>
+
+  <p-overlayPanel
+    #overlay
+    [infOverlay]="overlay"
+    [infOverlayAlign]="alignMenu()"
+    [infOverlayTrigger]="trigger"
+    [appendTo]="appendTo()"
+    [dismissable]="true"
+    styleClass="p-overlaypanel--small js-overlay"
+  >
+    <inf-nav
+      classPrefix="action-menu"
+      [model]="model()"
+      (onClickItem)="clickItem($event)"
+      (onKeydown)="keydown($event)"
+    />
+  </p-overlayPanel>
+} @else {
+  <div class="p-button header-user-button">
+    <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
+  </div>
+}
+<ng-template #userTemplate>
+  @if (showIcon()) {
+    <p-avatar
+      icon="fa fa-user"
+      shape="circle"
+    ></p-avatar>
   } @else {
-    <div class="p-button header-user-button">
-      <ng-container *ngTemplateOutlet="userTemplate"></ng-container>
-    </div>
+    <p-avatar
+      [image]="user()?.picture"
+      [label]="!user()?.picture && initials()"
+      shape="circle"
+    >
+    </p-avatar>
   }
-  <ng-template #userTemplate>
-    @if (showIcon) {
-      <p-avatar
-        icon="fa fa-user"
-        shape="circle"
-      ></p-avatar>
-    } @else {
-      <p-avatar
-        [image]="user?.picture"
-        [label]="!user?.picture && initials"
-        shape="circle"
-      >
-      </p-avatar>
-    }
-    <span>{{ user?.fullname }}</span>
-  </ng-template>
-</div>
+  <span>{{ user()?.fullname }}</span>
+</ng-template>

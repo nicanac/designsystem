@@ -1,23 +1,44 @@
 :root {
-    --header-height : 6.5rem;
-    --header-bar-height : 6.5rem;
+    --header-bar-height : 5.6rem;
     --header-menu-height : 4.4rem;
-
-    &:has(header .header-menu) {
-        @include media ('min', 'tablet') {
-            --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
-          }
-    }
-
+    --header-height : var(--header-bar-height);
+    
     --main-grid-maxwidth : 1920px;
     --main-grid-gap : var(--spacing-l);
     --main-grid-margin: var(--spacing-l); //16px
+    
+    --side-menu-width: 0;
+    
+    // Breakpoints
+    @each $break, $value in get-in-map($vars, 'breakpoints') {
+        &:has(#{header}.#{$break}\:hidden) {
+            @include media('min', $break) {
+            &:has(.side-menu) {
+                    --side-menu-width: 34rem;
+
+                    --header-height : 0 !important;
+                }
+                
+                &:has(.side-menu.--collapsed) {
+                    --side-menu-width: 6rem;
+                }
+            }
+        }
+    }
 
 
+    
     @include media('min', 'tablet') {
+        --header-bar-height : 6.5rem;
         --main-grid-margin: var(--spacing-xl); //20px
     }
 
+    @include media ('min', 'desktop') {
+        &:has(header .header-menu) {
+            --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
+        }
+    }
+    
     @include media('min', 'maxlayout') {
         --main-grid-gap : var(--spacing-xl);
     }

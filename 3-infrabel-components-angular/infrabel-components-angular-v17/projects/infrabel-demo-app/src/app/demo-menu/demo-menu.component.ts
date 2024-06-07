@@ -6,12 +6,13 @@ import {
   Inject,
   OnInit,
   Renderer2,
+  viewChild,
 } from '@angular/core';
 import { Routes } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { ButtonModule } from 'primeng/button';
-import { MenuModule } from 'primeng/menu';
+import { Menu, MenuModule } from 'primeng/menu';
 import {
   visualsMediaRoutes,
   actionRoutes,
@@ -21,18 +22,24 @@ import {
   contentBlocksRoutes,
   overlaysRoutes,
   indicatorsRoutes,
-  directivesRoutes,
-  layoutsRoutes
+  layoutsRoutes,
 } from '../app.routes';
-import { InfUtils } from '../../../../infrabel-components-angular/src/public-api';
+import {
+  FilterNavPipe,
+  InfUtils,
+  SearchNavComponent,
+} from '../../../../infrabel-components-angular/src/public-api';
+import { fromEvent } from 'rxjs';
 
 @Component({
   selector: 'demo-menu',
   standalone: true,
   imports: [
+    FilterNavPipe,
     NgClass,
     NgTemplateOutlet,
     MenuModule,
+    SearchNavComponent,
     SharedModule,
     ButtonModule,
     TranslateModule,
@@ -42,7 +49,13 @@ import { InfUtils } from '../../../../infrabel-components-angular/src/public-api
 })
 export class DemoMenuComponent implements OnInit, AfterViewInit {
   items: MenuItem[] | undefined;
+  isInputSearch = false;
+  searchTerm = '';
+  scroller: Element;
+  menu = viewChild<Menu>('menu');
   private destroy$ = InfUtils.destroy();
+  private menuOffsetTop: number | undefined;
+  private storeOffsetTop = true;
 
   constructor(
     private el: ElementRef,
@@ -54,9 +67,16 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
     this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
       this.ngOnInit();
     });
+    fromEvent(this.doc.defaultView, 'popstate')
+      .pipe(this.destroy$())
+      .subscribe((e: PopStateEvent) => {
+        this.scroll();
+      });
   }
 
   ngOnInit() {
+    this.scroller = this.el.nativeElement.querySelector('.menu-scroller');
+
     this.items = [
       {
         label: '📷 ' + this.translate.instant('app.visuals'),
@@ -92,10 +112,6 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
       },
 
       {
-        label: '📌 ' + 'Directives',
-        items: this.mapRoutes(directivesRoutes),
-      },
-      {
         label: '🖥️ ' + 'Layouts',
         items: this.mapRoutes(layoutsRoutes),
       },
@@ -103,22 +119,42 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.el.nativeElement.scrollTo({
-      top: this.doc
-        .getElementById(
-          'menu-' + this.doc.defaultView.location.pathname.replace('/', ''),
-        )
-        .closest('li').offsetTop,
-      behavior: 'smooth',
+    this.scroller.addEventListener('scroll', (event: any) => {
+      if (this.storeOffsetTop) {
+        this.menuOffsetTop = this.scroller.scrollTop;
+      }
     });
+    this.scroll();
+    this.renderer.removeAttribute(
+      this.menu().listViewChild.nativeElement,
+      'tabindex',
+    );
   }
 
   toggleMenu() {
-    if (!this.el.nativeElement.classList.value.includes('--is-hidden'))
-      this.renderer.addClass(this.el.nativeElement, '--is-hidden');
-    else this.renderer.removeClass(this.el.nativeElement, '--is-hidden');
+    if (!this.el.nativeElement.classList.value.includes('--collapsed')) {
+      this.renderer.addClass(this.el.nativeElement, '--collapsed');
+      this.storeOffsetTop = false;
+    } else {
+      this.renderer.removeClass(this.el.nativeElement, '--collapsed');
+      this.scroller.scrollTo({
+        top: this.menuOffsetTop,
+      });
+      this.storeOffsetTop = true;
+    }
   }
+  private scroll() {
+    this.menuOffsetTop =
+      this.doc
+        .getElementById(
+          'menu-' + this.doc.defaultView.location.pathname.replace('/', ''),
+        )
+        .closest('li').offsetTop - 86;
 
+    this.scroller.scrollTo({
+      top: this.menuOffsetTop,
+    });
+  }
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({
       label: <string>x.title,

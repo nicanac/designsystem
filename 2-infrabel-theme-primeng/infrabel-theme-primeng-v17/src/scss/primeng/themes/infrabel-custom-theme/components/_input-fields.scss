@@ -1,53 +1,53 @@
-// Mixins
-// ----------------------------------------------------------------
+// // Mixins
+// // ----------------------------------------------------------------
 
-@mixin p-input-basefix {
-    border-radius: var(--radius-s);
-    padding: var(--spacing-m);
-    width: 100%;
-    min-width: 11rem;
-}
+// @mixin p-input-basefix {
+//     border-radius: var(--radius-s);
+//     padding: var(--spacing-m);
+//     width: 100%;
+//     min-width: 11rem;
+// }
 
-// Styles
-// ----------------------------------------------------------------
+// // Styles
+// // ----------------------------------------------------------------
 
-.p-inputwrapper {
-    width: 100%;
-}
-.p-inputtext {
-    @include p-input-basefix;
+// .p-inputwrapper {
+//     width: 100%;
+// }
+// .p-inputtext {
+//     @include p-input-basefix;
 
-    &:focus-visible {
-        outline: dashed var(--theme-focus-outline) 1.5px;
-        outline-offset: 0.2rem;
-    }
+//     &:focus-visible {
+//         outline: dashed var(--theme-focus-outline) 1.5px;
+//         outline-offset: 0.2rem;
+//     }
     
-    .p-input-icon-left & {
-        padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
-    }
+//     .p-input-icon-left & {
+//         padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+//     }
 
-    .p-input-icon-right & {
-        padding-right: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
-    }
+//     .p-input-icon-right & {
+//         padding-right: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+//     }
 
-    &:disabled {
-        border-color: var(--theme-disabled-text);
-        background-color: var(--theme-input-disabled-surface);
-        color: var(--theme-disabled-text);
-        pointer-events: none;
+//     &:disabled {
+//         border-color: var(--theme-disabled-text);
+//         background-color: var(--theme-input-disabled-surface);
+//         color: var(--theme-disabled-text);
+//         pointer-events: none;
         
-        &::placeholder {
-            color: var(--theme-input-disabled-placeholder);
-            opacity: 1;
-        }
+//         &::placeholder {
+//             color: var(--theme-input-disabled-placeholder);
+//             opacity: 1;
+//         }
 
-        & + .far {
-            pointer-events: none;
-        }
-    }
-}
+//         & + .far {
+//             pointer-events: none;
+//         }
+//     }
+// }
 
-.p-inputtextarea {
-    resize: none;
-    height: var(--spacing-section-xxl);
-}
+// .p-inputtextarea {
+//     resize: none;
+//     height: var(--spacing-section-xxl);
+// }

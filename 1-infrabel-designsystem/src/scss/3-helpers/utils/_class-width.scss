@@ -1,0 +1,6 @@
+@for $i from 0 through 10 {
+    $percentage: $i * 10;
+    .w-#{$percentage} {
+      width: $percentage * 1%;
+    }
+  }

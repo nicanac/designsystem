@@ -1,12 +1,8 @@
 header {
-  --env-color: var(--color-cyan);
-  --env-opacity: 0;
-
-  &:not([ng-reflect-env-group=""]) {
-
+  &[ng-reflect-env-group]:not([ng-reflect-env-group=""]) {
     .--action-button {
       &, &:hover {
-        background-color: var(--theme-bg-items);
+          background-color: var(--theme-bg-items);
       }
     }
   }
@@ -40,16 +36,6 @@ header {
   padding: 0 var(--main-grid-margin);
   border-bottom: var(--theme-border-divider) solid 1px;
 
-  .p-chip--solid {
-    background-color: var(--env-color);
-  }
-
-  .appname-logo {
-    svg path {
-      fill: var(--env-color);
-    }
-  }
-
 }
 
 .header-navigation-wrapper {
@@ -63,9 +49,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-l);
+  gap: var(--spacing-m);
   width: 100%;
   height: var(--header-bar-height);
+
+  @include media('min', 'tablet') {
+    gap: var(--spacing-m);
+  }
 
   & > * {
     flex-shrink: 0;

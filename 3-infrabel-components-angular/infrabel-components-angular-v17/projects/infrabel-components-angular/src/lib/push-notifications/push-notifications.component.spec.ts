@@ -351,7 +351,7 @@ describe('PushNotificationsComponent', () => {
     });
   });
 
-  describe('HelpComponent with seeAll Button, clearAll Button:', () => {
+  describe('PushNotificationsComponent with seeAll Button, clearAll Button:', () => {
     it('should render one InfLinkComponent and one clear button when url is provided and type is default or custom', () => {
       component.notifications = [
         {
@@ -446,7 +446,7 @@ describe('PushNotificationsComponent', () => {
         expect(clickNotificationSpy).toHaveBeenCalled();
       });
     });
-    describe('HelpComponent with show/hide Notifications button:', () => {
+    describe('PushNotificationsComponent with show/hide Notifications button:', () => {
       it('should render unreadNumber with value 0 when emit toggle event', () => {
         component.notifications = [
           {
