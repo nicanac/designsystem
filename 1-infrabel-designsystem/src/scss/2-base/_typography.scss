@@ -75,10 +75,15 @@ p {
   line-height: 1.45;
 }
 
-strong, b {
+strong, b, .bold {
   font-weight: 600;
 }
 
+.bolder,
+strong.bolder,
+b.bolder {
+  font-weight: 700;
+}
 .text-small {
   @include text-small;
 }
