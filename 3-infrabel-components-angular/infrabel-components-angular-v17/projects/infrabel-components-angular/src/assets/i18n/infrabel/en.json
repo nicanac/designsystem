@@ -19,6 +19,7 @@
     "openNav": "Open Navigation menu",
     "closeNav": "Close Navigation menu",
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "quantity": "Quantity",
     "remove": "Remove",
     "search": "Search..",
     "seeAll": "See all",
@@ -28,6 +29,7 @@
     "shoppingBasket.empty": "Your shopping basket is empty",
     "showBasket": "See Shopping basket",
     "showNotifications": "Show notifications",
+    "to": "to",
     "units": {
       "hour": {
         "long": "hour",

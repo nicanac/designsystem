@@ -19,6 +19,7 @@
     "openNav": "Open Navigation menu",
     "closeNav": "Close Navigation menu",
     "pageReport": "{first} tot {last} weergegeven van {totalRecords}",
+    "quantity": "Kwantiteit",
     "remove": "Verwijder",
     "search": "Zoek",
     "seeAll": "Alles weergeven",
@@ -28,6 +29,7 @@
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
     "showBasket": "Winkelmandje tonen",
     "showNotifications": "Show notifications",
+    "to": "tot",
     "units": {
       "hour": {
         "long": "uur",

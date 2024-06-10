@@ -9,17 +9,24 @@ import { TranslateModule } from '@ngx-translate/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-
+import { DatePipe } from '@angular/common';
+interface ShoppingBasketItemExtend extends ShoppingBasketItem {
+  title2: string;
+  itemDate: Date;
+  fromHour: Date;
+  toHour: Date;
+}
 @Component({
   selector: 'basket-page',
   standalone: true,
   imports: [
     ButtonModule,
     CounterDirective,
-    ShoppingBasketComponent,
+    DatePipe,
+    DemoPageTitleComponent,
     FormsModule,
     InputNumberModule,
-    DemoPageTitleComponent,
+    ShoppingBasketComponent,
     TranslateModule,
   ],
   templateUrl: './basket-page.component.html',
@@ -29,7 +36,7 @@ export class BasketPageComponent {
   showNotifButtons = false;
   emptyBasket: ShoppingBasketItem[] = [];
 
-  shoppingBasketItems: ShoppingBasketItem[] = [
+  shoppingBasketItems1: ShoppingBasketItem[] = [
     <ShoppingBasketItem>{
       id: Math.random().toString(36).substring(2),
       title: 'Shopping basket item',
@@ -40,8 +47,22 @@ export class BasketPageComponent {
     },
     <ShoppingBasketItem>{
       id: Math.random().toString(36).substring(2),
+      title: 'Shopping basket item',
+      icon: 'far fa-train',
+      numberOfItems: 1,
+    },
+    <ShoppingBasketItem>{
+      id: Math.random().toString(36).substring(2),
+      title: 'Shopping basket item',
+      description: 'Description is optional',
+      icon: 'far fa-train',
+      numberOfItems: 1,
+    },
+  ];
+  shoppingBasketItems2: ShoppingBasketItem[] = [
+    <ShoppingBasketItem>{
+      id: Math.random().toString(36).substring(2),
       title: 'Multipliable shopping basket item',
-      description: 'You can add multiple items of this SB item.',
       icon: 'far fa-train',
       numberOfItems: 2,
       maxNumberOfItems: 10,
@@ -49,10 +70,40 @@ export class BasketPageComponent {
     <ShoppingBasketItem>{
       id: Math.random().toString(36).substring(2),
       title: 'Multipliable shopping basket item',
-      description: 'You can add multiple items of this SB item.',
       icon: 'far fa-train',
-      numberOfItems: 4,
+      numberOfItems: 5,
+      maxNumberOfItems: 6,
+    },
+    <ShoppingBasketItem>{
+      id: Math.random().toString(36).substring(2),
+      title: 'Multipliable shopping basket item',
+      description: 'Description is optional',
+      icon: 'far fa-train',
+      numberOfItems: 2,
       maxNumberOfItems: 10,
+    },
+  ];
+  shoppingBasketItems3: ShoppingBasketItemExtend[] = [
+    <ShoppingBasketItemExtend>{
+      id: Math.random().toString(36).substring(2),
+      title: 'Antwerpen-Noord',
+      title2: 'Staatsspoorweg Stations',
+      itemDate: new Date(2042, 5, 5),
+      fromHour: new Date(2042, 5, 5, 10, 42),
+      toHour: new Date(2042, 5, 5, 16, 42),
+      icon: 'far fa-train',
+      numberOfItems: 1,
+    },
+    <ShoppingBasketItemExtend>{
+      id: Math.random().toString(36).substring(2),
+      title:
+        'Antwerpen-Noord with a very very long long name like this can happen',
+      title2: 'Staatsspoorweg Stations',
+      itemDate: new Date(2042, 5, 5),
+      fromHour: new Date(2042, 5, 5, 10, 42),
+      toHour: new Date(2042, 5, 5, 16, 42),
+      icon: 'far fa-train',
+      numberOfItems: 1,
     },
   ];
 

@@ -24,7 +24,7 @@ export interface ShoppingBasketItem {
   title: string;
   description: string;
   numberOfItems: number;
-  maxNumberOfItems: number;
+  maxNumberOfItems?: number;
   icon?: string;
 }
 
