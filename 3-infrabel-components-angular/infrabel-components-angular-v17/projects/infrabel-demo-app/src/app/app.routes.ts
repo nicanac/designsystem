@@ -70,14 +70,9 @@ export enum StatusClass {
 }
 
 export const visualsMediaRoutes: Routes = [
+
   {
-    path: '',
-    component: WelcomePageComponent,
-    title: 'Welcome',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: '',
+    path: 'app-name',
     component: AppnameLogoPageComponent,
     title: 'App Name',
     data: { statusClass: StatusClass.VALIDATED },
@@ -487,6 +482,12 @@ export const layoutsRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: WelcomePageComponent,
+    title: 'Design System' ,
+  },
+
   ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
