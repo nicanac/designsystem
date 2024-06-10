@@ -60,6 +60,10 @@ demo-menu .menu-header {
   padding-bottom: 100px;
   padding-left: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
   padding-right: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
+  min-height: calc(100dvh - #{var(--header-height)});
+  &:has(.section.--full) {
+    padding-bottom: 0;
+  }
 
   @include media('min', 'tablet') {
     body:has(.side-menu.--collapsed) & {
@@ -84,13 +88,18 @@ demo-menu .menu-header {
 
   &.--full {
     display: flex;
-    min-height: 100vh;
-
+    min-height: calc(100dvh - #{var(--header-height)});
+    
     &.--center {
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
+    }
+    &.--left {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
     }
   }
 
