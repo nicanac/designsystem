@@ -25,11 +25,6 @@ header {
   position: fixed;
   top: 0;
   left: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--spacing-l);
   width: 100%;
   z-index: zindex("header");
   background-color: var(--theme-menu-surface);

@@ -21,7 +21,7 @@
     @if (showSearchNav) {
       <inf-search-nav
         [(term)]="searchTerm"
-        class="collapsed-hidden mb-s"
+        class="collapsed-hidden mb-m"
       ></inf-search-nav>
     }
     @if (
@@ -83,3 +83,7 @@
     </div>
   </div>
 </div>
+<div
+  class="side-menu__mask"
+  (click)="toggleMenu()"
+></div>

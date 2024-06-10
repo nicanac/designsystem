@@ -127,10 +127,14 @@
       />
     </div>
   </div>
-  @if (showSubNav) {
+  @if (navigationType !== 'default') {
     <div class="header-navigation-wrapper max-desktop:hidden">
       <div class="header-sub-navigation">
-        <inf-mega-menu [model]="subnavItems" />
+        <inf-mega-menu
+          [model]="
+            navigationType === 'simple' ? simpleNavItems : complexNavItems
+          "
+        />
       </div>
     </div>
   }
@@ -148,7 +152,7 @@
   <inf-mega-menu-mobile
     showSearchNav
     [trigger]="burger"
-    [model]="subnavItems"
+    [model]="navigationType === 'simple' ? simpleNavItems : complexNavItems"
     [(visible)]="isMobileNavVisible"
     [searchTerm]="searchTerm"
     class="p-sidebar-content-main mega-menu-mobile"
@@ -237,12 +241,24 @@
     </div>
   </div>
   <div class="section-box align-left">
-    <p-inputSwitch
-      inputId="inputnav"
-      infLabelText="Toggle sub navigation"
-      infHasLabelLeft
-      [(ngModel)]="showSubNav"
-    />
+    <legend><strong>Sub Navigation:</strong></legend>
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="default"
+        [(ngModel)]="navigationType"
+        label="None"
+      ></p-radioButton>
+      <p-radioButton
+        value="simple"
+        [(ngModel)]="navigationType"
+        label="Simple"
+      ></p-radioButton>
+      <p-radioButton
+        value="complex"
+        [(ngModel)]="navigationType"
+        label="Mega Menu"
+      ></p-radioButton>
+    </div>
   </div>
   <div class="section-box align-left">
     <legend><strong>Search type:</strong></legend>

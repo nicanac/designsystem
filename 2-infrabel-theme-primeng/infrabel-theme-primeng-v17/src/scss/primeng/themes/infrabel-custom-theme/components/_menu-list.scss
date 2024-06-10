@@ -25,12 +25,12 @@
     position: relative;
 
     &:before {
-      content:'';
+      content: "";
       position: absolute;
       top: 0;
       left: calc(#{var(--main-grid-margin)} * -1);
       display: block;
-      width: .4rem;
+      width: 0.4rem;
       height: var(--menu-item-height);
       background-color: var(--theme-menu-indicator-surface);
       border-top-right-radius: var(--radius-s);
@@ -63,12 +63,10 @@
     &--level-1:has(button.--active),
     &--level-2:has(button.--active) {
       &::before {
-        opacity: .8;
+        opacity: 0.8;
       }
     }
-
   }
-
 
   &__link {
     &:not(.p-button-link) {
@@ -78,7 +76,7 @@
       align-items: center;
       gap: var(--spacing-m);
       padding: var(--spacing-s);
-      
+
       height: var(--menu-item-height);
       @include text-default;
       font-weight: 400;
@@ -96,7 +94,7 @@
         color: var(--theme-menu-item-hover-text);
         background-color: var(--theme-menu-item-hover-surface);
       }
-  
+
       &:not(.--active):focus-visible {
         background-color: transparent;
       }
@@ -104,12 +102,11 @@
       &:focus-visible {
         @include button-focus;
       }
-  
-  
+
       &.--active {
         font-weight: 600;
       }
-  
+
       .fa,
       .far,
       .fas {
@@ -117,7 +114,6 @@
         color: currentColor;
       }
     }
-
 
     &--level-0 {
       &:not(.p-button-link) {
@@ -149,7 +145,7 @@
       }
 
       &.--active,
-      .--collapsed &.--expanded  {
+      .--collapsed &.--expanded {
         &,
         &:hover {
           color: var(--theme-menu-item-active-text);
@@ -165,7 +161,7 @@
 
       &:not(.p-button-link).--active {
         &::before {
-          opacity: .8;
+          opacity: 0.8;
         }
       }
     }
@@ -206,14 +202,11 @@
       padding-bottom: var(--menu-list-spacing);
 
       .mega-menu-mobile__list--level-1 > li:last-child & {
-          border: none;
+        border: none;
       }
-      
     }
   }
 }
-
-
 
 // Menu Mobile only
 .mega-menu-mobile {
@@ -238,7 +231,7 @@
   &__submenu-wrapper {
     &--level-0 {
       padding-bottom: var(--menu-list-spacing);
-      
+
       &::before {
         content: "";
         position: absolute;
@@ -256,7 +249,6 @@
   }
 }
 
-
 // Side Nav only
 .side-menu {
   --menu-list-spacing: var(--spacing-s);
@@ -265,7 +257,7 @@
 
   &.--collapsed {
     --menu-item-height: 4rem;
-    --menu-list-spacing: var(--spacing-m);
+    --menu-list-spacing: var(--spacing-s);
     --icon-button-size: var(--menu-item-height);
   }
 
@@ -279,7 +271,7 @@
       transform: translate(-100%, 0) scaleX(-1);
 
       .--collapsed & {
-        left: calc(100% + #{var(--spacing-s)} );
+        left: calc(100% + #{var(--spacing-s)});
       }
     }
   }
@@ -300,7 +292,9 @@
         align-content: center;
       }
 
-      .fa, .far, .fas {
+      .fa,
+      .far,
+      .fas {
         justify-self: center;
 
         .--collapsed & {
@@ -314,14 +308,14 @@
         @include text-small;
         height: var(--menu-item-height-small);
       }
-      
+
       &:has(:only-child) {
         display: grid;
         grid-template-columns: var(--icon-button-size) 1fr;
         align-content: center;
 
         &::after {
-          content:' ';
+          content: " ";
           order: -1;
         }
       }
@@ -331,27 +325,26 @@
         background-color: var(--theme-menu-item-hover-surface);
       }
     }
-    
+
     .p-badge {
       top: 50%;
       right: var(--spacing-m);
       transform: translate(0, -50%);
 
       .--collapsed & {
-        top: .5rem;
-        right: .5rem;
-        width: .9rem;
-        height: .9rem;
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 0.9rem;
+        height: 0.9rem;
         padding: 0;
         min-width: 0;
         color: transparent;
-        transform: translate(0,0);
+        transform: translate(0, 0);
         outline: solid var(--theme-menu-surface) 2px;
       }
     }
 
     .--collapsed & {
-
       width: var(--menu-item-height);
       height: var(--menu-item-height);
       overflow: hidden;
@@ -392,18 +385,17 @@
         transform: none;
         left: calc(#{var(--spacing-m)} * -1);
       }
-    
+
       .side-menu__link {
         width: auto;
         display: flex;
         align-items: center;
         gap: var(--spacing-s);
         padding: var(--spacing-s);
-             
+
         &:has(:only-child)::after {
           display: none;
         }
-
       }
     }
   }

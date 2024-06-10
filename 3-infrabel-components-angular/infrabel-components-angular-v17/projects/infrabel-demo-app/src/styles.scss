@@ -4,20 +4,30 @@
 :root {
   --demo-side-menu-width: 28rem;
   --demo-content-width: 840px;
-  @include media("max", "tablet") {
-  }
 }
 
 body:has(demo-menu.--collapsed) {
   --demo-side-menu-width: 5.6rem;
 
-  :has(inf-side-menu) {
-    --demo-side-menu-width: var(--side-menu-width);
-  }
 }
 
 body:has(inf-side-menu) {
-  --demo-side-menu-width: var(--side-menu-width);
+  &,
+  &:has(demo-menu.--collapsed) {
+    --demo-side-menu-width: 0;
+
+    @include media('min', 'tablet') {
+      --demo-side-menu-width: var(--side-menu-collapsed-width);
+      --demo-side-menu-width: 5.6rem
+   
+    }
+    @include media('min', 800) {
+      --demo-side-menu-width: 5.6rem
+    }
+    @include media('min', 'large') {
+      --demo-side-menu-width: var(--side-menu-width);
+    }
+  }
 
   app-root > header,
   demo-menu {
@@ -31,15 +41,8 @@ body:has(inf-side-menu) {
 
   &:has(demo-menu) {
     padding-left: var(--demo-side-menu-width);
-
-    @include media("max", 800) {
-      padding-left: 5.6rem;
-
-      &:has(inf-side-menu) {
-        padding-left: var(--demo-side-menu-width);
-      }
-    }
   }
+
   }
 
 .page-content {
@@ -60,13 +63,9 @@ demo-menu .menu-header {
   padding-bottom: 100px;
   padding-left: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
   padding-right: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
-  min-height: calc(100dvh - #{var(--header-height)});
-  &:has(.section.--full) {
-    padding-bottom: 0;
-  }
 
   @include media('min', 'tablet') {
-    body:has(.side-menu.--collapsed) & {
+    body:has(.side-menu) & {
       padding-left: calc(2.8rem + #{var(--main-grid-margin)});
     }
   }

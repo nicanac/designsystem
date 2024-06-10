@@ -29,6 +29,7 @@ import {
   MegaMenuMobileComponent,
   InfBadgeDirective,
   LabelTextDirective,
+  InfMenuItem,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { NotificationsTemplateComponent } from './components/notifications-template/notifications-template.component';
 import { SBTemplateComponent } from './components/sb-template/sb-template.component';
@@ -98,7 +99,29 @@ export class HeaderNavigationComponent {
   shoppingBasketComponent: ShoppingBasketComponent;
   @ViewChild('notificationsComponent')
   notificationsComponent: PushNotificationsComponent;
-  subnavItems = subnavItems;
+  simpleNavItems: InfMenuItem[] = [
+    {
+      label: 'Get started',
+      icon: 'far fa-home-blank',
+      url: '/header-navigation',
+    },
+    {
+      label: 'Foundations',
+      icon: 'far fa-bank',
+      url: 'https://infrabel.be',
+    },
+    {
+      label: 'Components',
+      icon: 'far fa-bullseye',
+      url: 'https://infrabel.be',
+    },
+    {
+      label: 'Library',
+      icon: 'far fa-book-open',
+      url: 'https://infrabel.be',
+    },
+  ];
+  complexNavItems = subnavItems;
   envMapper = envMapper;
   envName = this.config.envName;
   envNameInput = this.envName;
@@ -119,6 +142,7 @@ export class HeaderNavigationComponent {
   notificationsType: NavType = 'default';
   shoppingBasketType: NavType = 'default';
   searchType: NavType = 'default';
+  navigationType = 'default';
   showIcon = true;
   isMobileNavVisible = false;
   searchTerm = '';
@@ -184,6 +208,7 @@ export class HeaderNavigationComponent {
     this.envName = this.config.envName;
     this.envNameInput = this.envName;
     this.envGroup = envMapper[this.envName];
+    this.navigationType = 'default';
   }
 
   selectSearch(searchResult: any) {

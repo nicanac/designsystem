@@ -93,7 +93,12 @@
     top: calc(var(--header-bar-height) + var(--spacing-s)) !important;
 
     &.p-overlaypanel--small {
-      top: calc(var(--header-bar-height) - var(--spacing-m)) !important;
+
+      top: calc(var(--header-bar-height) - var(--spacing-s)) !important;
+
+      @include media('min', 'tablet') {
+        top: calc(var(--header-bar-height) - var(--spacing-m)) !important;
+      }
     }
   }
 }

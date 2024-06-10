@@ -158,11 +158,6 @@ export const subnavItems: InfMenuItem[] = [
   },
   {
     label: 'Root item',
-    icon: 'far fa-camera',
-    summaryIcon: 'far fa-camera',
-    summaryText: 'app.faqText',
-    summaryBtnText: 'app.viewAll',
-    summaryBtnUrl: '/header-navigation',
     items: [
       {
         label: 'Some subItem group 1',
@@ -261,7 +256,6 @@ export const subnavItems: InfMenuItem[] = [
 
   {
     label: 'Dolor sit',
-    summaryText: 'This is some summary',
     items: [
       {
         label: 'Dolor sit 1',
@@ -375,7 +369,6 @@ export const subnavItems: InfMenuItem[] = [
   },
   {
     label: 'Amet consectetur',
-    summaryText: 'This is some summary',
     items: [
       {
         label: 'Amet consectetur 1',
@@ -422,13 +415,4 @@ export const subnavItems: InfMenuItem[] = [
     ],
   },
 
-  {
-    label: 'Current Link with icon',
-    icon: 'far fa-camera',
-    url: '/header-navigation',
-  },
-  {
-    label: 'External link',
-    url: 'https://infrabel.be',
-  },
 ];
