@@ -10,7 +10,7 @@
   border-right: var(--theme-border-divider) solid 1px;
   box-shadow: none;
   overflow: visible;
-
+  
   &::before {
     content: "";
     position: absolute;
@@ -23,7 +23,7 @@
     z-index: -1;
     pointer-events: none;
   }
-
+  
   &__logo {
     display: flex;
     justify-content: flex-start;
@@ -31,7 +31,7 @@
     flex-wrap: wrap;
     gap: var(--spacing-s);
     width: 100%;
-
+  
     .--collapsed & {
       justify-content: center;
 
@@ -55,7 +55,6 @@
     & > * {
       width: 100%;
     }
-
     .--collapsed & {
       padding: var(--spacing-xl) var(--spacing-s);
       overflow: visible;
@@ -69,7 +68,6 @@
     align-items: center;
     min-height: 3.3rem;
     padding-right: calc(3.2rem + #{var(--spacing-s)});
-
     .--collapsed & {
       padding-right: 0;
       justify-content: center;

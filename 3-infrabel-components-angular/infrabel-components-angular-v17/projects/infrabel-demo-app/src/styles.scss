@@ -87,13 +87,18 @@ demo-menu .menu-header {
 
   &.--full {
     display: flex;
-    min-height: 100vh;
-
+    min-height: calc(100dvh - #{var(--header-height)});
+    
     &.--center {
       flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
+    }
+    &.--left {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
     }
   }
 

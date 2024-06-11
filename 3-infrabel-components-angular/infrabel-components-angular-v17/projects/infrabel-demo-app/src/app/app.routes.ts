@@ -59,6 +59,7 @@ import {
   SkeletonPageComponent,
   ErrorPageComponent,
   FallbackImageComponent,
+  WelcomePageComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -69,8 +70,9 @@ export enum StatusClass {
 }
 
 export const visualsMediaRoutes: Routes = [
+
   {
-    path: '',
+    path: 'app-name',
     component: AppnameLogoPageComponent,
     title: 'App Name',
     data: { statusClass: StatusClass.VALIDATED },
@@ -480,6 +482,12 @@ export const layoutsRoutes: Routes = [
 ];
 
 export const routes: Routes = [
+  {
+    path: '',
+    component: WelcomePageComponent,
+    title: 'Design System' ,
+  },
+
   ...navigationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
