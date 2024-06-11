@@ -411,7 +411,6 @@
     >
       <ng-template pTemplate="header">
         <tr>
-          <th style="width: 5rem"></th>
           <th>
             <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
           </th>
@@ -442,16 +441,6 @@
         let-expanded="expanded"
       >
         <tr>
-          <td>
-            <button
-              type="button"
-              pButton
-              pRipple
-              [pRowToggler]="users"
-              class="p-button-text p-button-rounded p-button-plain"
-              [icon]="expanded ? 'fa fa-chevron-down' : 'fa fa-chevron-right'"
-            ></button>
-          </td>
           <td class="cell--shrink">
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </td>
@@ -489,19 +478,15 @@
           </td>
           <td class="cell--shrink">
             <div class="flex-align-center gap-l">
-              <p-button
-                label="Button"
-                [outlined]="true"
-              ></p-button>
               <p-button label="Button"></p-button>
 
               <button
+                type="button"
                 pButton
-                class="tooltip-icon"
-                pTooltip="Plain Tooltip Text"
-                tooltipPosition="top"
-                label="?"
-                tooltipEvent="focus"
+                pRipple
+                [pRowToggler]="users"
+                class="p-button-text p-button-rounded p-button-plain"
+                [icon]="expanded ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
               ></button>
             </div>
           </td>
@@ -512,57 +497,16 @@
         let-users
       >
         <tr>
-          <td style="width: 4rem"></td>
-          <td style="width: 4rem"></td>
-          <td>
-            <strong>Expanded</strong> <br />
-            <small>Row</small>
-          </td>
-
-          <td>
-            <p-chip
-              [label]="users.stat"
-              [styleClass]="'p-chip--' + getSeverity(users.stat)"
-            >
-            </p-chip>
-          </td>
-          <td>
-            <div class="flex-align-center gap-s">
-              <i class="fa fa-map-location"></i>
-              Belgium
-            </div>
-          </td>
-          <td>
-            <div class="flex-align-center gap-s">
-              <i class="fa fa-clock-rotate-left"></i>
-              12:56
-            </div>
-          </td>
-          <td>
-            <div class="flex-align-center gap-s">
-              <p-avatar
-                [image]="users.image"
-                shape="circle"
-              ></p-avatar>
-              New {{ users.user }}
-            </div>
-          </td>
-          <td class="cell--shrink">
-            <div class="flex-align-center gap-l">
-              <p-button
-                label="Button"
-                [outlined]="true"
-              ></p-button>
-              <p-button label="Button"></p-button>
-
-              <button
-                pButton
-                class="tooltip-icon"
-                pTooltip="Plain Tooltip Text"
-                tooltipPosition="top"
-                label="?"
-                tooltipEvent="focus"
-              ></button>
+          <td colspan="7" class="py-0 px-l" >
+            <div class="grid pt-l">
+              @for (item of product_data; track $index) {
+                <div class="flex flex-column gap-s text-xs mb-l pr-s col-6  tablet:col-3 ">
+                  <label class="color-text-light" for="">
+                    <i class="{{item.iconClass}} mr-s"></i>{{item.field}}</label>
+                  <span><strong class="bolder">{{item.value}}</strong></span>
+                </div>
+              }
+              
             </div>
           </td>
         </tr>
