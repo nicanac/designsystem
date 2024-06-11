@@ -6,7 +6,7 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { LinkComponent } from '../link/link.component';
 import { MenuState } from '../menu-resources/menu-state';
 import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
@@ -17,7 +17,7 @@ import { NavComponent } from '../nav/nav.component';
   selector: 'inf-mega-menu',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     JsonPipe,
     LinkComponent,
     NavComponent,

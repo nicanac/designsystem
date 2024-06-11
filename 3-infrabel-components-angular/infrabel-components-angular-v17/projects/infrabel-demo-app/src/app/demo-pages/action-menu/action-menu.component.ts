@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { TieredMenuModule } from 'primeng/tieredmenu';
 import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 import {
   ActionMenuComponent,
-  DismissAutoCloseDirective,
   InfMenuItem,
   LabelTextDirective,
   OverlayDirective,
@@ -17,12 +16,11 @@ import {
   standalone: true,
   imports: [
     ActionMenuComponent,
-    DismissAutoCloseDirective,
     FormsModule,
     InfTemplateDirective,
     TieredMenuModule,
     InputSwitchModule,
-    ButtonModule,
+    Button,
     LabelTextDirective,
     OverlayDirective,
   ],
@@ -39,7 +37,7 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-arrow-down-to-bracket',
         label: 'Download PDF <small>pdf (10Mb)</small>',
-        routerLink: '/',
+        routerLink: '/ddd',
       },
       { separator: true },
       {

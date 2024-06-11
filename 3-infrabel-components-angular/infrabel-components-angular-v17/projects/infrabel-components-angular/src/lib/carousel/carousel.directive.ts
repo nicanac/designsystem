@@ -10,7 +10,7 @@ import {
   selector: '[infCarousel]',
   standalone: true,
 })
-export class CarouselNavButtonsDirective implements AfterViewInit {
+export class CarouselDirective implements AfterViewInit {
   inFooter = false;
 
   constructor(

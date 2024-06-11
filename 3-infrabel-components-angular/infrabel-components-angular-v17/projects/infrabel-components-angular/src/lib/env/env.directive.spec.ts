@@ -18,22 +18,22 @@ import { By } from '@angular/platform-browser';
   standalone: true,
   imports: [EnvDirective, AppnameLogoComponent],
 })
-class TestComponent {
+class TestEnvComponent {
   @ViewChild('header') header: ElementRef;
   envGroup = EnvironmentGroup.NONE;
   envLabel: string;
 }
 describe('EnvDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestEnvComponent>;
+  let component: TestEnvComponent;
   let directive: EnvDirective;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [EnvDirective, TestComponent],
+      imports: [EnvDirective, TestEnvComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestEnvComponent);
     directive = fixture.debugElement
       .query(By.directive(EnvDirective))
       .injector.get(EnvDirective);

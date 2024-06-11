@@ -8,7 +8,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
@@ -25,8 +25,8 @@ import { NgForOf } from '@angular/common';
     DemoPageTitleComponent,
     InputWrapperComponent,
     ReactiveFormsModule,
-    ButtonModule,
-    NgForOf
+    Button,
+    NgForOf,
   ],
   templateUrl: './checkbox-3-state.component.html',
   styleUrl: './checkbox-3-state.component.scss',

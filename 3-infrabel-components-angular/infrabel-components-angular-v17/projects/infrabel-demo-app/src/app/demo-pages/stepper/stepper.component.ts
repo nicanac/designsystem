@@ -9,7 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { AccordionModule } from 'primeng/accordion';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { InputTextModule } from 'primeng/inputtext';
 import { StepperModule } from 'primeng/stepper';
@@ -23,7 +23,7 @@ import {
   standalone: true,
   imports: [
     StepperModule,
-    ButtonModule,
+    Button,
     ChipModule,
     AccordionModule,
     ReactiveFormsModule,

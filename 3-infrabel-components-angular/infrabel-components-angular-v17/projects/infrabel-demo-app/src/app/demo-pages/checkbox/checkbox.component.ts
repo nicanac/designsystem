@@ -9,7 +9,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
@@ -24,7 +24,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     InputWrapperComponent,
     CommonModule,
     ReactiveFormsModule,
-    ButtonModule,
+    Button,
   ],
   templateUrl: './checkbox.component.html',
   styleUrl: './checkbox.component.scss',
@@ -84,8 +84,8 @@ export class CheckboxComponent implements OnInit {
 
   mapFlowers(flowers: any[]) {
     const selectedFlowers = flowers
-      .filter(flower => flower.checkbox)
-      .map(flower => flower.id);
+      .filter((flower) => flower.checkbox)
+      .map((flower) => flower.id);
     return selectedFlowers.length ? selectedFlowers : null;
   }
 

@@ -2,11 +2,9 @@ import { Injectable } from '@angular/core';
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class DatesValidatorService {
-
   between(min: Date, max: Date): ValidatorFn {
     return (c: AbstractControl): { [key: string]: any } | null => {
       if (c.value instanceof Date) {
@@ -47,8 +45,9 @@ export class DatesValidatorService {
 
   private isArrayofDates(value: any): boolean {
     if (Array.isArray(value)) {
-      return value.every(item => item instanceof Date);
+      return value.every((item) => item instanceof Date);
     }
     return false;
   }
 }
+

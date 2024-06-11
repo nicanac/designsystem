@@ -19,21 +19,21 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
   standalone: true,
   imports: [CounterDirective, InputNumberModule, FormsModule],
 })
-class TestComponent {
+class TestCounterComponent {
   @ViewChild('input')
   input: InputNumber;
   value = 3;
 }
 
 describe('CounterDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestCounterComponent>;
+  let component: TestCounterComponent;
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [CounterDirective, TestComponent],
+      imports: [CounterDirective, TestCounterComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestCounterComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

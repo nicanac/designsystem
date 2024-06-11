@@ -6,7 +6,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/lib/input-wrapper/input-wrapper.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
@@ -21,7 +21,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     RadioButtonModule,
     DemoPageTitleComponent,
     InputWrapperComponent,
-    ButtonModule,
+    Button,
     ReactiveFormsModule,
   ],
 })

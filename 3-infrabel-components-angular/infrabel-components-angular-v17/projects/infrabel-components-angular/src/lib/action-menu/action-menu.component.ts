@@ -10,9 +10,8 @@ import {
   effect,
   input,
   output,
-  viewChild,
 } from '@angular/core';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { Nullable } from 'primeng/ts-helpers';
 import { InfTemplateDirective } from '../inf-template/inf-template.directive';
 import { LabelTextDirective } from '../label-text/label-text.directive';
@@ -20,7 +19,7 @@ import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { NavComponent } from '../nav/nav.component';
 import { HideMenuEvent, ToggleItemEvent } from '../menu-resources/models';
 import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
@@ -31,7 +30,7 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
   selector: 'inf-action-menu',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     InfTemplateDirective,
     LabelTextDirective,
     LinkComponent,
@@ -54,7 +53,6 @@ export class ActionMenuComponent
   infTemplates = contentChildren(InfTemplateDirective);
   onShow = output<MouseEvent>();
   onHide = output<MouseEvent>();
-  overlay = viewChild(OverlayPanel);
   popup = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
@@ -71,7 +69,6 @@ export class ActionMenuComponent
     super(el);
     this.window = document.defaultView;
 
-    this.menuState.subscribeToOverlay(this.overlay());
     effect(() => {
       this.infTemplates()?.forEach((item) => {
         switch (item.getType()) {

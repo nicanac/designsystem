@@ -12,7 +12,7 @@ import {
   selector: '[infAddTab]',
   standalone: true,
 })
-export class DynamicTabDirective implements AfterViewInit, OnDestroy {
+export class AddTabDirective implements AfterViewInit, OnDestroy {
   @Output() newTabEvent = new EventEmitter<string>();
   listenFunc: Function;
 
@@ -26,9 +26,7 @@ export class DynamicTabDirective implements AfterViewInit, OnDestroy {
   }
 
   addButtonToNav() {
-    const tabNav = this.el.nativeElement.querySelector(
-      '.p-tabview-nav',
-    );
+    const tabNav = this.el.nativeElement.querySelector('.p-tabview-nav');
     const addButton = this.rn.createElement('button') as HTMLButtonElement;
     addButton.innerHTML = '<i class="far fa-plus"></i>';
     addButton.className = 'p-tabview-nav-link p-tabview-nav-link--add';
@@ -42,3 +40,4 @@ export class DynamicTabDirective implements AfterViewInit, OnDestroy {
     this.listenFunc();
   }
 }
+

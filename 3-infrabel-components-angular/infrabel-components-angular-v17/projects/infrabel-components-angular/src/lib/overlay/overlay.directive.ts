@@ -9,14 +9,14 @@ import {
   effect,
   input,
 } from '@angular/core';
-import { Calendar } from 'primeng/calendar';
 import { Dropdown } from 'primeng/dropdown';
-import { Menu } from 'primeng/menu';
 import { MultiSelect } from 'primeng/multiselect';
-import { OverlayPanel } from 'primeng/overlaypanel';
-import { TieredMenu } from 'primeng/tieredmenu';
 import { filter, fromEvent, take, takeUntil, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
+import { Calendar } from 'primeng/calendar';
+import { Menu } from 'primeng/menu';
+import { OverlayPanel } from 'primeng/overlaypanel';
+import { TieredMenu } from 'primeng/tieredmenu';
 export enum overlayCls {
   TOP = 'p-overlay--is-top',
   RIGHT = 'p-overlay--is-right',
@@ -46,36 +46,38 @@ export class OverlayDirective {
     @Inject(DOCUMENT) private document: Document,
   ) {
     effect(() => {
-      this.onShowEvent = this.host().onShow;
-      this.onHideEvent = this.host().onHide;
+      if (!!this.host() && !this.onShowEvent) {
+        this.onShowEvent = this.host().onShow;
+        this.onHideEvent = this.host().onHide;
 
-      if (this.host() instanceof MultiSelect) {
-        this.onShowEvent = this.host().onPanelShow;
-        this.onHideEvent = this.host().onPanelHide;
-      }
+        if (this.host() instanceof MultiSelect) {
+          this.onShowEvent = this.host().onPanelShow;
+          this.onHideEvent = this.host().onPanelHide;
+        }
 
-      if (this.host() instanceof TieredMenu) {
-        this.handleTieredMenu();
-        return;
-      }
+        if (this.host() instanceof TieredMenu) {
+          this.handleTieredMenu();
+          return;
+        }
 
-      if (this.host() instanceof OverlayPanel) {
-        this.handleOverlayPanel();
-        return;
-      }
-      if (this.host() instanceof Menu) {
-        setTimeout(() => {
-          this.checkTrigger();
-          this.handleMenu();
-        });
-        return;
-      }
+        if (this.host() instanceof OverlayPanel) {
+          this.handleOverlayPanel();
+          return;
+        }
+        if (this.host() instanceof Menu) {
+          setTimeout(() => {
+            this.checkTrigger();
+            this.handleMenu();
+          });
+          return;
+        }
 
-      if (this.host() instanceof Calendar) {
-        this.handleCalendar();
-        return;
+        if (this.host() instanceof Calendar) {
+          this.handleCalendar();
+          return;
+        }
+        this.handleDefaultOverlay();
       }
-      this.handleDefaultOverlay();
     });
   }
 

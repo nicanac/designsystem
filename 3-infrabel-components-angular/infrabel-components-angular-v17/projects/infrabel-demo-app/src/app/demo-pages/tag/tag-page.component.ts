@@ -5,7 +5,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputTextModule } from 'primeng/inputtext';
 import { TagModule } from 'primeng/tag';
@@ -30,7 +30,7 @@ import { TranslateModule } from '@ngx-translate/core';
     TagSetChoiceComponent,
     CheckboxModule,
     FormsModule,
-    ButtonModule,
+    Button,
     InputTextModule,
     ReactiveFormsModule,
     TranslateModule,

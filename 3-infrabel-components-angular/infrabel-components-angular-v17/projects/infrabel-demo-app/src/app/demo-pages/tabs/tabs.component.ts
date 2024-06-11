@@ -4,7 +4,7 @@ import { BadgeModule } from 'primeng/badge';
 import { ChipModule } from 'primeng/chip';
 import { Component, ViewChildren, TemplateRef, QueryList } from '@angular/core';
 import {
-  DynamicTabDirective,
+  AddTabDirective,
   TabViewDirective,
   Tag,
   TagSetEditComponent,
@@ -18,7 +18,7 @@ import {
     BadgeModule,
     TagSetEditComponent,
     NgTemplateOutlet,
-    DynamicTabDirective,
+    AddTabDirective,
     ChipModule,
     TabViewDirective,
   ],

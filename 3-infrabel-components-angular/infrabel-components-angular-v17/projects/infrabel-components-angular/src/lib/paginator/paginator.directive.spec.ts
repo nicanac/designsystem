@@ -9,42 +9,48 @@ import { Table, TableModule } from 'primeng/table';
 @Component({
   template: `
     <div>
-    <p-table
-      #dt
-      [paginator]="true"
-      [totalRecords]="200"
-      [rowsPerPageOptions]="[10, 20, 30]"
-      [rows]="10">
-    </p-table>
-    <p-paginator
-      #paginator
-      [first]="0"
-      [showFirstLastIcon]="true"
-      [showCurrentPageReport]="true"
-      [table]="dt"
-      infPaginator>
-    </p-paginator>
+      <p-table
+        #dt
+        [paginator]="true"
+        [totalRecords]="200"
+        [rowsPerPageOptions]="[10, 20, 30]"
+        [rows]="10"
+      >
+      </p-table>
+      <p-paginator
+        #paginator
+        [first]="0"
+        [showFirstLastIcon]="true"
+        [showCurrentPageReport]="true"
+        [table]="dt"
+        infPaginator
+      >
+      </p-paginator>
     </div>
   `,
   standalone: true,
   imports: [PaginatorModule, PaginatorDirective, TableModule],
 })
-class TestComponent  {
+class TestPaginatorComponent {
   @ViewChild('paginator') paginator: Paginator;
   @ViewChild('dt') table: Table;
 }
 
 describe('PaginatorDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestPaginatorComponent>;
+  let component: TestPaginatorComponent;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [PaginatorDirective, TestComponent, TranslateModule.forRoot()],
-      providers: [ Paginator, Table, TranslateService ]
+      imports: [
+        PaginatorDirective,
+        TestPaginatorComponent,
+        TranslateModule.forRoot(),
+      ],
+      providers: [Paginator, Table, TranslateService],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestPaginatorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -58,7 +64,10 @@ describe('PaginatorDirective', () => {
       .query(By.directive(PaginatorDirective))
       .injector.get(PaginatorDirective);
     const ngOnInitSpy = jest.spyOn(directive, 'ngOnInit');
-    directive.translate.onLangChange.emit({ lang: 'test', translations: 'test'});
+    directive.translate.onLangChange.emit({
+      lang: 'test',
+      translations: 'test',
+    });
     expect(ngOnInitSpy).toHaveBeenCalled();
   });
 
@@ -74,7 +83,7 @@ describe('PaginatorDirective', () => {
     const isValidPageReportTemplate = [
       pageReportTemplate !== null,
       pageReportTemplate !== undefined,
-      pageReportTemplate.trim() !== ''
+      pageReportTemplate.trim() !== '',
     ].every(Boolean);
     expect(isValidPageReportTemplate).toBe(true);
   });
@@ -88,19 +97,24 @@ describe('PaginatorDirective', () => {
   });
 
   it('total records of paginator should be total records of table', () => {
-    expect(component.paginator.totalRecords).toEqual(component.table.totalRecords);
+    expect(component.paginator.totalRecords).toEqual(
+      component.table.totalRecords,
+    );
   });
 
   it('rows per page options of paginator should be rows per page options of table', () => {
-    expect(component.paginator.rowsPerPageOptions).toBe(component.table.rowsPerPageOptions);
+    expect(component.paginator.rowsPerPageOptions).toBe(
+      component.table.rowsPerPageOptions,
+    );
   });
 
   it('page link size of paginator should be 5 on desktop', () => {
     const screenWidth = 1024;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     jest.useFakeTimers();
     window.dispatchEvent(new Event('resize'));
     jest.advanceTimersByTime(100);
@@ -110,10 +124,11 @@ describe('PaginatorDirective', () => {
 
   it('page link size of paginator should be 3 on tablet', () => {
     const screenWidth = 1000;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     jest.useFakeTimers();
     window.dispatchEvent(new Event('resize'));
     jest.advanceTimersByTime(100);
@@ -123,10 +138,11 @@ describe('PaginatorDirective', () => {
 
   it('page link size of paginator should be 3 on mobile', () => {
     const screenWidth = 767;
-    Object.defineProperty(
-      window,
-      'innerWidth',
-      { writable: true, configurable: true, value: screenWidth });
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: screenWidth,
+    });
     jest.useFakeTimers();
     window.dispatchEvent(new Event('resize'));
     jest.advanceTimersByTime(100);
@@ -166,8 +182,11 @@ describe('PaginatorDirective', () => {
   });
 
   it('should have an child element with a class p-paginator-last on p-paginator-element-list div', () => {
-    const divElement = fixture.debugElement.nativeElement.querySelector('.p-paginator-element-list');
+    const divElement = fixture.debugElement.nativeElement.querySelector(
+      '.p-paginator-element-list',
+    );
     const childElement = divElement.querySelector('.p-paginator-last');
     expect(childElement).toBeTruthy();
   });
 });
+

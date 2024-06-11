@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Message, MessageService } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { Toast, ToastModule } from 'primeng/toast';
 
 import { filter, interval, takeWhile, tap } from 'rxjs';
@@ -23,7 +23,7 @@ interface LinkData {
 @Component({
   selector: 'inf-toast',
   standalone: true,
-  imports: [ToastModule, ButtonModule, JsonPipe, AsyncPipe, LinkComponent],
+  imports: [ToastModule, Button, JsonPipe, AsyncPipe, LinkComponent],
   providers: [MessageService],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',
@@ -165,3 +165,4 @@ export class ToastComponent {
       .subscribe();
   }
 }
+

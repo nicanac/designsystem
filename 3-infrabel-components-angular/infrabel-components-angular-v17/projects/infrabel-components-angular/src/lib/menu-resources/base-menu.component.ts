@@ -1,4 +1,4 @@
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 
 import {
   ChangeDetectionStrategy,
@@ -25,13 +25,7 @@ import { LinkComponent } from '../link/link.component';
 
 @Component({
   standalone: true,
-  imports: [
-    ButtonModule,
-    LinkComponent,
-    NgClass,
-    NgTemplateOutlet,
-    TranslateModule,
-  ],
+  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet, TranslateModule],
   template: '',
   styles: '',
   providers: [MenuState],

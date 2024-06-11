@@ -25,8 +25,7 @@ export class SliderDirective implements AfterViewInit {
   @Input() range: boolean;
   @Input({ required: true }) inputId: string;
   @Input({ required: true }) label: string;
-  @Input() displayStepLabels: boolean = false;
-  // @Input() displaySteps : number | boolean = false;
+  @Input() displayStepLabels = false;
 
   @HostBinding('class.w-full') sliderClass = true;
   @Output() onInverseNumbers: EventEmitter<any> = new EventEmitter();
@@ -53,8 +52,7 @@ export class SliderDirective implements AfterViewInit {
     private slider: Slider,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
-  ) {
-  }
+  ) {}
 
   get value() {
     return this._value;
@@ -102,7 +100,6 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private createTooltips(): void {
-    
     const valueArray = this.range ? [this.slider.min, this.slider.max] : [0];
 
     const cursorElements = Array.from(
@@ -129,14 +126,12 @@ export class SliderDirective implements AfterViewInit {
     }
   }
 
-  
-
-  private setSteps():void {
+  private setSteps(): void {
     let val = 2;
-     
+
     if (typeof this.step === 'number') {
       val = this.step ? this.max / this.step + 1 : 2;
-    } 
+    }
 
     const steps = this.renderer.createElement('div');
     this.renderer.addClass(steps, 'p-slider-steps');
@@ -145,7 +140,7 @@ export class SliderDirective implements AfterViewInit {
       const step = this.renderer.createElement('span');
       this.renderer.addClass(step, 'step');
 
-      if(i == 0 || i == val - 1 || this.displayStepLabels ) {
+      if (i == 0 || i == val - 1 || this.displayStepLabels) {
         const stepText = this.renderer.createElement('span');
         stepText.innerText = (i * (this.slider.max / (val - 1))).toString();
         this.renderer.appendChild(step, stepText);

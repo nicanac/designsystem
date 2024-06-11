@@ -7,7 +7,7 @@ import {
 } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
 import { MenuItem } from 'primeng/api';
-import { Button, ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { Dropdown, DropdownModule } from 'primeng/dropdown';
 import { OverlayModule } from 'primeng/overlay';
 import {
@@ -22,7 +22,6 @@ const fakeActivatedRoute = {
 @Component({
   template: `
     <p-dropdown
-      #dd
       [infOverlay]="dd"
       [options]="[1, 2, 3, 4]"
     ></p-dropdown>
@@ -32,9 +31,7 @@ const fakeActivatedRoute = {
 
   providers: [provideAnimations()],
 })
-class TestDDComponent {
-  @ViewChild('dd') dropdown: Dropdown;
-}
+class TestDDComponent {}
 
 @Component({
   template: `
@@ -51,7 +48,7 @@ class TestDDComponent {
     ></p-tieredMenu>
   `,
   standalone: true,
-  imports: [TieredMenuModule, ButtonModule, OverlayDirective],
+  imports: [TieredMenuModule, Button, OverlayDirective],
 
   providers: [provideAnimations()],
 })
@@ -98,14 +95,21 @@ describe('OverlayDirective', () => {
   it('should add bottom class and right class to Dropdown component', async () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
+    const dropdown = fixture.debugElement.query(
+      By.css('p-dropdown'),
+    ).componentInstance;
     fixture.detectChanges();
+    jest.useFakeTimers();
+    const showSpy = jest.spyOn(dropdown, 'show');
     const containerEl = fixture.debugElement.query(
       By.css('.p-dropdown'),
     ).nativeElement;
     containerEl.click();
+    fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 
+    expect(showSpy).toHaveBeenCalled();
     expect(containerEl.querySelector('.p-overlay').classList).toContain(
       overlayCls.BOTTOM,
     );
@@ -118,7 +122,9 @@ describe('OverlayDirective', () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
     fixture.detectChanges();
-    const component = fixture.componentInstance;
+    const dropdown = fixture.debugElement.query(
+      By.css('p-dropdown'),
+    ).componentInstance;
     const containerEl = fixture.debugElement.query(
       By.css('.p-dropdown'),
     ).nativeElement;
@@ -128,11 +134,11 @@ describe('OverlayDirective', () => {
     containerEl.click();
     fixture.detectChanges();
     jest.advanceTimersByTime(100);
-    component.dropdown.overlayViewChild.overlayEl.style.top = '-1px';
+    dropdown.overlayViewChild.overlayEl.style.top = '-1px';
     fixture.detectChanges();
     jest.advanceTimersByTime(100);
     // 2. Retrigger onShow after artifical style
-    component.dropdown.onShow.emit();
+    dropdown.onShow.emit();
     fixture.detectChanges();
     jest.advanceTimersByTime(100);
     jest.useRealTimers();

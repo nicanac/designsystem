@@ -1,4 +1,8 @@
-import { Component, ViewChild } from '@angular/core';
+import {
+  CUSTOM_ELEMENTS_SCHEMA,
+  Component,
+  NO_ERRORS_SCHEMA,
+} from '@angular/core';
 import { SwipeDirective } from './swipe.directive';
 import { Sidebar, SidebarModule } from 'primeng/sidebar';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -38,32 +42,38 @@ const sendTouchEvent = (
     <p-sidebar
       #sidebar
       infSwipe
-      visible="visible"
+      [(visible)]="visible"
     >
       <ng-template pTemplate="content">Content</ng-template>
     </p-sidebar>
   `,
   standalone: true,
-  imports: [SwipeDirective, SidebarModule],
+  imports: [SidebarModule, SwipeDirective],
 })
-class TestComponent {
-  @ViewChild('sidebar')
-  sidebar: Sidebar;
+class TestSwipeComponent {
   visible = false;
 }
 describe('SwipeDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestSwipeComponent>;
+  let component: TestSwipeComponent;
+  let sidebar: Sidebar;
   let directive: SwipeDirective;
   const maxX = 400;
   const maxY = 768;
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [TestComponent, NoopAnimationsModule],
+      imports: [
+        NoopAnimationsModule,
+        SidebarModule,
+        SwipeDirective,
+        TestSwipeComponent,
+      ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestSwipeComponent);
     component = fixture.componentInstance;
+    sidebar = fixture.debugElement.query(By.css('p-sidebar')).componentInstance;
     directive = fixture.debugElement
       .query(By.directive(SwipeDirective))
       .injector.get(SwipeDirective);
@@ -88,41 +98,16 @@ describe('SwipeDirective', () => {
     fixture.detectChanges();
   });
 
-  afterEach(async () => {
-    // component.visible = false;
-    // component.sidebar.styleClass = undefined;
-    // component.sidebar.close(new MouseEvent('click'));
-    // fixture.detectChanges();
-  });
-  const fqs = (selector: string) =>
-    fixture.nativeElement.querySelector(selector);
+  afterEach(async () => {});
 
   it('should create an instance', () => {
     expect(component).toBeTruthy();
   });
 
   it('should have default position as bottom if no class "mobile-navigation"', () => {
-    expect(component.sidebar.position).toBe('bottom');
+    expect(sidebar.position).toBe('bottom');
   });
 
-  // it('should have default position as right if class "mobile-navigation"', () => {
-  //   component.sidebar.styleClass = 'mobile-navigation';
-  //   // @ts-ignore
-  //   directive.resize();
-  //   fixture.detectChanges();
-  //   expect(component.sidebar.position).toBe('right');
-  // });
-
-  //   it('should add class "is-infSwipe-open" to the sidebar', () => {
-  //     component.visible = true;
-  //     jest.useFakeTimers();
-  //     fixture.detectChanges();
-  //     jest.advanceTimersByTime(150);
-  //
-  //     expect(component.sidebar.el.nativeElement.classList).toContain(
-  //       'is-infSwipe-open',
-  //     );
-  //   });
   it('should translateY the sidebar', () => {
     // @ts-ignore
     directive.resize();
@@ -130,7 +115,7 @@ describe('SwipeDirective', () => {
     jest.useFakeTimers();
     fixture.detectChanges();
     jest.advanceTimersByTime(150);
-    const myElement = component.sidebar.container;
+    const myElement = sidebar.container;
 
     sendTouchEvent(2, 2, myElement, 'touchstart');
     fixture.detectChanges();
@@ -143,14 +128,14 @@ describe('SwipeDirective', () => {
     expect(myElement.getAttribute('style')).toContain(`translateY(${maxY}px)`);
   });
   it('should close the sidebar', () => {
-    const close = jest.spyOn(component.sidebar, 'close');
+    const close = jest.spyOn(sidebar, 'close');
     // @ts-ignore
     directive.resize();
     component.visible = true;
     jest.useFakeTimers();
     fixture.detectChanges();
     jest.advanceTimersByTime(150);
-    const myElement = component.sidebar.container;
+    const myElement = sidebar.container;
 
     sendTouchEvent(2, 2, myElement, 'touchstart');
     fixture.detectChanges();

@@ -15,7 +15,7 @@ import { FormsModule } from '@angular/forms';
       [min]="min"
       [max]="max"
       [step]="100"
-      [displaySteps]="true"
+      [displayStepsLabel]="true"
     />
   `,
   standalone: true,
@@ -41,7 +41,7 @@ class TestSingleSliderComponent {
       [max]="max"
       [step]="100"
       [range]="true"
-      [displaySteps]="true"
+      [displayStepsLabel]="true"
     />
   `,
   standalone: true,
@@ -65,7 +65,8 @@ describe('SliderDirective', () => {
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [TestSingleSliderComponent],
+        imports: [TestSingleSliderComponent, SliderModule, SliderDirective],
+        // schemas: [CUSTOM_ELEMENTS_SCHEMA],
       }).compileComponents();
 
       fixture = TestBed.createComponent(TestSingleSliderComponent);
@@ -191,7 +192,7 @@ describe('SliderDirective', () => {
 
     beforeEach(async () => {
       await TestBed.configureTestingModule({
-        imports: [TestRangeSliderComponent],
+        imports: [TestRangeSliderComponent, SliderModule, SliderDirective],
       }).compileComponents();
 
       fixture = TestBed.createComponent(TestRangeSliderComponent);

@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { TieredMenuModule } from 'primeng/tieredmenu';
 import { Breadcrumb } from './breadcrumb';
 import { OverlayDirective } from '../overlay/overlay.directive';
@@ -19,7 +19,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
 @Component({
   selector: 'inf-breadcrumb',
   standalone: true,
-  imports: [NgIf, NgClass, TieredMenuModule, OverlayDirective, ButtonModule],
+  imports: [NgIf, NgClass, TieredMenuModule, OverlayDirective, Button],
   templateUrl: './breadcrumb.component.html',
   styleUrl: './breadcrumb.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

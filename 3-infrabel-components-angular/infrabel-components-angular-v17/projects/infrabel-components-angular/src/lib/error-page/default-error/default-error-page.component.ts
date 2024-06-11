@@ -1,37 +1,34 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
 import { TranslateModule } from '@ngx-translate/core';
-
 
 @Component({
   selector: 'inf-default-page',
   standalone: true,
-  imports: [
-    RouterModule, ButtonModule, FallbackImageDirective, TranslateModule
-  ],
+  imports: [RouterModule, Button, FallbackImageDirective, TranslateModule],
   templateUrl: './default-error-page.component.html',
   styleUrl: './default-error-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DefaultErrorPageComponent {
-  defaultValues: ErrorDataModel={
+  defaultValues: ErrorDataModel = {
     showButton: true,
     title: 'infrabel.error.default.title',
     image: 'assets/images/error-images/500.svg',
     subTitle: 'infrabel.error.default.subTitle',
     text: 'infrabel.error.default.text',
     buttonText: 'infrabel.error.default.buttonText',
-    buttonLink: '/'
+    buttonLink: '/',
   };
-  @Input() title: string = "infrabel.error.default.title";
-  @Input() image: string = "assets/images/error-images/500.svg";
-  @Input() subTitle: string = "infrabel.error.default.subTitle";
-  @Input() text: string = "infrabel.error.default.text";
-  @Input() showButton: boolean = true;
-  @Input() buttonText: string = "infrabel.error.default.buttonText";
-  @Input() buttonLink: string = "/";
+  @Input() title = 'infrabel.error.default.title';
+  @Input() image = 'assets/images/error-images/500.svg';
+  @Input() subTitle = 'infrabel.error.default.subTitle';
+  @Input() text = 'infrabel.error.default.text';
+  @Input() showButton = true;
+  @Input() buttonText = 'infrabel.error.default.buttonText';
+  @Input() buttonLink = '/';
 
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {
@@ -39,9 +36,18 @@ export class DefaultErrorPageComponent {
       this.image = this.setValueIfNullOrUndefined('image', val.image);
       this.subTitle = this.setValueIfNullOrUndefined('subTitle', val.subTitle);
       this.text = this.setValueIfNullOrUndefined('text', val.text);
-      this.showButton = this.setValueIfNullOrUndefined('showButton', val.showButton);
-      this.buttonText = this.setValueIfNullOrUndefined('buttonText', val.buttonText);
-      this.buttonLink = this.setValueIfNullOrUndefined('buttonLink', val.buttonLink);
+      this.showButton = this.setValueIfNullOrUndefined(
+        'showButton',
+        val.showButton,
+      );
+      this.buttonText = this.setValueIfNullOrUndefined(
+        'buttonText',
+        val.buttonText,
+      );
+      this.buttonLink = this.setValueIfNullOrUndefined(
+        'buttonLink',
+        val.buttonLink,
+      );
     }
   }
 
@@ -49,8 +55,13 @@ export class DefaultErrorPageComponent {
     return this.defaultValues[property];
   }
 
-  private setValueIfNullOrUndefined(property: keyof ErrorDataModel, value: any): any {
-    return value !== null && value !== undefined ? value : this.getDefaultValue(property);
+  private setValueIfNullOrUndefined(
+    property: keyof ErrorDataModel,
+    value: any,
+  ): any {
+    return value !== null && value !== undefined
+      ? value
+      : this.getDefaultValue(property);
   }
 }
 

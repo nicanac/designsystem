@@ -16,18 +16,18 @@ import { LabelTextDirective } from './label-text.directive';
   standalone: true,
   imports: [InputSwitchModule, LabelTextDirective],
 })
-class TestComponent {}
+class TestLabelTextComponent {}
 
 describe('LabelTextDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
+  let fixture: ComponentFixture<TestLabelTextComponent>;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [LabelTextDirective, TestComponent],
+      imports: [LabelTextDirective, TestLabelTextComponent],
       providers: [Renderer2],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestLabelTextComponent);
     fixture.detectChanges();
   });
 
