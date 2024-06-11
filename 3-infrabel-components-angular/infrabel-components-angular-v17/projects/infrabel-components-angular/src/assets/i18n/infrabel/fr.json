@@ -19,6 +19,7 @@
     "openNav": "Ouvrir le menu de navigation",
     "closeNav": "Fermer le menu de navigation",
     "pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+    "quantity": "Quantité",
     "remove": "Retirer",
     "search": "Rechercher..",
     "seeAll": "Voir tout",
@@ -28,6 +29,7 @@
     "shoppingBasket.empty": "Votre panier est vide",
     "showBasket": "Voir le panier",
     "showNotifications": "Voir les notifications",
+    "to": "à",
     "units": {
       "hour": {
         "long": "heure",
@@ -61,36 +63,36 @@
       "or": "ou",
       "browse": "parcourir"
     },
-    "error" : {
-      "default" : {
-        "title" : "Désolé, quelque chose s'est mal passé",
-        "subTitle" : "Erreur",
-        "text" : "",
-        "buttonText" : "Aller à la page d'accueil"
+    "error": {
+      "default": {
+        "title": "Désolé, quelque chose s'est mal passé",
+        "subTitle": "Erreur",
+        "text": "",
+        "buttonText": "Aller à la page d'accueil"
       },
-      "401" : {
-        "title" : "Utilisateur anonyme",
-        "subTitle" : "Erreur 401",
-        "text" : "Nous n'avons aucun moyen de savoir qui vous êtes ! Nous devons procéder à une nouvelle vérification. Essayez de vous connecter à nouveau",
-        "buttonText" : "Try login again"
+      "401": {
+        "title": "Utilisateur anonyme",
+        "subTitle": "Erreur 401",
+        "text": "Nous n'avons aucun moyen de savoir qui vous êtes ! Nous devons procéder à une nouvelle vérification. Essayez de vous connecter à nouveau",
+        "buttonText": "Try login again"
       },
-      "404" : {
-        "title" : "Oops, we can't find your destination",
-        "subTitle" : "Erreur 404",
-        "text" : "Cette page est introuvable. Mais pas de panique, nous trouverons un meilleur endroit où vous rendre.",
-        "buttonText" : "Aller à la page d'accueil"
+      "404": {
+        "title": "Oops, we can't find your destination",
+        "subTitle": "Erreur 404",
+        "text": "Cette page est introuvable. Mais pas de panique, nous trouverons un meilleur endroit où vous rendre.",
+        "buttonText": "Aller à la page d'accueil"
       },
-      "500" : {
-        "title" : "Sorry, something went wrong",
-        "subTitle" : "Erreur 500",
-        "text" : "",
-        "buttonText" : "Aller à la page d'accueil"
+      "500": {
+        "title": "Sorry, something went wrong",
+        "subTitle": "Erreur 500",
+        "text": "",
+        "buttonText": "Aller à la page d'accueil"
       },
-      "504" : {
-        "title" : "Le serveur ne répond pas",
-        "subTitle" : "Erreur 504",
-        "text" : "Nous rencontrons un problème de serveur interne. Veuillez réessayer plus tard.",
-        "buttonText" : "Aller à la page d'accueil"
+      "504": {
+        "title": "Le serveur ne répond pas",
+        "subTitle": "Erreur 504",
+        "text": "Nous rencontrons un problème de serveur interne. Veuillez réessayer plus tard.",
+        "buttonText": "Aller à la page d'accueil"
       }
     }
   }

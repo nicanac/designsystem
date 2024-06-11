@@ -283,6 +283,7 @@
   i {
     @include make-circle-icon(3.2rem);
     background-color: var(--color-cyan);
+    font-size: 1.5rem;
 
     &:not(:only-child) {
       margin-bottom: var(--spacing-xs);
