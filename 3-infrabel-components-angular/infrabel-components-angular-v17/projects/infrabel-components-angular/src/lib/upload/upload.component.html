@@ -69,7 +69,7 @@
     [ngClass]="{ 'hidden': disabled === true }"
   >
   <label for="">URL Document</label>
-    <span class="p-input-icon-right">
+    <div class="p-input-icon-right">
       <i class="far fa-arrow-up-from-bracket"></i>
       <input
         pInputText
@@ -77,21 +77,21 @@
         type="text"
         [formControl]="urlDocumentFormControl"
       />
-      @if (hasUrlDocumentInError) {
-        <div class="input-helper">
-          <i class="fa-regular fa-exclamation --error"></i>
-          <p>{{
-            'infrabel.upload.invalidUrlDocumentPattern' | translate
-          }}</p>
-        </div>
-      }
-      @if (!!uploadDocumentErrorMessage) {
-        <div class="input-helper">
-          <i class="fa-regular fa-exclamation --error"></i>
-          <p>{{ uploadDocumentErrorMessage }}</p>
-        </div>
-      }
-    </span>
+    </div>
+    @if (hasUrlDocumentInError) {
+      <div class="input-helper">
+        <i class="fa-regular fa-exclamation --error"></i>
+        <p>{{
+          'infrabel.upload.invalidUrlDocumentPattern' | translate
+        }}</p>
+      </div>
+    }
+    @if (!!uploadDocumentErrorMessage) {
+      <div class="input-helper">
+        <i class="fa-regular fa-exclamation --error"></i>
+        <p>{{ uploadDocumentErrorMessage }}</p>
+      </div>
+    }
     <p-button
       [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
       pRipple
