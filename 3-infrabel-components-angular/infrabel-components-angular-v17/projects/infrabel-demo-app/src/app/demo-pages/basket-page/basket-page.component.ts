@@ -8,7 +8,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DatePipe } from '@angular/common';
 interface ShoppingBasketItemExtend extends ShoppingBasketItem {
   title2: string;
@@ -20,7 +20,7 @@ interface ShoppingBasketItemExtend extends ShoppingBasketItem {
   selector: 'basket-page',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     CounterDirective,
     DatePipe,
     DemoPageTitleComponent,

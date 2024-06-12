@@ -4,7 +4,7 @@ import {
   AutoCompleteModule,
   AutoCompleteSelectEvent,
 } from 'primeng/autocomplete';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import {
   AutocompleteDirective,
   OverlayDirective,
@@ -18,7 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [
     AutocompleteDirective,
     AutoCompleteModule,
-    ButtonModule,
+    Button,
     DemoPageTitleComponent,
     FormsModule,
     OverlayDirective,

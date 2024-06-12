@@ -7,12 +7,11 @@ import {
   computed,
   input,
   output,
-  viewChild,
 } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { OverlayDirective } from '../overlay/overlay.directive';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { NavComponent } from '../nav/nav.component';
 import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
 import { HideMenuEvent } from '../menu-resources/models';
@@ -28,7 +27,7 @@ export interface User {
   standalone: true,
   imports: [
     AvatarModule,
-    ButtonModule,
+    Button,
     NgTemplateOutlet,
     OverlayPanelModule,
     NavComponent,
@@ -49,7 +48,6 @@ export class UserMenuComponent
   alignMenu = input<'center' | 'left' | 'right'>('center');
   appendTo = input<any>();
   user = input<User>();
-  overlay = viewChild(OverlayPanel);
   initials = computed(
     () =>
       this.user()
@@ -60,7 +58,6 @@ export class UserMenuComponent
   );
   constructor(protected override el: ElementRef) {
     super(el);
-    this.menuState.subscribeToOverlay(this.overlay());
   }
 
   toggleOverlay(e: MouseEvent, trigger?: any) {

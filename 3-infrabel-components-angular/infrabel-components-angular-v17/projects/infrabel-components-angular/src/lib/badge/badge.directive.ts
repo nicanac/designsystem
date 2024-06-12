@@ -1,4 +1,10 @@
-import { AfterViewInit, Directive, Input } from '@angular/core';
+import {
+  AfterViewInit,
+  Directive,
+  Input,
+  OnChanges,
+  SimpleChanges,
+} from '@angular/core';
 import { BadgeDirective } from 'primeng/badge';
 import { DomHandler } from 'primeng/dom';
 
@@ -6,55 +12,50 @@ import { DomHandler } from 'primeng/dom';
   selector: '[infBadge]',
   standalone: true,
 })
-export class InfBadgeDirective extends BadgeDirective implements AfterViewInit {
+export class InfBadgeDirective
+  extends BadgeDirective
+  implements AfterViewInit, OnChanges
+{
   @Input()
-  override set value(val: string) {
-    if (val !== this._value) {
+  public override ngOnChanges(changes: SimpleChanges): void {
+    super.ngOnChanges(changes);
+    if (changes['value']) {
+      const val = changes['value'].currentValue;
       const nval = isNaN(parseInt(val)) ? 0 : parseInt(val);
       if (nval > 99) {
-        val = '99+';
-      }
-      this._value = val;
+        this.value = '99+';
+        const badge = this.el?.nativeElement?.querySelector('.p-badge');
 
-      if (this.initialized) {
-        const badge: HTMLElement = this.el.nativeElement.querySelector(
-          '.p-badge',
-        ) as HTMLElement;
-        if (!badge) return;
-        if (this._value && this._value !== '0') {
-          if (String(this._value).length === 1) {
-            DomHandler.addClass(badge, 'p-badge-no-gutter');
-          } else {
-            DomHandler.removeClass(badge, 'p-badge-no-gutter');
-          }
-          DomHandler.removeClass(badge, 'hidden');
-        } else {
-          DomHandler.addClass(badge, 'hidden');
+        if (!badge) {
+          return;
         }
-
-        badge.innerHTML = '';
-        // @ts-ignore
-        this.renderer.appendChild(badge, document.createTextNode(this._value));
+        badge.innerText = this.value;
       }
+
+      this.showOrHideBadge();
     }
   }
-
-  override ngAfterViewInit() {
+  override ngAfterViewInit(): void {
     super.ngAfterViewInit();
-    const badge: HTMLElement = this.el.nativeElement.querySelector(
-      '.p-badge',
-    ) as HTMLElement;
-    if (!badge) return;
-    if (this._value && this._value !== '0') {
-      DomHandler.removeClass(badge, 'hidden');
-      if (this.el?.nativeElement?.tagName !== 'P-BADGE') {
-        // @ts-ignore
-        this.renderer.appendChild(badge, document.createTextNode(this._value));
-      }
-    } else DomHandler.addClass(badge, 'hidden');
+    this.showOrHideBadge();
+  }
 
-    if (this.el?.nativeElement?.tagName === 'P-BADGE') {
-      DomHandler.addClass(badge.querySelector('.p-badge'), 'hidden');
-    }
+  private showOrHideBadge() {
+    setTimeout(() => {
+      const badge: HTMLElement = this.el.nativeElement.querySelector(
+        // @ts-ignore
+        `#${this.id}`,
+      ) as HTMLElement;
+      if (!badge) return;
+      if (
+        this.el.nativeElement.tagName === 'P-BADGE' ||
+        !this.value ||
+        this.value === '0'
+      ) {
+        DomHandler.addClass(badge, 'hidden');
+      } else {
+        DomHandler.removeClass(badge, 'hidden');
+      }
+    });
   }
 }

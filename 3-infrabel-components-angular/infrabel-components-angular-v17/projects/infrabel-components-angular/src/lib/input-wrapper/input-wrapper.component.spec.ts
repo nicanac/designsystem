@@ -27,14 +27,14 @@ import { InputWrapperComponent } from './input-wrapper.component';
   standalone: true,
   imports: [InputWrapperComponent],
 })
-class TestComponent {
+class TestInputWrapperComponent {
   @ViewChild('wrapper') wrapper: InputWrapperComponent;
   optional = false;
 }
 
 describe('InputWrapperComponent', () => {
-  let component: TestComponent;
-  let fixture: ComponentFixture<TestComponent>;
+  let component: TestInputWrapperComponent;
+  let fixture: ComponentFixture<TestInputWrapperComponent>;
   let inputElement: HTMLInputElement;
   const inputId = 'label-input';
   const labelText = 'Label Text';
@@ -56,7 +56,7 @@ describe('InputWrapperComponent', () => {
         NgClass,
         NgTemplateOutlet,
         InputWrapperComponent,
-        TestComponent,
+        TestInputWrapperComponent,
         TranslateModule.forRoot(),
       ],
       providers: [Renderer2],
@@ -66,7 +66,7 @@ describe('InputWrapperComponent', () => {
       })
       .compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestInputWrapperComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
     inputElement = fqs<HTMLInputElement>(`#${inputId}`);

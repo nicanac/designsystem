@@ -4,22 +4,23 @@ import { FileUpload, FileUploadModule } from 'primeng/fileupload';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 @Component({
-  template: `
-    <p-fileUpload
-      #fileupload
-      [maxFileSize]=1000000
-      accept="image/*,application/pdf"
-      filesSupportedText= "PDF, SVG, ..."
-      url="https://www.primefaces.org/cdn/api/upload.php"
-      infFileUploadDragDrop>
-      <ng-template pTemplate="content">
-        <div class="default-container">Default</div>
-        <div class="dragged-container">Dragged</div>
-      </ng-template>
-    </p-fileUpload>`,
+  template: ` <p-fileUpload
+    #fileupload
+    [maxFileSize]="1000000"
+    accept="image/*,application/pdf"
+    filesSupportedText="PDF, SVG, ..."
+    url="https://www.primefaces.org/cdn/api/upload.php"
+    infFileUploadDragDrop
+  >
+    <ng-template pTemplate="content">
+      <div class="default-container">Default</div>
+      <div class="dragged-container">Dragged</div>
+    </ng-template>
+  </p-fileUpload>`,
   standalone: true,
-  imports: [FileUploadModule, FileUploadDragDropDirective]
+  imports: [FileUploadModule, FileUploadDragDropDirective],
 })
 class TestFUComponent {
   @ViewChild('fileupload') fileupload: FileUpload;
@@ -33,14 +34,16 @@ describe('FileUploadDragDropDirective', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [ NoopAnimationsModule, TestFUComponent ],
+      imports: [NoopAnimationsModule, HttpClientTestingModule, TestFUComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestFUComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
     targetElement = component.fileupload.content.nativeElement as HTMLElement;
-    const directiveEl = fixture.debugElement.query(By.directive(FileUploadDragDropDirective));
+    const directiveEl = fixture.debugElement.query(
+      By.directive(FileUploadDragDropDirective),
+    );
     directiveInstance = directiveEl.injector.get(FileUploadDragDropDirective);
   });
 
@@ -61,9 +64,9 @@ describe('FileUploadDragDropDirective', () => {
           left: 100,
           top: 100,
           right: 300,
-          bottom: 300
-        })
-      }
+          bottom: 300,
+        }),
+      },
     };
     component.fileupload.content = contentElementRef;
     const mockEvent = { clientX: 150, clientY: 150 } as DragEvent;
@@ -78,9 +81,9 @@ describe('FileUploadDragDropDirective', () => {
           left: 100,
           top: 100,
           right: 300,
-          bottom: 300
-        })
-      }
+          bottom: 300,
+        }),
+      },
     };
     component.fileupload.content = contentElementRef;
     const mockEvent = { clientX: 50, clientY: 50 } as DragEvent;
@@ -98,7 +101,10 @@ describe('FileUploadDragDropDirective', () => {
 
   it('should show dragged and hide default containers if trigger dragover event in drop zone', () => {
     jest.spyOn(directiveInstance, 'isMouseInDropZone').mockReturnValue(true);
-    const dragoverEvent = new Event('dragover', { bubbles: true, cancelable: true, });
+    const dragoverEvent = new Event('dragover', {
+      bubbles: true,
+      cancelable: true,
+    });
     targetElement.dispatchEvent(dragoverEvent);
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
@@ -109,7 +115,10 @@ describe('FileUploadDragDropDirective', () => {
 
   it('should show dragged and hide default containers if trigger dragover event out drop zone', () => {
     jest.spyOn(directiveInstance, 'isMouseInDropZone').mockReturnValue(false);
-    const dragoverEvent = new Event('dragover', { bubbles: true, cancelable: true, });
+    const dragoverEvent = new Event('dragover', {
+      bubbles: true,
+      cancelable: true,
+    });
     targetElement.dispatchEvent(dragoverEvent);
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
@@ -131,7 +140,10 @@ describe('FileUploadDragDropDirective', () => {
 
   it('should show default and hide dragged containers if trigger dragleave event', () => {
     jest.spyOn(directiveInstance, 'isMouseInDropZone').mockReturnValue(false);
-    const dragleaveEvent = new Event('dragleave', { bubbles: true, cancelable: true });
+    const dragleaveEvent = new Event('dragleave', {
+      bubbles: true,
+      cancelable: true,
+    });
     targetElement.dispatchEvent(dragleaveEvent);
     fixture.detectChanges();
     const defaultElement = fqs('.default-container') as HTMLElement;
@@ -140,3 +152,4 @@ describe('FileUploadDragDropDirective', () => {
     expect(draggedElement.classList).toContain('hidden');
   });
 });
+

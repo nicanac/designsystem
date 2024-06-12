@@ -1,4 +1,4 @@
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { Component, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
@@ -9,7 +9,7 @@ import { InputGroupModule } from 'primeng/inputgroup';
   selector: 'inf-search-nav',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     FormsModule,
     InputGroupModule,
     InputTextModule,

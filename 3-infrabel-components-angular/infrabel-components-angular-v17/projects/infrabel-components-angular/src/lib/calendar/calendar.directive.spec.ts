@@ -19,25 +19,25 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
   standalone: true,
   imports: [CalendarModule, CalendarDirective],
 })
-class TestComponent {
+class TestCalendarComponent {
   @ViewChild('calendar') calendar: Calendar;
 }
 
 describe('CalendarDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
+  let fixture: ComponentFixture<TestCalendarComponent>;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [
         NoopAnimationsModule,
         CalendarDirective,
-        TestComponent,
+        TestCalendarComponent,
         TranslateModule.forRoot(),
       ],
       providers: [Calendar, TranslateService],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestCalendarComponent);
     fixture.detectChanges();
   });
 

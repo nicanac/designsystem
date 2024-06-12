@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { Component } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { BaseOverlayPanelWrapperComponent } from './base-overlay-panel-wrapper.component';
 @Component({
@@ -13,22 +13,22 @@ import { BaseOverlayPanelWrapperComponent } from './base-overlay-panel-wrapper.c
       (click)="toggle($event)"
     />`,
   standalone: true,
-  imports: [ButtonModule, OverlayPanelModule],
+  imports: [Button, OverlayPanelModule],
 })
-class TestComponent extends BaseOverlayPanelWrapperComponent {}
+class TestBaseOverlayPanelComponent extends BaseOverlayPanelWrapperComponent {}
 describe('BaseOverlayPanelWrapperComponent', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestBaseOverlayPanelComponent>;
+  let component: TestBaseOverlayPanelComponent;
 
   const fqs = (selector: string) =>
     fixture.nativeElement.querySelector(selector);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, TestComponent],
+      imports: [NoopAnimationsModule, TestBaseOverlayPanelComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestBaseOverlayPanelComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

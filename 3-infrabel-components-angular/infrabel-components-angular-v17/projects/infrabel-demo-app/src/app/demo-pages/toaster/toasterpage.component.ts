@@ -1,5 +1,5 @@
 import { Component, ViewChild } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import {
   ToastComponent,
@@ -9,7 +9,7 @@ import {
 @Component({
   selector: 'toasterpage',
   standalone: true,
-  imports: [ToastComponent, ButtonModule, DemoPageTitleComponent],
+  imports: [ToastComponent, Button, DemoPageTitleComponent],
   templateUrl: './toasterpage.component.html',
   styleUrl: './toasterpage.component.css',
 })
@@ -67,3 +67,4 @@ export class ToasterPageComponent {
     );
   }
 }
+

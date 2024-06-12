@@ -5,13 +5,12 @@ import {
   OnDestroy,
   input,
   output,
-  viewChild,
 } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { NavComponent } from '../nav/nav.component';
 import { HideMenuEvent } from '../menu-resources/models';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
+import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
 import { MenuState } from '../menu-resources/menu-state';
 import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
@@ -19,7 +18,7 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 @Component({
   selector: 'inf-catalog',
   standalone: true,
-  imports: [ButtonModule, OverlayPanelModule, NavComponent, OverlayDirective],
+  imports: [Button, OverlayPanelModule, NavComponent, OverlayDirective],
   providers: [MenuState, OverlayMenuState],
   templateUrl: './catalog.component.html',
   styleUrl: './catalog.component.scss',
@@ -35,11 +34,9 @@ export class CatalogComponent
   appendTo = input<any>();
   onShow = output<MouseEvent>();
   onHide = output<MouseEvent>();
-  overlay = viewChild(OverlayPanel);
 
   constructor(protected override el: ElementRef) {
     super(el);
-    this.menuState.subscribeToOverlay(this.overlay());
   }
 
   toggleOverlay(e: MouseEvent, trigger?: any) {

@@ -1,5 +1,5 @@
 import { AfterViewInit, Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { SkeletonModule } from 'primeng/skeleton';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -8,11 +8,11 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   standalone: true,
   templateUrl: './skeleton-page.component.html',
   styleUrl: './skeleton-page.component.scss',
-  imports: [DemoPageTitleComponent, SkeletonModule, ButtonModule],
+  imports: [DemoPageTitleComponent, SkeletonModule, Button],
 })
 export class SkeletonPageComponent implements AfterViewInit {
   readonly loadTimeInSeconds = 10;
-  
+
   loaded = false;
   loadingToggle = false;
 
@@ -21,6 +21,5 @@ export class SkeletonPageComponent implements AfterViewInit {
       this.loaded = true;
     }, this.loadTimeInSeconds * 1000);
   }
-
 }
 

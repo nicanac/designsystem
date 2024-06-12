@@ -19,7 +19,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
-import { Button, ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DomHandler } from 'primeng/dom';
 import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
@@ -31,7 +31,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
   imports: [
     AutocompleteDirective,
     AutoCompleteModule,
-    ButtonModule,
+    Button,
     FormsModule,
     LinkComponent,
     NgClass,

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
+import { Button, ButtonDirective } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
@@ -36,7 +36,8 @@ enum Severity {
     DemoPageTitleComponent,
     TableModule,
     FormsModule,
-    ButtonModule,
+    Button,
+    ButtonDirective,
     TagModule,
     AvatarModule,
     ReorderableRowDirective,

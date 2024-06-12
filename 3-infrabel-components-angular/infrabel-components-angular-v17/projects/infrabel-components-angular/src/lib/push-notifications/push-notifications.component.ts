@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { LinkComponent } from '../link/link.component';
@@ -28,7 +28,7 @@ export interface Notification {
   standalone: true,
   imports: [
     BadgeModule,
-    ButtonModule,
+    Button,
     InfBadgeDirective,
     LinkComponent,
     NgClass,

@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
@@ -10,7 +10,7 @@ import { InputWrapperComponent } from '../../../../../../infrabel-components-ang
   selector: 'reactive-form-demo',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     DividerModule,
     InputWrapperComponent,
     JsonPipe,
@@ -37,3 +37,4 @@ export class ReactiveFormDemoComponent {
     this.submittedReactive = false;
   }
 }
+

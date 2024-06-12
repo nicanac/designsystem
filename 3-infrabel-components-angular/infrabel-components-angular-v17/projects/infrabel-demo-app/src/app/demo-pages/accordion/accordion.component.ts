@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccordionModule } from 'primeng/accordion';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ChipModule } from 'primeng/chip';
 import { DropdownModule } from 'primeng/dropdown';
@@ -26,7 +26,7 @@ interface ListElement {
     DemoPageTitleComponent,
     AccordionModule,
     ChipModule,
-    ButtonModule,
+    Button,
     LabelTextDirective,
     InputTextModule,
     OverlayDirective,

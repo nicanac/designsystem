@@ -1,13 +1,13 @@
 import { Component } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-list',
   standalone: true,
-  imports: [DemoPageTitleComponent, CheckboxModule, AvatarModule, ButtonModule],
+  imports: [DemoPageTitleComponent, CheckboxModule, AvatarModule, Button],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })

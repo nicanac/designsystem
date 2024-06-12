@@ -15,19 +15,24 @@ import { ScrollDetectDirective } from './scroll-detect.directive';
   standalone: true,
   imports: [SidebarModule, ScrollDetectDirective],
 })
-class TestComponent {}
+class TestScrollDetectComponent {}
 
 describe('ScrollDetectDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestScrollDetectComponent>;
+  let component: TestScrollDetectComponent;
   let sidebarContent: HTMLElement;
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [TestComponent, NoopAnimationsModule],
+      imports: [
+        TestScrollDetectComponent,
+        NoopAnimationsModule,
+        SidebarModule,
+        ScrollDetectDirective,
+      ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestScrollDetectComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
     sidebarContent = fixture.nativeElement.querySelector(

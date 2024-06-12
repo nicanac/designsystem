@@ -10,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { BaseOverlayPanelWrapperComponent } from '../base-overlay-panel-wrapper/base-overlay-panel-wrapper.component';
@@ -33,7 +33,7 @@ export interface ShoppingBasketItem {
   standalone: true,
   imports: [
     BadgeModule,
-    ButtonModule,
+    Button,
     FormsModule,
     InfBadgeDirective,
     CounterDirective,

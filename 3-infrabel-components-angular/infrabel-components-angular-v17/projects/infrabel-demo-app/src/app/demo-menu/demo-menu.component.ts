@@ -11,7 +11,7 @@ import {
 import { Routes } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { Menu, MenuModule } from 'primeng/menu';
 import {
   visualsMediaRoutes,
@@ -41,7 +41,7 @@ import { fromEvent } from 'rxjs';
     MenuModule,
     SearchNavComponent,
     SharedModule,
-    ButtonModule,
+    Button,
     TranslateModule,
   ],
   templateUrl: './demo-menu.component.html',
@@ -149,11 +149,11 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
         .getElementById(
           'menu-' + this.doc.defaultView.location.pathname.replace('/', ''),
         )
-        .closest('li').offsetTop - 86;
-
-    this.scroller.scrollTo({
-      top: this.menuOffsetTop,
-    });
+        ?.closest('li')?.offsetTop - 86;
+    if (this.menuOffsetTop)
+      this.scroller.scrollTo({
+        top: this.menuOffsetTop,
+      });
   }
   private mapRoutes(routes: Routes) {
     return routes.map((x) => ({

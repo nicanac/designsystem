@@ -15,9 +15,12 @@
   }
 
   &.p-slider-vertical {
+    height: 100%;
     width: $sliderVerticalWidth;
 
     .p-slider-handle {
+      height: $sliderHandleWidth;
+      width: $sliderHandleHeight;
       margin-left: math.div(-1 * $sliderHandleWidth, 2);
       margin-bottom: math.div(-1 * $sliderHandleHeight, 2);
     }
@@ -41,12 +44,9 @@
   }
 
   &:not(.p-disabled) {
-    .p-slider-handle {
-      &.dragging,
-      &:hover {
-        background: $sliderHandleHoverBg;
-        border-color: $sliderHandleHoverBorderColor;
-      }
+    .p-slider-handle:hover {
+      background: $sliderHandleHoverBg;
+      border-color: $sliderHandleHoverBorderColor;
     }
   }
 
