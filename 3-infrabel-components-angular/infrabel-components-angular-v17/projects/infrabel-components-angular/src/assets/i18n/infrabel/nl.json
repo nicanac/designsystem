@@ -97,7 +97,35 @@
         "text": "We ondervinden een intern serverprobleem.<br> Probeer het later opnieuw.",
         "buttonText": "Ga naar de startpagina"
       }
+    },
+    "required": "Le champ {{fieldName}} est requis",
+    "and": "en",
+    "password": {
+      "fieldName": "password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "clear": "Clear password",
+      "intro": "Votre mot de passe doit contenir au moins:",
+      "minChars": {
+        "none": "",
+        "singular": "{{minNumber}} lettre",
+        "plural": "{{minNumber}} lettres"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{minNumber}} majuscule",
+        "plural": "{{minNumber}} majuscules"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{minNumber}} chiffre",
+        "plural": "{{minNumber}} chiffres"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{minNumber}} special character",
+        "plural": "{{minNumber}} special characters"
+      }
     }
-    
   }
 }

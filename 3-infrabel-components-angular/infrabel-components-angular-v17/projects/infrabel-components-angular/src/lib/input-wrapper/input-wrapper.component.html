@@ -1,13 +1,14 @@
-  @if (labelText) {
+@if (labelText) {
   <label [attr.for]="labelFor"
-    >{{ labelText }}
+    >{{ labelText | translate | firstCap }}
     @if (optional()) {
-    <span class="wrapper-label-optional"
-      >({{ 'infrabel.optional' | translate }})</span
-    >
+      <span class="wrapper-label-optional"
+        >({{ 'infrabel.optional' | translate }})</span
+      >
     }
   </label>
-  } @if (tooltipText) {
+}
+@if (tooltipText) {
   <button
     pButton
     class="tooltip-icon"
@@ -16,30 +17,36 @@
     label="?"
     tooltipEvent="focus"
   ></button>
-  }
+}
 
-  <ng-content></ng-content>
+<ng-content></ng-content>
 
-  @if (showDescribedBy()) {
-  <div [id]="ariaDescribedby" class="input-helper" [ngClass]="{ '--right': descriptionRight }">
+@if (showDescribedBy()) {
+  <div
+    [id]="ariaDescribedby"
+    class="input-helper"
+    [ngClass]="{ '--right': descriptionRight }"
+  >
     @if (descriptionContent) {
       <ng-container [ngTemplateOutlet]="descriptionContent"></ng-container>
     } @else if (descriptionText) {
       <p>{{ descriptionText }}</p>
-    } @if (isDirty) { @if (errorContent && !isValid) {
-     <i class="fa-regular fa-exclamation --error"></i
-      ><ng-container [ngTemplateOutlet]="errorContent"></ng-container
-    >
-    } @else if (errorText && !isValid) {
-    <i class="fa-regular fa-exclamation --error"></i>
-      <p>{{ errorText }}</p>
-    } @else if (successContent && isValid) {
-    <i class="fa-regular fa-check --success"></i
-      ><ng-container [ngTemplateOutlet]="successContent"></ng-container
-    >
-    } @else if (successText && isValid) {
-    <i class="fa-regular fa-check --success"></i>
-      <p>{{ successText }}</p>
-    } }
+    }
+    @if (isDirty) {
+      @if (errorContent && !isValid) {
+        <i class="fa-regular fa-exclamation --error"></i
+        ><ng-container [ngTemplateOutlet]="errorContent"></ng-container>
+      } @else if (errorText && !isValid) {
+        <i class="fa-regular fa-exclamation --error"></i>
+        <p>{{ errorText }}</p>
+      } @else if (successContent && isValid) {
+        <i class="fa-regular fa-check --success"></i
+        ><ng-container [ngTemplateOutlet]="successContent"></ng-container>
+      } @else if (successText && isValid) {
+        <i class="fa-regular fa-check --success"></i>
+        <p>{{ successText }}</p>
+      }
+    }
   </div>
-  }
+}
+

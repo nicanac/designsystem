@@ -60,9 +60,9 @@ import {
   ErrorPageComponent,
   FallbackImageComponent,
   WelcomePageComponent,
-  TableFilterPageComponent
+  TableFilterPageComponent,
+  PasswordPageComponent,
 } from './demo-pages';
-
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -72,7 +72,6 @@ export enum StatusClass {
 }
 
 export const visualsMediaRoutes: Routes = [
-
   {
     path: 'app-name',
     component: AppnameLogoPageComponent,
@@ -163,6 +162,12 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Dropdown',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
     path: 'upload',
     component: FileUploadComponent,
     title: 'File Upload',
@@ -179,6 +184,12 @@ export const formRoutes: Routes = [
     component: DemoInputWrapperComponent,
     title: 'Input Wrapper',
     data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'password',
+    component: PasswordPageComponent,
+    title: 'Password input',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {
     path: 'radio-button',
@@ -469,7 +480,7 @@ export const routes: Routes = [
   {
     path: '',
     component: WelcomePageComponent,
-    title: 'Design System' ,
+    title: 'Design System',
   },
 
   ...navigationRoutes,

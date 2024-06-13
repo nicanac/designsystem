@@ -97,7 +97,35 @@
         "text": "Nous rencontrons un problème interne avec le serveur.<br> Veuillez réessayer plus tard.",
         "buttonText": "Aller à la page d'accueil"
       }
+    },
+    "required": "Le champ {{fieldName}} est requis",
+    "and": "et",
+    "password": {
+      "show": "Montrer le mot de passe",
+      "hide": "Cacher le mot de passe",
+      "clear": "Effacer le mot de passe",
+      "fieldName": "mot de passe",
+      "intro": "Votre mot de passe doit contenir au moins:",
+      "minChars": {
+        "none": "",
+        "singular": "{{minNumber}} lettre",
+        "plural": "{{minNumber}} lettres"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{minNumber}} majuscule",
+        "plural": "{{minNumber}} majuscules"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{minNumber}} chiffre",
+        "plural": "{{minNumber}} chiffres"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{minNumber}} caractère spécial",
+        "plural": "{{minNumber}} caractères spéciaux"
+      }
     }
-    
   }
 }
