@@ -11,34 +11,75 @@
   }
 }
 
-@mixin make-custom-scrollbar($direction: "y") {
+@mixin make-custom-scrollbar($direction: 'y') {
   overflow-#{$direction}: auto;
+  $size: 24px;
 
   @include no-touch-device {
     /* width */
     &::-webkit-scrollbar {
-      @if ($direction == "x") {
-        height: 12px;
-      } @else {
-        width: 12px;
-      }
+      height: $size;
+      width: $size;
     }
-  
+
     /* Track */
     &::-webkit-scrollbar-track {
       border-radius: 10rem;
       background: var(--theme-border-divider);
+      background: linear-gradient(
+        to left,
+        transparent $size / 4,
+        var(--theme-border-divider) $size / 4 $size / 4 * 3,
+        transparent $size / 4 * 3
+      );
+      border-radius: 100% / 24px;
     }
-  
+
     /* Handle */
     &::-webkit-scrollbar-thumb {
       background: var(--theme-primary);
-      border-radius: 10rem;
+      background: linear-gradient(
+        to left,
+        transparent $size / 4,
+        var(--theme-primary) $size / 4 $size / 4 * 3,
+        transparent $size / 4 * 3
+      );
+      border-radius: 100% / 24px;
     }
-  
+
     /* Handle on hover */
     &::-webkit-scrollbar-thumb:hover {
       background: var(--theme-primary);
+      background: linear-gradient(
+        to left,
+        transparent $size / 4,
+        var(--theme-primary) $size / 4 $size / 4 * 3,
+        transparent $size / 4 * 3
+      );
+    }
+
+    /* Track horizontal */
+    &::-webkit-scrollbar-track:horizontal {
+      background: var(--theme-border-divider);
+      background: linear-gradient(
+        to bottom,
+        transparent $size / 4,
+        var(--theme-border-divider) $size / 4 $size / 4 * 3,
+        transparent $size / 4 * 3
+      );
+      border-radius: 24px / 100%;
+    }
+    
+        /* Handle horizontal */
+    &::-webkit-scrollbar-thumb:horizontal {
+      background: var(--theme-primary);
+      background: linear-gradient(
+        to bottom,
+        transparent $size / 4,
+        var(--theme-primary) $size / 4 $size / 4 * 3,
+        transparent $size / 4 * 3
+      );
+      border-radius: 24px / 100%;
     }
   }
 }
@@ -48,10 +89,10 @@
 
 .overflow-scroll-y {
   padding-right: var(--spacing-s);
-  @include make-custom-scrollbar("y");
+  @include make-custom-scrollbar('y');
 }
 
 .overflow-scroll-x {
   padding-bottom: var(--spacing-s);
-  @include make-custom-scrollbar("x");
+  @include make-custom-scrollbar('x');
 }
