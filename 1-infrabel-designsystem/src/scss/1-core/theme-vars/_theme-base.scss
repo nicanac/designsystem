@@ -155,6 +155,10 @@ $theme-colors: map-extend(
       "light": rgba(214, 233, 245, 0.6),
       "dark": rgba(45, 46, 51, 0.6)
     ),
+    "light-asset-opacity": (
+      "light": 1,
+      "dark": .2
+    ),
   ),
   $theme-colors
 );

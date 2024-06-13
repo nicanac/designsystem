@@ -24,6 +24,7 @@ export class DefaultErrorPageComponent {
   };
   @Input() title = 'infrabel.error.default.title';
   @Input() image = 'assets/images/error-images/500.svg';
+  @Input() imageClass = 'server';
   @Input() subTitle = 'infrabel.error.default.subTitle';
   @Input() text = 'infrabel.error.default.text';
   @Input() showButton = true;

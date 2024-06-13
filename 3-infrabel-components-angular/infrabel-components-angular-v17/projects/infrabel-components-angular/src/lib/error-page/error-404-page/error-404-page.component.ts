@@ -25,7 +25,9 @@ export class Error404PageComponent {
 
   @Input() title: string = 'infrabel.error.404.title';
   @Input() imageTop: string = 'assets/images/error-images/404-clouds.svg';
+  @Input() imageTopClass: string = 'clouds';
   @Input() imageBottom: string = 'assets/images/error-images/404-train.svg';
+  @Input() imageBottomClass: string = 'train';
   @Input() subTitle: string = 'infrabel.error.404.subTitle';
   @Input() text: string = 'infrabel.error.404.text';
   @Input() showButton: boolean = true;

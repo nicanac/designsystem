@@ -23,7 +23,8 @@ export class Error401PageComponent {
     buttonLink: '/',
   };
   @Input() title: string = 'infrabel.error.401.title';
-  @Input() image: string = 'assets/images/error-images/500.svg';
+  @Input() image: string = 'assets/images/error-images/401.svg';
+  @Input() imageClass = 'agent';
   @Input() subTitle: string = 'infrabel.error.401.subTitle';
   @Input() text: string = 'infrabel.error.401.text';
   @Input() showButton: boolean = true;
