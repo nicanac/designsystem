@@ -1,5 +1,8 @@
 // Mixins
 // ----------------------------------------------------------------
+$area: 24px;
+$size: 8px;
+
 
 @mixin hide-scrollbar {
   &::-webkit-scrollbar {
@@ -11,76 +14,55 @@
   }
 }
 
+@mixin make-scrollbar-gradient($direction: 'y', $color:var(--theme-border-divider)) {
+   $gradientTo : left;
+
+  @if($direction == 'x') {
+    $gradientTo : bottom,
+  } 
+  background: $color;
+  background: linear-gradient(
+    to #{$gradientTo},
+    transparent ($area - $size) / 2,
+    $color (($area - $size) / 2) ($area - (($area - $size) / 2)),
+    transparent (($area - $size) / 2)
+  );
+}
+
 @mixin make-custom-scrollbar($direction: 'y') {
   overflow-#{$direction}: auto;
-  $size: 24px;
 
   @include no-touch-device {
     /* width */
     &::-webkit-scrollbar {
-      height: $size;
-      width: $size;
+      height: $area;
+      width: $area;
     }
 
     /* Track */
     &::-webkit-scrollbar-track {
-      border-radius: 10rem;
-      background: var(--theme-border-divider);
-      background: linear-gradient(
-        to left,
-        transparent $size / 4,
-        var(--theme-border-divider) $size / 4 $size / 4 * 3,
-        transparent $size / 4 * 3
-      );
-      border-radius: 100% / 24px;
+      @include  make-scrollbar-gradient;
     }
 
     /* Handle */
-    &::-webkit-scrollbar-thumb {
-      background: var(--theme-primary);
-      background: linear-gradient(
-        to left,
-        transparent $size / 4,
-        var(--theme-primary) $size / 4 $size / 4 * 3,
-        transparent $size / 4 * 3
-      );
-      border-radius: 100% / 24px;
+    &::-webkit-scrollbar-thumb,
+    &::-webkit-scrollbar-thumb:hover {
+      @include  make-scrollbar-gradient($direction, var(--theme-primary));
     }
 
-    /* Handle on hover */
-    &::-webkit-scrollbar-thumb:hover {
-      background: var(--theme-primary);
-      background: linear-gradient(
-        to left,
-        transparent $size / 4,
-        var(--theme-primary) $size / 4 $size / 4 * 3,
-        transparent $size / 4 * 3
-      );
-    }
 
     /* Track horizontal */
     &::-webkit-scrollbar-track:horizontal {
-      background: var(--theme-border-divider);
-      background: linear-gradient(
-        to bottom,
-        transparent $size / 4,
-        var(--theme-border-divider) $size / 4 $size / 4 * 3,
-        transparent $size / 4 * 3
-      );
-      border-radius: 24px / 100%;
+      @include  make-scrollbar-gradient($direction);
     }
     
         /* Handle horizontal */
-    &::-webkit-scrollbar-thumb:horizontal {
-      background: var(--theme-primary);
-      background: linear-gradient(
-        to bottom,
-        transparent $size / 4,
-        var(--theme-primary) $size / 4 $size / 4 * 3,
-        transparent $size / 4 * 3
-      );
-      border-radius: 24px / 100%;
+    &::-webkit-scrollbar-thumb:horizontal,
+    &::-webkit-scrollbar-thumb:horizontal:hover {
+      @include  make-scrollbar-gradient($direction, var(--theme-primary));
     }
+
+    
   }
 }
 
