@@ -477,7 +477,7 @@ export const layoutsRoutes: Routes = [
     path: 'error-page',
     component: ErrorPageComponent,
     title: 'Error page layout',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 

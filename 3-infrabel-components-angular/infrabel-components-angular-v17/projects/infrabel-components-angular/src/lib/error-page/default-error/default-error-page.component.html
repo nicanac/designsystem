@@ -1,17 +1,14 @@
-<div class="center">
-    <div class="flex align-items-center justify-content-center">
-        <img infFallbackImage default="./assets/images/avatar-picture.png" [src]="image" alt="Error">
-    </div>
-    <div class="flex align-items-center justify-content-center">
-        <h3>{{subTitle | translate}}</h3>
-    </div>
-    <div class="flex align-items-center justify-content-center">
-        <h1>{{title | translate}}</h1>
-    </div>
-    <div class="flex align-items-center justify-content-center">
-        <p>{{text | translate}}</p>
-    </div>
-    <div class="flex align-items-center justify-content-center">
-        <p-button [label]="buttonText | translate" [routerLink]="[buttonLink]"></p-button>
-    </div>
+<div class="flex flex-column align-items-center text-align-center gap-m" style="max-width: 42.8rem;">
+    <img class="error-page-image --{{imageClass}}" infFallbackImage  [default]="image"  [src]="image" alt="Error">
+    <h1 class="mb-0">
+        <span class="title-h3 block mb-s">
+            {{subTitle | translate}}
+        </span>
+        {{title | translate}}
+    </h1>
+
+    @if (text | translate) {
+        <p class="mb-0" [innerHTML]="text | translate"></p>
+    }
+    <p-button class="mt-xl" [label]="buttonText | translate" [routerLink]="[buttonLink]"></p-button>
 </div>

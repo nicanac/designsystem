@@ -23,7 +23,8 @@ export class Error504PageComponent {
     buttonLink: '/',
   };
   @Input() title: string = 'infrabel.error.504.title';
-  @Input() image: string = 'assets/images/error-images/500.svg';
+  @Input() image: string = 'assets/images/error-images/504.svg';
+  @Input() imageClass = 'maintenance';
   @Input() subTitle: string = 'infrabel.error.504.subTitle';
   @Input() text: string = 'infrabel.error.504.text';
   @Input() showButton: boolean = true;

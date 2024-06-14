@@ -91,7 +91,7 @@
       "504": {
         "title": "Server is not responding",
         "subTitle": "Error 504",
-        "text": "We're experiencing an internal server problem. Please try again later.",
+        "text": "We're experiencing an internal server problem.<br> Please try again later.",
         "buttonText": "Go to homepage"
       }
     }

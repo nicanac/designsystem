@@ -25,3 +25,13 @@ $text-sizes: (
     @include make-text($value);
   }
 }
+
+.text-align-center {
+  text-align: center;
+}
+.text-align-left {
+  text-align: left;
+}
+.text-align-right {
+  text-align: right;
+}

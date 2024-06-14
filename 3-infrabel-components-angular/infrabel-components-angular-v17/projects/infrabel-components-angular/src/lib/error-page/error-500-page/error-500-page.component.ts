@@ -24,6 +24,7 @@ export class Error500PageComponent {
   };
   @Input() title: string = 'infrabel.error.500.title';
   @Input() image: string = 'assets/images/error-images/500.svg';
+  @Input() imageClass = 'server';
   @Input() subTitle: string = 'infrabel.error.500.subTitle';
   @Input() text: string = 'infrabel.error.500.text';
   @Input() showButton: boolean = true;
