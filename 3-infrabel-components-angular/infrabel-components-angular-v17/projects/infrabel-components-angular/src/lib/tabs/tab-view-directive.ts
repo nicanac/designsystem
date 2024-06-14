@@ -1,7 +1,7 @@
 import { Directive, ElementRef, Host, Input, Optional } from '@angular/core';
 import { DomHandler } from 'primeng/dom';
 import { TabView, TabPanel } from 'primeng/tabview';
-import { DynamicTabDirective } from './tabs-nav-button-directive';
+import { AddTabDirective } from './add-tab-directive';
 
 @Directive({
   selector: '[infTabView]',
@@ -9,22 +9,24 @@ import { DynamicTabDirective } from './tabs-nav-button-directive';
 })
 export class TabViewDirective {
   @Input() scrollable = true;
-  constructor(private tabView: TabView, @Optional() @Host() public addDirective: DynamicTabDirective) {
+  constructor(
+    private tabView: TabView,
+    @Optional() @Host() public addDirective: AddTabDirective,
+  ) {
     this.tabView.scrollable = this.scrollable;
     this.tabView.onTabKeyDown = this.onTabKeyDown.bind(this);
     this.tabView.navForward = this.navForward.bind(this);
     this.tabView.updateButtonState = this.updateButtonState.bind(this);
     this.tabView.updateScrollBar = this.updateScrollBar.bind(this);
-
   }
 
   updateScrollBar(index: number) {
-    let tabHeader = (this.tabView.navbar as ElementRef).nativeElement.children[index];
+    const tabHeader = (this.tabView.navbar as ElementRef).nativeElement
+      .children[index];
 
     if (tabHeader) {
       tabHeader.scrollIntoView({ block: 'nearest', inline: 'start' });
     }
-
   }
 
   updateButtonState() {
@@ -32,8 +34,12 @@ export class TabViewDirective {
     const width = DomHandler.getWidth(content);
     const pos = content.scrollLeft + width;
     this.tabView.backwardIsDisabled = content.scrollLeft === 0;
-    this.tabView.forwardIsDisabled = Math.round(content.children[0].scrollWidth) <= (!this.addDirective ? Math.round(pos) : (Math.round(pos) + (DomHandler.getWidth(this.addDirective.el.nativeElement) / 2)));
-
+    this.tabView.forwardIsDisabled =
+      Math.round(content.children[0].scrollWidth) <=
+      (!this.addDirective
+        ? Math.round(pos)
+        : Math.round(pos) +
+          DomHandler.getWidth(this.addDirective.el.nativeElement) / 2);
   }
 
   navForward() {
@@ -83,3 +89,4 @@ export class TabViewDirective {
     }
   }
 }
+

@@ -12,7 +12,7 @@ import {
   input,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 
 @Component({
@@ -21,7 +21,7 @@ import { TooltipModule } from 'primeng/tooltip';
   imports: [
     NgClass,
     NgTemplateOutlet,
-    ButtonModule,
+    ButtonDirective,
     TooltipModule,
     TranslateModule,
   ],

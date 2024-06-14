@@ -1,7 +1,7 @@
 import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
@@ -17,7 +17,7 @@ export class TemplateFormModel {
   selector: 'template-driven-form-demo',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     DividerModule,
     FormsModule,
     InputWrapperComponent,
@@ -32,3 +32,4 @@ export class TemplateDrivenFormDemoComponent {
 
   onSubmit() {}
 }
+

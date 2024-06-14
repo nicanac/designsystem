@@ -2,7 +2,7 @@ import { LinkComponent } from './../../../../../../../infrabel-components-angula
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import {
   Notification,
@@ -16,7 +16,7 @@ import {
   styles: '',
   imports: [
     InputNumberModule,
-    ButtonModule,
+    Button,
     FormsModule,
     LinkComponent,
     TranslateModule,

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
 import {
   FormBuilder,
@@ -16,7 +16,7 @@ import {
   CalendarComponent,
   DatesBetweenDirective,
   DatesRangeDirective,
-  DatesValidatorService
+  DatesValidatorService,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -31,10 +31,10 @@ import {
     DemoPageTitleComponent,
     DatesBetweenDirective,
     DatesRangeDirective,
-    JsonPipe
+    JsonPipe,
   ],
   templateUrl: './date-time-picker.component.html',
-  styleUrl: './date-time-picker.component.scss'
+  styleUrl: './date-time-picker.component.scss',
 })
 export class DateTimePickerComponent implements OnInit {
   minDate: Date;
@@ -81,7 +81,8 @@ export class DateTimePickerComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private datesValidator: DatesValidatorService) {
+    @Inject('datesValidator') private datesValidator: DatesValidatorService,
+  ) {
     this.minDate = new Date(2024, this.infCal10Value.getMonth() - 1, 1);
     this.maxDate = new Date(2024, this.infCal10Value.getMonth() + 3, 1);
     this.infCal20Values = [new Date(), this.tomorrow()];
@@ -123,7 +124,7 @@ export class DateTimePickerComponent implements OnInit {
   }
 
   onSubmit(f: NgForm) {
-     if (f.valid) {
+    if (f.valid) {
       console.log('Valid', this.infCal1Value);
     } else {
       console.log('Invalid', this.infCal1Value);
@@ -140,26 +141,32 @@ export class DateTimePickerComponent implements OnInit {
 
   private createDateFormGroup(date: Date): FormGroup {
     return this.formBuilder.group({
-      date: [ date, [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate)
-      ]]
+      date: [
+        date,
+        [
+          Validators.required,
+          this.datesValidator.between(this.minDate, this.maxDate),
+        ],
+      ],
     });
   }
 
   private createDatesFormGroup(dates: Date[]): FormGroup {
     return this.formBuilder.group({
-      dates: [dates, [
-        Validators.required,
-        this.datesValidator.between(this.minDate, this.maxDate),
-        this.datesValidator.range()
-      ]],
+      dates: [
+        dates,
+        [
+          Validators.required,
+          this.datesValidator.between(this.minDate, this.maxDate),
+          this.datesValidator.range(),
+        ],
+      ],
     });
   }
 
   private createTimeFormGroup(time: Date): FormGroup {
     return this.formBuilder.group({
-      time: [ time, Validators.required ]
+      time: [time, Validators.required],
     });
   }
 
@@ -175,3 +182,4 @@ export class DateTimePickerComponent implements OnInit {
     return d;
   }
 }
+

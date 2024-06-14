@@ -14,9 +14,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InfBadgeDirective } from '../badge/badge.directive';
-import { ChevronComponent } from '../chevron/chevron.component';
 import { LinkComponent } from '../link/link.component';
 import {
   Notification,
@@ -44,8 +43,7 @@ import { DividerModule } from 'primeng/divider';
   imports: [
     AppnameLogoComponent,
     InfBadgeDirective,
-    ButtonModule,
-    ChevronComponent,
+    Button,
     DividerModule,
     FilterNavPipe,
     LanguageSwitchComponent,

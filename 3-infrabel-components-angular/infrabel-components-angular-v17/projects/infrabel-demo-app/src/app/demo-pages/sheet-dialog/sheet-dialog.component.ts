@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { FieldsetModule } from 'primeng/fieldset';
 import { InputTextModule } from 'primeng/inputtext';
@@ -20,7 +20,7 @@ import { AccordionModule } from 'primeng/accordion';
     SwipeDirective,
     FormsModule,
     SidebarModule,
-    ButtonModule,
+    Button,
     FieldsetModule,
     InputTextModule,
     CheckboxModule,

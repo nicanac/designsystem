@@ -8,7 +8,7 @@ export class OverlayMenuState extends MenuState {
   private destroy$ = InfUtils.destroy();
 
   subscribeToOverlay(overlay: OverlayPanel) {
-    overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
+    return overlay?.onShow.pipe(this.destroy$()).subscribe(() => {
       (
         overlay.container.querySelector(
           'button, a, input:not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])',

@@ -35,27 +35,27 @@ import { By } from '@angular/platform-browser';
   imports: [FallbackImageDirective, CommonModule],
   standalone: true,
 })
-export class TestComponent {
+export class TestFBImgComponent {
   @ViewChild('im') im: ElementRef;
   default = 'defaultImg.jpg';
   size = 'S';
 }
 
-describe('Testcomponent with FallbackImageDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+describe('TestFBImgComponent with FallbackImageDirective', () => {
+  let fixture: ComponentFixture<TestFBImgComponent>;
+  let component: TestFBImgComponent;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FallbackImageDirective, TestComponent],
+      imports: [FallbackImageDirective, TestFBImgComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestFBImgComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
 
-  it('should create testComponent', () => {
+  it('should create TestFBImgComponent', () => {
     expect(component).toBeTruthy();
   });
 

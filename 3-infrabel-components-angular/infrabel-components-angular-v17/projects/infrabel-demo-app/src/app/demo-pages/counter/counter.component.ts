@@ -1,7 +1,7 @@
 import { NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CounterDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
@@ -10,7 +10,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
   selector: 'demo-counter',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     CounterDirective,
     DemoPageTitleComponent,
     FormsModule,

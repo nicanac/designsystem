@@ -2,7 +2,7 @@ import { CounterDirective } from './../../../../../../../infrabel-components-ang
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import {
   ShoppingBasketComponent,
@@ -17,7 +17,7 @@ import {
   imports: [
     CounterDirective,
     InputNumberModule,
-    ButtonModule,
+    Button,
     FormsModule,
     TranslateModule,
   ],

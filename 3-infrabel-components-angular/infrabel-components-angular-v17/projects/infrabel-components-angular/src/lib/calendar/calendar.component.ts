@@ -21,7 +21,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { OverlayDirective } from '../overlay/overlay.directive';
 
@@ -29,7 +29,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
   selector: 'inf-calendar',
   standalone: true,
   imports: [
-    ButtonModule,
+    Button,
     CalendarDirective,
     CalendarModule,
     DatePipe,
@@ -50,7 +50,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
     },
   ],
   templateUrl: './calendar.component.html',
-  styleUrl: './calendar.component.scss'
+  styleUrl: './calendar.component.scss',
 })
 export class CalendarComponent implements OnInit, ControlValueAccessor {
   @ViewChild('refspanelement') spanElement!: ElementRef;
@@ -90,7 +90,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
 
-  private _pattern = '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
+  private _pattern =
+    '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
 
   private _mask = this._dateMask;
   private _currentFormat = this._dateFormat;
@@ -99,8 +100,14 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _strDateFrom: string;
 
   constructor(private datePipe: DatePipe) {
-    this._strDateFrom = this.datePipe.transform(new Date(2004, 9, 29), this._dateFormat);
-    this._strDateTo = this.datePipe.transform(new Date(2022, 2, 1), this._dateFormat);
+    this._strDateFrom = this.datePipe.transform(
+      new Date(2004, 9, 29),
+      this._dateFormat,
+    );
+    this._strDateTo = this.datePipe.transform(
+      new Date(2022, 2, 1),
+      this._dateFormat,
+    );
   }
 
   get showTime(): boolean {
@@ -140,9 +147,9 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
     if (this._showTime) {
       const strTime = this._showSeconds ? '12:00:00' : '12:00';
-      return this.timeOnly ?
-        strTime :
-        `${this._strDateTo}${this._dateTimeSeparator}${strTime}`;
+      return this.timeOnly
+        ? strTime
+        : `${this._strDateTo}${this._dateTimeSeparator}${strTime}`;
     }
     return this._strDateTo;
   }
@@ -167,8 +174,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   @Input() set showSeconds(showSeconds: boolean) {
     this._showSeconds = showSeconds;
     if (showSeconds) {
-        this._showTime = true;
-        this.formatAndMask('HH:mm:ss', '99:99:99');
+      this._showTime = true;
+      this.formatAndMask('HH:mm:ss', '99:99:99');
     }
   }
 
@@ -335,10 +342,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private parseDate(text: string): Date | undefined {
     const regex = new RegExp(this._pattern);
     const match = text.match(regex);
-    if (!match)
-      return undefined;
+    if (!match) return undefined;
 
-    const [, strDay, strMonth, strYear, strHours, strMinutes, strSeconds ] = match;
+    const [, strDay, strMonth, strYear, strHours, strMinutes, strSeconds] =
+      match;
 
     const now = new Date();
     const day = this.timeOnly ? now.getDay() : parseInt(strDay);
@@ -357,7 +364,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
       date.getMinutes() !== minutes ||
       date.getSeconds() !== seconds
     ) {
-        return undefined;
+      return undefined;
     }
     return date;
   }

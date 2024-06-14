@@ -1,4 +1,4 @@
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 
 import {
   ChangeDetectionStrategy,
@@ -7,6 +7,7 @@ import {
   OnDestroy,
   effect,
   inject,
+  viewChild,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
@@ -17,17 +18,12 @@ import { KeydownEvent } from './models';
 import { LinkComponent } from '../link/link.component';
 import { InfUtils } from '../inf-utils';
 import { MenuState } from './menu-state';
-import { filter } from 'rxjs';
+import { Subscription, filter } from 'rxjs';
+import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
   standalone: true,
-  imports: [
-    ButtonModule,
-    LinkComponent,
-    NgClass,
-    NgTemplateOutlet,
-    TranslateModule,
-  ],
+  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet, TranslateModule],
   template: '',
   styles: '',
   providers: [MenuState, OverlayMenuState],
@@ -38,8 +34,10 @@ export class BaseMenuOverlayComponent
   implements OnDestroy
 {
   trigger: any;
+  overlay = viewChild(OverlayPanel);
   override readonly menuState = inject(OverlayMenuState);
   protected destroy$ = InfUtils.destroy();
+  private overlaySubscription: Subscription;
 
   constructor(protected el: ElementRef) {
     super();
@@ -57,6 +55,11 @@ export class BaseMenuOverlayComponent
       });
 
     effect(() => {
+      if (this.overlay() && !this.overlaySubscription) {
+        this.overlaySubscription = this.menuState.subscribeToOverlay(
+          this.overlay(),
+        );
+      }
       const activeItem = this.activeItem();
 
       if (InfUtils.isNotEmpty(activeItem)) {

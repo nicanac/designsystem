@@ -1,13 +1,13 @@
 import { DatePipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { Carousel, CarouselModule } from 'primeng/carousel';
 import { ChipModule } from 'primeng/chip';
 import { TagModule } from 'primeng/tag';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {
-  CarouselNavButtonsDirective,
+  CarouselDirective,
   Tag,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
@@ -29,11 +29,11 @@ export interface Element {
     DemoPageTitleComponent,
     CarouselModule,
     TagModule,
-    ButtonModule,
+    Button,
     CardModule,
     ChipModule,
     DatePipe,
-    CarouselNavButtonsDirective,
+    CarouselDirective,
   ],
   providers: [Carousel],
   templateUrl: './carousel.component.html',

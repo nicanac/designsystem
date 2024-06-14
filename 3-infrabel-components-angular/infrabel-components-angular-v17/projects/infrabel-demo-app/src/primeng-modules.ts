@@ -8,7 +8,7 @@ import { AvatarModule } from 'primeng/avatar';
 import { AvatarGroupModule } from 'primeng/avatargroup';
 import { BadgeModule } from 'primeng/badge';
 import { BlockUIModule } from 'primeng/blockui';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { CalendarModule } from 'primeng/calendar';
 import { CarouselModule } from 'primeng/carousel';
 import { CheckboxModule } from 'primeng/checkbox';
@@ -112,7 +112,7 @@ export const primeNGModules = [
   AutoCompleteModule,
   AvatarModule,
   AvatarGroupModule,
-  ButtonModule,
+  Button,
   CalendarModule,
   CarouselModule,
   CheckboxModule,

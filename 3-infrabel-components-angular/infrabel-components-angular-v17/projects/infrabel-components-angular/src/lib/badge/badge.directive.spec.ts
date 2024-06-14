@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Button, ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { InfBadgeDirective } from './badge.directive';
 
 @Component({
@@ -11,24 +11,24 @@ import { InfBadgeDirective } from './badge.directive';
   >
   </p-button>`,
   standalone: true,
-  imports: [ButtonModule, InfBadgeDirective],
+  imports: [Button, InfBadgeDirective],
 })
-class TestComponent {
+class TestBadgeComponent {
   @ViewChild('btn') btn: Button;
   value = '3';
 }
 describe('BadgeDirective', () => {
-  let fixture: ComponentFixture<TestComponent>;
-  let component: TestComponent;
+  let fixture: ComponentFixture<TestBadgeComponent>;
+  let component: TestBadgeComponent;
 
   const fqs = (selector: string) =>
     fixture.nativeElement.querySelector(selector);
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [InfBadgeDirective, TestComponent],
+      imports: [InfBadgeDirective, TestBadgeComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(TestComponent);
+    fixture = TestBed.createComponent(TestBadgeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

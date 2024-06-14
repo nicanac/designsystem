@@ -1,7 +1,7 @@
 import { TagModule } from 'primeng/tag';
 import { Component } from '@angular/core';
 import { CardModule } from 'primeng/card';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { DatePipe, SlicePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -13,7 +13,7 @@ import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/
   imports: [
     TagModule,
     CardModule,
-    ButtonModule,
+    Button,
     ChipModule,
     DatePipe,
     RouterModule,

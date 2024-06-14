@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { ConfigService, Environment } from 'src/app/services/config.service';
@@ -58,7 +58,7 @@ type NavType = 'default' | 'custom' | 'link';
   styleUrl: './header-navigation.component.scss',
   imports: [
     AppnameLogoComponent,
-    ButtonModule,
+    Button,
     BadgeModule,
     BurgerComponent,
     CatalogComponent,

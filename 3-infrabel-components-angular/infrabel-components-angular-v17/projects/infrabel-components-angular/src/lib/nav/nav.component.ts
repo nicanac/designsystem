@@ -16,14 +16,14 @@ import {
 } from '../../public-api';
 import { NgTemplateOutlet, NgClass } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { ButtonModule } from 'primeng/button';
+import { ButtonDirective } from 'primeng/button';
 import { Nullable } from 'primeng/ts-helpers';
 
 @Component({
   selector: 'inf-nav',
   standalone: true,
   imports: [
-    ButtonModule,
+    ButtonDirective,
     InfTemplateDirective,
     LabelTextDirective,
     LinkComponent,

@@ -1,4 +1,4 @@
-import { ButtonModule } from 'primeng/button';
+import { Button } from 'primeng/button';
 import { LinkComponent } from './../../../../../infrabel-components-angular/src/lib/link/link.component';
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
@@ -14,7 +14,7 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [
     PushNotificationsComponent,
     LinkComponent,
-    ButtonModule,
+    Button,
     DemoPageTitleComponent,
     TranslateModule,
   ],
