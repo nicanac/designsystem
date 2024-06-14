@@ -32,6 +32,7 @@ import { TooltipModule } from 'primeng/tooltip';
 export class InputWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
   @Input() tooltipText?: string;
+  @Input() tooltipPosition?: string = 'right';
   @Input() descriptionRight?: boolean;
   @Input() descriptionText?: string;
   @Input() successText?: string;
