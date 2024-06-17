@@ -137,30 +137,6 @@ export const actionRoutes: Routes = [
 ];
 export const formRoutes: Routes = [
   {
-    path: 'input-wrapper',
-    component: DemoInputWrapperComponent,
-    title: 'Input wrapper',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'input-text',
-    component: InputTextComponent,
-    title: 'Input Text',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'text-area',
-    component: TextAreaComponent,
-    title: 'Text area',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'dropdown',
-    component: DropdownComponent,
-    title: 'Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
     path: 'checkbox',
     component: CheckboxComponent,
     title: 'Checkbox',
@@ -191,22 +167,16 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'input-wrapper',
-    component: DemoInputWrapperComponent,
-    title: 'Input Wrapper',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
     path: 'input-text',
     component: InputTextComponent,
     title: 'Input Text',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'dropdown',
-    component: DropdownComponent,
-    title: 'Select Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input Wrapper',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'radio-button',
@@ -218,6 +188,12 @@ export const formRoutes: Routes = [
     path: 'input-search',
     component: SearchBarComponent,
     title: 'Search',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Select Dropdown',
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
