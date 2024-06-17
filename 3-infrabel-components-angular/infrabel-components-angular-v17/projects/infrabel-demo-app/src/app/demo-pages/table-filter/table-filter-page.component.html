@@ -2,7 +2,7 @@
   <h1 class="section-title">List & Tabless</h1>
   <h3 class="section-title --subtitle">Table with 2 Filters</h3>
   <div class="section-box --large --extended">
-    <p>Filtering on 2 columns.</p>
+    <h2 class="title-h5 w-100">Filtering on 2 columns.</h2>
     <p-table
       #dt1
       [value]="users"
@@ -53,7 +53,7 @@
                 let-filterChanged="filterValueChanged"
               >
                 <p-dropdown
-                  placeholder="Select a stat"
+                  placeholder="Select a status"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   [options]="statOptions"
@@ -253,7 +253,7 @@
         let-users
       >
         <tr>
-          <td>
+          <td class="cell--shrink">
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </td>
           <td>

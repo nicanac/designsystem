@@ -44,19 +44,21 @@
   </p-button>
 } @else {
   <div class="inline-filter-container">
-    @for (temp of filterDirectives(); track temp) {
-      <div class="inline-filter-element">
-        <ng-content
-          *ngTemplateOutlet="
-            temp.templateRef;
-            context: {
-              filterValueChanged: temp.filterValueChanged,
-              $implicit: temp.value()
-            }
-          "
-        ></ng-content>
-      </div>
-    }
+    <div class="inline-filter-list">
+      @for (temp of filterDirectives(); track temp) {
+        <div class="inline-filter-element">
+          <ng-content
+            *ngTemplateOutlet="
+              temp.templateRef;
+              context: {
+                filterValueChanged: temp.filterValueChanged,
+                $implicit: temp.value()
+              }
+            "
+          ></ng-content>
+        </div>
+      }
+    </div>
 
     <div class="filter-buttons">
       <ng-container
