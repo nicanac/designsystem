@@ -147,7 +147,7 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
     this.menuOffsetTop =
       this.doc
         .getElementById(
-          'menu-' + this.doc.defaultView.location.pathname.replace('/', ''),
+          'menu-' + this.doc.defaultView.location.pathname.split('/').at(-1),
         )
         ?.closest('li')?.offsetTop - 86;
     if (this.menuOffsetTop)

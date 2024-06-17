@@ -41,8 +41,8 @@ export class SliderDirective implements AfterViewInit {
   private isInitialized = false;
   private regexp =
     this.unit === '€'
-      ? new RegExp(`^${this.unit} -?\\d+$`)
-      : new RegExp(`^-?\\d+${this.unit}$`);
+      ? new RegExp(`^${this.unit}? ?-?\\d+$`)
+      : new RegExp(`^-?\\d+${this.unit}?$`);
   private cursorElements: HTMLSpanElement[];
   private prevInputValue = '';
   private prevValue: number | number[];
@@ -84,12 +84,14 @@ export class SliderDirective implements AfterViewInit {
       this.value = this.range ? [this.slider.min, this.slider.max] : 0;
     }
     let regexp = this.range
-      ? `^-?\\d+ ?- ?-?\\d+${this.unit}$`
-      : `^-?\\d+${this.unit}$`;
+      ? `^-?\\d+ ?- ?-?\\d+${this.unit}?$`
+      : `^-?\\d+${this.unit}?$`;
 
     if (this.unit.includes('€')) this.unit = this.unit.replace(' ', '');
     if (this.unit === '€') {
-      regexp = regexp.replace(this.unit, '').replace('^', `^${this.unit} `);
+      regexp = regexp
+        .replace(`${this.unit}?`, '')
+        .replace('^', `^${this.unit}? ?`);
     }
 
     this.regexp = new RegExp(regexp);
@@ -117,6 +119,7 @@ export class SliderDirective implements AfterViewInit {
 
     for (let i = 0; i < valueArray.length; i++) {
       const cursorElement = this.cursorElements[i];
+
       if (!cursorElement) {
         console.warn(`Cursor element for value ${valueArray[i]} not found`);
         continue;
@@ -152,6 +155,12 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private attachEvents(cursorElement: HTMLElement) {
+    // fix primeNG impossible blur
+    fromEvent(cursorElement, 'keydown')
+      .pipe(this.destroy$())
+      .subscribe((e: KeyboardEvent) => {
+        if (e.key === 'Tab' || e.key === 'Escape') cursorElement.blur();
+      });
     this.attachSingleEvent(cursorElement, 'mousedown', 'mouseup');
     this.attachSingleEvent(cursorElement, 'touchstart', 'touchend');
   }
@@ -379,6 +388,7 @@ export class SliderDirective implements AfterViewInit {
   private handleOutOfRange(value: number | number[]) {
     const lowValue = typeof value === 'number' ? value : value[0];
     const highValue = typeof value === 'number' ? value : value[1];
+
     if (lowValue < this.min) {
       value = typeof value === 'number' ? this.min : [this.min, value[1]];
       this.onNumberTooSmall.emit();
@@ -418,7 +428,6 @@ export class SliderDirective implements AfterViewInit {
 
   private getGappedValue(val: number[]) {
     const gap = this.getGap();
-
     if (val[1] - val[0] < gap) {
       let minVal = val[0];
       let maxVal = val[1];
