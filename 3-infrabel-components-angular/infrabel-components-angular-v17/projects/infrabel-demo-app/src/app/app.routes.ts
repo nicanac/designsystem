@@ -320,12 +320,6 @@ export const listTablesRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'filters',
-    component: TableFilterPageComponent,
-    title: 'Table Filters',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
     path: 'bulk-actions',
     component: EmptyPageComponent,
     title: 'Table Bulk Actions',
@@ -339,9 +333,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'filters',
-    component: EmptyPageComponent,
+    component: TableFilterPageComponent,
     title: 'Table Filters',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
