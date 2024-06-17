@@ -64,3 +64,4 @@ export * from './carousel/carousel.component';
 export * from './skeleton-page/skeleton-page.component';
 export * from './toaster/toasterpage.component';
 export * from './welcome-page/welcome-page.component';
+export * from './table-filter/table-filter-page.component';
