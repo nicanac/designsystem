@@ -63,7 +63,7 @@ export class SliderDirective implements AfterViewInit {
   }
 
   @Input('infSlider') set value(val: number | number[]) {
-    this._value = this.range ? this.getGappedValue(<Array<number>>val) : val;
+    this._value = this.range ? this.getGappedValue(this.slider.values) : val;
     if (this.isInitialized) {
       this.updateInputValue();
     }
@@ -140,7 +140,7 @@ export class SliderDirective implements AfterViewInit {
       const step = this.renderer.createElement('span');
       this.renderer.addClass(step, 'step');
 
-      if (i == 0 || i == val - 1 || this.displayStepLabels) {
+      if (i === 0 || i === val - 1 || this.displayStepLabels) {
         const stepText = this.renderer.createElement('span');
         stepText.innerText = (i * (this.slider.max / (val - 1))).toString();
         this.renderer.appendChild(step, stepText);
@@ -387,7 +387,17 @@ export class SliderDirective implements AfterViewInit {
       value = typeof value === 'number' ? this.max : [value[0], this.max];
       this.onNumberTooHigh.emit();
     }
+    if (this.range) {
+      value = this.getGappedValue(<number[]>value);
+    }
     return value;
+  }
+
+  private getGap() {
+    const handleElement = this.slider.el.nativeElement.querySelector(
+      '.p-slider-handle',
+    ) as HTMLDivElement;
+    return this.step || handleElement.offsetWidth * 1.5;
   }
 
   private getRawNumberValue(val: string) {
@@ -407,18 +417,23 @@ export class SliderDirective implements AfterViewInit {
   }
 
   private getGappedValue(val: number[]) {
-    const handleElement = this.slider.el.nativeElement.querySelector(
-      '.p-slider-handle',
-    ) as HTMLDivElement;
-    const gap = this.step || handleElement.offsetWidth;
+    const gap = this.getGap();
 
     if (val[1] - val[0] < gap) {
-      const minVal = this.slider.handleIndex === 1 ? val[1] - gap : val[0];
-      const maxVal = this.slider.handleIndex === 0 ? val[0] + gap : val[1];
-      const newVal = [
-        Math.max(minVal, this.slider.min),
-        Math.min(maxVal, this.slider.max),
-      ];
+      let minVal = val[0];
+      let maxVal = val[1];
+
+      if (this.slider.handleIndex === 0) {
+        maxVal = val[1];
+        minVal = Math.max(maxVal - gap, this.slider.min);
+      }
+
+      if (this.slider.handleIndex === 1) {
+        minVal = val[0];
+        maxVal = Math.min(minVal + gap, this.slider.max);
+      }
+
+      const newVal = [minVal, maxVal];
 
       this.slider.writeValue(newVal);
       return newVal;
