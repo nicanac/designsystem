@@ -91,8 +91,8 @@
 
       &:not(.--active):hover,
       &:not(.--active):active {
-        color: var(--theme-menu-item-hover-text);
         background-color: var(--theme-menu-item-hover-surface);
+        background-color: var(--theme-button-transparent-surface-hover)
       }
 
       &:not(.--active):focus-visible {
@@ -138,6 +138,10 @@
         }
 
         &.--expanded {
+          &, &:hover {
+            background-color: var(--theme-tag-active-surface);
+          }
+
           &::after {
             transform: translate(0, -50%) scaleY(-1);
           }
@@ -170,10 +174,13 @@
       &:not(.p-button-link) {
         @include text-small;
         height: var(--menu-item-height-small);
+        
+        &.--active{
+          color: var(--theme-primary)
+        }
 
         &.--active:hover {
-          color: var(--theme-menu-item-hover-text);
-          background-color: var(--theme-menu-item-hover-surface);
+          background-color: var(--theme-button-transparent-surface-hover);
         }
       }
 
@@ -217,9 +224,24 @@
     --menu-item-height-small: 4.4rem;
   }
 
-  &__link:not(.p-button-link) {
-    margin-left: calc(#{var(--spacing-s)} * -1);
-    width: calc((#{var(--spacing-s)} * 2) + 100%);
+  &__link {
+    &:not(.p-button-link) {
+      margin-left: calc(#{var(--spacing-s)} * -1);
+      width: calc((#{var(--spacing-s)} * 2) + 100%);
+    }
+
+    
+    &--level-0 {
+      &.--active {
+        color: var(--theme-primary);
+        background-color: transparent;
+        
+        &:hover {
+          color: var(--theme-primary);
+          background-color: var(--theme-button-transparent-surface-hover);
+        }
+      }
+    }
   }
 
   &__title {
@@ -321,7 +343,6 @@
       }
 
       &.--active:hover {
-        color: var(--theme-menu-item-hover-text);
         background-color: var(--theme-menu-item-hover-surface);
       }
     }
