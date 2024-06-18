@@ -24,7 +24,8 @@
                 let-filterChanged="filterValueChanged"
               >
                 <p-multiSelect
-                  #multiselect
+                  #multiselect1
+                  [infOverlay]="multiselect1"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   placeholder="Placeholder"
@@ -42,7 +43,7 @@
                     let-option
                     pTemplate="selectedItems"
                   >
-                    {{ generateLabel2(option, multiselect) }}
+                    {{ generateLabel2(option, multiselect1) }}
                   </ng-template>
                 </p-multiSelect>
               </ng-template>
@@ -54,6 +55,8 @@
               >
                 <p-dropdown
                   placeholder="Select a status"
+                  #dd1
+                  [infOverlay]="dd1"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   [options]="statOptions"
@@ -85,7 +88,7 @@
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </td>
           <td>
-            {{ users.prod }} <br>
+            {{ users.prod }} <br />
             <small>{{ users.loc }}</small>
           </td>
           <td>
@@ -135,7 +138,6 @@
   </div>
   <h3 class="section-title --subtitle">Table with 5 Filters</h3>
   <div class="section-box --large --extended">
-    
     <h2 class="title-h5 w-100">Table title</h2>
     <p-table
       #dt2
@@ -159,6 +161,7 @@
               >
                 <p-multiSelect
                   #multiselect2
+                  [infOverlay]="multiselect2"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   placeholder="Placeholder"
@@ -216,6 +219,8 @@
               >
                 <p-dropdown
                   placeholder="Select a location"
+                  #locationDD
+                  [infOverlay]="locationDD"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   [options]="locOptions"
@@ -229,6 +234,8 @@
               >
                 <p-dropdown
                   placeholder="Select an image"
+                  #imageDD
+                  [infOverlay]="imageDD"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"
                   [options]="imageOptions"
@@ -260,7 +267,7 @@
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </td>
           <td>
-            {{ users.prod }} <br>
+            {{ users.prod }} <br />
             <small>{{ users.loc }}</small>
           </td>
           <td>
@@ -292,8 +299,8 @@
           <td class="cell--shrink">
             <div class="flex-align-center gap-l">
               <p-button
-              label="Button"
-              [outlined]="true"
+                label="Button"
+                [outlined]="true"
               ></p-button>
               <p-button label="Button"></p-button>
             </div>
