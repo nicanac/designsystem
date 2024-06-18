@@ -4,9 +4,7 @@
     justify-content: space-between;
     width: 100%;
     gap: var(--spacing-l);
-    padding: var(--spacing-xl) 0;
-    border-bottom: solid var(--theme-border-divider) 1px;
-    margin-bottom: var(--spacing-l);
+    color: var(--theme-text);
 }
 
 .inline-filter-list {

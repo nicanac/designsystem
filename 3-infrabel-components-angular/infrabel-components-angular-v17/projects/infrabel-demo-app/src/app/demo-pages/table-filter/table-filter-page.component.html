@@ -2,7 +2,56 @@
   <h1 class="section-title">List & Tabless</h1>
   <h3 class="section-title --subtitle">Table Filters</h3>
   <div class="section-box --large --extended">
-    <h2 class="title-h5 w-100">Table title</h2>
+    <div class="table-header">
+      <h2 class="table-title title-h5">Table title</h2>
+      <inf-table-filter [table]="dt1">
+        <ng-template
+          infFilterField="prod"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-multiSelect
+            #multiselect1
+            [infOverlay]="multiselect1"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            placeholder="Select cities"
+            [options]="prodOptions"
+          >
+            <ng-template
+              let-option
+              pTemplate="item"
+            >
+              <div class="inline-block vertical-align-middle">
+                <span class="ml-1 mt-1">{{ option }}</span>
+              </div>
+            </ng-template>
+            <ng-template
+              let-option
+              pTemplate="selectedItems"
+            >
+              {{ generateLabel2(option, multiselect1) }}
+            </ng-template>
+          </p-multiSelect>
+        </ng-template>
+
+        <ng-template
+          infFilterField="stat"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-dropdown
+            placeholder="Select a status"
+            #statDD
+            [infOverlay]="statDD"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            [options]="statOptions"
+          >
+          </p-dropdown>
+        </ng-template>
+      </inf-table-filter>
+    </div>
     <p-table
       #dt1
       [value]="users"
@@ -16,61 +65,10 @@
     >
       <ng-template pTemplate="header">
         <tr>
-          <th colspan="7">
-            <inf-table-filter [table]="dt1">
-              <ng-template
-                infFilterField="prod"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-multiSelect
-                  #multiselect1
-                  [infOverlay]="multiselect1"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  placeholder="Placeholder"
-                  [options]="prodOptions"
-                >
-                  <ng-template
-                    let-option
-                    pTemplate="item"
-                  >
-                    <div class="inline-block vertical-align-middle">
-                      <span class="ml-1 mt-1">{{ option }}</span>
-                    </div>
-                  </ng-template>
-                  <ng-template
-                    let-option
-                    pTemplate="selectedItems"
-                  >
-                    {{ generateLabel2(option, multiselect1) }}
-                  </ng-template>
-                </p-multiSelect>
-              </ng-template>
-
-              <ng-template
-                infFilterField="stat"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-dropdown
-                  placeholder="Select a status"
-                  #dd1
-                  [infOverlay]="dd1"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  [options]="statOptions"
-                >
-                </p-dropdown>
-              </ng-template>
-            </inf-table-filter>
-          </th>
-        </tr>
-        <tr>
           <th>
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </th>
-          <th>Product</th>
+          <th>City</th>
           <th>Status</th>
           <th>Location</th>
           <th>Time</th>
@@ -138,7 +136,101 @@
   </div>
   <h3 class="section-title --subtitle">Table with 5 Filters</h3>
   <div class="section-box --large --extended">
-    <h2 class="title-h5 w-100">Table title</h2>
+    <div class="table-header table-header--inline">
+      <h2 class="table-title title-h5">Table title</h2>
+      <inf-table-filter [table]="dt2">
+        <ng-template
+          infFilterField="prod"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-multiSelect
+            #multiselect2
+            [infOverlay]="multiselect2"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            placeholder="Select a city"
+            [options]="prodOptions"
+          >
+            <ng-template
+              let-option
+              pTemplate="item"
+            >
+              <div class="inline-block vertical-align-middle">
+                <span class="ml-1 mt-1">{{ option }}</span>
+              </div>
+            </ng-template>
+            <ng-template
+              let-option
+              pTemplate="selectedItems"
+            >
+              {{ generateLabel2(option, multiselect2) }}
+            </ng-template>
+          </p-multiSelect>
+        </ng-template>
+
+        <ng-template
+          infFilterField="stat"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-dropdown
+            #statusFilter
+            [infOverlay]="statusFilter"
+            placeholder="Select a status"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            [options]="statOptions"
+          >
+          </p-dropdown>
+        </ng-template>
+        <ng-template
+          infFilterField="user"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-dropdown
+            placeholder="Select a user"
+            #userDD
+            [infOverlay]="userDD"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            [options]="userOptions"
+          >
+          </p-dropdown>
+        </ng-template>
+        <ng-template
+          infFilterField="loc"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-dropdown
+            placeholder="Select a location"
+            #locationDD
+            [infOverlay]="locationDD"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            [options]="locOptions"
+          >
+          </p-dropdown>
+        </ng-template>
+        <ng-template
+          infFilterField="image"
+          let-value
+          let-filterChanged="filterValueChanged"
+        >
+          <p-dropdown
+            placeholder="Select an image"
+            #imageDD
+            [infOverlay]="imageDD"
+            [ngModel]="value"
+            (onChange)="filterChanged($event.value)"
+            [options]="imageOptions"
+          >
+          </p-dropdown>
+        </ng-template>
+      </inf-table-filter>
+    </div>
     <p-table
       #dt2
       [value]="users"
@@ -152,104 +244,10 @@
     >
       <ng-template pTemplate="header">
         <tr>
-          <th colspan="7">
-            <inf-table-filter [table]="dt2">
-              <ng-template
-                infFilterField="prod"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-multiSelect
-                  #multiselect2
-                  [infOverlay]="multiselect2"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  placeholder="Placeholder"
-                  [options]="prodOptions"
-                >
-                  <ng-template
-                    let-option
-                    pTemplate="item"
-                  >
-                    <div class="inline-block vertical-align-middle">
-                      <span class="ml-1 mt-1">{{ option }}</span>
-                    </div>
-                  </ng-template>
-                  <ng-template
-                    let-option
-                    pTemplate="selectedItems"
-                  >
-                    {{ generateLabel2(option, multiselect2) }}
-                  </ng-template>
-                </p-multiSelect>
-              </ng-template>
-
-              <ng-template
-                infFilterField="stat"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-dropdown
-                  #statusFilter
-                  [infOverlay]="statusFilter"
-                  placeholder="Select a status"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  [options]="statOptions"
-                >
-                </p-dropdown>
-              </ng-template>
-              <ng-template
-                infFilterField="user"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-dropdown
-                  placeholder="Select a user"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  [options]="userOptions"
-                >
-                </p-dropdown>
-              </ng-template>
-              <ng-template
-                infFilterField="loc"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-dropdown
-                  placeholder="Select a location"
-                  #locationDD
-                  [infOverlay]="locationDD"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  [options]="locOptions"
-                >
-                </p-dropdown>
-              </ng-template>
-              <ng-template
-                infFilterField="image"
-                let-value
-                let-filterChanged="filterValueChanged"
-              >
-                <p-dropdown
-                  placeholder="Select an image"
-                  #imageDD
-                  [infOverlay]="imageDD"
-                  [ngModel]="value"
-                  (onChange)="filterChanged($event.value)"
-                  [options]="imageOptions"
-                >
-                </p-dropdown>
-              </ng-template>
-            </inf-table-filter>
-          </th>
-        </tr>
-        <tr>
           <th>
             <p-tableCheckbox [value]="users"></p-tableCheckbox>
           </th>
-          <th>Product</th>
+          <th>City</th>
           <th>Status</th>
           <th>Location</th>
           <th>Time</th>
