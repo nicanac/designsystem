@@ -7,6 +7,7 @@ import {
   effect,
   input,
   signal,
+  HostBinding
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata, FilterService } from 'primeng/api';
@@ -59,8 +60,11 @@ export interface FilterConfig {
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  
 })
 export class TableFilterComponent {
+  @HostBinding('class.inline-filter') filterClass = true;
+
   public table = input.required<Table>();
 
   public filterDirectives = contentChildren<FilterDirective>(FilterDirective);

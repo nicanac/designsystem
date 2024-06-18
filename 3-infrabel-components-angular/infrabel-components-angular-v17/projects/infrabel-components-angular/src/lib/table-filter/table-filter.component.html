@@ -83,12 +83,14 @@
   ></p-button>
   <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
   <p-button
-    [label]="'infrabel.filterV' | translate"
     (click)="submitFilters(isInSidebar)"
     [outlined]="!isInSidebar"
-    icon="fa fa-filter"
-    iconPos="right"
     [disabled]="!nrOfActiveFilters()"
-  ></p-button>
+  >
+    <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
+    <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>
+    
+    <i class="fa fa-filter"></i>
+</p-button>
 </ng-template>
 
