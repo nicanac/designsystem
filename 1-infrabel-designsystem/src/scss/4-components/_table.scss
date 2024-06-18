@@ -1,17 +1,20 @@
 .table-header {
     display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xl);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     width: 100%;
-    padding-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-l);
     border-bottom: solid var(--theme-border-divider) 1px;
     margin-bottom: 1rem;
-
-    &--inline {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding-bottom: var(--spacing-l);
+    
+    
+    &:has(.inline-filter-container) {
+        flex-direction: column;
+        align-items: initial;
+        justify-content: flex-start;
+        gap: var(--spacing-xl);
+        padding-bottom: var(--spacing-xl);
     }
 
     .table-title {
