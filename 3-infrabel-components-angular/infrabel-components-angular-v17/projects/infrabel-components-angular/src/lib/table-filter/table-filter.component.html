@@ -1,5 +1,5 @@
 
-@if (filterDirectives() && filterDirectives().length > maxInlineFilters) {
+@if (sidebarDisplay) {
   <p-sidebar
     infSwipe
     [(visible)]="sidebarVisible"

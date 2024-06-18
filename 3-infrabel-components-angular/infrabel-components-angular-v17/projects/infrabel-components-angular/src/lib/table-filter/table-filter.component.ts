@@ -5,9 +5,10 @@ import {
   Renderer2,
   contentChildren,
   effect,
+  HostBinding,
   input,
+  OnInit,
   signal,
-  HostBinding
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata, FilterService } from 'primeng/api';
@@ -62,8 +63,9 @@ export interface FilterConfig {
   changeDetection: ChangeDetectionStrategy.OnPush,
   
 })
-export class TableFilterComponent {
-  @HostBinding('class.inline-filter') filterClass = true;
+export class TableFilterComponent implements OnInit {
+  @HostBinding('class.inline-filter') inlineFilterClass = false;
+
 
   public table = input.required<Table>();
 
@@ -75,33 +77,44 @@ export class TableFilterComponent {
 
   public nrOfActiveFilters = signal<number>(0);
 
+  public sidebarDisplay : boolean = false;
+
   private filters: { [s: string]: FilterMetadata | FilterMetadata[] };
+  
 
   constructor(
     protected filterService: FilterService,
     protected r2: Renderer2,
-  ) {
-    effect(() => {
-      this.filterDirectives().forEach((element) => {
-        element.valueChanged.subscribe((val) => {
-          if (val !== undefined) {
-            this.filters = {
-              ...this.filters,
-              [element.infFilterField()]: {
-                value: [val],
-                matchMode: element.matchMode(),
-              },
-            };
-          } else {
-            const { [element.infFilterField()]: _, ...newFilters } =
-              this.filters;
-            this.filters = newFilters;
-          }
-          this.nrOfActiveFilters.set(Object.keys(this.filters).length);
-        });
+  ) {}
+
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay;
+  }
+  ngOnInit(): void {
+    this.sidebarDisplay = this.filterDirectives() && this.filterDirectives().length > this.maxInlineFilters;
+    this.updateInlineFilterClass();
+
+    this.filterDirectives().forEach((element) => {
+      element.valueChanged.subscribe((val) => {
+        if (val !== undefined) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            },
+          };
+        } else {
+          const { [element.infFilterField()]: _, ...newFilters } =
+            this.filters;
+          this.filters = newFilters;
+        }
+        this.nrOfActiveFilters.set(Object.keys(this.filters).length);
       });
     });
+
   }
+
 
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
