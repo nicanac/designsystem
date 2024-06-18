@@ -3,34 +3,34 @@
     container-name: tableFilters;
     container-type: inline-size;
     z-index: 1;
-    
+}
+
+@container tableFilters (max-width: 699px) {
+    .max-filterbreak\:hidden {
+        display: none !important;
+    }
+}
+
+@container tableFilters (min-width: 700px) {
+    .filterbreak\:hidden {
+        display: none !important;
+    }
 }
 
 .inline-filter-container{
     display: flex;
     justify-content: space-between;
-    width: 100%;
-    gap: var(--spacing-l);
-    color: var(--theme-text);
     flex-wrap: wrap;
-
+    gap: var(--spacing-l);
+    margin-top: var(--spacing-xl);
+    width: 100%;
+    color: var(--theme-text);
     
     @container tableFilters (max-width: 699px) {
         padding: var(--spacing-m);
         background-color: var(--theme-bg-items);
         border-radius: var(--radius-l);
-
-        .max-filterbreak\:hidden {
-            display: none !important;
-        }
     }
-
-    @container tableFilters (min-width: 700px) {
-        .filterbreak\:hidden {
-            display: none !important;
-        }
-    }
-
 }
 
 .inline-filter-list {

@@ -79,7 +79,7 @@
 
 @mixin make-btn ($type : 'primary') { // $type: primary, secondary, text;
   @include btn-base;
-
+  
   &:focus-visible {
     @include button-focus;
   }
@@ -89,6 +89,7 @@
     border-color: currentColor;
 
      &:hover,
+     &.--active:hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
     }
@@ -129,11 +130,13 @@
     @include color-btn-primary;
 
     &:hover,
+    &.--active:hover,
     &:focus-visible {
       @include color-btn-primary('hover');
     }
 
-    &:active {
+    &:active,
+    &.--active {
       @include color-btn-primary('active');
     }
 

@@ -83,6 +83,8 @@ export class TableFilterComponent implements OnInit {
   
   public filtersSubmitted : boolean = false;
 
+  public mobileInlineFiltersVisible : boolean = false;
+
   constructor(
     protected filterService: FilterService,
     protected r2: Renderer2,
@@ -119,6 +121,10 @@ export class TableFilterComponent implements OnInit {
 
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
+  }
+  
+  public toggleMobileInlineFilters(): void {
+    this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
   }
 
   public clearFilters(): void {
