@@ -1,0 +1,21 @@
+.table-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    width: 100%;
+    padding-bottom: var(--spacing-xl);
+    border-bottom: solid var(--theme-border-divider) 1px;
+    margin-bottom: 1rem;
+
+    &--inline {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: var(--spacing-l);
+    }
+
+    .table-title {
+        margin-bottom: 0;
+    }
+}
+
