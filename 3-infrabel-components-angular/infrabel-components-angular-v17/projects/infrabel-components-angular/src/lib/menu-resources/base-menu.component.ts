@@ -55,12 +55,14 @@ export class BaseMenuComponent {
     const event = e ? e.event : undefined;
 
     const itemId = item?.id;
+
     if (item && item.disabled) return;
     const shouldHide = !itemId || item.expanded || !item.items;
 
     this.model.set(
       this.toggleExpanded(this.processedModel(), itemId, shouldHide),
     );
+
     if (shouldHide) {
       this.hideItem({ event, item });
     } else this.showItem({ event, item });
@@ -77,9 +79,9 @@ export class BaseMenuComponent {
   clickItem(e: ToggleItemEvent) {
     this.isInputSearch = false;
     const { event, item } = e;
-    if (item.disabled) return;
+    if (item && item.disabled) return;
     this.onClickItem.emit(e);
-    if (item.command)
+    if (item && item.command)
       item.command({
         originalEvent: event,
         item,
@@ -112,8 +114,9 @@ export class BaseMenuComponent {
       } else {
         itemModel.expanded =
           itemModel.id === itemId ? !itemModel.expanded : false;
-        if (itemModel.items?.some((x) => x.id === itemId))
+        if (itemModel.items?.some((x) => x.id === itemId)) {
           itemModel.expanded = true;
+        }
         if (itemModel.expanded && itemModel.id === itemId) {
           this.activeItem.set(itemModel);
         }
