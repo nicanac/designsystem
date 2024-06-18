@@ -187,6 +187,8 @@
                 let-filterChanged="filterValueChanged"
               >
                 <p-dropdown
+                  #statusFilter
+                  [infOverlay]="statusFilter"
                   placeholder="Select a status"
                   [ngModel]="value"
                   (onChange)="filterChanged($event.value)"

@@ -1,3 +1,4 @@
+
 @if (filterDirectives() && filterDirectives().length > maxInlineFilters) {
   <p-sidebar
     infSwipe
@@ -36,11 +37,13 @@
   <p-button
     type="button"
     (click)="toggleSheet()"
+    [outlined] = "true"
   >
+    {{'infrabel.filterV' | translate}}
     @if (nrOfActiveFilters()) {
       {{ '(' + nrOfActiveFilters() + ') ' }}
     }
-    {{ 'infrabel.filterV' | translate }}
+    <i class="fa fa-filter"></i>
   </p-button>
 } @else {
   <div class="inline-filter-container">
@@ -78,10 +81,13 @@
     (click)="clearFilters()"
     [disabled]="!nrOfActiveFilters()"
   ></p-button>
+  <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
   <p-button
     [label]="'infrabel.filterV' | translate"
     (click)="submitFilters(isInSidebar)"
     [outlined]="!isInSidebar"
+    icon="fa fa-filter"
+    iconPos="right"
     [disabled]="!nrOfActiveFilters()"
   ></p-button>
 </ng-template>
