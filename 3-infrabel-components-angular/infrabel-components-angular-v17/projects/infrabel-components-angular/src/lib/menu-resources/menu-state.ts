@@ -1,10 +1,4 @@
-import {
-  ElementRef,
-  Inject,
-  Injectable,
-  PLATFORM_ID,
-  Renderer2,
-} from '@angular/core';
+import { ElementRef, Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { InfMenuItem } from './models';
 import { BehaviorSubject, Subscription, debounceTime, fromEvent } from 'rxjs';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
@@ -17,8 +11,8 @@ export class MenuState {
   constructor(
     @Inject(DOCUMENT) protected document: Document,
     @Inject(PLATFORM_ID) protected platformId: any,
-    protected renderer: Renderer2,
   ) {}
+
   processItems(items: InfMenuItem[], level = 0, parent: any = {}) {
     return items.map((menuItem) => {
       menuItem.id = menuItem.id || Math.random().toString(36).substring(2);
