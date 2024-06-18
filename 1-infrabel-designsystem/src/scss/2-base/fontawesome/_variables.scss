@@ -197,6 +197,7 @@ $fa-var-bolt-slash: \e0b8;
 $fa-var-book-open: \f518;
 $fa-var-bookmark: \f02e;
 $fa-var-bookmark-slash: \e0c2;
+$fa-var-books: \f5db;
 $fa-var-box-archive: \f187;
 $fa-var-archive: \f187;
 $fa-var-box-open: \f49e;
@@ -338,6 +339,9 @@ $fa-var-clock-three: \e356;
 $fa-var-closed-captioning: \f20a;
 $fa-var-closed-captioning-slash: \e135;
 $fa-var-cloud: \f0c2;
+$fa-var-cloud-arrow-up: \f0ee;
+$fa-var-cloud-upload: \f0ee;
+$fa-var-cloud-upload-alt: \f0ee;
 $fa-var-cloud-rain: \f73d;
 $fa-var-cloud-slash: \e137;
 $fa-var-code-simple: \e13d;
@@ -347,6 +351,7 @@ $fa-var-comment-lines: \f4b0;
 $fa-var-comment-middle: \e149;
 $fa-var-comment-question: \e14b;
 $fa-var-comments-question: \e14e;
+$fa-var-compass: \f14e;
 $fa-var-computer-mouse: \f8cc;
 $fa-var-mouse: \f8cc;
 $fa-var-cookie-bite: \f564;
@@ -708,6 +713,8 @@ $fa-var-square-caret-up: \f151;
 $fa-var-caret-square-up: \f151;
 $fa-var-square-h: \f0fd;
 $fa-var-h-square: \f0fd;
+$fa-var-square-sliders-vertical: \f3f2;
+$fa-var-sliders-v-square: \f3f2;
 $fa-var-stairs: \e289;
 $fa-var-star: \f005;
 $fa-var-star-half: \f089;
@@ -907,6 +914,7 @@ $fa-var-creative-commons-sampling: \f4f0;
 $fa-var-creative-commons-sampling-plus: \f4f1;
 $fa-var-creative-commons-share: \f4f2;
 $fa-var-creative-commons-zero: \f4f3;
+$fa-var-discord: \f392;
 $fa-var-edge: \f282;
 $fa-var-edge-legacy: \e078;
 $fa-var-ethereum: \f42e;
@@ -914,9 +922,11 @@ $fa-var-evernote: \f839;
 $fa-var-facebook: \f09a;
 $fa-var-facebook-f: \f39e;
 $fa-var-facebook-messenger: \f39f;
+$fa-var-figma: \f799;
 $fa-var-firefox: \f269;
 $fa-var-firefox-browser: \e007;
 $fa-var-flickr: \f16e;
+$fa-var-github: \f09b;
 $fa-var-google: \f1a0;
 $fa-var-google-drive: \f3aa;
 $fa-var-google-pay: \e079;
@@ -958,6 +968,7 @@ $fa-var-square-youtube: \f431;
 $fa-var-youtube-square: \f431;
 $fa-var-stack-overflow: \f16c;
 $fa-var-teamspeak: \f4f9;
+$fa-var-tiktok: \e07b;
 $fa-var-trello: \f181;
 $fa-var-tumblr: \f173;
 $fa-var-twitch: \f1e8;
@@ -972,6 +983,7 @@ $fa-var-weebly: \f5cc;
 $fa-var-whatsapp: \f232;
 $fa-var-wikipedia-w: \f266;
 $fa-var-windows: \f17a;
+$fa-var-wordpress: \f19a;
 $fa-var-wordpress-simple: \f411;
 $fa-var-x-twitter: \e61b;
 $fa-var-yahoo: \f19e;
@@ -1130,6 +1142,7 @@ $fa-icons: (
   "book-open": $fa-var-book-open,
   "bookmark": $fa-var-bookmark,
   "bookmark-slash": $fa-var-bookmark-slash,
+  "books": $fa-var-books,
   "box-archive": $fa-var-box-archive,
   "archive": $fa-var-archive,
   "box-open": $fa-var-box-open,
@@ -1271,6 +1284,9 @@ $fa-icons: (
   "closed-captioning": $fa-var-closed-captioning,
   "closed-captioning-slash": $fa-var-closed-captioning-slash,
   "cloud": $fa-var-cloud,
+  "cloud-arrow-up": $fa-var-cloud-arrow-up,
+  "cloud-upload": $fa-var-cloud-upload,
+  "cloud-upload-alt": $fa-var-cloud-upload-alt,
   "cloud-rain": $fa-var-cloud-rain,
   "cloud-slash": $fa-var-cloud-slash,
   "code-simple": $fa-var-code-simple,
@@ -1280,6 +1296,7 @@ $fa-icons: (
   "comment-middle": $fa-var-comment-middle,
   "comment-question": $fa-var-comment-question,
   "comments-question": $fa-var-comments-question,
+  "compass": $fa-var-compass,
   "computer-mouse": $fa-var-computer-mouse,
   "mouse": $fa-var-mouse,
   "cookie-bite": $fa-var-cookie-bite,
@@ -1641,6 +1658,8 @@ $fa-icons: (
   "caret-square-up": $fa-var-caret-square-up,
   "square-h": $fa-var-square-h,
   "h-square": $fa-var-h-square,
+  "square-sliders-vertical": $fa-var-square-sliders-vertical,
+  "sliders-v-square": $fa-var-sliders-v-square,
   "stairs": $fa-var-stairs,
   "star": $fa-var-star,
   "star-half": $fa-var-star-half,
@@ -1842,6 +1861,7 @@ $fa-brand-icons: (
   "creative-commons-sampling-plus": $fa-var-creative-commons-sampling-plus,
   "creative-commons-share": $fa-var-creative-commons-share,
   "creative-commons-zero": $fa-var-creative-commons-zero,
+  "discord": $fa-var-discord,
   "edge": $fa-var-edge,
   "edge-legacy": $fa-var-edge-legacy,
   "ethereum": $fa-var-ethereum,
@@ -1849,9 +1869,11 @@ $fa-brand-icons: (
   "facebook": $fa-var-facebook,
   "facebook-f": $fa-var-facebook-f,
   "facebook-messenger": $fa-var-facebook-messenger,
+  "figma": $fa-var-figma,
   "firefox": $fa-var-firefox,
   "firefox-browser": $fa-var-firefox-browser,
   "flickr": $fa-var-flickr,
+  "github": $fa-var-github,
   "google": $fa-var-google,
   "google-drive": $fa-var-google-drive,
   "google-pay": $fa-var-google-pay,
@@ -1893,6 +1915,7 @@ $fa-brand-icons: (
   "youtube-square": $fa-var-youtube-square,
   "stack-overflow": $fa-var-stack-overflow,
   "teamspeak": $fa-var-teamspeak,
+  "tiktok": $fa-var-tiktok,
   "trello": $fa-var-trello,
   "tumblr": $fa-var-tumblr,
   "twitch": $fa-var-twitch,
@@ -1907,6 +1930,7 @@ $fa-brand-icons: (
   "whatsapp": $fa-var-whatsapp,
   "wikipedia-w": $fa-var-wikipedia-w,
   "windows": $fa-var-windows,
+  "wordpress": $fa-var-wordpress,
   "wordpress-simple": $fa-var-wordpress-simple,
   "x-twitter": $fa-var-x-twitter,
   "yahoo": $fa-var-yahoo,

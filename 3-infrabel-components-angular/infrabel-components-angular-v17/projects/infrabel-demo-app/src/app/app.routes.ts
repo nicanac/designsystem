@@ -184,7 +184,7 @@ export const formRoutes: Routes = [
     path: 'date-time-picker',
     component: DateTimePickerComponent,
     title: 'Date Time Picker',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'upload',
@@ -226,7 +226,7 @@ export const formRoutes: Routes = [
     path: 'input-slider',
     component: SliderComponent,
     title: 'Slider',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'input-switch',

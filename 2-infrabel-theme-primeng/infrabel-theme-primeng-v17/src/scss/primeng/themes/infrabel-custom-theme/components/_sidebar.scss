@@ -76,8 +76,10 @@
 }
 [infSwipe] .p-sidebar-bottom .p-sidebar-header {
   @include media("max", "phone") {
+
     @include touch-device {
       margin-top: 0.4rem;
+
       &:before {
         content: "";
         position: absolute;
@@ -87,7 +89,7 @@
         background-color: var(--theme-borders);
         left: 50%;
         transform: translateX(-50%);
-        top: var(--spacing-xxl);
+        top: var(--spacing-m);
       }
     }
   }

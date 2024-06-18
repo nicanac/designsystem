@@ -162,12 +162,12 @@ export const subnavItems: InfMenuItem[] = [
       {
         label: 'Some subItem group 1',
         items: [
+          { label: 'External link', url: 'https://infrabel.be' },
+          { label: 'External link', url: 'https://infrabel.be' },
           {
             label: 'Active internal link',
             url: '/header-navigation',
           },
-          { label: 'External link', url: 'https://infrabel.be' },
-          { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },
           { label: 'External link', url: 'https://infrabel.be' },

@@ -159,6 +159,11 @@
     @include text-small;
     font-style: italic;
     color: var(--theme-text-subdued);
+
+    .--file & {
+        @include text-xs;
+        font-style: normal;
+    }
 }
 
 
