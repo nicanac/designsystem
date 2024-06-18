@@ -81,6 +81,7 @@ export class TableFilterComponent implements OnInit {
 
   private filters: { [s: string]: FilterMetadata | FilterMetadata[] };
   
+  public filtersSubmitted : boolean = false;
 
   constructor(
     protected filterService: FilterService,
@@ -122,6 +123,7 @@ export class TableFilterComponent implements OnInit {
 
   public clearFilters(): void {
     this.filterDirectives().forEach((filter) => filter.reset());
+    this.filtersSubmitted = false;
     this.submitFilters();
   }
 
@@ -129,6 +131,11 @@ export class TableFilterComponent implements OnInit {
     this.table().filters = {
       ...this.filters,
     };
+    
+    if (Object.keys(this.filters).length !== 0) {
+      this.filtersSubmitted = true;
+    } 
+
     this.table()._filter();
     if (isInSidebar) this.toggleSheet();
   }

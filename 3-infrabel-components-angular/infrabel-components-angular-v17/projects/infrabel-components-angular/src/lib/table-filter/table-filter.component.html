@@ -86,7 +86,8 @@
     (click)="submitFilters(isInSidebar)"
     [outlined]="!isInSidebar"
     [disabled]="!nrOfActiveFilters()"
-  >
+    [styleClass]="this.filtersSubmitted ? '--active' : ''"
+    >
     <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
     <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>
     
