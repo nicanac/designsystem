@@ -1,12 +1,12 @@
-<h4>Reactive form</h4>
 <form
   [formGroup]="reactiveFormGroup"
   (ngSubmit)="onSubmitReactive()"
+  class="form-group"
+  style="max-width: 40rem;"
 >
   <!-- ERRORTEXT -->
-  <strong>Required input with errorText</strong>
   <inf-input-wrapper
-    labelText="Label"
+    labelText="Required input with errorText"
     labelFor="required-input-form-reactive"
     errorText="This field is required."
     successText="This field is valid."
@@ -23,12 +23,10 @@
       formControlName="requiredInputFormValue"
     />
   </inf-input-wrapper>
-  <p-divider />
 
   <!-- ERRORCONTENT -->
-  <strong>Required input with errorContent</strong>
   <inf-input-wrapper
-    labelText="Label"
+    labelText="Required input with errorContent"
     labelFor="required-inputcontent-form-reactive"
     [isDirty]="
       reactiveFormGroup.controls['requiredInputContentFormValue'].dirty
@@ -49,17 +47,16 @@
     <ng-template #errorContent>
       <p>
         <strong>This field </strong> is
-        <span style="color: red"> extremely</span> required.
+        <span class="color-error"> extremely</span> required.
       </p>
     </ng-template>
     <ng-template #successContent>
       <p>
         <strong>This field </strong> is
-        <span style="color: green"> extremely</span> valid.
+        <span class="color-success"> extremely</span> valid.
       </p>
     </ng-template>
   </inf-input-wrapper>
-  <p-divider />
 
   <!-- BUTTONS -->
   <div class="button-group">
@@ -76,5 +73,6 @@
     >
   </div>
 </form>
+<br><br>
 <p>Value: {{ reactiveFormGroup.value | json }}</p>
 <p [hidden]="!submittedReactive">Form Submitted</p>
