@@ -1,7 +1,7 @@
 <section class="section">
   <h1 class="section-title">List & Tables</h1>
   <h3 class="section-title --subtitle">Table Filters</h3>
-  <div class="section-box --large --extended">
+  <div class="section-box --large --extended --transparent">
     <div class="table-header">
       <h2 class="table-title title-h5">Table title</h2>
       <inf-table-filter [table]="dt1">
@@ -129,13 +129,25 @@
 
       <ng-template pTemplate="emptymessage">
         <tr>
-          <td colspan="5">No users found.</td>
+          <td colspan="7">
+            <div class="flex-align-center justify-content-center gap-xxl py-xl my-xl">
+              <img style="width: 20rem;" src="../../../assets/images/error-images/401.svg" alt="">
+              <div>
+                <div class="title-h5">
+                  {{'infrabel.noResultFound' | translate}} 
+                </div>
+                <p class="text-small">
+                  {{'infrabel.selectNewFilters' | translate}}
+                </p>
+              </div>
+            </div>
+          </td>
         </tr>
       </ng-template>
     </p-table>
   </div>
   <h3 class="section-title --subtitle">If more than 5 Filters</h3>
-  <div class="section-box --large --extended">
+  <div class="section-box --large --extended --transparent">
     <div class="table-header">
       <h2 class="table-title title-h5">Table title</h2>
       <inf-table-filter [table]="dt2">
@@ -308,7 +320,19 @@
 
       <ng-template pTemplate="emptymessage">
         <tr>
-          <td colspan="5">No users found.</td>
+          <td colspan="7">
+            <div class="flex-align-center justify-content-center gap-xxl py-xl my-xl">
+              <img style="width: 20rem;" src="../../../assets/images/error-images/401.svg" alt="">
+              <div>
+                <div class="title-h5">
+                  {{'infrabel.noResultFound' | translate}} 
+                </div>
+                <p class="text-small">
+                  {{'infrabel.selectNewFilters' | translate}}
+                </p>
+              </div>
+            </div>
+          </td>
         </tr>
       </ng-template>
     </p-table>

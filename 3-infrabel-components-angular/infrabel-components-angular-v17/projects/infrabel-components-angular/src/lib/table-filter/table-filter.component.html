@@ -35,8 +35,8 @@
 
     <ng-template pTemplate="footer">
       <p-button 
-        label="Filter"
-        (click)="submitFilters(true)"
+      [label]="'infrabel.filterV' | translate"
+      (click)="submitFilters(true)"
       ></p-button>
       
       <p-button

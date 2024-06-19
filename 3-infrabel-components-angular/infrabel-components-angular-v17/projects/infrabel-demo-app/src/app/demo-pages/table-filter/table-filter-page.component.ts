@@ -9,6 +9,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { AvatarModule } from 'primeng/avatar';
 import { ChipModule } from 'primeng/chip';
 import { TooltipModule } from 'primeng/tooltip';
+import { TranslateModule } from '@ngx-translate/core';
 
 import {
   OverlayDirective,
@@ -50,6 +51,7 @@ interface User {
     TooltipModule,
     DemoPageTitleComponent,
     TableFilterComponent,
+    TranslateModule
   ],
   providers: [MessageService],
 })
