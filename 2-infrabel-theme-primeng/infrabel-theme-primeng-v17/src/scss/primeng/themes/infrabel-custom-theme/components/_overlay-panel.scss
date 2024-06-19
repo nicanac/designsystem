@@ -29,19 +29,11 @@
     transform: none !important;
   }
 
-  @include media("min", "phone") {
-    width: 35rem;
-
-    &:has(.action-menu__overlay) {
-      --overlaypanel-padding: var(--spacing-s);
-
-      width: 30rem;
-    }
-
     @include media("min", "phone") {
+      
       width: 35rem;
 
-      &:has(.action-menu) {
+      &:has(.action-menu__list) {
         --overlaypanel-padding: var(--spacing-s);
 
         width: 30rem;
@@ -87,7 +79,6 @@
         }
       }
     }
-  }
 
   .header-navigation & {
     top: calc(var(--header-bar-height) + var(--spacing-s)) !important;
