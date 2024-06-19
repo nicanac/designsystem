@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { MessageService } from 'primeng/api';
+import { FilterMatchMode, FilterService, MessageService } from 'primeng/api';
 import { TableModule } from 'primeng/table';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
@@ -53,11 +53,11 @@ interface User {
     TableFilterComponent,
     TranslateModule
   ],
-  providers: [MessageService],
+  providers: [MessageService, FilterService],
 })
 export class TableFilterPageComponent {
   loading: boolean;
-
+  public matchMode = FilterMatchMode;
   users = [
     {
       id: 1,
@@ -65,6 +65,7 @@ export class TableFilterPageComponent {
       stat: 'New',
       loc: 'Brussels',
       user: 'User 1',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -73,6 +74,7 @@ export class TableFilterPageComponent {
       stat: 'Error',
       loc: 'Brussels',
       user: 'User 2',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -81,6 +83,7 @@ export class TableFilterPageComponent {
       stat: 'Warning',
       loc: 'Brussels',
       user: 'User 3',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -89,6 +92,7 @@ export class TableFilterPageComponent {
       stat: 'Success',
       loc: 'Brussels',
       user: 'User 4',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -97,6 +101,7 @@ export class TableFilterPageComponent {
       stat: 'Pending',
       loc: 'Brussels',
       user: 'User 5',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -105,6 +110,7 @@ export class TableFilterPageComponent {
       stat: 'Success',
       loc: 'Brussels',
       user: 'User 6',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -113,6 +119,7 @@ export class TableFilterPageComponent {
       stat: 'New',
       loc: 'Brussels',
       user: 'User 7',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
     {
@@ -121,6 +128,7 @@ export class TableFilterPageComponent {
       stat: 'Error',
       loc: 'Brussels',
       user: 'User 8',
+      time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
   ];
@@ -147,8 +155,17 @@ export class TableFilterPageComponent {
 
   selectedUser!: User;
 
-  constructor(private messageService: MessageService) {
+  constructor(private messageService: MessageService, private filterService: FilterService) {
     this.loading = false;
+    this.filterService.register('matchesAny',(value:string ,filter: string[]):boolean => {
+      if (filter === undefined || filter === null || filter.length === 0 ){
+        return true;
+      }
+      if ( value === undefined || value === null) {
+        return false;
+      }
+      return filter[0].includes(value);
+    })
   }
 
   getSeverity(status: string): string | undefined {

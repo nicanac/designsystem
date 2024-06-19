@@ -18,7 +18,7 @@
       <div class="form-group">
         @for (temp of filterDirectives(); track temp) {
           <div class="input-wrapper">
-            <label>{{ temp.infFilterField() }}</label>
+            <label>{{temp.filterLabel() | translate}}</label>
             <ng-content
               *ngTemplateOutlet="
                 temp.templateRef;
@@ -107,7 +107,7 @@
   <p-button
     [label]="'infrabel.clearAll' | translate"
     [text]="true"
-    (click)="clearFilters()"
+    (click)="clearFilters(isInSidebar)"
     [disabled]="!this.filtersSubmitted"
   ></p-button>
   <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>

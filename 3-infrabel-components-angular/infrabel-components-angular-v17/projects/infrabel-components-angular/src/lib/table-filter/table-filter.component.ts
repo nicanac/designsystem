@@ -4,7 +4,6 @@ import {
   Component,
   Renderer2,
   contentChildren,
-  effect,
   HostBinding,
   input,
   OnInit,
@@ -22,7 +21,6 @@ import { SidebarModule } from 'primeng/sidebar';
 import { Table, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { FilterDirective } from './filter.directive';
 import { TranslateModule } from '@ngx-translate/core';
@@ -52,7 +50,6 @@ export interface FilterConfig {
     TooltipModule,
     FieldsetModule,
     DividerModule,
-    DemoPageTitleComponent,
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
@@ -73,7 +70,7 @@ export class TableFilterComponent implements OnInit {
 
   public sidebarVisible = false;
 
-  public maxInlineFilters = 3;
+  public maxInlineFilters = 5;
 
   public nrOfActiveFilters = signal<number>(0);
 

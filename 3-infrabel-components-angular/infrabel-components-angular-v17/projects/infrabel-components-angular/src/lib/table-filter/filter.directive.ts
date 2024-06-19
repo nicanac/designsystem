@@ -12,6 +12,8 @@ export class FilterDirective {
 
   matchMode = input<string>(FilterMatchMode.CONTAINS);
 
+  filterLabel = input.required<string>();  
+  
   public value = signal(undefined);
 
   constructor(public templateRef: TemplateRef<any>) {}
