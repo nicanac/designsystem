@@ -127,10 +127,10 @@ export class TableFilterComponent implements OnInit {
     this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
   }
 
-  public clearFilters(): void {
+  public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
-    this.submitFilters();
+    this.submitFilters(isInSidebar);
   }
 
   public submitFilters(isInSidebar?: boolean): void {

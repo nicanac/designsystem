@@ -14,12 +14,12 @@
 // ----------------------------------------------------------------
 
 form {
-    label  {
+    label {
         @include text-small;
     }
 }
 
-label  {
+label {
     @include text-small;
 }
 
@@ -34,7 +34,5 @@ fieldset {
 }
 
 .form-group {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--spacing-xxl);
+    @include make-form-list;
 }

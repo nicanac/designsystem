@@ -1,20 +1,24 @@
 
 @if (sidebarDisplay) {
   <p-sidebar
+    #filterSidebar
     infSwipe
     [(visible)]="sidebarVisible"
     infScrollDetect=".p-sidebar-content"
     position="right"
+    [infScrollDetect]="filterSidebar"
+
   >
     <ng-template pTemplate="header">
-      <span class="far fa-icons mr-s"></span>
+      <span class="far fa-filter mr-s"></span>
       <h2>{{ 'infrabel.filters' | translate }}</h2>
     </ng-template>
+
     <ng-template pTemplate="content">
-      <div class="sidebar-filter-container">
+      <div class="form-group">
         @for (temp of filterDirectives(); track temp) {
-          <div class="sidebar-filter">
-            <span> {{ temp.infFilterField() }} </span>
+          <div class="input-wrapper">
+            <label>{{ temp.infFilterField() }}</label>
             <ng-content
               *ngTemplateOutlet="
                 temp.templateRef;
@@ -28,10 +32,19 @@
         }
       </div>
     </ng-template>
+
     <ng-template pTemplate="footer">
-      <ng-container
-        *ngTemplateOutlet="filterBtns; context: { isInSidebar: true }"
-      />
+      <p-button 
+        label="Filter"
+        (click)="submitFilters(true)"
+      ></p-button>
+      
+      <p-button
+        [label]="'infrabel.cancel' | translate"
+        (click)="clearFilters(true)"
+        [text]="true"
+        [disabled]="!this.filtersSubmitted"
+      ></p-button>
     </ng-template>
   </p-sidebar>
   <p-button
