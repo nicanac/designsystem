@@ -68,14 +68,8 @@ p-multiselect {
             top: calc(50% - .08em);
             right: 1.2rem;
             transform: translate(0, -50%);
-            color: var(--theme-text-subdued);
+            color: var(--theme-text);
             pointer-events: none;
-        }
-
-        &:hover, &:focus, &:focus-visible {
-            &::after {
-                color: var(--theme-text);
-            }
         }
 
         &:has(.p-overlay) {

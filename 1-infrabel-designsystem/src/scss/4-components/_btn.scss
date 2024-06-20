@@ -79,7 +79,7 @@
 
 @mixin make-btn ($type : 'primary') { // $type: primary, secondary, text;
   @include btn-base;
-
+  
   &:focus-visible {
     @include button-focus;
   }
@@ -89,18 +89,20 @@
     border-color: currentColor;
 
      &:hover,
+     &.--active:hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
     }
     
-    &:active {
+    &:active,
+    &.--active {
       @include color-btn-transparent('active');
     }
 
     &:disabled {
       @include disable-btn;
-      @include color-btn-transparent('disabled');
-      border-color: var(--theme-button-secondary-border-disabled);
+      color: var(--theme-disabled-text); 
+      background-color: transparent;
     }
   }
 
@@ -119,7 +121,8 @@
 
     &:disabled {
       @include disable-btn;
-      @include color-btn-transparent('disabled');
+      color: var(--theme-disabled-text); 
+
     }
   }
 
@@ -127,11 +130,13 @@
     @include color-btn-primary;
 
     &:hover,
+    &.--active:hover,
     &:focus-visible {
       @include color-btn-primary('hover');
     }
 
-    &:active {
+    &:active,
+    &.--active {
       @include color-btn-primary('active');
     }
 

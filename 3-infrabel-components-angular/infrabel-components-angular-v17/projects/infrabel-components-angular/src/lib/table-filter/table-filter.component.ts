@@ -4,8 +4,9 @@ import {
   Component,
   Renderer2,
   contentChildren,
-  effect,
+  HostBinding,
   input,
+  OnInit,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -20,7 +21,6 @@ import { SidebarModule } from 'primeng/sidebar';
 import { Table, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { FilterDirective } from './filter.directive';
 import { TranslateModule } from '@ngx-translate/core';
@@ -50,7 +50,6 @@ export interface FilterConfig {
     TooltipModule,
     FieldsetModule,
     DividerModule,
-    DemoPageTitleComponent,
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
@@ -59,59 +58,87 @@ export interface FilterConfig {
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  
 })
-export class TableFilterComponent {
+export class TableFilterComponent implements OnInit {
+  @HostBinding('class.inline-filter') inlineFilterClass = false;
+
+
   public table = input.required<Table>();
 
   public filterDirectives = contentChildren<FilterDirective>(FilterDirective);
 
   public sidebarVisible = false;
 
-  public maxInlineFilters = 3;
+  public maxInlineFilters = 5;
 
   public nrOfActiveFilters = signal<number>(0);
 
+  public sidebarDisplay : boolean = false;
+
   private filters: { [s: string]: FilterMetadata | FilterMetadata[] };
+  
+  public filtersSubmitted : boolean = false;
+
+  public mobileInlineFiltersVisible : boolean = false;
 
   constructor(
     protected filterService: FilterService,
     protected r2: Renderer2,
-  ) {
-    effect(() => {
-      this.filterDirectives().forEach((element) => {
-        element.valueChanged.subscribe((val) => {
-          if (val !== undefined) {
-            this.filters = {
-              ...this.filters,
-              [element.infFilterField()]: {
-                value: [val],
-                matchMode: element.matchMode(),
-              },
-            };
-          } else {
-            const { [element.infFilterField()]: _, ...newFilters } =
-              this.filters;
-            this.filters = newFilters;
-          }
-          this.nrOfActiveFilters.set(Object.keys(this.filters).length);
-        });
+  ) {}
+
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay;
+  }
+  ngOnInit(): void {
+    this.sidebarDisplay = this.filterDirectives() && this.filterDirectives().length > this.maxInlineFilters;
+    this.updateInlineFilterClass();
+
+    this.filterDirectives().forEach((element) => {
+      element.valueChanged.subscribe((val) => {
+        if (val !== undefined) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            },
+          };
+        } else {
+          const { [element.infFilterField()]: _, ...newFilters } =
+            this.filters;
+          this.filters = newFilters;
+        }
+        this.nrOfActiveFilters.set(Object.keys(this.filters).length);
       });
     });
+
   }
+
 
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
   }
+  
+  public toggleMobileInlineFilters(): void {
+    this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
+  }
 
-  public clearFilters(): void {
+  public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
-    this.submitFilters();
+    this.filtersSubmitted = false;
+    this.submitFilters(isInSidebar);
   }
 
   public submitFilters(isInSidebar?: boolean): void {
     this.table().filters = {
       ...this.filters,
     };
+    
+    if (Object.keys(this.filters).length !== 0) {
+      this.filtersSubmitted = true;
+    } 
+
     this.table()._filter();
     if (isInSidebar) this.toggleSheet();
   }
