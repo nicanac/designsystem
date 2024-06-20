@@ -2,77 +2,79 @@ p-button {
     display: inline-block;
 }
 
-.p-button {
-    
-    // &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
-    & {
-        @include make-btn;
-    }
-    
-    // Button Secondary
-    &.p-button-outlined:not(.p-button-icon-only) {
-        @include make-btn('secondary');
-    }
-
-    // Button Text
-    &.p-button-text  {
-        @include make-btn('text');
-    }
-
-    // Button Icon 
-    &.p-button-icon-only {
-        &:not(.p-button-text):not(.p-button-outlined) {
-            @include make-btn('primary', 'circle');
+@layer ngButton {
+    .p-button {
+        
+        // &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
+        & {
+            @include make-btn;
         }
         
-        &.p-button-text:not(.p-button-outlined)  {
-            @include make-btn('text', 'circle');
+        // Button Secondary
+        &.p-button-outlined:not(.p-button-icon-only) {
+            @include make-btn('secondary');
         }
-
-        &.p-button-outlined:not(.p-button-text)  {
-            @include make-btn('text', 'circle');
-            @include color-btn-transparent('hover');
-            font-size: var(--fz-text-m);
-            border: solid 1px;
-            border-color: transparent;
-
-            &:hover {
-                border-color: currentColor;   
+    
+        // Button Text
+        &.p-button-text  {
+            @include make-btn('text');
+        }
+    
+        // Button Icon 
+        &.p-button-icon-only {
+            &:not(.p-button-text):not(.p-button-outlined) {
+                @include make-btn('primary', 'circle');
             }
-
-            .--expanded &,
-            &.--expanded {
-                @include color-btn-transparent('active'); 
-                border-color: currentColor;   
+            
+            &.p-button-text:not(.p-button-outlined)  {
+                @include make-btn('text', 'circle');
+            }
+    
+            &.p-button-outlined:not(.p-button-text)  {
+                @include make-btn('text', 'circle');
+                @include color-btn-transparent('hover');
+                font-size: var(--fz-text-m);
+                border: solid 1px;
+                border-color: transparent;
+    
+                &:hover {
+                    border-color: currentColor;   
+                }
+    
+                .--expanded &,
+                &.--expanded {
+                    @include color-btn-transparent('active'); 
+                    border-color: currentColor;   
+                }
             }
         }
+    
+        // Button Link
+        &.p-button-link {
+           @include make-btn-link;
+        }
+    
+        &.--floating:not(.p-disabled):not(:disabled) {
+            box-shadow: var(--shadow-s);
+        }
     }
-
-    // Button Link
-    &.p-button-link {
-       @include make-btn-link;
+    
+    
+    .p-button-label {
+        transition: none;
     }
-
-    &.--floating:not(.p-disabled):not(:disabled) {
-        box-shadow: var(--shadow-s);
+    
+    .p-button-icon {
+        margin-left: 0;
+        margin-right: 0;
     }
-}
-
-
-.p-button-label {
-    transition: none;
-}
-
-.p-button-icon {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-
-// Extended buttons (modal opened)
-.--expanded .p-button,
-.p-button.--expanded {
-    .fa-caret-down {
-        transform: scaleY(-1);
+    
+    
+    // Extended buttons (modal opened)
+    .--expanded .p-button,
+    .p-button.--expanded {
+        .fa-caret-down {
+            transform: scaleY(-1);
+        }
     }
 }

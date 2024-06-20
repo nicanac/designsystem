@@ -1,36 +1,32 @@
 .header-user-button {
+    @include make-btn('text');
+    @include color-btn-transparent('hover');
+    padding-left: var(--spacing-s);
+    @include text-small;
+    color: var(--theme-text);
+    border: solid 1px;
+    border-color: transparent;
 
-    // &.p-button:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
-    &.p-button {
-        @include make-btn('text');
-        @include color-btn-transparent('hover');
-        padding-left: var(--spacing-s);
-        @include text-small;
-        color: var(--theme-text);
-        border: solid 1px;
-        border-color: transparent;
+    &:hover {
+        border-color: currentColor;   
+    }
 
-        &:hover {
-            border-color: currentColor;   
-        }
+    .--expanded &,
+    &.--expanded {
+        @include color-btn-transparent('active'); 
+        border-color: currentColor;   
+    }
+    &:not(:is(button)) {
+        background-color: transparent !important;
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+        border: none;
+        cursor: default;
 
-        .--expanded &,
-        &.--expanded {
-            @include color-btn-transparent('active'); 
-            border-color: currentColor;   
-        }
-        &:not(:is(button)) {
-            background-color: transparent !important;
-            padding-left: var(--spacing-xs);
-            padding-right: var(--spacing-xs);
+        &:hover{
+            background-color: initial;
+            color: initial;
             border: none;
-            cursor: default;
-    
-            &:hover{
-                background-color: initial;
-                color: initial;
-                border: none;
-            }
         }
     }
 

@@ -28,7 +28,7 @@ p-inputnumber {
     }
 
     
-    button.p-button-icon-only:not(.p-button-text):not(.p-button-outlined).p-inputnumber-button {
+    .p-inputnumber-button {
         display: flex;
         place-items: center;
         flex-grow: 0;
