@@ -33,7 +33,7 @@ export class DemoActionMenuComponent {
   items!: InfMenuItem[];
 
   constructor() {
-   this.items  = [];
+    this.items = [];
     this.items = [
       {
         icon: 'far fa-arrow-down-to-bracket',
@@ -44,8 +44,7 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-grid-2',
         label: 'Action with submenu',
-        items:
-        [
+        items: [
           {
             icon: 'far fa-objects-align-left',
             label: 'Sub action 1',

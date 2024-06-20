@@ -21,6 +21,13 @@
     "openNav": "Open Navigation menu",
     "closeNav": "Close Navigation menu",
     "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "phone": {
+      "mobile": "Mobile phone",
+      "fixed": "Fixed phone",
+      "fixedOrMobile": "Phone number",
+      "formatFalidation": "Format must be",
+      "or": "or"
+    },
     "quantity": "Quantity",
     "remove": "Remove",
     "search": "Search..",

@@ -62,6 +62,7 @@ import {
   WelcomePageComponent,
   TableFilterPageComponent,
   PasswordPageComponent,
+  PhoneInputPageComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -220,6 +221,12 @@ export const formRoutes: Routes = [
     component: TextAreaComponent,
     title: 'Textarea',
     data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'phone-input',
+    component: PhoneInputPageComponent,
+    title: 'Phone input',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 

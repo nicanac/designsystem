@@ -36,6 +36,10 @@ export * from './lib/nav/nav.component';
 export * from './lib/overlay/overlay.directive';
 export * from './lib/paginator/paginator.directive';
 export * from './lib/password/password.component';
+export * from './lib/phone-input/enums/country-iso.enum';
+
+export * from './lib/phone-input/change-data.model';
+export * from './lib/phone-input/phone-input.component';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/pipes/first-cap.pipe';
 export * from './lib/pipes/filter-nav.pipe';
