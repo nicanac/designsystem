@@ -42,10 +42,6 @@
         flex-direction: column;
         width: 100%;
     }
-    
-    // &:has(.inline-filter-element:nth-child(2)) {
-    //     min-width: 70%;
-    // }
 
     &:has(.inline-filter-element:nth-child(4)) {
         flex-grow: 1;
@@ -59,7 +55,13 @@
     
     .inline-filter-list:has(.inline-filter-element:nth-child(4)) & {
         flex-grow: 1;
-        min-width: 20rem;
+        width: 15%;
+        min-width: auto;
+
+        @container tableFilters (max-width: 699px) {
+            width: 100%;
+        }
+    
     }
 }
 
