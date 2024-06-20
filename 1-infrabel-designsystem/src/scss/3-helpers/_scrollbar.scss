@@ -1,5 +1,8 @@
 // Mixins
 // ----------------------------------------------------------------
+$area: 24px;
+$size: 8px;
+
 
 @mixin hide-scrollbar {
   &::-webkit-scrollbar {
@@ -11,35 +14,55 @@
   }
 }
 
-@mixin make-custom-scrollbar($direction: "y") {
+@mixin make-scrollbar-gradient($direction: 'y', $color:var(--theme-border-divider)) {
+   $gradientTo : left;
+
+  @if($direction == 'x') {
+    $gradientTo : bottom,
+  } 
+  background: $color;
+  background: linear-gradient(
+    to #{$gradientTo},
+    transparent ($area - $size) / 2,
+    $color (($area - $size) / 2) ($area - (($area - $size) / 2)),
+    transparent (($area - $size) / 2)
+  );
+}
+
+@mixin make-custom-scrollbar($direction: 'y') {
   overflow-#{$direction}: auto;
 
   @include no-touch-device {
     /* width */
     &::-webkit-scrollbar {
-      @if ($direction == "x") {
-        height: 12px;
-      } @else {
-        width: 12px;
-      }
+      height: $area;
+      width: $area;
     }
-  
+
     /* Track */
     &::-webkit-scrollbar-track {
-      border-radius: 10rem;
-      background: var(--theme-border-divider);
+      @include  make-scrollbar-gradient;
     }
-  
+
     /* Handle */
-    &::-webkit-scrollbar-thumb {
-      background: var(--theme-primary);
-      border-radius: 10rem;
-    }
-  
-    /* Handle on hover */
+    &::-webkit-scrollbar-thumb,
     &::-webkit-scrollbar-thumb:hover {
-      background: var(--theme-primary);
+      @include  make-scrollbar-gradient($direction, var(--theme-primary));
     }
+
+
+    /* Track horizontal */
+    &::-webkit-scrollbar-track:horizontal {
+      @include  make-scrollbar-gradient($direction);
+    }
+    
+        /* Handle horizontal */
+    &::-webkit-scrollbar-thumb:horizontal,
+    &::-webkit-scrollbar-thumb:horizontal:hover {
+      @include  make-scrollbar-gradient($direction, var(--theme-primary));
+    }
+
+    
   }
 }
 
@@ -48,10 +71,10 @@
 
 .overflow-scroll-y {
   padding-right: var(--spacing-s);
-  @include make-custom-scrollbar("y");
+  @include make-custom-scrollbar('y');
 }
 
 .overflow-scroll-x {
   padding-bottom: var(--spacing-s);
-  @include make-custom-scrollbar("x");
+  @include make-custom-scrollbar('x');
 }
