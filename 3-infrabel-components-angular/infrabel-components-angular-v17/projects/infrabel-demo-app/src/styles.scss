@@ -197,6 +197,10 @@ p-button.menu-trigger button.p-button {
     background-color: var(--theme-bg-page-lvl-100);
     z-index: -1;
   }
+
+  &:hover {
+    background-color: var(--theme-bg-items-hover);
+  }
 }
 
 .using-mouse:focus {
