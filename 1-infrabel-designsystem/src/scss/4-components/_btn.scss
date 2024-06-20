@@ -3,36 +3,33 @@
 
 @mixin btn-reset {
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
   outline: none;
-  stroke: none;
   border: none;
-  background-color: transparent;
   overflow: visible;
-  @include text-default;
   cursor: pointer;
+  box-shadow: none;
+  
+  &:disabled,
+  &.p-disabled {
+    pointer-events: none;
+  }
 }
 
-@mixin btn-base {
+@mixin btn-base( $shape: 'default') {  // $shape: default, circle
   @include btn-reset;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: var(--spacing-m) var(--spacing-l);
   font-size: var(--fz-text-s);
   line-height: normal;
   font-weight: 500;
-  border-radius: var(--radius-m);
   border: solid 1px transparent;
-  gap: var(--spacing-s);
-}
-
-@mixin disable-btn {
-  pointer-events: none;
-}
-
-@mixin disable-btn-circle {
-  background-color: transparent;
-  color: var(--color-disabled-light); 
+  
+  @if $shape == 'default' {
+    gap: var(--spacing-s);
+    padding: var(--spacing-m) var(--spacing-l);
+    border-radius: var(--radius-m);
+  }
 }
 
 @mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
@@ -49,12 +46,11 @@
   @else { // Default
     background-color: var(--theme-button-primary-surface);
     color: var(--theme-button-primary-text);
-    border: none;
   }
 }
 
 
-@mixin color-btn-transparent($state : 'default') { // $state : default, hover, focus, active, disabled
+@mixin color-btn-transparent($state : 'default', $textColor : var(--theme-text)) { // $state : default, hover, focus, active, disabled
   @if $state == 'hover' or $state == 'focus'  {
     background-color: var(--theme-button-transparent-surface-hover);
   }
@@ -67,13 +63,13 @@
   }
   @else { // Default
     background-color: rgba(var(--theme-button-transparent-rgb), 0);
-    color: var(--theme-text);
+    color: $textColor;
   }
 }
 
 
 @mixin make-btn ($type : 'primary', $shape: 'default') { // $type: primary, secondary, text;  // $shape: default, circle
-  @include btn-base;
+  @include btn-base($shape);
 
   &:focus-visible {
     @include button-focus;
@@ -93,15 +89,13 @@
     }
 
     &:disabled {
-      @include disable-btn;
       @include color-btn-transparent('disabled');
       border-color: var(--theme-button-secondary-border-disabled);
     }
   }
 
   @else if $type == 'text' { // Text
-    @include color-btn-transparent;
-    color: var(--theme-primary);
+    @include color-btn-transparent('default', $textColor : var(--theme-primary));
 
      &:hover,
      &:focus-visible  {
@@ -113,7 +107,6 @@
     }
 
     &:disabled {
-      @include disable-btn;
       @include color-btn-transparent('disabled');
     }
   }
@@ -131,7 +124,6 @@
     }
 
     &:disabled {
-      @include disable-btn;
       @include color-btn-primary('disabled');
     }
   }
@@ -141,24 +133,19 @@
   }
 }
 
+
 @mixin make-btn-circle ($type : 'default') { // $type: default, primary, secondary, text;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
   height: 4rem;
   width: 4rem;
   gap: 0;
   border-radius: 50%;
 
-  @if $type=="primary" { 
-    color: var(--theme-button-primary-text);
-  }
-  @else if $type == 'text' { 
+  @if $type=="text" { 
     color: var(--theme-text);
   }
-  @else {
-    color: var(--theme-text-invert);
+  @else if $type == 'default' { 
+    color: var(--theme-text);
   }
 
   &:focus-visible {
