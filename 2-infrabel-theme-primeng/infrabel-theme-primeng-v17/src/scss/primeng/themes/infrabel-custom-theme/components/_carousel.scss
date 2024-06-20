@@ -9,39 +9,38 @@ p-carousel {
     justify-content: space-between;
     margin-bottom: var(--spacing-xl);
 
-}
 
-.p-header-navigation {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-l);
+    .p-header-navigation {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-l);
 
-    
-    @include touch-device {
-        @include media('max', 'tablet') {
-            display: none;
+        
+        @include touch-device {
+            @include media('max', 'tablet') {
+                display: none;
+            }
         }
-    }
-    
-    .p-link {
-        @extend .p-button;
-        @extend .p-button-icon-only;
+        
+        .p-link {
+            @include make-btn('primary', 'circle');
 
-        &::before {
-            content: '\f061';
-            font-family: 'Font Awesome 6 Pro';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
+            &::before {
+                content: '\f061';
+                font-family: 'Font Awesome 6 Pro';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
 
-        svg {
-            display: none;
-        }
+            svg {
+                display: none;
+            }
 
-        &.p-carousel-prev::before {
-            content:'\f060';
+            &.p-carousel-prev::before {
+                content:'\f060';
+            }
         }
     }
 }

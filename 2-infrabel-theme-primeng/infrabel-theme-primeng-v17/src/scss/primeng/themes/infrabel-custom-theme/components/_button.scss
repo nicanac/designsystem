@@ -4,7 +4,8 @@ p-button {
 
 .p-button {
     
-    &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
+    // &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
+    & {
         @include make-btn;
     }
     
@@ -55,11 +56,6 @@ p-button {
     &.--floating:not(.p-disabled):not(:disabled) {
         box-shadow: var(--shadow-s);
     }
-
-    &:has(.p-avatar):is(button) {
-        padding-left: var(--spacing-s);
-    }
-
 }
 
 

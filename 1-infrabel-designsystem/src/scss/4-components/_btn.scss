@@ -137,24 +137,29 @@
   }
 
   @if $shape == 'circle' {  // Circle
-    @include make-btn-circle;
-
-    @if $type=="text" { 
-      color: var(--theme-text);
-    }
+    @include make-btn-circle($type);
   }
 }
 
-@mixin make-btn-circle {
+@mixin make-btn-circle ($type : 'default') { // $type: default, primary, secondary, text;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  padding: 0;
   height: 4rem;
   width: 4rem;
   gap: 0;
   border-radius: 50%;
-  color: var(--theme-text-invert);
+
+  @if $type=="primary" { 
+    color: var(--theme-button-primary-text);
+  }
+  @else if $type == 'text' { 
+    color: var(--theme-text);
+  }
+  @else {
+    color: var(--theme-text-invert);
+  }
 
   &:focus-visible {
     outline-color: var(--theme-text);
