@@ -4,8 +4,8 @@
   <div class="section-box --large">
     <p-button
       #btn
+      [outlined]="true"
       icon="fas fa-ellipsis-vertical"
-      styleClass="--action-button"
       (click)="actionMenu.toggleOverlay($event)"
     />
     <inf-action-menu

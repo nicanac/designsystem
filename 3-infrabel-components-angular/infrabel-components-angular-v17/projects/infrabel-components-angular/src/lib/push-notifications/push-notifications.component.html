@@ -2,7 +2,7 @@
   <inf-link
     ariaLabel="infrabel.showNotifications"
     icon="far fa-bell"
-    styleClass="--action-button"
+    [outlined]="true"
     [url]="url"
     infBadge
     displayAsButton
@@ -109,8 +109,8 @@
   <p-button
     #btn
     (click)="toggle($event)"
+    [outlined]="true"
     icon="far fa-bell"
-    styleClass="--action-button"
     [attr.aria-label]="'infrabel.showNotifications' | translate"
     infBadge
     [value]="unreadNumber()"

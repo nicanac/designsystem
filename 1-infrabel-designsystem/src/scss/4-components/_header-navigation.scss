@@ -1,6 +1,6 @@
 header {
   &[ng-reflect-env-group]:not([ng-reflect-env-group=""]) {
-    .--action-button {
+    .p-button-icon-only {
       &, &:hover {
           background-color: var(--theme-bg-items);
       }
