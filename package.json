@@ -3,6 +3,15 @@
     "start": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run start",
     "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 &&  ng lint",
     "test": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib",
-    "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib:coverage"
+    "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib:coverage",
+    "setup": "npm install && npx husky install && npx husky add .husky/commit-msg 'npx --no -- commitlint --edit \"$1\"'",
+    "prepare": "husky install",
+    "commitmsg": "commitlint --edit \"$1\""
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "husky": "^9.0.11",
+    "chalk": "^5.3.0"
   }
 }

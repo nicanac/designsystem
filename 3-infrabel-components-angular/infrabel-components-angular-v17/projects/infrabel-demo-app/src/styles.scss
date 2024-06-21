@@ -3,32 +3,35 @@
 
 :root {
   --demo-side-menu-width: 28rem;
-  --demo-content-width: 840px;
-}
-
-body:has(demo-menu.--collapsed) {
-  --demo-side-menu-width: 5.6rem;
-
-}
-
-body:has(inf-side-menu) {
-  &,
-  &:has(demo-menu.--collapsed) {
-    --demo-side-menu-width: 0;
-
-    @include media('min', 'tablet') {
-      --demo-side-menu-width: var(--side-menu-collapsed-width);
-      --demo-side-menu-width: 5.6rem
-   
-    }
-    @include media('min', 800) {
-      --demo-side-menu-width: 5.6rem
-    }
-    @include media('min', 'large') {
-      --demo-side-menu-width: var(--side-menu-width);
-    }
+  --demo-content-width: calc(100vw - #{var(--demo-side-menu-width)});
+  
+  @include media("min", 1120) {
+    --demo-content-width: 840px;
   }
 
+  &:has(demo-menu.--collapsed) {
+    --demo-side-menu-width: 5.6rem;
+  }
+
+  &:has(inf-side-menu) {
+    &,
+    &:has(demo-menu.--collapsed) {
+      --demo-side-menu-width: 0;
+  
+      @include media('min', 'tablet') {
+        --demo-side-menu-width: 5.6rem
+      }
+   
+      @include media('min', 'large') {
+        --demo-side-menu-width: var(--side-menu-width);
+      }
+    }
+  }
+}
+
+
+
+body:has(inf-side-menu) {
   app-root > header,
   demo-menu {
     display: none !important;
@@ -114,7 +117,7 @@ demo-menu .menu-header {
   .section-title {
     @include title("h2");
     margin-top: 3rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 
     &.--subtitle {
       @include title("h4");
@@ -129,6 +132,7 @@ demo-menu .menu-header {
 
 .section-box {
   position: relative;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -144,7 +148,6 @@ demo-menu .menu-header {
   &.--transparent {
     background-color: transparent;
   }
-
 
   &.--large {
     grid-column: 1 / -1;
@@ -193,6 +196,10 @@ p-button.menu-trigger button.p-button {
     border-radius: 50%;
     background-color: var(--theme-bg-page-lvl-100);
     z-index: -1;
+  }
+
+  &:hover {
+    background-color: var(--theme-bg-items-hover);
   }
 }
 

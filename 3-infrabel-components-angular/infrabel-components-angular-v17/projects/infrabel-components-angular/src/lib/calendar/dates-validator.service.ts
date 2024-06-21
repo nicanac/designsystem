@@ -5,6 +5,12 @@ import { AbstractControl, ValidatorFn } from '@angular/forms';
   providedIn: 'root',
 })
 export class DatesValidatorService {
+  /**
+   * Validates if the value of a control is between the specified minimum and maximum dates.
+   * @param min The minimum date allowed.
+   * @param max The maximum date allowed.
+   * @returns A validator function that returns an object with the `between` property if the value is not between the specified dates, or `null` if the value is valid.
+   */
   between(min: Date, max: Date): ValidatorFn {
     return (c: AbstractControl): { [key: string]: any } | null => {
       if (c.value instanceof Date) {
@@ -26,6 +32,10 @@ export class DatesValidatorService {
     };
   }
 
+  /**
+   * Validates if the value of a control represents a valid date range.
+   * @returns A validator function that returns an object with the `range` property if the value is not a valid date range, or `null` if the value is valid.
+   */
   range(): ValidatorFn {
     return (c: AbstractControl): { [key: string]: boolean } | null => {
       if (this.isArrayofDates(c.value)) {
@@ -43,6 +53,11 @@ export class DatesValidatorService {
     };
   }
 
+  /**
+   * Checks if a value is an array of dates.
+   * @param value The value to check.
+   * @returns `true` if the value is an array of dates, `false` otherwise.
+   */
   private isArrayofDates(value: any): boolean {
     if (Array.isArray(value)) {
       return value.every((item) => item instanceof Date);

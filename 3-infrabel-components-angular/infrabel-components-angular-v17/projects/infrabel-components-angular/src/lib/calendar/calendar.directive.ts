@@ -4,6 +4,10 @@ import { InfUtils } from '../inf-utils';
 import { TranslateService } from '@ngx-translate/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
+/**
+ * Custom directive for the calendar component.
+ * This directive adds additional functionality to the calendar component, such as displaying time units.
+ */
 @Directive({
   selector: '[infCalendar]',
   standalone: true,
