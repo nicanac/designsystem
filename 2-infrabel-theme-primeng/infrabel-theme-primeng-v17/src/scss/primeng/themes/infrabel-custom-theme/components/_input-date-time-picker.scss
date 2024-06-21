@@ -26,9 +26,7 @@ p-calendar {
 
       .p-datepicker-next,
       .p-datepicker-prev {
-        @extend .p-button;
-        @extend .p-button-icon-only;
-        @extend .p-button-text;
+        @include make-btn('text', 'circle');
         height: 3rem;
         width: 3rem;
         padding: 0;
@@ -37,8 +35,7 @@ p-calendar {
 
     .p-datepicker-title {
       button {
-        @extend .p-button;
-        @extend .p-button-link;
+        @include make-btn-link;
         font-size: var(--fz-text-m);
 
         &:not(:last-child) {

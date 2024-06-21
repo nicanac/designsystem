@@ -12,7 +12,8 @@ p-multiselect {
     .p-overlay {
         .p-multiselect-panel {
             border-radius: 0;
-            padding: var(--spacing-s);
+            padding-top: var(--spacing-s);
+            padding-left: var(--spacing-s);
             padding-right: 0;
             overflow-x: visible;
             overflow-y: auto;
@@ -30,8 +31,14 @@ p-multiselect {
         width: 100%;
 
         .p-multiselect-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-s);
             width: 100%;
-            
+            padding-left: var(--spacing-s);
+            padding-right: var(--spacing-s);
+            border-radius: var(--radius-s);
+
             &:hover,
             &.p-highlight:hover {
                 background-color: var(--theme-bg-items-hover);
@@ -42,14 +49,29 @@ p-multiselect {
                 background-color: transparent;
             }
             
+            &:focus-visible {
+                background-color: red;
+            }
+            
             &.p-focus,
             &.p-highlight.p-focus {
-                @include dropdown-item-focus;
+                background-color: transparent;
+                outline: none !important;
             }
             
             .p-checkbox {
-                --chexboxlist-extra-padding-y : 1.3rem;
+                position: relative;
+                top: auto;
+                left: auto;
                 align-self: center;
+                margin-top: 0;
+                margin-right: 0;
+                
+                & + label {
+                    padding-left: 0;
+                    margin-left: 0;
+                    pointer-events: none;
+                }
             }
         }
     }

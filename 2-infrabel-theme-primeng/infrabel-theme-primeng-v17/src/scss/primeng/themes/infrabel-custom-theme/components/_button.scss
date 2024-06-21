@@ -2,131 +2,80 @@ p-button {
     display: inline-block;
 }
 
-.p-button {
-    @include make-btn;
+@layer inf-ngButton {
+    .p-button {
+        
+        // &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
+        & {
+            @include make-btn;
+        }
+        
+        // Button Secondary
+        &.p-button-outlined:not(.p-button-icon-only) {
+            @include make-btn('secondary');
+        }
     
+        // Button Text
+        &.p-button-text:not(.p-button-icon-only)  {
+            @include make-btn('text');
+        }
     
-    // Button Secondary
-    &.p-button-outlined {
-        @include make-btn('secondary');
-    }
-
-    // Button Text
-    &.p-button-text  {
-        @include make-btn('text');
-    }
-
-    // Circle Icon 
-    &.p-button-icon-only {
-        @include make-btn-circle;
-
-        &.p-button-text  {
-            color: var(--theme-text);
-        }
-
-        &:disabled {
-            @include disable-btn-circle;
-        }
-
-        .--floating-action-button & {
-            width: 5.6rem;
-            height: 5.6rem;
-            font-size: 2rem;
-            box-shadow: var(--shadow-s);
-
-            &:focus-visible {
-                outline-offset: 0.2rem;
-                outline-color: var(--theme-text);
+        // Button Icon 
+        &.p-button-icon-only {
+            &:not(.p-button-text):not(.p-button-outlined) {
+                @include make-btn('primary', 'circle');
             }
-
-            &.p-disabled {
-                box-shadow: none;
-                @include color-btn-primary('disabled');
-                background-color: var(--theme-button-floating-surface-disabled);
-            }
-        }
-    }
-
-    // Button Secondary
-    &.p-button-link {
-        position: relative;
-        padding: 0;
-        border-radius: 0;
-        padding-bottom: 0.4rem;
-        background-color: transparent;
-        color: var(--theme-primary);
-        font-weight: 400;
-
-        &:is(a) {
-            color: var(--theme-primary);
-            text-decoration: none;
             
-        }
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            display: block;
-            width: 100%;
-            height: 1px;
-            background-color: currentColor;
-        }
-
-
-        &:hover,
-        &:focus-visible {
-            background-color: transparent;
-
-            &::before {
-                height: 2px;
+            &.p-button-text:not(.p-button-outlined)  {
+                @include make-btn('text', 'circle');
+            }
+    
+            &.p-button-outlined:not(.p-button-text)  {
+                @include make-btn('text', 'circle');
+                @include color-btn-transparent('hover');
+                font-size: var(--fz-text-m);
+                border: solid 1px;
+                border-color: transparent;
+    
+                &:hover {
+                    border-color: currentColor;   
+                }
+    
+                .--expanded &,
+                &.--expanded {
+                    @include color-btn-transparent('active'); 
+                    border-color: currentColor;   
+                }
             }
         }
-
-        &:focus-visible {
-            outline-offset: 0rem;
-            outline-color: currentColor;
+    
+        // Button Link
+        &.p-button-link {
+           @include make-btn-link;
         }
-
-        &:active {
-            background-color: transparent;
-            color: var(--theme-primary-pressed);
-
-            &::before {
-                height: 2px;
-            }
-        }
-
-        &.p-disabled {
-            background-color: transparent;
-            color: var(--theme-disabled-text);
+    
+        &.--floating:not(.p-disabled):not(:disabled) {
+            box-shadow: var(--shadow-s);
         }
     }
-
-
-    &:has(.p-avatar):is(button) {
-        padding-left: var(--spacing-s);
+    
+    
+    .p-button-label {
+        flex-grow: 0;
+        transition: none;
     }
-
-}
-
-
-.p-button-label {
-    flex-grow: 0;
-    transition: none;
-}
-
-.p-button-icon {
-    margin-left: 0;
-    margin-right: 0;
-}
-
-
-// Extended buttons (modal opened)
-.--expanded .p-button,
-.p-button.--expanded {
-    .fa-caret-down {
-        transform: scaleY(-1);
+    
+    .p-button-icon {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    
+    // Extended buttons (modal opened)
+    .--expanded .p-button,
+    .p-button.--expanded {
+        .fa-caret-down {
+            transform: scaleY(-1);
+        }
     }
 }
