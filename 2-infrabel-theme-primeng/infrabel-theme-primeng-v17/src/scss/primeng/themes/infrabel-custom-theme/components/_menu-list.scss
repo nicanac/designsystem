@@ -242,6 +242,12 @@
         }
       }
     }
+
+    &--level-2 {
+      &.--active:not(.p-button-link) {
+        background-color: var(--theme-bg-items-hover);
+      }
+    }
   }
 
   &__title {
