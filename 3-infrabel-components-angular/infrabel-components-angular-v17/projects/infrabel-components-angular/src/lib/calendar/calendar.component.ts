@@ -25,6 +25,9 @@ import { Button } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { OverlayDirective } from '../overlay/overlay.directive';
 
+/**
+ * Represents a calendar component.
+ */
 @Component({
   selector: 'inf-calendar',
   standalone: true,
@@ -53,34 +56,123 @@ import { OverlayDirective } from '../overlay/overlay.directive';
   styleUrl: './calendar.component.scss',
 })
 export class CalendarComponent implements OnInit, ControlValueAccessor {
+  /**
+   * Reference to the span element.
+   */
   @ViewChild('refspanelement') spanElement!: ElementRef;
+
+  /**
+   * Reference to the input field.
+   */
   @ViewChild('refinputfield') inputMaskField!: InputMask;
+
+  /**
+   * Reference to the overlay panel.
+   */
   @ViewChild('refoverlaypanel') overlayPanel!: OverlayPanel;
 
+  /**
+   * The name of the calendar component.
+   */
   @Input() name?: string;
+
+  /**
+   * The placeholder text for the calendar component.
+   */
   @Input() placeholder?: string;
+
+  /**
+   * The minimum selectable date for the calendar component.
+   */
   @Input() minDate: Date;
+
+  /**
+   * The maximum selectable date for the calendar component.
+   */
   @Input() maxDate: Date;
+
+  /**
+   * The number of months to display in the calendar component.
+   */
   @Input() numberOfMonths = 1;
+
+  /**
+   * The disabled dates for the calendar component.
+   */
   @Input() disabledDates: Date[];
+
+  /**
+   * The disabled days of the week for the calendar component.
+   */
   @Input() disabledDays: number[];
+
+  /**
+   * The default date for the calendar component.
+   */
   @Input() defaultDate: Date;
+
+  /**
+   * Indicates whether the calendar component is disabled.
+   */
   @Input() disabled: boolean;
+
+  /**
+   * Indicates whether the calendar component should display time only.
+   */
   @Input() timeOnly = false;
+
+  /**
+   * The CSS class for the input field of the calendar component.
+   */
   @Input() inputStyleClass?: string;
+
+  /**
+   * The form control for the calendar component.
+   */
   @Input() formControl?: FormControl;
+
+  /**
+   * The model for the calendar component.
+   */
   @Input() model?: NgModel;
 
+  /**
+   * Event emitted when the calendar component loses focus.
+   */
   @Output() onBlur: EventEmitter<Event> = new EventEmitter<Event>();
+
+  /**
+   * Event emitted when the calendar component gains focus.
+   */
   @Output() onFocus: EventEmitter<Event> = new EventEmitter<Event>();
+
+  /**
+   * Event emitted when the calendar component is closed.
+   */
   @Output() onClose: EventEmitter<Event> = new EventEmitter<Event>();
+
+  /**
+   * Event emitted when the calendar component is completed.
+   */
   @Output() onComplete: EventEmitter<any> = new EventEmitter<any>();
 
+  /**
+   * Indicates whether the calendar component has focus.
+   */
   focus: boolean | null = null;
 
+  /**
+   * The selected value of the calendar component.
+   */
   selectedValue?: Date | Date[];
-  selectedInputValue?: string;
 
+  /**
+   * The selected input value of the calendar component.
+   */
+  selectedInputValue?: string;
+  onChange: (value: Date | Date[] | undefined) => void;
+  onTouched: (value: Date | Date[] | undefined) => void;
+  // Private properties
   private _showTime = false;
   private _showSeconds = false;
   private _rangeSeparator = ' > ';
@@ -89,16 +181,17 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
   private _selectionMode: 'single' | 'range' = 'single';
-
   private _pattern =
     '^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$';
-
   private _mask = this._dateMask;
   private _currentFormat = this._dateFormat;
-
   private _strDateTo: string;
   private _strDateFrom: string;
 
+  /**
+   * Creates a new instance of the CalendarComponent class.
+   * @param datePipe - The DatePipe service.
+   */
   constructor(private datePipe: DatePipe) {
     this._strDateFrom = this.datePipe.transform(
       new Date(2004, 9, 29),
@@ -110,34 +203,66 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     );
   }
 
+  /**
+   * Gets whether the time is shown in the calendar component.
+   * @returns True if the time is shown, false otherwise.
+   */
   get showTime(): boolean {
     return this._showTime;
   }
 
+  /**
+   * Gets whether the seconds are shown in the calendar component.
+   * @returns True if the seconds are shown, false otherwise.
+   */
   get showSeconds(): boolean {
     return this._showSeconds;
   }
 
+  /**
+   * Gets the date format of the calendar component.
+   * @returns The date format.
+   */
   get dateFormat(): string {
     return this._dateFormat;
   }
 
+  /**
+   * Gets the hour format of the calendar component.
+   * @returns The hour format.
+   */
   get hourFormat(): string {
     return this._hourFormat;
   }
 
+  /**
+   * Gets the selection mode of the calendar component.
+   * @returns The selection mode.
+   */
   get selectionMode(): 'single' | 'range' {
     return this._selectionMode;
   }
 
+  /**
+   * Gets the mask for the calendar component.
+   * @returns The mask.
+   */
   get mask(): string {
     return this._mask;
   }
 
+  /**
+   * Gets whether the form control is valid.
+   * @returns True if the form control is valid, false otherwise.
+   */
   get valid(): boolean {
     return this.formControl?.valid ?? this.model?.valid ?? true;
   }
 
+  /**
+   * Gets the placeholder text for the date and time input.
+   * @returns The placeholder text.
+   */
   get dateTimePlaceholder(): string {
     if (!!this.placeholder) {
       return this.placeholder;
@@ -154,6 +279,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return this._strDateTo;
   }
 
+  /**
+   * Sets the selection mode of the calendar component.
+   * @param value - The selection mode.
+   */
   @Input() set selectionMode(value: 'single' | 'range' | undefined) {
     if (!!value) {
       this._selectionMode = value;
@@ -164,6 +293,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
+  /**
+   * Sets whether the time is shown in the calendar component.
+   * @param showTime - True to show the time, false otherwise.
+   */
   @Input() set showTime(showTime: boolean) {
     this._showTime = showTime;
     if (showTime) {
@@ -171,6 +304,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
+  /**
+   * Sets whether the seconds are shown in the calendar component.
+   * @param showSeconds - True to show the seconds, false otherwise.
+   */
   @Input() set showSeconds(showSeconds: boolean) {
     this._showSeconds = showSeconds;
     if (showSeconds) {
@@ -179,36 +316,61 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
-  onChange: (dates: Date | Date[] | undefined) => void = () => {};
-  onTouched: (dates: Date | Date[] | undefined) => void = () => {};
-
+  /**
+   * Writes a new value to the calendar component.
+   * @param value - The new value.
+   */
   writeValue(value: Date | Date[] | undefined): void {
     this.selectedValue = value;
     this.selectedInputValue = this.transform(value);
   }
 
+  /**
+   * Registers a callback function to be called when the value changes.
+   * @param fn - The callback function.
+   */
   registerOnChange(fn: (value: Date | Date[] | undefined) => void): void {
     this.onChange = fn;
   }
 
+  /**
+   * Registers a callback function to be called when the control is touched.
+   * @param fn - The callback function.
+   */
   registerOnTouched(fn: (value: Date | Date[] | undefined) => void): void {
     this.onTouched = fn;
   }
 
+  /**
+   * Sets the disabled state of the calendar component.
+   * @param isDisabled - True to disable the component, false otherwise.
+   */
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
 
+  /**
+   * Event handler for when the overlay panel is hidden.
+   * @param event - The event object.
+   */
   onHide(event: Event) {
     this.onClose.emit(event);
   }
 
+  /**
+   * Event handler for when the input is completed.
+   * @param event - The event object.
+   */
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
     this.onComplete.emit(event);
   }
 
+  /**
+   * Event handler for when the input loses focus.
+   * @param event - The event object.
+   */
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
@@ -217,11 +379,19 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onTouched(this.selectedValue);
   }
 
+  /**
+   * Event handler for when the input gains focus.
+   * @param event - The event object.
+   */
   onInputFocus(event: Event) {
     this.focus = true;
     this.onFocus.emit(event);
   }
 
+  /**
+   * Event handler for keydown events on the input.
+   * @param event - The event object.
+   */
   onInputKeydown(event: any) {
     if (this.overlayPanel.overlayVisible) {
       if (event.keyCode === 27) {
@@ -245,12 +415,18 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
+  /**
+   * Initializes the calendar component.
+   */
   ngOnInit() {
     if (!!this.formControl) {
       this.selectedValue = this.formControl.value;
     }
   }
 
+  /**
+   * Cancels the selection in the calendar component.
+   */
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
@@ -259,6 +435,9 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.overlayPanel.hide();
   }
 
+  /**
+   * Completes the selection in the calendar component.
+   */
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
     this.onChange(this.selectedValue);
@@ -266,6 +445,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.overlayPanel.hide();
   }
 
+  /**
+   * Event handler for when a date is selected in the calendar.
+   * @param date - The selected date.
+   */
   onDateSelectInCalendar(date: Date) {
     if (this.timeOnly) {
       this.selectedValue = date;
@@ -273,20 +456,36 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     }
   }
 
+  /**
+   * Shows the overlay panel of the calendar component.
+   * @param event - The event object.
+   */
   showPanel(event: Event) {
     if (!this.disabled) {
       this.overlayPanel.show(event);
     }
   }
 
+  /**
+   * Checks if the selection mode is 'single'.
+   * @returns True if the selection mode is 'single', false otherwise.
+   */
   isSingleSelection(): boolean {
     return this.selectionMode === 'single';
   }
 
+  /**
+   * Checks if the selection mode is 'range'.
+   * @returns True if the selection mode is 'range', false otherwise.
+   */
   isRangeSelection(): boolean {
     return this.selectionMode === 'range';
   }
 
+  /**
+   * Determines the CSS class for the span and input elements.
+   * @returns The CSS class.
+   */
   determineSpanInputStyleClass(): string {
     if (!!this.inputStyleClass) {
       return !this.valid
@@ -296,6 +495,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return !this.valid ? 'ng-invalid' : '';
   }
 
+  /**
+   * Formats the value and updates the mask.
+   * @param formatValue - The format value.
+   * @param maskValue - The mask value.
+   */
   private formatAndMask(formatValue: string, maskValue: string) {
     if (this.timeOnly) {
       this._currentFormat = formatValue;
@@ -311,6 +515,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
       : dateTimeMask;
   }
 
+  /**
+   * Parses the value from the input field.
+   * @param text - The input field value.
+   * @returns The parsed value.
+   */
   private parseFromInputField(text: string | undefined): Date | Date[] | null {
     if (!text?.trim()) return undefined;
     if (this.isSingleSelection()) return this.parseDate(text);
@@ -322,6 +531,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return undefined;
   }
 
+  /**
+   * Transforms the value to a string representation.
+   * @param value - The value to transform.
+   * @returns The string representation of the value.
+   */
   private transform(value: Date | Date[] | undefined): string | undefined {
     if (this.isSingleSelection()) {
       const date = value as Date;
@@ -339,6 +553,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return undefined;
   }
 
+  /**
+   * Parses a date from a string.
+   * @param text - The string representation of the date.
+   * @returns The parsed date.
+   */
   private parseDate(text: string): Date | undefined {
     const regex = new RegExp(this._pattern);
     const match = text.match(regex);
@@ -369,4 +588,3 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return date;
   }
 }
-
