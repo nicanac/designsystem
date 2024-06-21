@@ -58,7 +58,7 @@
     background-color: var(--theme-button-transparent-surface-pressed);
   }
   @else if $state == 'disabled' {
-    background-color: var(--theme-button-transparent-surface-disabled);
+    background-color: transparent;
     color: var(--color-disabled-light); 
   }
   @else { // Default
@@ -80,11 +80,13 @@
     border-color: currentColor;
 
      &:hover,
+     &.--active:hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
     }
     
-    &:active {
+    &:active,
+    &.--active {
       @include color-btn-transparent('active');
     }
 
@@ -115,11 +117,13 @@
     @include color-btn-primary;
 
     &:hover,
+    &.--active:hover,
     &:focus-visible {
       @include color-btn-primary('hover');
     }
 
-    &:active {
+    &:active,
+    &.--active {
       @include color-btn-primary('active');
     }
 

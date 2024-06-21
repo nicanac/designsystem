@@ -1,6 +1,7 @@
 {
   "infrabel": {
     "add": "Add",
+    "applyFilters": "Apply Filters",
     "calendar.cancel": "Cancel",
     "calendar.done": "Done",
     "cancel": "Cancel",
@@ -13,6 +14,7 @@
     "markAsRead": "Mark as read",
     "noFaq": "There is no FAQ",
     "noNotifications": "You have no new notifications",
+    "noResultFound": "No matching results found",
     "notifications": "Notifications",
     "now": "Now",
     "optional": "Optional",
@@ -28,6 +30,7 @@
     "filterV": "Filter",
     "filters": "Filters",
     "seeMoreFaq": "See more FAQ",
+    "selectNewFilters": "Try selecting different filters",
     "shoppingBasket": "Basket",
     "shoppingBasket.empty": "Your shopping basket is empty",
     "showBasket": "See Shopping basket",
