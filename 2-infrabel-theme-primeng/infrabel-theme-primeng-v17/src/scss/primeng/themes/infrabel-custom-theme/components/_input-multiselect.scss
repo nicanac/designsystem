@@ -12,32 +12,76 @@ p-multiselect {
     .p-overlay {
         .p-multiselect-panel {
             border-radius: 0;
-            padding-top: var(--spacing-s);
-            padding-left: var(--spacing-s);
-            padding-right: 0;
+            // padding: var(--spacing-l) var(--spacing-m);
+            padding: var(--spacing-l) 0;
             overflow-x: visible;
             overflow-y: auto;
             background-color: transparent;
             box-shadow: none;
         }
+        
+        .p-overlay-content {
+            padding: 0;
+        }
+
+        .p-multiselect-items {
+            padding: 0;
+        }
 
         .p-multiselect-items-wrapper {
             @include make-custom-scrollbar;
-            padding-right: var(--spacing-s);
+            margin-top: 1rem;
+        }
+    }
+
+    .p-multiselect-header {
+        margin: 0;
+        padding-left: var(--spacing-m);
+        padding-right: var(--spacing-m);
+
+        .p-checkbox {
+            display: none;
+        }
+    }
+
+    .p-multiselect-close {
+        display: none;
+    }
+
+    .p-multiselect-filter-container {
+        .table-header & .p-multiselect-filter {
+            height: 3.4rem;
+        }
+
+        .p-multiselect-filter-icon {
+            left: var(--spacing-s);
+            right: auto;
+            margin-top: 0;
+            transform: translate(0, -50%);
+        }
+
+        &:has(.p-multiselect-filter-icon) {
+            .p-multiselect-filter {
+                padding-left: 3rem;
+            }
         }
     }
 
     p-multiselectitem {
+        display: block;
         width: 100%;
+        padding-left: var(--spacing-m);
 
         .p-multiselect-item {
             display: flex;
             align-items: center;
             gap: var(--spacing-s);
-            width: 100%;
             padding-left: var(--spacing-s);
             padding-right: var(--spacing-s);
             border-radius: var(--radius-s);
+            margin-left: calc(#{var(--spacing-s)} * -1);
+            // margin-left: var(--spacing-m);
+            margin-right: var(--spacing-m);
 
             &:hover,
             &.p-highlight:hover {
