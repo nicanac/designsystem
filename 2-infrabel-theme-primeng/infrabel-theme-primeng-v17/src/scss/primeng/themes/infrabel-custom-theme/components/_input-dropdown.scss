@@ -214,12 +214,14 @@ p-dropdown.--language-header .p-dropdown,
 p-dropdown.--language-side-nav .p-dropdown {
     .p-overlay-content, .p-dropdown-items {
         padding-right: 0;
+        @include text-small;
         text-transform: uppercase;
     }
 }
 
 p-dropdown.--language-side-nav .p-dropdown {
     .p-inputtext {
+        @include text-small;
         display: flex;
         align-items: center;
         border-radius: var(--radius-m);
