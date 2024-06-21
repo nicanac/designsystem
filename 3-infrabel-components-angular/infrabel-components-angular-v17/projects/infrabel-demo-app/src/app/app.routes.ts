@@ -378,7 +378,7 @@ export const overlaysRoutes: Routes = [
     path: 'sheet-dialog',
     component: SheetDialogComponent,
     title: 'Sheet dialog',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'toaster',
