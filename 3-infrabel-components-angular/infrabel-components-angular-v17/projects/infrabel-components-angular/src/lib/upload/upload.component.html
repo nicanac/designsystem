@@ -195,13 +195,8 @@
             >
               <i class="fas fa-circle-check color-success"></i>
               <span class="listbox-item-content">
-                <input
-                  pInputText
-                  class="input-success-file"
-                  type="text"
-                  [formControl]="getNameControl(i3)"
-                  [readOnly]="file.inputReadonly"
-                />
+                {{ file.name }}
+         
                 <small class="listbox-item-description">
                   {{ formatSize(file.fileUploaded.size) }}
                 </small>
