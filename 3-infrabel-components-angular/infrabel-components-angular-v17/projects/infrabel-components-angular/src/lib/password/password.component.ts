@@ -122,7 +122,7 @@ export class PasswordComponent implements ControlValueAccessor {
   onChange: Function = () => {};
   onTouched: Function = () => {};
 
-  writeValue(value: any): void {
+    writeValue(value: string | null | undefined): void {Value(value: any): void {
     if (value === undefined) this.value = null;
     else this.value = value;
   }
