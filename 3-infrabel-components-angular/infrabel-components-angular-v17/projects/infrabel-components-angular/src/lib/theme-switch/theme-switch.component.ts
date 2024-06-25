@@ -118,11 +118,13 @@ export class ThemeSwitchComponent implements OnInit {
     this.document.head.appendChild(this.stylesheet);
     if (oldStylesheet) {
       const img = this.document.createElement('img');
+
       img.onerror = () => {
         // Code to execute when the stylesheet is loaded
         this.document.body.removeChild(img);
         oldStylesheet.remove();
       };
+      img.src = this.stylesheet.href;
       this.document.body.appendChild(img);
     }
   }
