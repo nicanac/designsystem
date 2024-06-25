@@ -100,6 +100,35 @@
         "text": "We're experiencing an internal server problem.<br> Please try again later.",
         "buttonText": "Go to homepage"
       }
+    },
+    "required": "Field {{fieldName}} is required",
+    "and": "and",
+    "password": {
+      "fieldName": "password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "clear": "Clear password",
+      "intro": "Your password must contain at least:",
+      "minChars": {
+        "none": "",
+        "singular": "{{minNumber}} letter",
+        "plural": "{{minNumber}} letters"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{minNumber}} capital letter",
+        "plural": "{{minNumber}} capital letters"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{minNumber}} number",
+        "plural": "{{minNumber}} numbers"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{minNumber}} special character",
+        "plural": "{{minNumber}} special characters"
+      }
     }
   }
 }

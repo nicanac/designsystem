@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { InfUtils } from '../inf-utils';
-import { HighlightACPipe } from '../pipes/highlight-ac.pipe';
+import { HighlightACPipe } from './highlight-ac.pipe';
 @Component({
   selector: 'any',
   standalone: true,
@@ -18,7 +18,7 @@ import { HighlightACPipe } from '../pipes/highlight-ac.pipe';
     ptemplate="item"
     let-item
     #itemTemplate
-    ><span [innerHTML]="item | highlightAC : acValue"></span
+    ><span [innerHTML]="item | highlightAC: acValue"></span
   ></ng-template>`,
   imports: [HighlightACPipe],
 })
@@ -37,7 +37,10 @@ export class AutocompleteDirective implements AfterContentInit {
   @Input() suggestions: any;
   private externalComponent: ComponentRef<ExternalComponent>;
   private destroy$ = InfUtils.destroy();
-  constructor(private viewRef: ViewContainerRef, private host: AutoComplete) {
+  constructor(
+    private viewRef: ViewContainerRef,
+    private host: AutoComplete,
+  ) {
     this.externalComponent = this.viewRef.createComponent(ExternalComponent);
     this.host.showClear = true;
     this.host.completeMethod
