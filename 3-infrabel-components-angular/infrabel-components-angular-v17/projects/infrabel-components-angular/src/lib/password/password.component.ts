@@ -122,7 +122,7 @@ export class PasswordComponent implements ControlValueAccessor {
   onChange: Function = () => {};
   onTouched: Function = () => {};
 
-    writeValue(value: string | null | undefined): void {Value(value: any): void {
+  writeValue(value: string | null | undefined): void {
     if (value === undefined) this.value = null;
     else this.value = value;
   }
@@ -162,47 +162,47 @@ export class PasswordComponent implements ControlValueAccessor {
     this.writeValue(this.value);
     this.onClear.emit(null);
   }
-validate(control: FormControl) {
-  const { value } = control;
-  const validationResults: any = {};
+  validate(control: FormControl) {
+    const { value } = control;
+    const validationResults: any = {};
 
-  if (this.required() && !value) {
-    validationResults['required'] = true;
-  } else {
-    this.checkMinChars(value, validationResults);
-    this.checkMinNumbers(value, validationResults);
-    this.checkMinCaps(value, validationResults);
-    this.checkMinSpecChars(value, validationResults);
+    if (this.required() && !value) {
+      validationResults['required'] = true;
+    } else {
+      this.checkMinChars(value, validationResults);
+      this.checkMinNumbers(value, validationResults);
+      this.checkMinCaps(value, validationResults);
+      this.checkMinSpecChars(value, validationResults);
+    }
+
+    const isEmpty = InfUtils.isEmpty(validationResults);
+    this.validations.set(isEmpty ? undefined : validationResults);
+    return this.validations();
   }
 
-  const isEmpty = InfUtils.isEmpty(validationResults);
-  this.validations.set(isEmpty ? undefined : validationResults);
-  return this.validations();
-}
-
-private checkMinChars(value: string, results: any) {
-  if (this.minChars() && value?.length < this.minChars()) {
-    results['minChars'] = true;
+  private checkMinChars(value: string, results: any) {
+    if (this.minChars() && value?.length < this.minChars()) {
+      results['minChars'] = true;
+    }
   }
-}
 
-private checkMinNumbers(value: string, results: any) {
-  if (this.minNumbers() && !this.regexNum().test(value)) {
-    results['minNumbers'] = true;
+  private checkMinNumbers(value: string, results: any) {
+    if (this.minNumbers() && !this.regexNum().test(value)) {
+      results['minNumbers'] = true;
+    }
   }
-}
 
-private checkMinCaps(value: string, results: any) {
-  if (this.minCaps() && !this.regexCaps().test(value)) {
-    results['minCaps'] = true;
+  private checkMinCaps(value: string, results: any) {
+    if (this.minCaps() && !this.regexCaps().test(value)) {
+      results['minCaps'] = true;
+    }
   }
-}
 
-private checkMinSpecChars(value: string, results: any) {
-  if (this.minSpecChars() && !this.regexSpecialChars().test(value)) {
-    results['minSpecChars'] = true;
+  private checkMinSpecChars(value: string, results: any) {
+    if (this.minSpecChars() && !this.regexSpecialChars().test(value)) {
+      results['minSpecChars'] = true;
+    }
   }
-}
 
   getValidationTip() {
     let tip = this.translatePipe.transform('infrabel.password.intro');

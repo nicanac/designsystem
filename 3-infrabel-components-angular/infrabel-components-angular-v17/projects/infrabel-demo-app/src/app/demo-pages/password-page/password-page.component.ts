@@ -76,7 +76,6 @@ export class PasswordPageComponent implements OnInit {
     this.formGroup = new FormGroup({
       password: new FormControl(''),
     });
-    this.formGroup.get('password').disable();
   }
 
   changePassword(e: Event) {
