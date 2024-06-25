@@ -37,8 +37,7 @@ describe('ThemeSwitchComponent', () => {
   });
 
   it('should switch theme', async () => {
-    component.theme = 'dark';
-    await runOnPushChangeDetection(fixture);
+    component.theme.set('dark');
     // @ts-ignore
     expect(window.localStorage.getItem(StorageKey.THEME)).toBe('dark');
     // @ts-ignore
