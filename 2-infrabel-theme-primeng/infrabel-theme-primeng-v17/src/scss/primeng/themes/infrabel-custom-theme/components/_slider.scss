@@ -1,6 +1,8 @@
 p-slider {
   --slider-offset: 1.1rem;
   --slider-size: 3px;
+
+  width: 100%;
 }
 
 .p-slider {
@@ -62,7 +64,10 @@ p-slider {
   margin-left: 0;
   transform: translateX(-50%);
   z-index: 1;
-  cursor: default;
+
+  &.--dragging {
+    cursor: grabbing;
+  }
 
   &::before {
     content:'';
@@ -170,12 +175,16 @@ p-slider {
 // Disabled
 p-slider:has(.p-disabled) {
   .p-slider-handle {
-    border-color: var(--theme-disabled-surface);
+    border-color: var(--theme-border-divider);
+    background-color: var(--theme-disabled-surface);
   }
   .p-slider {
     &::before,
     &::after {
       background-color: var(--theme-border-divider) !important;
     }
-}
+  }
+  .p-slider-steps {
+    color: var(--theme-disabled-text);
+  }
 }

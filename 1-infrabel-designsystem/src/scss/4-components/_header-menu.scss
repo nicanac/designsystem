@@ -40,13 +40,15 @@
       font-weight: 400;
       text-align: left;
   
-      &:hover {
+      &:hover,
+      &.--active:hover {
         background-color: var(--theme-button-transparent-surface-hover);
       }
   
       &.--active {
         color: var(--theme-primary);
         font-weight: 600;
+        background: transparent;
       }
   
       &:focus-visible {

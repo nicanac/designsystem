@@ -23,9 +23,9 @@ $size: 8px;
   background: $color;
   background: linear-gradient(
     to #{$gradientTo},
-    transparent ($area - $size) / 2,
-    $color (($area - $size) / 2) ($area - (($area - $size) / 2)),
-    transparent (($area - $size) / 2)
+    transparent calc(($area - $size) / 2),
+    $color calc(($area - $size) / 2) calc($area - (($area - $size) / 2)),
+    transparent calc(($area - $size) / 2)
   );
 }
 

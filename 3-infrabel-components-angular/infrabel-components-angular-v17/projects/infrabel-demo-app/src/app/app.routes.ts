@@ -171,7 +171,7 @@ export const formRoutes: Routes = [
     path: 'upload',
     component: FileUploadComponent,
     title: 'File Upload',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-text',
@@ -370,7 +370,7 @@ export const overlaysRoutes: Routes = [
     path: 'basket',
     component: BasketPageComponent,
     title: 'Basket Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 
   {
@@ -389,7 +389,7 @@ export const overlaysRoutes: Routes = [
     path: 'sheet-dialog',
     component: SheetDialogComponent,
     title: 'Sheet dialog',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'toaster',

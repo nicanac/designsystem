@@ -28,11 +28,15 @@ export class SliderComponent {
   unit = '€';
   min = 0;
   max = 500;
+  value0 = 0;
   value1 = 0;
   value2 = 0;
   value3!: number;
   value4 = 0;
   value5 = 0;
+  value6 = 0;
+  value7 = 0;
+  rangeValues0: number[] = [this.min, this.max];
   rangeValues1: number[] = [this.min, this.max];
   rangeValues2: number[] = [this.min, this.max];
   rangeValues3: number[] = [this.min, this.max];

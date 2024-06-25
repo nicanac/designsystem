@@ -158,6 +158,10 @@
   &__footer {
     border-top: solid var(--theme-border-divider) 1px;
     padding-top: var(--menu-list-spacing);
+
+    .--collapsed & {
+      border-top-color: transparent;
+    }
   }
 
   &.--collapsed .collapsed-hidden {

@@ -91,8 +91,7 @@
 
       &:not(.--active):hover,
       &:not(.--active):active {
-        background-color: var(--theme-menu-item-hover-surface);
-        background-color: var(--theme-button-transparent-surface-hover)
+        background-color: var(--theme-button-transparent-surface-hover);
       }
 
       &:not(.--active):focus-visible {
@@ -242,6 +241,12 @@
         }
       }
     }
+
+    &--level-2 {
+      &.--active:not(.p-button-link) {
+        background-color: var(--theme-bg-items-hover);
+      }
+    }
   }
 
   &__title {
@@ -325,11 +330,33 @@
       }
     }
 
+    
+    &:has(+ [class*="__submenu-wrapper"]) {
+      &.--expanded {
+        background-color: transparent;
+
+        .--collapsed & {
+          &, &:hover {
+            background-color: var(--theme-primary);
+          }
+        }
+
+        &:hover {
+          background-color: var(--theme-button-transparent-surface-hover);
+        }
+      }
+    }
+
     &--level-1 {
       &:not(.p-button-link) {
         @include text-small;
         height: var(--menu-item-height-small);
-      }
+
+        &.--active:hover {
+          background-color: var(--theme-button-transparent-surface-hover);
+        }
+      } 
+     
 
       &:has(:only-child) {
         display: grid;
@@ -341,10 +368,7 @@
           order: -1;
         }
       }
-
-      &.--active:hover {
-        background-color: var(--theme-menu-item-hover-surface);
-      }
+      
     }
 
     .p-badge {

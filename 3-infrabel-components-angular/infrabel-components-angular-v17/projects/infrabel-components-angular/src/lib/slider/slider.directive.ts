@@ -23,9 +23,11 @@ export class SliderDirective implements AfterViewInit {
   @Input() min: number;
   @Input() max: number;
   @Input() range: boolean;
-  @Input({ required: true }) inputId: string;
-  @Input({ required: true }) label: string;
-  @Input() displayStepLabels = false;
+  @Input() inputId: string;
+  @Input() label: string;
+  @Input() displayStepLabels : boolean = false;
+  @Input() showInput : boolean = true;
+  @Input() showTooltip : boolean = false;
 
   @HostBinding('class.w-full') sliderClass = true;
   @Output() onInverseNumbers: EventEmitter<any> = new EventEmitter();
@@ -47,6 +49,7 @@ export class SliderDirective implements AfterViewInit {
   private prevInputValue = '';
   private prevValue: number | number[];
   private prevSteppedValue: number | number[];
+
 
   constructor(
     private slider: Slider,
@@ -95,7 +98,9 @@ export class SliderDirective implements AfterViewInit {
     }
 
     this.regexp = new RegExp(regexp);
-    this.createInput();
+    if(this.showInput) {
+      this.createInput();
+    }
     this.setSteps();
     this.updateInputValue();
     this.createTooltips();
@@ -125,7 +130,10 @@ export class SliderDirective implements AfterViewInit {
         continue;
       }
       this.attachEvents(cursorElement);
-      this.createTooltipForCursor(cursorElement);
+
+      if(this.showTooltip) {
+        this.createTooltipForCursor(cursorElement);
+      }
     }
   }
 
@@ -250,9 +258,11 @@ export class SliderDirective implements AfterViewInit {
     this.renderer.addClass(div, 'gap-l');
     const label = <HTMLLabelElement>this.renderer.createElement('label');
     label.innerText = this.label;
+    label.style.flexGrow = "1";
     this.renderer.setAttribute(label, 'for', this.inputId);
 
     this.input = this.renderer.createElement('input');
+    this.input.style.width = "15rem";
     if (this._disabled)
       this.renderer.setAttribute(this.input, 'disabled', 'true');
     this.renderer.setAttribute(this.input, 'type', 'text');

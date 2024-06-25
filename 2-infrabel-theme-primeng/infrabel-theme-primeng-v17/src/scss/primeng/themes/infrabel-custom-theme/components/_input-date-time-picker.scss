@@ -82,7 +82,8 @@ p-calendar {
             margin: 0 auto;
           }
 
-          &::before {
+          &::before,
+          &::after {
             content: "";
             position: absolute;
             top: 0;
@@ -124,7 +125,7 @@ p-calendar {
         }
 
         &.p-datepicker-today > span {
-          &::before {
+          &::after {
             border: solid 1px var(--theme-text);
           }
           &.p-disabled::before,
@@ -154,6 +155,10 @@ p-calendar {
           right: 0;
           background-color: var(--theme-primary);
           box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-bg-items-hover);
+        }
+
+        &::after {
+          border-color: transparent;
         }
       }
 
@@ -194,6 +199,10 @@ p-calendar {
           right: 0;
           box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-bg-items-hover);
         }
+
+        &::after {
+          border-color: transparent;
+        }
       }
 
       @mixin hiddenday {
@@ -206,8 +215,9 @@ p-calendar {
 
       tr {
         &:first-child td:first-child:has(.p-highlight),
-        &:has(td:last-child > span:not(.p-highlight)) + tr td:first-child:has(.p-highlight),
-        td:not(:has(.p-highlight)) + td {
+        &:has(td:last-child > span:not(.p-highlight)) + tr td:first-child:has( + td .p-highlight),
+        td:not(:has(.p-highlight)) + td,
+        &:has(+ tr div.p-hidden-accessible) td:has( > span:last-child) + td:last-child:has(.p-highlight) {
           & span.p-highlight {
             @include firstday();
           }
@@ -246,6 +256,9 @@ p-calendar {
             }
           }
         }
+        &:has(td:last-child .p-highlight) + tr td:first-child:has(.p-highlight):has(+ td > span:not(.p-highlight)) > span.p-highlight {
+          @include lastday();
+        }
 
         td:first-child:has(+ td > span:not(.p-highlight):first-child) > span.p-highlight::before {
           box-shadow: none !important;
@@ -283,20 +296,22 @@ p-calendar {
               span.p-disabled {
                 @include lastday();
                 @include hiddenday();
+                color: var(--theme-button-primary-text);
               }
             }
-
+            
             span.p-disabled {
               @include middleday();
               @include hiddenday();
             }
           }
-
+          
           td:has(> span:last-child) {
             & + td:has(> span.p-disabled + div.p-hidden-accessible) {
               span.p-disabled {
                 @include firstday();
                 @include hiddenday();
+                color: var(--theme-button-primary-text);
               }
             }
           }
@@ -305,8 +320,11 @@ p-calendar {
 
       // Unique Day
       tr:has(div.p-hidden-accessible) {
-        td:has(span:last-child) + td:has(div.p-hidden-accessible):has(+ td > span:last-child) {
-          span::before {
+        // &:has(+ tr td:first-child > span:not(.p-highlight)) td:last-child:has(div.p-hidden-accessible),
+        td:has(span:last-child) + td:has(div.p-hidden-accessible):has(+ td > span:last-child),
+        td:first-child:has(.p-highlight):has(+ td > span:not(.p-highlight) ),
+        td:has(span:last-child) + td:last-child:has(.p-highlight) {
+          span.p-highlight::before {
             left: 0;
             right: 0;
             border-radius: var(--radius-m);

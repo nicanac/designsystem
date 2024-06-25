@@ -46,8 +46,6 @@
     &:has(.inline-filter-element:nth-child(4)) {
         flex-grow: 1;
     }
-
- 
 }
 
 .inline-filter-element{
@@ -61,7 +59,10 @@
         @container tableFilters (max-width: 699px) {
             width: 100%;
         }
-    
+    }
+
+    .p-overlay {
+        min-width: 24rem !important;
     }
 }
 
