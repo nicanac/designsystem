@@ -27,6 +27,7 @@ export class ThemeSwitchComponent implements OnInit {
 
   private window: Window;
   private stylesheet: HTMLLinkElement;
+  private duplicatedStylesheet: HTMLLinkElement;
   private isAnimationFrozen = false;
   private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
@@ -59,6 +60,7 @@ export class ThemeSwitchComponent implements OnInit {
     
     const theme = this.isLightTheme ? 'light' : 'dark';
     this.setTheme(theme);
+    this.setnewStylesheet(theme);
     this.changeTheme.emit(theme);
     
     setTimeout(() => {
@@ -105,7 +107,6 @@ export class ThemeSwitchComponent implements OnInit {
 
   private setTheme(theme: Theme, changeLocalStorage = true) {
     this.isLightTheme = theme === 'light';
-    this.setStylesheet(theme);
     if (changeLocalStorage) this.themeService.setTheme(theme);
   }
 
@@ -114,6 +115,28 @@ export class ThemeSwitchComponent implements OnInit {
     this.stylesheet.id = 'style-mode';
     this.stylesheet.rel = 'stylesheet';
     this.document.head.appendChild(this.stylesheet);
+  }
+
+  private setnewStylesheet(theme: Theme) {
+    const oldStylesheet = this.document?.getElementById(
+      'style-mode',
+    );
+    this.duplicatedStylesheet = this.document.createElement('link');
+    this.duplicatedStylesheet.rel = 'stylesheet';
+    this.duplicatedStylesheet.id = 'style-mode';
+    this.renderer.setAttribute(
+      this.duplicatedStylesheet,
+      'href',
+      `./css/infrabel-${!this.isLightTheme ? 'light' : 'dark'}-mode.min.css`,
+    );
+
+    if (oldStylesheet) {
+      oldStylesheet.insertAdjacentElement('afterend', this.duplicatedStylesheet);
+  
+      setTimeout(() => {
+        oldStylesheet.remove();
+      }, 100);
+    }
   }
 
   private freezeAnimations(init = true) {
@@ -127,14 +150,6 @@ export class ThemeSwitchComponent implements OnInit {
         this.isAnimationFrozen = true;
       }
     }
-  }
-
-  private setStylesheet(theme: Theme) {
-    this.renderer.setAttribute(
-      this.stylesheet,
-      'href',
-      `./css/infrabel-${theme}-mode.min.css`,
-    );
   }
 }
 
