@@ -174,16 +174,16 @@ export class PasswordComponent implements ControlValueAccessor {
     let tip = this.translatePipe.transform('infrabel.password.intro');
     const arrayTips = [];
     if (this.minChars()) {
-      arrayTips.push(this.getSingleTip(this.minChars(), 'minChars'));
+      arrayTips.push(`<b>${this.getSingleTip(this.minChars(), 'minChars')}</b>`);
     }
     if (this.minCaps()) {
-      arrayTips.push(this.getSingleTip(this.minCaps(), 'minCaps'));
+      arrayTips.push(`<b>${this.getSingleTip(this.minCaps(), 'minCaps')}</b>`);
     }
     if (this.minSpecChars()) {
-      arrayTips.push(this.getSingleTip(this.minSpecChars(), 'minSpecChars'));
+      arrayTips.push(`<b>${this.getSingleTip(this.minSpecChars(), 'minSpecChars')}</b>`);
     }
     if (this.minNumbers()) {
-      arrayTips.push(this.getSingleTip(this.minNumbers(), 'minNumbers'));
+      arrayTips.push(`<b>${this.getSingleTip(this.minNumbers(), 'minNumbers')}</b>`);
     }
     tip += arrayTips.join(',');
     return tip;
