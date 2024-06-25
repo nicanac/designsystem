@@ -4,12 +4,12 @@ import {
   Inject,
   OnInit,
   Renderer2,
-  effect,
   model,
+  output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
-import { fromEvent } from 'rxjs';
+import { fromEvent, take } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { Theme, ThemeSwitchService } from './theme-switch.service';
 
@@ -21,6 +21,7 @@ import { Theme, ThemeSwitchService } from './theme-switch.service';
 })
 export class ThemeSwitchComponent implements OnInit {
   theme = model<Theme>();
+  themeChange = output<Theme>();
   isDarkTheme = false;
 
   private window: Window;
@@ -28,6 +29,7 @@ export class ThemeSwitchComponent implements OnInit {
   private isAnimationFrozen = false;
   private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
+  private oldTheme: Theme;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
@@ -35,11 +37,13 @@ export class ThemeSwitchComponent implements OnInit {
     private renderer: Renderer2,
   ) {
     this.window = document.defaultView;
-    effect(() => {
-      if (this.theme()) {
-        this.setStylesheet();
-      }
-    });
+    // effect(() => {
+    //   const theme = this.theme();
+    //   if (theme && theme !== this.oldTheme) {
+    //     console.log('effect', theme, this.oldTheme);
+    //     this.setStylesheet();
+    //   }
+    // });
   }
 
   ngOnInit(): void {
@@ -48,18 +52,18 @@ export class ThemeSwitchComponent implements OnInit {
     ) as HTMLLinkElement;
 
     this.initTheme();
-    if (!this.stylesheet) {
+    if (!this.stylesheet && this.theme()) {
       this.setStylesheet();
     }
   }
 
   switchTheme() {
     this.freezeAnimations();
+    console.log('switch');
 
     const theme = this.isDarkTheme ? 'dark' : 'light';
     this.setTheme(theme);
     this.setStylesheet();
-
     setTimeout(() => {
       this.freezeAnimations(false);
     }, 1000);
@@ -104,9 +108,11 @@ export class ThemeSwitchComponent implements OnInit {
 
   private setTheme(theme: Theme, changeLocalStorage = true) {
     this.isDarkTheme = theme === 'dark';
-
-    this.theme.set(theme);
-    if (changeLocalStorage) this.themeService.setTheme(theme);
+    if (theme && this.oldTheme !== theme) {
+      this.oldTheme = theme;
+      this.theme.set(theme);
+      if (changeLocalStorage) this.themeService.setTheme(theme);
+    }
   }
 
   private setStylesheet() {
@@ -116,17 +122,12 @@ export class ThemeSwitchComponent implements OnInit {
     this.stylesheet.rel = 'stylesheet';
     this.stylesheet.href = `./css/infrabel-${this.theme()}-mode.min.css`;
     this.document.head.appendChild(this.stylesheet);
-    if (oldStylesheet) {
-      const img = this.document.createElement('img');
-
-      img.onerror = () => {
-        // Code to execute when the stylesheet is loaded
-        this.document.body.removeChild(img);
+    if (!oldStylesheet) return;
+    fromEvent(this.stylesheet, 'load')
+      .pipe(take(1))
+      .subscribe(() => {
         oldStylesheet.remove();
-      };
-      img.src = this.stylesheet.href;
-      this.document.body.appendChild(img);
-    }
+      });
   }
 
   private freezeAnimations(init = true) {
