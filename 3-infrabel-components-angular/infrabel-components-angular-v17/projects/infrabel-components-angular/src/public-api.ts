@@ -35,10 +35,11 @@ export * from './lib/mega-menu-mobile/mega-menu-mobile.component';
 export * from './lib/nav/nav.component';
 export * from './lib/overlay/overlay.directive';
 export * from './lib/paginator/paginator.directive';
+export * from './lib/password/password.component';
 export * from './lib/pipes/dates-range.pipe';
 export * from './lib/pipes/first-cap.pipe';
-export * from './lib/pipes/highlight-ac.pipe';
 export * from './lib/pipes/filter-nav.pipe';
+export * from './lib/pipes/plural-translate.pipe';
 export * from './lib/popup-dialog-severity/popup-dialog-severity.directive';
 export * from './lib/push-notifications/push-notifications.component';
 export * from './lib/reorderable-row/reorderable-row.directive';
@@ -75,4 +76,3 @@ export * from './lib/error-page/error-500-page/error-500-page.component';
 export * from './lib/error-page/error-504-page/error-504-page.component';
 export * from './lib/error-page/inf-error-page.component';
 export * from './lib/error-page/model/error-data.model';
-
