@@ -1,12 +1,11 @@
 import { DOCUMENT } from '@angular/common';
 import {
   Component,
-  EventEmitter,
   Inject,
-  Input,
   OnInit,
-  Output,
   Renderer2,
+  effect,
+  model,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
@@ -21,13 +20,11 @@ import { Theme, ThemeSwitchService } from './theme-switch.service';
   templateUrl: './theme-switch.component.html',
 })
 export class ThemeSwitchComponent implements OnInit {
-  @Output() changeTheme: EventEmitter<Theme> = new EventEmitter();
-
-  isLightTheme = false;
+  isLightTheme = true;
+  theme = model<Theme>();
 
   private window: Window;
   private stylesheet: HTMLLinkElement;
-  private duplicatedStylesheet: HTMLLinkElement;
   private isAnimationFrozen = false;
   private isThemeForced = false;
   private destroy$ = InfUtils.destroy();
@@ -38,31 +35,31 @@ export class ThemeSwitchComponent implements OnInit {
     private renderer: Renderer2,
   ) {
     this.window = document.defaultView;
-  }
-
-  @Input() set theme(val: Theme) {
-    this.setTheme(val);
-    this.isThemeForced = true;
+    effect(() => {
+      if (this.theme()) {
+        this.setStylesheet();
+      }
+    });
   }
 
   ngOnInit(): void {
     this.stylesheet = this.document?.getElementById(
       'style-mode',
     ) as HTMLLinkElement;
-    if (!this.stylesheet) {
-      this.createStyleSheetHTMLTag();
-    }
+
     this.initTheme();
+    if (!this.stylesheet) {
+      this.setStylesheet();
+    }
   }
 
   switchTheme() {
     this.freezeAnimations();
-    
+
     const theme = this.isLightTheme ? 'light' : 'dark';
     this.setTheme(theme);
-    this.setnewStylesheet(theme);
-    this.changeTheme.emit(theme);
-    
+    this.setStylesheet();
+
     setTimeout(() => {
       this.freezeAnimations(false);
     }, 1000);
@@ -107,45 +104,27 @@ export class ThemeSwitchComponent implements OnInit {
 
   private setTheme(theme: Theme, changeLocalStorage = true) {
     this.isLightTheme = theme === 'light';
+
+    this.theme.set(theme);
     if (changeLocalStorage) this.themeService.setTheme(theme);
   }
 
-  private createStyleSheetHTMLTag() {
+  private setStylesheet() {
+    const oldStylesheet = this.stylesheet;
     this.stylesheet = this.document.createElement('link');
     this.stylesheet.id = 'style-mode';
     this.stylesheet.rel = 'stylesheet';
+    this.stylesheet.href = `./css/infrabel-${this.theme()}-mode.min.css`;
     this.document.head.appendChild(this.stylesheet);
-  }
-
-  private setnewStylesheet(theme: Theme) {
-    const oldStylesheet = this.document?.getElementById(
-      'style-mode',
-    );
-    this.duplicatedStylesheet = this.document.createElement('link');
-    this.duplicatedStylesheet.rel = 'stylesheet';
-    this.duplicatedStylesheet.id = 'style-mode';
-    this.renderer.setAttribute(
-      this.duplicatedStylesheet,
-      'href',
-      `./css/infrabel-${!this.isLightTheme ? 'light' : 'dark'}-mode.min.css`,
-    );
-
-    if (oldStylesheet) {
-      oldStylesheet.insertAdjacentElement('afterend', this.duplicatedStylesheet);
-  
-      setTimeout(() => {
-        oldStylesheet.remove();
-      }, 100);
-    }
+    if (oldStylesheet) oldStylesheet.remove();
   }
 
   private freezeAnimations(init = true) {
     if (!init) {
       this.renderer.removeClass(this.document.body, 'freeze-animation');
       this.isAnimationFrozen = false;
-    }
-    else {
-      if(!this.isAnimationFrozen) {
+    } else {
+      if (!this.isAnimationFrozen) {
         this.renderer.addClass(this.document.body, 'freeze-animation');
         this.isAnimationFrozen = true;
       }
