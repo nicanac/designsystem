@@ -132,10 +132,11 @@ p-inputmask,
     right: var(--spacing-xs);
 
     button,
-    &:is(button) {
+    &.p-button {
         height: 3.2rem;
         width: 3.2rem;
         opacity: .8;
+        margin-top: 0;
 
         &:hover {
             background-color: transparent;
