@@ -59,7 +59,6 @@ export class PasswordPageComponent implements OnInit {
   minNumbers1 = 0;
   minSpecChars1 = 0;
   required1 = false;
-  showClear1 = false;
   disabled1 = false;
 
   minChars2 = 0;
@@ -67,7 +66,6 @@ export class PasswordPageComponent implements OnInit {
   minNumbers2 = 0;
   minSpecChars2 = 0;
   required2 = false;
-  showClear2 = false;
   disabled2 = false;
 
   constructor(private cd: ChangeDetectorRef) {}
