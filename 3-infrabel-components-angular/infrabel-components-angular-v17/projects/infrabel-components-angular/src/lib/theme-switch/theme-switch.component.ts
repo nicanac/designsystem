@@ -20,8 +20,8 @@ import { Theme, ThemeSwitchService } from './theme-switch.service';
   templateUrl: './theme-switch.component.html',
 })
 export class ThemeSwitchComponent implements OnInit {
-  isLightTheme = true;
   theme = model<Theme>();
+  isDarkTheme = false;
 
   private window: Window;
   private stylesheet: HTMLLinkElement;
@@ -56,7 +56,7 @@ export class ThemeSwitchComponent implements OnInit {
   switchTheme() {
     this.freezeAnimations();
 
-    const theme = this.isLightTheme ? 'light' : 'dark';
+    const theme = this.isDarkTheme ? 'dark' : 'light';
     this.setTheme(theme);
     this.setStylesheet();
 
@@ -103,7 +103,7 @@ export class ThemeSwitchComponent implements OnInit {
   }
 
   private setTheme(theme: Theme, changeLocalStorage = true) {
-    this.isLightTheme = theme === 'light';
+    this.isDarkTheme = theme === 'dark';
 
     this.theme.set(theme);
     if (changeLocalStorage) this.themeService.setTheme(theme);
@@ -116,7 +116,15 @@ export class ThemeSwitchComponent implements OnInit {
     this.stylesheet.rel = 'stylesheet';
     this.stylesheet.href = `./css/infrabel-${this.theme()}-mode.min.css`;
     this.document.head.appendChild(this.stylesheet);
-    if (oldStylesheet) oldStylesheet.remove();
+    if (oldStylesheet) {
+      const img = this.document.createElement('img');
+      img.onerror = () => {
+        // Code to execute when the stylesheet is loaded
+        this.document.body.removeChild(img);
+        oldStylesheet.remove();
+      };
+      this.document.body.appendChild(img);
+    }
   }
 
   private freezeAnimations(init = true) {
