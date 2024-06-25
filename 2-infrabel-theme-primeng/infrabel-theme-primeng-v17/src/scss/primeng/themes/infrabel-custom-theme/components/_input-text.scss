@@ -124,13 +124,15 @@ p-inputmask,
     position: relative;
 }
 
-.p-input-reset{
+.p-input-reset,
+.p-input-action {
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
     right: var(--spacing-xs);
 
-    button {
+    button,
+    &:is(button) {
         height: 3.2rem;
         width: 3.2rem;
         opacity: .8;
