@@ -38,26 +38,26 @@ inf-theme-switch p-inputSwitch {
       }
 
       &::before {
-        content: "\e0c9";
+        content: "\f186";
         opacity: 0;
-        transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(-45deg);
+        transform: translate(0, -50%) rotate(45deg);
       }
       &::after {
-        content: "\f186";
+        content: "\e0c9";
         opacity: 1;
-        transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(0deg);
+        transform: translate(0, -50%) rotate(0deg);
       }
     }
-
+    
     &.p-inputswitch-checked {
       .p-inputswitch-slider {
         &::before {
           opacity: 1;
-          transform: translate(0, -50%) rotate(0);
+          transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(0deg);
         }
         &::after {
           opacity: 0;
-          transform: translate(0, -50%) rotate(45deg);
+          transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(-45deg);
         }
       }
     }
