@@ -322,7 +322,7 @@ export const listTablesRoutes: Routes = [
     path: 'filters',
     component: TableFilterPageComponent,
     title: 'Table Filters',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
