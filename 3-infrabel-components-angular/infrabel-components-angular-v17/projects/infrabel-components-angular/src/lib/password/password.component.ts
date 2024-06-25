@@ -61,10 +61,6 @@ import { NgClass } from '@angular/common';
 export class PasswordComponent implements ControlValueAccessor {
   inputId = input.required();
   placeholder = input<string>(null);
-  showClear = input(false, {
-    transform: (value: boolean | string) =>
-      typeof value === 'string' ? value === '' : value,
-  });
   required = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
@@ -156,12 +152,6 @@ export class PasswordComponent implements ControlValueAccessor {
     this.unmasked = !this.unmasked;
   }
 
-  clearPassword() {
-    this.value = null;
-    this.onChange(this.value);
-    this.writeValue(this.value);
-    this.onClear.emit(null);
-  }
   validate(control: FormControl) {
     const { value } = control;
     const validationResults: any = {};
@@ -178,30 +168,6 @@ export class PasswordComponent implements ControlValueAccessor {
     const isEmpty = InfUtils.isEmpty(validationResults);
     this.validations.set(isEmpty ? undefined : validationResults);
     return this.validations();
-  }
-
-  private checkMinChars(value: string, results: any) {
-    if (this.minChars() && value?.length < this.minChars()) {
-      results['minChars'] = true;
-    }
-  }
-
-  private checkMinNumbers(value: string, results: any) {
-    if (this.minNumbers() && !this.regexNum().test(value)) {
-      results['minNumbers'] = true;
-    }
-  }
-
-  private checkMinCaps(value: string, results: any) {
-    if (this.minCaps() && !this.regexCaps().test(value)) {
-      results['minCaps'] = true;
-    }
-  }
-
-  private checkMinSpecChars(value: string, results: any) {
-    if (this.minSpecChars() && !this.regexSpecialChars().test(value)) {
-      results['minSpecChars'] = true;
-    }
   }
 
   getValidationTip() {
@@ -233,6 +199,30 @@ export class PasswordComponent implements ControlValueAccessor {
 
   setDisabledState(val: boolean): void {
     this.disabled.set(val);
+  }
+
+  private checkMinChars(value: string, results: any) {
+    if (this.minChars() && value?.length < this.minChars()) {
+      results['minChars'] = true;
+    }
+  }
+
+  private checkMinNumbers(value: string, results: any) {
+    if (this.minNumbers() && !this.regexNum().test(value)) {
+      results['minNumbers'] = true;
+    }
+  }
+
+  private checkMinCaps(value: string, results: any) {
+    if (this.minCaps() && !this.regexCaps().test(value)) {
+      results['minCaps'] = true;
+    }
+  }
+
+  private checkMinSpecChars(value: string, results: any) {
+    if (this.minSpecChars() && !this.regexSpecialChars().test(value)) {
+      results['minSpecChars'] = true;
+    }
   }
 
   private markAsTouched() {
