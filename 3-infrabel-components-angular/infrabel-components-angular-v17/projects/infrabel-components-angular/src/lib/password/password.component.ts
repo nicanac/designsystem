@@ -61,10 +61,6 @@ import { NgClass } from '@angular/common';
 export class PasswordComponent implements ControlValueAccessor {
   inputId = input.required();
   placeholder = input<string>(null);
-  showClear = input(false, {
-    transform: (value: boolean | string) =>
-      typeof value === 'string' ? value === '' : value,
-  });
   required = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
@@ -156,28 +152,58 @@ export class PasswordComponent implements ControlValueAccessor {
     this.unmasked = !this.unmasked;
   }
 
-  clearPassword() {
-    this.value = null;
-    this.onChange(this.value);
-    this.writeValue(this.value);
-    this.onClear.emit(null);
-  }
   validate(control: FormControl) {
     const { value } = control;
     const validationResults: any = {};
 
     if (this.required() && !value) {
       validationResults['required'] = true;
-    } else {
-      this.checkMinChars(value, validationResults);
-      this.checkMinNumbers(value, validationResults);
-      this.checkMinCaps(value, validationResults);
-      this.checkMinSpecChars(value, validationResults);
     }
+    this.checkMinChars(value, validationResults);
+    this.checkMinNumbers(value, validationResults);
+    this.checkMinCaps(value, validationResults);
+    this.checkMinSpecChars(value, validationResults);
 
     const isEmpty = InfUtils.isEmpty(validationResults);
     this.validations.set(isEmpty ? undefined : validationResults);
     return this.validations();
+  }
+
+  getValidationTip() {
+    let tip = this.translatePipe.transform('infrabel.password.intro');
+    const arrayTips = [];
+    if (this.minChars()) {
+      arrayTips.push(`${this.getSingleTip(this.minChars(), 'minChars')}`);
+    }
+    if (this.minCaps()) {
+      arrayTips.push(`${this.getSingleTip(this.minCaps(), 'minCaps')}`);
+    }
+    if (this.minSpecChars()) {
+      arrayTips.push(
+        `${this.getSingleTip(this.minSpecChars(), 'minSpecChars')}`,
+      );
+    }
+    if (this.minNumbers()) {
+      arrayTips.push(`${this.getSingleTip(this.minNumbers(), 'minNumbers')}`);
+    }
+    tip += arrayTips.join(',');
+    return tip;
+  }
+
+  getSingleTip(minNumber: number, item: string) {
+    return ` <strong class="${
+      this.isTouched
+        ? this.validations()?.[item]
+          ? 'color-error'
+          : 'color-success'
+        : ''
+    }">${this.pluralTranslate.transform(`infrabel.password.${item}`, {
+      minNumber,
+    })}</strong>`;
+  }
+
+  setDisabledState(val: boolean): void {
+    this.disabled.set(val);
   }
 
   private checkMinChars(value: string, results: any) {
@@ -202,37 +228,6 @@ export class PasswordComponent implements ControlValueAccessor {
     if (this.minSpecChars() && !this.regexSpecialChars().test(value)) {
       results['minSpecChars'] = true;
     }
-  }
-
-  getValidationTip() {
-    let tip = this.translatePipe.transform('infrabel.password.intro');
-    const arrayTips = [];
-    if (this.minChars()) {
-      arrayTips.push(this.getSingleTip(this.minChars(), 'minChars'));
-    }
-    if (this.minCaps()) {
-      arrayTips.push(this.getSingleTip(this.minCaps(), 'minCaps'));
-    }
-    if (this.minSpecChars()) {
-      arrayTips.push(this.getSingleTip(this.minSpecChars(), 'minSpecChars'));
-    }
-    if (this.minNumbers()) {
-      arrayTips.push(this.getSingleTip(this.minNumbers(), 'minNumbers'));
-    }
-    tip += arrayTips.join(',');
-    return tip;
-  }
-
-  getSingleTip(minNumber: number, item: string) {
-    return ` <span class="${
-      this.validations()?.[item] ? 'color-error' : 'color-success'
-    }">${this.pluralTranslate.transform(`infrabel.password.${item}`, {
-      minNumber,
-    })}</span>`;
-  }
-
-  setDisabledState(val: boolean): void {
-    this.disabled.set(val);
   }
 
   private markAsTouched() {
