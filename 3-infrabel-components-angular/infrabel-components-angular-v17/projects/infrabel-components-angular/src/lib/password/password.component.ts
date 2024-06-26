@@ -158,12 +158,11 @@ export class PasswordComponent implements ControlValueAccessor {
 
     if (this.required() && !value) {
       validationResults['required'] = true;
-    } else {
-      this.checkMinChars(value, validationResults);
-      this.checkMinNumbers(value, validationResults);
-      this.checkMinCaps(value, validationResults);
-      this.checkMinSpecChars(value, validationResults);
     }
+    this.checkMinChars(value, validationResults);
+    this.checkMinNumbers(value, validationResults);
+    this.checkMinCaps(value, validationResults);
+    this.checkMinSpecChars(value, validationResults);
 
     const isEmpty = InfUtils.isEmpty(validationResults);
     this.validations.set(isEmpty ? undefined : validationResults);
@@ -193,7 +192,11 @@ export class PasswordComponent implements ControlValueAccessor {
 
   getSingleTip(minNumber: number, item: string) {
     return ` <strong class="${
-      this.validations()?.[item] ? 'color-error' : 'color-success'
+      this.isTouched
+        ? this.validations()?.[item]
+          ? 'color-error'
+          : 'color-success'
+        : ''
     }">${this.pluralTranslate.transform(`infrabel.password.${item}`, {
       minNumber,
     })}</strong>`;
