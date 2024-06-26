@@ -37,13 +37,6 @@ export class ThemeSwitchComponent implements OnInit {
     private renderer: Renderer2,
   ) {
     this.window = document.defaultView;
-    // effect(() => {
-    //   const theme = this.theme();
-    //   if (theme && theme !== this.oldTheme) {
-    //     console.log('effect', theme, this.oldTheme);
-    //     this.setStylesheet();
-    //   }
-    // });
   }
 
   ngOnInit(): void {
@@ -59,7 +52,6 @@ export class ThemeSwitchComponent implements OnInit {
 
   switchTheme() {
     this.freezeAnimations();
-    console.log('switch');
 
     const theme = this.isDarkTheme ? 'dark' : 'light';
     this.setTheme(theme);
