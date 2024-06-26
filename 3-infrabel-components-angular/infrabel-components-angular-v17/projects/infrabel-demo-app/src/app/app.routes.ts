@@ -189,7 +189,7 @@ export const formRoutes: Routes = [
     path: 'password',
     component: PasswordPageComponent,
     title: 'Password input',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'radio-button',
