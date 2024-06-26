@@ -174,27 +174,29 @@ export class PasswordComponent implements ControlValueAccessor {
     let tip = this.translatePipe.transform('infrabel.password.intro');
     const arrayTips = [];
     if (this.minChars()) {
-      arrayTips.push(`<b>${this.getSingleTip(this.minChars(), 'minChars')}</b>`);
+      arrayTips.push(`${this.getSingleTip(this.minChars(), 'minChars')}`);
     }
     if (this.minCaps()) {
-      arrayTips.push(`<b>${this.getSingleTip(this.minCaps(), 'minCaps')}</b>`);
+      arrayTips.push(`${this.getSingleTip(this.minCaps(), 'minCaps')}`);
     }
     if (this.minSpecChars()) {
-      arrayTips.push(`<b>${this.getSingleTip(this.minSpecChars(), 'minSpecChars')}</b>`);
+      arrayTips.push(
+        `${this.getSingleTip(this.minSpecChars(), 'minSpecChars')}`,
+      );
     }
     if (this.minNumbers()) {
-      arrayTips.push(`<b>${this.getSingleTip(this.minNumbers(), 'minNumbers')}</b>`);
+      arrayTips.push(`${this.getSingleTip(this.minNumbers(), 'minNumbers')}`);
     }
     tip += arrayTips.join(',');
     return tip;
   }
 
   getSingleTip(minNumber: number, item: string) {
-    return ` <span class="${
+    return ` <strong class="${
       this.validations()?.[item] ? 'color-error' : 'color-success'
     }">${this.pluralTranslate.transform(`infrabel.password.${item}`, {
       minNumber,
-    })}</span>`;
+    })}</strong>`;
   }
 
   setDisabledState(val: boolean): void {

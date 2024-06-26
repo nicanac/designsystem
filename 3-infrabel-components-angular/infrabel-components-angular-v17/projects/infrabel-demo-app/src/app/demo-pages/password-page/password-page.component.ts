@@ -54,17 +54,17 @@ export class PasswordPageComponent implements OnInit {
   password1 = viewChild<NgModel>('password1');
   tdForm = viewChild<NgForm>('tdForm');
 
-  minChars1 = 0;
-  minCaps1 = 0;
-  minNumbers1 = 0;
-  minSpecChars1 = 0;
+  minChars1 = 1;
+  minCaps1 = 1;
+  minNumbers1 = 1;
+  minSpecChars1 = 1;
   required1 = false;
   disabled1 = false;
 
-  minChars2 = 0;
-  minCaps2 = 0;
-  minNumbers2 = 0;
-  minSpecChars2 = 0;
+  minChars2 = 1;
+  minCaps2 = 1;
+  minNumbers2 = 1;
+  minSpecChars2 = 1;
   required2 = false;
   disabled2 = false;
 
