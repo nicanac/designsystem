@@ -1,0 +1,42 @@
+@if (actions()?.length > 0 && selectedItems()?.length > 0) {
+  @if (actions().length === 1) {
+    <p-button (click)="executeCallback($event, singleAction().action)">
+      <i class="{{ singleAction().icon }}"></i>
+      <span>{{ singleAction().name | translate }}</span>
+    </p-button>
+  } @else {
+    <p-button
+      (click)="overlay.toggle($event)"
+      #bttrigger
+    >
+      <span class="filterbreak:hidden">{{
+        'infrabel.tableAction' | translate
+      }}</span>
+      <i class="fas fa-caret-down"></i>
+    </p-button>
+
+    <p-overlayPanel
+      #overlay
+      [infOverlay]="overlay"
+      [infOverlayTrigger]="bttrigger"
+      styleClass="position-fixed"
+      [showCloseIcon]="false"
+    >
+      <div class="action-container">
+        @for (action of actions(); track action) {
+          <p-button
+            (onClick)="executeCallback($event, action.action)"
+            [attr.aria-label]="action.name | translate"
+            [outlined]="true"
+            [disabled]="action.disabled"
+          >
+            <i class="{{ action.icon }}"></i>
+            <span class="action-item"> {{ action.name | translate }} </span>
+          </p-button>
+        }
+      </div>
+    </p-overlayPanel>
+  }
+}
+<inf-toast />
+

@@ -1,3 +1,4 @@
+
 <ng-container *transloco="let t">
   @if (sidebarDisplay) {
     <p-sidebar
@@ -151,7 +152,7 @@
       [styleClass]="
         filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''
       "
-    >
+  >
       <span class="filterbreak:hidden">{{ t('infrabel.applyFilters') }}</span>
       <span class="max-filterbreak:hidden">{{ t('infrabel.filterV') }}</span>
 
