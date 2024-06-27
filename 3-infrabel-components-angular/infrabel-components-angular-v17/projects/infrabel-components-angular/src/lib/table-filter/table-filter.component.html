@@ -35,7 +35,7 @@
 
     <ng-template pTemplate="footer">
       <p-button 
-      [label]="'infrabel.filterV' | translate"
+      [label]="'infrabel.applyFilters' | translate"
       (click)="submitFilters(true)"
       ></p-button>
       
@@ -45,20 +45,35 @@
         [text]="true"
         [disabled]="!this.filtersSubmitted"
       ></p-button>
+
+      <p-button class="p-sidebar-backdrop" (click)="toggleSheet()">
+      </p-button>
     </ng-template>
   </p-sidebar>
-  <p-button
-    type="button"
-    (click)="toggleSheet()"
-    [outlined] = "true"
-    [styleClass]="this.filtersSubmitted ? '--active' : ''"
-  >
-    {{'infrabel.filterV' | translate}}
-    @if (this.filtersSubmitted && nrOfActiveFilters()) {
-      {{ '(' + nrOfActiveFilters() + ') ' }}
+  <div class="filter-buttons">
+
+    @if (this.filtersSubmitted) {
+      <p-button
+      [label]="'infrabel.clearAll' | translate"
+      [text]="true"
+      (click)="clearFilters()"
+      [disabled]="!this.filtersSubmitted"
+      ></p-button>
+      <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
     }
-    <i class="fa fa-filter"></i>
-  </p-button>
+    <p-button
+      type="button"
+      (click)="toggleSheet()"
+      [outlined] = "true"
+      [styleClass]="this.filtersSubmitted ? '--active' : ''"
+    >
+      {{'infrabel.filterV' | translate}}
+      @if (this.filtersSubmitted && nrOfActiveFilters()) {
+        {{ '(' + nrOfActiveFilters() + ') ' }}
+      }
+      <i class="fa fa-filter"></i>
+    </p-button>
+  </div>
 } @else {
   <div class="table-header-action filterbreak:hidden">
     <p-button

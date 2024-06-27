@@ -127,7 +127,10 @@ export class TableFilterComponent implements OnInit {
   public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
-    this.submitFilters(isInSidebar);
+
+    if(!isInSidebar) {
+      this.submitFilters(isInSidebar);
+    }
   }
 
   public submitFilters(isInSidebar?: boolean): void {
