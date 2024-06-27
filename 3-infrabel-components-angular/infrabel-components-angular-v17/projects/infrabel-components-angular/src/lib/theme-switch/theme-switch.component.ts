@@ -43,11 +43,14 @@ export class ThemeSwitchComponent implements OnInit {
     this.stylesheet = this.document?.getElementById(
       'style-mode',
     ) as HTMLLinkElement;
-
     this.initTheme();
-    if (!this.stylesheet && this.theme()) {
-      this.setStylesheet();
-    }
+    if (
+      !this.theme() ||
+      (!!this.stylesheet && this.stylesheet.href.includes(this.theme()))
+    )
+      return;
+
+    this.setStylesheet();
   }
 
   switchTheme() {
