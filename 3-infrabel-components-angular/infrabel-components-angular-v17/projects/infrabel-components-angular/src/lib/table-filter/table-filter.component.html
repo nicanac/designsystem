@@ -1,4 +1,3 @@
-
 @if (sidebarDisplay) {
   <p-sidebar
     #filterSidebar
@@ -19,7 +18,7 @@
       <div class="form-group">
         @for (temp of filterDirectives(); track temp) {
           <div class="input-wrapper">
-            <label>{{temp.filterLabel() | translate}}</label>
+            <label>{{ temp.filterLabel() | translate }}</label>
             <ng-content
               *ngTemplateOutlet="
                 temp.templateRef;
@@ -35,14 +34,14 @@
     </ng-template>
 
     <ng-template pTemplate="footer">
-      <p-button 
-      [label]="'infrabel.applyFilters' | translate"
-      (click)="submitFilters(true)"
-      ></p-button>
-      
       <p-button
-      [label]="'infrabel.clearAll' | translate"
-      (click)="clearFilters(true)"
+      [label]="'infrabel.applyFilters' | translate"
+        (click)="submitFilters(true)"
+      ></p-button>
+
+      <p-button
+        [label]="'infrabel.clearAll' | translate"
+        (click)="clearFilters(true)"
         [text]="true"
         [disabled]="nrOfNonemptyFilterFields() === 0"
       ></p-button>
@@ -67,7 +66,7 @@
       [outlined] = "true"
       [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
     >
-      {{'infrabel.filterV' | translate}}
+    {{ 'infrabel.filterV' | translate }}
       @if ( nrOfActiveFilters() > 0 ) {
         {{ '(' + nrOfActiveFilters() + ') ' }}
       }
@@ -79,10 +78,10 @@
     <p-button
       type="button"
       (click)="toggleMobileInlineFilters()"
-      [outlined] = "true"
+      [outlined]="true"
       [styleClass]="(filtersSubmitted  && nrOfActiveFilters() > 0) || mobileInlineFiltersVisible  ? '--active' : ''"
     >
-      {{'infrabel.filterV' | translate}}
+      {{ 'infrabel.filterV' | translate }}
       @if (this.filtersSubmitted && nrOfActiveFilters()) {
         {{ '(' + nrOfActiveFilters() + ') ' }}
       }
@@ -125,16 +124,23 @@
     (click)="clearFilters(isInSidebar)"
     [disabled]="nrOfNonemptyFilterFields() ===  0 "
   ></p-button>
-  <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
+  <p-divider
+    layout="vertical"
+    class="ml-s mr-xl"
+  ></p-divider>
   <p-button
     (click)="submitFilters()"
     [outlined]="!isInSidebar"
     [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
-    >
-    <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
-    <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>
-    
+  >
+    <span class="filterbreak:hidden">{{
+      'infrabel.applyFilters' | translate
+    }}</span>
+    <span class="max-filterbreak:hidden">{{
+      'infrabel.filterV' | translate
+    }}</span>
+
     <i class="fa fa-filter"></i>
-</p-button>
+  </p-button>
 </ng-template>
 

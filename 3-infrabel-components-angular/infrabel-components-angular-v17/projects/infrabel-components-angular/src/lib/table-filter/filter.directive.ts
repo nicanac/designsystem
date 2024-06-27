@@ -1,4 +1,4 @@
-import { Directive, TemplateRef, input, output, signal } from '@angular/core';
+import { Directive, TemplateRef, input, model } from '@angular/core';
 import { FilterMatchMode } from 'primeng/api';
 
 @Directive({
@@ -8,19 +8,16 @@ import { FilterMatchMode } from 'primeng/api';
 export class FilterDirective {
   infFilterField = input<string>();
 
-  valueChanged = output<any>();
-
   matchMode = input<string>(FilterMatchMode.CONTAINS);
 
-  filterLabel = input.required<string>();  
-  
-  public value = signal(undefined);
+  filterLabel = input.required<string>();
+
+  value = model(undefined);
 
   constructor(public templateRef: TemplateRef<any>) {}
 
   public filterValueChanged: any = (value: any) => {
     this.value.set(value);
-    this.valueChanged.emit(value);
   };
 
   public setValue( value: any) {
@@ -29,7 +26,6 @@ export class FilterDirective {
   }
   public reset() {
     this.value.set(undefined);
-    this.valueChanged.emit(undefined);
   }
 }
 

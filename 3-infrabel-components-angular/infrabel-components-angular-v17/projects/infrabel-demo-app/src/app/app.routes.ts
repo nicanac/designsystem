@@ -62,6 +62,7 @@ import {
   WelcomePageComponent,
   TableFilterPageComponent,
   PasswordPageComponent,
+  TableBulkActionsPageComponent,
 } from './demo-pages';
 
 export enum StatusClass {
@@ -302,9 +303,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'bulk-actions',
-    component: EmptyPageComponent,
+    component: TableBulkActionsPageComponent,
     title: 'Table Bulk Actions',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'drag-drop-table',

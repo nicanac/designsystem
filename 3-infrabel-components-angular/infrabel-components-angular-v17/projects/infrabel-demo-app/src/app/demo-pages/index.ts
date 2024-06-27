@@ -66,3 +66,4 @@ export * from './toaster/toasterpage.component';
 export * from './welcome-page/welcome-page.component';
 export * from './table-filter/table-filter-page.component';
 export * from './password-page/password-page.component';
+export * from './table-bulk-actions-page/table-bulk-actions-page.component';

@@ -59,51 +59,59 @@ export interface FilterConfig {
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  
 })
 export class TableFilterComponent implements OnInit {
   @HostBinding('class.inline-filter') inlineFilterClass = false;
 
-
-  public table = input.required<Table>();
-
-  public filterDirectives = contentChildren<FilterDirective>(FilterDirective);
-
-  public sidebarVisible = false;
-
-  public maxInlineFilters = 5;
-
-  public nrOfActiveFilters = signal<number>(0);
+  table = input.required<Table>();
+  nrOfActiveFilters = signal<number>(0);
+  filterDirectives = contentChildren<FilterDirective>(FilterDirective);
+  maxInlineFilters = 5;
+  sidebarVisible = false;
+  sidebarDisplay = false;
+  filtersSubmitted = false;
+  mobileInlineFiltersVisible = false;
 
   public nrOfNonemptyFilterFields = computed(() => this.filterDirectives().filter( (field) => field.value() !== undefined ).length)
 
-  public sidebarDisplay : boolean = false;
-
   private filters: { [s: string]: FilterMetadata  } = {};
-  
-  public filtersSubmitted : boolean = false;
-
-  public mobileInlineFiltersVisible : boolean = false;
 
 
-  private updateInlineFilterClass(): void {
-    this.inlineFilterClass = !this.sidebarDisplay;
-  }
   ngOnInit(): void {
-    this.sidebarDisplay = this.filterDirectives() && this.filterDirectives().length > this.maxInlineFilters;
+    this.sidebarDisplay =
+      this.filterDirectives() &&
+      this.filterDirectives().length > this.maxInlineFilters;
     this.updateInlineFilterClass();
+
+    this.filterDirectives().forEach((element) => {
+      element.value.subscribe((val) => {
+        if (Array.isArray(val) && !val.length) val = undefined;
+        if (val !== undefined) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            },
+          };
+        } else {
+          const { [element.infFilterField()]: _, ...newFilters } = this.filters;
+          this.filters = newFilters;
+        }
+        this.nrOfActiveFilters.set(Object.keys(this.filters).length);
+      });
+    });
   }
 
-
-  public toggleSheet(): void {
+  toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
   }
-  
-  public toggleMobileInlineFilters(): void {
+
+  toggleMobileInlineFilters(): void {
     this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
   }
 
-  public clearFilters(isInSidebar: boolean = false): void {
+  clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
 
@@ -127,9 +135,7 @@ export class TableFilterComponent implements OnInit {
             }
           };
         };
-    });
-    
-    this.nrOfActiveFilters.set(Object.keys(this.filters).length);
+    if (this.filters && Object.keys(this.filters).length !== 0) {
     this.table().filters = {
       ...this.filters,
     };
@@ -138,9 +144,11 @@ export class TableFilterComponent implements OnInit {
     if ( isInSidebar ) {
       this.toggleSheet();
     }
-  }
+    }
 
   public openSidebar(): void {
+    this.table().toggleRowsWithCheckbox(null, false);
+
     this.filterDirectives().forEach( (element) => {
       if (Object.keys(this.filters).includes(element.infFilterField())){
         const currentFilterValue =  (this.filters[element.infFilterField()]).value;
@@ -152,13 +160,16 @@ export class TableFilterComponent implements OnInit {
     this.toggleSheet();
   }
 
-  public generateLabel(selection: any[]): string {
+  generateLabel(selection: any[]): string {
     if (!selection || selection.length === 0) {
       return '';
     }
     const val = selection;
     const prefix = val ? val[0] : '';
     return prefix + (selection.length > 1 ? ' ,...' : '');
+  }
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay;
   }
 }
 
