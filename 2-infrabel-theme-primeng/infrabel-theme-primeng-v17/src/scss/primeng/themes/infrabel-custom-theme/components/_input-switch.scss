@@ -1,72 +1,74 @@
-.p-inputswitch-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: start;
-    gap: var(--spacing-m);
-
-    &.--reverse {
-        flex-flow: row-reverse;
-    }
-
-    label {
-        font-weight: 600;
-        cursor: pointer;
-    }
-}
-
-.p-inputswitch {
-    display: block;
-    // width: 4rem;
-    &:has(input:focus-visible) {
-        @include button-focus;
-        border-radius: 100rem;
-        border-color: transparent;
-    } 
-
-    &:has(input.is-focused) {
-        outline: none !important;
-    } 
-}
-
-@keyframes animateSwitchHandle {
-    0% {
-        width: $inputSwitchHandleWidth;
-        left: .4rem;
-    }
-    33% {
-        width: 2.2rem;
-        left: .4rem;
-    }
-    66% {
-        width: 2.2rem;
-        left: 1.3rem;
-    }
-    100% {
-        width: $inputSwitchHandleWidth;
-        left: 1.9rem;
-    }
-}
-
-
-.p-inputswitch-slider {
-    &::before {
-        left: .4rem;
-        height: 1.6rem;
-        width: 1.6rem;
-        border-radius: 100rem;
-        transform: none;
-        padding-left: 0;
-        
-        .p-inputswitch:not(.p-inputswitch-checked) & {
-            transition: left .2s, width .2s,  padding-left .2s .1s;
+@layer inf-ngSwitch {
+    .p-inputswitch-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        gap: var(--spacing-m);
+    
+        &.--reverse {
+            flex-flow: row-reverse;
         }
-            
-        .p-inputswitch-checked & {
-            width: 1rem;
-            padding-left: .6rem;
+    
+        label {
+            font-weight: 600;
+            cursor: pointer;
+        }
+    }
+    
+    .p-inputswitch {
+        display: block;
+    
+        &:has(input:focus-visible) {
+            @include button-focus;
+            border-radius: 100rem;
+            border-color: transparent;
+        } 
+    
+        &:has(input.is-focused) {
+            outline: none !important;
+        } 
+    }
+    
+    @keyframes animateSwitchHandle {
+        0% {
+            width: $inputSwitchHandleWidth;
+            left: .4rem;
+        }
+        33% {
+            width: 2.2rem;
+            left: .4rem;
+        }
+        66% {
+            width: 2.2rem;
+            left: 1.3rem;
+        }
+        100% {
+            width: $inputSwitchHandleWidth;
             left: 1.9rem;
-            transition: padding-left .2s, left .2s .1s, width .2s .1s;
         }
     }
-   
+    
+    
+    .p-inputswitch-slider {
+        &::before {
+            left: .4rem;
+            height: 1.6rem;
+            width: 1.6rem;
+            border-radius: 100rem;
+            transform: none;
+            padding-left: 0;
+            
+            .p-inputswitch:not(.p-inputswitch-checked) & {
+                transition: left .2s, width .2s,  padding-left .2s .1s;
+            }
+                
+            .p-inputswitch-checked & {
+                width: 1rem;
+                padding-left: .6rem;
+                left: 1.9rem;
+                transition: padding-left .2s, left .2s .1s, width .2s .1s;
+            }
+        }
+       
+    }
 }
