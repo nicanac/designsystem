@@ -81,6 +81,8 @@ p-inputmask,
     background-position: calc(100% - .5rem) calc(100% - .5rem);
     background-image: var(--theme-textarea-resizer-icon);
 
+    @include make-custom-scrollbar;
+
     &::-webkit-resizer {
         display: none;
     }
