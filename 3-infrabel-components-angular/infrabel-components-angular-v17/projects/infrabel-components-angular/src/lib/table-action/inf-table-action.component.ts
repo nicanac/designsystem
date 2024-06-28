@@ -52,7 +52,7 @@ export class InfTableActionComponent {
   selectedItems = signal<any[]>([]);
   toaster = viewChild<ToastComponent>(ToastComponent);
   overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
-  singleAction: Signal<InfTableActionItem> = computed(() =>
+singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
     this.actions().length > 0 ? this.actions()[0] : undefined,
   );
   destroy$ = InfUtils.destroy();
@@ -79,17 +79,28 @@ export class InfTableActionComponent {
 
     callback(this.selectedItems())
       .pipe(this.destroy$())
-      .subscribe((undoAction: (() => void) | undefined) => {
-        this.toaster().showToast(
-          ToastSeverity.INFO,
-          'Action completed',
-          null,
-          undoAction ? 'fa fa-undo' : null,
-          undoAction ? 'Undo Action' : null,
-          undoAction ?? null,
-          false,
-        );
+      .subscribe({
+        next: (undoAction: (() => void) | undefined) => {
+          this.toaster().showToast(
+            ToastSeverity.INFO,
+            'Action completed',
+            null,
+            undoAction ? 'fa fa-undo' : null,
+            undoAction ? 'Undo Action' : null,
+            undoAction ?? null,
+            false,
+          );
+        },
+        error: (error) => {
+          console.error('Action execution failed', error);
+          this.toaster().showToast(
+            ToastSeverity.ERROR,
+            'Action failed',
+            'An error occurred while executing the action.',
+          );
+        },
       });
+  }
   }
 }
 
