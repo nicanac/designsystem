@@ -8,6 +8,9 @@
       infSwipe
       [(visible)]="sidebarVisible"
       [infScrollDetect]="sidebar"
+      [modal]="true"
+      [dismissible]="true"
+
     >
       <ng-template pTemplate="header">
         <span class="far fa-icons mr-s"></span>
@@ -132,8 +135,6 @@
           label="Cancel"
           [text]="true"
         ></p-button>
-        <p-button class="p-sidebar-backdrop" (click)="toggleSheet()">
-        </p-button>
       </ng-template>
     </p-sidebar>
     <p-button
