@@ -213,7 +213,7 @@ export const formRoutes: Routes = [
     path: 'input-slider',
     component: SliderComponent,
     title: 'Slider',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-switch',
@@ -252,7 +252,7 @@ export const navigationRoutes: Routes = [
     path: 'header-navigation',
     component: HeaderNavigationComponent,
     title: 'Navigation Header',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 
   {
@@ -304,7 +304,7 @@ export const listTablesRoutes: Routes = [
     path: 'table',
     component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'bulk-actions',
@@ -440,7 +440,7 @@ export const indicatorsRoutes: Routes = [
     path: 'scrollbar',
     component: ScrollbarPageComponent,
     title: 'Scrollbar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'skeleton-loading',
