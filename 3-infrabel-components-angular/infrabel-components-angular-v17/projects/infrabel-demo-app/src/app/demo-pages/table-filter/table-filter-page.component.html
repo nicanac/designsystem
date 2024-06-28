@@ -68,18 +68,18 @@
           </p-dropdown>
         </ng-template>
         <ng-template
-        infFilterField="image"
-        [filterLabel]="'Image'"
+        infFilterField="user"
+        [filterLabel]="'User'"
         let-value
         let-filterChanged="filterValueChanged"
       >
         <p-dropdown
-          placeholder="Select an image"
-          #imageDD
-          [infOverlay]="imageDD"
+          placeholder="Select a user"
+          #userDD
+          [infOverlay]="userDD"
           [ngModel]="value"
           (onChange)="filterChanged($event.value)"
-          [options]="imageOptions"
+          [options]="userOptions"
         >
         </p-dropdown>
       </ng-template>

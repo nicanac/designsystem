@@ -7,12 +7,14 @@
 
 @container tableFilters (max-width: 699px) {
     .max-filterbreak\:hidden {
+        border: solid red !important;
         display: none !important;
     }
 }
 
 @container tableFilters (min-width: 700px) {
     .filterbreak\:hidden {
+        border: solid red !important;
         display: none !important;
     }
 }

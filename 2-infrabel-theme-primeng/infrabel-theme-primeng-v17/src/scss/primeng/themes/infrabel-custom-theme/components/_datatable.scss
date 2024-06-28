@@ -235,6 +235,7 @@
 //  Drag n Drop - Reorder handle
 .p-datatable-reorderablerow-handle {
     @include btn-reset;
+    background-color: transparent;
     font-weight: bold;
     position: relative;
     cursor: grab;

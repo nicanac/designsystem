@@ -52,18 +52,19 @@
   </p-sidebar>
   <div class="filter-buttons">
 
-      <p-button
-      [label]="'infrabel.clearAll' | translate"
-      [text]="true"
-      (click)="clearFilters()"
-      [disabled]="nrOfActiveFilters() === 0 "
-      ></p-button>
-      <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
+    <p-button
+    [label]="'infrabel.clearAll' | translate"
+    [text]="true"
+    (click)="clearFilters()"
+    [disabled]="nrOfActiveFilters() === 0 "
+    class="max-filterbreak:hidden"
+    ></p-button>
+    <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>
     <p-button
       type="button"
       (click)="openSidebar()"
       [outlined] = "true"
-      [styleClass]="filtersSubmitted ? '--active' : ''"
+      [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
     >
       {{'infrabel.filterV' | translate}}
       @if ( nrOfActiveFilters() > 0 ) {
@@ -78,7 +79,7 @@
       type="button"
       (click)="toggleMobileInlineFilters()"
       [outlined] = "true"
-      [styleClass]="filtersSubmitted || mobileInlineFiltersVisible  ? '--active' : ''"
+      [styleClass]="(filtersSubmitted  && nrOfActiveFilters() > 0) || mobileInlineFiltersVisible  ? '--active' : ''"
     >
       {{'infrabel.filterV' | translate}}
       @if (this.filtersSubmitted && nrOfActiveFilters()) {
@@ -127,7 +128,7 @@
   <p-button
     (click)="submitFilters()"
     [outlined]="!isInSidebar"
-    [styleClass]="filtersSubmitted ? '--active' : ''"
+    [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
     >
     <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
     <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>
