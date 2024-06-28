@@ -36,7 +36,7 @@
     <ng-template pTemplate="footer">
       <p-button 
       [label]="'infrabel.applyFilters' | translate"
-      (click)="submitFilters()"
+      (click)="submitFilters(true)"
       ></p-button>
       
       <p-button
@@ -63,10 +63,10 @@
       type="button"
       (click)="openSidebar()"
       [outlined] = "true"
-      [styleClass]="this.filtersSubmitted ? '--active' : ''"
+      [styleClass]="filtersSubmitted ? '--active' : ''"
     >
       {{'infrabel.filterV' | translate}}
-      @if (this.filtersSubmitted && nrOfActiveFilters()) {
+      @if ( nrOfActiveFilters() > 0 ) {
         {{ '(' + nrOfActiveFilters() + ') ' }}
       }
       <i class="fa fa-filter"></i>
@@ -78,7 +78,7 @@
       type="button"
       (click)="toggleMobileInlineFilters()"
       [outlined] = "true"
-      [styleClass]="this.filtersSubmitted || this.mobileInlineFiltersVisible  ? '--active' : ''"
+      [styleClass]="filtersSubmitted || mobileInlineFiltersVisible  ? '--active' : ''"
     >
       {{'infrabel.filterV' | translate}}
       @if (this.filtersSubmitted && nrOfActiveFilters()) {
@@ -88,7 +88,7 @@
     </p-button>
   </div>
 
-  <div class="inline-filter-container" [ngClass]="{'max-filterbreak:hidden': !this.mobileInlineFiltersVisible }">
+  <div class="inline-filter-container" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }">
     <div class="inline-filter-list">
       @for (temp of filterDirectives(); track temp) {
         <div class="inline-filter-element">
@@ -121,13 +121,13 @@
     [label]="'infrabel.clearAll' | translate"
     [text]="true"
     (click)="clearFilters(isInSidebar)"
-    [disabled]="!this.filtersSubmitted"
+    [disabled]="nrOfNonemptyFilterFields() ===  0 "
   ></p-button>
   <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
   <p-button
     (click)="submitFilters()"
     [outlined]="!isInSidebar"
-    [styleClass]="this.filtersSubmitted ? '--active' : ''"
+    [styleClass]="filtersSubmitted ? '--active' : ''"
     >
     <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
     <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>

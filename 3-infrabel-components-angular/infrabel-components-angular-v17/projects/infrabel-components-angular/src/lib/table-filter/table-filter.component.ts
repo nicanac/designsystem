@@ -112,7 +112,7 @@ export class TableFilterComponent implements OnInit {
     }
   }
 
-  public submitFilters(): void {
+  public submitFilters( isInSidebar: boolean = false ): void {
 
     this.filters= {};
     this.filterDirectives().forEach((element) => {
@@ -133,9 +133,11 @@ export class TableFilterComponent implements OnInit {
     this.table().filters = {
       ...this.filters,
     };
-    
     this.table()._filter();
-    
+    this.filtersSubmitted = true;
+    if ( isInSidebar ) {
+      this.toggleSheet();
+    }
   }
 
   public openSidebar(): void {
