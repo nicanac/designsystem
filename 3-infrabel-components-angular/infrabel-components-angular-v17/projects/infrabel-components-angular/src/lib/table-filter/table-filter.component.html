@@ -36,14 +36,14 @@
     <ng-template pTemplate="footer">
       <p-button 
       [label]="'infrabel.applyFilters' | translate"
-      (click)="submitFilters(true)"
+      (click)="submitFilters()"
       ></p-button>
       
       <p-button
       [label]="'infrabel.clearAll' | translate"
       (click)="clearFilters(true)"
         [text]="true"
-        [disabled]="!this.filtersSubmitted"
+        [disabled]="nrOfNonemptyFilterFields() === 0"
       ></p-button>
 
       <p-button class="p-sidebar-backdrop" (click)="toggleSheet()">
@@ -56,12 +56,12 @@
       [label]="'infrabel.clearAll' | translate"
       [text]="true"
       (click)="clearFilters()"
-      [disabled]="!this.filtersSubmitted"
+      [disabled]="nrOfActiveFilters() === 0 "
       ></p-button>
       <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
     <p-button
       type="button"
-      (click)="toggleSheet()"
+      (click)="openSidebar()"
       [outlined] = "true"
       [styleClass]="this.filtersSubmitted ? '--active' : ''"
     >
@@ -125,7 +125,7 @@
   ></p-button>
   <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
   <p-button
-    (click)="submitFilters(isInSidebar)"
+    (click)="submitFilters()"
     [outlined]="!isInSidebar"
     [styleClass]="this.filtersSubmitted ? '--active' : ''"
     >
