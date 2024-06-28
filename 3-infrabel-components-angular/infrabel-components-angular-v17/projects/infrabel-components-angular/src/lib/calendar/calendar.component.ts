@@ -370,6 +370,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
   }
 
