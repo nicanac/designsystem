@@ -1,6 +1,6 @@
 // Mixins
 // ----------------------------------------------------------------
-$area: 24px;
+$area: var(--scrollbar-size); // 24px
 $size: 8px;
 
 
@@ -15,18 +15,23 @@ $size: 8px;
 }
 
 @mixin make-scrollbar-gradient($direction: 'y', $color:var(--theme-border-divider)) {
-   $gradientTo : left;
+  background: $color;
 
   @if($direction == 'x') {
-    $gradientTo : bottom,
-  } 
-  background: $color;
-  background: linear-gradient(
-    to #{$gradientTo},
-    transparent calc(($area - $size) / 2),
-    $color calc(($area - $size) / 2) calc($area - (($area - $size) / 2)),
-    transparent calc(($area - $size) / 2)
-  );
+    background: linear-gradient(
+      to bottom,
+      transparent calc(($area - $size) / 2),
+      $color calc(($area - $size) / 2) calc($area - (($area - $size) / 2)),
+      transparent calc(($area - $size) / 2)
+    );
+  }
+    @else {
+      background: linear-gradient(
+        to right,
+        transparent calc(($area - $size)),
+        $color calc(($area - $size)),
+      );
+  }
 }
 
 @mixin make-custom-scrollbar($direction: 'y') {
@@ -62,7 +67,9 @@ $size: 8px;
       @include  make-scrollbar-gradient($direction, var(--theme-primary));
     }
 
-    
+    &::-webkit-scrollbar-corner  {
+      background-color: transparent !important;
+    }
   }
 }
 
@@ -70,7 +77,6 @@ $size: 8px;
 // ----------------------------------------------------------------
 
 .overflow-scroll-y {
-  padding-right: var(--spacing-s);
   @include make-custom-scrollbar('y');
 }
 

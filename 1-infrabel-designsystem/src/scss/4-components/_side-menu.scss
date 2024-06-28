@@ -52,12 +52,20 @@
 
     @include make-custom-scrollbar;
 
+    &.--scrollable {
+      padding-right: calc(#{var(--spacing-xxl)} - #{var(--scrollbar-size)});
+    }
+
     & > * {
       width: 100%;
     }
     .--collapsed & {
       padding: var(--spacing-xl) var(--spacing-s);
       overflow: visible;
+
+      &.--scrollable {
+        padding-right: var(--spacing-s);
+      }
     }
   }
 
@@ -126,8 +134,7 @@
           width: auto;
         }
 
-        &:hover,
-        &:focus-visible {
+        &:hover {
           &::before,
           &::after {
             left: -0.6rem;
@@ -136,7 +143,7 @@
             background-color: var(--theme-button-transparent-surface-hover);
           }
         }
-
+        
         > i,
         > span {
           transform: translateX(-0.4rem) scaleX(-1);
@@ -205,6 +212,7 @@
   &.--collapsed .p-overlaypanel {
     &,
     &.p-overlay--force-align-left {
+      padding: var(--spacing-s);
       left: var(--spacing-s) !important;
       transform: translate(var(--side-menu-width), var(--trigger-size)) !important;
       margin: 0 !important;

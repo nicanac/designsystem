@@ -7,8 +7,8 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-900),
     ),
     'menu-indicator-surface': (
-        'light': var(--color-cyan),
-        'dark': var(--color-blue-300),
+        'light': var(--theme-primary),
+        'dark': var(--theme-primary),
     ),
     'menu-item-active-text': (
         'light': var(--color-blue),

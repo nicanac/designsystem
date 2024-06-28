@@ -18,11 +18,13 @@
       .--dialog-popup-error & {
         border-left: solid 4px var(--theme-functional-error);
       } 
+
+      outline: solid var(--theme-overlay-transparent) 150vw;
 }
 
 
 .p-dialog-mask {
-  background-color: var(--theme-overlay-transparent);
+  background-color: transparent;
   pointer-events: auto;
 }
 
@@ -122,3 +124,22 @@ border-radius: 50%;
   }
 }
 
+// .p-dialog-backdrop {
+//   position: absolute;
+//   top: 50%;
+//   left: 50%;
+//   transform: translate(-50%, -50%);
+//   display: block;
+//   width: 100vw;
+//   height: 100dvh;
+//   background-color: red;
+//   z-index: -100;
+
+//   button {
+//     width: 100%;
+//     height: 100%;
+//     border-radius: 0;
+//     background-color: transparent;
+//     cursor: default;
+//   }
+// }
