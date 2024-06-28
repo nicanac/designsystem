@@ -9,6 +9,8 @@ const config: Config = {
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   verbose: true,
   collectCoverage: true,
+  resetMocks: true,
+  restoreMocks: true,
   coverageDirectory: '../coverage',
   testEnvironment: '@happy-dom/jest-environment',
   transform: {
