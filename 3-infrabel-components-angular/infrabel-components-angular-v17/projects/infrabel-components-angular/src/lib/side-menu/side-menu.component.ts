@@ -81,12 +81,16 @@ export class SideMenuComponent
   notificationsUrl = input('');
   user = input(null);
   userMenuItems = input([]);
+  showNotifications = input(false, {
+    transform: (value: boolean | string) =>
+      typeof value === 'string' ? value === '' : value,
+  });
   showUserIcon = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
   unreadNumber = '0';
-  notifications = input.required<Notification[]>();
+  notifications = input<Notification[]>();
   searchTerm = signal('');
   protected destroy$ = InfUtils.destroy();
   constructor(
@@ -107,14 +111,17 @@ export class SideMenuComponent
         });
       });
     effect(() => {
-      this.isInputSearch = typeof this.searchTerm() === 'string';
-      if (this.notifications()) {
-        if (!this.notificationsUrl)
-          console.warn(
-            'Please add parameter notificationsUrl to SideNavigationComponent',
-          );
-        this.unreadNumber = this.notifications().length.toString();
-      }
+      const searchTerm = this.searchTerm();
+      // effect needed because isInputSearch can be modified by a click
+      this.isInputSearch = typeof searchTerm === 'string';
+    });
+    effect(() => {
+      // second effect: should depend only of this.notifications()
+      const showNotifications = this.showNotifications();
+      if (!showNotifications || this.notificationsUrl) return;
+      console.warn(
+        'Please add parameter notificationsUrl to SideNavigationComponent',
+      );
     });
   }
   @HostBinding('class.--collapsed') get isOpen() {

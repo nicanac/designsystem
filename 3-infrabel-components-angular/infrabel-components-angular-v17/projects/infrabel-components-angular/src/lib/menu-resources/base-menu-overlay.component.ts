@@ -53,13 +53,15 @@ export class BaseMenuOverlayComponent
           item: event.type === 'resize' && this.activeItem(),
         });
       });
-
     effect(() => {
       if (this.overlay() && !this.overlaySubscription) {
         this.overlaySubscription = this.menuState.subscribeToOverlay(
           this.overlay(),
         );
       }
+    });
+
+    effect(() => {
       const activeItem = this.activeItem();
 
       if (InfUtils.isNotEmpty(activeItem)) {
@@ -80,6 +82,7 @@ export class BaseMenuOverlayComponent
   }
 
   ngOnDestroy() {
+    if(this.overlaySubscription) this.overlaySubscription.unsubscribe();
     this.menuState.unbindOutsideClickListener();
     this.menuState.unbindResizeListener();
   }
