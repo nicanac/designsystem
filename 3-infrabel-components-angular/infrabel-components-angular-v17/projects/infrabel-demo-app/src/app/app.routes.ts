@@ -162,12 +162,6 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
-    path: 'dropdown',
-    component: DropdownComponent,
-    title: 'Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
     path: 'upload',
     component: FileUploadComponent,
     title: 'File Upload',

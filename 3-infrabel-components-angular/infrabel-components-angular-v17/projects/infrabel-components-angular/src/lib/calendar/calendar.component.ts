@@ -7,7 +7,7 @@ import {
   OnInit,
   Output,
   ViewChild,
-  forwardRef,
+  forwardRef
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import {
@@ -170,6 +170,12 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * The selected input value of the calendar component.
    */
   selectedInputValue?: string;
+
+  /**
+   * The disabled done button switch of the calendar component.
+   */
+  isDoneButtonDisabled = true;
+
   onChange: (value: Date | Date[] | undefined) => void;
   onTouched: (value: Date | Date[] | undefined) => void;
   // Private properties
@@ -364,6 +370,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
   }
 
@@ -374,9 +382,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputBlur(event: Event) {
     this.focus = false;
     this.onBlur.emit(event);
-    this.selectedValue = this.parseFromInputField(this.selectedInputValue);
-    this.onChange(this.selectedValue);
-    this.onTouched(this.selectedValue);
   }
 
   /**
@@ -453,7 +458,16 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     if (this.timeOnly) {
       this.selectedValue = date;
       this.selectedInputValue = this.transform(date);
+      return;
     }
+    if (this.isRangeSelection()) {
+      const datesRange = this.selectedValue as Date[];
+      if (!!datesRange?.[1]) {
+        this.isDoneButtonDisabled = false;
+      }
+      return;
+    }
+    this.isDoneButtonDisabled = false;
   }
 
   /**
@@ -463,6 +477,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   showPanel(event: Event) {
     if (!this.disabled) {
       this.overlayPanel.show(event);
+      this.isDoneButtonDisabled = true;
     }
   }
 
