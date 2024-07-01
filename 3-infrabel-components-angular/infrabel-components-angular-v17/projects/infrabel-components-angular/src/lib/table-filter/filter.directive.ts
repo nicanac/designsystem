@@ -23,6 +23,10 @@ export class FilterDirective {
     this.valueChanged.emit(value);
   };
 
+  public setValue( value: any) {
+    this.value.set(value);
+    this.valueChanged.emit(value);
+  }
   public reset() {
     this.value.set(undefined);
     this.valueChanged.emit(undefined);

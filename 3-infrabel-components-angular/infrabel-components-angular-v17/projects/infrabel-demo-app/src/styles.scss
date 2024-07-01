@@ -85,6 +85,10 @@ demo-menu .menu-header {
   @include media("min", 480) {
     grid-template-columns: repeat(auto-fill, minmax(36rem, 1fr));
   }
+  
+  &:has(p-table) {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
 
   grid-gap: 1rem;
 
