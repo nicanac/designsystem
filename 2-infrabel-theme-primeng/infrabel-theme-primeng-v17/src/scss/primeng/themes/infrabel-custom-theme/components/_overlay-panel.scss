@@ -41,7 +41,7 @@
     }
 
     &:has(.p-calendar) {
-      --overlaypanel-padding: var(--spacing-xxl);
+      --overlaypanel-padding: var(--spacing-xl);
       --p-calendar-width: 36rem;
       
       @include media("min", $datepickerBreakpoint) {
@@ -348,7 +348,7 @@
       }
     }
 
-    &.p-overlay--bottom {
+    &.p-overlay--is-bottom {
       margin-top: var(--spacing-xxl) !important;
     }
 
@@ -389,7 +389,7 @@
       align-items: center;
       gap: var(--spacing-l);
       width: 100%;
-      margin-top: var(--spacing-xl);
+      margin-top: var(--spacing-l);
 
       & > * {
         flex-basis: 50%;

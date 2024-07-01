@@ -22,7 +22,8 @@ p-calendar {
     padding: 0;
 
     .p-datepicker-header {
-      margin-bottom: var(--spacing-xxl);
+      margin-top: var(--spacing-xs);
+      margin-bottom: var(--spacing-m);
 
       .p-datepicker-next,
       .p-datepicker-prev {
@@ -455,8 +456,8 @@ p-calendar {
 p-calendar .p-datepicker {
 
   .p-timepicker {
-      margin-top: var(--spacing-xxl);
-      padding: var(--spacing-xxl) 0 var(--spacing-l) 0 ;
+      margin-top: var(--spacing-s);
+      padding: var(--spacing-m) 0 0 0 ;
       user-select: none;
       border-top: solid var(--theme-border-divider) 1px;
 
@@ -529,7 +530,7 @@ p-calendar .p-datepicker {
 // Monthpicker
 p-calendar .p-monthpicker,
 p-calendar .p-yearpicker {
-  margin-top: calc(#{var(--spacing-m)} * -1);
+  margin-top: 0;
   padding-top: calc(#{var(--spacing-s)});
   border-top: solid var(--theme-border-divider) 1px;
 }
