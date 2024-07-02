@@ -53,7 +53,6 @@ export * from './lib/search-nav/search-nav.component';
 export * from './lib/side-menu/side-menu.component';
 export * from './lib/slider/slider.directive';
 export * from './lib/swipe/swipe.directive';
-export * from './lib/table-header-checkbox/table-header-checkbox.component';
 export * from './lib/tabs/add-tab-directive';
 export * from './lib/tabs/tab-view-directive';
 export * from './lib/tag-set/tag';
