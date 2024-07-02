@@ -46,6 +46,7 @@ export * from './lib/reorderable-row/reorderable-row.directive';
 export * from './lib/scroll-detect/scroll-detect.directive';
 export * from './lib/search-bar/search-bar.component';
 export * from './lib/shopping-basket/shopping-basket.component';
+export * from './lib/stepper/stepper.directive';
 export * from './lib/storage-key.enum';
 export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/theme-switch/theme-switch.service';
