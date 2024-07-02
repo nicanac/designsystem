@@ -22,6 +22,7 @@ const fakeActivatedRoute = {
 @Component({
   template: `
     <p-dropdown
+      #dd
       [infOverlay]="dd"
       [options]="[1, 2, 3, 4]"
     ></p-dropdown>
@@ -95,17 +96,15 @@ describe('OverlayDirective', () => {
   it('should add bottom class and right class to Dropdown component', async () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
+    fixture.detectChanges();
     const dropdown = fixture.debugElement.query(
       By.css('p-dropdown'),
     ).componentInstance;
-    fixture.detectChanges();
-    jest.useFakeTimers();
-    const showSpy = jest.spyOn(dropdown, 'show');
     const containerEl = fixture.debugElement.query(
       By.css('.p-dropdown'),
     ).nativeElement;
+    const showSpy = jest.spyOn(dropdown, 'show');
     containerEl.click();
-    fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
 

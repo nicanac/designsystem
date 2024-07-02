@@ -6,8 +6,8 @@ import {
   OnDestroy,
   Renderer2,
   TemplateRef,
+  computed,
   contentChildren,
-  effect,
   input,
   output,
 } from '@angular/core';
@@ -58,7 +58,21 @@ export class ActionMenuComponent
       typeof value === 'string' ? value === '' : value,
   });
   btnLabel = input('');
-  itemSwitchTemplate: Nullable<TemplateRef<any>>;
+  itemSwitchTemplate = computed<Nullable<TemplateRef<any>>>(() => {
+    const infTemplates = this.infTemplates();
+    let switchTemplate;
+    if (!infTemplates) return null;
+    infTemplates.forEach((item) => {
+      switch (item.getType()) {
+        case 'itemSwitch':
+          switchTemplate = item.template;
+          return;
+        default:
+          return;
+      }
+    });
+    return switchTemplate;
+  });
   private window: Window;
 
   constructor(
@@ -68,18 +82,6 @@ export class ActionMenuComponent
   ) {
     super(el);
     this.window = document.defaultView;
-
-    effect(() => {
-      this.infTemplates()?.forEach((item) => {
-        switch (item.getType()) {
-          case 'itemSwitch':
-            this.itemSwitchTemplate = item.template;
-            break;
-          default:
-            break;
-        }
-      });
-    });
   }
 
   toggleOverlay(e: MouseEvent, trigger?: any) {
