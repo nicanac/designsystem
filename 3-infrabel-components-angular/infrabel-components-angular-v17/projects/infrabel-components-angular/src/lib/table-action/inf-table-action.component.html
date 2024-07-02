@@ -1,40 +1,44 @@
 @if (actions()?.length > 0 && selectedItems()?.length > 0) {
   @if (actions().length === 1) {
-    <p-button (click)="executeCallback($event, singleAction().action)">
+    <p-button 
+    (click)="executeCallback($event, singleAction().action)"
+    styleClass="table-action-button"
+    >
       <i class="{{ singleAction().icon }}"></i>
-      <span>{{ singleAction().name | translate }}</span>
+      {{ singleAction().name | translate }}
     </p-button>
   } @else {
     <p-button
-      (click)="overlay.toggle($event)"
       #bttrigger
+      (click)="tableActionsOverlay.toggle($event)"
+      styleClass="table-action-button"
     >
-      <span class="filterbreak:hidden">{{
-        'infrabel.tableAction' | translate
-      }}</span>
+      {{'infrabel.tableAction' | translate  }}
       <i class="fas fa-caret-down"></i>
     </p-button>
 
     <p-overlayPanel
-      #overlay
-      [infOverlay]="overlay"
+      #tableActionsOverlay
+      [infOverlay]="tableActionsOverlay"
       [infOverlayTrigger]="bttrigger"
-      styleClass="position-fixed"
       [showCloseIcon]="false"
+      styleClass="p-overlaypanel--small js-overlay"
     >
-      <div class="action-container">
+      <ul class="action-menu__list">
         @for (action of actions(); track action) {
-          <p-button
-            (onClick)="executeCallback($event, action.action)"
-            [attr.aria-label]="action.name | translate"
-            [outlined]="true"
-            [disabled]="action.disabled"
-          >
-            <i class="{{ action.icon }}"></i>
-            <span class="action-item"> {{ action.name | translate }} </span>
-          </p-button>
+          <li class="action-menu__item">
+            <p-button
+              (onClick)="executeCallback($event, action.action)"
+              [attr.aria-label]="action.name | translate"
+              [disabled]="action.disabled"
+              styleClass="action-menu__link action-menu__link--level-0"
+            >
+              <i class="{{ action.icon }}"></i>
+              <span class="action-item"> {{ action.name | translate }} </span>
+            </p-button>
+          </li>
         }
-      </div>
+      </ul>
     </p-overlayPanel>
   }
 }

@@ -140,12 +140,12 @@ export class TableBulkActionsPageComponent {
     {
       name: 'Move',
       action: () => of(undefined),
-      icon: 'fa fa-tree-large',
+      icon: 'fa fa-arrow-from-left',
     },
     {
       name: 'Re-order',
       action: () => of(undefined),
-      icon: 'fa fa-universal-access',
+      icon: 'fa fa-arrows-up-down-left-right',
       disabled: true,
     },
     {
@@ -158,7 +158,7 @@ export class TableBulkActionsPageComponent {
           this.users = [...this.users, ...items];
         });
       },
-      icon: 'fa fa-ear',
+      icon: 'fa fa-trash',
     },
   ];
 
