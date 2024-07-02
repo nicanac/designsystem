@@ -47,15 +47,17 @@ export interface InfTableActionItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InfTableActionComponent {
+
   table = input.required<Table>();
   actions = input<InfTableActionItem[]>([]);
   selectedItems = signal<any[]>([]);
   toaster = viewChild<ToastComponent>(ToastComponent);
   overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
-singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
+  singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
     this.actions().length > 0 ? this.actions()[0] : undefined,
   );
   destroy$ = InfUtils.destroy();
+  
   private sub: Subscription;
 
   constructor() {
@@ -100,7 +102,6 @@ singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
           );
         },
       });
-  }
   }
 }
 
