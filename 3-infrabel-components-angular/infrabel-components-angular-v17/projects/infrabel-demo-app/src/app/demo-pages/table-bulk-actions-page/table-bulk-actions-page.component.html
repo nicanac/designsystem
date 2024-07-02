@@ -4,42 +4,44 @@
   <div class="section-box --large --extended --transparent">
     <div class="table-header">
       <h2 class="table-title title-h5">Table title</h2>
-      <inf-table-filter [table]="dt1">
-        <ng-template
-          infFilterField="prod"
-          [filterLabel]="'City'"
-          let-value
-          let-filterChanged="filterValueChanged"
-          [matchMode]="'matchesAny'"
-        >
-          <p-multiSelect
-            #multiselect1
-            [infOverlay]="multiselect1"
-            [ngModel]="value"
-            (onChange)="filterChanged($event.value)"
-            placeholder="Select cities"
-            [options]="prodOptions"
+      <div class="table-actions">
+        <inf-table-filter [table]="dt1">
+          <ng-template
+            infFilterField="prod"
+            [filterLabel]="'City'"
+            let-value
+            let-filterChanged="filterValueChanged"
+            [matchMode]="'matchesAny'"
           >
-            <ng-template
-              let-option
-              pTemplate="item"
+            <p-multiSelect
+              #multiselect1
+              [infOverlay]="multiselect1"
+              [ngModel]="value"
+              (onChange)="filterChanged($event.value)"
+              placeholder="Select cities"
+              [options]="prodOptions"
             >
-              <label>{{ option }}</label>
-            </ng-template>
-            <ng-template
-              let-option
-              pTemplate="selectedItems"
-            >
-              {{ generateLabel2(option, multiselect1) }}
-            </ng-template>
-          </p-multiSelect>
-        </ng-template>
-      </inf-table-filter>
-
-      <inf-table-action
-        [table]="dt1"
-        [actions]="bulkActions"
-      />
+              <ng-template
+                let-option
+                pTemplate="item"
+              >
+                <label>{{ option }}</label>
+              </ng-template>
+              <ng-template
+                let-option
+                pTemplate="selectedItems"
+              >
+                {{ generateLabel2(option, multiselect1) }}
+              </ng-template>
+            </p-multiSelect>
+          </ng-template>
+        </inf-table-filter>
+        <inf-table-action
+          [table]="dt1"
+          [actions]="bulkActions"
+        >
+        </inf-table-action>
+      </div>
     </div>
     <p-table
       #dt1
@@ -146,42 +148,45 @@
   <div class="section-box --large --extended --transparent">
     <div class="table-header">
       <h2 class="table-title title-h5">Table title</h2>
-      <inf-table-filter [table]="dt2">
-        <ng-template
-          infFilterField="prod"
-          [filterLabel]="'City'"
-          let-value
-          let-filterChanged="filterValueChanged"
-          [matchMode]="'matchesAny'"
-        >
-          <p-multiSelect
-            #multiselect1
-            [infOverlay]="multiselect1"
-            [ngModel]="value"
-            (onChange)="filterChanged($event.value)"
-            placeholder="Select cities"
-            [options]="prodOptions"
+      <div class="table-actions">
+        <inf-table-filter [table]="dt2">
+          <ng-template
+            infFilterField="prod"
+            [filterLabel]="'City'"
+            let-value
+            let-filterChanged="filterValueChanged"
+            [matchMode]="'matchesAny'"
           >
-            <ng-template
-              let-option
-              pTemplate="item"
+            <p-multiSelect
+              #multiselect1
+              [infOverlay]="multiselect1"
+              [ngModel]="value"
+              (onChange)="filterChanged($event.value)"
+              placeholder="Select cities"
+              [options]="prodOptions"
             >
-              <label>{{ option }}</label>
-            </ng-template>
-            <ng-template
-              let-option
-              pTemplate="selectedItems"
-            >
-              {{ generateLabel2(option, multiselect1) }}
-            </ng-template>
-          </p-multiSelect>
-        </ng-template>
-      </inf-table-filter>
-      <inf-table-action
-        [table]="dt2"
-        [actions]="[bulkActions[0]]"
-      >
-      </inf-table-action>
+              <ng-template
+                let-option
+                pTemplate="item"
+              >
+                <label>{{ option }}</label>
+              </ng-template>
+              <ng-template
+                let-option
+                pTemplate="selectedItems"
+              >
+                {{ generateLabel2(option, multiselect1) }}
+              </ng-template>
+            </p-multiSelect>
+          </ng-template>
+        </inf-table-filter>
+        <inf-table-action
+          [table]="dt2"
+          [actions]="[bulkActions[0]]"
+        >
+        </inf-table-action>
+      </div>
+
     </div>
     <p-table
       #dt2
