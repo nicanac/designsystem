@@ -14,7 +14,13 @@ import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { NgForOf } from '@angular/common';
-
+import { TableModule } from 'primeng/table';
+export interface Product {
+  id?: string;
+  name?: string;
+  description?: string;
+  price?: number;
+}
 @Component({
   selector: 'demo-checkbox-3-state',
   standalone: true,
@@ -25,6 +31,7 @@ import { NgForOf } from '@angular/common';
     DemoPageTitleComponent,
     InputWrapperComponent,
     ReactiveFormsModule,
+    TableModule,
     Button,
     NgForOf,
   ],

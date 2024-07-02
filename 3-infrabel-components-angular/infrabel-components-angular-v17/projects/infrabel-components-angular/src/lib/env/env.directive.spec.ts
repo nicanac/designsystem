@@ -61,7 +61,7 @@ describe('EnvDirective', () => {
     fixture.detectChanges();
     expect(fqs('.p-chip').classList).not.toContain('hidden');
     expect(component.header.nativeElement.getAttribute('style')).toContain(
-      directive.cssEnvVars[directive.key].envColor,
+      directive.cssEnvVars[directive.key()].envColor,
     );
     expect(directive.tag.innerText).toBe(EnvironmentGroup.PRE);
   });

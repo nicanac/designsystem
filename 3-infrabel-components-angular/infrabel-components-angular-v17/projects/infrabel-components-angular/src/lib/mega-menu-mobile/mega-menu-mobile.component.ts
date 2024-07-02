@@ -69,6 +69,7 @@ export class MegaMenuMobileComponent
         }, 100);
     });
     effect(() => {
+      // effect needed because isInputSearch can be modified by a click
       this.isInputSearch = typeof this.searchTerm() === 'string';
     });
   }

@@ -3,6 +3,7 @@ import {
   Directive,
   ElementRef,
   Renderer2,
+  computed,
   effect,
   input,
 } from '@angular/core';
@@ -20,14 +21,34 @@ interface CssEnvVar {
   envOpacity: string;
 }
 
+/**
+ * Directive for applying environment-specific styles to a menu and adding a tag displaying the environment name.
+ * The directive sets the CSS variables `--env-color` and `--env-opacity`
+ * based on the current environment group.
+ * @remarks
+ * Wrapper class ".env-logo" should be added to the logo container, or the tag won't be displayed.
+ */
 @Directive({
   selector: '[infEnv]',
   standalone: true,
 })
 export class EnvDirective implements AfterViewInit {
-  key = EnvironmentGroup.NONE.toLowerCase();
-  tag: HTMLDivElement;
+  /**
+   * The environment group for the directive, that sets up the style (from enum EnvironmentGroup). There are 4 different styles.
+   */
+  envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
+  /**
+   * The label for the environment, displayed in the tag.
+   */
+  envLabel = input<string>(undefined);
+  key = computed(() => {
+    const envGroup = this.envGroup();
+    if (typeof envGroup !== 'string')
+      return EnvironmentGroup.NONE.toLowerCase();
+    return this.envGroup()?.toLowerCase();
+  });
 
+  tag: HTMLDivElement;
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
       envColor: 'var(--theme-env-dev)',
@@ -46,41 +67,23 @@ export class EnvDirective implements AfterViewInit {
       envOpacity: 'var(--theme-env-opacity)',
     },
   };
-  envGroup = input<EnvironmentGroup>(EnvironmentGroup.NONE);
-  envLabel = input<string>(undefined);
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
   ) {
     effect(() => {
-      // when input is === '', !this.envGroup() returns true so we have to check the type O_o
-      if (typeof this.envGroup() !== 'string') return;
-      this.key = this.envGroup()?.toLowerCase();
-
       this.handleTag();
+    });
+    effect(() => {
+      // second effect: should depend only of this.key()
       this.updateStyle();
     });
   }
 
   ngAfterViewInit(): void {
-    this.updateStyle();
     this.addTag();
-    this.handleTag();
   }
-
-  private updateStyle() {
-    if (!this.el) return;
-    this.renderer.removeAttribute(this.el.nativeElement, 'style');
-    if (!this.key || this.key === '') return;
-    this.renderer.setAttribute(
-      this.el.nativeElement,
-      'style',
-      `--env-color: ${this.cssEnvVars[this.key].envColor};
-        --env-opacity: ${this.cssEnvVars[this.key].envOpacity}`,
-    );
-  }
-
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
     const logoContainer = this.el.nativeElement.querySelector('.env-logo');
@@ -89,21 +92,35 @@ export class EnvDirective implements AfterViewInit {
     this.renderer.addClass(this.tag, 'p-chip--solid');
     this.renderer.addClass(this.tag, 'p-chip--env');
     if (logoContainer) this.renderer.appendChild(logoContainer, this.tag);
-    else console.error('Wrapper ".env-logo" should be added in header');
+    else
+      console.error(
+        'Wrapper ".env-logo" should be added to the logo container',
+      );
+  }
+
+  private updateStyle() {
+    const key = this.key();
+    if (!this.el) return;
+    this.renderer.removeAttribute(this.el.nativeElement, 'style');
+    if (!key || key === '') return;
+    this.renderer.setAttribute(
+      this.el.nativeElement,
+      'style',
+      `--env-color: ${this.cssEnvVars[key].envColor};
+        --env-opacity: ${this.cssEnvVars[key].envOpacity}`,
+    );
   }
 
   private handleTag() {
+    const envGroup: EnvironmentGroup = this.envGroup();
+    const envLabel = this.envLabel();
     if (!this.tag) return;
-    if (!this.envGroup() || this.envGroup() === EnvironmentGroup.NONE) {
+    if (!envGroup) {
       this.renderer.addClass(this.tag, 'hidden');
       return;
     }
     this.renderer.removeClass(this.tag, 'hidden');
     this.tag.innerText =
-      this.envLabel() && this.envLabel() !== ''
-        ? this.envLabel()
-        : this.envGroup()
-          ? this.envGroup()
-          : '';
+      envLabel && envLabel !== '' ? envLabel : envGroup ? envGroup : '';
   }
 }
