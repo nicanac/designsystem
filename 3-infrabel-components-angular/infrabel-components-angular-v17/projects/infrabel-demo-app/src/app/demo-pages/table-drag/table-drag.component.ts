@@ -7,7 +7,10 @@ import { TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { CommonModule } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
-import { ScrollDetectDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  ScrollDetectDirective,
+  TableTristateCheckboxComponent,
+} from '../../../../../infrabel-components-angular/src/public-api';
 import { ReorderableRowDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -44,6 +47,7 @@ enum Severity {
     ChipModule,
     CommonModule,
     ScrollDetectDirective,
+    TableTristateCheckboxComponent,
     TooltipModule,
   ],
   templateUrl: './table-drag.component.html',
