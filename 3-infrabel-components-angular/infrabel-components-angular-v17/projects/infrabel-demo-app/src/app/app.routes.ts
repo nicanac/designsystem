@@ -62,6 +62,7 @@ import {
   WelcomePageComponent,
   TableFilterPageComponent
 } from './demo-pages';
+import { EmailTemplateComponent } from './demo-pages/email-template/email-template.component';
 
 
 export enum StatusClass {
@@ -485,6 +486,12 @@ export const layoutsRoutes: Routes = [
     path: 'error-page',
     component: ErrorPageComponent,
     title: 'Error page layout',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'email-template',
+    component: EmailTemplateComponent,
+    title: 'Email template',
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];

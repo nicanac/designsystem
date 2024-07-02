@@ -1,0 +1,1011 @@
+<section class="section">
+  <h2 class="section-title">Email Template</h2>
+  <div class="section-box --extended --transparent --full">
+
+    <!DOCTYPE html>
+    <html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+
+    <head>
+      <title></title>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css"
+        integrity="sha512-Hp+WwK4QdKZk9/W0ViDvLunYjFrGJmNDt6sCflZNkjgvNq9mY+0tMbd6tWMiAlcf1OQyqL4gn2rYp7UsfssZPA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <style>
+        :root {
+          --color-blue: #025697;
+          --color-blue-dark: #213a53;
+          --color-cyan: #02bcf0;
+          --color-bluish-100: #f9fbfd;
+          --color-bluish-200: #f2f7fa;
+          --color-bluish-300: #D6E9F5;
+          --color-cyan-light: #ddf5fd;
+          --color-cyan-dark: #2d3b43;
+          --color-blue-100: #C8F3FF;
+          --color-blue-200: #95E7FD;
+          --color-blue-300: #73d4fe;
+          --color-blue-400: #07bcf0;
+          --color-blue-500: #0e9cf6;
+          --color-blue-600: #0779cf;
+          --color-blue-700: #005697;
+          --color-blue-800: #034184;
+          --color-blue-900: #01295c;
+          --color-grey-100: #f2f2f2;
+          --color-grey-200: #dfdfdf;
+          --color-grey-300: #a4a4a4;
+          --color-grey-400: #999999;
+          --color-grey-500: #717171;
+          --color-grey-600: #585a5b;
+          --color-grey-700: #41464d;
+          --color-grey-800: #33363c;
+          --color-grey-900: #2d2e33;
+          --color-grey-black: #232325;
+          --color-green: #2e7d32;
+          --color-green-light: #00bd6a;
+          --color-orange: #d04900;
+          --color-orange-light: #ff9800;
+          --color-red: #da1717;
+          --color-red-light: #fe5d79;
+          --color-disabled: #565B61;
+          --color-disabled-light: #999999;
+          --color-white: white;
+          --color-black: black;
+          --env-color: var(--color-cyan);
+          --env-opacity: 0;
+
+          @media (prefers-color-scheme: light) {
+            --theme-footer-surface: var(--color-blue-dark);
+            --theme-bg-page: var(--color-bluish-200);
+            --theme-button-primary-surface: var(--color-blue);
+            --theme-button-primary-text: var(--color-white);
+          }
+
+          @media (prefers-color-scheme: dark) {
+            --theme-footer-surface: var(--color-grey-black);
+            --theme-bg-page: var(--color-grey-black);
+            --theme-button-primary-surface: var(--color-cyan);
+            --theme-button-primary-text: var(--color-blue-dark);
+          }
+        }
+
+        :root {
+          --spacing-auto: auto;
+          --spacing-0: 0;
+          --spacing-xs: 0.4rem;
+          --spacing-s: 0.8rem;
+          --spacing-m: 1.2rem;
+          --spacing-l: 1.6rem;
+          --spacing-xl: 2rem;
+          --spacing-xxl: 2.4rem;
+          --spacing-big: 3.2rem;
+          --spacing-section-s: 4rem;
+          --spacing-section-m: 5.2rem;
+          --spacing-section-l: 6.4rem;
+          --spacing-section-xl: 8rem;
+          --spacing-section-xxl: 12rem;
+          --spacing-section-big: 16rem;
+        }
+
+        :root {
+          --fz-default: 1.6rem;
+          --fz-text-l: 1.8rem;
+          --fz-text-m: var(--fz-default);
+          --fz-text-s: 1.4rem;
+          --fz-text-xs: 1.2rem;
+        }
+
+        @media (max-width: 767px) {
+          :root {
+            --fz-heading-1: 3rem;
+            --fz-heading-2: 2.6rem;
+            --fz-heading-3: 2.4rem;
+            --fz-heading-4: 2rem;
+            --fz-heading-5: 1.8rem;
+            --fz-heading-6: 1.6rem;
+          }
+        }
+
+        @media (min-width: 768px) {
+          :root {
+            --fz-heading-1: 4.2rem;
+            --fz-heading-2: 3.4rem;
+            --fz-heading-3: 2.8rem;
+            --fz-heading-4: 2.4rem;
+            --fz-heading-5: 2rem;
+            --fz-heading-6: 1.6rem;
+          }
+        }
+
+        :root {
+          --radius-xs: .2rem;
+          --radius-s: .4rem;
+          --radius-m: .8rem;
+          --radius-l: 1.2rem;
+        }
+
+        :root {
+          --shadow-s: 0 .2rem .4rem var(--theme-shadow-close);
+          --shadow-l: 0 .6rem 1.2rem var(--theme-shadow-far);
+        }
+
+        :root {
+          --font-family-main: "Inter", sans-serif;
+        }
+
+        :root {
+          --header-bar-height: 5.6rem;
+          --header-menu-height: 4.4rem;
+          --header-height: var(--header-bar-height);
+          --main-grid-maxwidth: 1920px;
+          --main-grid-gap: var(--spacing-l);
+          --main-grid-margin: var(--spacing-l);
+          --side-menu-width: 0;
+        }
+
+        @media (min-width: 1920px) {
+          :root:has(header.maxlayout\:hidden):has(.side-menu) {
+            --side-menu-width: 34rem;
+            --header-height: 0 !important;
+          }
+
+          :root:has(header.maxlayout\:hidden):has(.side-menu.--collapsed) {
+            --side-menu-width: 6rem;
+          }
+        }
+
+        @media (min-width: 1200px) {
+          :root:has(header.large\:hidden):has(.side-menu) {
+            --side-menu-width: 34rem;
+            --header-height: 0 !important;
+          }
+
+          :root:has(header.large\:hidden):has(.side-menu.--collapsed) {
+            --side-menu-width: 6rem;
+          }
+        }
+
+        @media (min-width: 992px) {
+          :root:has(header.desktop\:hidden):has(.side-menu) {
+            --side-menu-width: 34rem;
+            --header-height: 0 !important;
+          }
+
+          :root:has(header.desktop\:hidden):has(.side-menu.--collapsed) {
+            --side-menu-width: 6rem;
+          }
+        }
+
+        @media (min-width: 768px) {
+          :root:has(header.tablet\:hidden):has(.side-menu) {
+            --side-menu-width: 34rem;
+            --header-height: 0 !important;
+          }
+
+          :root:has(header.tablet\:hidden):has(.side-menu.--collapsed) {
+            --side-menu-width: 6rem;
+          }
+        }
+
+        @media (min-width: 480px) {
+          :root:has(header.phone\:hidden):has(.side-menu) {
+            --side-menu-width: 34rem;
+            --header-height: 0 !important;
+          }
+
+          :root:has(header.phone\:hidden):has(.side-menu.--collapsed) {
+            --side-menu-width: 6rem;
+          }
+        }
+
+        @media (min-width: 768px) {
+          :root {
+            --header-bar-height: 6.5rem;
+            --main-grid-margin: var(--spacing-xl);
+          }
+        }
+
+        @media (min-width: 992px) {
+          :root:has(header .header-menu) {
+            --header-height: calc(var(--header-menu-height) + var(--header-bar-height));
+          }
+        }
+
+        @media (min-width: 1920px) {
+          :root {
+            --main-grid-gap: var(--spacing-xl);
+          }
+        }
+
+        * {
+          box-sizing: border-box;
+        }
+
+        a[x-apple-data-detectors] {
+          color: inherit !important;
+          text-decoration: inherit !important;
+        }
+
+        .table-width {
+          width: 640px;
+        }
+
+        .image_block img+div {
+          display: none;
+        }
+
+        @media (max-width: 767px) {
+          .table-width {
+            width: 100%;
+          }
+        }
+
+        body {
+          background-color: var(--theme-bg-page);
+          color: var(--theme-text);
+          font-family: var(--font-family-main);
+          font-size: var(--fz-default);
+        }
+
+        .header {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          padding: 40px;
+          gap: 11px;
+          width: 100%;
+          height: 108px;
+          background: #D6E9F5;
+          flex: none;
+          order: 0;
+          align-self: stretch;
+          flex-grow: 0;
+          z-index: 0;
+          position: relative;
+        }
+
+        .header img.big-logo {
+          position: absolute;
+          width: 133px;
+          height: 133px;
+          left: calc(100% - 133px);
+          top: 0px;
+          flex: none;
+          order: 8;
+          flex-grow: 0;
+          z-index: 8;
+        }
+
+        .header .logo {
+          display: flex;
+          flex-direction: row;
+          align-items: center;
+          padding: 0px;
+          gap: 6px;
+          width: 26px;
+          height: 28px;
+          flex: none;
+          order: 0;
+          flex-grow: 0;
+        }
+
+        .button {
+          margin: 0;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          outline: none;
+          stroke: none;
+          border: none;
+          cursor: default;
+          justify-content: center;
+          padding: 12px 16px;
+          font-size: 16px;
+          border-radius: var(--radius-m);
+          gap: var(--spacing-s);
+          background-color: var(--theme-button-primary-surface);
+          color: var(--theme-button-primary-text);
+        }
+
+
+        .lr-section {
+          display: grid;
+          grid-template-columns: 1fr;
+          align-items: center;
+          gap: var(--main-grid-gap) var(--spacing-xxl);
+          max-width: var(--main-grid-maxwidth);
+          margin-bottom: var(--spacing-section-m);
+        }
+
+        @media (min-width: 768px) {
+          .lr-section {
+            grid-template-columns: 1fr 1fr;
+          }
+        }
+
+        .lr-section-media {
+          align-self: start;
+          display: block;
+        }
+
+        @media (max-width: 767px) {
+          .lr-section-media {
+            order: -1;
+          }
+        }
+
+        .lr-section--reverse .lr-section-media {
+          order: -1;
+        }
+
+        .lr-section-media img {
+          display: block;
+        }
+
+        img {
+          display: block;
+          max-width: 100%;
+        }
+
+        .footer-navigation {
+          background-color: var(--theme-footer-surface);
+          padding: var(--spacing-xl) var(--main-grid-margin);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100%;
+          gap: var(--spacing-l);
+          color: var(--color-grey-100);
+          border-top: solid 1px var(--theme-footer-border);
+        }
+
+        .footer-navigation:has(> .footer-information) {
+          padding-bottom: var(--spacing-l);
+        }
+
+        .footer-navigation a {
+          position: relative;
+          color: currentColor;
+          text-decoration: none;
+        }
+
+        .footer-navigation .footer-main-logo img {
+          max-height: 2.5rem;
+          display: block;
+        }
+
+        .footer-navigation .footer-main {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: var(--spacing-l);
+          flex-wrap: wrap;
+          width: 100%;
+          max-width: var(--main-grid-maxwidth);
+        }
+
+
+
+        .footer-navigation .footer-main .footer-information {
+          border-top: none;
+          padding-top: 0;
+          width: auto;
+        }
+
+        .footer-navigation .footer-main .footer-information::before {
+          display: none;
+        }
+
+        @media (min-width: 768px) {
+          .footer-navigation .footer-main .footer-information {
+            justify-content: flex-end;
+          }
+        }
+
+        .footer-navigation .footer-menu {
+          display: flex;
+          align-items: center;
+          gap: var(--spacing-m) var(--spacing-l);
+          flex-wrap: wrap;
+          padding: 0;
+          margin: 0;
+          list-style: none;
+          font-weight: 400;
+          font-size: var(--fz-text-s);
+          line-height: 1.42;
+
+        }
+
+        @media (min-width: 768px) {
+          .footer-navigation .footer-menu {
+            gap: var(--spacing-xl);
+          }
+        }
+
+        @media (min-width: 992px) {
+          .footer-navigation .footer-menu {
+            gap: var(--spacing-section-s);
+          }
+        }
+
+        .footer-navigation .footer-menu>* {
+          flex-shrink: 0;
+        }
+
+        .footer-navigation .footer-menu a {
+          position: relative;
+          border-radius: var(--radius-xs);
+        }
+
+        .footer-navigation .footer-menu a::before {
+          content: "";
+          position: absolute;
+          top: calc(100% + 2px);
+          left: 0;
+          right: 0;
+          display: block;
+          height: 1px;
+          background-color: currentColor;
+          opacity: 0;
+        }
+
+        .footer-navigation .footer-menu a:hover::before {
+          opacity: 1;
+        }
+
+        .footer-navigation .footer-menu a:active::before {
+          opacity: 1;
+          height: 2px;
+        }
+
+        .footer-navigation .footer-menu a:focus-visible {
+          outline: dashed var(--color-white) 1.5px;
+          outline-offset: 0.2rem;
+          border-color: transparent;
+        }
+
+        .footer-navigation .footer-information {
+          position: relative;
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          gap: var(--spacing-s) var(--spacing-xs);
+          flex-wrap: wrap;
+          width: 100%;
+          max-width: var(--main-grid-maxwidth);
+          margin: 0;
+          padding: 0;
+          padding-top: var(--spacing-l);
+          color: var(--color-grey-200);
+          font-weight: 400;
+          font-size: var(--fz-text-xs);
+          line-height: 1.3;
+          list-style: none;
+        }
+
+        .footer-navigation .footer-information::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          display: block;
+          height: 1px;
+          width: 100%;
+          background-color: var(--color-white);
+          opacity: 0.2;
+        }
+
+        .footer-navigation .footer-information>* {
+          flex-shrink: 0;
+        }
+
+        .footer-navigation .footer-information>*:not(:last-child)::after {
+          content: "|";
+          margin-left: var(--spacing-xs);
+          pointer-events: none;
+          color: currentColor;
+        }
+
+        .app-name {
+          width: 69px;
+          height: 28px;
+          font-weight: 800;
+          font-size: 28px;
+          line-height: 100%;
+          color: #213A53;
+          flex: none;
+          order: 1;
+          flex-grow: 0;
+        }
+
+        .union {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .spacer-block {
+          &.block-1 {
+            height: 20px;
+            line-height: 20px;
+            font-size: 1px;
+          }
+
+          &.block-2 {
+            height: 32px;
+            line-height: 32px;
+            font-size: 1px;
+          }
+
+          &.block-3 {
+            height: 40px;
+            line-height: 40px;
+            font-size: 1px;
+          }
+
+          &.block-4 {
+            height: 45px;
+            line-height: 45px;
+            font-size: 1px;
+          }
+        }
+
+        .banner {
+          height: 160px;
+          width: 100%;
+          flex: none;
+          order: 1;
+          flex-grow: 0;
+          z-index: 1;
+          padding: 0 40px
+        }
+
+        .banner-text {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 0px;
+          gap: 32px;
+          flex: none;
+          order: 2;
+          flex-grow: 0;
+          z-index: 2;
+        }
+
+        .space-0 {
+          mso-table-lspace: 0pt;
+          mso-table-rspace: 0pt;
+
+        }
+
+        td td {
+          background-color: white;
+        }
+
+        .column {
+          &.left {
+            padding: 5px 8px 5px 40px;
+          }
+
+          &.right {
+            padding: 5px 40px 5px 8px;
+          }
+        }
+
+        .row {
+          padding: 5px 40px 5px 40px;
+        }
+
+        .signature {
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 24px;
+          text-align: left;
+          color: var(--theme-button-primary-surface);
+        }
+
+        p {
+          font-size: 16px;
+          font-weight: 400;
+          line-height: 24px;
+          text-align: left;
+        }
+
+        .heading-3,
+        h3 {
+          font-size: 20px;
+          font-weight: 500;
+          line-height: 24px;
+          text-align: left;
+        }
+
+        @media (max-width: 767px) {
+          .footer-navigation .footer-main {
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+          }
+
+          .column {
+            width: 100%;
+            display: block;
+
+            &.left {
+              padding: 0 1rem;
+            }
+
+            &.right {
+              padding: 0 1rem;
+            }
+          }
+        }
+      </style>
+    </head>
+
+    <body class="body" style="-webkit-text-size-adjust: none; text-size-adjust: none;">
+      <!-- Template -->
+      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation">
+        <tbody>
+          <tr>
+            <td>
+              <!-- Header -->
+              <table class="table-width space-0" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td width="100%" class="space-0">
+                      <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"
+                        class="space-0">
+                        <tr>
+                          <td style="width:100%;">
+                            <header class="header">
+                              <div class="union">
+                                <img class="logo"
+                                  src='data:image/svg+xml,<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_12190_5559)"><path d="M14.0045 0L5.68325 26H0L8.3536 0H14.0045Z" fill="%2302BCF0"/><path d="M25.8869 0L17.5333 26H11.8824L20.236 0H25.8869Z" fill="%2302BCF0"/></g><defs><clipPath id="clip0_12190_5559"><rect width="25.887" height="26" fill="white"/></clipPath></defs></svg>'
+                                  alt="Infrabel Logo">
+                                <h1 class="app-name">Logo</h1>
+                              </div>
+
+                              <img class="big-logo" src="data:image/svg+xml, <svg width=' 133' height='133' viewBox='0 0 133 133'
+                                        fill='none' xmlns='http://www.w3.org/2000/svg'>
+                                      <g clip-path='url(%23clip0_1975_124697)'>
+                                        <path d='M29.199 133L71.9512 0H42.9185L0 133H29.199Z' fill='%2302BCF0' />
+                                        <path d='M90.0814 133L133 0H103.967L61.0487 133H90.0814Z' fill='%2302BCF0' />
+                                      </g>
+                                      <defs>
+                                        <clipPath id='clip0_1975_124697'>
+                                          <rect width='133' height='133' fill='white' />
+                                        </clipPath>
+                                      </defs></svg>" alt="Infrabel Brand">
+                            </header>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">
+                        &#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Banner -->
+              <table class="space-0 table-width" align="center" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td width="100%" class="space-0">
+                      <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"
+                        class="space-0">
+                        <tr>
+                          <td style="width:100%;">
+                            <img class="banner"
+                              src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                              alt="">
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">
+                        &#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- Paragraph text -->
+              <table class="space-0 table-width" align="center" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td width="100%" class="space-0">
+                      <table width="100%" border="0" cellpadding="0" cellspacing="0" role="presentation"
+                        class="space-0">
+                        <tr>
+                          <td style="width:100%;">
+                            <div class="row">
+                              <h1>Title Comes here</h1>
+                              <p>Chers et chères collègues,</p>
+                              <p>Lorem ipsum dolor sit amet consectetur. Vulputate rhoncus luctus pellentesque
+                                ullamcorper eu lectus. Accumsan dolor pulvinar porttitor neque. Non nisi velit aliquet
+                                morbi cursus quam nullam leo.
+                              </p>
+                              <p>
+                                Nisl tortor proin risus convallis bibendum morbi et odio ac. Dignissim nullam non et
+                                suspendisse sit tincidunt. Enim ut eros iaculis risus in augue dolor. </p>
+                              <p>Bonne lecture !</p>
+                              <h5 class="signature">First name Name</h5>
+                              <p>Job Title Infrabel</p>
+
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-1">
+                        &#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="stack space-0 table-width" align="center" width="100%" border="0" cellpadding="0"
+                cellspacing="0" role="presentation">
+                <tr>
+                  <td class="column left">
+                    <span class="heading-3 ">This is a title</span>
+                  </td>
+                </tr>
+              </table>
+              <table class="space-0 table-width" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td class="space-0 column left" width="33%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td class="space-0">
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                    <td class="space-0 column right" width="67%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td>
+                            <div class="lr-section-content">
+
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"> <span>Button</span></button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <table class="space-0 table-width" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td class="space-0 column left" width="67%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td class="space-0">
+                            <div class="lr-section-content">
+                              <h3>This is a title</h3>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"><span>Button</span></button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                    <td class="space-0 column right" width="33%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td>
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="space-0 table-width" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td class="space-0 column left" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td class="space-0">
+                            <div class="lr-section-content">
+                              <h3>This is a title</h3>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"><span>Button</span></button>
+                              </div>
+                            </div>
+
+
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                    <td class="space-0 column right" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td>
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="space-0 table-width" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td class="space-0 column left" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td class="space-0">
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                    <td class="space-0 column right" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td>
+                            <div class="lr-section-content">
+                              <h3>This is a title</h3>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"><span>Button</span></button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <table class="space-0 table-width" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tbody>
+                  <tr>
+                    <td class="space-0 column left" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td class="space-0">
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+                            <div class="lr-section-content">
+                              <h3>This is a title</h3>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"><span>Button</span></button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                    <td class="space-0 column right" width="50%">
+                      <table class="space-0" width="100%" border="0" cellpadding="0" cellspacing="0"
+                        role="presentation">
+                        <tr>
+                          <td>
+                            <picture class="lr-section-media"><img
+                                src="https://s3-alpha-sig.figma.com/img/52f2/05b1/90799089fbcae37bcd2a4cce5b9a1023?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=UpIuQx94sLdmCZl4ZAXJG3WyK~84mxQph0pPQbc888jNk8HzsSTA2iWKzsPVUqewx9Wqtz21~WSt64ZYjOCFGA7W0sw2MVeJJ-byLhHZIns0dRe9Cr5ZA7BeVpB-5Kb8hAeVzPjY8RujYqHKx00S24BoqgAXE-WuicnmYrducCSb7AMl7x1UgQ3vmp-OvrGvZ7-Eay2ZvIE1cKv0mnMkYxxbP2-0O~996jSxIGIIFROslOPkNy~AORE7nG2zFuzy55qg8gTltdy9S08-M6QhXfSt27pCv8GU-~Fuc3BIPHk6IQlGLUiH1NWy5Atx0-v74aZnyiNTydxPY5E7VXub-Q__"
+                                alt=""></picture>
+                            <div class="lr-section-content">
+                              <h3>This is a title</h3>
+                              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+                                tempor incididunt ut labore et dolore magna aliqua.</p>
+                              <div class="button-group">
+                                <button class="button"><span>Button</span></button>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                      <div class="spacer-block block-3">&#8202;
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+              <!-- FOOTER -->
+              <table class="space-0 table-width" align="center" border="0" cellpadding="0" cellspacing="0"
+                role="presentation">
+                <tr>
+                  <td>
+                    <footer class="footer-navigation">
+                      <div class="footer-main">
+                        <div class="footer-main-logo"><img
+                            src='data:image/svg+xml,<svg width="115" height="19" viewBox="0 0 115 19" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_1975_124753)"><path d="M108.633 14.7483V0H103.195V18.8671H115V14.7483H108.633Z" fill="white"/><path d="M89.2676 18.8671H101.073V14.7483H94.7059V11.4266H100.675V7.44056H94.7059V4.11888H101.073V0H89.2676V18.8671Z" fill="white"/><path d="M83.4314 8.76923C84.3665 8.50254 85.1809 7.92046 85.7368 7.12149C86.2927 6.32251 86.556 5.35569 86.4822 4.38462C86.6148 1.32867 84.4926 0 80.2481 0H72.6875V18.8671H79.9828C84.6252 18.8671 87.8086 17.4056 87.8086 13.6853C87.8712 13.0689 87.8051 12.4461 87.6144 11.8567C87.4237 11.2673 87.1126 10.7241 86.7008 10.2617C86.2891 9.79926 85.7858 9.42776 85.2229 9.17082C84.6601 8.91387 84.05 8.77711 83.4314 8.76923ZM78.1258 14.7483V11.1608H79.9828C81.3092 11.1608 82.2377 11.5594 82.2377 12.8881C82.2377 13.8182 81.5745 14.7483 79.8501 14.7483H78.1258ZM78.1258 4.11888H79.5848C80.7786 4.11888 81.7071 4.65035 81.7071 5.84615C81.7055 6.11316 81.6473 6.37678 81.5365 6.61959C81.4256 6.8624 81.2645 7.07888 81.0639 7.2547C80.8633 7.43053 80.6278 7.5617 80.3728 7.63955C80.1178 7.71739 79.8493 7.74014 79.5848 7.70629H78.1258V4.11888Z" fill="white"/><path d="M72.9528 18.8671L66.984 0L64.4638 7.70629L65.6576 12.0909H63.1374L61.9436 15.8112H66.7187L67.5145 18.8671H72.9528Z" fill="white"/><path d="M50.6691 10.8951C51.8441 10.5794 52.8718 9.86195 53.5743 8.86706C54.2768 7.87217 54.6098 6.6625 54.5157 5.44755C54.5157 1.86014 52.1281 0 47.751 0H39.7925V18.8671H45.2308V11.8252H45.7613L49.21 19H55.4441L50.6691 10.8951ZM45.2308 8.37063V4.11888H47.0878C48.5468 4.11888 49.3427 4.78322 49.3427 6.11189C49.347 6.4329 49.2827 6.75112 49.1538 7.04509C49.025 7.33906 48.8348 7.60194 48.5959 7.81601C48.3571 8.03008 48.0752 8.19035 47.7693 8.28603C47.4633 8.3817 47.1405 8.41055 46.8225 8.37063H45.2308Z" fill="white"/><path d="M25.9978 18.8671H31.4361V11.8252H37.405V7.70629H31.4361V4.11888H37.8029V0H25.9978V18.8671Z" fill="white"/><path d="M18.3044 0V9.3007L18.1718 9.43357L13.5293 0H7.69312V18.8671H13.1314V9.3007H13.264L17.9065 18.8671H23.7427V0H18.3044Z" fill="white"/><path d="M5.43829 0H0V18.8671H5.43829V0Z" fill="white"/><path d="M64.4636 0L58.3621 18.8671H60.8822L66.9837 0H64.4636Z" fill="%2304BAEE"/><path d="M59.1581 0L53.1892 18.8671H55.7094L61.6783 0H59.1581Z" fill="%2304BAEE"/></g><defs><clipPath id="clip0_1975_124753"><rect width="115" height="19" fill="white"/></clipPath></defs></svg>'
+                            alt="Infrabel Logo" style="height: 1.8rem;"></div>
+                        <ul class="footer-menu">
+                          <li><a target="_blank" rel="noopener" href="https://infrabel.be">Click & Ride</a></li>
+                          <li><a target="_blank" rel="noopener" href="https://infrabel.be">CGU</a></li>
+                        </ul>
+                      </div>
+                      <ul class="footer-information">
+                        <li> © Infrabel 2024
+                        </li>
+                        <li><a target="_blank" rel="noopener" href="https://infrabel.be">Service catalog</a>
+                        </li>
+                        <li> 20230525.1
+                        </li>
+                      </ul>
+                    </footer>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </body>
+
+    </html>
+  </div>
+</section>
