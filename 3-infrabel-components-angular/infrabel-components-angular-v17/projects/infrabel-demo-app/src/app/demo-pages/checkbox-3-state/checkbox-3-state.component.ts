@@ -11,10 +11,19 @@ import {
 import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { TriStateCheckboxModule } from 'primeng/tristatecheckbox';
-import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import {
+  InputWrapperComponent,
+  TableHeaderCheckboxComponent,
+} from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { NgForOf } from '@angular/common';
-
+import { TableModule } from 'primeng/table';
+export interface Product {
+  id?: string;
+  name?: string;
+  description?: string;
+  price?: number;
+}
 @Component({
   selector: 'demo-checkbox-3-state',
   standalone: true,
@@ -24,7 +33,9 @@ import { NgForOf } from '@angular/common';
     CheckboxModule,
     DemoPageTitleComponent,
     InputWrapperComponent,
+    TableHeaderCheckboxComponent,
     ReactiveFormsModule,
+    TableModule,
     Button,
     NgForOf,
   ],
@@ -51,6 +62,33 @@ export class Checkbox3StateComponent implements OnInit {
   ];
   submittedFlowers: string[] = [];
   checkboxGroup: FormArray;
+  products: Product[] = [
+    {
+      id: '1000',
+      name: 'Bamboo Watch',
+      description: 'Product Description',
+      price: 65,
+    },
+    {
+      id: '1001',
+      name: 'Black Watch',
+      description: 'Product Description',
+      price: 72,
+    },
+    {
+      id: '1002',
+      name: 'Blue Band',
+      description: 'Product Description',
+      price: 79,
+    },
+    {
+      id: '1003',
+      name: 'Blue T-Shirt',
+      description: 'Product Description',
+      price: 29,
+    },
+  ];
+  selectedProducts!: Product;
 
   constructor(private fb: FormBuilder) {}
 

@@ -26,6 +26,8 @@
     "search": "Search..",
     "seeAll": "See all",
     "clearAll": "Clear all",
+    "selectAll": "Select all",
+    "unselectAll": "Unselect all",
     "filterN": "Filter",
     "filterV": "Filter",
     "filters": "Filters",

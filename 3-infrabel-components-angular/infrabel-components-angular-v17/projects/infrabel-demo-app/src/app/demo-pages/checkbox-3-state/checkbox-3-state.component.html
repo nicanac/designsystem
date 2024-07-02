@@ -70,7 +70,10 @@
         [isDirty]="form.controls['flowers'].dirty"
         [isValid]="form.controls['selectedFlowers'].valid"
       >
-        <div class="p-checkbox-list" formArray="'flowers'">
+        <div
+          class="p-checkbox-list"
+          formArray="'flowers'"
+        >
           <div
             *ngFor="let control of getControls()"
             [formGroup]="control"
@@ -95,6 +98,38 @@
       </div>
       <span>Submitted flowers: {{ submittedFlowers.join(', ') }}</span>
     </form>
+  </div>
+
+  <div class="section-box --large">
+    <p-table
+      [value]="products"
+      [(selection)]="selectedProducts"
+      dataKey="id"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 4rem">
+            <inf-table-header-checkbox />
+          </th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price</th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-product
+      >
+        <tr>
+          <td>
+            <p-tableCheckbox [value]="product" />
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.price }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </section>
 
