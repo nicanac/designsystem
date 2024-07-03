@@ -76,7 +76,7 @@ export class OverlayDirective {
       this.onHideEvent =
         host instanceof MultiSelect ? host.onPanelHide : host.onHide;
 
-      switch (host) {
+      switch (true) {
         case host instanceof TieredMenu:
           this.handleTieredMenu();
           break;
