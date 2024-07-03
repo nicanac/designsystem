@@ -1,10 +1,24 @@
 .inline-filter {
-    display: block;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     z-index: 1;
+    gap: var(--spacing-xl);
 
-    .table-actions & {
+    .table-title {
         flex-grow: 1;
+        width: 100%;
+        margin-bottom: 0;
+
+        @container tableHeader (max-width: 699px) {
+            width: auto;
+        }
     }
+
+    // .table-actions & {
+    //     flex-grow: 1;
+    // }
 }
 
 @container tableHeader (max-width: 699px) {
@@ -19,30 +33,39 @@
     }
 }
 
-.inline-filter-container{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--spacing-l);
-    width: 100%;
-    color: var(--theme-text);
+// .inline-filter-container{
+//     display: flex;
+//     justify-content: space-between;
+//     flex-wrap: wrap;
+//     gap: var(--spacing-l);
+//     // width: 100%;
+//     flex-grow: 1;
+//     color: var(--theme-text);
 
-    @container tableHeader (max-width: 699px) {
-        padding: var(--spacing-m);
-        background-color: var(--theme-bg-items);
-        border-radius: var(--radius-l);
-        margin-top: var(--spacing-xl);
-    }
-}
+//     @container tableHeader (max-width: 699px) {
+//         padding: var(--spacing-m);
+//         background-color: var(--theme-bg-items);
+//         border-radius: var(--radius-l);
+//         margin-top: var(--spacing-xl);
+//         order: 100;
+//     }
+ 
+// }
 
 .inline-filter-list {
     display: flex;
     gap: var(--spacing-l);
     flex-wrap: wrap;
+    flex-grow: 1;
 
     @container tableHeader (max-width: 699px) {
         flex-direction: column;
         width: 100%;
+        padding: var(--spacing-m);
+        background-color: var(--theme-bg-items);
+        border-radius: var(--radius-l) var(--radius-l) 0 0;
+        // margin-top: var(--spacing-xl);
+        order: 100;
     }
 
     &:has(.inline-filter-element:nth-child(4)) {
@@ -96,8 +119,13 @@
         justify-content: center;
         align-items: center;
         margin-left: 0;
+        margin-top: calc(#{var(--spacing-xl)} * -1);
         width: 100%;
         gap: var(--spacing-s);
+        padding: var(--spacing-m);
+        background-color: var(--theme-bg-items);
+        border-radius: 0 0 var(--radius-l) var(--radius-l) ;
+        order: 100;
 
         & > * {
             width: 100%;

@@ -1,3 +1,6 @@
+<h2 class="table-title title-h5 color-error">Table title</h2>
+
+
 @if (sidebarDisplay) {
   <p-sidebar
     #filterSidebar
@@ -74,7 +77,7 @@
     </p-button>
   </div>
 } @else {
-  <div class="table-header-floating filterbreak:hidden">
+  <div class="filterbreak:hidden">
     <p-button
       type="button"
       (click)="toggleMobileInlineFilters()"
@@ -89,8 +92,8 @@
     </p-button>
   </div>
 
-  <div class="inline-filter-container" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }">
-    <div class="inline-filter-list">
+  <!-- <div class="inline-filter-container" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }"> -->
+    <div class="inline-filter-list" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }">
       @for (temp of filterDirectives(); track temp) {
         <div class="inline-filter-element">
           <ng-content
@@ -106,13 +109,15 @@
       }
     </div>
 
-    <div class="filter-buttons">
+    <div class="filter-buttons" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }">
       <ng-container
         *ngTemplateOutlet="filterBtns; context: { isInSidebar: false }"
       />
     </div>
-  </div>
+  <!-- </div> -->
 }
+
+<button class="p-button bg-error table-action-button">Actions</button>
 
 <ng-template
   #filterBtns
