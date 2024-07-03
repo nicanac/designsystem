@@ -1,47 +1,79 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ThemeSwitchComponent } from './theme-switch.component';
-import { ChangeDetectorRef } from '@angular/core';
-import { StorageKey } from '../storage-key.enum';
-export async function runOnPushChangeDetection<T>(cf: ComponentFixture<T>) {
-  const cd = cf.debugElement.injector.get<ChangeDetectorRef>(
-    // tslint:disable-next-line:no-any
-    ChangeDetectorRef as any,
-  );
-  cd.markForCheck();
-  cd.detectChanges();
-  await cf.whenStable();
-  await cf.whenRenderingDone();
-}
+import { ThemeSwitchService } from './theme-switch.service';
+import { DOCUMENT } from '@angular/common';
+import { Renderer2 } from '@angular/core';
+import { of } from 'rxjs';
 
 describe('ThemeSwitchComponent', () => {
   let component: ThemeSwitchComponent;
   let fixture: ComponentFixture<ThemeSwitchComponent>;
+  let mockDocument: Document;
+  let mockThemeSwitchService: jest.Mocked<ThemeSwitchService>;
+  let mockRenderer: jest.Mocked<Renderer2>;
 
   beforeEach(async () => {
+    mockDocument = document;
+    mockThemeSwitchService = {
+      theme$: of('light'),
+      setTheme: jest.fn(),
+      prevTheme: null,
+      setStylesheet: jest.fn(),
+    } as unknown as jest.Mocked<ThemeSwitchService>;
+
     await TestBed.configureTestingModule({
       imports: [ThemeSwitchComponent],
+      providers: [
+        { provide: ThemeSwitchService, useValue: mockThemeSwitchService },
+        { provide: DOCUMENT, useValue: mockDocument },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ThemeSwitchComponent);
     component = fixture.componentInstance;
-    // @ts-ignore
-    component.document = document;
-    await runOnPushChangeDetection(fixture);
-    component.ngOnInit();
-    await runOnPushChangeDetection(fixture);
+    fixture.detectChanges();
   });
 
-  it('should create a stylesheet tag', async () => {
-    // @ts-ignore
-    expect(component.document.getElementById('style-mode')).toBeTruthy();
+  it('should create', () => {
+    expect(component).toBeTruthy();
   });
 
-  it('should switch theme', async () => {
-    component.theme.set('dark');
+  it('should initialize with no stylesheet link', () => {
+    expect(mockThemeSwitchService.setStylesheet).toHaveBeenCalledWith(null);
+  });
+
+  it('should switch theme and update service', () => {
+    component.isDarkTheme = true;
+    component.switchTheme();
+    expect(mockThemeSwitchService.setTheme).toHaveBeenCalledWith('dark');
+  });
+
+  it('should add and remove the freeze-animation class', () => {
     // @ts-ignore
-    expect(window.localStorage.getItem(StorageKey.THEME)).toBe('dark');
+    const addClass = jest.spyOn(component.renderer, 'addClass');
     // @ts-ignore
-    expect(component.stylesheet.href).toContain('dark');
+    const removeClass = jest.spyOn(component.renderer, 'removeClass');
+    // @ts-ignore
+    component.freezeAnimations();
+    expect(addClass).toHaveBeenCalledWith(
+      mockDocument.body,
+      'freeze-animation',
+    );
+    expect(component['isAnimationFrozen']).toBe(true);
+    // @ts-ignore
+    component.freezeAnimations(false);
+    expect(removeClass).toHaveBeenCalledWith(
+      mockDocument.body,
+      'freeze-animation',
+    );
+    expect(component['isAnimationFrozen']).toBe(false);
+  });
+
+  it('should set theme correctly', () => {
+    const theme = 'dark';
+    component['setTheme'](theme);
+    expect(component.isDarkTheme).toBe(true);
+    expect(mockThemeSwitchService.setTheme).toHaveBeenCalledWith(theme);
   });
 });
 

@@ -44,9 +44,7 @@ export class FallbackImageDirective {
 
   private changeImg() {
     if (this.hasError) {
-      const t = new FirstCapPipe().transform(
-        this.themeSwitchService.getTheme(),
-      );
+      const t = new FirstCapPipe().transform(this.themeSwitchService.theme);
       this.src =
         this.default ||
         `assets/images/${t}_Image-${this.size.toUpperCase()}.png`;
