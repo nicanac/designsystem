@@ -6,7 +6,10 @@
       [formGroup]="horizontalForm"
       (ngSubmit)="submitHorizontalForm()"
     >
-      <p-stepper [(activeStep)]="activeHorizontalIndex">
+      <p-stepper
+        infStepper
+        [(activeStep)]="activeHorizontalIndex"
+      >
         <p-stepperPanel>
           <ng-template
             pTemplate="header"
