@@ -1,10 +1,14 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarDirective } from './calendar.directive';
 import { Calendar, CalendarModule } from 'primeng/calendar';
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, viewChild } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-
+const runOnPushChangeDetection = (fixture: ComponentFixture<any>): void => {
+  const cd =
+    fixture.debugElement.injector.get<ChangeDetectorRef>(ChangeDetectorRef);
+  cd.detectChanges();
+};
 @Component({
   template: `
     <div>
@@ -13,19 +17,19 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
         inputId="datepicker-test"
         [showTime]="true"
         infCalendar
-      ></p-calendar>
+      />
     </div>
   `,
   standalone: true,
   imports: [CalendarModule, CalendarDirective],
 })
 class TestCalendarComponent {
-  @ViewChild('calendar') calendar: Calendar;
+  calendar = viewChild<Calendar>('calendar');
 }
 
 describe('CalendarDirective', () => {
   let fixture: ComponentFixture<TestCalendarComponent>;
-
+  let calendar: Calendar;
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [
@@ -39,40 +43,48 @@ describe('CalendarDirective', () => {
 
     fixture = TestBed.createComponent(TestCalendarComponent);
     fixture.detectChanges();
+    calendar = fixture.componentInstance.calendar();
   });
 
   it('should create an test component instance', () => {
-    expect(fixture.componentInstance).toBeTruthy();
+    expect(calendar).toBeTruthy();
   });
 
   it('show icon property of calendar should be true', () => {
-    expect(fixture.componentInstance.calendar.showIcon).toBeTruthy();
+    expect(calendar.showIcon).toBeTruthy();
   });
 
   it('date format property of calendar should be dd-mm-yy', () => {
-    expect(fixture.componentInstance.calendar.dateFormat).toBe('dd-mm-yy');
+    expect(calendar.dateFormat).toBe('dd-mm-yy');
   });
 
   it('first day of week property of calendar should be dd-mm-yy', () => {
-    expect(fixture.componentInstance.calendar.firstDayOfWeek).toBe(1);
+    expect(calendar.firstDayOfWeek).toBe(1);
   });
 
   it('show button bar property of calendar should be dd-mm-yy', () => {
-    expect(fixture.componentInstance.calendar.showButtonBar).toBeFalsy();
+    expect(calendar.showButtonBar).toBeFalsy();
   });
+  it('should add units to timepicker', () => {
+    const input = calendar.el.nativeElement.querySelector('.p-inputtext');
+    const focusEvent = new Event('focus');
 
-  it('should add units to timepicker', async () => {
     jest.useFakeTimers();
-    fixture.componentInstance.calendar.el.nativeElement
-      .querySelector('.p-inputtext')
-      .click();
+    input.click();
+    input.dispatchEvent(new Event('click'));
+    input.dispatchEvent(focusEvent);
     fixture.detectChanges();
-    jest.advanceTimersByTime(100);
-    jest.useRealTimers();
+    const overlay = fixture.nativeElement.querySelector('.p-datepicker');
+    // Bug in PrimeNG? We have to artificially trigger the animation start
+    calendar.overlay = overlay;
+    calendar.appendOverlay();
+    calendar.onShow.emit();
+    fixture.detectChanges();
+
+    expect(overlay).toBeTruthy();
+    expect(calendar.overlayVisible).toBeTruthy();
     expect(
-      fixture.componentInstance.calendar.el.nativeElement.querySelector(
-        '.p-timepicker-unit',
-      ),
+      calendar.el.nativeElement.querySelector('.p-timepicker-unit'),
     ).toBeTruthy();
   });
 });

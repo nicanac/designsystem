@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SliderDirective } from './slider.directive';
 import { Slider, SliderModule } from 'primeng/slider';
-import { Component, ViewChild } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 @Component({
   template: `
@@ -15,7 +15,8 @@ import { FormsModule } from '@angular/forms';
       [min]="min"
       [max]="max"
       [step]="100"
-      [displayStepsLabel]="true"
+      displayStepsLabel
+      showTooltip
     />
   `,
   standalone: true,
@@ -41,7 +42,8 @@ class TestSingleSliderComponent {
       [max]="max"
       [step]="100"
       [range]="true"
-      [displayStepsLabel]="true"
+      displayStepsLabel
+      showTooltip
     />
   `,
   standalone: true,
@@ -66,7 +68,7 @@ describe('SliderDirective', () => {
     beforeEach(async () => {
       await TestBed.configureTestingModule({
         imports: [TestSingleSliderComponent, SliderModule, SliderDirective],
-        // schemas: [CUSTOM_ELEMENTS_SCHEMA],
+        schemas: [CUSTOM_ELEMENTS_SCHEMA],
       }).compileComponents();
 
       fixture = TestBed.createComponent(TestSingleSliderComponent);
@@ -210,6 +212,7 @@ describe('SliderDirective', () => {
 
     it('should update tooltips when values change', () => {
       const newValue = [300, 400];
+      component.slider.values = newValue;
       component.value = newValue;
       fixture.detectChanges();
 

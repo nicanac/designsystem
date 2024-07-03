@@ -11,8 +11,9 @@ describe('MenuState class', () => {
     mockPlatformId = 'browser';
     menuState = new MenuState(mockDocument as Document, mockPlatformId);
   });
-
   afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+
     menuState.unbindOutsideClickListener();
     menuState.unbindResizeListener();
   });
@@ -304,3 +305,4 @@ describe('MenuState class', () => {
     });
   });
 });
+

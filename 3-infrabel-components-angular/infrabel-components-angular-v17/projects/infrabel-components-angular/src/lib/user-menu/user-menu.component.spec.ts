@@ -37,9 +37,13 @@ describe('UserMenuComponent', () => {
     fixture = TestBed.createComponent(UserWrapperComponent);
     component = fixture.componentInstance;
   });
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
+  });
 
   it('should create UserMenuComponent', () => {
-    console.log('whitout INIT', fixture.debugElement.nativeElement.outerHTML);
+    // console.log('whitout INIT', fixture.debugElement.nativeElement.outerHTML);
     expect(component.userMenu).toBeTruthy();
   });
 

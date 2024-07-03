@@ -51,7 +51,6 @@ export class ThemeSwitchService {
   }
 
   public setTheme(theme: Theme): void {
-    console.log('serv');
     this.prevTheme = theme;
     // if (this.getTheme() === theme) return;
     this.window.localStorage.setItem(StorageKey.THEME, theme);

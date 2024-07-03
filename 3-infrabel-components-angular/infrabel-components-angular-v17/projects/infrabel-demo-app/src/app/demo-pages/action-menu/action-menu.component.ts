@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
-import { TieredMenuModule } from 'primeng/tieredmenu';
 import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
 import {
   ActionMenuComponent,
@@ -18,7 +17,6 @@ import {
     ActionMenuComponent,
     FormsModule,
     InfTemplateDirective,
-    TieredMenuModule,
     InputSwitchModule,
     Button,
     LabelTextDirective,
@@ -33,7 +31,7 @@ export class DemoActionMenuComponent {
   items!: InfMenuItem[];
 
   constructor() {
-   this.items  = [];
+    this.items = [];
     this.items = [
       {
         icon: 'far fa-arrow-down-to-bracket',
@@ -44,8 +42,7 @@ export class DemoActionMenuComponent {
       {
         icon: 'far fa-grid-2',
         label: 'Action with submenu',
-        items:
-        [
+        items: [
           {
             icon: 'far fa-objects-align-left',
             label: 'Sub action 1',

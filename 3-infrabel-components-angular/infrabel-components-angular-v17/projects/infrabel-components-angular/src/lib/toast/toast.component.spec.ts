@@ -20,28 +20,31 @@ describe('ToasterComponent', () => {
       {
         path: 'dummy',
         title: 'Dummy',
-        redirectTo: 'fake-url'
-      }];
+        redirectTo: 'fake-url',
+      },
+    ];
 
     await TestBed.configureTestingModule({
       imports: [
-        LinkComponent, 
+        LinkComponent,
         TranslateModule.forRoot(),
-        RouterModule.forRoot(routes)
-      ]
-    })
-    .compileComponents();
+        RouterModule.forRoot(routes),
+      ],
+    }).compileComponents();
     await TestBed.configureTestingModule({
-      imports: [ToastComponent, NoopAnimationsModule, LinkComponent, TranslateModule.forRoot(), RouterModule.forRoot(routes)],
+      imports: [
+        ToastComponent,
+        NoopAnimationsModule,
+        LinkComponent,
+        TranslateModule.forRoot(),
+        RouterModule.forRoot(routes),
+      ],
       providers: [MessageService],
     }).compileComponents();
     messageService = TestBed.inject(MessageService);
     fixture = TestBed.createComponent(ToastComponent);
+    fixture.detectChanges();
     component = fixture.componentInstance;
-
-    fixture.detectChanges();
-    fixture.detectChanges();
-    fixture.detectChanges();
   });
 
   const fqs = (selector: string) =>
@@ -58,7 +61,7 @@ describe('ToasterComponent', () => {
     component.showToast(ToastSeverity.ERROR, title, icon, text, link);
     fixture.detectChanges();
     const toastItemElement: HTMLElement = fqs('.p-toast-message');
-  
+
     expect(toastItemElement).not.toBeNull();
     expect(toastItemElement.classList).toContain(
       'p-toast-message-' + ToastSeverity.ERROR,
@@ -130,7 +133,7 @@ describe('ToasterComponent', () => {
     const closeButtonElement = fixture.nativeElement.querySelector(
       'p-toastitem div div[id="' + messages[0].id + '"] p-button',
     );
-    const messageToBeClosed = { ...messages[0]};
+    const messageToBeClosed = { ...messages[0] };
     closeButtonElement.click();
     expect(spy).toHaveBeenCalled();
     expect(spy).toHaveBeenCalledWith(messageToBeClosed);

@@ -59,8 +59,8 @@ describe('PasswordComponent', () => {
 
     fixture = TestBed.createComponent(TestPasswordComponent);
     component = fixture.componentInstance;
-    pwComponent = component.pw();
     fixture.detectChanges();
+    pwComponent = component.pw();
   });
 
   it('should create', () => {

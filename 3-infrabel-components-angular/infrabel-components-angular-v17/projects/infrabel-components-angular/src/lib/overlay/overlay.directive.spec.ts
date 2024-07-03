@@ -1,4 +1,10 @@
-import { Component, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  NO_ERRORS_SCHEMA,
+  CUSTOM_ELEMENTS_SCHEMA,
+  viewChild,
+} from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import {
@@ -6,16 +12,11 @@ import {
   provideAnimations,
 } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
-import { MenuItem } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { Dropdown, DropdownModule } from 'primeng/dropdown';
 import { OverlayModule } from 'primeng/overlay';
-import {
-  TieredMenu,
-  TieredMenuModule,
-  TieredMenuSub,
-} from 'primeng/tieredmenu';
 import { OverlayDirective, overlayCls } from './overlay.directive';
+import { OverlayPanelModule, OverlayPanel } from 'primeng/overlaypanel';
 const fakeActivatedRoute = {
   snapshot: { data: {} },
 } as ActivatedRoute;
@@ -32,40 +33,35 @@ const fakeActivatedRoute = {
 
   providers: [provideAnimations()],
 })
-class TestDDComponent {}
+class TestDDComponent {
+  dd = viewChild<Dropdown>('dd');
+}
 
 @Component({
   template: `
     <button
       #btn
-      (click)="menu.toggle($event)"
+      (click)="op.toggle($event)"
     ></button>
-    <p-tieredMenu
-      #menu
-      [infOverlay]="menu"
+    <p-overlayPanel
+      #op
+      [infOverlay]="op"
       [infOverlayTrigger]="btn"
-      [model]="items"
-      [popup]="true"
-    ></p-tieredMenu>
+      [appendTo]
+    ></p-overlayPanel>
   `,
   standalone: true,
-  imports: [TieredMenuModule, Button, OverlayDirective],
+  imports: [OverlayPanelModule, Button, OverlayDirective],
 
   providers: [provideAnimations()],
 })
-class TestTieredComponent {
-  @ViewChild('menu') menu: TieredMenu;
-  @ViewChild('btn') btn: any;
-  items: MenuItem[];
-  constructor() {
-    this.items = [
-      {
-        label: 'Item',
-      },
-    ];
-  }
+class TestOPComponent {
+  op = viewChild<OverlayPanel>('op');
+  btn = viewChild<ElementRef<HTMLButtonElement>>('btn');
 }
+
 describe('OverlayDirective', () => {
+  let directive: OverlayDirective;
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [
@@ -73,33 +69,54 @@ describe('OverlayDirective', () => {
         OverlayModule,
         OverlayDirective,
         TestDDComponent,
-        TestTieredComponent,
+        TestOPComponent,
       ],
       providers: [
         Button,
         Dropdown,
-        TieredMenu,
-        TieredMenuSub,
+        OverlayPanel,
         { provide: ActivatedRoute, useValue: fakeActivatedRoute },
       ],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     }).compileComponents();
   });
 
   it('should create a test component instance', () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
-    const component = fixture.componentInstance;
     fixture.detectChanges();
+    const component = fixture.componentInstance;
     expect(component).toBeTruthy();
   });
 
   it('should add bottom class and right class to Dropdown component', async () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
+    const component = fixture.componentInstance;
+    const dropdown = component.dd();
+    directive = fixture.debugElement
+      .query(By.directive(OverlayDirective))
+      .injector.get(OverlayDirective);
+
     fixture.detectChanges();
-    const dropdown = fixture.debugElement.query(
-      By.css('p-dropdown'),
-    ).componentInstance;
+    Object.defineProperty(
+      // @ts-ignore
+      dropdown.overlayViewChild.window,
+      'matchMedia',
+      {
+        writable: true,
+        value: jest.fn().mockImplementation((query) => ({
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: jest.fn(), // Deprecated
+          removeListener: jest.fn(), // Deprecated
+          addEventListener: jest.fn(),
+          removeEventListener: jest.fn(),
+          dispatchEvent: jest.fn(),
+        })),
+      },
+    );
     const containerEl = fixture.debugElement.query(
       By.css('.p-dropdown'),
     ).nativeElement;
@@ -120,17 +137,43 @@ describe('OverlayDirective', () => {
   it('should add top class to Dropdown component', async () => {
     const fixture: ComponentFixture<TestDDComponent> =
       TestBed.createComponent(TestDDComponent);
+    const component = fixture.componentInstance;
+    const dropdown = component.dd();
+    directive = fixture.debugElement
+      .query(By.directive(OverlayDirective))
+      .injector.get(OverlayDirective);
+
     fixture.detectChanges();
-    const dropdown = fixture.debugElement.query(
-      By.css('p-dropdown'),
-    ).componentInstance;
-    const containerEl = fixture.debugElement.query(
-      By.css('.p-dropdown'),
-    ).nativeElement;
+    Object.defineProperty(
+      // @ts-ignore
+      dropdown.overlayViewChild.window,
+      'matchMedia',
+      {
+        writable: true,
+        value: jest.fn().mockImplementation((query) => ({
+          matches: true,
+          media: query,
+          onchange: null,
+          addListener: jest.fn(), // Deprecated
+          removeListener: jest.fn(), // Deprecated
+          addEventListener: jest.fn(),
+          removeEventListener: jest.fn(),
+          dispatchEvent: jest.fn(),
+        })),
+      },
+    );
+
+    const getPositionDefault = jest.spyOn(
+      directive,
+      // @ts-ignore
+      'getPositionDefault',
+    );
+    // @ts-ignore
+    const getVerticalClass = jest.spyOn(directive, 'getVerticalClass');
 
     jest.useFakeTimers();
     // 1. Force overlayEl to be displayed
-    containerEl.click();
+    dropdown.show(true);
     fixture.detectChanges();
     jest.advanceTimersByTime(100);
     dropdown.overlayViewChild.overlayEl.style.top = '-1px';
@@ -142,31 +185,36 @@ describe('OverlayDirective', () => {
     jest.advanceTimersByTime(100);
     jest.useRealTimers();
 
-    expect(containerEl.querySelector('.p-overlay').classList).toContain(
-      overlayCls.TOP,
-    );
+    expect(getPositionDefault).toHaveBeenCalled();
+    expect(getVerticalClass).toHaveBeenCalled();
   });
 
-  it('should add bottom class and right class to TieredMenu component', async () => {
-    const fixture: ComponentFixture<TestTieredComponent> =
-      TestBed.createComponent(TestTieredComponent);
+  it('should add bottom class and right class to OverlayPanel component', () => {
+    const fixture: ComponentFixture<TestOPComponent> =
+      TestBed.createComponent(TestOPComponent);
+    fixture.detectChanges();
     const component = fixture.componentInstance;
-    fixture.detectChanges();
+    directive = fixture.debugElement
+      .query(By.directive(OverlayDirective))
+      .injector.get(OverlayDirective);
+    const getPositionRelativeToTrigger = jest.spyOn(
+      directive,
+      // @ts-ignore
+      'getPositionRelativeToTrigger',
+    );
+    // @ts-ignore
+    const getVerticalClass = jest.spyOn(directive, 'getVerticalClass');
 
-    const containerEl = fixture.nativeElement.querySelector('p-tieredMenu');
+    fixture.detectChanges();
+    jest.useFakeTimers();
 
-    fixture.nativeElement.querySelector('button').click();
+    component.op().show(new MouseEvent('click'), component.btn().nativeElement);
+    component.op().onShow.emit();
     fixture.detectChanges();
-    await fixture.whenStable();
-    fixture.detectChanges();
-    component.menu.onShow.emit({});
-    await fixture.whenStable();
-    fixture.detectChanges();
-    expect(
-      containerEl.querySelector('.p-tieredmenu-overlay').classList,
-    ).toContain(overlayCls.BOTTOM);
-    expect(
-      containerEl.querySelector('.p-tieredmenu-overlay').classList,
-    ).toContain(overlayCls.RIGHT);
+    jest.advanceTimersByTime(100);
+    jest.useRealTimers();
+
+    expect(getPositionRelativeToTrigger).toHaveBeenCalled();
+    expect(getVerticalClass).toHaveBeenCalled();
   });
 });

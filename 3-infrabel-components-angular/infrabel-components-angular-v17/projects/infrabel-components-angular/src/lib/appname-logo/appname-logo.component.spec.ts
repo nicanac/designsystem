@@ -8,16 +8,16 @@ describe('AppnameLogoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppnameLogoComponent]
-    })
-    .compileComponents();
-    
+      imports: [AppnameLogoComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(AppnameLogoComponent);
-    component = fixture.componentInstance;
     fixture.detectChanges();
+    component = fixture.componentInstance;
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 });
+

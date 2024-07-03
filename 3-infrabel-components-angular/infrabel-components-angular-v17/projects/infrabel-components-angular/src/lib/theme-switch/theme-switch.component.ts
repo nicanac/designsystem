@@ -42,7 +42,6 @@ export class ThemeSwitchComponent implements OnInit {
         this.destroy$(),
       )
       .subscribe((t: Theme) => {
-        console.log('set');
         this.setTheme(t);
       });
   }
@@ -57,7 +56,6 @@ export class ThemeSwitchComponent implements OnInit {
   }
 
   private setTheme(theme: Theme) {
-    console.log('set2');
     this.isDarkTheme = theme === 'dark';
     this.themeService.setTheme(theme);
   }

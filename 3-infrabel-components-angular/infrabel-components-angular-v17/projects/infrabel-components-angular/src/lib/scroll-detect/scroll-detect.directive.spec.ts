@@ -38,6 +38,17 @@ describe('ScrollDetectDirective', () => {
     sidebarContent = fixture.nativeElement.querySelector(
       '.p-sidebar-content',
     ) as HTMLElement;
+    jest
+      .spyOn(sidebarContent, 'scrollHeight', 'get')
+      .mockImplementation(() => 100);
+    jest
+      .spyOn(sidebarContent, 'scrollWidth', 'get')
+      .mockImplementation(() => 100);
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
   });
 
   it('should create an instance', () => {
@@ -54,6 +65,7 @@ describe('ScrollDetectDirective', () => {
     jest.useFakeTimers();
     sidebarContent.scrollTo({ left: 0, top: 24 }); // dispatchEvent(new Event('scroll'));
     sidebarContent.dispatchEvent(new Event('scroll'));
+    sidebarContent.dispatchEvent(new Event('scrollend'));
     jest.advanceTimersByTime(100);
     await fixture.detectChanges();
     jest.useRealTimers();
@@ -63,6 +75,7 @@ describe('ScrollDetectDirective', () => {
     jest.useFakeTimers();
     sidebarContent.scrollTo({ left: 0, top: 0 });
     sidebarContent.dispatchEvent(new Event('scroll'));
+    sidebarContent.dispatchEvent(new Event('scrollend'));
     jest.advanceTimersByTime(100);
     await fixture.detectChanges();
     jest.useRealTimers();
@@ -72,6 +85,7 @@ describe('ScrollDetectDirective', () => {
     jest.useFakeTimers();
     sidebarContent.scrollTo({ left: 24, top: 0 });
     sidebarContent.dispatchEvent(new Event('scroll'));
+    sidebarContent.dispatchEvent(new Event('scrollend'));
     jest.advanceTimersByTime(100);
     await fixture.detectChanges();
     jest.useRealTimers();

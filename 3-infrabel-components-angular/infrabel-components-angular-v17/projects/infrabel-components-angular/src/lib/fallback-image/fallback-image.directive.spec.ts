@@ -4,6 +4,8 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { ComponentFixture } from '@angular/core/testing';
 import { CommonModule } from '@angular/common';
 import { By } from '@angular/platform-browser';
+import { of } from 'rxjs';
+import { ThemeSwitchService } from '../theme-switch/theme-switch.service';
 
 @Component({
   template: `
@@ -44,15 +46,30 @@ export class TestFBImgComponent {
 describe('TestFBImgComponent with FallbackImageDirective', () => {
   let fixture: ComponentFixture<TestFBImgComponent>;
   let component: TestFBImgComponent;
+  let mockThemeSwitchService: jest.Mocked<ThemeSwitchService>;
 
   beforeEach(async () => {
+    mockThemeSwitchService = {
+      theme$: of('light'),
+      setTheme: jest.fn(),
+      prevTheme: null,
+      setStylesheet: jest.fn(),
+    } as unknown as jest.Mocked<ThemeSwitchService>;
     await TestBed.configureTestingModule({
       imports: [FallbackImageDirective, TestFBImgComponent],
+      providers: [
+        { provide: ThemeSwitchService, useValue: mockThemeSwitchService },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestFBImgComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
   });
 
   it('should create TestFBImgComponent', () => {
