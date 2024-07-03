@@ -1,18 +1,39 @@
 .header-user-button {
-    @extend .--action-button;
-    
+    @include make-btn('text');
+    @include color-btn-transparent('hover');
+    padding-left: var(--spacing-s);
+    @include text-small;
+    color: var(--theme-text);
+    border: solid 1px;
+    border-color: transparent;
+
+    &:hover {
+        border-color: currentColor;   
+    }
+
+    .--expanded &,
+    &.--expanded {
+        @include color-btn-transparent('active'); 
+        border-color: currentColor;   
+    }
     &:not(:is(button)) {
         background-color: transparent !important;
-        padding-left: 0;
-        padding-right: 0;
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+        border: none;
+        cursor: default;
+
+        &:hover{
+            background-color: initial;
+            color: initial;
+            border: none;
+        }
     }
 
+
+    
     & > span {
         white-space: nowrap;
-    }
-
-    &.p-button {
-        @include text-small;
     }
 
     @include media('max', 'tablet') {
@@ -32,7 +53,7 @@
     }
 
     .p-avatar {
-        background-color: var(--color-cyan);
+        background-color: var(--theme-avatar-surface);
         color: var(--color-white);
     }
 }

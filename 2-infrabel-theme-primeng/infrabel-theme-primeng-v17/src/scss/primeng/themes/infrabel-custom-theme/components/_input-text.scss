@@ -81,6 +81,8 @@ p-inputmask,
     background-position: calc(100% - .5rem) calc(100% - .5rem);
     background-image: var(--theme-textarea-resizer-icon);
 
+    @include make-custom-scrollbar;
+
     &::-webkit-resizer {
         display: none;
     }
@@ -119,31 +121,24 @@ p-inputmask,
     }
 }
 
-.--action-button {
-    &:has(.p-overlay) .p-inputtext {
-        @include color-btn-transparent('active');
-    }
-} 
-
-
-
-
-
 
 .p-inputgroup {
     position: relative;
 }
 
-.p-input-reset{
+.p-input-reset,
+.p-input-action {
     position: absolute;
     top: 50%;
     transform: translate(0, -50%);
     right: var(--spacing-xs);
 
-    button.p-button {
+    button,
+    &.p-button {
         height: 3.2rem;
         width: 3.2rem;
         opacity: .8;
+        margin-top: 0;
 
         &:hover {
             background-color: transparent;

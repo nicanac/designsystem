@@ -16,6 +16,7 @@ import { StepperModule } from 'primeng/stepper';
 import {
   CircleStepperComponent,
   InputWrapperComponent,
+  StepperDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
 @Component({
@@ -31,6 +32,7 @@ import {
     NgClass,
     InputWrapperComponent,
     CircleStepperComponent,
+    StepperDirective,
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',
@@ -44,6 +46,7 @@ export class StepperComponent implements OnInit {
   activeCircleIndex: number | undefined = 0;
   horizontalStepValidations: boolean[] = [false, false, false];
   verticalStepValidations: boolean[] = [false, false, false];
+  setFocusOnFirstStep1Input = false;
   circleStepperStepTitles: { title: string; subtitle?: string }[] = [
     {
       title: 'Step 1 title',

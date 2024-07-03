@@ -92,7 +92,3 @@ small,
 .text-xs {
   @include text-xs;
 }
-
-button {
-  font-family: var(--font-family-main);
-}

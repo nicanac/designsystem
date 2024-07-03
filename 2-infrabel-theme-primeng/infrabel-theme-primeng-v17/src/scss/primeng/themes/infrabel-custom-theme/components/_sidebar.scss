@@ -2,8 +2,14 @@
   --sidebar-padding: var(--spacing-l);
   width: 100%;
   background: var(--theme-bg-page-lvl-50);
-  // outline: solid 150vw var(--theme-overlay-transparent);
   transition: all 0.4s ease;
+
+
+  &.p-sidebar-right::before {
+    right: 0;
+    left: auto;
+  }
+  
 
   @include media("max", "phone") {
     @include touch-device {
@@ -48,8 +54,8 @@
 
 .p-sidebar-content {
   padding: 0 var(--sidebar-padding);
-  padding-right: var(--spacing-xl);
-  margin-right: calc(#{var(--sidebar-padding)} - var(--spacing-xl));
+  // margin-right: calc(#{var(--sidebar-padding)} - var(--spacing-xl));
+  padding-bottom: var(--spacing-xl);
   @include make-custom-scrollbar;
 }
 
@@ -68,16 +74,19 @@
 }
 
 .p-sidebar-close {
+  overflow: visible;
   @extend .p-dialog-header-close;
-
+  
   .p-sidebar-close-icon {
     display: none;
   }
 }
 [infSwipe] .p-sidebar-bottom .p-sidebar-header {
   @include media("max", "phone") {
+
     @include touch-device {
       margin-top: 0.4rem;
+
       &:before {
         content: "";
         position: absolute;
@@ -87,7 +96,7 @@
         background-color: var(--theme-borders);
         left: 50%;
         transform: translateX(-50%);
-        top: var(--spacing-xxl);
+        top: var(--spacing-m);
       }
     }
   }
@@ -143,4 +152,30 @@
   .p-sidebar-content-main {
     flex-grow: 1;
   }
+}
+
+.p-sidebar-backdrop {
+  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: -1;
+
+  .p-sidebar:has(.p-sidebar-close) & {
+    display: block;
+  }
+
+  button {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    background-color: transparent;
+    cursor: default;
+  }
+}
+
+.p-sidebar-mask {
+  background-color: var(--theme-overlay-transparent);
 }

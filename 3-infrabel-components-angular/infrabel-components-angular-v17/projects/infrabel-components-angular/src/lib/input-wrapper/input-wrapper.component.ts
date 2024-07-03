@@ -14,6 +14,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { ButtonDirective } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
+import { FirstCapPipe } from '../pipes/first-cap.pipe';
 
 @Component({
   selector: 'inf-input-wrapper',
@@ -23,6 +24,7 @@ import { TooltipModule } from 'primeng/tooltip';
     NgTemplateOutlet,
     ButtonDirective,
     TooltipModule,
+    FirstCapPipe,
     TranslateModule,
   ],
   templateUrl: './input-wrapper.component.html',
@@ -32,6 +34,7 @@ import { TooltipModule } from 'primeng/tooltip';
 export class InputWrapperComponent implements AfterContentInit {
   @Input() labelText?: string;
   @Input() tooltipText?: string;
+  @Input() tooltipPosition?: string = 'right';
   @Input() descriptionRight?: boolean;
   @Input() descriptionText?: string;
   @Input() successText?: string;

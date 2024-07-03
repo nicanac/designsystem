@@ -46,6 +46,10 @@
         position: absolute;
         top: 0;
         right: 0;
+        
+        &.p-button {
+            margin-top: 0;
+        }
     }
 
     
@@ -60,6 +64,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
+    color: var(--theme-text-subdued);
 
     &:empty {
         display: none;
@@ -76,6 +81,7 @@
         align-self: flex-start;
         flex-shrink: 0;
         flex-grow: 0;
+        font-size: .9rem;
 
         &.--success {
             background-color: var(--theme-functional-success);

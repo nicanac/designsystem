@@ -36,6 +36,10 @@
             padding-right: var(--spacing-l);
         }
 
+        &:has(.inline-filter-container) {
+            padding: 0;
+        }
+
         &.p-highlight {
             background-color: transparent;
             color: var(--theme-text);
@@ -231,6 +235,7 @@
 //  Drag n Drop - Reorder handle
 .p-datatable-reorderablerow-handle {
     @include btn-reset;
+    background-color: transparent;
     font-weight: bold;
     position: relative;
     cursor: grab;

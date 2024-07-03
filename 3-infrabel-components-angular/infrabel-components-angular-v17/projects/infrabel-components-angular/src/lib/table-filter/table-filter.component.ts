@@ -2,11 +2,12 @@ import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  Renderer2,
   contentChildren,
-  effect,
+  HostBinding,
   input,
+  OnInit,
   signal,
+  computed,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata, FilterService } from 'primeng/api';
@@ -20,7 +21,6 @@ import { SidebarModule } from 'primeng/sidebar';
 import { Table, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
-import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { FilterDirective } from './filter.directive';
 import { TranslateModule } from '@ngx-translate/core';
@@ -50,70 +50,106 @@ export interface FilterConfig {
     TooltipModule,
     FieldsetModule,
     DividerModule,
-    DemoPageTitleComponent,
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
-    TranslateModule,
+    TranslateModule
   ],
+  
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  
 })
-export class TableFilterComponent {
+export class TableFilterComponent implements OnInit {
+  @HostBinding('class.inline-filter') inlineFilterClass = false;
+
+
   public table = input.required<Table>();
 
   public filterDirectives = contentChildren<FilterDirective>(FilterDirective);
 
   public sidebarVisible = false;
 
-  public maxInlineFilters = 3;
+  public maxInlineFilters = 5;
 
   public nrOfActiveFilters = signal<number>(0);
 
-  private filters: { [s: string]: FilterMetadata | FilterMetadata[] };
+  public nrOfNonemptyFilterFields = computed(() => this.filterDirectives().filter( (field) => field.value() !== undefined ).length)
 
-  constructor(
-    protected filterService: FilterService,
-    protected r2: Renderer2,
-  ) {
-    effect(() => {
-      this.filterDirectives().forEach((element) => {
-        element.valueChanged.subscribe((val) => {
-          if (val !== undefined) {
-            this.filters = {
-              ...this.filters,
-              [element.infFilterField()]: {
-                value: [val],
-                matchMode: element.matchMode(),
-              },
-            };
-          } else {
-            const { [element.infFilterField()]: _, ...newFilters } =
-              this.filters;
-            this.filters = newFilters;
-          }
-          this.nrOfActiveFilters.set(Object.keys(this.filters).length);
-        });
-      });
-    });
+  public sidebarDisplay : boolean = false;
+
+  private filters: { [s: string]: FilterMetadata  } = {};
+  
+  public filtersSubmitted : boolean = false;
+
+  public mobileInlineFiltersVisible : boolean = false;
+
+
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay;
   }
+  ngOnInit(): void {
+    this.sidebarDisplay = this.filterDirectives() && this.filterDirectives().length > this.maxInlineFilters;
+    this.updateInlineFilterClass();
+  }
+
 
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
   }
-
-  public clearFilters(): void {
-    this.filterDirectives().forEach((filter) => filter.reset());
-    this.submitFilters();
+  
+  public toggleMobileInlineFilters(): void {
+    this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
   }
 
-  public submitFilters(isInSidebar?: boolean): void {
+  public clearFilters(isInSidebar: boolean = false): void {
+    this.filterDirectives().forEach((filter) => filter.reset());
+    this.filtersSubmitted = false;
+
+    if(!isInSidebar) {
+      this.submitFilters();
+    }
+  }
+
+  public submitFilters( isInSidebar: boolean = false ): void {
+
+    this.filters= {};
+    this.filterDirectives().forEach((element) => {
+    
+      const val = element.value();
+      if (val !== undefined) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            }
+          };
+        };
+    });
+    
+    this.nrOfActiveFilters.set(Object.keys(this.filters).length);
     this.table().filters = {
       ...this.filters,
     };
     this.table()._filter();
-    if (isInSidebar) this.toggleSheet();
+    this.filtersSubmitted = true;
+    if ( isInSidebar ) {
+      this.toggleSheet();
+    }
+  }
+
+  public openSidebar(): void {
+    this.filterDirectives().forEach( (element) => {
+      if (Object.keys(this.filters).includes(element.infFilterField())){
+        const currentFilterValue =  (this.filters[element.infFilterField()]).value;
+      element.setValue( currentFilterValue.length > 1 ? currentFilterValue : currentFilterValue[0]);
+      } else {
+        element.reset();
+      }
+    });
+    this.toggleSheet();
   }
 
   public generateLabel(selection: any[]): string {

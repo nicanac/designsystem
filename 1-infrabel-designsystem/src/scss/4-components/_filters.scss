@@ -1,0 +1,120 @@
+.inline-filter {
+    display: block;
+    container-name: tableFilters;
+    container-type: inline-size;
+    z-index: 1;
+}
+
+@container tableFilters (max-width: 699px) {
+    .max-filterbreak\:hidden {
+        display: none !important;
+    }
+}
+
+@container tableFilters (min-width: 700px) {
+    .filterbreak\:hidden {
+        display: none !important;
+    }
+}
+
+.inline-filter-container{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-l);
+    margin-top: var(--spacing-xl);
+    width: 100%;
+    color: var(--theme-text);
+    
+    @container tableFilters (max-width: 699px) {
+        padding: var(--spacing-m);
+        background-color: var(--theme-bg-items);
+        border-radius: var(--radius-l);
+    }
+}
+
+.inline-filter-list {
+    display: flex;
+    gap: var(--spacing-l);
+    flex-wrap: wrap;
+
+    @container tableFilters (max-width: 699px) {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    &:has(.inline-filter-element:nth-child(4)) {
+        flex-grow: 1;
+    }
+}
+
+.inline-filter-element{
+        min-width: 28rem;
+    
+    .inline-filter-list:has(.inline-filter-element:nth-child(4)) & {
+        flex-grow: 1;
+        width: 15%;
+        min-width: auto;
+
+        @container tableFilters (max-width: 699px) {
+            width: 100%;
+        }
+    }
+
+    .p-overlay {
+        min-width: 20rem !important;
+        width: 100%;
+    }
+}
+
+.sidebar-filter-container{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sidebar-filter{
+    display:flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.filter-buttons {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+
+    p-divider:has(.p-divider-vertical) {
+        height: 2rem;
+        margin: 0;
+    }
+
+    @container tableFilters (max-width: 699px) {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin-left: 0;
+        width: 100%;
+        gap: var(--spacing-s);
+
+        & > * {
+            width: 100%;
+
+            button {
+                width: 100%;
+
+                &.p-button-outlined {
+                    @include make-btn('primary');
+                }
+            }
+
+            &:has(.p-button-text) {
+                order: 10;
+            }
+        }
+
+        p-divider {
+            display: none !important;
+        }
+    }
+}

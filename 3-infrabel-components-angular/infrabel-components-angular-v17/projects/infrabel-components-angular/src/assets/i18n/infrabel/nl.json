@@ -1,6 +1,7 @@
 {
   "infrabel": {
     "add": "Toevoegen",
+    "applyFilters": "Filters toepassen",
     "calendar.cancel": "Annuleren",
     "calendar.done": "Gereed",
     "cancel": "Annuleren",
@@ -13,6 +14,7 @@
     "markAsRead": "Markeer als gelezen",
     "noFaq": "Er bestaat geen FAQ",
     "noNotifications": "Je hebt geen meldingen",
+    "noResultFound": "Geen overeenkomende resultaten gevonden",
     "notifications": "Meldingen",
     "now": "Nu",
     "optional": "Optioneel",
@@ -24,10 +26,11 @@
     "search": "Zoek",
     "seeAll": "Alles weergeven",
     "clearAll": "Wis alles",
-    "filterN": "Filtre",
-    "filterV": "Filter",
+    "filterN": "Filter",
+    "filterV": "Filteren",
     "filters": "Filtres",
     "seeMoreFaq": "See more FAQ",
+    "selectNewFilters": "Probeer verschillende filters te selecteren",
     "shoppingBasket": "Winkelmandje",
     "shoppingBasket.empty": "Uw winkelmandje is leeg",
     "showBasket": "Winkelmandje tonen",
@@ -97,7 +100,35 @@
         "text": "We ondervinden een intern serverprobleem.<br> Probeer het later opnieuw.",
         "buttonText": "Ga naar de startpagina"
       }
+    },
+    "required": "Le champ {{fieldName}} est requis",
+    "and": "en",
+    "password": {
+      "fieldName": "password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "clear": "Clear password",
+      "intro": "Votre mot de passe doit contenir au moins:",
+      "minChars": {
+        "none": "",
+        "singular": "{{minNumber}} lettre",
+        "plural": "{{minNumber}} lettres"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{minNumber}} majuscule",
+        "plural": "{{minNumber}} majuscules"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{minNumber}} chiffre",
+        "plural": "{{minNumber}} chiffres"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{minNumber}} special character",
+        "plural": "{{minNumber}} special characters"
+      }
     }
-    
   }
 }

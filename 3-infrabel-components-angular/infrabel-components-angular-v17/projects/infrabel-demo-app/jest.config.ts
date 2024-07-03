@@ -9,6 +9,8 @@ const config: Config = {
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   verbose: true,
   collectCoverage: true,
+  resetMocks: true,
+  restoreMocks: true,
   testEnvironment: '@happy-dom/jest-environment',
   transform: {
     '^.+\\.(ts|mjs|js|html)$': 'jest-preset-angular',

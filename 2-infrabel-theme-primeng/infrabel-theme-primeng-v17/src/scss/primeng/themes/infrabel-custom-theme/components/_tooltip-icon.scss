@@ -4,6 +4,15 @@
     z-index: 0;
     overflow: visible;
     line-height: 1;
+    color: var(--theme-text-invert);
+    
+    &, &:focus, &:focus-visible {
+        background-color: var(--theme-functional-info);
+    }
+    
+    &:hover {
+        background-color: var(--theme-tag-hover-border);
+    }
 
     &::before {
         content:'';

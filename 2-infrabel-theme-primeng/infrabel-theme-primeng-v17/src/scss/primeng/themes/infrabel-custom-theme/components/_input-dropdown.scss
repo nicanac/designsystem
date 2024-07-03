@@ -193,6 +193,7 @@ p-dropdown.--language-header .p-dropdown {
         border-color: transparent;
         font-weight: 600;
         min-width: 6.4rem;
+        border-radius: var(--radius-m);
 
         &:hover {
             @include color-btn-transparent('hover');
@@ -214,12 +215,14 @@ p-dropdown.--language-header .p-dropdown,
 p-dropdown.--language-side-nav .p-dropdown {
     .p-overlay-content, .p-dropdown-items {
         padding-right: 0;
+        @include text-small;
         text-transform: uppercase;
     }
 }
 
 p-dropdown.--language-side-nav .p-dropdown {
     .p-inputtext {
+        @include text-small;
         display: flex;
         align-items: center;
         border-radius: var(--radius-m);

@@ -1,7 +1,49 @@
 <section class="section">
   <h2 class="section-title">Form Elements</h2>
   <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <div style="width: 100%; max-width: 50rem;">
+      <p-slider
+      [(ngModel)]="value0"
+      [infSlider]="value0"
+      [showInput] = "false"
+      [showTooltip] = "true"
+      [unit]="unit"
+      />
+    </div>
+  </div>
+  <div class="section-box">
+      <p-slider
+      [(ngModel)]="value6"
+      [infSlider]="value6"
+      [showInput] = "false"
+      [showTooltip] = "true"
+      inputId="id0"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+      [range]="true"
+      [step]="50"
+        />
+    </div>
+  <div class="section-box">
+      <p-slider
+      [(ngModel)]="rangeValues0"
+      [infSlider]="rangeValues0"
+      [showInput] = "false"
+      [showTooltip] = "true"
+      inputId="id0"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+      [range]="true"
+      [step]="125"
+      [displayStepLabels]="true"
 
+        />
+  </div>
+
+  <h3 class="section-title --subtitle">Slider with input</h3>
   <div class="section-box">
     <p-slider
     [(ngModel)]="value1"
@@ -66,7 +108,7 @@
       [min]="0"
       [max]="max"
       [step]="125"
-      [displayStepLabels] = true
+      [displayStepLabels]="true"
     />
   </div>
 
@@ -81,14 +123,13 @@
       [max]="max"
       [range]="true"
       [step]="100"
-      [displayStepLabels] = true
+      [displayStepLabels]="true"
     />
   </div>
 
   <h3 class="section-title --subtitle">Disabled</h3>
 
   <div class="section-box">
-    <h6>Disabled slider</h6>
     <p-slider
       label="Price"
       [(ngModel)]="rangeValues6"

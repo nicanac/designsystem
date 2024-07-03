@@ -17,7 +17,8 @@
   }
 
   &.p-overlaypanel--small {
-    padding: var(--spacing-s) var(--spacing-m);
+    --overlaypanel-padding: var(--spacing-s);
+    padding: var(--overlaypanel-padding) var(--spacing-m);
     width: auto;
 
     &::before {
@@ -30,60 +31,51 @@
   }
 
   @include media("min", "phone") {
+    
     width: 35rem;
 
-    &:has(.action-menu__overlay) {
+    &:not(.p-overlaypanel--small):has(.action-menu__list) {
       --overlaypanel-padding: var(--spacing-s);
 
       width: 30rem;
     }
 
-    @include media("min", "phone") {
-      width: 35rem;
-
-      &:has(.action-menu) {
-        --overlaypanel-padding: var(--spacing-s);
-
-        width: 30rem;
+    &:has(.p-calendar) {
+      --overlaypanel-padding: var(--spacing-xl);
+      --p-calendar-width: 36rem;
+      
+      @include media("min", $datepickerBreakpoint) {
+        width: var(--p-calendar-width);
       }
 
-      &:has(.p-calendar) {
-        --overlaypanel-padding: var(--spacing-xxl);
-        --p-calendar-width: 36rem;
-        
-        @include media("min", $datepickerBreakpoint) {
+      &::before {
+        display: none;
+      }
+
+      &:has(.p-datepicker-timeonly) {
+        --p-calendar-width: auto;
+        transform: translate(-100%, 0) !important;
+        width: auto;
+        padding: var(--spacing-l) var(--spacing-xxl);
+        left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+
+        @include media('min', 'tablet') {
+          transform: translate(0, 0) !important;
+          left: var(--trigger-position-left) !important;
+        }
+      }
+
+      @include media("min", $datepickerBreakpoint) {
+        &:has(.p-yearpicker),
+        &:has(.p-monthpicker) {
+          --overlaypanel-padding: var(--spacing-m);
+          --p-calendar-width: 28rem;
           width: var(--p-calendar-width);
+          padding-bottom: var(--spacing-xxl);
         }
 
-        &::before {
-          display: none;
-        }
-
-        &:has(.p-datepicker-timeonly) {
-          --p-calendar-width: auto;
-          transform: translate(-100%, 0) !important;
+        &:has(.p-datepicker-multiple-month) {
           width: auto;
-          padding: var(--spacing-l) var(--spacing-xxl);
-          left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
-
-          @include media('min', 'tablet') {
-            transform: translate(0, 0) !important;
-            left: var(--trigger-position-left) !important;
-          }
-        }
-
-        @include media("min", $datepickerBreakpoint) {
-          &:has(.p-yearpicker),
-          &:has(.p-monthpicker) {
-            --overlaypanel-padding: var(--spacing-m);
-            --p-calendar-width: 28rem;
-            width: var(--p-calendar-width);
-            padding-bottom: var(--spacing-xxl);
-          }
-
-          &:has(.p-datepicker-multiple-month) {
-            width: auto;
-          }
         }
       }
     }
@@ -274,6 +266,7 @@
 }
 
 .p-overlaypanel-navlinkicon {
+  align-self: start;
   display: inline-flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -355,7 +348,7 @@
       }
     }
 
-    &.p-overlay--bottom {
+    &.p-overlay--is-bottom {
       margin-top: var(--spacing-xxl) !important;
     }
 
@@ -396,7 +389,7 @@
       align-items: center;
       gap: var(--spacing-l);
       width: 100%;
-      margin-top: var(--spacing-xl);
+      margin-top: var(--spacing-l);
 
       & > * {
         flex-basis: 50%;

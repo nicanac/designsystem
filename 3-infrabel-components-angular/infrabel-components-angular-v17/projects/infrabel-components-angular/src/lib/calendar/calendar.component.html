@@ -69,6 +69,7 @@
         ></p-button>
         <p-button
           (click)="done()"
+          [disabled]="isDoneButtonDisabled"
           [label]="'infrabel.calendar.done' | translate"
           pAutoFocus
         ></p-button>

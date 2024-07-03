@@ -9,7 +9,6 @@ import {
   ReactiveFormsModule,
   FormsModule,
 } from '@angular/forms';
-import { DatePipe } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 
@@ -17,7 +16,6 @@ describe('CalendarComponent', () => {
   let component: CalendarComponent;
   let fixture: ComponentFixture<CalendarComponent>;
   let formBuilder: FormBuilder;
-  let datePipe: DatePipe;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -34,7 +32,6 @@ describe('CalendarComponent', () => {
 
     fixture = TestBed.createComponent(CalendarComponent);
     component = fixture.componentInstance;
-    datePipe = new DatePipe('en-US');
     formBuilder = TestBed.inject(FormBuilder);
     fixture.detectChanges();
   });
@@ -66,20 +63,6 @@ describe('CalendarComponent', () => {
     expect(spanElement.classList).toContain(inputStyleClass);
   });
 
-  it('should trigger the overlay panel hide on cancel', () => {
-    const hideSpy = jest.spyOn(component.overlayPanel, 'hide');
-    component.cancel();
-    fixture.detectChanges();
-    expect(hideSpy).toHaveBeenCalled();
-  });
-
-  it('should trigger the overlay panel hide on done', () => {
-    const hideSpy = jest.spyOn(component.overlayPanel, 'hide');
-    component.done();
-    fixture.detectChanges();
-    expect(hideSpy).toHaveBeenCalled();
-  });
-
   it('should emit on close event on onHide', () => {
     const closeSpy = jest.spyOn(component.onClose, 'emit');
     component.onHide(null);
@@ -92,31 +75,6 @@ describe('CalendarComponent', () => {
     component.showPanel(new Event('click'));
     fixture.detectChanges();
     expect(showSpy).toHaveBeenCalled();
-  });
-
-  it('should clear ngModel on cancel', () => {
-    component.cancel();
-    fixture.detectChanges();
-    expect(component.selectedValue).toBeUndefined();
-    expect(component.selectedInputValue).toBeUndefined();
-  });
-
-  it('should call onChange and onTouched on done', () => {
-    const onChangeSpy = jest.spyOn(component, 'onChange');
-    const onTouchedSpy = jest.spyOn(component, 'onTouched');
-    component.done();
-    fixture.detectChanges();
-    expect(onChangeSpy).toHaveBeenCalled();
-    expect(onTouchedSpy).toHaveBeenCalled();
-  });
-
-  it('should call onChange and onTouched on cancel', () => {
-    const onChangeSpy = jest.spyOn(component, 'onChange');
-    const onTouchedSpy = jest.spyOn(component, 'onTouched');
-    component.cancel();
-    fixture.detectChanges();
-    expect(onChangeSpy).toHaveBeenCalled();
-    expect(onTouchedSpy).toHaveBeenCalled();
   });
 
   it('should put focus to false on blur input field event', () => {

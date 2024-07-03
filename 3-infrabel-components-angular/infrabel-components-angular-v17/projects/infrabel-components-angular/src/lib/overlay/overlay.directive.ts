@@ -23,60 +23,77 @@ export enum overlayCls {
   BOTTOM = 'p-overlay--is-bottom',
   LEFT = 'p-overlay--is-left',
 }
+/**
+ * Directive for handling overlays in the application.
+ * This directive is responsible for positioning and aligning overlays based on the host element.
+ * It supports various types of overlays such as menus, dropdowns, calendars, etc.
+ */
 @Directive({
   selector: '[infOverlay]',
   standalone: true,
 })
 export class OverlayDirective {
+  /**
+   * The required infOverlay input for the directive contains the host.
+   */
   host = input.required<any>({ alias: 'infOverlay' });
+  /**
+   * The infOverlayTrigger input contains the element (such as a button) that triggers the opening of the overlay.
+   * @remarks
+   * Should not be added when the host is a dropdown or a calendar.
+   */
   infOverlayTrigger = input<any>();
+  /**
+   * The optional infOverlayAlign input Forces the horizontal alignment of the overlay and is very rarely used.
+   * @remarks
+   * The infOverlayAlign can be set to one of the following values:
+   * - `'left'` - Aligns the overlay to the left.
+   * - `'center'` - Aligns the overlay to the center.
+   * - `'right'` - Aligns the overlay to the right.
+   */
   infOverlayAlign = input<'left' | 'center' | 'right'>('center');
 
-  private el = computed<HTMLElement>(() => this.host().el.nativeElement);
   private triggerEl = computed<HTMLElement>(
     () =>
       this.infOverlayTrigger()?.el?.nativeElement || this.infOverlayTrigger(),
   );
   private destroy$ = InfUtils.destroy();
+  private el: HTMLElement;
+  private overlay: Element;
   private onShowEvent: EventEmitter<any>;
   private onHideEvent: EventEmitter<any>;
-  private overlay: Element;
   constructor(
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: Document,
   ) {
     effect(() => {
-      if (!!this.host() && !this.onShowEvent) {
-        this.onShowEvent = this.host().onShow;
-        this.onHideEvent = this.host().onHide;
+      const host = this.host();
+      // ensure it's triggered only once - no other choice than using effect()
+      if (!host || this.onShowEvent) return;
+      this.el = host.el.nativeElement;
+      this.onShowEvent =
+        host instanceof MultiSelect ? host.onPanelShow : host.onShow;
+      this.onHideEvent =
+        host instanceof MultiSelect ? host.onPanelHide : host.onHide;
 
-        if (this.host() instanceof MultiSelect) {
-          this.onShowEvent = this.host().onPanelShow;
-          this.onHideEvent = this.host().onPanelHide;
-        }
-
-        if (this.host() instanceof TieredMenu) {
+      switch (host) {
+        case host instanceof TieredMenu:
           this.handleTieredMenu();
-          return;
-        }
-
-        if (this.host() instanceof OverlayPanel) {
+          break;
+        case host instanceof OverlayPanel:
           this.handleOverlayPanel();
-          return;
-        }
-        if (this.host() instanceof Menu) {
+          break;
+        case host instanceof Menu:
           setTimeout(() => {
             this.checkTrigger();
             this.handleMenu();
           });
-          return;
-        }
-
-        if (this.host() instanceof Calendar) {
+          break;
+        case host instanceof Calendar:
           this.handleCalendar();
-          return;
-        }
-        this.handleDefaultOverlay();
+          break;
+        default:
+          this.handleDefaultOverlay();
       }
     });
   }
@@ -92,8 +109,9 @@ export class OverlayDirective {
     this.subscribeToShowEvent(() => {
       setTimeout(() => {
         this.overlay =
-          this.el().querySelector('.p-overlay') ||
+          this.el.querySelector('.p-overlay') ||
           this.document.body.querySelector('.p-overlay');
+
         this.getPositionAndAddClass();
         this.handleFocus();
       });
@@ -140,7 +158,7 @@ export class OverlayDirective {
   private handleMenu() {
     this.subscribeToShowEvent(() => {
       this.overlay =
-        this.el().querySelector('.p-menu-overlay') ||
+        this.el.querySelector('.p-menu-overlay') ||
         this.document.body.querySelector('.p-menu-overlay');
       this.getPositionAndAddClass();
     });
@@ -172,7 +190,7 @@ export class OverlayDirective {
       setTimeout(() => {
         this.checkTrigger();
         this.overlay =
-          this.el().querySelector('.p-datepicker') ||
+          this.el.querySelector('.p-datepicker') ||
           this.document.body.querySelector('.p-datepicker');
         this.getPositionAndAddClass();
       });
@@ -195,8 +213,8 @@ export class OverlayDirective {
   }
 
   private getPositionRelativeToTrigger() {
-    this.host()
-      .onHide.pipe(take(1))
+    this.onHideEvent
+      .pipe(take(1))
       .subscribe(() =>
         this.renderer.removeClass(this.triggerEl(), '--expanded'),
       );

@@ -1,6 +1,7 @@
 {
   "infrabel": {
     "add": "Ajouter",
+    "applyFilters": "Appliquer les filtres",
     "calendar.cancel": "Annuler",
     "calendar.done": "Valider",
     "cancel": "Annuler",
@@ -12,6 +13,7 @@
     "loadingInProgress": "Chargement en cours",
     "markAsRead": "Marquer comme lu",
     "noFaq": "Il n'y a pas de questions",
+    "noResultFound": "Aucun résultat trouvé",
     "noNotifications": "Vous n'avez pas de notifications",
     "notifications": "Notifications",
     "now": "Maintenant",
@@ -28,6 +30,7 @@
     "filterV": "Filtrer",
     "filters": "Filtres",
     "seeMoreFaq": "See more FAQ",
+    "selectNewFilters": "Essayez en sélectionnant d'autres filtres",
     "shoppingBasket": "Panier",
     "shoppingBasket.empty": "Votre panier est vide",
     "showBasket": "Voir le panier",
@@ -97,7 +100,35 @@
         "text": "Nous rencontrons un problème interne avec le serveur.<br> Veuillez réessayer plus tard.",
         "buttonText": "Aller à la page d'accueil"
       }
+    },
+    "required": "Le champ {{fieldName}} est requis",
+    "and": "et",
+    "password": {
+      "show": "Montrer le mot de passe",
+      "hide": "Cacher le mot de passe",
+      "clear": "Effacer le mot de passe",
+      "fieldName": "mot de passe",
+      "intro": "Votre mot de passe doit contenir au moins:",
+      "minChars": {
+        "none": "",
+        "singular": "{{minNumber}} lettre",
+        "plural": "{{minNumber}} lettres"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{minNumber}} majuscule",
+        "plural": "{{minNumber}} majuscules"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{minNumber}} chiffre",
+        "plural": "{{minNumber}} chiffres"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{minNumber}} caractère spécial",
+        "plural": "{{minNumber}} caractères spéciaux"
+      }
     }
-    
   }
 }

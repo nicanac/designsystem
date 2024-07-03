@@ -36,7 +36,7 @@
 >
   <ng-template pTemplate="content">
     <div class="file-upload-container default-container">
-      <i class="file-upload-icon fa fa-folder-upload"></i>
+      <i class="file-upload-icon fa fa-cloud-upload"></i>
       <p>
         {{ 'infrabel.upload.defaultLabel' | translate }} <br>
         {{ 'infrabel.upload.or' | translate }}
@@ -69,36 +69,41 @@
     [ngClass]="{ 'hidden': disabled === true }"
   >
   <label for="">URL Document</label>
-    <span class="p-input-icon-right">
-      <i class="far fa-arrow-up-from-bracket"></i>
-      <input
-        pInputText
-        class="input-url-document"
-        type="text"
-        [formControl]="urlDocumentFormControl"
-      />
-      @if (hasUrlDocumentInError) {
-        <div class="input-helper">
-          <i class="fa-regular fa-exclamation --error"></i>
-          <p>{{
-            'infrabel.upload.invalidUrlDocumentPattern' | translate
-          }}</p>
-        </div>
-      }
-      @if (!!uploadDocumentErrorMessage) {
-        <div class="input-helper">
-          <i class="fa-regular fa-exclamation --error"></i>
-          <p>{{ uploadDocumentErrorMessage }}</p>
-        </div>
-      }
-    </span>
-    <p-button
-      [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
-      pRipple
-      (click)="uploadDocument()"
-      label="Submit"
-      pAutoFocus
-    ></p-button>
+  <div class="flex-align-center gap-s">
+      <div class="p-input-icon-right">
+        <i class="far fa-arrow-up-from-bracket"></i>
+        <input
+          pInputText
+          class="input-url-document"
+          type="text"
+          [formControl]="urlDocumentFormControl"
+        />
+      </div>
+
+      <p-button
+        [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
+        pRipple
+        (click)="uploadDocument()"
+        label="Submit"
+        pAutoFocus
+        styleClass="mt-0"
+      ></p-button>
+  </div>
+   
+    @if (hasUrlDocumentInError) {
+      <div class="input-helper">
+        <i class="fa-regular fa-exclamation --error"></i>
+        <p>{{
+          'infrabel.upload.invalidUrlDocumentPattern' | translate
+        }}</p>
+      </div>
+    }
+    @if (!!uploadDocumentErrorMessage) {
+      <div class="input-helper">
+        <i class="fa-regular fa-exclamation --error"></i>
+        <p>{{ uploadDocumentErrorMessage }}</p>
+      </div>
+    }
   </div>
   <div class="file-upload-summary">
     @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {
@@ -108,9 +113,9 @@
         {{ 'infrabel.upload.files' | translate }}
       </h3>
       @if (inProgressFiles?.length > 0) {
-        <ul class="file-upload-list inprogress-files listbox">
+        <ul class="file-upload-list inprogress-files listbox mb-xxl">
           @for (file of inProgressFiles; track file; let i1 = $index) {
-            <li class="inprogress-row listbox-item">
+            <li class="inprogress-row listbox-item --file">
               <span class="listbox-item-content">
                 {{ file.name }}
                 <small
@@ -151,9 +156,9 @@
       }
     }
     @if (fileUpload?.msgs?.length > 0) {
-      <ul class="file-upload-list uploaded-failed-files listbox">
+      <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">
         @for (message of messages; track message; let i2 = $index) {
-          <li class="listbox-item border-error">
+          <li class="listbox-item --file border-error">
             <span class="listbox-item-content">
               {{ getFailedFileName(i2) }}
               <small class="listbox-item-description">{{
@@ -182,21 +187,16 @@
       <h3 class="file-upload-list-title">
         {{ 'infrabel.upload.uploaded' | translate }}
       </h3>
-      <ul class="file-upload-list uploaded-success-files listbox">
+      <ul class="file-upload-list uploaded-success-files listbox mb-xxl">
           @for (file of uploadedFiles; track file; let i3 = $index) {
             <li
-              class="uploaded-success-row listbox-item border-success"
+              class="uploaded-success-row listbox-item --file border-success"
               [ngClass]="{ 'ng-invalid': hasNameInErrors(i3) }"
             >
               <i class="fas fa-circle-check color-success"></i>
               <span class="listbox-item-content">
-                <input
-                  pInputText
-                  class="input-success-file"
-                  type="text"
-                  [formControl]="getNameControl(i3)"
-                  [readOnly]="file.inputReadonly"
-                />
+                {{ file.name }}
+         
                 <small class="listbox-item-description">
                   {{ formatSize(file.fileUploaded.size) }}
                 </small>

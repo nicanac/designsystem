@@ -9,7 +9,7 @@ import {
   HostListener,
 } from '@angular/core';
 import { InfUtils } from '../inf-utils';
-import { Subject, Subscription, debounceTime, fromEvent } from 'rxjs';
+import { Subject, Subscription, debounceTime, fromEvent, take } from 'rxjs';
 import { Sidebar } from 'primeng/sidebar';
 
 @Directive({
@@ -69,25 +69,30 @@ export class SwipeDirective implements AfterViewInit {
     if (!this.window.matchMedia('(hover: none)').matches) return;
     let touchStartListener: Subscription;
 
-    this._host.visibleChange.subscribe((visible: boolean) => {
-      if (visible) {
-        this.renderer.addClass(this._host.el.nativeElement, 'is-infSwipe-open');
-        touchStartListener = fromEvent(
-          this._host.container,
-          'touchstart',
-          this.onTouchStart.bind(this),
-        )
-          .pipe(this.destroy$())
-          .subscribe();
-      } else {
-        this.renderer.removeClass(
-          this._host.el.nativeElement,
-          'is-infSwipe-open',
-        );
-        this._host.transitionOptions = this._transitionOptions;
-        touchStartListener.unsubscribe();
-      }
-    });
+    this._host.visibleChange
+      .pipe(this.destroy$())
+      .subscribe((visible: boolean) => {
+        if (visible) {
+          this.renderer.addClass(
+            this._host.el.nativeElement,
+            'is-infSwipe-open',
+          );
+          touchStartListener = fromEvent(
+            this._host.container,
+            'touchstart',
+            this.onTouchStart.bind(this),
+          )
+            .pipe(this.destroy$())
+            .subscribe();
+        } else {
+          this.renderer.removeClass(
+            this._host.el.nativeElement,
+            'is-infSwipe-open',
+          );
+          this._host.transitionOptions = this._transitionOptions;
+          touchStartListener.unsubscribe();
+        }
+      });
   }
 
   onTouchStart(e: TouchEvent) {
@@ -102,15 +107,24 @@ export class SwipeDirective implements AfterViewInit {
       this.document,
       'touchmove',
       this.onTouchMove.bind(this),
-    ).subscribe();
+    )
+      .pipe(this.destroy$())
+      .subscribe();
     this.onTouchEndListener = fromEvent(
       this.document,
       'touchend',
       this.onTouchEnd.bind(this),
-    ).subscribe();
+    )
+      .pipe(take(1), this.destroy$())
+      .subscribe();
   }
 
   onTouchMove(e: any) {
+    if (
+      this._host.position === 'bottom' &&
+      this._host.container.querySelector('.--scrolling')
+    )
+      return;
     const touch = e.touches;
     // ensure swiping with one touch and not pinching
     if ((touch && touch.length > 1) || (e.scale && e.scale !== 1)) return;

@@ -6,8 +6,11 @@
     text-transform: uppercase;
     user-select: none;
     background-color: var(--theme-bg-items-hover);
-    border: solid var(--color-white) 1px;
     @include text-small;
+    
+    &:has(img) {
+        border: solid var(--color-white) 1px;
+    }
     
     &,
     .p-avatar-icon {

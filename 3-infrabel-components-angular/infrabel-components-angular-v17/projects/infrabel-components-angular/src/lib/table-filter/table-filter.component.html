@@ -1,19 +1,25 @@
-@if (filterDirectives() && filterDirectives().length > maxInlineFilters) {
+
+@if (sidebarDisplay) {
   <p-sidebar
+    #filterSidebar
     infSwipe
     [(visible)]="sidebarVisible"
     infScrollDetect=".p-sidebar-content"
     position="right"
+    [infScrollDetect]="filterSidebar"
+    [modal]="true"
+    [dismissible]="true"
   >
     <ng-template pTemplate="header">
-      <span class="far fa-icons mr-s"></span>
+      <span class="far fa-filter mr-s"></span>
       <h2>{{ 'infrabel.filters' | translate }}</h2>
     </ng-template>
+
     <ng-template pTemplate="content">
-      <div class="sidebar-filter-container">
+      <div class="form-group">
         @for (temp of filterDirectives(); track temp) {
-          <div class="sidebar-filter">
-            <span> {{ temp.infFilterField() }} </span>
+          <div class="input-wrapper">
+            <label>{{temp.filterLabel() | translate}}</label>
             <ng-content
               *ngTemplateOutlet="
                 temp.templateRef;
@@ -27,36 +33,79 @@
         }
       </div>
     </ng-template>
+
     <ng-template pTemplate="footer">
-      <ng-container
-        *ngTemplateOutlet="filterBtns; context: { isInSidebar: true }"
-      />
+      <p-button 
+      [label]="'infrabel.applyFilters' | translate"
+      (click)="submitFilters(true)"
+      ></p-button>
+      
+      <p-button
+      [label]="'infrabel.clearAll' | translate"
+      (click)="clearFilters(true)"
+        [text]="true"
+        [disabled]="nrOfNonemptyFilterFields() === 0"
+      ></p-button>
+
+      <p-button class="p-sidebar-backdrop" (click)="toggleSheet()">
+      </p-button>
     </ng-template>
   </p-sidebar>
-  <p-button
-    type="button"
-    (click)="toggleSheet()"
-  >
-    @if (nrOfActiveFilters()) {
-      {{ '(' + nrOfActiveFilters() + ') ' }}
-    }
-    {{ 'infrabel.filterV' | translate }}
-  </p-button>
+  <div class="filter-buttons">
+
+    <p-button
+    [label]="'infrabel.clearAll' | translate"
+    [text]="true"
+    (click)="clearFilters()"
+    [disabled]="nrOfActiveFilters() === 0 "
+    class="max-filterbreak:hidden"
+    ></p-button>
+    <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>
+    <p-button
+      type="button"
+      (click)="openSidebar()"
+      [outlined] = "true"
+      [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
+    >
+      {{'infrabel.filterV' | translate}}
+      @if ( nrOfActiveFilters() > 0 ) {
+        {{ '(' + nrOfActiveFilters() + ') ' }}
+      }
+      <i class="fa fa-filter"></i>
+    </p-button>
+  </div>
 } @else {
-  <div class="inline-filter-container">
-    @for (temp of filterDirectives(); track temp) {
-      <div class="inline-filter-element">
-        <ng-content
-          *ngTemplateOutlet="
-            temp.templateRef;
-            context: {
-              filterValueChanged: temp.filterValueChanged,
-              $implicit: temp.value()
-            }
-          "
-        ></ng-content>
-      </div>
-    }
+  <div class="table-header-action filterbreak:hidden">
+    <p-button
+      type="button"
+      (click)="toggleMobileInlineFilters()"
+      [outlined] = "true"
+      [styleClass]="(filtersSubmitted  && nrOfActiveFilters() > 0) || mobileInlineFiltersVisible  ? '--active' : ''"
+    >
+      {{'infrabel.filterV' | translate}}
+      @if (this.filtersSubmitted && nrOfActiveFilters()) {
+        {{ '(' + nrOfActiveFilters() + ') ' }}
+      }
+      <i class="fa fa-filter"></i>
+    </p-button>
+  </div>
+
+  <div class="inline-filter-container" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible }">
+    <div class="inline-filter-list">
+      @for (temp of filterDirectives(); track temp) {
+        <div class="inline-filter-element">
+          <ng-content
+            *ngTemplateOutlet="
+              temp.templateRef;
+              context: {
+                filterValueChanged: temp.filterValueChanged,
+                $implicit: temp.value()
+              }
+            "
+          ></ng-content>
+        </div>
+      }
+    </div>
 
     <div class="filter-buttons">
       <ng-container
@@ -73,14 +122,19 @@
   <p-button
     [label]="'infrabel.clearAll' | translate"
     [text]="true"
-    (click)="clearFilters()"
-    [disabled]="!nrOfActiveFilters()"
+    (click)="clearFilters(isInSidebar)"
+    [disabled]="nrOfNonemptyFilterFields() ===  0 "
   ></p-button>
+  <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
   <p-button
-    [label]="'infrabel.filterV' | translate"
-    (click)="submitFilters(isInSidebar)"
+    (click)="submitFilters()"
     [outlined]="!isInSidebar"
-    [disabled]="!nrOfActiveFilters()"
-  ></p-button>
+    [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''"
+    >
+    <span class="filterbreak:hidden">{{'infrabel.applyFilters' | translate}}</span>
+    <span class="max-filterbreak:hidden">{{'infrabel.filterV' | translate}}</span>
+    
+    <i class="fa fa-filter"></i>
+</p-button>
 </ng-template>
 

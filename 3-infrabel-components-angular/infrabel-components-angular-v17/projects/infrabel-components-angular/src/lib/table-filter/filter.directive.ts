@@ -12,6 +12,8 @@ export class FilterDirective {
 
   matchMode = input<string>(FilterMatchMode.CONTAINS);
 
+  filterLabel = input.required<string>();  
+  
   public value = signal(undefined);
 
   constructor(public templateRef: TemplateRef<any>) {}
@@ -21,6 +23,10 @@ export class FilterDirective {
     this.valueChanged.emit(value);
   };
 
+  public setValue( value: any) {
+    this.value.set(value);
+    this.valueChanged.emit(value);
+  }
   public reset() {
     this.value.set(undefined);
     this.valueChanged.emit(undefined);

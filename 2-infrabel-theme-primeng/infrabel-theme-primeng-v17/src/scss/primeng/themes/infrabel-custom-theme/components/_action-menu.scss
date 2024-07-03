@@ -101,7 +101,8 @@
       color: var(--theme-disabled-text);
     }
 
-    &.p-disabled {
+    &.p-disabled,
+    &:disabled {
       background-color: transparent;
       color: var(--theme-disabled-text);
       opacity: 0.8;

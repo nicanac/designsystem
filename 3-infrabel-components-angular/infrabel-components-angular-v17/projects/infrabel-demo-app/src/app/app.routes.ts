@@ -60,10 +60,10 @@ import {
   ErrorPageComponent,
   FallbackImageComponent,
   WelcomePageComponent,
-  TableFilterPageComponent
+  TableFilterPageComponent,
+  PasswordPageComponent,
 } from './demo-pages';
 import { EmailTemplateComponent } from './demo-pages/email-template/email-template.component';
-
 
 export enum StatusClass {
   TO_DEVELOP,
@@ -73,7 +73,6 @@ export enum StatusClass {
 }
 
 export const visualsMediaRoutes: Routes = [
-
   {
     path: 'app-name',
     component: AppnameLogoPageComponent,
@@ -140,30 +139,6 @@ export const actionRoutes: Routes = [
 ];
 export const formRoutes: Routes = [
   {
-    path: 'input-wrapper',
-    component: DemoInputWrapperComponent,
-    title: 'Input wrapper',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
-  },
-  {
-    path: 'input-text',
-    component: InputTextComponent,
-    title: 'Input Text',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'text-area',
-    component: TextAreaComponent,
-    title: 'Text area',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
-    path: 'dropdown',
-    component: DropdownComponent,
-    title: 'Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
-  },
-  {
     path: 'checkbox',
     component: CheckboxComponent,
     title: 'Checkbox',
@@ -185,19 +160,13 @@ export const formRoutes: Routes = [
     path: 'date-time-picker',
     component: DateTimePickerComponent,
     title: 'Date Time Picker',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'upload',
     component: FileUploadComponent,
     title: 'File Upload',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'input-wrapper',
-    component: DemoInputWrapperComponent,
-    title: 'Input Wrapper',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-text',
@@ -206,10 +175,16 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
-    path: 'dropdown',
-    component: DropdownComponent,
-    title: 'Select Dropdown',
-    data: { statusClass: StatusClass.VALIDATED },
+    path: 'input-wrapper',
+    component: DemoInputWrapperComponent,
+    title: 'Input Wrapper',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'password',
+    component: PasswordPageComponent,
+    title: 'Password input',
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'radio-button',
@@ -224,10 +199,16 @@ export const formRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED },
   },
   {
+    path: 'dropdown',
+    component: DropdownComponent,
+    title: 'Select Dropdown',
+    data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
     path: 'input-slider',
     component: SliderComponent,
     title: 'Slider',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'input-switch',
@@ -266,7 +247,7 @@ export const navigationRoutes: Routes = [
     path: 'header-navigation',
     component: HeaderNavigationComponent,
     title: 'Navigation Header',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 
   {
@@ -318,13 +299,7 @@ export const listTablesRoutes: Routes = [
     path: 'table',
     component: TableComponent,
     title: 'Table',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  },
-  {
-    path: 'filters',
-    component: TableFilterPageComponent,
-    title: 'Table Filters',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'bulk-actions',
@@ -340,9 +315,9 @@ export const listTablesRoutes: Routes = [
   },
   {
     path: 'filters',
-    component: EmptyPageComponent,
+    component: TableFilterPageComponent,
     title: 'Table Filters',
-    data: { statusClass: StatusClass.TO_DEVELOP },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -390,7 +365,7 @@ export const overlaysRoutes: Routes = [
     path: 'basket',
     component: BasketPageComponent,
     title: 'Basket Dropdown',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 
   {
@@ -409,7 +384,7 @@ export const overlaysRoutes: Routes = [
     path: 'sheet-dialog',
     component: SheetDialogComponent,
     title: 'Sheet dialog',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'toaster',
@@ -460,7 +435,7 @@ export const indicatorsRoutes: Routes = [
     path: 'scrollbar',
     component: ScrollbarPageComponent,
     title: 'Scrollbar',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'skeleton-loading',
@@ -486,7 +461,7 @@ export const layoutsRoutes: Routes = [
     path: 'error-page',
     component: ErrorPageComponent,
     title: 'Error page layout',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'email-template',
@@ -500,7 +475,7 @@ export const routes: Routes = [
   {
     path: '',
     component: WelcomePageComponent,
-    title: 'Design System' ,
+    title: 'Design System',
   },
 
   ...navigationRoutes,

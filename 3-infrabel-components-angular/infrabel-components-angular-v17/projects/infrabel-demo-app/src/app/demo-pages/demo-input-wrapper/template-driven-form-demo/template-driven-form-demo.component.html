@@ -1,12 +1,12 @@
-<h4>Template driven form</h4>
 <form
   (ngSubmit)="onSubmit()"
   #labelInputForm="ngForm"
+  class="form-group"
+  style="max-width: 40rem;"
 >
   <!-- ERRORTEXT -->
-  <strong>Required input with errorText</strong>
   <inf-input-wrapper
-    labelText="Label"
+    labelText="Required input with errorText"
     labelFor="required-label-input-form"
     errorText="This field is required."
     successText="This field is valid."
@@ -24,12 +24,10 @@
       [(ngModel)]="templateFormModel.requiredInputValue"
     />
   </inf-input-wrapper>
-  <p-divider />
 
   <!-- ERRORCONTENT -->
-  <strong>Required input with errorContent</strong>
   <inf-input-wrapper
-    labelText="Label"
+    labelText="Required input with errorContent"
     labelFor="required-input-content-form"
     [isDirty]="requiredInputContentForm.dirty"
     [isValid]="requiredInputContentForm.valid"
@@ -46,18 +44,17 @@
     />
     <ng-template #errorContent>
       <p>
-        <strong>This field </strong> is
-        <span style="color: red"> extremely</span> required.
+        This field is
+        <strong class="color-error"> extremely</strong> required.
       </p>
     </ng-template>
     <ng-template #successContent>
       <p>
-        <strong>This field </strong> is
-        <span style="color: green"> extremely</span> valid.
+        This field is
+        <strong class="color-success"> extremely</strong> valid.
       </p>
     </ng-template>
   </inf-input-wrapper>
-  <p-divider />
 
   <!-- BUTTONS -->
   <div class="button-group">
@@ -74,5 +71,6 @@
     >
   </div>
 </form>
+<br><br>
 <p>Value: {{ templateFormModel | json }}</p>
 <p [hidden]="!labelInputForm.submitted">Form Submitted</p>

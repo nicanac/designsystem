@@ -51,6 +51,14 @@ p-fileupload {
 }
 
 .file-upload-list {
+    gap: 0;
+
+    .listbox-item.--file {
+        &:not(:first-child) {
+            margin-top: var(--spacing-m);
+        }
+    }
+
     .p-inputtext {
         padding: 0;
     }

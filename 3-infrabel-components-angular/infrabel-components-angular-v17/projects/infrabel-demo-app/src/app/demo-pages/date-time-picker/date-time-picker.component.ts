@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject, Inject, OnInit } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
 import {
   FormBuilder,
@@ -33,10 +33,13 @@ import {
     DatesRangeDirective,
     JsonPipe,
   ],
+  providers: [DatesValidatorService],
   templateUrl: './date-time-picker.component.html',
   styleUrl: './date-time-picker.component.scss',
 })
 export class DateTimePickerComponent implements OnInit {
+  private datesValidator = inject(DatesValidatorService);
+
   minDate: Date;
   maxDate: Date;
 
@@ -80,8 +83,7 @@ export class DateTimePickerComponent implements OnInit {
   displayFormatTime = 'HH:mm:ss';
 
   constructor(
-    private formBuilder: FormBuilder,
-    @Inject('datesValidator') private datesValidator: DatesValidatorService,
+    private formBuilder: FormBuilder
   ) {
     this.minDate = new Date(2024, this.infCal10Value.getMonth() - 1, 1);
     this.maxDate = new Date(2024, this.infCal10Value.getMonth() + 3, 1);

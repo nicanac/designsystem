@@ -1,3 +1,13 @@
+p-fieldset {
+    width: 100%;
+
+    &:not(:first-child) {
+        .p-fieldset {
+            margin-top: var(--spacing-xxl);
+        }
+    }
+}
+
 .p-fieldset {
     border-radius: 0;
     border: none;
@@ -18,6 +28,7 @@
 }
 
 .p-fieldset-content {
-    padding: var(--spacing-l) 0 ;
+    padding: 0 ;
+    padding-top: var(--spacing-l);
     @include make-form-list;
 }
