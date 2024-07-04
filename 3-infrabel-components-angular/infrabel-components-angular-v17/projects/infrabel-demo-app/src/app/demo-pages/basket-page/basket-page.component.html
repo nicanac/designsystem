@@ -65,7 +65,10 @@
                 <div class="p-overlaypanel-navlink --basket flex-align-center">
                   @if (item.icon) {
                     <div class="p-overlaypanel-navlinkicon --basket">
-                      <i class="{{item.icon}}  bg-white color-blue" style="border: solid var(--theme-borders) 1px;"></i>
+                      <i
+                        class="{{ item.icon }}  bg-white color-blue"
+                        style="border: solid var(--theme-borders) 1px"
+                      ></i>
                     </div>
                   }
                   <div>
@@ -73,14 +76,14 @@
                     <h3 class="mb-s">
                       <i class="far fa-arrow-right mr-xs"></i>{{ item.title2 }}
                     </h3>
-                    <small class="mb-xs">{{ item.itemDate | date: 'dd/MM/YYYY' }}</small>
-                    <small
+                    <small class="mb-xs">{{
+                      item.itemDate | date: 'dd/MM/YYYY'
+                    }}</small>
+                    <small>
+                      {{ item.fromHour | date: 'H:mm' }}
+                      {{ 'infrabel.to' | translate }}
+                      {{ item.toHour | date: 'H:mm' }}</small
                     >
-                    {{ item.fromHour | date: 'H:mm' }}
-                    {{ 'infrabel.to' | translate }}
-                    {{ item.toHour | date: 'H:mm' }}</small
-                    >
-                   
                   </div>
                   <p-button
                     icon="far fa-trash"
