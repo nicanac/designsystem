@@ -11,6 +11,7 @@
       [ngModel]="selectedCountry()"
       [ngModelOptions]="{ standalone: true }"
       (onChange)="selectCountryFromDropdown($event, inputField)"
+      (onHide)="dd.resetFilter()"
       class="--input-small"
     >
       <ng-template
@@ -22,7 +23,7 @@
           +{{ country.dialCode }}
         </div>
       </ng-template>
-  
+
       <ng-template
         let-country
         pTemplate="item"
@@ -49,42 +50,42 @@
   />
 </div>
 
-  @if (isTouched() && validations()?.required) {
-    <div
-      [id]="ariaDescribedby()"
-      class="input-helper"
-    >
-      <i class="fa-regular fa-exclamation --error"></i>
-      <p>
-        {{
-          'infrabel.required'
-            | translate: { fieldName: fieldName() | translate | lowercase }
-        }}
-      </p>
-    </div>
-  } @else if (
-    isTouched() &&
-    isBlurred() &&
-    value &&
-    helpTextPhone1 &&
-    validations()?.invalidFormat
-  ) {
-    <div
-      [id]="ariaDescribedby()"
-      class="input-helper"
-    >
-      <i
-        class="far"
-        [ngClass]="
-          !!validations() ? 'fa-exclamation --error' : 'fa-check --success'
-        "
-      ></i>
-      <p>
-        {{ 'infrabel.phone.formatFalidation' | translate }}
-        {{ helpTextPhone1() }}
-        @if (helpTextPhone2()) {
-          {{ 'infrabel.phone.or' | translate }} {{ helpTextPhone2() }}
-        }
-      </p>
-    </div>
-  }
+@if (isTouched() && validations()?.required) {
+  <div
+    [id]="ariaDescribedby()"
+    class="input-helper"
+  >
+    <i class="fa-regular fa-exclamation --error"></i>
+    <p>
+      {{
+        'infrabel.required'
+          | translate: { fieldName: fieldName() | translate | lowercase }
+      }}
+    </p>
+  </div>
+} @else if (
+  isTouched() &&
+  isBlurred() &&
+  value &&
+  helpTextPhone1 &&
+  validations()?.invalidFormat
+) {
+  <div
+    [id]="ariaDescribedby()"
+    class="input-helper"
+  >
+    <i
+      class="far"
+      [ngClass]="
+        !!validations() ? 'fa-exclamation --error' : 'fa-check --success'
+      "
+    ></i>
+    <p>
+      {{ 'infrabel.phone.formatFalidation' | translate }}
+      {{ helpTextPhone1() }}
+      @if (helpTextPhone2()) {
+        {{ 'infrabel.phone.or' | translate }} {{ helpTextPhone2() }}
+      }
+    </p>
+  </div>
+}
