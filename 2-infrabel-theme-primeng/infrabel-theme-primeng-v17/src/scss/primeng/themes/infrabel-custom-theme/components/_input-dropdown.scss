@@ -85,7 +85,7 @@ chevrondownicon,
 
 .p-dropdown-items {
     padding: 0;
-    padding-right: var(--spacing-s);
+    // padding-right: var(--spacing-s);
 }
 
 p-dropdownitem {
@@ -137,10 +137,6 @@ p-dropdownitem {
         &:hover {
             background-color: var(--theme-bg-items-hover);
         }
-
-        // &.p-focus:not(.is-focused) {
-        //     background-color: var(--theme-bg-items-hover);
-        // }
     }
 }
 
@@ -151,7 +147,6 @@ p-dropdownitem {
     }
 
     &:has(searchicon) {
-
         &::after {
             content:"\f002";
             font-family: 'Font Awesome 6 Pro';
@@ -182,6 +177,11 @@ p-dropdown.--selected-hidden .p-dropdown {
 p-dropdown.--input-small .p-dropdown .p-inputtext {
     min-width: auto;
     padding-right: calc(var(--spacing-m) + .6rem + var(--spacing-m));
+
+    &.p-dropdown-filter {
+        padding-right: var(--spacing-m);
+        padding-left: calc(var(--spacing-m) + 1rem + var(--spacing-m));
+    }
 }
 
 p-dropdown.--language-header .p-dropdown {
