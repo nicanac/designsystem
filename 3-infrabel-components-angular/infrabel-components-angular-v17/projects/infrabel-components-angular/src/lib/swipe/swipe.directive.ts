@@ -7,6 +7,7 @@ import {
   AfterViewInit,
   HostBinding,
   HostListener,
+  OnInit,
 } from '@angular/core';
 import { InfUtils } from '../inf-utils';
 import { Subject, Subscription, debounceTime, fromEvent, take } from 'rxjs';
@@ -16,7 +17,11 @@ import { Sidebar } from 'primeng/sidebar';
   selector: '[infSwipe]',
   standalone: true,
 })
-export class SwipeDirective implements AfterViewInit {
+/**
+ * Directive that enables swipe functionality for a sidebar component.
+ * It allows the sidebar to be closed by touch gestures on small devices.
+ */
+export class SwipeDirective implements OnInit, AfterViewInit {
   resize$ = new Subject<void>();
   private window: Window;
   private destroy$ = InfUtils.destroy();
@@ -45,8 +50,6 @@ export class SwipeDirective implements AfterViewInit {
     this.resize$
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() => this.resize());
-
-    this.resize();
   }
   get position() {
     return this._position;
@@ -63,6 +66,10 @@ export class SwipeDirective implements AfterViewInit {
   @HostListener('window:resize')
   onResize(): void {
     this.resize$.next();
+  }
+
+  ngOnInit() {
+    this.resize();
   }
 
   ngAfterViewInit(): void {
@@ -147,7 +154,7 @@ export class SwipeDirective implements AfterViewInit {
       if (
         this._host.styleClass !== 'mobile-navigation' &&
         this.window.outerWidth <= 479 &&
-        this.window.matchMedia('(hover: none)').matches
+        this.window.matchMedia('(hover: none)')?.matches
       ) {
         this._position = 'bottom';
         this.isVertical = true;

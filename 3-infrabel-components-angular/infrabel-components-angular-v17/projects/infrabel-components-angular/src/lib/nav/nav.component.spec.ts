@@ -53,11 +53,11 @@ describe('NavComponent', () => {
 
     await fixture.whenStable();
   });
-
   afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
+
     mockItems = [];
-    fixture.componentRef.setInput('model', []);
-    fixture.detectChanges();
   });
   it('should create NavComponent', () => {
     expect(component).toBeTruthy();
@@ -626,20 +626,20 @@ describe('NavComponent', () => {
           // Act
           component.clickItem(event, item, subMenu);
           if (item)
-          try {
-            // Assert
-            expect(component.onClickItem.emit).toHaveBeenCalledWith({
-              event: event,
-              item: item,
-              subMenu: subMenu,
-            });
-          } catch (error) {
-            throw new Error(
-              `Test failed for case: ${title}.\n${
-                error instanceof Error ? error.message : error
-              }`,
-            );
-          }
+            try {
+              // Assert
+              expect(component.onClickItem.emit).toHaveBeenCalledWith({
+                event: event,
+                item: item,
+                subMenu: subMenu,
+              });
+            } catch (error) {
+              throw new Error(
+                `Test failed for case: ${title}.\n${
+                  error instanceof Error ? error.message : error
+                }`,
+              );
+            }
         },
       );
     });

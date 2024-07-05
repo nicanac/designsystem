@@ -1,13 +1,11 @@
-import {
-  CUSTOM_ELEMENTS_SCHEMA,
-  Component,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { SwipeDirective } from './swipe.directive';
 import { Sidebar, SidebarModule } from 'primeng/sidebar';
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
+import { DOCUMENT } from '@angular/common';
+
 const sendTouchEvent = (
   x: number,
   y: number,
@@ -53,22 +51,19 @@ const sendTouchEvent = (
 class TestSwipeComponent {
   visible = false;
 }
+
 describe('SwipeDirective', () => {
   let fixture: ComponentFixture<TestSwipeComponent>;
   let component: TestSwipeComponent;
   let sidebar: Sidebar;
   let directive: SwipeDirective;
-  const maxX = 400;
-  const maxY = 768;
+  let mockDocument: Document;
+
   beforeEach(async () => {
-    TestBed.configureTestingModule({
-      imports: [
-        NoopAnimationsModule,
-        SidebarModule,
-        SwipeDirective,
-        TestSwipeComponent,
-      ],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
+    mockDocument = document;
+    await TestBed.configureTestingModule({
+      imports: [NoopAnimationsModule, SidebarModule, TestSwipeComponent],
+      providers: [{ provide: DOCUMENT, useValue: mockDocument }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestSwipeComponent);
@@ -77,10 +72,15 @@ describe('SwipeDirective', () => {
     directive = fixture.debugElement
       .query(By.directive(SwipeDirective))
       .injector.get(SwipeDirective);
-    // @ts-ignore
-    directive.window.outerWidth = maxX;
-    // @ts-ignore
-    directive.window.outerHeight = maxY;
+    jest
+      // @ts-ignore
+      .spyOn(directive.window, 'outerWidth', 'get')
+      .mockImplementation(() => 400);
+    jest
+      // @ts-ignore
+      .spyOn(directive.window, 'outerHeight', 'get')
+      .mockImplementation(() => 768);
+
     // @ts-ignore
     Object.defineProperty(directive.window, 'matchMedia', {
       writable: true,
@@ -88,8 +88,8 @@ describe('SwipeDirective', () => {
         matches: true,
         media: query,
         onchange: null,
-        addListener: jest.fn(), // deprecated
-        removeListener: jest.fn(), // deprecated
+        addListener: jest.fn(), // Deprecated
+        removeListener: jest.fn(), // Deprecated
         addEventListener: jest.fn(),
         removeEventListener: jest.fn(),
         dispatchEvent: jest.fn(),
@@ -98,25 +98,25 @@ describe('SwipeDirective', () => {
     fixture.detectChanges();
   });
 
-  afterEach(async () => {});
-
   it('should create an instance', () => {
     expect(component).toBeTruthy();
   });
 
   it('should have default position as bottom if no class "mobile-navigation"', () => {
-    expect(sidebar.position).toBe('bottom');
+    expect(directive.position).toBe('bottom');
   });
 
-  it('should translateY the sidebar', () => {
+  it('should translateY the sidebar on swipe', () => {
+    // @ts-ignore
+    const setStyle = jest.spyOn(directive.renderer, 'setStyle');
     // @ts-ignore
     directive.resize();
     component.visible = true;
     jest.useFakeTimers();
     fixture.detectChanges();
     jest.advanceTimersByTime(150);
-    const myElement = sidebar.container;
 
+    const myElement = sidebar.container;
     sendTouchEvent(2, 2, myElement, 'touchstart');
     fixture.detectChanges();
     sendTouchEvent(300, 700, myElement, 'touchmove');
@@ -125,18 +125,24 @@ describe('SwipeDirective', () => {
     fixture.detectChanges();
     jest.advanceTimersByTime(150);
     jest.useRealTimers();
-    expect(myElement.getAttribute('style')).toContain(`translateY(${maxY}px)`);
+
+    expect(setStyle).toHaveBeenCalledWith(
+      myElement,
+      'transform',
+      'translateY(768px)',
+    );
   });
-  it('should close the sidebar', () => {
-    const close = jest.spyOn(sidebar, 'close');
+
+  it('should close the sidebar on swipe end', () => {
+    const closeSpy = jest.spyOn(sidebar, 'close');
     // @ts-ignore
     directive.resize();
     component.visible = true;
     jest.useFakeTimers();
     fixture.detectChanges();
     jest.advanceTimersByTime(150);
-    const myElement = sidebar.container;
 
+    const myElement = sidebar.container;
     sendTouchEvent(2, 2, myElement, 'touchstart');
     fixture.detectChanges();
     sendTouchEvent(300, 700, myElement, 'touchmove');
@@ -145,6 +151,24 @@ describe('SwipeDirective', () => {
     fixture.detectChanges();
     jest.advanceTimersByTime(300);
     jest.useRealTimers();
-    expect(close).toHaveBeenCalled();
+
+    expect(closeSpy).toHaveBeenCalled();
+  });
+
+  it('should add and remove "is-infSwipe-open" class based on visibility', () => {
+    // @ts-ignore
+    const addClass = jest.spyOn(directive.renderer, 'addClass');
+    // @ts-ignore
+    const removeClass = jest.spyOn(directive.renderer, 'removeClass');
+    directive.ngAfterViewInit();
+    component.visible = true;
+    fixture.detectChanges();
+
+    expect(addClass).toHaveBeenCalled();
+
+    component.visible = false;
+    fixture.detectChanges();
+
+    expect(removeClass).toHaveBeenCalled();
   });
 });

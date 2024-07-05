@@ -38,6 +38,10 @@ describe('ShoppingBasketComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
+  });
 
   it('should create', () => {
     expect(component).toBeTruthy();

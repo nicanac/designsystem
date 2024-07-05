@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ThemeSwitchComponent } from './theme-switch.component';
 import { ThemeSwitchService } from './theme-switch.service';
 import { DOCUMENT } from '@angular/common';
-import { Renderer2 } from '@angular/core';
 import { of } from 'rxjs';
 
 describe('ThemeSwitchComponent', () => {
@@ -10,7 +9,6 @@ describe('ThemeSwitchComponent', () => {
   let fixture: ComponentFixture<ThemeSwitchComponent>;
   let mockDocument: Document;
   let mockThemeSwitchService: jest.Mocked<ThemeSwitchService>;
-  let mockRenderer: jest.Mocked<Renderer2>;
 
   beforeEach(async () => {
     mockDocument = document;
@@ -32,6 +30,10 @@ describe('ThemeSwitchComponent', () => {
     fixture = TestBed.createComponent(ThemeSwitchComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
   });
 
   it('should create', () => {

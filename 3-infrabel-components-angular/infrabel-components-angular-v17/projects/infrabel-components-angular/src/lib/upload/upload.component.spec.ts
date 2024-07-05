@@ -96,6 +96,8 @@ describe('UploadComponent', () => {
 
   afterEach(() => {
     httpMock.verify();
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
   });
 
   const fqs = (selector: string) =>

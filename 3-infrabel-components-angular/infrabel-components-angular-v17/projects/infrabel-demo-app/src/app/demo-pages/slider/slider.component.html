@@ -2,73 +2,71 @@
   <h2 class="section-title">Form Elements</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box --large">
-    <div style="width: 100%; max-width: 50rem;">
+    <div style="width: 100%; max-width: 50rem">
       <p-slider
-      [(ngModel)]="value0"
-      [infSlider]="value0"
-      [showInput] = "false"
-      [showTooltip] = "true"
-      [unit]="unit"
+        [(ngModel)]="value0"
+        [infSlider]="value0"
+        [unit]="unit"
+        showTooltip
+        hideInput
       />
     </div>
   </div>
   <div class="section-box">
-      <p-slider
+    <p-slider
       [(ngModel)]="value6"
       [infSlider]="value6"
-      [showInput] = "false"
-      [showTooltip] = "true"
       inputId="id0"
       [unit]="unit"
       [min]="min"
       [max]="max"
       [range]="true"
       [step]="50"
-        />
-    </div>
+      showTooltip
+      hideInput
+    />
+  </div>
   <div class="section-box">
-      <p-slider
+    <p-slider
       [(ngModel)]="rangeValues0"
       [infSlider]="rangeValues0"
-      [showInput] = "false"
-      [showTooltip] = "true"
       inputId="id0"
       [unit]="unit"
       [min]="min"
       [max]="max"
       [range]="true"
       [step]="125"
-      [displayStepLabels]="true"
-
-        />
+      showTooltip
+      hideInput
+    />
   </div>
 
   <h3 class="section-title --subtitle">Slider with input</h3>
   <div class="section-box">
     <p-slider
-    [(ngModel)]="value1"
-    [infSlider]="value1"
-    label="Price"
-    inputId="id1"
+      [(ngModel)]="value1"
+      [infSlider]="value1"
+      label="Price"
+      inputId="id1"
       [unit]="unit"
       [min]="0"
       [max]="max"
-      />
-  </div>
-  
-  <div class="section-box">
-    <p-slider
-    label="Price"
-    [(ngModel)]="rangeValues1"
-    [infSlider]="rangeValues1"
-    inputId="id6"
-    [unit]="unit"
-    [min]="min"
-    [max]="max"
-    [range]="true"
     />
   </div>
-  
+
+  <div class="section-box">
+    <p-slider
+      label="Price"
+      [(ngModel)]="rangeValues1"
+      [infSlider]="rangeValues1"
+      inputId="id6"
+      [unit]="unit"
+      [min]="min"
+      [max]="max"
+      [range]="true"
+    />
+  </div>
+
   <h3 class="section-title --subtitle">Stepped Slider</h3>
   <div class="section-box">
     <p-slider
@@ -96,7 +94,7 @@
       [step]="100"
     />
   </div>
-  
+
   <h3 class="section-title --subtitle">Display Step Labels</h3>
   <div class="section-box">
     <p-slider
@@ -108,7 +106,7 @@
       [min]="0"
       [max]="max"
       [step]="125"
-      [displayStepLabels]="true"
+      displayStepLabels
     />
   </div>
 
@@ -123,7 +121,7 @@
       [max]="max"
       [range]="true"
       [step]="100"
-      [displayStepLabels]="true"
+      displayStepLabels
     />
   </div>
 
@@ -142,8 +140,10 @@
     />
   </div>
 
-
-  <p class="mt-xxl" style="color: var(--theme-functional-error); grid-column: 1 / -1">
+  <p
+    class="mt-xxl"
+    style="color: var(--theme-functional-error); grid-column: 1 / -1"
+  >
     Note: If you type a value in the input of Sliders with snapping steps, the
     value might be updated on blur to correspond to the step: ex: if the value
     is 151 and steps are 100, value will be adapted to 200. if the value is 249,
@@ -151,5 +151,3 @@
   </p>
 </section>
 
-
-  

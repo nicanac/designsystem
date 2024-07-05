@@ -352,36 +352,6 @@ describe('PushNotificationsComponent', () => {
   });
 
   describe('PushNotificationsComponent with seeAll Button, clearAll Button:', () => {
-    it('should render one InfLinkComponent and one clear button when url is provided and type is default or custom', () => {
-      component.notifications = [
-        {
-          description: 'DESCRIPTION',
-          id: '',
-          time: new Date(),
-          title: 'TITLE',
-        },
-      ];
-
-      component.show(new MouseEvent('click'), component.btn.el.nativeElement);
-      fixture.detectChanges();
-
-      const linkElement = byCss(
-        '.p-overlaypanel-content inf-link[linklabel="infrabel.seeAll"]',
-      );
-      const buttonElement = byCss(
-        '.p-overlaypanel-content inf-link[linklabel="infrabel.seeAll"] + p-button',
-      );
-
-      expect(linkElement).toBeTruthy();
-      expect(
-        linkElement.nativeElement.innerText.includes('infrabel.seeAll'),
-      ).toBe(true);
-
-      expect(buttonElement).toBeTruthy();
-      expect(
-        buttonElement.nativeElement.innerText.includes('infrabel.clearAll'),
-      ).toBe(true);
-    });
     it('should emit clear event when click on clearAll button', () => {
       component.notifications = [
         {

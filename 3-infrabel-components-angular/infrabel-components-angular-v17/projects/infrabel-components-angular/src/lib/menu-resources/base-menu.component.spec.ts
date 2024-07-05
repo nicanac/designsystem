@@ -1,7 +1,7 @@
 import { BaseMenuComponent } from './base-menu.component';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MenuState } from './menu-state';
-import { BehaviorSubject} from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { LinkComponent } from '../link/link.component';
 import { Button } from 'primeng/button';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
@@ -43,6 +43,11 @@ describe('BaseMenuComponent', () => {
     fixture = TestBed.createComponent(BaseMenuComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+    fixture.destroy(); // Ensure the fixture is properly destroyed
   });
   it('should create BaseMenuComponent', () => {
     expect(component).toBeTruthy();
@@ -888,3 +893,4 @@ describe('TestMenuComponent includes BaseMenuComponent with "toggleExpanded" met
     });
   });
 });
+

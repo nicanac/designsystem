@@ -16,7 +16,6 @@ import { InfUtils } from '../inf-utils';
 import { Calendar } from 'primeng/calendar';
 import { Menu } from 'primeng/menu';
 import { OverlayPanel } from 'primeng/overlaypanel';
-import { TieredMenu } from 'primeng/tieredmenu';
 export enum overlayCls {
   TOP = 'p-overlay--is-top',
   RIGHT = 'p-overlay--is-right',
@@ -77,9 +76,6 @@ export class OverlayDirective {
         host instanceof MultiSelect ? host.onPanelHide : host.onHide;
 
       switch (true) {
-        case host instanceof TieredMenu:
-          this.handleTieredMenu();
-          break;
         case host instanceof OverlayPanel:
           this.handleOverlayPanel();
           break;

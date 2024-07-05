@@ -51,6 +51,9 @@ describe('OverlayMenuState', () => {
     onShowSubject = new Subject<void>();
     overlayMenuState = TestBed.inject(OverlayMenuState);
   });
+  afterEach(() => {
+    jest.clearAllMocks(); // Clear all mocks to ensure no interference between tests
+  });
 
   describe('subscribeToOverlay method', () => {
     it('should focus on the first focusable element when overlay is shown', () => {
@@ -174,3 +177,4 @@ describe('OverlayMenuState', () => {
     });
   });
 });
+
