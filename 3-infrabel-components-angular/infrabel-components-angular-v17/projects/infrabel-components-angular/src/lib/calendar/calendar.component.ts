@@ -438,6 +438,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
+    this.inputMaskField.focus();
   }
 
   /**
@@ -448,6 +449,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
+    this.inputMaskField.focus();
   }
 
   /**

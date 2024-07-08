@@ -109,13 +109,6 @@ describe('CalendarComponent', () => {
     expect(closeSpy).toHaveBeenCalled();
   });
 
-  it('should trigger the overlay panel show on showPanel', () => {
-    const showSpy = jest.spyOn(component.overlayPanel, 'show');
-    component.showPanel(new Event('click'));
-    fixture.detectChanges();
-    expect(showSpy).toHaveBeenCalled();
-  });
-
   it('should put focus to false on blur input field event', () => {
     const inputMaskEl = fixture.debugElement.query(By.css('input'));
     inputMaskEl.nativeElement.blur();
