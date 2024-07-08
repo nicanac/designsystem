@@ -3,21 +3,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LanguageSwitchComponent } from './language-switch.component';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-  TranslateService,
-} from '@ngx-translate/core';
+
 import { DropdownModule } from 'primeng/dropdown';
 import { StorageKey } from '../storage-key.enum';
 import { LanguageService } from './language.service';
 import { Language } from './language.enum';
+import { getTranslocoModule } from '../test-utils';
 
 describe('LanguageSwitchComponent', () => {
   let component: LanguageSwitchComponent;
   let fixture: ComponentFixture<LanguageSwitchComponent>;
-  let languageService: LanguageService;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -26,17 +21,10 @@ describe('LanguageSwitchComponent', () => {
         DropdownModule,
         NgClass,
         FormsModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
+
+        getTranslocoModule(),
       ],
-      providers: [
-        TranslateService,
-        { provide: LanguageService, use: languageService },
-      ],
+      providers: [LanguageService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LanguageSwitchComponent);
@@ -58,7 +46,7 @@ describe('LanguageSwitchComponent', () => {
 
     expect(component.selectedLang).toEqual(Language.FR);
     // @ts-ignore
-    expect(component.translate.currentLang).toEqual(Language.FR);
+    expect(component.translocoService.getActiveLang()).toEqual(Language.FR);
     // @ts-ignore
     expect(component.document.querySelector('html').lang).toEqual(Language.FR);
   });

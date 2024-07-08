@@ -10,7 +10,7 @@ import {
   OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'demo-search-bar-big',
@@ -22,7 +22,7 @@ import { TranslateModule } from '@ngx-translate/core';
     DemoPageTitleComponent,
     FormsModule,
     OverlayDirective,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',

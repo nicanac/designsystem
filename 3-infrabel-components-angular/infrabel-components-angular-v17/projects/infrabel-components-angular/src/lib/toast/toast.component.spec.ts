@@ -3,12 +3,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
 import { LinkComponent } from '../link/link.component';
 import { ToastComponent } from './toast.component';
 import { ToastSeverity } from './toast.severity';
+import { getTranslocoModule } from '../test-utils';
 
 describe('ToasterComponent', () => {
   let component: ToastComponent;
@@ -27,7 +27,7 @@ describe('ToasterComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         LinkComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
         RouterModule.forRoot(routes),
       ],
     }).compileComponents();
@@ -36,7 +36,7 @@ describe('ToasterComponent', () => {
         ToastComponent,
         NoopAnimationsModule,
         LinkComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
         RouterModule.forRoot(routes),
       ],
       providers: [MessageService],

@@ -1,9 +1,9 @@
 import { Button } from 'primeng/button';
 import { Component, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputGroupModule } from 'primeng/inputgroup';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-search-nav',
@@ -13,7 +13,7 @@ import { InputGroupModule } from 'primeng/inputgroup';
     FormsModule,
     InputGroupModule,
     InputTextModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './search-nav.component.html',
   styleUrl: './search-nav.component.scss',

@@ -8,7 +8,6 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
 import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
@@ -18,6 +17,7 @@ import { InfBadgeDirective } from '../badge/badge.directive';
 import { CounterDirective } from '../counter/counter.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 export interface ShoppingBasketItem {
   id: string;
@@ -41,7 +41,7 @@ export interface ShoppingBasketItem {
     InputNumberModule,
     OverlayDirective,
     OverlayPanelModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './shopping-basket.component.html',
   styleUrl: './shopping-basket.component.scss',

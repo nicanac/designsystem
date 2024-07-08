@@ -1,64 +1,135 @@
-<ng-container
-  *ngTemplateOutlet="
-    groupTemplate;
-    context: {
-      items: model(),
-      level: 0
-    }
-  "
-/>
-<ng-template
-  #groupTemplate
-  let-items="items"
-  let-level="level"
-  ><ul
-    role="menu"
-    [ngClass]="level === 1 && styleClass()"
-    [class]="
-      classPrefix() + '__list ' + classPrefix() + '__list--level-' + level
+<ng-container *transloco="let t"
+  ><ng-container
+    *ngTemplateOutlet="
+      groupTemplate;
+      context: {
+        items: model(),
+        level: 0,
+      }
     "
+  />
+  <ng-template
+    #groupTemplate
+    let-items="items"
+    let-level="level"
   >
-    @for (item of items; track item) {
-      @if (item.separator) {
-        <li
-          [class]="classPrefix() + '__separator'"
-          role="separator"
-        ></li>
-      } @else {
-        <li [class]="classPrefix() + '__item ' + classPrefix() + '__item--level-' + level ">
-          @if (item.inputSwitch) {
-            @if (itemSwitchTemplate) {
-              <ng-template
-                *ngTemplateOutlet="
-                  itemSwitchTemplate();
-                  context: { $implicit: item }
+    <ul
+      role="menu"
+      [ngClass]="level === 1 && styleClass()"
+      [class]="
+        classPrefix() + '__list ' + classPrefix() + '__list--level-' + level
+      "
+    >
+      @for (item of items; track item) {
+        @if (item.separator) {
+          <li
+            [class]="classPrefix() + '__separator'"
+            role="separator"
+          ></li>
+        } @else {
+          <li
+            [class]="
+              classPrefix() +
+              '__item ' +
+              classPrefix() +
+              '__item--level-' +
+              level
+            "
+          >
+            @if (item.inputSwitch) {
+              @if (itemSwitchTemplate) {
+                <ng-template
+                  *ngTemplateOutlet="
+                    itemSwitchTemplate();
+                    context: { $implicit: item }
+                  "
+                ></ng-template>
+              } @else {
+                Please add &lt;ng-template infTemplate="itemSwitch"&gt;
+              }
+            } @else if (item.routerLink || item.url) {
+              <inf-link
+                [displayAsButton]="
+                  item.isShowAll || (level === 0 && isHeader())
                 "
-              ></ng-template>
-            } @else {
-              Please add &lt;ng-template infTemplate="itemSwitch"&gt;
-            }
-          } @else if (item.routerLink || item.url) {
-            <inf-link
-              [displayAsButton]="item.isShowAll || (level === 0 && isHeader())"
-              [url]="item.url ?? item.routerLink"
-              [icon]="item.icon"
-              [linkLabel]="item.label"
-              [styleClass]="
-                classPrefix() +
-                '__link ' +
-                classPrefix() +
-                '__link--level-' +
-                level +
-                (item.isShowAll ? ' p-button p-button-link' : '')
-              "
-              (onClick)="clickItem($event, item)"
-              (keydown)="keydown($event)"
-            />
-          } @else if (item.items) {
-            @if (level === 0) {
+                [url]="item.url ?? item.routerLink"
+                [icon]="item.icon"
+                [linkLabel]="item.label"
+                [styleClass]="
+                  classPrefix() +
+                  '__link ' +
+                  classPrefix() +
+                  '__link--level-' +
+                  level +
+                  (item.isShowAll ? ' p-button p-button-link' : '')
+                "
+                (onClick)="clickItem($event, item)"
+                (keydown)="keydown($event)"
+              />
+            } @else if (item.items) {
+              @if (level === 0) {
+                <button
+                  pButton
+                  #btn
+                  [class]="
+                    classPrefix() +
+                    '__link ' +
+                    classPrefix() +
+                    '__link--level-' +
+                    level
+                  "
+                  type="button"
+                  [disabled]="item.disabled"
+                  [attr.aria-expanded]="item.expanded"
+                  [label]="t(item.label)"
+                  [icon]="item.icon"
+                  [ngClass]="{ '--expanded': item.expanded }"
+                  (click)="clickItem($event, item, subMenu)"
+                  (keydown)="keydown($event)"
+                ></button>
+              } @else {
+                <ng-container
+                  *ngTemplateOutlet="
+                    title;
+                    context: {
+                      $implicit: item,
+                    }
+                  "
+                />
+              }
+
+              <div
+                #subMenu
+                [class]="
+                  classPrefix() +
+                  '__submenu-wrapper ' +
+                  classPrefix() +
+                  '__submenu-wrapper--level-' +
+                  level
+                "
+                [hidden]="level === 0 && !item.expanded"
+                (keydown)="!!btn() && keydown($event, btn())"
+              >
+                <div
+                  [class]="
+                    classPrefix() + '__submenu-wrapper__content--level-' + level
+                  "
+                >
+                  <ng-container
+                    *ngTemplateOutlet="
+                      groupTemplate;
+                      context: {
+                        items: item.items,
+                        level: level + 1,
+                      }
+                    "
+                  />
+                </div>
+              </div>
+            } @else if (item.command || item.disabled) {
               <button
                 pButton
-                #btn
+                type="button"
                 [class]="
                   classPrefix() +
                   '__link ' +
@@ -66,13 +137,10 @@
                   '__link--level-' +
                   level
                 "
-                type="button"
                 [disabled]="item.disabled"
-                [attr.aria-expanded]="item.expanded"
-                [label]="item.label | translate"
+                [label]="t(item.label)"
                 [icon]="item.icon"
-                [ngClass]="{ '--expanded': item.expanded }"
-                (click)="clickItem($event, item, subMenu)"
+                (click)="clickItem($event, item)"
                 (keydown)="keydown($event)"
               ></button>
             } @else {
@@ -80,81 +148,26 @@
                 *ngTemplateOutlet="
                   title;
                   context: {
-                    $implicit: item
+                    $implicit: item,
                   }
                 "
               />
             }
-
-            <div
-              #subMenu
-              [class]="
-                classPrefix() +
-                '__submenu-wrapper ' +
-                classPrefix() +
-                '__submenu-wrapper--level-' +
-                level
-              "
-              [hidden]="level === 0 && !item.expanded"
-              (keydown)="!!btn() && keydown($event, btn())"
-            >
-              <div
-                [class]="
-                  classPrefix() + '__submenu-wrapper__content--level-' + level
-                "
-              >
-                <ng-container
-                  *ngTemplateOutlet="
-                    groupTemplate;
-                    context: {
-                      items: item.items,
-                      level: level + 1
-                    }
-                  "
-                />
-              </div>
-            </div>
-          } @else if (item.command || item.disabled) {
-            <button
-              pButton
-              type="button"
-              [class]="
-                classPrefix() +
-                '__link ' +
-                classPrefix() +
-                '__link--level-' +
-                level
-              "
-              [disabled]="item.disabled"
-              [label]="item.label | translate"
-              [icon]="item.icon"
-              (click)="clickItem($event, item)"
-              (keydown)="keydown($event)"
-            ></button>
-          } @else {
-            <ng-container
-              *ngTemplateOutlet="
-                title;
-                context: {
-                  $implicit: item
-                }
-              "
-            />
-          }
-        </li>
+          </li>
+        }
       }
-    }
-  </ul>
-</ng-template>
+    </ul>
+  </ng-template>
 
-<ng-template
-  #title
-  let-item
->
-  <h2 [class]="classPrefix() + '__title'">
-    @if (item.icon) {
-      <i [class]="item.icon"></i>
-    }
-    {{ item.label }}
-  </h2>
-</ng-template>
+  <ng-template
+    #title
+    let-item
+  >
+    <h2 [class]="classPrefix() + '__title'">
+      @if (item.icon) {
+        <i [class]="item.icon"></i>
+      }
+      {{ t(item.label) }}
+    </h2>
+  </ng-template>
+</ng-container>

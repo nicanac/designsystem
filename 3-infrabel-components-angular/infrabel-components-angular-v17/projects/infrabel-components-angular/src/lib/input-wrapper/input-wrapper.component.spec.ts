@@ -7,8 +7,8 @@ import {
   Renderer2,
   ViewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { InputWrapperComponent } from './input-wrapper.component';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   template: ` <inf-input-wrapper
@@ -18,6 +18,7 @@ import { InputWrapperComponent } from './input-wrapper.component';
     [optional]="optional"
   >
     <input
+      #input
       id="label-input"
       type="text"
       pInputText
@@ -57,7 +58,7 @@ describe('InputWrapperComponent', () => {
         NgTemplateOutlet,
         InputWrapperComponent,
         TestInputWrapperComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
       ],
       providers: [Renderer2],
     })
@@ -82,11 +83,14 @@ describe('InputWrapperComponent', () => {
     expect(component.wrapper.descriptionRight).toBeUndefined();
   });
 
-  it('when instantiated, should create aria-describedby attribute on input with value based on labelFor', () => {
-    expect(component.wrapper.ariaDescribedby).toBe(`${inputId}-described-by`);
-    expect(inputElement.getAttribute('aria-describedby')).toBe(
-      'label-input-described-by',
-    );
+  it('when instantiated, should create aria-describedby attribute on input with value based on labelFor', (done) => {
+    setTimeout(() => {
+      expect(component.wrapper.ariaDescribedby).toBe(`${inputId}-described-by`);
+      expect(inputElement.getAttribute('aria-describedby')).toBe(
+        'label-input-described-by',
+      );
+      done();
+    });
   });
 
   it('when label text specified, should create a label element with label text and for attribute', () => {
@@ -103,7 +107,7 @@ describe('InputWrapperComponent', () => {
     fixture.detectChanges();
 
     const label = fqs<HTMLLabelElement>('label');
-    expect(label.innerText).toBe(`${labelText} (infrabel.optional)`);
+    expect(label.innerText).toBe(`${labelText} (Optional)`);
   });
 
   it('should show a button with tooltip text when tooltipText is provided', () => {
@@ -238,7 +242,5 @@ describe('InputWrapperComponent', () => {
     expect(inputElement.classList).toContain('ng-pristine');
     expect(inputElement.classList).not.toContain('ng-dirty');
   });
-
-  it('should...', async () => {});
 });
 

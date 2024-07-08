@@ -1,13 +1,13 @@
+import { TranslocoDirective } from '@jsverse/transloco';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
-import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'inf-401-page',
   standalone: true,
-  imports: [RouterModule, Button, FallbackImageDirective, TranslateModule],
+  imports: [TranslocoDirective, RouterModule, Button, FallbackImageDirective],
   templateUrl: './error-401-page.component.html',
   styleUrl: './error-401-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,14 +22,14 @@ export class Error401PageComponent {
     buttonText: 'infrabel.error.401.buttonText',
     buttonLink: '/',
   };
-  @Input() title: string = 'infrabel.error.401.title';
-  @Input() image: string = 'assets/images/error-images/401.svg';
+  @Input() title = 'infrabel.error.401.title';
+  @Input() image = 'assets/images/error-images/401.svg';
   @Input() imageClass = 'agent';
-  @Input() subTitle: string = 'infrabel.error.401.subTitle';
-  @Input() text: string = 'infrabel.error.401.text';
-  @Input() showButton: boolean = true;
-  @Input() buttonText: string = 'infrabel.error.401.buttonText';
-  @Input() buttonLink: string = '/';
+  @Input() subTitle = 'infrabel.error.401.subTitle';
+  @Input() text = 'infrabel.error.401.text';
+  @Input() showButton = true;
+  @Input() buttonText = 'infrabel.error.401.buttonText';
+  @Input() buttonLink = '/';
 
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {

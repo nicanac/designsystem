@@ -1,13 +1,13 @@
 import { CounterDirective } from './../../../../../../../infrabel-components-angular/src/lib/counter/counter.directive';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import {
   ShoppingBasketComponent,
   ShoppingBasketItem,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'sb-template',
@@ -19,7 +19,7 @@ import {
     InputNumberModule,
     Button,
     FormsModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

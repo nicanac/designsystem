@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-500-page',
   standalone: true,
-  imports: [RouterModule, Button, FallbackImageDirective, TranslateModule],
+  imports: [RouterModule, Button, FallbackImageDirective, TranslocoDirective],
   templateUrl: './error-500-page.component.html',
   styleUrl: './error-500-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,14 +22,14 @@ export class Error500PageComponent {
     buttonText: 'infrabel.error.500.buttonText',
     buttonLink: '/',
   };
-  @Input() title: string = 'infrabel.error.500.title';
-  @Input() image: string = 'assets/images/error-images/500.svg';
+  @Input() title = 'infrabel.error.500.title';
+  @Input() image = 'assets/images/error-images/500.svg';
   @Input() imageClass = 'server';
-  @Input() subTitle: string = 'infrabel.error.500.subTitle';
-  @Input() text: string = 'infrabel.error.500.text';
-  @Input() showButton: boolean = true;
-  @Input() buttonText: string = 'infrabel.error.500.buttonText';
-  @Input() buttonLink: string = '/';
+  @Input() subTitle = 'infrabel.error.500.subTitle';
+  @Input() text = 'infrabel.error.500.text';
+  @Input() showButton = true;
+  @Input() buttonText = 'infrabel.error.500.buttonText';
+  @Input() buttonLink = '/';
 
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {

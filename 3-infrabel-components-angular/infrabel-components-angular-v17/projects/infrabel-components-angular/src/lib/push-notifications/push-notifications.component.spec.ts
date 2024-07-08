@@ -1,10 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PushNotificationsComponent } from './push-notifications.component';
 import { Component, DebugElement, ViewChild } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   template: `
@@ -31,12 +31,7 @@ describe('TestHostComponent includes PushNotificationsComponent with custom temp
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        NoopAnimationsModule,
-        TestHostComponent,
-        TranslateModule.forRoot(),
-      ],
-      providers: [TranslateService],
+      imports: [NoopAnimationsModule, TestHostComponent, getTranslocoModule()],
     }).compileComponents();
   });
 
@@ -94,7 +89,7 @@ describe('TestHostComponent includes PushNotificationsComponent with custom temp
     );
     expect(
       overLayPanelContent.nativeElement.innerText.includes(
-        'infrabel.noNotifications',
+        'no new notifications',
       ),
     ).toBe(true);
   });
@@ -121,10 +116,9 @@ describe('PushNotificationsComponent', () => {
       imports: [
         NoopAnimationsModule,
         PushNotificationsComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
         RouterModule.forRoot(routes),
       ],
-      providers: [TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PushNotificationsComponent);
@@ -277,7 +271,7 @@ describe('PushNotificationsComponent', () => {
     });
   });
 
-  describe('HelpComponent should display <li> or noNotifications text in OverlayPanel:', () => {
+  describe('HelpComponent should display <li> or no Notifications text in OverlayPanel:', () => {
     it('should render notifcations in <li> when notifications are provided', () => {
       component.notifications = [
         {
@@ -298,18 +292,18 @@ describe('PushNotificationsComponent', () => {
         component.notifications.length,
       );
     });
-    it('should render noNotifications text when notifications and URL are not provided ', () => {
+    it('should render no Notifications text when notifications and URL are not provided ', () => {
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
       fixture.detectChanges();
 
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       expect(
         overlayPanelContentElement.nativeElement.innerText.includes(
-          'infrabel.noNotifications',
+          'no new notifications',
         ),
       ).toBe(true);
     });
-    it('should render noNotifications text when notifications are empty', () => {
+    it('should render no Notifications text when notifications are empty', () => {
       component.notifications = [];
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
@@ -318,11 +312,11 @@ describe('PushNotificationsComponent', () => {
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       expect(
         overlayPanelContentElement.nativeElement.innerText.includes(
-          'infrabel.noNotifications',
+          'no new notifications',
         ),
       ).toBe(true);
     });
-    it('should render noNotifications text when notifications are null', () => {
+    it('should render no Notifications text when notifications are null', () => {
       component.notifications = null;
       component.url = '';
 
@@ -332,11 +326,11 @@ describe('PushNotificationsComponent', () => {
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       expect(
         overlayPanelContentElement.nativeElement.innerText.includes(
-          'infrabel.noNotifications',
+          'no new notifications',
         ),
       ).toBe(true);
     });
-    it('should render noNotifications text when notifications are undefined', () => {
+    it('should render no Notifications text when notifications are undefined', () => {
       component.notifications = undefined;
 
       component.show(new MouseEvent('click'), component.btn.el.nativeElement);
@@ -345,7 +339,7 @@ describe('PushNotificationsComponent', () => {
       const overlayPanelContentElement = byCss('.p-overlaypanel-content');
       expect(
         overlayPanelContentElement.nativeElement.innerText.includes(
-          'infrabel.noNotifications',
+          'no new notifications',
         ),
       ).toBe(true);
     });
@@ -461,7 +455,7 @@ describe('PushNotificationsComponent', () => {
         );
       });
 
-      it('should render noNotifications text when notifications are not provided and emit toggle event', () => {
+      it('should render no Notifications text when notifications are not provided and emit toggle event', () => {
         component.notifications = [];
 
         component.toggle(new MouseEvent('click'));
@@ -471,7 +465,7 @@ describe('PushNotificationsComponent', () => {
         const overlayPanelContentElement = byCss('.p-overlaypanel-content');
         expect(
           overlayPanelContentElement.nativeElement.innerText.includes(
-            'infrabel.noNotifications',
+            'no new notifications',
           ),
         ).toBe(true);
       });

@@ -1,7 +1,13 @@
-import { AfterViewInit, Directive, Host, Optional, Renderer2 } from '@angular/core';
+import { translate } from '@jsverse/transloco';
+import {
+  AfterViewInit,
+  Directive,
+  Host,
+  Optional,
+  Renderer2,
+} from '@angular/core';
 import { Calendar } from 'primeng/calendar';
 import { InfUtils } from '../inf-utils';
-import { TranslateService } from '@ngx-translate/core';
 import { OverlayPanel } from 'primeng/overlaypanel';
 
 /**
@@ -21,8 +27,7 @@ export class CalendarDirective implements AfterViewInit {
   constructor(
     private calendar: Calendar,
     private renderer: Renderer2,
-    private translate: TranslateService,
-    @Host() @Optional() private overlayPanel: OverlayPanel
+    @Host() @Optional() private overlayPanel: OverlayPanel,
   ) {
     this.calendar.showIcon = true;
     this.calendar.iconDisplay = 'input';
@@ -62,9 +67,7 @@ export class CalendarDirective implements AfterViewInit {
   }
 
   private insertUnits() {
-    this.hourSpanUnit.innerText = this.translate.instant(
-      'infrabel.units.hour.short',
-    );
+    this.hourSpanUnit.innerText = translate('infrabel.units.hour.short');
     this.addSpanUnit('.p-hour-picker', this.hourSpanUnit);
     this.addSpanUnit('.p-minute-picker', this.minuteSpanUnit);
     this.addSpanUnit('.p-second-picker', this.secondSpanUnit);
@@ -80,3 +83,4 @@ export class CalendarDirective implements AfterViewInit {
     );
   }
 }
+

@@ -5,7 +5,6 @@ import { BehaviorSubject } from 'rxjs';
 import { LinkComponent } from '../link/link.component';
 import { Button } from 'primeng/button';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {
   HideMenuEvent,
   InfMenuItem,
@@ -27,17 +26,8 @@ describe('BaseMenuComponent', () => {
     };
 
     await TestBed.configureTestingModule({
-      imports: [
-        LinkComponent,
-        TranslateModule.forRoot(),
-        Button,
-        NgClass,
-        NgTemplateOutlet,
-      ],
-      providers: [
-        TranslateService,
-        { provide: MenuState, useValue: menuStateStub },
-      ],
+      imports: [LinkComponent, Button, NgClass, NgTemplateOutlet],
+      providers: [{ provide: MenuState, useValue: menuStateStub }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BaseMenuComponent);

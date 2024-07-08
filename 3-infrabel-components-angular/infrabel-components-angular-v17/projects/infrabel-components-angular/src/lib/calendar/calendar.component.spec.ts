@@ -9,25 +9,22 @@ import {
   ReactiveFormsModule,
   FormsModule,
 } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 import { Component } from '@angular/core';
 import { CalendarModule } from 'primeng/calendar';
+import { CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA } from '@angular/core';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   selector: 'app-test',
   standalone: true,
-  imports: [
-    CalendarComponent,
-    CalendarModule,
-    FormsModule,
-  ],
-  template:
-    `<inf-calendar
-        name="infCal1"
-        selectionMode="single"
-        [(ngModel)]="infCal1Value">
-      </inf-calendar>`
+  imports: [CalendarComponent, CalendarModule, FormsModule],
+  template: `<inf-calendar
+    name="infCal1"
+    selectionMode="single"
+    [(ngModel)]="infCal1Value"
+  >
+  </inf-calendar>`,
 })
 export class TestComponent {
   infCal1Value?: Date;
@@ -41,14 +38,15 @@ describe('CalendarComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
+        getTranslocoModule(),
         CalendarComponent,
         ReactiveFormsModule,
         FormsModule,
         OverlayPanelModule,
         NoopAnimationsModule,
-        TranslateModule.forRoot(),
       ],
-      providers: [TranslateService],
+
+      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CalendarComponent);
@@ -66,7 +64,9 @@ describe('CalendarComponent', () => {
 
   it('should forwardRef correctly', () => {
     const testFixture = TestBed.createComponent(TestComponent);
-    const calendarElement = testFixture.debugElement.query(By.directive(CalendarComponent));
+    const calendarElement = testFixture.debugElement.query(
+      By.directive(CalendarComponent),
+    );
     expect(calendarElement).not.toBeNull();
   });
 
@@ -84,7 +84,7 @@ describe('CalendarComponent', () => {
 
   it('should initialize form model with initial form control date', () => {
     const formGroup: FormGroup = formBuilder.group({
-      departureDate: [ new Date(2024, 2, 10) ],
+      departureDate: [new Date(2024, 2, 10)],
     });
     component.formControl = formGroup.get('departureDate') as FormControl;
     component.ngOnInit();
@@ -304,7 +304,7 @@ describe('CalendarComponent', () => {
 
   it('should disable done button if dates range is filled', () => {
     component.selectionMode = 'range';
-    component.selectedValue = [ new Date() ];
+    component.selectedValue = [new Date()];
     fixture.detectChanges();
     component.onDateSelectInCalendar(new Date());
     expect(component.isDoneButtonDisabled).toBeTruthy();
@@ -355,3 +355,4 @@ describe('CalendarComponent', () => {
     });
   });
 });
+

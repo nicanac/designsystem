@@ -9,7 +9,6 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 
 import { BaseMenuComponent } from './base-menu.component';
@@ -23,7 +22,7 @@ import { OverlayPanel } from 'primeng/overlaypanel';
 
 @Component({
   standalone: true,
-  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet, TranslateModule],
+  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet],
   template: '',
   styles: '',
   providers: [MenuState, OverlayMenuState],
@@ -82,7 +81,7 @@ export class BaseMenuOverlayComponent
   }
 
   ngOnDestroy() {
-    if(this.overlaySubscription) this.overlaySubscription.unsubscribe();
+    if (this.overlaySubscription) this.overlaySubscription.unsubscribe();
     this.menuState.unbindOutsideClickListener();
     this.menuState.unbindResizeListener();
   }

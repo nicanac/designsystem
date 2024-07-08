@@ -1,13 +1,13 @@
-import { TranslateService } from '@ngx-translate/core';
 import { InfMenuItem } from '../menu-resources/models';
 import { Pipe, PipeTransform } from '@angular/core';
+import { translate } from '@jsverse/transloco';
 
 @Pipe({
   name: 'filterNav',
   standalone: true,
 })
 export class FilterNavPipe implements PipeTransform {
-  constructor(private translate: TranslateService) {}
+  constructor() {}
   transform(
     value: InfMenuItem[],
     filterBy: string,
@@ -38,10 +38,7 @@ export class FilterNavPipe implements PipeTransform {
         newItem.expanded = !!newItem.items?.length;
       }
       if (
-        this.translate
-          .instant(newItem.label)
-          .toLowerCase()
-          .includes(filterBy) ||
+        translate(newItem.label).toLowerCase().includes(filterBy) ||
         !!newItem.items?.length
       ) {
         filtered.push(newItem);

@@ -1,14 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarDirective } from './calendar.directive';
 import { Calendar, CalendarModule } from 'primeng/calendar';
-import { ChangeDetectorRef, Component, viewChild } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { Component, viewChild } from '@angular/core';
+
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-const runOnPushChangeDetection = (fixture: ComponentFixture<any>): void => {
-  const cd =
-    fixture.debugElement.injector.get<ChangeDetectorRef>(ChangeDetectorRef);
-  cd.detectChanges();
-};
+import { getTranslocoModule } from '../test-utils';
+
 @Component({
   template: `
     <div>
@@ -36,9 +33,10 @@ describe('CalendarDirective', () => {
         NoopAnimationsModule,
         CalendarDirective,
         TestCalendarComponent,
-        TranslateModule.forRoot(),
+
+        getTranslocoModule(),
       ],
-      providers: [Calendar, TranslateService],
+      providers: [Calendar],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestCalendarComponent);

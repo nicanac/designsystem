@@ -18,44 +18,47 @@
     ></p-button>
   </div>
 
-  <nav class="side-menu__main">
-    @if (showSearchNav()) {
-      <inf-search-nav
-        [(term)]="searchTerm"
-        class="collapsed-hidden mb-m"
-      ></inf-search-nav>
-    }
-    @if (
-      showNotifications() &&
-      !!notificationsUrl() &&
-      (!searchTerm() ||
-        ('infrabel.notifications' | translate | lowercase).includes(
-          searchTerm() | lowercase
-        ))
-    ) {
-      <div class="side-menu__item side-menu__item--level-0">
-        <inf-link
-          linkLabel="infrabel.notifications"
-          icon="far fa-bell"
-          [url]="notificationsUrl()"
-          infBadge
-          [value]="unreadNumber"
-          (onClick)="clickNotification()"
-          styleClass="side-menu__link side-menu__link--level-0"
-        ></inf-link>
-      </div>
-    }
-    @if (model()) {
-      <inf-nav
-        classPrefix="side-menu"
-        #nav
-        [model]="processedModel() | filterNav: searchTerm() : isInputSearch"
-        [styleClass]="styleClass()"
-        (onClickItem)="clickItem($event)"
-        (onKeydown)="keydown($event)"
-      />
-    }
-  </nav>
+  <ng-container *transloco="let t">
+    <nav class="side-menu__main">
+      @if (showSearchNav()) {
+        <inf-search-nav
+          [(term)]="searchTerm"
+          class="collapsed-hidden mb-m"
+        ></inf-search-nav>
+      }
+      @if (
+        showNotifications() &&
+        !!notificationsUrl() &&
+        (!searchTerm() ||
+          (t('infrabel.notifications') | lowercase).includes(
+            searchTerm() | lowercase
+          ))
+      ) {
+        <div class="side-menu__item side-menu__item--level-0">
+          <inf-link
+            linkLabel="infrabel.notifications"
+            icon="far fa-bell"
+            [url]="notificationsUrl()"
+            infBadge
+            [value]="unreadNumber"
+            (onClick)="clickNotification()"
+            styleClass="side-menu__link side-menu__link--level-0"
+          ></inf-link>
+          <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>
+        </div>
+      }
+      @if (model()) {
+        <inf-nav
+          classPrefix="side-menu"
+          #nav
+          [model]="processedModel() | filterNav: searchTerm() : isInputSearch"
+          [styleClass]="styleClass()"
+          (onClickItem)="clickItem($event)"
+          (onKeydown)="keydown($event)"
+        />
+      }
+    </nav>
+  </ng-container>
   <div
     class="side-menu__footer flex flex-column gap-s"
     #footer

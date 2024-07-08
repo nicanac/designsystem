@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CatalogComponent } from './catalog.component';
+import { getTranslocoModule } from '../test-utils';
 
 describe('CatalogComponent', () => {
   let component: CatalogComponent;
@@ -8,7 +9,7 @@ describe('CatalogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CatalogComponent],
+      imports: [CatalogComponent, getTranslocoModule()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CatalogComponent);

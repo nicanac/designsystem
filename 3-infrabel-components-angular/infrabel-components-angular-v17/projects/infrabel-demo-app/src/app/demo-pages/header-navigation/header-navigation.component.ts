@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
@@ -49,6 +48,8 @@ import { NgTemplateOutlet } from '@angular/common';
 import { SidebarModule } from 'primeng/sidebar';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { BadgeModule } from 'primeng/badge';
+import { TranslocoDirective, translate } from '@jsverse/transloco';
+
 type NavType = 'default' | 'custom' | 'link';
 
 @Component({
@@ -88,7 +89,7 @@ type NavType = 'default' | 'custom' | 'link';
     SwipeDirective,
     SBTemplateComponent,
     ThemeSwitchComponent,
-    TranslateModule,
+    TranslocoDirective,
     UserMenuComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -149,10 +150,7 @@ export class HeaderNavigationComponent {
   shoppingBasketItemsNumber = shoppingBasketItems.length.toString();
   notificationsNumber = this.notifications.length.toString();
   showSubNav = false;
-  constructor(
-    public config: ConfigService,
-    private translate: TranslateService,
-  ) {}
+  constructor(public config: ConfigService) {}
 
   addNotification() {
     this.notifications = [
@@ -179,7 +177,7 @@ export class HeaderNavigationComponent {
   toggleUserMenu() {
     this.userMenuItems = this.userMenuItems.length
       ? []
-      : [...this.userMenuItems, ...userMenuItems(this.translate)];
+      : [...this.userMenuItems, ...userMenuItems(translate)];
   }
 
   toggleUserInitials(): void {

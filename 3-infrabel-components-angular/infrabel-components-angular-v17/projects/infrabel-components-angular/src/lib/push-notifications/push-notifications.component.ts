@@ -7,7 +7,6 @@ import {
   Output,
   signal,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { BadgeModule } from 'primeng/badge';
 import { Button } from 'primeng/button';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
@@ -15,6 +14,7 @@ import { InfBadgeDirective } from '../badge/badge.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { BaseOverlayPanelWrapperComponent } from '../base-overlay-panel-wrapper/base-overlay-panel-wrapper.component';
+import { TranslocoDirective } from '@jsverse/transloco';
 export interface Notification {
   id: string;
   time: Date;
@@ -34,7 +34,7 @@ export interface Notification {
     NgClass,
     OverlayPanelModule,
     OverlayDirective,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './push-notifications.component.html',
   styleUrl: './push-notifications.component.scss',

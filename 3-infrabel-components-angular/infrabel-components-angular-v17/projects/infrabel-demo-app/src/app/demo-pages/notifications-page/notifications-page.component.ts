@@ -6,7 +6,7 @@ import {
   Notification,
   PushNotificationsComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'notifications-page',
@@ -16,7 +16,7 @@ import { TranslateModule } from '@ngx-translate/core';
     LinkComponent,
     Button,
     DemoPageTitleComponent,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './notifications-page.component.html',
   styleUrl: './notifications-page.component.scss',

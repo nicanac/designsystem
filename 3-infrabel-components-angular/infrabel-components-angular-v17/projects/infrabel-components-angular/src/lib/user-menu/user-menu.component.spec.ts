@@ -3,6 +3,7 @@ import { User, UserMenuComponent } from './user-menu.component';
 import { Component, DebugElement, viewChild } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { getTranslocoModule } from '../test-utils';
 @Component({
   template: `<inf-user-menu
     #userMenu
@@ -31,7 +32,12 @@ describe('UserMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NoopAnimationsModule, UserMenuComponent, UserWrapperComponent],
+      imports: [
+        NoopAnimationsModule,
+        UserMenuComponent,
+        UserWrapperComponent,
+        getTranslocoModule(),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(UserWrapperComponent);

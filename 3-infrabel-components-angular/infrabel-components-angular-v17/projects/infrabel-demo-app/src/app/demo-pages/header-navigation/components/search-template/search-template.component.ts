@@ -6,7 +6,6 @@ import {
   TemplateRef,
   ViewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import {
@@ -15,6 +14,7 @@ import {
   SearchBarComponent,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { FormsModule } from '@angular/forms';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'search-template',
@@ -27,7 +27,7 @@ import { FormsModule } from '@angular/forms';
     FormsModule,
     OverlayPanelModule,
     OverlayDirective,
-    TranslateModule,
+    TranslocoDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

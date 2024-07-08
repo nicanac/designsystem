@@ -1,6 +1,5 @@
 import { MenuItem } from 'primeng/api';
 import { User, ShoppingBasketItem, InfMenuItem } from '../public-api';
-import { TranslateService } from '@ngx-translate/core';
 const randomDate = (start: Date, end: Date) =>
   new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
 export const catalogItems: MenuItem[] = [
@@ -43,14 +42,14 @@ export const user: User = {
   fullname: 'John Doe',
 };
 
-export const userMenuItems = (translate: TranslateService) => [
+export const userMenuItems = (translate: any) => [
   {
-    label: translate.instant('app.preferences'),
+    label: translate('app.preferences'),
     url: 'https://infrabel.be',
     icon: 'far fa-cog',
   },
   {
-    label: translate.instant('app.logout'),
+    label: translate('app.logout'),
     url: 'https://infrabel.be',
     icon: 'fa fa-sign-out',
   },
@@ -414,5 +413,4 @@ export const subnavItems: InfMenuItem[] = [
       },
     ],
   },
-
 ];

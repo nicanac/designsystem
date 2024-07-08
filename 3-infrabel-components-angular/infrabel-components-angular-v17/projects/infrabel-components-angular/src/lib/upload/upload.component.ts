@@ -1,15 +1,51 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule, HttpErrorResponse, HttpEvent, HttpEventType, HttpHeaders } from '@angular/common/http';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { FileBeforeUploadEvent, FileProgressEvent, FileRemoveEvent, FileSelectEvent, FileSendEvent, FileUpload, FileUploadErrorEvent, FileUploadEvent, FileUploadHandlerEvent, FileUploadModule } from 'primeng/fileupload';
+import {
+  HttpClient,
+  HttpClientModule,
+  HttpErrorResponse,
+  HttpEvent,
+  HttpEventType,
+  HttpHeaders,
+} from '@angular/common/http';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import {
+  FileBeforeUploadEvent,
+  FileProgressEvent,
+  FileRemoveEvent,
+  FileSelectEvent,
+  FileSendEvent,
+  FileUpload,
+  FileUploadErrorEvent,
+  FileUploadEvent,
+  FileUploadHandlerEvent,
+  FileUploadModule,
+} from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AvatarModule } from 'primeng/avatar';
 import { Message } from 'primeng/api';
 import { InputTextModule } from 'primeng/inputtext';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
-import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface';
+import {
+  FileRenameEvent,
+  InProgressFile,
+  UploadFile,
+} from './upload.interface';
+import { TranslocoDirective, translate } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-upload',
@@ -22,17 +58,18 @@ import { FileRenameEvent, InProgressFile, UploadFile } from './upload.interface'
     ReactiveFormsModule,
     ProgressBarModule,
     AvatarModule,
-    TranslateModule,
-    FileUploadDragDropDirective
+    TranslocoDirective,
+    FileUploadDragDropDirective,
   ],
   templateUrl: './upload.component.html',
-  styleUrl: './upload.component.scss'
+  styleUrl: './upload.component.scss',
 })
 export class UploadComponent implements OnInit {
   @ViewChild('fileupload') fileUpload: FileUpload;
 
   @Input() name: string | undefined;
-  @Input() url: string | undefined = 'https://www.primefaces.org/cdn/api/upload.php';
+  @Input() url: string | undefined =
+    'https://www.primefaces.org/cdn/api/upload.php';
   @Input() method: 'post' | 'put' | undefined = 'post';
   @Input() accept: string | undefined = 'image/*,application/pdf';
   @Input() filesSupportedText: string | undefined = 'PDF, SVG, ...';
@@ -42,14 +79,22 @@ export class UploadComponent implements OnInit {
   @Input() headers: HttpHeaders | undefined;
   @Input() fileLimit: number | undefined = undefined;
 
-  @Output() onSelect: EventEmitter<FileSelectEvent> = new EventEmitter<FileSelectEvent>();
-  @Output() onBeforeUpload: EventEmitter<FileBeforeUploadEvent> = new EventEmitter<FileBeforeUploadEvent>();
-  @Output() onSend: EventEmitter<FileSendEvent> = new EventEmitter<FileSendEvent>();
-  @Output() onProgress: EventEmitter<FileProgressEvent> = new EventEmitter<FileProgressEvent>();
-  @Output() onUpload: EventEmitter<FileUploadEvent> = new EventEmitter<FileUploadEvent>();
-  @Output() onError: EventEmitter<FileUploadErrorEvent> = new EventEmitter<FileUploadErrorEvent>();
-  @Output() onRemove: EventEmitter<FileRemoveEvent> = new EventEmitter<FileRemoveEvent>();
-  @Output() onRename: EventEmitter<FileRenameEvent> = new EventEmitter<FileRenameEvent>();
+  @Output() onSelect: EventEmitter<FileSelectEvent> =
+    new EventEmitter<FileSelectEvent>();
+  @Output() onBeforeUpload: EventEmitter<FileBeforeUploadEvent> =
+    new EventEmitter<FileBeforeUploadEvent>();
+  @Output() onSend: EventEmitter<FileSendEvent> =
+    new EventEmitter<FileSendEvent>();
+  @Output() onProgress: EventEmitter<FileProgressEvent> =
+    new EventEmitter<FileProgressEvent>();
+  @Output() onUpload: EventEmitter<FileUploadEvent> =
+    new EventEmitter<FileUploadEvent>();
+  @Output() onError: EventEmitter<FileUploadErrorEvent> =
+    new EventEmitter<FileUploadErrorEvent>();
+  @Output() onRemove: EventEmitter<FileRemoveEvent> =
+    new EventEmitter<FileRemoveEvent>();
+  @Output() onRename: EventEmitter<FileRenameEvent> =
+    new EventEmitter<FileRenameEvent>();
   @Output() onClear: EventEmitter<Event> = new EventEmitter<Event>();
 
   auto = true;
@@ -62,13 +107,13 @@ export class UploadComponent implements OnInit {
   uploadDocumentErrorMessage = '';
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
-  private urlDocumentPatternRegex = '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+  private urlDocumentPatternRegex =
+    '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
 
   constructor(
-    private translateService: TranslateService,
     private httpClient: HttpClient,
-    private formBuilder: FormBuilder) {
-  }
+    private formBuilder: FormBuilder,
+  ) {}
 
   get messages(): Message[] {
     return this.fileUpload?.msgs ?? [];
@@ -83,14 +128,16 @@ export class UploadComponent implements OnInit {
   }
 
   get hasUrlDocumentInError() {
-    return this.urlDocumentFormControl.errors && this.urlDocumentFormControl.touched;
+    return (
+      this.urlDocumentFormControl.errors && this.urlDocumentFormControl.touched
+    );
   }
 
   ngOnInit() {
-    this.uploadForm = this.formBuilder.group(
-      { namesArray: this.formBuilder.array([]),
-        urlDocument: ['', Validators.pattern(this.urlDocumentPatternRegex)] }
-    );
+    this.uploadForm = this.formBuilder.group({
+      namesArray: this.formBuilder.array([]),
+      urlDocument: ['', Validators.pattern(this.urlDocumentPatternRegex)],
+    });
   }
 
   choose() {
@@ -114,13 +161,13 @@ export class UploadComponent implements OnInit {
   }
 
   uploadHandler(event: FileUploadHandlerEvent) {
-    this.inProgressFiles = event.files.map(file => ({
+    this.inProgressFiles = event.files.map((file) => ({
       name: file.name,
       size: file.size,
       progress: 0,
       previousTime: Date.now(),
       estimatedTimeRemaining: '',
-      start: this.auto
+      start: this.auto,
     }));
 
     this.count = 0;
@@ -128,7 +175,9 @@ export class UploadComponent implements OnInit {
     this.uploadDocumentErrorMessage = '';
 
     if (this.auto) {
-      event.files.forEach(file => { this.uploadFile(file.name); });
+      event.files.forEach((file) => {
+        this.uploadFile(file.name);
+      });
     }
   }
 
@@ -137,7 +186,7 @@ export class UploadComponent implements OnInit {
 
     this.onBeforeUpload.emit({ formData: formData });
 
-    const file = this.fileUpload.files.filter(f => f.name === name)?.[0];
+    const file = this.fileUpload.files.filter((f) => f.name === name)?.[0];
 
     if (!file) {
       return;
@@ -145,7 +194,9 @@ export class UploadComponent implements OnInit {
 
     formData.append(this.name, file, file.name);
 
-    const inProgressFile = this.inProgressFiles.filter(p => p.name === file.name)?.[0];
+    const inProgressFile = this.inProgressFiles.filter(
+      (p) => p.name === file.name,
+    )?.[0];
 
     if (!inProgressFile) {
       return;
@@ -154,13 +205,17 @@ export class UploadComponent implements OnInit {
     this.count++;
     inProgressFile.start = true;
 
-    const request = this.httpClient.request(<string>this.method, this.url as string, {
-      body: formData,
-      headers: this.headers,
-      reportProgress: true,
-      observe: 'events',
-      withCredentials: this.withCredentials
-    });
+    const request = this.httpClient.request(
+      <string>this.method,
+      this.url as string,
+      {
+        body: formData,
+        headers: this.headers,
+        reportProgress: true,
+        observe: 'events',
+        withCredentials: this.withCredentials,
+      },
+    );
 
     request.subscribe({
       next: (event: HttpEvent<any>) => {
@@ -173,7 +228,10 @@ export class UploadComponent implements OnInit {
             if (event.loaded) {
               this.determineProgress(inProgressFile, event.loaded, event.total);
             }
-            this.onProgress.emit({ originalEvent: event, progress: inProgressFile.progress });
+            this.onProgress.emit({
+              originalEvent: event,
+              progress: inProgressFile.progress,
+            });
             break;
           }
           case HttpEventType.Response: {
@@ -183,10 +241,10 @@ export class UploadComponent implements OnInit {
               this.uploadedFiles.push({
                 name: file.name,
                 fileUploaded: file,
-                inputReadonly: true
+                inputReadonly: true,
               });
               this.addFormControl(file.name);
-              this.onUpload.emit({ originalEvent: event, files: [ file ] });
+              this.onUpload.emit({ originalEvent: event, files: [file] });
             } else {
               this.fileUpload.msgs.push({
                 severity: 'error',
@@ -194,16 +252,19 @@ export class UploadComponent implements OnInit {
                 detail: this.getInvalidFileHttpResponseDetail(
                   event.status,
                   event.url,
-                  event.type.toString())
+                  event.type.toString(),
+                ),
               });
-              this.onError.emit({ files: [ file ] });
+              this.onError.emit({ files: [file] });
             }
-            this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
+            this.inProgressFiles = this.inProgressFiles.filter(
+              (f) => f.name !== file.name,
+            );
             break;
           }
         }
       },
-      error: error => {
+      error: (error) => {
         if (error instanceof HttpErrorResponse) {
           const e = error as HttpErrorResponse;
           this.fileUpload.msgs.push({
@@ -212,21 +273,27 @@ export class UploadComponent implements OnInit {
             detail: this.getInvalidFileHttpResponseDetail(
               e.status,
               e.url,
-              e.type.toString())
+              e.type.toString(),
+            ),
           });
-          this.onError.emit({ files: [ file ] });
-        }
-        else if (error instanceof ErrorEvent) {
+          this.onError.emit({ files: [file] });
+        } else if (error instanceof ErrorEvent) {
           const e = error as ErrorEvent;
           this.fileUpload.msgs.push({
             severity: 'error',
             summary: `${file.name}: ${e.message}`,
-            detail: this.getInvalidFileErrorEventDetail(e.filename, e.lineno, e.colno)
+            detail: this.getInvalidFileErrorEventDetail(
+              e.filename,
+              e.lineno,
+              e.colno,
+            ),
           });
-          this.onError.emit({ files: [ file ], error: e });
+          this.onError.emit({ files: [file], error: e });
         }
-        this.inProgressFiles = this.inProgressFiles.filter(f => f.name !== file.name);
-      }
+        this.inProgressFiles = this.inProgressFiles.filter(
+          (f) => f.name !== file.name,
+        );
+      },
     });
 
     if (this.count === this.fileUpload.files.length) {
@@ -248,24 +315,31 @@ export class UploadComponent implements OnInit {
 
   getFailedFileName(index: number) {
     const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
-    return (s.length > 1) ? s[0] : '';
+    return s.length > 1 ? s[0] : '';
   }
 
   getInvalidFileHttpResponseDetail(status: number, url: string, type: string) {
-    const message = this.translateService.instant('infrabel.upload.invalidFileHttpResponse');
-    return message.replace('{0}', status).replace('{1}', url).replace('{2}', type);
+    return translate('infrabel.upload.invalidFileHttpResponse', {
+      status,
+      url,
+      type,
+    });
   }
 
   getInvalidFileErrorEventDetail(source: string, line: number, column: number) {
-    const message = this.translateService.instant('infrabel.upload.invalidFileErrorEvent');
-    return message.replace('{0}', source).replace('{1}', line).replace('{2}', column);
+    return translate('infrabel.upload.invalidFileErrorEvent', {
+      source,
+      line,
+      column,
+    });
   }
 
   getErrorMessage(index: number) {
     const s = this.fileUpload.msgs[index].summary?.split(':') ?? [];
-    const m = (s.length > 1) ?
-      `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}` :
-      `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`;
+    const m =
+      s.length > 1
+        ? `${s[1] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`
+        : `${s?.[0] ?? ''} ${this.fileUpload?.msgs?.[index]?.detail ?? ''}`;
     return m.trim();
   }
 
@@ -274,7 +348,9 @@ export class UploadComponent implements OnInit {
   }
 
   hasNameInErrors(index: number) {
-    return this.getNameControl(index).errors && this.getNameControl(index).touched;
+    return (
+      this.getNameControl(index).errors && this.getNameControl(index).touched
+    );
   }
 
   hasNameRequired(index: number) {
@@ -286,13 +362,16 @@ export class UploadComponent implements OnInit {
   }
 
   getNameError(index: number) {
-    return this.hasNameRequired(index) ?
-      'infrabel.upload.invalidFileNameRequired' :
-      'infrabel.upload.invalidFileNamePattern';
+    return this.hasNameRequired(index)
+      ? 'infrabel.upload.invalidFileNameRequired'
+      : 'infrabel.upload.invalidFileNamePattern';
   }
 
   deleteUploadedFile(event: Event, index: number) {
-    this.onRemove.emit({ originalEvent: event, file: this.uploadedFiles[index].fileUploaded });
+    this.onRemove.emit({
+      originalEvent: event,
+      file: this.uploadedFiles[index].fileUploaded,
+    });
     this.uploadedFiles.splice(index, 1);
     this.namesFormArray.removeAt(index);
   }
@@ -310,7 +389,7 @@ export class UploadComponent implements OnInit {
       this.onRename.emit({
         newFileName: this.uploadedFiles[index].name,
         originalEvent: event,
-        file: this.uploadedFiles[index].fileUploaded
+        file: this.uploadedFiles[index].fileUploaded,
       });
       this.uploadedFiles[index].inputReadonly = true;
     }
@@ -329,14 +408,20 @@ export class UploadComponent implements OnInit {
     return this.fileUpload ? this.fileUpload.formatSize(bytes) : '';
   }
 
-  private determineProgress(file: InProgressFile, bytesUploaded: number, totalBytes: number) {
-    file.progress = Math.round(100 * bytesUploaded / totalBytes);
+  private determineProgress(
+    file: InProgressFile,
+    bytesUploaded: number,
+    totalBytes: number,
+  ) {
+    file.progress = Math.round((100 * bytesUploaded) / totalBytes);
     const currentTime = Date.now();
     const elapsedTimeInSeconds = (currentTime - file.previousTime) / 1000;
     file.previousTime = currentTime;
     const uploadSpeed = bytesUploaded / elapsedTimeInSeconds;
     const totalBytesRemaining = totalBytes - bytesUploaded;
-    file.estimatedTimeRemaining = `${Math.round(totalBytesRemaining / uploadSpeed)}s`;
+    file.estimatedTimeRemaining = `${Math.round(
+      totalBytesRemaining / uploadSpeed,
+    )}s`;
   }
 
   private addFormControl(name: string) {
@@ -347,7 +432,10 @@ export class UploadComponent implements OnInit {
     } else {
       patternRegex = this.defaultPatternRegex;
     }
-    const control = this.formBuilder.control(name, [Validators.required, Validators.pattern(patternRegex)]);
+    const control = this.formBuilder.control(name, [
+      Validators.required,
+      Validators.pattern(patternRegex),
+    ]);
     this.namesFormArray.push(control);
   }
 
@@ -360,9 +448,11 @@ export class UploadComponent implements OnInit {
         this.onFileSelectEvent(file);
       },
       error: () => {
-        const message = this.translateService.instant('infrabel.upload.invalidUploadUrlDocument');
-        this.uploadDocumentErrorMessage = message.replace('{0}', url);
-      }
+        this.uploadDocumentErrorMessage = translate(
+          'infrabel.upload.invalidUploadUrlDocument',
+          { url },
+        );
+      },
     });
   }
 
@@ -377,3 +467,4 @@ export class UploadComponent implements OnInit {
     }
   }
 }
+
