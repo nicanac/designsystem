@@ -450,6 +450,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
     this.inputMaskField.focus();
+    this.inputMaskField.styleClass +=' is-focused';
   }
 
   /**
