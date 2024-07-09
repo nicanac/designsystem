@@ -1,17 +1,23 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ComponentRef,
+  EventEmitter,
+  Input,
+  Output,
   Signal,
+  ViewContainerRef,
   afterNextRender,
   computed,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Table } from 'primeng/table';
 import { InfUtils } from '../inf-utils';
-import { ButtonModule } from 'primeng/button';
+import { Button, ButtonModule } from 'primeng/button';
 import { TranslateModule } from '@ngx-translate/core';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { OverlayDirective } from '../overlay/overlay.directive';
@@ -21,6 +27,7 @@ import { LinkComponent } from '../link/link.component';
 import { Observable, Subscription } from 'rxjs';
 import { ToastComponent } from '../toast/toast.component';
 import { ToastSeverity } from '../toast/toast.severity';
+import { IconButtonComponent } from '../icon-button/icon-button.component';
 
 export interface InfTableActionItem {
   action: (selectedItems: any[]) => Observable<(() => void) | undefined>;
@@ -28,6 +35,7 @@ export interface InfTableActionItem {
   icon?: string;
   disabled?: boolean;
 }
+
 
 @Component({
   selector: 'inf-table-action',
@@ -39,6 +47,7 @@ export interface InfTableActionItem {
     OverlayPanelModule,
     OverlayDirective,
     LinkComponent,
+    IconButtonComponent,
     ToastComponent,
   ],
   providers: [OverlayMenuState, MenuState],
@@ -53,6 +62,8 @@ export class InfTableActionComponent {
   selectedItems = signal<any[]>([]);
   toaster = viewChild<ToastComponent>(ToastComponent);
   overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
+  buttonInstance = signal<IconButtonComponent | undefined>(undefined);
+  iconbuttonRef: ComponentRef<IconButtonComponent>| undefined = undefined; 
   singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
     this.actions().length > 0 ? this.actions()[0] : undefined,
   );
@@ -60,7 +71,7 @@ export class InfTableActionComponent {
   
   private sub: Subscription;
 
-  constructor() {
+  constructor(private readonly _vcr: ViewContainerRef) {
     afterNextRender(() => {
       const table = this.table();
       if (!table) return;
@@ -69,10 +80,46 @@ export class InfTableActionComponent {
         .pipe(this.destroy$())
         .subscribe((sel) => {
           this.selectedItems.set(sel);
+          this.updateActionButtons(sel);
         });
     });
   }
 
+  updateActionButtons(selectedItems: any[]){
+    if (selectedItems.length > 0 ){
+      if ( this.iconbuttonRef === undefined ) {
+      this.iconbuttonRef = this._vcr.createComponent(IconButtonComponent);
+    
+      this.buttonInstance.set(this.iconbuttonRef.instance);
+      if ( this.actions().length === 1){
+        this.buttonInstance().icon = this.singleAction().icon;
+        this.buttonInstance().label = this.singleAction().name;
+        this.buttonInstance().customStyle="table-action-button";
+        this.buttonInstance().buttonClicked.pipe(
+          this.destroy$()
+        ).subscribe( (clickEvent) => {
+           this.executeCallback(clickEvent, this.singleAction().action) 
+        });
+      }else {
+        this.buttonInstance().icon = 'fas fa-caret-down';
+        this.buttonInstance().label = 'infrabel.tableAction';
+        this.buttonInstance().buttonClicked.pipe(
+            this.destroy$()
+          ).subscribe( (clickEvent) => {
+            this.overlayPanel().toggle(clickEvent);
+            });
+      }
+    }
+    } else { 
+      if ( this.iconbuttonRef !== undefined ) {
+        this._vcr.remove(this._vcr.indexOf(this.iconbuttonRef.hostView));
+        this.iconbuttonRef = undefined;
+        this.buttonInstance.set(undefined);
+      }
+    }
+}
+
+ 
   executeCallback(
     $event: any,
     callback: (selectedItems: any[]) => Observable<(() => void) | undefined>,

@@ -1,26 +1,8 @@
-@if (actions()?.length > 0 && selectedItems()?.length > 0) {
-  @if (actions().length === 1) {
-    <p-button 
-    (click)="executeCallback($event, singleAction().action)"
-    styleClass="table-action-button"
-    >
-      <i class="{{ singleAction().icon }}"></i>
-      {{ singleAction().name | translate }}
-    </p-button>
-  } @else {
-    <p-button
-      #bttrigger
-      (click)="tableActionsOverlay.toggle($event)"
-      styleClass="table-action-button"
-    >
-      {{'infrabel.tableAction' | translate  }}
-      <i class="fas fa-caret-down"></i>
-    </p-button>
-
+@if (actions()?.length > 1) {
     <p-overlayPanel
       #tableActionsOverlay
       [infOverlay]="tableActionsOverlay"
-      [infOverlayTrigger]="bttrigger"
+      [infOverlayTrigger]="buttonInstance()?.nestedButton()"
       [showCloseIcon]="false"
       styleClass="p-overlaypanel--small js-overlay"
     >
@@ -40,7 +22,6 @@
         }
       </ul>
     </p-overlayPanel>
-  }
 }
 <inf-toast />
 

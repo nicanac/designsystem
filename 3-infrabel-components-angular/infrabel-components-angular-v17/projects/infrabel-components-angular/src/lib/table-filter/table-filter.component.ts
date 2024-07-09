@@ -8,6 +8,10 @@ import {
   OnInit,
   signal,
   computed,
+  ViewContainerRef,
+  AfterViewInit,
+  ComponentRef,
+  effect,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata, FilterService } from 'primeng/api';
@@ -23,9 +27,10 @@ import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { FilterDirective } from './filter.directive';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
+import { IconButtonComponent, InfUtils } from '../../public-api';
 
 export interface FilterConfig {
   filterField: string;
@@ -53,6 +58,7 @@ export interface FilterConfig {
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
+    IconButtonComponent,
     TranslateModule,
   ],
 
@@ -61,42 +67,119 @@ export interface FilterConfig {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableFilterComponent implements OnInit {
+
   @HostBinding('class.inline-filter') inlineFilterClass = false;
 
   table = input.required<Table>();
   nrOfActiveFilters = signal<number>(0);
   filterDirectives = contentChildren<FilterDirective>(FilterDirective);
   maxInlineFilters = 5;
-  sidebarVisible = false;
-  sidebarDisplay = false;
+  sidebarVisible = signal(false);
   filtersSubmitted = false;
-  mobileInlineFiltersVisible = false;
+  mobileInlineFiltersVisible = signal(false);
+  sidebarDisplay = computed(() => 
+      this.filterDirectives() !== undefined &&
+      this.filterDirectives().length > this.maxInlineFilters);
 
-  public nrOfNonemptyFilterFields = computed(
-    () =>
-      this.filterDirectives().filter((field) => field.value() !== undefined)
-        .length,
+  nrOfNonemptyFilterFields = computed(() =>
+      this.filterDirectives().filter((field) => field.value() !== undefined).length
   );
 
   private filters: { [s: string]: FilterMetadata } = {};
+  private filterButtonRef: ComponentRef<IconButtonComponent> | undefined = undefined;
+  private mobileFilterButtonRef: ComponentRef<IconButtonComponent> | undefined = 
+    undefined;
+  destroy$ = InfUtils.destroy();
+
+  constructor(
+    private readonly _vcr: ViewContainerRef,
+    private readonly translateService: TranslateService,
+  ) {
+    effect(() => {
+      if (!this.sidebarDisplay()) {
+        this.createMobileFilterButton();
+      }
+    });
+  }
 
   ngOnInit(): void {
-    this.sidebarDisplay =
-      this.filterDirectives() &&
-      this.filterDirectives().length > this.maxInlineFilters;
     this.updateInlineFilterClass();
-}
+    this.createFilterButton();
+  }
+
+  private createFilterButton() {
+    if (this.filterButtonRef === undefined) {
+      const ref = this._vcr.createComponent(IconButtonComponent);
+      const buttonInstance = ref.instance;
+      buttonInstance.icon = 'fa fa-filter';
+      buttonInstance.label = 'infrabel.filterV';
+      buttonInstance.outlined = true;
+      buttonInstance.customStyle = 'max-filterbreak:hidden';
+      buttonInstance.buttonClicked
+        .pipe(this.destroy$())
+        .subscribe((clickEvent) => {
+          if (this.sidebarDisplay()) {
+            this.openSidebar();
+          } else {
+            this.submitFilters();
+          }
+        });
+      this.filterButtonRef = ref;
+    }
+  }
+  private createMobileFilterButton() {
+    const ref = this._vcr.createComponent(IconButtonComponent);
+    const buttonInstance = ref.instance;
+    buttonInstance.icon = 'fa fa-filter';
+    buttonInstance.label = 'infrabel.filterV';
+    buttonInstance.outlined = true;
+    buttonInstance.customStyle = 'filterbreak:hidden';
+    buttonInstance.buttonClicked
+      .pipe(this.destroy$())
+      .subscribe((clickEvent) => {
+        this.toggleMobileInlineFilters();
+      });
+    this.mobileFilterButtonRef = ref;
+  }
+
+  private updateButtonLabels(){
+    if (this.filterButtonRef) {
+      this.filterButtonRef.instance.customStyle =
+        this.nrOfActiveFilters() > 0
+          ? 'max-filterbreak:hidden --active'
+          : 'max-filterbreak:hidden';
+      if (this.sidebarDisplay()) {
+        this.filterButtonRef.instance.label =
+          this.translateService.instant('infrabel.filterV') +
+          (this.nrOfActiveFilters() > 0
+            ? '(' + this.nrOfActiveFilters() + ')'
+            : '');
+      }
+    }
+
+    if (this.mobileFilterButtonRef) {
+      this.mobileFilterButtonRef.instance.label =
+        this.translateService.instant('infrabel.filterV') +
+        (this.nrOfActiveFilters() > 0
+          ? '(' + this.nrOfActiveFilters() + ')'
+          : '');
+    }
+  }
+
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay();
+  }
+
+  private toggleMobileInlineFilters(): void {
+    this.mobileInlineFiltersVisible.set(!this.mobileInlineFiltersVisible());
+  }
 
 
   public toggleSheet(): void {
-    this.sidebarVisible = !this.sidebarVisible;
+    this.sidebarVisible.set(!this.sidebarVisible());
   }
-
-  toggleMobileInlineFilters(): void {
-    this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
-  }
-
-  clearFilters(isInSidebar: boolean = false): void {
+  
+  public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
     if (!isInSidebar) {
@@ -107,7 +190,6 @@ export class TableFilterComponent implements OnInit {
   public submitFilters(isInSidebar: boolean = false): void {
     this.filters = {};
     this.filterDirectives().forEach((element) => {
-
       const val = element.value();
       if (val !== undefined) {
         this.filters = {
@@ -115,21 +197,22 @@ export class TableFilterComponent implements OnInit {
           [element.infFilterField()]: {
             value: [val],
             matchMode: element.matchMode(),
-          }
-          };
+          },
         };
-      });
-    
+      }
+    });
+
     this.nrOfActiveFilters.set(Object.keys(this.filters).length);
+    this.updateButtonLabels();
     this.table().filters = {
-          ...this.filters,
-        };
+      ...this.filters,
+    };
     this.table()._filter();
     this.filtersSubmitted = true;
     if (isInSidebar) {
-          this.toggleSheet();
-        }
-    this.table().toggleRowsWithCheckbox(null,false);
+      this.toggleSheet();
+    }
+    this.table().toggleRowsWithCheckbox(null, false);
   }
 
   public openSidebar(): void {
@@ -149,7 +232,7 @@ export class TableFilterComponent implements OnInit {
     this.toggleSheet();
   }
 
-  generateLabel(selection: any[]): string {
+  public generateLabel(selection: any[]): string {
     if (!selection || selection.length === 0) {
       return '';
     }
@@ -157,8 +240,6 @@ export class TableFilterComponent implements OnInit {
     const prefix = val ? val[0] : '';
     return prefix + (selection.length > 1 ? ' ,...' : '');
   }
-  private updateInlineFilterClass(): void {
-    this.inlineFilterClass = !this.sidebarDisplay;
-  }
+  
 }
 
