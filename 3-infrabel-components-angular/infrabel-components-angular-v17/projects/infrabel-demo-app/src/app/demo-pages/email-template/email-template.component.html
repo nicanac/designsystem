@@ -80,6 +80,9 @@
   .header-padding-x {
     width: 20px !important;
   }
+  .footer-menu {
+    margin-top: 16px !important;
+  }
 }
 @media screen and (min-width: 661px) {
   .three-col .column {
@@ -127,6 +130,15 @@
   }
   .header-padding-x {
     width: 40px !important;
+  }
+  .footer-header {
+    display: flex !important;
+    align-items: flex-start !important;
+  }
+  .footer-menu {
+    width: 100% !important;
+    text-align: right !important;
+    margin-top: 3px !important;
   }
 }
 </style>
@@ -595,7 +607,7 @@
                     <!-- FOOTER -->
                     <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%; max-width:640px; border:0;border-spacing:0; ">
                         <tr>
-                            <td valign="middle" style="background-color:#213A53; font-family:'Inter',Arial,sans-serif;font-size:0;line-height:28px;vertical-align:top; color: white">
+                            <td valign="middle" style="background-color:#213A53; font-family:'Inter',Arial,sans-serif;font-size:0;line-height:28px;vertical-align:top; color: #f2f2f2">
                                 
 
                                 <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;border:0;border-spacing:0; ">
@@ -607,7 +619,7 @@
                                              <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width:100%;border:0;border-spacing:0; ">
                                                 <tr>
                                                     <td>
-                                                        <img src="https://img.spacergif.org/spacer.gif" height="14" style="display:block;">
+                                                        <img src="https://img.spacergif.org/spacer.gif" height="18" style="display:block;">
                                                     </td>
                                                 </tr>
                                                 <tr>
@@ -615,32 +627,39 @@
                                                         <table border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%; border:0;border-spacing:0;">
                                                             <tr>
                                                                 <td valign="middle">
-                                                                    <img src='data:image/svg+xml,<svg width="115" height="19" viewBox="0 0 115 19" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_1975_124753)"><path d="M108.633 14.7483V0H103.195V18.8671H115V14.7483H108.633Z" fill="white"/><path d="M89.2676 18.8671H101.073V14.7483H94.7059V11.4266H100.675V7.44056H94.7059V4.11888H101.073V0H89.2676V18.8671Z" fill="white"/><path d="M83.4314 8.76923C84.3665 8.50254 85.1809 7.92046 85.7368 7.12149C86.2927 6.32251 86.556 5.35569 86.4822 4.38462C86.6148 1.32867 84.4926 0 80.2481 0H72.6875V18.8671H79.9828C84.6252 18.8671 87.8086 17.4056 87.8086 13.6853C87.8712 13.0689 87.8051 12.4461 87.6144 11.8567C87.4237 11.2673 87.1126 10.7241 86.7008 10.2617C86.2891 9.79926 85.7858 9.42776 85.2229 9.17082C84.6601 8.91387 84.05 8.77711 83.4314 8.76923ZM78.1258 14.7483V11.1608H79.9828C81.3092 11.1608 82.2377 11.5594 82.2377 12.8881C82.2377 13.8182 81.5745 14.7483 79.8501 14.7483H78.1258ZM78.1258 4.11888H79.5848C80.7786 4.11888 81.7071 4.65035 81.7071 5.84615C81.7055 6.11316 81.6473 6.37678 81.5365 6.61959C81.4256 6.8624 81.2645 7.07888 81.0639 7.2547C80.8633 7.43053 80.6278 7.5617 80.3728 7.63955C80.1178 7.71739 79.8493 7.74014 79.5848 7.70629H78.1258V4.11888Z" fill="white"/><path d="M72.9528 18.8671L66.984 0L64.4638 7.70629L65.6576 12.0909H63.1374L61.9436 15.8112H66.7187L67.5145 18.8671H72.9528Z" fill="white"/><path d="M50.6691 10.8951C51.8441 10.5794 52.8718 9.86195 53.5743 8.86706C54.2768 7.87217 54.6098 6.6625 54.5157 5.44755C54.5157 1.86014 52.1281 0 47.751 0H39.7925V18.8671H45.2308V11.8252H45.7613L49.21 19H55.4441L50.6691 10.8951ZM45.2308 8.37063V4.11888H47.0878C48.5468 4.11888 49.3427 4.78322 49.3427 6.11189C49.347 6.4329 49.2827 6.75112 49.1538 7.04509C49.025 7.33906 48.8348 7.60194 48.5959 7.81601C48.3571 8.03008 48.0752 8.19035 47.7693 8.28603C47.4633 8.3817 47.1405 8.41055 46.8225 8.37063H45.2308Z" fill="white"/><path d="M25.9978 18.8671H31.4361V11.8252H37.405V7.70629H31.4361V4.11888H37.8029V0H25.9978V18.8671Z" fill="white"/><path d="M18.3044 0V9.3007L18.1718 9.43357L13.5293 0H7.69312V18.8671H13.1314V9.3007H13.264L17.9065 18.8671H23.7427V0H18.3044Z" fill="white"/><path d="M5.43829 0H0V18.8671H5.43829V0Z" fill="white"/><path d="M64.4636 0L58.3621 18.8671H60.8822L66.9837 0H64.4636Z" fill="%2304BAEE"/><path d="M59.1581 0L53.1892 18.8671H55.7094L61.6783 0H59.1581Z" fill="%2304BAEE"/></g><defs><clipPath id="clip0_1975_124753"><rect width="115" height="19" fill="white"/></clipPath></defs></svg>'
-                                                                            alt="Infrabel Logo" height="19" style="height: 19px; width: auto; display: block">
-                                                                </td>
-                                                                <td valign="middle" align="right" style="color:#ffffff">
-                                                                    <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px; line-height:18px; text-decoration: none; color: #ffffff; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
-                                                                        Click & Ride
-                                                                    </a>
-                                                                    <img src="https://img.spacergif.org/spacer.gif" height="1" width="40" style="display:inline-block;">
-                                                                    <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px; line-height:18px; text-decoration: none; color: #ffffff; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
-                                                                        Legal notice
-                                                                    </a>
-                                                                    <img src="https://img.spacergif.org/spacer.gif" height="1" width="40" style="display:inline-block;">
-                                                                    <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px;line-height:18px;  text-decoration: none; color: #ffffff; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
-                                                                        CGU
-                                                                    </a>
+                                                                    <div class="footer-header">
+
+                                                                        <img src="https://i.imgur.com/OJc5fjZ.png" alt="Infrabel Logo" height="19" style="height: 19px; width: auto; display: block">
+                                                                    <!--[if mso]>
+                                                                    </td>
+                                                                    <td valign="middle" align="right" style="color:#ffffff">
+                                                                    <![endif]-->
+                                                                
+                                                                        <p class="footer-menu" style="line-height:16px;">
+                                                                            <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px; line-height:18px; text-decoration: none; color: #f2f2f2; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
+                                                                                Click & Ride
+                                                                            </a>
+                                                                            <img src="https://img.spacergif.org/spacer.gif" height="1" width="24" style="display:inline-block;">
+                                                                            <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px; line-height:18px; text-decoration: none; color: #f2f2f2; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
+                                                                                Legal notice
+                                                                            </a>
+                                                                            <img src="https://img.spacergif.org/spacer.gif" height="1" width="24" style="display:inline-block;">
+                                                                            <a href="#" style="font-family:'Inter',Arial,sans-serif; font-size:14px;line-height:18px;  text-decoration: none; color: #f2f2f2; display:inline-block; mso-padding-alt:0;text-underline-color:#213A53">
+                                                                                CGU
+                                                                            </a>
+                                                                        </p>
+                                                                    </div>
                                                                 </td>
                                                             </tr>
                                                         </table>
                                                         <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width:100%;border:0;border-spacing:0; ">
                                                             <tr>
                                                                 <td>
-                                                                    <img src="https://img.spacergif.org/spacer.gif" height="14" style="display:block;">
+                                                                    <img src="https://img.spacergif.org/spacer.gif" height="12" style="display:block;">
                                                                 </td>
                                                             </tr>
                                                             <tr>
-                                                                <td style="background-color:#dfdfdf;">
+                                                                <td style="background-color:#4d6175;">
                                                                     <img src="https://img.spacergif.org/spacer.gif" height="1" style="display:block;">
                                                                 </td>
                                                             </tr>
