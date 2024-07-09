@@ -99,8 +99,8 @@
           labelText="Select some flowers"
           labelFor="flowerSelector"
           errorText="Uhoh! You should select something"
-          [isDirty]="form.controls['flowers'].dirty"
-          [isValid]="form.controls['selectedFlowers'].valid"
+          [isCustomDirty]="form.controls['flowers'].dirty"
+          [isCustomValid]="form.controls['selectedFlowers'].valid"
         >
           <div
             class="p-checkbox-list"

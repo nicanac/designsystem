@@ -120,8 +120,8 @@
       labelFor="required-label-input"
       errorText="Text must contains 2 letters minimum."
       successText="The field has a valid value."
-      [isValid]="isValid"
-      [isDirty]="isInputDirty"
+      [isCustomValid]="isValid"
+      [isCustomDirty]="isInputDirty"
     >
       <input
         id="required-label-input"
@@ -136,8 +136,8 @@
     <inf-input-wrapper
       labelText="Required field with customised text display"
       labelFor="required-label-input-errorcontent"
-      [isValid]="isValidContent"
-      [isDirty]="isInputContentDirty"
+      [isCustomValid]="isValidContent"
+      [isCustomDirty]="isInputContentDirty"
     >
       <input
         id="required-label-input-errorcontent"

@@ -2,6 +2,7 @@ import { Component, Renderer2 } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { LabelTextDirective } from './label-text.directive';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   template: `
@@ -23,7 +24,11 @@ describe('LabelTextDirective', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [LabelTextDirective, TestLabelTextComponent],
+      imports: [
+        LabelTextDirective,
+        TestLabelTextComponent,
+        getTranslocoModule(),
+      ],
       providers: [Renderer2],
     }).compileComponents();
 

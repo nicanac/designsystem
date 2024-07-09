@@ -9,7 +9,13 @@ import { InputWrapperComponent } from '../../../../../../infrabel-components-ang
 @Component({
   selector: 'no-form-demo',
   standalone: true,
-  imports: [InputWrapperComponent, DividerModule, FieldsetModule, InputTextModule, InputTextareaModule],
+  imports: [
+    InputWrapperComponent,
+    DividerModule,
+    FieldsetModule,
+    InputTextModule,
+    InputTextareaModule,
+  ],
   templateUrl: './no-form-demo.component.html',
   styleUrl: './no-form-demo.component.scss',
 })
@@ -33,3 +39,4 @@ export class NoFormDemoComponent {
     this.isValidContent = !!val && val.length > 1;
   }
 }
+

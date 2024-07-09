@@ -160,16 +160,16 @@
         labelText="Select a color"
         labelFor="colorSelector"
         errorText="Uhoh! You should select something"
-        [isDirty]="colorFormGroup.dirty"
-        [isValid]="colorFormGroup.valid"
+        [isCustomDirty]="colorFormGroup.dirty"
+        [isCustomValid]="colorFormGroup.valid"
       >
         <div class="p-radiobutton-list">
           @for (color of colors; track color) {
-          <p-radioButton
-            formControlName="colorSelector"
-            [label]="color"
-            [value]="color"
-          />
+            <p-radioButton
+              formControlName="colorSelector"
+              [label]="color"
+              [value]="color"
+            />
           }
         </div>
       </inf-input-wrapper>
@@ -187,7 +187,7 @@
           >Reset</p-button
         >
       </div>
-      <span>Submitted color: {{submittedColor}}</span>
+      <span>Submitted color: {{ submittedColor }}</span>
     </form>
   </div>
 
@@ -200,16 +200,16 @@
         labelText="Select a flower"
         labelFor="flowerSelector"
         errorText="Uhoh! You should select something"
-        [isDirty]="flowerFormGroup.dirty"
-        [isValid]="flowerFormGroup.valid"
+        [isCustomDirty]="flowerFormGroup.dirty"
+        [isCustomValid]="flowerFormGroup.valid"
       >
         <div class="p-radiobutton-list --row">
           @for (flower of flowers; track flower) {
-          <p-radioButton
-            formControlName="flowerSelector"
-            [label]="flower"
-            [value]="flower"
-          />
+            <p-radioButton
+              formControlName="flowerSelector"
+              [label]="flower"
+              [value]="flower"
+            />
           }
         </div>
       </inf-input-wrapper>
@@ -227,7 +227,7 @@
           >Reset</p-button
         >
       </div>
-      <span>Submitted flower: {{submittedFlower}}</span>
+      <span>Submitted flower: {{ submittedFlower }}</span>
     </form>
   </div>
 </section>

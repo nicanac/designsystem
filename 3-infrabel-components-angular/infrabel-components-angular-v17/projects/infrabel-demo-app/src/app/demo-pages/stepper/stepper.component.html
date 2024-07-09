@@ -42,12 +42,8 @@
                 labelText="step1 input1"
                 labelFor="step1input1"
                 errorText="This field is required."
-                [optional]="false"
-                [isDirty]="this.horizontalForm.get(['step1', 'input1']).dirty"
-                [isValid]="this.horizontalForm.get(['step1', 'input1']).valid"
               >
                 <input
-                  #input
                   id="step1input1"
                   type="text"
                   pInputText
@@ -59,12 +55,8 @@
                 labelText="step1 input2"
                 labelFor="step1input2"
                 errorText="This field is required."
-                [optional]="false"
-                [isDirty]="this.horizontalForm.get(['step1', 'input2']).dirty"
-                [isValid]="this.horizontalForm.get(['step1', 'input2']).valid"
               >
                 <input
-                  #input
                   id="step0input2"
                   type="text"
                   pInputText
@@ -76,12 +68,8 @@
                 labelText="step1 input3"
                 labelFor="step1input3"
                 errorText="This field is required."
-                [optional]="false"
-                [isDirty]="this.horizontalForm.get(['step1', 'input3']).dirty"
-                [isValid]="this.horizontalForm.get(['step1', 'input3']).valid"
               >
                 <input
-                  #input
                   id="step1input3"
                   type="text"
                   pInputText
@@ -133,12 +121,8 @@
                 labelText="step2 input1"
                 labelFor="step2input1"
                 errorText="This field is required."
-                [optional]="false"
-                [isDirty]="this.horizontalForm.get(['step2', 'input1']).dirty"
-                [isValid]="this.horizontalForm.get(['step2', 'input1']).valid"
               >
                 <input
-                  #input
                   id="step2input1"
                   type="text"
                   pInputText
@@ -150,10 +134,9 @@
               <inf-input-wrapper
                 labelText="step2 input2"
                 labelFor="step2input2"
-                [optional]="true"
+                optional
               >
                 <input
-                  #input
                   id="step2input2"
                   type="text"
                   pInputText
@@ -209,10 +192,9 @@
               <inf-input-wrapper
                 labelText="step3 input1"
                 labelFor="step3input1"
-                [optional]="true"
+                optional
               >
                 <input
-                  #input
                   id="step3input1"
                   type="text"
                   pInputText
@@ -224,10 +206,9 @@
               <inf-input-wrapper
                 labelText="step3 input2"
                 labelFor="step3input2"
-                [optional]="true"
+                optional
               >
                 <input
-                  #input
                   id="step3input2"
                   type="text"
                   pInputText
@@ -239,10 +220,9 @@
               <inf-input-wrapper
                 labelText="step3 input3"
                 labelFor="step3input3"
-                [optional]="true"
+                optional
               >
                 <input
-                  #input
                   id="step3input3"
                   type="text"
                   pInputText
@@ -289,12 +269,8 @@
             labelText="step1 input1"
             labelFor="circle_step1input1"
             errorText="This field is required."
-            [optional]="false"
-            [isDirty]="this.circleForm.get(['step1', 'input1']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input1']).valid"
           >
             <input
-              #input
               id="circle_step1input1"
               type="text"
               pInputText
@@ -306,12 +282,8 @@
             labelText="step1 input2"
             labelFor="circle_step1input2"
             errorText="This field is required."
-            [optional]="false"
-            [isDirty]="this.circleForm.get(['step1', 'input2']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input2']).valid"
           >
             <input
-              #input
               id="circle_step1input2"
               type="text"
               pInputText
@@ -323,12 +295,8 @@
             labelText="step1 input3"
             labelFor="circle_step1input3"
             errorText="This field is required."
-            [optional]="false"
-            [isDirty]="this.circleForm.get(['step1', 'input3']).dirty"
-            [isValid]="this.circleForm.get(['step1', 'input3']).valid"
           >
             <input
-              #input
               id="circle_step1input3"
               type="text"
               pInputText
@@ -344,12 +312,8 @@
             labelText="step2 input1"
             labelFor="circle_step2input1"
             errorText="This field is required."
-            [optional]="false"
-            [isDirty]="this.circleForm.get(['step2', 'input1']).dirty"
-            [isValid]="this.circleForm.get(['step2', 'input1']).valid"
           >
             <input
-              #input
               id="circle_step2input1"
               type="text"
               pInputText
@@ -361,10 +325,9 @@
           <inf-input-wrapper
             labelText="step2 input2"
             labelFor="circle_step2input2"
-            [optional]="true"
+            optional
           >
             <input
-              #input
               id="circle_step2input2"
               type="text"
               pInputText
@@ -379,10 +342,9 @@
           <inf-input-wrapper
             labelText="step3 input1"
             labelFor="circle_step3input1"
-            [optional]="true"
+            optional
           >
             <input
-              #input
               id="circle_step3input1"
               type="text"
               pInputText
@@ -394,10 +356,9 @@
           <inf-input-wrapper
             labelText="step3 input2"
             labelFor="vertical_step3input2"
-            [optional]="true"
+            optional
           >
             <input
-              #input
               id="circle_step3input2"
               type="text"
               pInputText
@@ -409,10 +370,9 @@
           <inf-input-wrapper
             labelText="step3 input3"
             labelFor="step3input3"
-            [optional]="true"
+            optional
           >
             <input
-              #input
               id="circle_step3input3"
               type="text"
               pInputText
@@ -473,12 +433,8 @@
               labelText="step1 input1"
               labelFor="vertical_step1input1"
               errorText="This field is required."
-              [optional]="false"
-              [isDirty]="this.verticalForm.get(['step1', 'input1']).dirty"
-              [isValid]="this.verticalForm.get(['step1', 'input1']).valid"
             >
               <input
-                #input
                 id="vertical_step1input1"
                 type="text"
                 pInputText
@@ -490,12 +446,8 @@
               labelText="step1 input2"
               labelFor="vertical_step1input2"
               errorText="This field is required."
-              [optional]="false"
-              [isDirty]="this.verticalForm.get(['step1', 'input2']).dirty"
-              [isValid]="this.verticalForm.get(['step1', 'input2']).valid"
             >
               <input
-                #input
                 id="vertical_step1input2"
                 type="text"
                 pInputText
@@ -507,12 +459,8 @@
               labelText="step1 input3"
               labelFor="vertical_step1input3"
               errorText="This field is required."
-              [optional]="false"
-              [isDirty]="this.verticalForm.get(['step1', 'input3']).dirty"
-              [isValid]="this.verticalForm.get(['step1', 'input3']).valid"
             >
               <input
-                #input
                 id="vertical_step1input3"
                 type="text"
                 pInputText
@@ -539,12 +487,8 @@
               labelText="step2 input1"
               labelFor="vertical_step2input1"
               errorText="This field is required."
-              [optional]="false"
-              [isDirty]="this.verticalForm.get(['step2', 'input1']).dirty"
-              [isValid]="this.verticalForm.get(['step2', 'input1']).valid"
             >
               <input
-                #input
                 id="vertical_step2input1"
                 type="text"
                 pInputText
@@ -556,10 +500,9 @@
             <inf-input-wrapper
               labelText="step2 input2"
               labelFor="vertical_step2input2"
-              [optional]="true"
+              optional
             >
               <input
-                #input
                 id="vertical_step2input2"
                 type="text"
                 pInputText
@@ -591,10 +534,9 @@
             <inf-input-wrapper
               labelText="step3 input1"
               labelFor="vertical_step3input1"
-              [optional]="true"
+              optional
             >
               <input
-                #input
                 id="vertical_step3input1"
                 type="text"
                 pInputText
@@ -606,10 +548,9 @@
             <inf-input-wrapper
               labelText="step3 input2"
               labelFor="vertical_step3input2"
-              [optional]="true"
+              optional
             >
               <input
-                #input
                 id="vertical_step3input2"
                 type="text"
                 pInputText
@@ -621,10 +562,9 @@
             <inf-input-wrapper
               labelText="step3 input3"
               labelFor="step3input3"
-              [optional]="true"
+              optional
             >
               <input
-                #input
                 id="vertical_step3input3"
                 type="text"
                 pInputText
