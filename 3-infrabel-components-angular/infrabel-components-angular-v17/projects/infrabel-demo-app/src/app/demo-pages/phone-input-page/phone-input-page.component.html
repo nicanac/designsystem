@@ -1,0 +1,165 @@
+<section class="section">
+  <demo-page-title></demo-page-title>
+  <h3 class="section-title --subtitle">Template-driven</h3>
+  <div class="section-box">
+    <form #tdForm="ngForm">
+      <inf-input-wrapper
+        labelText="infrabel.phone.fixedOrMobile"
+        labelFor="phone1"
+      >
+        <inf-phone-input
+          [(ngModel)]="value"
+          inputId="phone1"
+          #phone="ngModel"
+          name="phone1"
+          [required]="required1"
+          [disabled]="disabled1"
+          [mergeDialCode]="mergeDialCode1"
+          [disablePlaceHolder]="disablePlaceHolder1"
+          [numberFormat]="numberFormat1"
+          [phoneType]="phoneType1"
+          (onChangeData)="changeData($event)"
+        ></inf-phone-input>
+      </inf-input-wrapper>
+      <button
+        pButton
+        [disabled]="tdForm.invalid"
+      >
+        Submit
+      </button>
+    </form>
+  </div>
+  <div class="section-box">
+    <div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+        inputId="required1"
+        infLabelText="Required"
+        infHasLabelLeft
+        [(ngModel)]="required1"
+        />
+      </div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+        inputId="mergeDialCode1"
+        infLabelText="Merge dial Code"
+        infHasLabelLeft
+        [(ngModel)]="mergeDialCode1"
+        />
+      </div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+        inputId="disablePlaceHolder1"
+        infLabelText="Disable placeholder"
+        infHasLabelLeft
+        [(ngModel)]="disablePlaceHolder1"
+        />
+      </div>
+
+      <div class="p-radiobutton-list">
+        <p class="p-radiobutton-list-label">Phone type:</p>
+
+        <p-radioButton
+          [value]="phoneNumberType.FIXED_LINE_OR_MOBILE"
+          [(ngModel)]="phoneType1"
+          label="Fixed or mobile"
+          (ngModelChange)="changeTDPhoneType()"
+        ></p-radioButton>
+        <p-radioButton
+          [value]="phoneNumberType.FIXED_LINE"
+          [(ngModel)]="phoneType1"
+          label="Fixed line"
+          (ngModelChange)="changeTDPhoneType()"
+        ></p-radioButton>
+        <p-radioButton
+          [value]="phoneNumberType.MOBILE"
+          [(ngModel)]="phoneType1"
+          label="Mobile"
+          (ngModelChange)="changeTDPhoneType()"
+        ></p-radioButton>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="section-title --subtitle">Reactive</h3>
+  <div class="section-box">
+    <form
+      #f="ngForm"
+      [formGroup]="formGroup"
+    >
+      <inf-input-wrapper
+        labelText="infrabel.phone.fixedOrMobile"
+        labelFor="phone2"
+      >
+        <inf-phone-input
+          formControlName="phone"
+          inputId="phone2"
+          #phone2
+          [required]="required2"
+          [mergeDialCode]="mergeDialCode2"
+          [disablePlaceHolder]="disablePlaceHolder2"
+          [numberFormat]="numberFormat2"
+          [phoneType]="phoneType2"
+          (onChangeData)="changeData($event)"
+        ></inf-phone-input>
+      </inf-input-wrapper>
+      <button
+        pButton
+        [disabled]="formGroup.invalid"
+      >
+        Submit
+      </button>
+    </form>
+  </div>
+  <div class="section-box">
+    <div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+        inputId="required2"
+        infLabelText="Required"
+        infHasLabelLeft
+        [(ngModel)]="required2"
+        />
+      </div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+        inputId="mergeDialCode2"
+        infLabelText="Merge dial Code"
+        infHasLabelLeft
+        [(ngModel)]="mergeDialCode2"
+        />
+      </div>
+      <div class="input-wrapper">
+        <p-inputSwitch
+          inputId="disablePlaceHolder2"
+          infLabelText="Disable placeholder"
+          infHasLabelLeft
+          [(ngModel)]="disablePlaceHolder2"
+        />
+      </div>
+      <div class="p-radiobutton-list">
+        <p class="p-radiobutton-list-label">Phone type:</p>
+  
+        <p-radioButton
+          [value]="phoneNumberType.FIXED_LINE_OR_MOBILE"
+          [(ngModel)]="phoneType2"
+          label="Fixed or mobile"
+          (ngModelChange)="changeReactivePhoneType()"
+        ></p-radioButton>
+        <p-radioButton
+          [value]="phoneNumberType.FIXED_LINE"
+          [(ngModel)]="phoneType2"
+          label="Fixed line"
+          (ngModelChange)="changeReactivePhoneType()"
+        ></p-radioButton>
+        <p-radioButton
+          [value]="phoneNumberType.MOBILE"
+          [(ngModel)]="phoneType2"
+          label="Mobile"
+          (ngModelChange)="changeReactivePhoneType()"
+        ></p-radioButton>
+      </div>
+    </div>
+  </div>
+</section>

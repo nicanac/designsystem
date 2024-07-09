@@ -1,0 +1,28 @@
+.input-group {
+    display: flex;
+    gap: var(--spacing-m);
+
+    &--phone:has(> *:nth-child(2)) {
+        gap: 0;
+
+            & > * {
+                width: auto;
+            }
+
+            & > *:first-child .p-inputtext.p-dropdown-label,
+            & > input:first-child {
+                border-top-right-radius: 0;
+                border-bottom-right-radius: 0;
+                border-right: none;
+                min-width: auto;
+            }
+    
+            & > *:last-child .p-inputtext,
+            & > input:last-child {
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+                width: 100%;
+                flex-grow: 1;
+            }
+    }
+}

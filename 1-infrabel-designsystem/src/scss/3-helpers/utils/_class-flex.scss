@@ -51,6 +51,13 @@ $justify-content: (
     justify-content: center !important;
 }
 
+.flex-grow {
+    flex-grow: 1 !important;
+}
+
+.flex-shrink {
+    flex-shrink: 1 !important;
+}
 
 // Flex Directions
 @each $class, $value in $flex-directions {

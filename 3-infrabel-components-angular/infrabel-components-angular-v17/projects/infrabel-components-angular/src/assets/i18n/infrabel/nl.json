@@ -21,6 +21,13 @@
     "openNav": "Open Navigation menu",
     "closeNav": "Close Navigation menu",
     "pageReport": "{first} tot {last} weergegeven van {totalRecords}",
+    "phone": {
+      "mobile": "Mobile phone",
+      "fixed": "Fixed phone",
+      "fixedOrMobile": "Phone number",
+      "formatFalidation": "Format must be",
+      "or": "ou"
+    },
     "quantity": "Kwantiteit",
     "remove": "Verwijder",
     "search": "Zoek",
