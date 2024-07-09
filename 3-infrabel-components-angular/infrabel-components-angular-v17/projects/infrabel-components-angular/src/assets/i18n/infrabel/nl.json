@@ -33,6 +33,8 @@
     "search": "Zoek",
     "seeAll": "Alles weergeven",
     "clearAll": "Wis alles",
+    "selectAll": "Select all",
+    "unselectAll": "Unselect all",
     "filterN": "Filter",
     "filterV": "Filteren",
     "filters": "Filtres",

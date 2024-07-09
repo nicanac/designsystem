@@ -33,6 +33,8 @@
     "search": "Rechercher..",
     "seeAll": "Voir tout",
     "clearAll": "Tout effacer",
+    "selectAll": "Tout sélectionner",
+    "unselectAll": "Tout désélectionner",
     "filterN": "Filtre",
     "filterV": "Filtrer",
     "filters": "Filtres",

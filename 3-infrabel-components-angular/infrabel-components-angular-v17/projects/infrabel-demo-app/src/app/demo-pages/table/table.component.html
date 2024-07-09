@@ -88,7 +88,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th>
-            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            <inf-table-tristate-checkbox />
           </th>
           <th pSortableColumn="prod">
             Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
@@ -184,7 +184,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th>
-            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            <inf-table-tristate-checkbox />
           </th>
           <th>Product</th>
           <th class="max-tablet:hidden">Status</th>
@@ -269,7 +269,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th class="cell--shrink cell--sticky">
-            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            <inf-table-tristate-checkbox />
           </th>
           <th
             class="cell--shrink cell--sticky"
@@ -412,7 +412,7 @@
       <ng-template pTemplate="header">
         <tr>
           <th>
-            <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+            <inf-table-tristate-checkbox />
           </th>
           <th pSortableColumn="prod">
             Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
@@ -497,16 +497,27 @@
         let-users
       >
         <tr>
-          <td colspan="7" class="py-0 px-l" >
+          <td
+            colspan="7"
+            class="py-0 px-l"
+          >
             <div class="grid pt-l">
               @for (item of product_data; track $index) {
-                <div class="flex flex-column gap-s text-xs mb-l pr-s col-6  tablet:col-3 ">
-                  <label class="color-text-light" for="">
-                    <i class="{{item.iconClass}} mr-s"></i>{{item.field}}</label>
-                  <span><strong class="bolder">{{item.value}}</strong></span>
+                <div
+                  class="flex flex-column gap-s text-xs mb-l pr-s col-6 tablet:col-3"
+                >
+                  <label
+                    class="color-text-light"
+                    for=""
+                  >
+                    <i class="{{ item.iconClass }} mr-s"></i
+                    >{{ item.field }}</label
+                  >
+                  <span
+                    ><strong class="bolder">{{ item.value }}</strong></span
+                  >
                 </div>
               }
-              
             </div>
           </td>
         </tr>
@@ -514,3 +525,4 @@
     </p-table>
   </div>
 </section>
+
