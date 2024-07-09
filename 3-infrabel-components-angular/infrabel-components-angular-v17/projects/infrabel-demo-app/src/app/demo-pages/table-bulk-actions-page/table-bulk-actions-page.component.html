@@ -149,6 +149,7 @@
     <div class="table-header">
       <h2 class="table-title title-h5">Table title</h2>
       <div class="table-actions">
+        
         <inf-table-filter [table]="dt2">
           <ng-template
             infFilterField="prod"
@@ -220,6 +221,118 @@
         <tr>
           <td class="cell--shrink">
             <p-tableCheckbox [value]="user"></p-tableCheckbox>
+          </td>
+          <td>
+            {{ user.prod }} <br />
+            <small>{{ user.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="user.stat"
+              [styleClass]="'p-chip--' + getSeverity(user.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i> {{ user.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="user.image"
+                shape="circle"
+              ></p-avatar>
+              {{ user.user }}
+            </div>
+          </td>
+          <td class="cell--shrink">
+            <div class="flex-align-center gap-l">
+              <p-button
+                label="Button"
+                [outlined]="true"
+              ></p-button>
+              <p-button label="Button"></p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7">
+            <div
+              class="flex-align-center justify-content-center gap-xxl py-xl my-xl"
+            >
+              <img
+                style="width: 20rem"
+                src="./assets/images/error-images/401.svg"
+                alt=""
+              />
+              <div>
+                <div class="title-h5">
+                  {{ 'infrabel.noResultFound' | translate }}
+                </div>
+                <p class="text-small">
+                  {{ 'infrabel.selectNewFilters' | translate }}
+                </p>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <h3 class="section-title --subtitle">Table Bulk actions, no filters</h3>
+  <div class="section-box --large --extended --transparent">
+    <div class="table-header">
+       <h2 class="table-title title-h5">Table title</h2>
+        <inf-table-action
+          [table]="dt3"
+          [actions]="bulkActions"
+        >
+        </inf-table-action>
+      <!-- </div> -->
+    </div>
+    <p-table
+      #dt3
+      [value]="users"
+      dataKey="id"
+      [rows]="10"
+      [showCurrentPageReport]="true"
+      [loading]="false"
+      [paginator]="true"
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      [tableStyle]="{ 'min-width': '75rem' }"
+    >
+      >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>
+            <p-tableHeaderCheckbox />
+          </th>
+          <th>City</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Time</th>
+          <th>Participants</th>
+          <th>Action</th>
+        </tr>
+      </ng-template>
+
+      <ng-template
+        pTemplate="body"
+        let-user
+      >
+        <tr>
+          <td class="cell--shrink">
+            <p-tableCheckbox [value]="user" />
           </td>
           <td>
             {{ user.prod }} <br />
