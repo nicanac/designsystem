@@ -51,3 +51,8 @@ fieldset {
 .form-group {
     @include make-form-list;
 }
+
+input::-ms-reveal,
+input::-ms-clear {
+display: none;
+}
