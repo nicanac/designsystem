@@ -226,7 +226,7 @@ export const formRoutes: Routes = [
     path: 'phone-input',
     component: PhoneInputPageComponent,
     title: 'Phone input',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
