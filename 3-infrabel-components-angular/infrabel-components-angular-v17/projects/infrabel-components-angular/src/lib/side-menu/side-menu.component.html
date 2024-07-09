@@ -19,15 +19,15 @@
   </div>
 
   <nav class="side-menu__main">
-    @if (showSearchNav) {
+    @if (showSearchNav()) {
       <inf-search-nav
         [(term)]="searchTerm"
         class="collapsed-hidden mb-m"
       ></inf-search-nav>
     }
     @if (
-      showNotifications &&
-      !!notificationsUrl &&
+      showNotifications() &&
+      !!notificationsUrl() &&
       (!searchTerm() ||
         ('infrabel.notifications' | translate | lowercase).includes(
           searchTerm() | lowercase
@@ -46,7 +46,7 @@
         <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>
       </div>
     }
-    @if (model) {
+    @if (model()) {
       <inf-nav
         classPrefix="side-menu"
         #nav
@@ -69,7 +69,7 @@
     </div>
 
     <div class="flex-align-center justify-content-between gap-s">
-      @if (user) {
+      @if (user()) {
         <inf-user-menu
           alignMenu="left"
           [user]="user()"

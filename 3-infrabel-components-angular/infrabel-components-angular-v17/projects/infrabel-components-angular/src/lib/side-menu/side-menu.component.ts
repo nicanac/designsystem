@@ -118,7 +118,7 @@ export class SideMenuComponent
     effect(() => {
       // second effect: should depend only of this.notifications()
       const showNotifications = this.showNotifications();
-      if (!showNotifications || this.notificationsUrl) return;
+      if (!showNotifications || this.notificationsUrl()) return;
       console.warn(
         'Please add parameter notificationsUrl to SideNavigationComponent',
       );
