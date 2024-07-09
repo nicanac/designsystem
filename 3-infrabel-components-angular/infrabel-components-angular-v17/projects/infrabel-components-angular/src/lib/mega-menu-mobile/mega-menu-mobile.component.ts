@@ -79,7 +79,8 @@ export class MegaMenuMobileComponent
 
   override hideItem(e: HideMenuEvent) {
     super.hideItem(e);
-    if (e.item?.items) return;
+
+    if (!!e.item?.items?.length) return;
     this.visible.set(false);
   }
 
