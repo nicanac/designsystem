@@ -12,6 +12,7 @@ import {
   AfterViewInit,
   ComponentRef,
   effect,
+  ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata, FilterService } from 'primeng/api';
@@ -31,7 +32,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
 import { IconButtonComponent, InfUtils } from '../../public-api';
-import { TableFilterToolbar } from './table-filter-toolbar/table-filter-toolbar.component';
 
 export interface FilterConfig {
   filterField: string;
@@ -60,8 +60,7 @@ export interface FilterConfig {
     AsyncPipe,
     CommonModule,
     IconButtonComponent,
-    TranslateModule,
-    TableFilterToolbar
+    TranslateModule
   ],
 
   templateUrl: './table-filter.component.html',
@@ -71,6 +70,8 @@ export interface FilterConfig {
 export class TableFilterComponent implements AfterViewInit {
 
   @HostBinding('class.inline-filter') inlineFilterClass = false;
+  @ViewChild('filterButtons', {static: true}) 
+  buttonTemplate: any;
 
   table = input.required<Table>();
   nrOfActiveFilters = signal<number>(0);
@@ -93,99 +94,35 @@ export class TableFilterComponent implements AfterViewInit {
     undefined;
 
 
-  private filterToolbarRef: ComponentRef<TableFilterToolbar> | undefined = undefined ;
   destroy$ = InfUtils.destroy();
 
   constructor(
     private readonly _vcr: ViewContainerRef,
     private readonly translateService: TranslateService,
   ) {
-    effect(() => {
-      
-      if (  this.filterToolbarRef ){
-        const toolbar = this.filterToolbarRef.instance;
-        toolbar.sidebarDisplay = this.sidebarDisplay();
-        toolbar.nrOfActiveFilters = this.nrOfActiveFilters();
-        toolbar.filtersSubmitted = this.filtersSubmitted;
-        toolbar.nrOfNonemptyFilterFields = this.nrOfNonemptyFilterFields();
-        this.mobileInlineFiltersVisible = toolbar.mobileInlineFiltersVisible;
-
-      }
-    });
+  
   }
 
   ngAfterViewInit(): void {
-    // this.updateInlineFilterClass();
-    // this.createFilterButton();
     this.createToolbar();
   }
 
   private createToolbar(){
-    const ref = this._vcr.createComponent(TableFilterToolbar);
-    const toolbar = ref.instance;
-    toolbar.clearFilters.subscribe( (sidebar: boolean) => this.clearFilters(sidebar));
-    toolbar.openSidebar.subscribe( () => {
-      console.log('opening sidebar');
-      this.openSidebar() });
-    toolbar.submitFilters.subscribe( () => this.submitFilters() );
-    toolbar.sidebarDisplay = this.sidebarDisplay();
-    toolbar.nrOfActiveFilters = this.nrOfActiveFilters();
-    toolbar.filtersSubmitted = this.filtersSubmitted;
-    toolbar.nrOfNonemptyFilterFields = this.nrOfNonemptyFilterFields();
-    this.filterToolbarRef = ref;
+    const ref = this._vcr.createEmbeddedView(this.buttonTemplate,{
+      sidebar: this.sidebarDisplay(),
+      activeFilters: this.nrOfActiveFilters()
+    });
   }
-  private createFilterButton() {
-    if (this.filterButtonRef === undefined) {
-      const ref = this._vcr.createComponent(IconButtonComponent);
-      const buttonInstance = ref.instance;
-      buttonInstance.icon = 'fa fa-filter';
-      buttonInstance.label = 'infrabel.filterV';
-      buttonInstance.outlined = true;
-      buttonInstance.customStyle = 'max-filterbreak:hidden';
-      buttonInstance.buttonClicked
-        .pipe(this.destroy$())
-        .subscribe((clickEvent) => {
-          if (this.sidebarDisplay()) {
-            this.openSidebar();
-          } else {
-            this.submitFilters();
-          }
-        });
-      this.filterButtonRef = ref;
-    }
-  }
-  
 
-  private updateButtonLabels(){
-    if (this.filterButtonRef) {
-      this.filterButtonRef.instance.customStyle =
-        this.nrOfActiveFilters() > 0
-          ? 'max-filterbreak:hidden --active'
-          : 'max-filterbreak:hidden';
-      if (this.sidebarDisplay()) {
-        this.filterButtonRef.instance.label =
-          this.translateService.instant('infrabel.filterV') +
-          (this.nrOfActiveFilters() > 0
-            ? '(' + this.nrOfActiveFilters() + ')'
-            : '');
-      }
-    }
-
-    if (this.mobileFilterButtonRef) {
-      this.mobileFilterButtonRef.instance.label =
-        this.translateService.instant('infrabel.filterV') +
-        (this.nrOfActiveFilters() > 0
-          ? '(' + this.nrOfActiveFilters() + ')'
-          : '');
-    }
-  }
 
   private updateInlineFilterClass(): void {
     this.inlineFilterClass = !this.sidebarDisplay();
   }
 
 
-
+  public toggleMobileInlineFilters(): void {
+    this.mobileInlineFiltersVisible.set(!this.mobileInlineFiltersVisible());
+  }
   public toggleSheet(): void {
     this.sidebarVisible.set(!this.sidebarVisible());
   }
@@ -214,7 +151,6 @@ export class TableFilterComponent implements AfterViewInit {
     });
 
     this.nrOfActiveFilters.set(Object.keys(this.filters).length);
-    this.updateButtonLabels();
     this.table().filters = {
       ...this.filters,
     };
