@@ -354,7 +354,7 @@ export const subnavItems: InfMenuItem[] = [
       {
         label: 'lectus ut 3',
         items: [
-          { label: 'lectus ut 3.1' },
+          { label: 'lectus ut 3.1', url: '/'},
           { label: 'lectus ut 3.2', url: '/' },
         ],
       },

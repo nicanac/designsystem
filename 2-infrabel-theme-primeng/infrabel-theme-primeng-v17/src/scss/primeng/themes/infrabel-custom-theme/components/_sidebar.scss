@@ -116,6 +116,8 @@
   .p-sidebar-header {
     padding-top: var(--spacing-l);
     padding-bottom: var(--spacing-m);
+    padding-left: var(--main-grid-margin);
+    padding-right: var(--main-grid-margin);
 
     & > *:has(input) {
       width: 100%;

@@ -147,10 +147,6 @@ $theme-colors: map-extend(
       "light": var(--color-grey-black),
       "dark": var(--color-white)
     ),
-    "transparent-hover": (
-      "light": rgba(0, 0, 0, 0.04),
-      "dark": rgba(255, 255, 255, 0.1)
-    ),
     "overlay-transparent": (
       "light": rgba(214, 233, 245, 0.6),
       "dark": rgba(45, 46, 51, 0.6)

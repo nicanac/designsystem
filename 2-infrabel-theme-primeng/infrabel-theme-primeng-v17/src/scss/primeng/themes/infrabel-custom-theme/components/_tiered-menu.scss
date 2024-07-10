@@ -48,7 +48,7 @@
             background-color: transparent;
         }
         & > .p-menuitem-content .p-menuitem-link {
-            background-color: var(--theme-dropdown-menu-item-hover-surface);
+            background-color: var(--theme-menu-item-hover-surface);
 
             &::before {
                 background-color: var(--color-cyan);
@@ -72,7 +72,7 @@
         overflow: visible;
 
         &:hover {
-            background-color: var(--theme-dropdown-menu-item-hover-surface);
+            background-color: var(--theme-menu-item-hover-surface);
         }
 
         &:has(.p-menuitem-icon) {

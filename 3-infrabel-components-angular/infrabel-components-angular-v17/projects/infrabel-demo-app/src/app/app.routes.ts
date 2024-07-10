@@ -178,7 +178,7 @@ export const formRoutes: Routes = [
     path: 'input-wrapper',
     component: DemoInputWrapperComponent,
     title: 'Input Wrapper',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'password',
@@ -278,7 +278,7 @@ export const navigationRoutes: Routes = [
     path: 'stepper',
     component: StepperComponent,
     title: 'Stepper',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'tabs',

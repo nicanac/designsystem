@@ -248,8 +248,8 @@
   }
 
   &:focus-visible {
+    @include button-focus;
       outline-offset: 0rem;
-      outline-color: currentColor;
   }
 
   &:active {
