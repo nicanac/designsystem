@@ -1,8 +1,10 @@
 /* eslint-disable no-use-before-define */
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
+  HostListener,
   Input,
   OnInit,
   Output,
@@ -55,7 +57,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
   templateUrl: './calendar.component.html',
   styleUrl: './calendar.component.scss',
 })
-export class CalendarComponent implements OnInit, ControlValueAccessor {
+export class CalendarComponent implements OnInit, ControlValueAccessor, AfterViewInit {
   /**
    * Reference to the span element.
    */
@@ -321,6 +323,24 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
       this.formatAndMask('HH:mm:ss', '99:99:99');
     }
   }
+
+  @HostListener('document:click', ['$event'])
+  onOutsideOverlayClick(event: MouseEvent) {
+    if (this.overlayPanel && this.overlayPanel.container) {
+      if (!this.overlayPanel.container.contains(event.target as Node)) {
+        console.log('click outside overlay panel');
+      }
+    }
+  }
+  /*
+  ngAfterViewInit() {
+    const panelContainer = this.overlayPanel.container;
+    if (panelContainer) {
+      panelContainer.addEventListener('click', (event) => {
+        event.stopPropagation();
+      });
+    }
+  } */
 
   /**
    * Writes a new value to the calendar component.
