@@ -104,29 +104,29 @@ export class TableFilterComponent implements OnInit {
 
   ngOnInit(): void {
     this.updateInlineFilterClass();
-    this.createFilterButton();
+    // this.createFilterButton();
   }
 
-  private createFilterButton() {
-    if (this.filterButtonRef === undefined) {
-      const ref = this._vcr.createComponent(IconButtonComponent);
-      const buttonInstance = ref.instance;
-      buttonInstance.icon = 'fa fa-filter';
-      buttonInstance.label = 'infrabel.filterV';
-      buttonInstance.outlined = true;
-      buttonInstance.customStyle = 'max-filterbreak:hidden';
-      buttonInstance.buttonClicked
-        .pipe(this.destroy$())
-        .subscribe((clickEvent) => {
-          if (this.sidebarDisplay()) {
-            this.openSidebar();
-          } else {
-            this.submitFilters();
-          }
-        });
-      this.filterButtonRef = ref;
-    }
-  }
+  // private createFilterButton() {
+  //   if (this.filterButtonRef === undefined) {
+  //     const ref = this._vcr.createComponent(IconButtonComponent);
+  //     const buttonInstance = ref.instance;
+  //     buttonInstance.icon = 'fa fa-filter';
+  //     buttonInstance.label = 'infrabel.filterV';
+  //     buttonInstance.outlined = true;
+  //     buttonInstance.customStyle = 'max-filterbreak:hidden';
+  //     buttonInstance.buttonClicked
+  //       .pipe(this.destroy$())
+  //       .subscribe((clickEvent) => {
+  //         if (this.sidebarDisplay()) {
+  //           this.openSidebar();
+  //         } else {
+  //           this.submitFilters();
+  //         }
+  //       });
+  //     this.filterButtonRef = ref;
+  //   }
+  // }
   private createMobileFilterButton() {
     const ref = this._vcr.createComponent(IconButtonComponent);
     const buttonInstance = ref.instance;
