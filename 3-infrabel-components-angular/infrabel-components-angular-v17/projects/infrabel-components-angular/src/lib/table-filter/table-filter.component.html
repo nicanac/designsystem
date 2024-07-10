@@ -32,11 +32,7 @@
 
   </ng-template>
 </p-sidebar>
-<div class="filter-buttons">
-  <p-button [label]="'infrabel.clearAll' | translate" [text]="true" (click)="clearFilters()"
-    [disabled]="nrOfActiveFilters() === 0 " class="max-filterbreak:hidden"></p-button>
-  <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>
-</div>
+
 } @else {
 
   <div class="inline-filter-list" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible() }">
@@ -53,18 +49,4 @@
     }
   </div>
 
-  <div class="filter-buttons" [ngClass]="{'max-filterbreak:hidden': !mobileInlineFiltersVisible() }">
-    <p-button [label]="'infrabel.clearAll' | translate" [text]="true" (click)="clearFilters(false)"
-      [disabled]="nrOfNonemptyFilterFields() ===  0 "></p-button>
-    <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
-    @if( mobileInlineFiltersVisible() ){
-    <p-button (click)="submitFilters()" [outlined]="true" class="filterbreak:hidden"
-      [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''">
-      <span>{{
-        'infrabel.applyFilters' | translate
-        }} </span>
-      <i class="fa fa-filter"></i>
-    </p-button>
-    }
-  </div>
   }

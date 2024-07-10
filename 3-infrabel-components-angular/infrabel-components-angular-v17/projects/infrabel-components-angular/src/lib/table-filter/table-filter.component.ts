@@ -31,6 +31,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
 import { IconButtonComponent, InfUtils } from '../../public-api';
+import { TableFilterToolbar } from './table-filter-toolbar/table-filter-toolbar.component';
 
 export interface FilterConfig {
   filterField: string;
@@ -60,13 +61,14 @@ export interface FilterConfig {
     CommonModule,
     IconButtonComponent,
     TranslateModule,
+    TableFilterToolbar
   ],
 
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TableFilterComponent implements OnInit {
+export class TableFilterComponent implements AfterViewInit {
 
   @HostBinding('class.inline-filter') inlineFilterClass = false;
 
@@ -89,6 +91,9 @@ export class TableFilterComponent implements OnInit {
   private filterButtonRef: ComponentRef<IconButtonComponent> | undefined = undefined;
   private mobileFilterButtonRef: ComponentRef<IconButtonComponent> | undefined = 
     undefined;
+
+
+  private filterToolbarRef: ComponentRef<TableFilterToolbar> | undefined = undefined ;
   destroy$ = InfUtils.destroy();
 
   constructor(
@@ -96,17 +101,39 @@ export class TableFilterComponent implements OnInit {
     private readonly translateService: TranslateService,
   ) {
     effect(() => {
-      if (!this.sidebarDisplay()) {
-        this.createMobileFilterButton();
+      
+      if (  this.filterToolbarRef ){
+        const toolbar = this.filterToolbarRef.instance;
+        toolbar.sidebarDisplay = this.sidebarDisplay();
+        toolbar.nrOfActiveFilters = this.nrOfActiveFilters();
+        toolbar.filtersSubmitted = this.filtersSubmitted;
+        toolbar.nrOfNonemptyFilterFields = this.nrOfNonemptyFilterFields();
+        this.mobileInlineFiltersVisible = toolbar.mobileInlineFiltersVisible;
+
       }
     });
   }
 
-  ngOnInit(): void {
-    this.updateInlineFilterClass();
-    this.createFilterButton();
+  ngAfterViewInit(): void {
+    // this.updateInlineFilterClass();
+    // this.createFilterButton();
+    this.createToolbar();
   }
 
+  private createToolbar(){
+    const ref = this._vcr.createComponent(TableFilterToolbar);
+    const toolbar = ref.instance;
+    toolbar.clearFilters.subscribe( (sidebar: boolean) => this.clearFilters(sidebar));
+    toolbar.openSidebar.subscribe( () => {
+      console.log('opening sidebar');
+      this.openSidebar() });
+    toolbar.submitFilters.subscribe( () => this.submitFilters() );
+    toolbar.sidebarDisplay = this.sidebarDisplay();
+    toolbar.nrOfActiveFilters = this.nrOfActiveFilters();
+    toolbar.filtersSubmitted = this.filtersSubmitted;
+    toolbar.nrOfNonemptyFilterFields = this.nrOfNonemptyFilterFields();
+    this.filterToolbarRef = ref;
+  }
   private createFilterButton() {
     if (this.filterButtonRef === undefined) {
       const ref = this._vcr.createComponent(IconButtonComponent);
@@ -127,20 +154,7 @@ export class TableFilterComponent implements OnInit {
       this.filterButtonRef = ref;
     }
   }
-  private createMobileFilterButton() {
-    const ref = this._vcr.createComponent(IconButtonComponent);
-    const buttonInstance = ref.instance;
-    buttonInstance.icon = 'fa fa-filter';
-    buttonInstance.label = 'infrabel.filterV';
-    buttonInstance.outlined = true;
-    buttonInstance.customStyle = 'filterbreak:hidden';
-    buttonInstance.buttonClicked
-      .pipe(this.destroy$())
-      .subscribe((clickEvent) => {
-        this.toggleMobileInlineFilters();
-      });
-    this.mobileFilterButtonRef = ref;
-  }
+  
 
   private updateButtonLabels(){
     if (this.filterButtonRef) {
@@ -170,9 +184,6 @@ export class TableFilterComponent implements OnInit {
     this.inlineFilterClass = !this.sidebarDisplay();
   }
 
-  private toggleMobileInlineFilters(): void {
-    this.mobileInlineFiltersVisible.set(!this.mobileInlineFiltersVisible());
-  }
 
 
   public toggleSheet(): void {
