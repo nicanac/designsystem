@@ -126,7 +126,11 @@ export class TableBulkActionsPageComponent {
     },
   ];
 
-  prodOptions = [...new Set(this.users.map((user) => user.prod))];
+  public prodOptions = [...new Set(this.users.map((user) => user.prod))];
+  public statOptions = [...new Set(this.users.map((user) => user.stat))];
+  public locOptions = [...new Set(this.users.map((user) => user.loc))];
+  public imageOptions = [...new Set(this.users.map((user) => user.image))];
+  public userOptions = [...new Set(this.users.map((user) => user.user))];
 
   bulkActions: InfTableActionItem[] = [
     {
