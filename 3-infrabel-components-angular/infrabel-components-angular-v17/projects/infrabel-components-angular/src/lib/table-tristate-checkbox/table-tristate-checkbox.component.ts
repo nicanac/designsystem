@@ -7,13 +7,13 @@ import {
 } from '@angular/core';
 import { Table, TableService } from 'primeng/table';
 import { InfUtils } from '../inf-utils';
-import { TranslateModule } from '@ngx-translate/core';
 import { DomHandler } from 'primeng/dom';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-table-tristate-checkbox',
   standalone: true,
-  imports: [NgClass, TranslateModule],
+  imports: [NgClass, TranslocoDirective],
   templateUrl: './table-tristate-checkbox.component.html',
   styleUrl: './table-tristate-checkbox.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

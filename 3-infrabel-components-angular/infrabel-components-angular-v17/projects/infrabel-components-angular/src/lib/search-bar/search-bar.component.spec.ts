@@ -1,9 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { SearchBarComponent } from './search-bar.component';
 import { Component, DebugElement } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   template: `
@@ -27,12 +27,7 @@ describe('TestHostComponent includes SearchBarComponent with custom template', (
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        NoopAnimationsModule,
-        TestHostComponent,
-        TranslateModule.forRoot(),
-      ],
-      providers: [TranslateService],
+      imports: [NoopAnimationsModule, TestHostComponent, getTranslocoModule()],
     }).compileComponents();
   });
 
@@ -69,8 +64,7 @@ describe('SearchBarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SearchBarComponent, TranslateModule.forRoot()],
-      providers: [TranslateService],
+      imports: [SearchBarComponent, getTranslocoModule()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SearchBarComponent);

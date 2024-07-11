@@ -11,7 +11,6 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { MenuState } from './menu-state';
 import {
@@ -25,7 +24,7 @@ import { LinkComponent } from '../link/link.component';
 
 @Component({
   standalone: true,
-  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet, TranslateModule],
+  imports: [Button, LinkComponent, NgClass, NgTemplateOutlet],
   template: '',
   styles: '',
   providers: [MenuState],

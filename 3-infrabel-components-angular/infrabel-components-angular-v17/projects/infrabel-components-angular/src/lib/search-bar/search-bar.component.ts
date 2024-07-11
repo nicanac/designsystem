@@ -17,7 +17,6 @@ import {
   booleanAttribute,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { AutoComplete, AutoCompleteModule } from 'primeng/autocomplete';
 import { Button } from 'primeng/button';
 import { DomHandler } from 'primeng/dom';
@@ -25,6 +24,7 @@ import { VoidListener } from 'primeng/ts-helpers';
 import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
+import { TranslocoDirective } from '@jsverse/transloco';
 @Component({
   selector: 'inf-search-bar',
   standalone: true,
@@ -36,7 +36,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
     LinkComponent,
     NgClass,
     OverlayDirective,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',

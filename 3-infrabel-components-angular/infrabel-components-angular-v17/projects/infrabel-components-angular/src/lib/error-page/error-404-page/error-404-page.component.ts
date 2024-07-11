@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-404-page',
   standalone: true,
-  imports: [RouterModule, Button, FallbackImageDirective, TranslateModule],
+  imports: [RouterModule, Button, FallbackImageDirective, TranslocoDirective],
   templateUrl: './error-404-page.component.html',
   styleUrl: './error-404-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,16 +23,16 @@ export class Error404PageComponent {
     buttonLink: '/',
   };
 
-  @Input() title: string = 'infrabel.error.404.title';
-  @Input() imageTop: string = 'assets/images/error-images/404-clouds.svg';
-  @Input() imageTopClass: string = 'clouds';
-  @Input() imageBottom: string = 'assets/images/error-images/404-train.svg';
-  @Input() imageBottomClass: string = 'train';
-  @Input() subTitle: string = 'infrabel.error.404.subTitle';
-  @Input() text: string = 'infrabel.error.404.text';
-  @Input() showButton: boolean = true;
-  @Input() buttonText: string = 'infrabel.error.404.buttonText';
-  @Input() buttonLink: string = '/';
+  @Input() title = 'infrabel.error.404.title';
+  @Input() imageTop = 'assets/images/error-images/404-clouds.svg';
+  @Input() imageTopClass = 'clouds';
+  @Input() imageBottom = 'assets/images/error-images/404-train.svg';
+  @Input() imageBottomClass = 'train';
+  @Input() subTitle = 'infrabel.error.404.subTitle';
+  @Input() text = 'infrabel.error.404.text';
+  @Input() showButton = true;
+  @Input() buttonText = 'infrabel.error.404.buttonText';
+  @Input() buttonLink = '/';
 
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {

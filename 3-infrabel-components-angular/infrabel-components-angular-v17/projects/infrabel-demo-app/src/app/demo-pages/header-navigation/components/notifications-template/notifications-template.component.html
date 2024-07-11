@@ -1,23 +1,27 @@
-Content is projected inside a predefined overlaypanel. You don't have any choice
-on the type of overlay
-@if (notifications && notifications?.length) {
-  <ul class="p-overlaypanel-nav">
-    @for (item of notifications; track item.id) {
-      <li class="p-overlaypanel-navitem">
+<ng-container *transloco="let t"
+  >Content is projected inside a predefined overlaypanel. You don't have any
+  choice on the type of overlay
+  @if (notifications && notifications?.length) {
+    <ul class="p-overlaypanel-nav">
+      @for (item of notifications; track item.id) {
+        <li class="p-overlaypanel-navitem">
           @if (item.url) {
-            <inf-link 
+            <inf-link
               [url]="item.url"
               styleClass="p-overlaypanel-navlink"
             >
-            <div #customTemplate class="flex-align-center">
+              <div
+                #customTemplate
+                class="flex-align-center"
+              >
                 <div class="p-overlaypanel-navlinkicon">
                   <i class="far fa-sun-bright"></i>
-                  <span>{{ 'infrabel.now' | translate }}</span>
+                  <span>{{ t('infrabel.now') }}</span>
                 </div>
 
-                <div >
+                <div>
                   <h4>{{ item.title }}</h4>
-                  <div [innerHTML]="item.description | translate"></div>
+                  <div [innerHTML]="t(item.description)"></div>
                 </div>
               </div>
             </inf-link>
@@ -26,19 +30,20 @@ on the type of overlay
               styleClass="p-overlaypanel-navlink"
               (click)="notificationsComponent.clickNotification(item)"
             >
-            <div class="flex-align-center">
-              <div class="p-overlaypanel-navlinkicon">
-                <i class="far fa-sun-bright"></i>
-                <span>{{ 'infrabel.now' | translate }}</span>
+              <div class="flex-align-center">
+                <div class="p-overlaypanel-navlinkicon">
+                  <i class="far fa-sun-bright"></i>
+                  <span>{{ t('infrabel.now') }}</span>
+                </div>
+                <div>
+                  <h3>{{ item.title }}</h3>
+                  <small [innerHTML]="t(item.description)"></small>
+                </div>
               </div>
-              <div>
-                <h3>{{ item.title }}</h3>
-                <small [innerHTML]="item.description | translate"></small>
-              </div>
-            </div>
             </p-button>
           }
-      </li>
-    }
-  </ul>
-}
+        </li>
+      }
+    </ul>
+  }
+</ng-container>

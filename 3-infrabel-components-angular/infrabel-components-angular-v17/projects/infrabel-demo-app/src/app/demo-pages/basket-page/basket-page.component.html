@@ -1,104 +1,109 @@
-<!-- Button -->
-<section class="section">
-  <demo-page-title />
-  <div class="section-box">
-    <h4>Empty basket</h4>
-    <inf-shopping-basket
-      url="https://infrabel.be"
-      [(items)]="emptyBasket"
-      (itemsChange)="changeSBItems()"
-      (onAddItem)="addItemToBasket($event)"
-      (onDeleteItem)="deleteItemFromBasket($event)"
-      (onRemoveItem)="removeItemFromBasket($event)"
-      (onShow)="showBasket()"
-      (onHide)="hideBasket()"
-    />
-  </div>
-  <div class="section-box">
-    <h4>Unique items</h4>
-    <inf-shopping-basket
-      url="https://infrabel.be"
-      [(items)]="shoppingBasketItems1"
-      (itemsChange)="changeSBItems()"
-      (onAddItem)="addItemToBasket($event)"
-      (onDeleteItem)="deleteItemFromBasket($event)"
-      (onRemoveItem)="removeItemFromBasket($event)"
-      (onShow)="showBasket()"
-      (onHide)="hideBasket()"
-    />
-  </div>
-  <div class="section-box">
-    <h4>Multipliable items</h4>
-    <inf-shopping-basket
-      url="https://infrabel.be"
-      [(items)]="shoppingBasketItems2"
-      (itemsChange)="changeSBItems()"
-      (onAddItem)="addItemToBasket($event)"
-      (onDeleteItem)="deleteItemFromBasket($event)"
-      (onRemoveItem)="removeItemFromBasket($event)"
-      (onShow)="showBasket()"
-      (onHide)="hideBasket()"
-    />
-  </div>
-  <div class="section-box">
-    <h4>Custom template</h4>
-    <inf-shopping-basket
-      [(items)]="shoppingBasketItems3"
-      type="custom"
-      (itemsChange)="changeSBItems()"
-      (onAddItem)="addItemToBasket($event)"
-      (onDeleteItem)="deleteItemFromBasket($event)"
-      (onRemoveItem)="removeItemFromBasket($event)"
-      (onShow)="showBasket()"
-      (onHide)="hideBasket()"
-      #sb2
-      url="/header-navigation"
-    >
-      <div
-        class="p-overlaypanel-body"
-        #customTemplate
+<ng-container *transloco="let t">
+  <!-- Button -->
+  <section class="section">
+    <demo-page-title />
+    <div class="section-box">
+      <h4>Empty basket</h4>
+      <inf-shopping-basket
+        url="https://infrabel.be"
+        [(items)]="emptyBasket"
+        (itemsChange)="changeSBItems()"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
+      />
+    </div>
+    <div class="section-box">
+      <h4>Unique items</h4>
+      <inf-shopping-basket
+        url="https://infrabel.be"
+        [(items)]="shoppingBasketItems1"
+        (itemsChange)="changeSBItems()"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
+      />
+    </div>
+    <div class="section-box">
+      <h4>Multipliable items</h4>
+      <inf-shopping-basket
+        url="https://infrabel.be"
+        [(items)]="shoppingBasketItems2"
+        (itemsChange)="changeSBItems()"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
+      />
+    </div>
+    <div class="section-box">
+      <h4>Custom template</h4>
+      <inf-shopping-basket
+        [(items)]="shoppingBasketItems3"
+        type="custom"
+        (itemsChange)="changeSBItems()"
+        (onAddItem)="addItemToBasket($event)"
+        (onDeleteItem)="deleteItemFromBasket($event)"
+        (onRemoveItem)="removeItemFromBasket($event)"
+        (onShow)="showBasket()"
+        (onHide)="hideBasket()"
+        #sb2
+        url="/header-navigation"
       >
-        @if (shoppingBasketItems1 && shoppingBasketItems1?.length) {
-          <ul class="p-overlaypanel-nav">
-            @for (item of shoppingBasketItems3; track item.id) {
-              <li class="p-overlaypanel-navitem">
-                <div class="p-overlaypanel-navlink --basket flex-align-center">
-                  @if (item.icon) {
-                    <div class="p-overlaypanel-navlinkicon --basket">
-                      <i
-                        class="{{ item.icon }}  bg-white color-blue"
-                        style="border: solid var(--theme-borders) 1px"
-                      ></i>
+        <div
+          class="p-overlaypanel-body"
+          #customTemplate
+        >
+          @if (shoppingBasketItems1 && shoppingBasketItems1?.length) {
+            <ul class="p-overlaypanel-nav">
+              @for (item of shoppingBasketItems3; track item.id) {
+                <li class="p-overlaypanel-navitem">
+                  <div
+                    class="p-overlaypanel-navlink --basket flex-align-center"
+                  >
+                    @if (item.icon) {
+                      <div class="p-overlaypanel-navlinkicon --basket">
+                        <i
+                          class="{{ item.icon }}  bg-white color-blue"
+                          style="border: solid var(--theme-borders) 1px"
+                        ></i>
+                      </div>
+                    }
+                    <div>
+                      <h3 class="mb-xs">{{ item.title }}</h3>
+                      <h3 class="mb-s">
+                        <i class="far fa-arrow-right mr-xs"></i
+                        >{{ item.title2 }}
+                      </h3>
+                      <small class="mb-xs">{{
+                        item.itemDate | date: 'dd/MM/YYYY'
+                      }}</small>
+                      <small>
+                        {{ item.fromHour | date: 'H:mm' }}
+                        {{ t('infrabel.to') }}
+                        {{ item.toHour | date: 'H:mm' }}</small
+                      >
                     </div>
-                  }
-                  <div>
-                    <h3 class="mb-xs">{{ item.title }}</h3>
-                    <h3 class="mb-s">
-                      <i class="far fa-arrow-right mr-xs"></i>{{ item.title2 }}
-                    </h3>
-                    <small class="mb-xs">{{
-                      item.itemDate | date: 'dd/MM/YYYY'
-                    }}</small>
-                    <small>
-                      {{ item.fromHour | date: 'H:mm' }}
-                      {{ 'infrabel.to' | translate }}
-                      {{ item.toHour | date: 'H:mm' }}</small
-                    >
+                    <p-button
+                      icon="far fa-trash"
+                      [text]="true"
+                      class="p-overlaypanel-navitem-remove"
+                      [attr.aria-label]="t('infrabel.delete')"
+                      (click)="sb2.deleteItem(item.id)"
+                    ></p-button>
                   </div>
-                  <p-button
-                    icon="far fa-trash"
-                    [text]="true"
-                    class="p-overlaypanel-navitem-remove"
-                    [attr.aria-label]="'infrabel.delete' | translate"
-                    (click)="sb2.deleteItem(item.id)"
-                  ></p-button>
-                </div>
-              </li>
-            }
-          </ul>
-        }
-      </div>
-    </inf-shopping-basket>
-  </div>
-</section>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </inf-shopping-basket>
+    </div>
+  </section>
+</ng-container>
 

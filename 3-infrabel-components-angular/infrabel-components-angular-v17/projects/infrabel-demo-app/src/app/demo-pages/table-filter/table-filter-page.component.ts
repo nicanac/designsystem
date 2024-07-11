@@ -9,7 +9,6 @@ import { DropdownModule } from 'primeng/dropdown';
 import { AvatarModule } from 'primeng/avatar';
 import { ChipModule } from 'primeng/chip';
 import { TooltipModule } from 'primeng/tooltip';
-import { TranslateModule } from '@ngx-translate/core';
 
 import {
   OverlayDirective,
@@ -19,6 +18,7 @@ import {
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DividerModule } from 'primeng/divider';
 import { JsonPipe } from '@angular/common';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 interface User {
   prod: string;
@@ -51,7 +51,7 @@ interface User {
     TooltipModule,
     DemoPageTitleComponent,
     TableFilterComponent,
-    TranslateModule
+    TranslocoDirective,
   ],
   providers: [MessageService, FilterService],
 })
@@ -155,17 +155,23 @@ export class TableFilterPageComponent {
 
   selectedUser!: User;
 
-  constructor(private messageService: MessageService, private filterService: FilterService) {
+  constructor(
+    private messageService: MessageService,
+    private filterService: FilterService,
+  ) {
     this.loading = false;
-    this.filterService.register('matchesAny',(value:string ,filter: string[]):boolean => {
-      if (filter === undefined || filter === null || filter.length === 0 ){
-        return true;
-      }
-      if ( value === undefined || value === null) {
-        return false;
-      }
-      return filter[0].includes(value);
-    })
+    this.filterService.register(
+      'matchesAny',
+      (value: string, filter: string[]): boolean => {
+        if (filter === undefined || filter === null || filter.length === 0) {
+          return true;
+        }
+        if (value === undefined || value === null) {
+          return false;
+        }
+        return filter[0].includes(value);
+      },
+    );
   }
 
   getSeverity(status: string): string | undefined {

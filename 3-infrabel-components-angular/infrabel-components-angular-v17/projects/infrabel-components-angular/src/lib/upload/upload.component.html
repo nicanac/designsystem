@@ -1,193 +1,195 @@
-<p-fileUpload
-  #fileupload
-  [name]="name"
-  mode="advanced"
-  [auto]="false"
-  [url]="url"
-  [method]="method"
-  [multiple]="true"
-  [accept]="accept"
-  [maxFileSize]="maxFileSize"
-  [disabled]="disabled"
-  [fileLimit]="fileLimit"
-  [customUpload]="true"
-  [invalidFileLimitMessageDetail]="
-    'infrabel.upload.invalidFileSizeMessageDetail' | translate
-  "
-  [invalidFileLimitMessageSummary]="
-    'infrabel.upload.invalidFileLimitMessageSummary' | translate
-  "
-  [invalidFileSizeMessageDetail]="
-    'infrabel.upload.invalidFileSizeMessageDetail' | translate
-  "
-  [invalidFileSizeMessageSummary]="
-    'infrabel.upload.invalidFileSizeMessageSummary' | translate
-  "
-  [invalidFileTypeMessageDetail]="
-    'infrabel.upload.invalidFileTypeMessageDetail' | translate
-  "
-  [invalidFileTypeMessageSummary]="
-    'infrabel.upload.invalidFileTypeMessageSummary' | translate
-  "
-  (onSelect)="onFileUploadSelect($event)"
-  (uploadHandler)="uploadHandler($event)"
-  (onClear)="clear()"
-  infFileUploadDragDrop
->
-  <ng-template pTemplate="content">
-    <div class="file-upload-container default-container">
-      <i class="file-upload-icon fa fa-cloud-upload"></i>
-      <p>
-        {{ 'infrabel.upload.defaultLabel' | translate }} <br>
-        {{ 'infrabel.upload.or' | translate }}
-        <p-button
-          [disabled]="disabled"
-          [link]="true"
-          pRipple
-          (focus)="onFocus()"
-          (blur)="onBlur()"
-          (click)="choose()"
-          (keydown.enter)="choose()"
-        >
-          {{ 'infrabel.upload.browse' | translate }}
-        </p-button>
-      </p>
-      <small [ngClass]="{ 'color-text-light': disabled === false }">
-        {{ 'infrabel.upload.supportedFiles' | translate
-        }}{{ filesSupportedText }}
-      </small>
-    </div>
-    <div class="file-upload-container --dragged dragged-container hidden">
-      <p class="mb-0">{{ 'infrabel.upload.draggedLabel1' | translate }}</p>
-      <small>{{ 'infrabel.upload.draggedLabel2' | translate }}</small>
-    </div>
-  </ng-template>
-</p-fileUpload>
-<form [formGroup]="uploadForm" [ngClass]="{ 'mt-l': disabled === false }" >
-  <div
-    class="input-wrapper"
-    [ngClass]="{ 'hidden': disabled === true }"
+<ng-container *transloco="let t">
+  <p-fileUpload
+    #fileupload
+    [name]="name"
+    mode="advanced"
+    [auto]="false"
+    [url]="url"
+    [method]="method"
+    [multiple]="true"
+    [accept]="accept"
+    [maxFileSize]="maxFileSize"
+    [disabled]="disabled"
+    [fileLimit]="fileLimit"
+    [customUpload]="true"
+    [invalidFileLimitMessageDetail]="
+      t('infrabel.upload.invalidFileSizeMessageDetail')
+    "
+    [invalidFileLimitMessageSummary]="
+      t('infrabel.upload.invalidFileLimitMessageSummary')
+    "
+    [invalidFileSizeMessageDetail]="
+      t('infrabel.upload.invalidFileSizeMessageDetail')
+    "
+    [invalidFileSizeMessageSummary]="
+      t('infrabel.upload.invalidFileSizeMessageSummary')
+    "
+    [invalidFileTypeMessageDetail]="
+      t('infrabel.upload.invalidFileTypeMessageDetail')
+    "
+    [invalidFileTypeMessageSummary]="
+      t('infrabel.upload.invalidFileTypeMessageSummary')
+    "
+    (onSelect)="onFileUploadSelect($event)"
+    (uploadHandler)="uploadHandler($event)"
+    (onClear)="clear()"
+    infFileUploadDragDrop
   >
-  <label for="">URL Document</label>
-  <div class="flex-align-center gap-s">
-      <div class="p-input-icon-right">
-        <i class="far fa-arrow-up-from-bracket"></i>
-        <input
-          pInputText
-          class="input-url-document"
-          type="text"
-          [formControl]="urlDocumentFormControl"
-        />
+    <ng-template pTemplate="content">
+      <div class="file-upload-container default-container">
+        <i class="file-upload-icon fa fa-cloud-upload"></i>
+        <p>
+          {{ t('infrabel.upload.defaultLabel') }} <br />
+          {{ t('infrabel.upload.or') }}
+          <p-button
+            [disabled]="disabled"
+            [link]="true"
+            pRipple
+            (focus)="onFocus()"
+            (blur)="onBlur()"
+            (click)="choose()"
+            (keydown.enter)="choose()"
+          >
+            {{ t('infrabel.upload.browse') }}
+          </p-button>
+        </p>
+        <small [ngClass]="{ 'color-text-light': disabled === false }">
+          {{ t('infrabel.upload.supportedFiles') }}{{ filesSupportedText }}
+        </small>
+      </div>
+      <div class="file-upload-container --dragged dragged-container hidden">
+        <p class="mb-0">{{ t('infrabel.upload.draggedLabel1') }}</p>
+        <small>{{ t('infrabel.upload.draggedLabel2') }}</small>
+      </div>
+    </ng-template>
+  </p-fileUpload>
+  <form
+    [formGroup]="uploadForm"
+    [ngClass]="{ 'mt-l': disabled === false }"
+  >
+    <div
+      class="input-wrapper"
+      [ngClass]="{ 'hidden': disabled === true }"
+    >
+      <label for="">URL Document</label>
+      <div class="flex-align-center gap-s">
+        <div class="p-input-icon-right">
+          <i class="far fa-arrow-up-from-bracket"></i>
+          <input
+            pInputText
+            class="input-url-document"
+            type="text"
+            [formControl]="urlDocumentFormControl"
+          />
+        </div>
+
+        <p-button
+          [disabled]="
+            !this.urlDocumentFormControl.value || hasUrlDocumentInError
+          "
+          pRipple
+          (click)="uploadDocument()"
+          label="Submit"
+          pAutoFocus
+          styleClass="mt-0"
+        ></p-button>
       </div>
 
-      <p-button
-        [disabled]="!this.urlDocumentFormControl.value || hasUrlDocumentInError"
-        pRipple
-        (click)="uploadDocument()"
-        label="Submit"
-        pAutoFocus
-        styleClass="mt-0"
-      ></p-button>
-  </div>
-   
-    @if (hasUrlDocumentInError) {
-      <div class="input-helper">
-        <i class="fa-regular fa-exclamation --error"></i>
-        <p>{{
-          'infrabel.upload.invalidUrlDocumentPattern' | translate
-        }}</p>
-      </div>
-    }
-    @if (!!uploadDocumentErrorMessage) {
-      <div class="input-helper">
-        <i class="fa-regular fa-exclamation --error"></i>
-        <p>{{ uploadDocumentErrorMessage }}</p>
-      </div>
-    }
-  </div>
-  <div class="file-upload-summary">
-    @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {
-      <h3 class="file-upload-list-title">
-        {{ 'infrabel.upload.uploading' | translate }} -
-        {{ uploadedFiles.length }}/{{ total }}
-        {{ 'infrabel.upload.files' | translate }}
-      </h3>
-      @if (inProgressFiles?.length > 0) {
-        <ul class="file-upload-list inprogress-files listbox mb-xxl">
-          @for (file of inProgressFiles; track file; let i1 = $index) {
-            <li class="inprogress-row listbox-item --file">
+      @if (hasUrlDocumentInError) {
+        <div class="input-helper">
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{ t('infrabel.upload.invalidUrlDocumentPattern') }}</p>
+        </div>
+      }
+      @if (!!uploadDocumentErrorMessage) {
+        <div class="input-helper">
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{ uploadDocumentErrorMessage }}</p>
+        </div>
+      }
+    </div>
+    <div class="file-upload-summary">
+      @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {
+        <h3 class="file-upload-list-title">
+          {{ t('infrabel.upload.uploading') }} - {{ uploadedFiles.length }}/{{
+            total
+          }}
+          {{ t('infrabel.upload.files') }}
+        </h3>
+        @if (inProgressFiles?.length > 0) {
+          <ul class="file-upload-list inprogress-files listbox mb-xxl">
+            @for (file of inProgressFiles; track file; let i1 = $index) {
+              <li class="inprogress-row listbox-item --file">
+                <span class="listbox-item-content">
+                  {{ file.name }}
+                  <small
+                    [ngClass]="{ 'hidden': file.start === false }"
+                    class="listbox-item-description"
+                  >
+                    {{ file.progress }}% ({{ file.estimatedTimeRemaining }}
+                    {{ t('infrabel.upload.remaining') }})
+                    <p-progressBar
+                      [value]="file.progress"
+                      [showValue]="false"
+                    ></p-progressBar>
+                  </small>
+                </span>
+                <span class="p-buttonset listbox-item-remove">
+                  <!--<i class="fa-solid fa-upload"></i>-->
+                  <p-button
+                    pRipple
+                    icon="fa fa-check"
+                    [text]="true"
+                    [ngClass]="{ 'hidden': auto === true }"
+                    (click)="uploadFile(file.name)"
+                    class="p-button-icon-only"
+                  >
+                  </p-button>
+                  <p-button
+                    pRipple
+                    icon="fa fa-trash"
+                    [text]="true"
+                    (click)="deleteFile(i1)"
+                    class="p-button-icon-only"
+                  >
+                  </p-button>
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      }
+      @if (fileUpload?.msgs?.length > 0) {
+        <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">
+          @for (message of messages; track message; let i2 = $index) {
+            <li class="listbox-item --file border-error">
               <span class="listbox-item-content">
-                {{ file.name }}
-                <small
-                  [ngClass]="{ 'hidden': file.start === false }"
-                  class="listbox-item-description"
-                >
-                  {{ file.progress }}% ({{ file.estimatedTimeRemaining }}
-                  {{ 'infrabel.upload.remaining' | translate }})
-                  <p-progressBar
-                    [value]="file.progress"
-                    [showValue]="false"
-                  ></p-progressBar>
-                </small>
+                {{ getFailedFileName(i2) }}
+                <small class="listbox-item-description">{{
+                  t('infrabel.upload.stopped')
+                }}</small>
               </span>
-              <span class="p-buttonset listbox-item-remove">
-                <!--<i class="fa-solid fa-upload"></i>-->
-                <p-button
-                  pRipple
-                  icon="fa fa-check"
-                  [text]="true"
-                  [ngClass]="{ 'hidden': auto === true }"
-                  (click)="uploadFile(file.name)"
-                  class="p-button-icon-only"
-                >
-                </p-button>
-                <p-button
-                  pRipple
-                  icon="fa fa-trash"
-                  [text]="true"
-                  (click)="deleteFile(i1)"
-                  class="p-button-icon-only"
-                >
-                </p-button>
-              </span>
+              <p-button
+                pRipple
+                icon="fa fa-remove"
+                [text]="true"
+                (click)="removeMessage(i2)"
+                class="p-button-icon-only listbox-item-remove"
+              >
+              </p-button>
             </li>
+            <div class="input-helper">
+              <i class="fa-regular fa-exclamation --error"></i>
+              <p>{{ t(getErrorMessage(i2)) }}</p>
+            </div>
           }
         </ul>
       }
-    }
-    @if (fileUpload?.msgs?.length > 0) {
-      <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">
-        @for (message of messages; track message; let i2 = $index) {
-          <li class="listbox-item --file border-error">
-            <span class="listbox-item-content">
-              {{ getFailedFileName(i2) }}
-              <small class="listbox-item-description">{{
-                'infrabel.upload.stopped' | translate
-              }}</small>
-            </span>
-            <p-button
-              pRipple
-              icon="fa fa-remove"
-              [text]="true"
-              (click)="removeMessage(i2)"
-              class="p-button-icon-only listbox-item-remove"
-            >
-            </p-button>
-          </li>
-          <div class="input-helper">
-            <i class="fa-regular fa-exclamation --error"></i>
-            <p>{{
-              getErrorMessage(i2) | translate
-            }}</p>
-          </div>
-        }
-      </ul>
-    }
-    @if (uploadedFiles.length > 0) {
-      <h3 class="file-upload-list-title">
-        {{ 'infrabel.upload.uploaded' | translate }}
-      </h3>
-      <ul class="file-upload-list uploaded-success-files listbox mb-xxl">
+      @if (uploadedFiles.length > 0) {
+        <h3 class="file-upload-list-title">
+          {{ t('infrabel.upload.uploaded') }}
+        </h3>
+        <ul class="file-upload-list uploaded-success-files listbox mb-xxl">
           @for (file of uploadedFiles; track file; let i3 = $index) {
             <li
               class="uploaded-success-row listbox-item --file border-success"
@@ -196,13 +198,14 @@
               <i class="fas fa-circle-check color-success"></i>
               <span class="listbox-item-content">
                 {{ file.name }}
-         
+
                 <small class="listbox-item-description">
                   {{ formatSize(file.fileUploaded.size) }}
                 </small>
               </span>
               <div class="listbox-item-meta">
-                @if (renameFileOption === true) {.
+                @if (renameFileOption === true) {
+                  .
                   <p-button
                     icon="far fa-pen"
                     [text]="true"
@@ -228,19 +231,17 @@
                   </p-button>
                 }
               </div>
-
             </li>
-            @if ((renameFileOption === true) && hasNameInErrors(i3)) {
+            @if (renameFileOption === true && hasNameInErrors(i3)) {
               <div class="input-helper">
                 <i class="fa-regular fa-exclamation --error"></i>
-                <p>{{
-                  getErrorMessage(i3) | translate
-                }}</p>
+                <p>{{ t(getErrorMessage(i3)) }}</p>
               </div>
             }
           }
-      </ul>
-    }
-  </div>
-</form>
+        </ul>
+      }
+    </div>
+  </form>
+</ng-container>
 

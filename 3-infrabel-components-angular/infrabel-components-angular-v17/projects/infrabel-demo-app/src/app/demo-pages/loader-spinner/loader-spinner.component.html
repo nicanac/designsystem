@@ -24,7 +24,9 @@
 
   <h3 class="section-title --subtitle">Loader Bar</h3>
   <div class="section-box --large">
-    <inf-loader [loadingText]="'infrabel.loading' | translate" />
+    <ng-container *transloco="let t">
+      <inf-loader [loadingText]="t('infrabel.loading')" />
+    </ng-container>
   </div>
 </section>
 

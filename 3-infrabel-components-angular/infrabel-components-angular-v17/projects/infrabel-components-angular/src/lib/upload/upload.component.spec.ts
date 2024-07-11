@@ -26,10 +26,9 @@ import {
 } from 'primeng/fileupload';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { AvatarModule } from 'primeng/avatar';
-import { TranslateModule } from '@ngx-translate/core';
-import { TranslateTestingModule } from 'ngx-translate-testing';
 import { FileUploadDragDropDirective } from '../file-upload-drag-drop/file-upload-drag-drop.directive';
 import { UploadFile } from './upload.interface';
+import { getTranslocoModule } from '../test-utils';
 
 class HttpClientStub {
   request(req: HttpRequest<any>) {
@@ -76,13 +75,7 @@ describe('UploadComponent', () => {
         AvatarModule,
         NoopAnimationsModule,
         FileUploadDragDropDirective,
-        TranslateModule.forRoot(),
-        TranslateTestingModule.withTranslations({
-          'en': {
-            'infrabel.upload.invalidFileHttpResponse': messages[0],
-            'infrabel.upload.invalidFileErrorEvent': messages[1],
-          },
-        }),
+        getTranslocoModule(),
       ],
       providers: [{ provide: HttpClient, useClass: HttpClientStub }],
     }).compileComponents();

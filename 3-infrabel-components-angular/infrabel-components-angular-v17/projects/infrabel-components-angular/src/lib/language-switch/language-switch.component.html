@@ -7,10 +7,10 @@
   [ngClass]="{
     '--input-small': !isFull,
     '--uc': !isFull,
-    '--language-header': context == 'header',
-    '--language-side-nav': context == 'side-nav',
+    '--language-header': context === 'header',
+    '--language-side-nav': context === 'side-nav',
   }"
-  >
+>
   <ng-template
     pTemplate="selectedItem"
     let-selected

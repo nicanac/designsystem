@@ -2,9 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PaginatorDirective } from './paginator.directive';
 import { Paginator, PaginatorModule } from 'primeng/paginator';
 import { Component, ViewChild } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
-import { By } from '@angular/platform-browser';
 import { Table, TableModule } from 'primeng/table';
+
+import { getTranslocoModule } from '../test-utils';
+import { By } from '@angular/platform-browser';
+import { of, Subject } from 'rxjs';
 
 @Component({
   template: `
@@ -45,9 +47,9 @@ describe('PaginatorDirective', () => {
       imports: [
         PaginatorDirective,
         TestPaginatorComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
       ],
-      providers: [Paginator, Table, TranslateService],
+      providers: [Paginator, Table],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestPaginatorComponent);
@@ -60,15 +62,34 @@ describe('PaginatorDirective', () => {
   });
 
   it('should call ngOnInit of directive after language change', () => {
+    const langChange = new Subject();
     const directive = fixture.debugElement
       .query(By.directive(PaginatorDirective))
       .injector.get(PaginatorDirective);
-    const ngOnInitSpy = jest.spyOn(directive, 'ngOnInit');
-    directive.translate.onLangChange.emit({
-      lang: 'test',
-      translations: 'test',
-    });
-    expect(ngOnInitSpy).toHaveBeenCalled();
+    const selectTranslation = jest.spyOn(
+      // @ts-ignore
+      directive.translocoService,
+      'selectTranslation',
+    );
+
+    selectTranslation.mockReturnValue(of(langChange));
+
+    const addInfrabelAttributes = jest.spyOn(
+      directive,
+      // @ts-ignore
+      'addInfrabelAttributes',
+    );
+
+    // Call ngOnInit to simulate the component initialization
+    directive.ngOnInit();
+
+    // Emit a language change event
+    langChange.next({});
+
+    fixture.detectChanges();
+
+    // Check if ngOnInit was called
+    expect(addInfrabelAttributes).toHaveBeenCalled();
   });
 
   it('should call onPageChange of table on onPageChange of paginator', () => {

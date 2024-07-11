@@ -1,15 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NavComponent } from './nav.component';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+
+
 import { InfMenuItem } from '../menu-resources/models';
 import { ActivatedRoute } from '@angular/router';
 import { DebugElement } from '@angular/core';
 import { By } from '@angular/platform-browser';
 import { LinkComponent } from '../link/link.component';
+import { getTranslocoModule } from '../test-utils';
 
 const fakeActivatedRoute = {
   snapshot: { data: {} },
@@ -33,12 +31,7 @@ describe('NavComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         NavComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
+        getTranslocoModule()
       ],
       providers: [{ provide: ActivatedRoute, useValue: fakeActivatedRoute }],
     }).compileComponents();

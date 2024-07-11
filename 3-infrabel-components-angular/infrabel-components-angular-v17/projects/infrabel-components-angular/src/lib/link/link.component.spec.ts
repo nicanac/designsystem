@@ -1,13 +1,13 @@
 import { Component, ViewChild } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterLink, RouterModule, Routes } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
 import { LinkComponent } from './link.component';
+import { getTranslocoModule } from '../test-utils';
 
 @Component({
   selector: 'int-test',
   standalone: true,
-  template: `<inf-link #link> </inf-link>`,
+  template: '<inf-link #link> </inf-link>',
   imports: [LinkComponent, RouterLink],
 })
 class TestLinkComponent {
@@ -36,7 +36,7 @@ describe('LinkComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         LinkComponent,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
         RouterModule.forRoot(routes),
       ],
     }).compileComponents();

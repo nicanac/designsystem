@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-default-page',
   standalone: true,
-  imports: [RouterModule, Button, FallbackImageDirective, TranslateModule],
+  imports: [TranslocoDirective, RouterModule, Button, FallbackImageDirective],
   templateUrl: './default-error-page.component.html',
   styleUrl: './default-error-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

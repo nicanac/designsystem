@@ -1,10 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SideMenuComponent } from './side-menu.component';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+
 import { ActivatedRoute } from '@angular/router';
 import { BaseMenuComponent } from '../menu-resources/base-menu.component';
 import { ThemeSwitchService } from '../theme-switch/theme-switch.service';
@@ -14,6 +10,7 @@ import { InfMenuItem, ToggleItemEvent } from '../menu-resources/models';
 import { MenuState } from '../menu-resources/menu-state';
 import { By } from '@angular/platform-browser';
 import { DebugElement } from '@angular/core';
+import { getTranslocoModule } from '../test-utils';
 
 const fakeActivatedRoute = {
   snapshot: { data: {} },
@@ -46,16 +43,7 @@ describe('SideMenuComponent', () => {
     } as unknown as jest.Mocked<ThemeSwitchService>;
 
     await TestBed.configureTestingModule({
-      imports: [
-        SideMenuComponent,
-        NavComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
-      ],
+      imports: [SideMenuComponent, NavComponent, getTranslocoModule()],
       providers: [
         { provide: MenuState, useValue: mockMenuState },
         { provide: ActivatedRoute, useValue: fakeActivatedRoute },
@@ -519,3 +507,4 @@ describe('SideMenuComponent', () => {
     });
   });
 });
+

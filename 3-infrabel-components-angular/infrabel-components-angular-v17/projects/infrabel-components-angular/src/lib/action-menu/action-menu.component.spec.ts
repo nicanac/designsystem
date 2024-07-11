@@ -4,16 +4,13 @@ import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { ActionMenuComponent } from './action-menu.component';
 import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 import { HideMenuEvent, InfMenuItem } from '../menu-resources/models';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+
 import { By } from '@angular/platform-browser';
 import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { ActivatedRoute } from '@angular/router';
 import { InfTemplateDirective } from '../inf-template/inf-template.directive';
+import { getTranslocoModule } from '../test-utils';
 
 const fakeActivatedRoute = {
   snapshot: { data: {} },
@@ -50,12 +47,8 @@ describe('ActionMenuComponent', () => {
         InfTemplateDirective,
         NoopAnimationsModule,
         OverlayPanelModule,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
+
+        getTranslocoModule(),
       ],
       providers: [
         OverlayMenuState,

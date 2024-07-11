@@ -1,13 +1,13 @@
 import { LinkComponent } from './../../../../../../../infrabel-components-angular/src/lib/link/link.component';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import {
   Notification,
   PushNotificationsComponent,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'notifications-template',
@@ -19,7 +19,7 @@ import {
     Button,
     FormsModule,
     LinkComponent,
-    TranslateModule,
+    TranslocoDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

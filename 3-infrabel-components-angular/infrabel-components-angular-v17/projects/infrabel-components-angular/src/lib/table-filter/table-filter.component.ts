@@ -10,7 +10,7 @@ import {
   computed,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FilterMetadata, FilterService } from 'primeng/api';
+import { FilterMetadata } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
@@ -23,9 +23,9 @@ import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { FilterDirective } from './filter.directive';
-import { TranslateModule } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 export interface FilterConfig {
   filterField: string;
@@ -53,17 +53,15 @@ export interface FilterConfig {
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
-    TranslateModule
+    TranslocoDirective,
   ],
-  
+
   templateUrl: './table-filter.component.html',
   styleUrls: ['./table-filter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  
 })
 export class TableFilterComponent implements OnInit {
   @HostBinding('class.inline-filter') inlineFilterClass = false;
-
 
   public table = input.required<Table>();
 
@@ -75,30 +73,30 @@ export class TableFilterComponent implements OnInit {
 
   public nrOfActiveFilters = signal<number>(0);
 
-  public nrOfNonemptyFilterFields = computed(() => this.filterDirectives().filter( (field) => field.value() !== undefined ).length)
+  public nrOfNonemptyFilterFields = computed(
+    () =>
+      this.filterDirectives().filter((field) => field.value() !== undefined)
+        .length,
+  );
 
-  public sidebarDisplay : boolean = false;
+  public sidebarDisplay = false;
+  public filtersSubmitted = false;
 
-  private filters: { [s: string]: FilterMetadata  } = {};
-  
-  public filtersSubmitted : boolean = false;
+  public mobileInlineFiltersVisible = false;
 
-  public mobileInlineFiltersVisible : boolean = false;
+  private filters: { [s: string]: FilterMetadata } = {};
 
-
-  private updateInlineFilterClass(): void {
-    this.inlineFilterClass = !this.sidebarDisplay;
-  }
   ngOnInit(): void {
-    this.sidebarDisplay = this.filterDirectives() && this.filterDirectives().length > this.maxInlineFilters;
+    this.sidebarDisplay =
+      this.filterDirectives() &&
+      this.filterDirectives().length > this.maxInlineFilters;
     this.updateInlineFilterClass();
   }
-
 
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
   }
-  
+
   public toggleMobileInlineFilters(): void {
     this.mobileInlineFiltersVisible = !this.mobileInlineFiltersVisible;
   }
@@ -107,44 +105,46 @@ export class TableFilterComponent implements OnInit {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
 
-    if(!isInSidebar) {
+    if (!isInSidebar) {
       this.submitFilters();
     }
   }
 
-  public submitFilters( isInSidebar: boolean = false ): void {
-
-    this.filters= {};
+  public submitFilters(isInSidebar: boolean = false): void {
+    this.filters = {};
     this.filterDirectives().forEach((element) => {
-    
       const val = element.value();
       if (val !== undefined) {
-          this.filters = {
-            ...this.filters,
-            [element.infFilterField()]: {
-              value: [val],
-              matchMode: element.matchMode(),
-            }
-          };
+        this.filters = {
+          ...this.filters,
+          [element.infFilterField()]: {
+            value: [val],
+            matchMode: element.matchMode(),
+          },
         };
+      }
     });
-    
+
     this.nrOfActiveFilters.set(Object.keys(this.filters).length);
     this.table().filters = {
       ...this.filters,
     };
     this.table()._filter();
     this.filtersSubmitted = true;
-    if ( isInSidebar ) {
+    if (isInSidebar) {
       this.toggleSheet();
     }
   }
 
   public openSidebar(): void {
-    this.filterDirectives().forEach( (element) => {
-      if (Object.keys(this.filters).includes(element.infFilterField())){
-        const currentFilterValue =  (this.filters[element.infFilterField()]).value;
-      element.setValue( currentFilterValue.length > 1 ? currentFilterValue : currentFilterValue[0]);
+    this.filterDirectives().forEach((element) => {
+      if (Object.keys(this.filters).includes(element.infFilterField())) {
+        const currentFilterValue = this.filters[element.infFilterField()].value;
+        element.setValue(
+          currentFilterValue.length > 1
+            ? currentFilterValue
+            : currentFilterValue[0],
+        );
       } else {
         element.reset();
       }
@@ -159,6 +159,9 @@ export class TableFilterComponent implements OnInit {
     const val = selection;
     const prefix = val ? val[0] : '';
     return prefix + (selection.length > 1 ? ' ,...' : '');
+  }
+  private updateInlineFilterClass(): void {
+    this.inlineFilterClass = !this.sidebarDisplay;
   }
 }
 

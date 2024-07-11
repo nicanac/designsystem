@@ -5,11 +5,11 @@ import {
   ShoppingBasketComponent,
   ShoppingBasketItem,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { TranslateModule } from '@ngx-translate/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { DatePipe } from '@angular/common';
+import { TranslocoDirective } from '@jsverse/transloco';
 interface ShoppingBasketItemExtend extends ShoppingBasketItem {
   title2: string;
   itemDate: Date;
@@ -27,7 +27,7 @@ interface ShoppingBasketItemExtend extends ShoppingBasketItem {
     FormsModule,
     InputNumberModule,
     ShoppingBasketComponent,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './basket-page.component.html',
   styleUrl: './basket-page.component.scss',

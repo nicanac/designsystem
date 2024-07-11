@@ -15,9 +15,9 @@ import {
   ToggleItemEvent,
 } from '../../public-api';
 import { NgTemplateOutlet, NgClass } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
 import { ButtonDirective } from 'primeng/button';
 import { Nullable } from 'primeng/ts-helpers';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-nav',
@@ -29,7 +29,7 @@ import { Nullable } from 'primeng/ts-helpers';
     LinkComponent,
     NgClass,
     NgTemplateOutlet,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './nav.component.html',
   styleUrl: './nav.component.scss',

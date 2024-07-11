@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +6,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { By } from '@angular/platform-browser';
 import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { ShoppingBasketComponent } from './shopping-basket.component';
+import { getTranslocoModule } from '../test-utils';
 
 describe('ShoppingBasketComponent', () => {
   let component: ShoppingBasketComponent;
@@ -26,12 +26,11 @@ describe('ShoppingBasketComponent', () => {
         CommonModule,
         NoopAnimationsModule,
         FormsModule,
-        TranslateModule.forRoot(),
+        getTranslocoModule(),
         RouterModule.forRoot(routes),
         OverlayPanelModule,
         ShoppingBasketComponent,
       ],
-      providers: [TranslateService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ShoppingBasketComponent);
@@ -57,7 +56,7 @@ describe('ShoppingBasketComponent', () => {
 
     expect(
       divElement.nativeElement.innerText.includes(
-        'infrabel.shoppingBasket.empty',
+        'empty',
       ),
     ).toBe(true);
   });
@@ -81,9 +80,7 @@ describe('ShoppingBasketComponent', () => {
       By.css('.p-overlaypanel-content'),
     );
 
-    expect(
-      divElement.nativeElement.innerText.includes('infrabel.shoppingBasket'),
-    ).toBe(true);
+    expect(divElement.nativeElement.innerText.includes('Basket')).toBe(true);
   });
 
   it('Should have a items list when items', () => {

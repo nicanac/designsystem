@@ -16,6 +16,7 @@ const config: Config = {
     '^.+\\.(ts|mjs|js|html)$': 'jest-preset-angular',
   },
   modulePaths: ['<rootDir>'],
+  transformIgnorePatterns: ['node_modules/?!(.*\\.mjs$|@ngneat)'],
 };
 
 export default config;

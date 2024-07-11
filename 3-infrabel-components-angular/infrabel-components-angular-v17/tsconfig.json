@@ -27,7 +27,8 @@
     "strictFunctionTypes": false,
     "paths": {
       "primeng/*": ["./node_modules/primeng/*"]
-    }
+    },
+    "resolveJsonModule": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ProgressBarModule } from 'primeng/progressbar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { LoaderComponent } from '../../../../../infrabel-components-angular/src/public-api';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'demo-progress-bar',
@@ -11,7 +11,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ProgressBarModule,
     DemoPageTitleComponent,
     LoaderComponent,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.scss',

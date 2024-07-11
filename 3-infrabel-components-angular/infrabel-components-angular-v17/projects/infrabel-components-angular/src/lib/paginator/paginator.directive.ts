@@ -4,17 +4,18 @@ import {
   Directive,
   ElementRef,
   HostListener,
+  inject,
   Inject,
   Input,
   OnInit,
   Renderer2,
 } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
 import { Paginator, PaginatorState } from 'primeng/paginator';
 import { Table } from 'primeng/table';
 import { Subject, debounceTime, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { DOCUMENT } from '@angular/common';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Directive({
   selector: '[infPaginator]',
@@ -28,19 +29,16 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   private destroy$ = InfUtils.destroy();
   private window: Window;
   private _table: Table;
+  private translocoService = inject(TranslocoService);
 
   constructor(
-    public translate: TranslateService,
     private paginator: Paginator,
     private elementRef: ElementRef,
     private renderer: Renderer2,
     private changeDetectorRef: ChangeDetectorRef,
-    @Inject(DOCUMENT) private document: any
+    @Inject(DOCUMENT) private document: any,
   ) {
     this.window = document.defaultView;
-    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
-      this.ngOnInit();
-    });
   }
 
   get table() {
@@ -58,7 +56,14 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    this.addInfrabelAttributes();
+    this.translocoService
+      .selectTranslation()
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.addInfrabelAttributes();
+        this.changeDetectorRef.detectChanges();
+      });
+
     this.adaptTableOnPageChange();
     this.determinePageLinkSize();
 
@@ -123,7 +128,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   }
 
   private addInfrabelAttributes() {
-    this.paginator.currentPageReportTemplate = this.translate.instant(
+    this.paginator.currentPageReportTemplate = this.translocoService.translate(
       'infrabel.pageReport',
       {
         first: '{first}',
