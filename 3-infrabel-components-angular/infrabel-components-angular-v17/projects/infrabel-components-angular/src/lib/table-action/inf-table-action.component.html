@@ -1,27 +1,47 @@
-@if (actions()?.length > 1) {
-    <p-overlayPanel
-      #tableActionsOverlay
-      [infOverlay]="tableActionsOverlay"
-      [infOverlayTrigger]="buttonInstance()?.nestedButton()"
-      [showCloseIcon]="false"
-      styleClass="p-overlaypanel--small js-overlay"
-    >
-      <ul class="action-menu__list">
-        @for (action of actions(); track action) {
-          <li class="action-menu__item">
-            <p-button
-              (onClick)="executeCallback($event, action.action)"
-              [attr.aria-label]="action.name | translate"
-              [disabled]="action.disabled"
-              styleClass="action-menu__link action-menu__link--level-0"
-            >
-              <i class="{{ action.icon }}"></i>
-              <span class="action-item"> {{ action.name | translate }} </span>
-            </p-button>
-          </li>
-        }
-      </ul>
-    </p-overlayPanel>
-}
 <inf-toast />
 
+<ng-template #actionButtons let-actions="actions" >
+@if (actions?.length > 0 && selectedItems()?.length > 0) {
+  @if (actions.length === 1) {
+    <p-button 
+    (click)="executeCallback($event, singleAction().action)"
+    styleClass="table-action-button"
+    >
+      <i class="{{ singleAction().icon }}"></i>
+      {{ singleAction().name | translate }}
+    </p-button>
+  } @else {
+    <p-overlayPanel
+  #tableActionsOverlay
+  [infOverlay]="tableActionsOverlay"
+  [infOverlayTrigger]="bttrigger"
+  [showCloseIcon]="false"
+  styleClass="p-overlaypanel--small js-overlay"
+>
+  <ul class="action-menu__list">
+    @for (action of actions; track action) {
+      <li class="action-menu__item">
+        <p-button
+          (onClick)="executeCallback($event, action.action)"
+          [attr.aria-label]="action.name | translate"
+          [disabled]="action.disabled"
+          styleClass="action-menu__link action-menu__link--level-0"
+        >
+          <i class="{{ action.icon }}"></i>
+          <span class="action-item"> {{ action.name | translate }} </span>
+        </p-button>
+      </li>
+    }
+  </ul>
+</p-overlayPanel>
+    <p-button
+      #bttrigger
+      (click)="tableActionsOverlay.toggle($event)"
+      styleClass="table-action-button"
+    >
+      {{'infrabel.tableAction' | translate  }}
+      <i class="fas fa-caret-down"></i>
+    </p-button>
+  }
+}
+</ng-template>

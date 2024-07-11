@@ -31,7 +31,7 @@ import { FilterDirective } from './filter.directive';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
-import { IconButtonComponent, InfUtils } from '../../public-api';
+import { InfUtils } from '../../public-api';
 
 export interface FilterConfig {
   filterField: string;
@@ -59,7 +59,6 @@ export interface FilterConfig {
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
-    IconButtonComponent,
     TranslateModule
   ],
 
@@ -89,9 +88,6 @@ export class TableFilterComponent implements AfterViewInit {
   );
 
   private filters: { [s: string]: FilterMetadata } = {};
-  private filterButtonRef: ComponentRef<IconButtonComponent> | undefined = undefined;
-  private mobileFilterButtonRef: ComponentRef<IconButtonComponent> | undefined = 
-    undefined;
 
 
   destroy$ = InfUtils.destroy();
@@ -105,6 +101,7 @@ export class TableFilterComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.createToolbar();
+    this.updateInlineFilterClass();
   }
 
   private createToolbar(){
