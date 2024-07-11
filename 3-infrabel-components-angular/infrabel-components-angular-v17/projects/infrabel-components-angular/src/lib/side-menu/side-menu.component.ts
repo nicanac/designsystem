@@ -13,7 +13,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { Button } from 'primeng/button';
 import { InfBadgeDirective } from '../badge/badge.directive';
 import { LinkComponent } from '../link/link.component';
@@ -36,6 +35,7 @@ import { ToggleItemEvent } from '../menu-resources/models';
 import { filter } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { DividerModule } from 'primeng/divider';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-side-menu',
@@ -54,7 +54,7 @@ import { DividerModule } from 'primeng/divider';
     PushNotificationsComponent,
     SearchNavComponent,
     ThemeSwitchComponent,
-    TranslateModule,
+    TranslocoDirective,
     UserMenuComponent,
   ],
   templateUrl: './side-menu.component.html',

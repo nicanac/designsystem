@@ -5,7 +5,6 @@ import {
   HostBinding,
   OnDestroy,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { Button } from 'primeng/button';
 import { LinkComponent } from '../link/link.component';
 import { MenuState } from '../menu-resources/menu-state';
@@ -23,7 +22,6 @@ import { NavComponent } from '../nav/nav.component';
     NavComponent,
     NgClass,
     NgTemplateOutlet,
-    TranslateModule,
   ],
   providers: [MenuState, OverlayMenuState],
   templateUrl: './mega-menu.component.html',

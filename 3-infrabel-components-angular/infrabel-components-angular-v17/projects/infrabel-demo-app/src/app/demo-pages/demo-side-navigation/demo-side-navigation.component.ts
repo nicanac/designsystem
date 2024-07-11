@@ -5,7 +5,6 @@ import {
 } from './../../../../../infrabel-components-angular/src/lib/env/env.directive';
 import { DOCUMENT } from '@angular/common';
 import { Component, Inject, OnInit, Renderer2 } from '@angular/core';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import {
   LabelTextDirective,
@@ -37,6 +36,7 @@ import { SidebarModule } from 'primeng/sidebar';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
+import { TranslocoDirective, translate } from '@jsverse/transloco';
 
 @Component({
   selector: 'demo-side-navigation',
@@ -62,7 +62,7 @@ import { InputTextModule } from 'primeng/inputtext';
     SideMenuComponent,
     SwipeDirective,
     ThemeSwitchComponent,
-    TranslateModule,
+    TranslocoDirective,
     UserMenuComponent,
   ],
   templateUrl: './demo-side-navigation.component.html',
@@ -83,7 +83,7 @@ export class DemoSideNavigationComponent implements OnInit {
   isMobileNavVisible = false;
   user = user;
   searchTerm = '';
-  userMenuItems = userMenuItems(this.translate);
+  userMenuItems = userMenuItems(translate);
   menuItems: InfMenuItem[] = [
     {
       label: 'app.entry1',
@@ -130,7 +130,6 @@ export class DemoSideNavigationComponent implements OnInit {
     @Inject(DOCUMENT) private doc: Document,
     private renderer: Renderer2,
     private config: ConfigService,
-    private translate: TranslateService,
   ) {
     this.envName = this.config.envName;
     this.envNameInput = this.envName;

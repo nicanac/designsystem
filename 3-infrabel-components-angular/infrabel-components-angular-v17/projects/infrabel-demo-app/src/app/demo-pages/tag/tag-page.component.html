@@ -1,37 +1,38 @@
-<section class="section">
-  <h2 class="section-title">Indicators</h2>
-  <!-- Tag/Chip -->
-  <demo-page-title subtitle></demo-page-title>
-  <div class="section-box">
-    <inf-tag-set-choice [tags]="singleDemo"></inf-tag-set-choice>
-  </div>
-  <div class="section-box">
-    <inf-tag-set-edit
-      [tags]="singleDemo"
-      [removable]="true"
-    ></inf-tag-set-edit>
-  </div>
+<ng-container *transloco="let t"
+  ><section class="section">
+    <h2 class="section-title">Indicators</h2>
+    <!-- Tag/Chip -->
+    <demo-page-title subtitle></demo-page-title>
+    <div class="section-box">
+      <inf-tag-set-choice [tags]="singleDemo"></inf-tag-set-choice>
+    </div>
+    <div class="section-box">
+      <inf-tag-set-edit
+        [tags]="singleDemo"
+        [removable]="true"
+      ></inf-tag-set-edit>
+    </div>
 
-  <h4 class="section-title --subtitle">Tag Set Choice</h4>
-  <div class="section-box --large">
-    <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
-  </div>
+    <h4 class="section-title --subtitle">Tag Set Choice</h4>
+    <div class="section-box --large">
+      <inf-tag-set-choice [tags]="furniture"></inf-tag-set-choice>
+    </div>
 
-  <h4 class="section-title --subtitle">Tag Set Edit</h4>
-  <div class="section-box --large">
-    <form
-      [formGroup]="tagSetForm"
-      (ngSubmit)="onAddFruit()"
-      class="p-form-inline"
-    >
-      <input
-        [formControl]="tagSetForm.controls.fruitInput"
-        type="text"
-        pInputText
-        placeholder="Fruit"
-        [(ngModel)]="fruitInputValue"
-      />
-      <!-- <input
+    <h4 class="section-title --subtitle">Tag Set Edit</h4>
+    <div class="section-box --large">
+      <form
+        [formGroup]="tagSetForm"
+        (ngSubmit)="onAddFruit()"
+        class="p-form-inline"
+      >
+        <input
+          [formControl]="tagSetForm.controls.fruitInput"
+          type="text"
+          pInputText
+          placeholder="Fruit"
+          [(ngModel)]="fruitInputValue"
+        />
+        <!-- <input
         #iconInput
         type="text"
         pInputText
@@ -42,18 +43,18 @@
         [binary]="true"
         label="Disabled"
       ></p-checkbox> -->
-      <p-button
-        [label]="'infrabel.add' | translate"
-        type="submit"
-      >
-      </p-button>
-    </form>
-    <br /><br />
-    <inf-tag-set-edit
-      #tagSetFruits
-      [tags]="fruits"
-      [removable]="true"
-    ></inf-tag-set-edit>
-  </div>
-</section>
-
+        <p-button
+          [label]="t('infrabel.add')"
+          type="submit"
+        >
+        </p-button>
+      </form>
+      <br /><br />
+      <inf-tag-set-edit
+        #tagSetFruits
+        [tags]="fruits"
+        [removable]="true"
+      ></inf-tag-set-edit>
+    </div>
+  </section>
+</ng-container>

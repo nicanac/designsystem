@@ -1,12 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+
 import { SearchNavComponent } from './search-nav.component';
 import { DebugElement } from '@angular/core';
+import { getTranslocoModule } from '../test-utils';
 
 describe('SearchNavComponent', () => {
   let component: SearchNavComponent;
@@ -19,15 +16,7 @@ describe('SearchNavComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        SearchNavComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
-      ],
+      imports: [SearchNavComponent, getTranslocoModule()],
     }).compileComponents();
   });
 

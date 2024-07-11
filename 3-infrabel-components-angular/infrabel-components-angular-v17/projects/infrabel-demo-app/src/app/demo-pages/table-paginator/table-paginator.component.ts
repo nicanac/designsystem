@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
@@ -13,7 +12,6 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     PaginatorDirective,
     PaginatorModule,
     TableModule,
-    TranslateModule,
   ],
   templateUrl: './table-paginator.component.html',
   styleUrl: './table-paginator.component.scss',

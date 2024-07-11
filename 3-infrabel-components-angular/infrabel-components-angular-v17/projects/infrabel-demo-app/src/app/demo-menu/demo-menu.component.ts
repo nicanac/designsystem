@@ -3,13 +3,12 @@ import {
   AfterViewInit,
   Component,
   ElementRef,
+  inject,
   Inject,
-  OnInit,
   Renderer2,
   viewChild,
 } from '@angular/core';
 import { Routes } from '@angular/router';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { MenuItem, SharedModule } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { Menu, MenuModule } from 'primeng/menu';
@@ -30,6 +29,7 @@ import {
   SearchNavComponent,
 } from '../../../../infrabel-components-angular/src/public-api';
 import { fromEvent } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'demo-menu',
@@ -42,12 +42,11 @@ import { fromEvent } from 'rxjs';
     SearchNavComponent,
     SharedModule,
     Button,
-    TranslateModule,
   ],
   templateUrl: './demo-menu.component.html',
   styleUrls: ['./demo-menu.component.scss'],
 })
-export class DemoMenuComponent implements OnInit, AfterViewInit {
+export class DemoMenuComponent implements AfterViewInit {
   items: MenuItem[] | undefined;
   isInputSearch = false;
   searchTerm = '';
@@ -56,17 +55,20 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
   private destroy$ = InfUtils.destroy();
   private menuOffsetTop: number | undefined;
   private storeOffsetTop = true;
+  private translocoService = inject(TranslocoService);
 
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
-    private translate: TranslateService,
     @Inject(DOCUMENT) private doc: Document,
   ) {
-    // Primeng bug: no possibility to translate submenu headers
-    this.translate.onLangChange.pipe(this.destroy$()).subscribe(() => {
-      this.ngOnInit();
-    });
+    // Primeng bug: no possibility to translate submenu headers;
+    this.translocoService
+      .selectTranslation()
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.updateNavItems();
+      });
     fromEvent(this.doc.defaultView, 'popstate')
       .pipe(this.destroy$())
       .subscribe((e: PopStateEvent) => {
@@ -74,24 +76,22 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
       });
   }
 
-  ngOnInit() {
-    this.scroller = this.el.nativeElement.querySelector('.menu-scroller');
-
+  updateNavItems() {
     this.items = [
       {
-        label: '📷 ' + this.translate.instant('app.visuals'),
+        label: '📷 ' + this.translocoService.translate('app.visuals'),
         items: this.mapRoutes(visualsMediaRoutes),
       },
       {
-        label: '🔔 ' + this.translate.instant('app.actions'),
+        label: '🔔 ' + this.translocoService.translate('app.actions'),
         items: this.mapRoutes(actionRoutes),
       },
       {
-        label: '✍ ' + this.translate.instant('app.formElements'),
+        label: '✍ ' + this.translocoService.translate('app.formElements'),
         items: this.mapRoutes(formRoutes),
       },
       {
-        label: '🧭 ' + this.translate.instant('app.navigation'),
+        label: '🧭 ' + this.translocoService.translate('app.navigation'),
         items: this.mapRoutes(navigationRoutes),
       },
       {
@@ -119,6 +119,7 @@ export class DemoMenuComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    this.scroller = this.el.nativeElement.querySelector('.menu-scroller');
     this.scroller.addEventListener('scroll', (event: any) => {
       if (this.storeOffsetTop) {
         this.menuOffsetTop = this.scroller.scrollTop;

@@ -1,10 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MegaMenuComponent } from './mega-menu.component';
-import {
-  TranslateFakeLoader,
-  TranslateLoader,
-  TranslateModule,
-} from '@ngx-translate/core';
+import { getTranslocoModule } from '../test-utils';
 
 describe('MegaMenuComponent', () => {
   let component: MegaMenuComponent;
@@ -12,15 +8,7 @@ describe('MegaMenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        MegaMenuComponent,
-        TranslateModule.forRoot({
-          loader: {
-            provide: TranslateLoader,
-            useClass: TranslateFakeLoader,
-          },
-        }),
-      ],
+      imports: [MegaMenuComponent, getTranslocoModule()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MegaMenuComponent);

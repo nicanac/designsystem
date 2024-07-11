@@ -26,7 +26,6 @@ import { CountryISO } from './enums/country-iso.enum';
 
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { DropdownModule } from 'primeng/dropdown';
-import { TranslateModule } from '@ngx-translate/core';
 import { JsonPipe, LowerCasePipe, NgClass } from '@angular/common';
 import { ChangeData } from './change-data.model';
 import { LocalPhoneUtils } from './local-phone-utils';
@@ -57,7 +56,6 @@ export interface Country {
     LowerCasePipe,
     InputTextModule,
     OverlayDirective,
-    TranslateModule,
   ],
   providers: [
     {

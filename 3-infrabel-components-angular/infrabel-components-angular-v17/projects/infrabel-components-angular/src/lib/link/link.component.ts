@@ -10,7 +10,7 @@ import {
   booleanAttribute,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-link',
@@ -18,7 +18,7 @@ import { TranslateModule } from '@ngx-translate/core';
   imports: [
     NgClass,
     NgTemplateOutlet,
-    TranslateModule,
+    TranslocoDirective,
     RouterLink,
     RouterLinkActive,
   ],

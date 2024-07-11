@@ -1,30 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { InfMenuItem } from '../menu-resources/models';
 import { FilterNavPipe } from './filter-nav.pipe';
+import { getTranslocoModule } from '../test-utils';
 
-const mockTranslateService = {
-  instant: (key: string) => {
-    const translations: { [key: string]: string } = {
-      'Item 1': 'element 1',
-      'Item 2': 'element 2',
-      'Another Item': 'autre element',
-      'Sub Item 1': 'sous element 1',
-      'Sub Sub Item 1': 'sous sous element 1',
-    };
-    return translations[key] || key;
-  },
-};
 describe('FilterNavPipe', () => {
   let pipe: FilterNavPipe;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [TranslateModule.forRoot()],
-      providers: [
-        FilterNavPipe,
-        { provide: TranslateService, useValue: mockTranslateService },
-      ],
+      imports: [getTranslocoModule()],
+      providers: [FilterNavPipe],
     });
     pipe = TestBed.inject(FilterNavPipe);
   });
@@ -89,27 +74,27 @@ describe('FilterNavPipe', () => {
       // Arrange
       const items: InfMenuItem[] = [
         {
-          label: 'Item 1',
+          label: 'infrabel.now',
           inputSwitch: true,
           expanded: true,
-          items: [{ label: 'Item 1', expanded: true }],
+          items: [{ label: 'infrabel.loading', expanded: true }],
         },
-        { label: 'Item 2', items: [] },
-        { label: 'Another Item' },
+        { label: 'infrabel.loading', items: [] },
+        { label: 'infrabel.cancel' },
       ];
-      const filterIncludedInTranslation = 'element';
+      const filterIncludedInTranslation = 'Loading...';
 
       // Act
       const filteredItems = pipe.transform(items, filterIncludedInTranslation);
 
       // Assert
-      expect(filteredItems.length).toEqual(3);
+      expect(filteredItems.length).toEqual(2);
     });
 
     it('should filter "items" after convert "filterBy" to lowercase', () => {
       // Arrange
-      const items: InfMenuItem[] = [{ label: 'Item 1' }];
-      const filterIncludedInTranslation = 'ELEMENT 1';
+      const items: InfMenuItem[] = [{ label: 'infrabel.now' }];
+      const filterIncludedInTranslation = 'NOW';
 
       // Act
       const filteredItems = pipe.transform(items, filterIncludedInTranslation);
@@ -121,25 +106,25 @@ describe('FilterNavPipe', () => {
     it('should filter "items" based on a partially matched "filterBy" string present in the translation', () => {
       // Arrange
       const items: InfMenuItem[] = [
-        { label: 'Item 1', items: [{ label: 'Sub Item 1' }] },
-        { label: 'Item 2', items: [] },
-        { label: 'Another Item' },
+        { label: 'infrabel.now', items: [{ label: 'infrabel.cancel' }] },
+        { label: 'infrabel.cancel', items: [] },
+        { label: 'infrabel.remove' },
       ];
-      const filterincludedInTranslation = 'ele';
+      const filterincludedInTranslation = 'can';
 
       // Act
       const filteredItems = pipe.transform(items, filterincludedInTranslation);
 
       // Assert
-      expect(filteredItems.length).toEqual(3);
+      expect(filteredItems.length).toEqual(2);
     });
 
     it('should not filter "items" based on the "filterBy" string NOT present in the translation', () => {
       // Arrange
       const items: InfMenuItem[] = [
-        { label: 'Item 1', items: [{ label: 'Sub Item 1' }] },
-        { label: 'Item 2', items: [] },
-        { label: 'Another Item' },
+        { label: 'infrabel.now', items: [{ label: 'infrabel.cancel' }] },
+        { label: 'infrabel.remove', items: [] },
+        { label: 'infrabel.cancel' },
       ];
       const filterNotIncludedInTranslation = 'none';
 
@@ -162,16 +147,16 @@ describe('FilterNavPipe', () => {
       // Arrange
       const items: InfMenuItem[] = [
         {
-          label: 'Principal Item',
+          label: 'infrabel.now',
           items: [
-            { label: 'Sub Item 1', items: [{ label: 'Sub Sub Item 1' }] },
-            { label: 'Sub Item 2' },
+            { label: 'infrabel.loading', items: [{ label: 'infrabel.now' }] },
+            { label: 'infrabel.remove' },
           ],
         },
-        { label: 'Item 2' },
+        { label: 'infrabel.cancel' },
       ];
-      const filterIncludedInTranslationForSubItem = 'sous element 1';
-      const filterIncludedInTranslationForSubSubItem = 'sous sous element 1';
+      const filterIncludedInTranslationForSubItem = 'Loading...';
+      const filterIncludedInTranslationForSubSubItem = 'Remove';
 
       // Act
       const filteredSubItems = pipe.transform(
@@ -191,10 +176,10 @@ describe('FilterNavPipe', () => {
     it('should handle "items" with empty or null "sub-items"', () => {
       // Arrange
       const items: InfMenuItem[] = [
-        { label: 'Item 1', items: [], expanded: true },
-        { label: 'Item 2', items: null },
+        { label: 'infrabel.now', items: [], expanded: true },
+        { label: 'infrabel.now', items: null },
       ];
-      const filterincludedInTranslation = 'element';
+      const filterincludedInTranslation = 'Now';
 
       // Act
       const filteredItems = pipe.transform(items, filterincludedInTranslation);
@@ -210,19 +195,19 @@ describe('FilterNavPipe', () => {
       const items: InfMenuItem[] = [
         {
           // Item with sub items
-          label: 'Item 1',
+          label: 'infrabel.now',
           expanded: true,
-          items: [{ label: 'Item 1', expanded: true }],
+          items: [{ label: 'infrabel.now', expanded: true }],
         },
         {
           // Item 2 without sub items,Item 3 without sub items and no expanded field
-          label: 'Item 2',
+          label: 'infrabel.now',
           expanded: true,
           items: [],
         },
-        { label: 'Another Item' },
+        { label: 'infrabel.now' },
       ];
-      const filterIncludedInTranslation = 'element';
+      const filterIncludedInTranslation = 'now';
       const isExpanded = true;
       const isNotExpanded = false;
 
@@ -240,3 +225,4 @@ describe('FilterNavPipe', () => {
     });
   });
 });
+

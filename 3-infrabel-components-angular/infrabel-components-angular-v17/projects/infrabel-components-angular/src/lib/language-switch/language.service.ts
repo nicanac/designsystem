@@ -1,4 +1,5 @@
-import { Inject, Injectable } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { Inject, Injectable, inject } from '@angular/core';
 import { StorageKey } from '../storage-key.enum';
 import { DOCUMENT } from '@angular/common';
 import { Language } from './language.enum';
@@ -13,14 +14,12 @@ export interface AppLanguages {
   defaultLanguage: Language | string;
 }
 
-
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class LanguageService {
-
   private window: Window;
+  private translocoService = inject(TranslocoService);
   private defaultConfig: AppLanguages = {
     languages: [
       { label: 'English', value: Language.EN },
@@ -30,8 +29,7 @@ export class LanguageService {
     defaultLanguage: Language.EN,
   };
 
-  constructor(
-    @Inject(DOCUMENT) private document: Document) {
+  constructor(@Inject(DOCUMENT) private document: Document) {
     this.window = document.defaultView;
   }
 
@@ -52,6 +50,10 @@ export class LanguageService {
   }
 
   public getLanguage(): string {
-    return this.window.localStorage.getItem(StorageKey.LANG) || this.defaultConfig.defaultLanguage;
+    return (
+      this.window.localStorage.getItem(StorageKey.LANG) ||
+      this.defaultConfig.defaultLanguage
+    );
   }
 }
+

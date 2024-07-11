@@ -1,7 +1,11 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { SwipeDirective } from './swipe.directive';
 import { Sidebar, SidebarModule } from 'primeng/sidebar';
-import { Component } from '@angular/core';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  NO_ERRORS_SCHEMA,
+} from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { By } from '@angular/platform-browser';
 import { DOCUMENT } from '@angular/common';
@@ -64,6 +68,7 @@ describe('SwipeDirective', () => {
     await TestBed.configureTestingModule({
       imports: [NoopAnimationsModule, SidebarModule, TestSwipeComponent],
       providers: [{ provide: DOCUMENT, useValue: mockDocument }],
+      schemas: [CUSTOM_ELEMENTS_SCHEMA, NO_ERRORS_SCHEMA],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestSwipeComponent);

@@ -7,24 +7,20 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-900),
     ),
     'menu-indicator-surface': (
-        'light': var(--theme-primary),
-        'dark': var(--theme-primary),
+        'light': var(--color-cyan),
+        'dark': var(--color-cyan), 
     ),
     'menu-item-active-text': (
-        'light': var(--color-blue),
+        'light': var(--color-blue-dark),
         'dark': var(--color-blue-dark),
     ),
     'menu-item-active-surface': (
-        'light': var(--color-blue-200),
+        'light': var(--color-blue-100),
         'dark': var(--color-cyan),
     ),
     'menu-item-hover-surface': (
-        'light': var(--color-blue-100),
-        'dark': #1D677F,
-    ),
-    'dropdown-menu-item-hover-surface': (
-        'light': var(--color-bluish-100),
-        'dark': var(--color-grey-700),
+        'light': var(--theme-button-transparent-surface-hover),
+        'dark': var(--theme-button-transparent-surface-hover),
     ),
   ),
   $theme-colors

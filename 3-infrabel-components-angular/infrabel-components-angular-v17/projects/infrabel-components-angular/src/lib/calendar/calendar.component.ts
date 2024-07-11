@@ -9,7 +9,7 @@ import {
   OnInit,
   Output,
   ViewChild,
-  forwardRef
+  forwardRef,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import {
@@ -19,13 +19,13 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { InputMask, InputMaskModule } from 'primeng/inputmask';
 import { CalendarModule } from 'primeng/calendar';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { Button } from 'primeng/button';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { OverlayDirective } from '../overlay/overlay.directive';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 /**
  * Represents a calendar component.
@@ -44,7 +44,7 @@ import { OverlayDirective } from '../overlay/overlay.directive';
     OverlayPanelModule,
     OverlayDirective,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
   providers: [
     DatePipe,
@@ -627,3 +627,4 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
     return date;
   }
 }
+

@@ -1,7 +1,6 @@
 import { ButtonDirective } from 'primeng/button';
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   ElementRef,
   computed,
@@ -21,13 +20,10 @@ import {
 import { InputTextModule } from 'primeng/inputtext';
 import { InfUtils } from '../inf-utils';
 import { Nullable } from 'primeng/ts-helpers';
-import {
-  TranslateModule,
-  TranslatePipe,
-  TranslateService,
-} from '@ngx-translate/core';
+
 import { PluralTranslatePipe } from '../pipes/plural-translate.pipe';
 import { NgClass } from '@angular/common';
+import { TranslocoDirective, translate } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-password',
@@ -37,7 +33,7 @@ import { NgClass } from '@angular/common';
     InputTextModule,
     NgClass,
     PluralTranslatePipe,
-    TranslateModule,
+    TranslocoDirective,
   ],
 
   providers: [
@@ -104,14 +100,9 @@ export class PasswordComponent implements ControlValueAccessor {
 
   value: Nullable<string> = null;
   isTouched = false;
-  translatePipe: any;
   pluralTranslate: any;
 
-  constructor(
-    private cd: ChangeDetectorRef,
-    private translate: TranslateService,
-  ) {
-    this.translatePipe = new TranslatePipe(this.translate, this.cd);
+  constructor() {
     this.pluralTranslate = new PluralTranslatePipe();
   }
 
@@ -170,7 +161,7 @@ export class PasswordComponent implements ControlValueAccessor {
   }
 
   getValidationTip() {
-    let tip = this.translatePipe.transform('infrabel.password.intro');
+    let tip = translate('infrabel.password.intro');
     const arrayTips = [];
     if (this.minChars()) {
       arrayTips.push(`${this.getSingleTip(this.minChars(), 'minChars')}`);
@@ -200,6 +191,12 @@ export class PasswordComponent implements ControlValueAccessor {
     }">${this.pluralTranslate.transform(`infrabel.password.${item}`, {
       minNumber,
     })}</strong>`;
+  }
+
+  pTranslate(item: string, minNumber: number) {
+    const suffix =
+      minNumber === 0 ? 'none' : minNumber === 1 ? 'singular' : 'plural';
+    return translate(`infrabel.password.${item}.${suffix}`);
   }
 
   setDisabledState(val: boolean): void {

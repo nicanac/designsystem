@@ -1,16 +1,14 @@
-import { Pipe, PipeTransform, inject } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Pipe, PipeTransform } from '@angular/core';
+import { translate } from '@jsverse/transloco';
 
 @Pipe({
   name: 'pluralTranslate',
   standalone: true,
 })
 export class PluralTranslatePipe implements PipeTransform {
-  private translate = inject(TranslateService);
-
   transform(query: string, args?: any): string {
     const minNumber = args?.minNumber ?? undefined;
-    return this.translate.instant(
+    return translate(
       `${query}.${
         minNumber === 0 ? 'none' : minNumber === 1 ? 'singular' : 'plural'
       }`,

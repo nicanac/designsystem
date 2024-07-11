@@ -1,100 +1,104 @@
-@if (type === 'link' && !!url && url !== '') {
-  <inf-link
-    displayAsButton
-    icon="far fa-cart-shopping"
-    [outlined]="true"
-    [attr.aria-label]="'infrabel.showBasket' | translate"
-    infBadge
-    [value]="sbNumber()"
-    [url]="url"
-  ></inf-link>
-} @else {
-  <p-overlayPanel
-    #overlay
-    [infOverlay]="overlay"
-    [infOverlayTrigger]="btn"
-    [ariaLabel]="ariaLabel"
-    [ariaLabelledBy]="ariaLabelledBy"
-    [ariaCloseLabel]="ariaCloseLabel"
-    [dismissable]="true"
-    [appendTo]="appendTo"
-    [showCloseIcon]="true"
-    styleClass="position-fixed"
-  >
-    <h2 class="p-overlaypanel-title">
-      {{ 'infrabel.shoppingBasket' | translate }}
-    </h2>
+<ng-container *transloco="let t">
+  @if (type === 'link' && !!url && url !== '') {
+    <inf-link
+      displayAsButton
+      icon="far fa-cart-shopping"
+      [outlined]="true"
+      [attr.aria-label]="t('infrabel.showBasket')"
+      infBadge
+      [value]="sbNumber()"
+      [url]="url"
+    ></inf-link>
+  } @else {
+    <p-overlayPanel
+      #overlay
+      [infOverlay]="overlay"
+      [infOverlayTrigger]="btn"
+      [ariaLabel]="ariaLabel"
+      [ariaLabelledBy]="ariaLabelledBy"
+      [ariaCloseLabel]="ariaCloseLabel"
+      [dismissable]="true"
+      [appendTo]="appendTo"
+      [showCloseIcon]="true"
+      styleClass="position-fixed"
+    >
+      <h2 class="p-overlaypanel-title">
+        {{ t('infrabel.shoppingBasket') }}
+      </h2>
 
-    @if (!items || !items?.length) {
-      <div class="p-overlaypanel-body">
-        {{ 'infrabel.shoppingBasket.empty' | translate }}
-      </div>
-    } @else {
-      @if (type === 'custom' && !!customTemplate) {
+      @if (!items || !items?.length) {
         <div class="p-overlaypanel-body">
-          <ng-content></ng-content>
+          {{ t('infrabel.shoppingBasket.empty') }}
         </div>
       } @else {
-        <div class="p-overlaypanel-body">
-          <ul class="p-overlaypanel-nav">
-            @for (item of items; track item.id) {
-              <li class="p-overlaypanel-navitem">
-                <div class="p-overlaypanel-navlink --basket flex-align-center">
-                  @if (item.icon) {
-                    <div class="p-overlaypanel-navlinkicon --basket">
-                      <i [class]="item.icon"></i>
-                    </div>
-                  }
-                  <div>
-                    <h3>{{ item.title }}</h3>
-                    <small [innerHTML]="item.description"></small>
-                    @if (item.maxNumberOfItems > 1) {
-                      <p-inputNumber
-                        infCounter
-                        [(ngModel)]="item.numberOfItems"
-                        [ngModelOptions]="{ standalone: true }"
-                        [inputId]="item.id"
-                        (onInput)="changeNumberOfItems($event, item.id)"
-                        [min]="0"
-                        [max]="item.maxNumberOfItems"
-                        styleClass="p-inputnumber--small"
-                      />
-                    } @else {
-                      <small
-                        >{{ 'infrabel.quantity' | translate }}:
-                        {{ item.numberOfItems }}</small
-                      >
+        @if (type === 'custom' && !!customTemplate) {
+          <div class="p-overlaypanel-body">
+            <ng-content></ng-content>
+          </div>
+        } @else {
+          <div class="p-overlaypanel-body">
+            <ul class="p-overlaypanel-nav">
+              @for (item of items; track item.id) {
+                <li class="p-overlaypanel-navitem">
+                  <div
+                    class="p-overlaypanel-navlink --basket flex-align-center"
+                  >
+                    @if (item.icon) {
+                      <div class="p-overlaypanel-navlinkicon --basket">
+                        <i [class]="item.icon"></i>
+                      </div>
                     }
+                    <div>
+                      <h3>{{ item.title }}</h3>
+                      <small [innerHTML]="item.description"></small>
+                      @if (item.maxNumberOfItems > 1) {
+                        <p-inputNumber
+                          infCounter
+                          [(ngModel)]="item.numberOfItems"
+                          [ngModelOptions]="{ standalone: true }"
+                          [inputId]="item.id"
+                          (onInput)="changeNumberOfItems($event, item.id)"
+                          [min]="0"
+                          [max]="item.maxNumberOfItems"
+                          styleClass="p-inputnumber--small"
+                        />
+                      } @else {
+                        <small
+                          >{{ t('infrabel.quantity') }}:
+                          {{ item.numberOfItems }}</small
+                        >
+                      }
+                    </div>
+                    <p-button
+                      icon="far fa-trash"
+                      [text]="true"
+                      class="p-overlaypanel-navitem-remove"
+                      [attr.aria-label]="t('infrabel.delete')"
+                      (click)="deleteItem(item.id)"
+                    ></p-button>
                   </div>
-                  <p-button
-                    icon="far fa-trash"
-                    [text]="true"
-                    class="p-overlaypanel-navitem-remove"
-                    [attr.aria-label]="'infrabel.delete' | translate"
-                    (click)="deleteItem(item.id)"
-                  ></p-button>
-                </div>
-              </li>
-            }
-          </ul>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+        <div class="button-group button-group--right">
+          <inf-link
+            linkLabel="infrabel.goToCheckout"
+            displayAsButton
+            [url]="url"
+          ></inf-link>
         </div>
       }
-      <div class="button-group button-group--right">
-        <inf-link
-          linkLabel="infrabel.goToCheckout"
-          displayAsButton
-          [url]="url"
-        ></inf-link>
-      </div>
-    }
-  </p-overlayPanel>
-  <p-button
-    #btn
-    (click)="overlay.toggle($event)"
-    [outlined]="true"
-    icon="far fa-cart-shopping"
-    [attr.aria-label]="'infrabel.showBasket' | translate"
-    infBadge
-    [value]="sbNumber()"
-  ></p-button>
-}
+    </p-overlayPanel>
+    <p-button
+      #btn
+      (click)="overlay.toggle($event)"
+      [outlined]="true"
+      icon="far fa-cart-shopping"
+      [attr.aria-label]="t('infrabel.showBasket')"
+      infBadge
+      [value]="sbNumber()"
+    ></p-button>
+  }
+</ng-container>

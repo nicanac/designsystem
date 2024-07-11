@@ -11,18 +11,17 @@ import {
   booleanAttribute,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { PrimeNGConfig } from 'primeng/api';
 import { DropdownModule } from 'primeng/dropdown';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { InfUtils } from './../inf-utils';
 import { LanguageOption, LanguageService } from './language.service';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
   imports: [NgClass, DropdownModule, FormsModule, OverlayDirective],
-  providers: [TranslateService],
   templateUrl: './language-switch.component.html',
   styleUrl: './language-switch.component.scss',
 })
@@ -35,7 +34,7 @@ export class LanguageSwitchComponent implements OnInit {
 
   constructor(
     private languageService: LanguageService,
-    private translate: TranslateService,
+    private translocoService: TranslocoService,
     private primengConfig: PrimeNGConfig,
     private renderer: Renderer2,
     @Inject(DOCUMENT) private document: any,
@@ -61,6 +60,14 @@ export class LanguageSwitchComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.translocoService
+      .selectTranslation()
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.primengConfig.setTranslation(
+          this.translocoService.translateObject('primeng'),
+        );
+      });
     if (!this.selectedLang)
       this.selectedLang = this.languageService.getLanguage();
     if (!this.langs)
@@ -71,31 +78,17 @@ export class LanguageSwitchComponent implements OnInit {
   }
 
   changeLang() {
-    this.translate.use(this.selectedLang);
-    this.translate.setDefaultLang(this.selectedLang);
+    this.translocoService.setActiveLang(this.selectedLang);
+    this.translocoService.setDefaultLang(this.selectedLang);
     this.onChangeLanguage.emit(this.selectedLang);
     this.setHTMLAttribute();
   }
 
   private initTranslateService() {
-    this.translate.addLangs(
-      this.langs.map((languageOption) => languageOption.value),
+    const availableLangs = this.langs.map(
+      (languageOption) => languageOption.value,
     );
-    this.translate
-      .stream('primeng')
-      .pipe(this.destroy$())
-      .subscribe((translation) => {
-        this.primengConfig.setTranslation(translation);
-      });
-
-    // If multiple language switchs on the app, they should be updated each time one of them changes the lang
-    this.translate.onLangChange
-      .pipe(this.destroy$())
-      .subscribe(({ lang }: LangChangeEvent) => {
-        if (this.languageService.getLanguage() !== lang) {
-          this.languageService.setLanguage(lang);
-        }
-      });
+    this.translocoService.setAvailableLangs(availableLangs);
   }
 
   private setHTMLAttribute() {

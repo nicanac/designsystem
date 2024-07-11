@@ -18,7 +18,6 @@ import { LabelTextDirective } from '../label-text/label-text.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
 import { Button } from 'primeng/button';
 import { NavComponent } from '../nav/nav.component';
 import { HideMenuEvent, ToggleItemEvent } from '../menu-resources/models';
@@ -39,7 +38,6 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
     NgTemplateOutlet,
     OverlayPanelModule,
     OverlayDirective,
-    TranslateModule,
   ],
   providers: [MenuState, OverlayMenuState],
   templateUrl: './action-menu.component.html',

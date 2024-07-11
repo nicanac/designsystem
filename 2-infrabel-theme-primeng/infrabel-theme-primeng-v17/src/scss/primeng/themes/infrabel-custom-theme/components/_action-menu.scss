@@ -82,11 +82,11 @@
     }
 
     &:hover {
-      background-color: var(--theme-dropdown-menu-item-hover-surface);
+      background-color: var(--theme-menu-item-hover-surface);
     }
 
     &:active {
-      background-color: var(--theme-dropdown-menu-item-hover-surface);
+      background-color: var(--theme-menu-item-hover-surface);
     }
 
     &:focus-visible {

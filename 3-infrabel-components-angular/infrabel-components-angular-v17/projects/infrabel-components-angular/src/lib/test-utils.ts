@@ -1,5 +1,23 @@
 import { StorageKey } from './storage-key.enum';
 
+import {
+  TranslocoTestingModule,
+  TranslocoTestingOptions,
+} from '@jsverse/transloco';
+import en from '../assets/i18n/infrabel/en.json';
+import fr from '../assets/i18n/infrabel/fr.json';
+
+export function getTranslocoModule(options: TranslocoTestingOptions = {}) {
+  return TranslocoTestingModule.forRoot({
+    langs: { en, fr },
+    translocoConfig: {
+      availableLangs: ['en', 'fr'],
+      defaultLang: 'en',
+    },
+    preloadLangs: true,
+    ...options,
+  });
+}
 let session: Record<string, any> = {
   [StorageKey.CONFIGURATION]: { envName: 'ACC' },
 };

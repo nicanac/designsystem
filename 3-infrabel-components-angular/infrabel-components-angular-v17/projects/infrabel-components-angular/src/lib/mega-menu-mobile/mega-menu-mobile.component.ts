@@ -20,7 +20,6 @@ import { MenuState } from '../menu-resources/menu-state';
 import { InfUtils } from '../inf-utils';
 import { filter } from 'rxjs';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { TranslateModule } from '@ngx-translate/core';
 import { SearchNavComponent } from '../search-nav/search-nav.component';
 
 @Component({
@@ -32,7 +31,6 @@ import { SearchNavComponent } from '../search-nav/search-nav.component';
     NavComponent,
     NgTemplateOutlet,
     SearchNavComponent,
-    TranslateModule,
   ],
   templateUrl: './mega-menu-mobile.component.html',
   providers: [MenuState],

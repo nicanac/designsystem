@@ -3,7 +3,7 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { LoaderComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { ProgressBarModule } from 'primeng/progressbar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'loader-spinner',
@@ -13,7 +13,7 @@ import { TranslateModule } from '@ngx-translate/core';
     ProgressSpinnerModule,
     LoaderComponent,
     ProgressBarModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './loader-spinner.component.html',
   styleUrl: './loader-spinner.component.scss',

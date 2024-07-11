@@ -1,12 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PasswordComponent } from './password.component';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { FormsModule, NgControl } from '@angular/forms';
-import { PluralTranslatePipe } from '../pipes/plural-translate.pipe';
 import { Button } from 'primeng/button';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { Component, viewChild } from '@angular/core';
+import { getTranslocoModule } from '../test-utils';
 @Component({
   template: ` <form #tdForm="ngForm">
     <inf-input-wrapper
@@ -48,13 +47,7 @@ describe('PasswordComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        PasswordComponent,
-        FormsModule,
-        PluralTranslatePipe,
-        TranslateModule.forRoot(),
-      ],
-      providers: [TranslateService],
+      imports: [PasswordComponent, FormsModule, getTranslocoModule()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestPasswordComponent);
@@ -88,7 +81,7 @@ describe('PasswordComponent', () => {
     const reqHelper = fqs('#password-described-by');
     expect(reqHelper).toBeTruthy();
     expect(fqs('.--error')).toBeTruthy();
-    expect(reqHelper.innerText).toContain('infrabel.required');
+    expect(reqHelper.innerText).toContain('Field password is required');
     expect(component).toBeTruthy();
   });
 
@@ -102,7 +95,7 @@ describe('PasswordComponent', () => {
     const pwHelper = fqs('#password-described-by');
     expect(pwHelper).toBeTruthy();
     expect(pwComponent.getValidationTip()).toContain(
-      'infrabel.password.minChars.plural',
+      'Your password must contain at least: <strong class="color-error">2 letters</strong>',
     );
     expect(pwComponent.getValidationTip()).toContain('color-error');
   });
@@ -117,7 +110,7 @@ describe('PasswordComponent', () => {
     const pwHelper = fqs('#password-described-by');
     expect(pwHelper).toBeTruthy();
     expect(pwComponent.getValidationTip()).toContain(
-      'infrabel.password.minChars.singular',
+      'Your password must contain at least: <strong class="color-success">1 letter</strong>',
     );
     expect(pwComponent.getValidationTip()).toContain('color-success');
   });

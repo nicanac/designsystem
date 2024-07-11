@@ -15,7 +15,6 @@ import {
   PasswordComponent,
   PluralTranslatePipe,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { TranslateModule } from '@ngx-translate/core';
 import { NgClass } from '@angular/common';
 import { PasswordModule } from 'primeng/password';
 import { ButtonDirective } from 'primeng/button';
@@ -38,7 +37,6 @@ import { InputSwitchModule } from 'primeng/inputswitch';
     NgClass,
     PasswordModule,
     ReactiveFormsModule,
-    TranslateModule,
     PluralTranslatePipe,
   ],
   templateUrl: './password-page.component.html',

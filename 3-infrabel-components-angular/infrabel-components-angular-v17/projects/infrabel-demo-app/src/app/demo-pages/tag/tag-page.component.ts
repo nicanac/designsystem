@@ -16,7 +16,7 @@ import {
   TagSetEditComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-tag-page',
@@ -33,7 +33,7 @@ import { TranslateModule } from '@ngx-translate/core';
     Button,
     InputTextModule,
     ReactiveFormsModule,
-    TranslateModule,
+    TranslocoDirective,
   ],
 })
 export class TagPageComponent {

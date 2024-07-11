@@ -9,12 +9,13 @@ import {
   Input,
   Renderer2,
   TemplateRef,
+  contentChild,
   input,
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { ButtonDirective } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
 import { FirstCapPipe } from '../pipes/first-cap.pipe';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 @Component({
   selector: 'inf-input-wrapper',
@@ -25,7 +26,7 @@ import { FirstCapPipe } from '../pipes/first-cap.pipe';
     ButtonDirective,
     TooltipModule,
     FirstCapPipe,
-    TranslateModule,
+    TranslocoDirective,
   ],
   templateUrl: './input-wrapper.component.html',
   styleUrl: './input-wrapper.component.scss',
@@ -49,6 +50,7 @@ export class InputWrapperComponent implements AfterContentInit {
   optional = input<boolean>(false);
 
   ariaDescribedby?: string;
+  input = contentChild<any>('input');
 
   private _labelFor: string;
   private _isValid: boolean;
@@ -105,14 +107,16 @@ export class InputWrapperComponent implements AfterContentInit {
   }
 
   ngAfterContentInit(): void {
-    const inputElement = this.doc.querySelector(`#${this._labelFor}`);
-    if (!inputElement) return;
+    setTimeout(() => {
+      const inputElement = this.doc.querySelector(`#${this._labelFor}`);
+      if (!inputElement) return;
 
-    this.renderer.setAttribute(
-      inputElement,
-      'aria-describedby',
-      this.ariaDescribedby,
-    );
+      this.renderer.setAttribute(
+        inputElement,
+        'aria-describedby',
+        this.ariaDescribedby,
+      );
+    });
   }
 }
 

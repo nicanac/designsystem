@@ -5,7 +5,6 @@ p-button {
 @layer inf-ngButton {
     .p-button {
         
-        // &:not(.p-button-link):not(.p-button-outlined):not(.p-button-text):not(.p-button-icon-only) {
         & {
             @include make-btn;
         }
