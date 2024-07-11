@@ -176,95 +176,49 @@
             }
         }
 
+  
         @media (prefers-color-scheme: dark) {
-            .header-prefers-color {
-                background-color: #2D2E33 !important;
-                color: #F2F2F2 !important;
-            }
-
-            .body-prefers-color {
-                background-color: #41464D !important;
-                color: #F2F2F2 !important;
-            }
-
-            .theme-prefers-color {
-                background-color: #232325 !important
-            }
-
-            .wrapper-padding-x {
-                background-color: #232325 !important
-            }
-
-            .link-primary-dark {
-                color: #213A53 !important;
-                border-style: solid !important;
-                border-color: #02BCF0 !important;
-                border-width: 13px 20px !important;
-                border-radius: 8px !important;
-                display: inline-block !important;
-                background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAADCAYAAABS3WWCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAARSURBVBhXY2Da8+E/jPjwHwA3gwgIx7hkLAAAAABJRU5ErkJggg==') !important;
-            }
-
-            .link-secondary {
-                background-color: transparent !important;
-                color: #FFFFFF !important;
-                border: 2px solid #FFFFFF !important;
-            }
-
-            .footer-underline-item {
-                color: #D6E9F5 !important;
-            }
-
-            .footer-menu-item {
-                color: #FFFFFF !important;
-            }
-
-            .footer-prefers-color {
-                color: #D6E9F5 !important;
-
-            }
-
+            .header-prefers-color,
             [data-ogsb] .header-prefers-color {
                 background-color: #2D2E33 !important;
                 color: #F2F2F2 !important;
             }
 
+            .body-prefers-color,
             [data-ogsb] .body-prefers-color {
                 background-color: #41464D !important;
                 color: #F2F2F2 !important;
             }
 
+            .theme-prefers-color,
             [data-ogsb] .theme-prefers-color {
                 background-color: #232325 !important
             }
 
-            [data-ogsb] .wrapper-padding-x {
-                background-color: #232325 !important
+            .link-primary,
+            [data-ogsb] .link-primary {
+            color: black !important;
+            box-shadow: inset 1000px 1000px #02BCF0 !important;
             }
 
-            [data-ogsb] .link-primary-dark {
-                color: #213A53 !important;
-                border-style: solid !important;
-                border-color: #02BCF0 !important;
-                border-width: 13px 20px !important;
-                border-radius: 8px !important;
-                background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAADCAYAAABS3WWCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAARSURBVBhXY2Da8+E/jPjwHwA3gwgIx7hkLAAAAABJRU5ErkJggg==') !important;
-            }
-
+            .link-secondary,
             [data-ogsb] .link-secondary {
                 background-color: transparent !important;
                 color: #FFFFFF !important;
                 border: 2px solid #FFFFFF !important;
             }
 
+            .footer-underline-item,
             [data-ogsb] .footer-underline-item {
                 color: #D6E9F5 !important;
             }
 
+            .footer-menu-item,
             [data-ogsb] .footer-menu-item {
                 color: #FFFFFF !important;
             }
 
+            .footer-prefers-color,
             [data-ogsb] .footer-prefers-color {
                 color: #D6E9F5 !important;
 
@@ -363,8 +317,7 @@
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0"
                         style="width:100%; max-width:640px; border:0;border-spacing:0; ">
                         <tr>
-                            <td class="wrapper-padding-x" width="40" style="background-color: #ffffff"
-                                class="theme-prefers-color">
+                            <td class="wrapper-padding-x theme-prefers-color" width="40" style="background-color: #ffffff">
                                 <img class="wrapper-padding-x" src="https://img.spacergif.org/spacer.gif" width="40"
                                     height="1" style="display:block;">
                             </td>
@@ -479,10 +432,11 @@
                                                 pellentesque ullamcorper eu lectus. Accumsan dolor pulvinar porttitor
                                                 neque.</p>
                                             <!-- Button Primary -->
-                                            <p style="margin:0;font-family:'Inter',Arial,sans-serif; font-size:14px">
-                                                <a href="https://example.com/"
-                                                    style=" mso-text-raise:10pt;font-weight:bold;width:auto;font-family:'Inter',Arial,sans-serif;font-size:14px;text-decoration:none;color:#F2F2F2;border-style:solid;border-color:#025697;border-width:13px 20px;border-radius:8px;display:inline-block;background-color:#025697;"
-                                                    class="link-primary-dark">Button</a>
+                                            <p style="margin:0;font-family:'Inter',Arial,sans-serif;font-size:14px"><a
+                                                href="https://example.com/"
+                                                style="background-color:#025697; text-decoration: none; padding: 12px 16px; color: #213A53; border-radius: 8px; display:inline-block; mso-padding-alt:0; text-underline-color:#025697"
+                                                class="link-primary"><!--[if mso]><i style="letter-spacing: 25px;mso-font-width:-100%;mso-text-raise:20pt">&nbsp;</i><![endif]--><span
+                                                    style="mso-text-raise:10pt;font-weight:bold;">Button</span><!--[if mso]><i style="letter-spacing: 25px;mso-font-width:-100%">&nbsp;</i><![endif]--></a>
                                             </p>
 
                                         </div>
@@ -871,8 +825,7 @@
                                 <!-- END of content -->
                                 <!-- END of content -->
                             </td>
-                            <td class="wrapper-padding-x" width="40" style="background-color: #ffffff"
-                                class="theme-prefers-color">
+                            <td class="wrapper-padding-x theme-prefers-color" width="40" style="background-color: #ffffff">
                                 <img class="wrapper-padding-x" src="https://img.spacergif.org/spacer.gif" width="40"
                                     height="1" style="display:block;">
                             </td>
