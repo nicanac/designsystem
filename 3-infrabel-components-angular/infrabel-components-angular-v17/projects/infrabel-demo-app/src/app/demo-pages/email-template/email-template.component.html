@@ -31,6 +31,7 @@
   <o:PixelsPerInch>96</o:PixelsPerInch>
   </o:OfficeDocumentSettings>
 </xml><![endif]-->
+
     <style type="text/css">
         @media screen and (max-width: 350px) {
             .three-col .column {
@@ -194,10 +195,14 @@
                 background-color: #232325 !important
             }
 
-            .link-primary {
-                background-color: #02BCF0 !important;
+            .link-primary-dark {
                 color: #213A53 !important;
-                border: 2px solid #02BCF0 !important;
+                border-style: solid !important;
+                border-color: #02BCF0 !important;
+                border-width: 13px 20px !important;
+                border-radius: 8px !important;
+                display: inline-block !important;
+                background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAADCAYAAABS3WWCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAARSURBVBhXY2Da8+E/jPjwHwA3gwgIx7hkLAAAAABJRU5ErkJggg==') !important;
             }
 
             .link-secondary {
@@ -237,10 +242,13 @@
                 background-color: #232325 !important
             }
 
-            [data-ogsb] .link-primary {
-                background-color: #02BCF0 !important;
+            [data-ogsb] .link-primary-dark {
                 color: #213A53 !important;
-                border: 2px solid #02BCF0 !important;
+                border-style: solid !important;
+                border-color: #02BCF0 !important;
+                border-width: 13px 20px !important;
+                border-radius: 8px !important;
+                background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAADCAYAAABS3WWCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAARSURBVBhXY2Da8+E/jPjwHwA3gwgIx7hkLAAAAABJRU5ErkJggg==') !important;
             }
 
             [data-ogsb] .link-secondary {
@@ -472,9 +480,9 @@
                                                 neque.</p>
                                             <!-- Button Primary -->
                                             <p style="margin:0;font-family:'Inter',Arial,sans-serif; font-size:14px">
-                                                <a class="link-primary" href="https://example.com/" target="_blank"
-                                                    style="background: #025697; border: 2px solid #213A53; text-decoration: none; padding: 12px 16px; color: #F2F2F2; border-radius: 8px; display:inline-block; mso-padding-alt:0;text-underline-color:#ffffff"><!--[if mso]><i style="letter-spacing: 25px;mso-font-width:-100%;mso-text-raise:20pt">&nbsp;</i><![endif]--><span
-                                                        style="mso-text-raise:10pt;font-weight:bold;">Button</span><!--[if mso]><i style="letter-spacing: 25px;mso-font-width:-100%">&nbsp;</i><![endif]--></a>
+                                                <a href="https://example.com/"
+                                                    style=" mso-text-raise:10pt;font-weight:bold;width:auto;font-family:'Inter',Arial,sans-serif;font-size:14px;text-decoration:none;color:#F2F2F2;border-style:solid;border-color:#025697;border-width:13px 20px;border-radius:8px;display:inline-block;background-color:#025697;"
+                                                    class="link-primary-dark">Button</a>
                                             </p>
 
                                         </div>
