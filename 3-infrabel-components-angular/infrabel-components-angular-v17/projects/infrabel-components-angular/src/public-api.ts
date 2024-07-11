@@ -83,5 +83,4 @@ export * from './lib/error-page/error-504-page/error-504-page.component';
 export * from './lib/error-page/inf-error-page.component';
 export * from './lib/error-page/model/error-data.model';
 export * from './lib/table-action/inf-table-action.component';
-export * from './lib/icon-button/icon-button.component';
 

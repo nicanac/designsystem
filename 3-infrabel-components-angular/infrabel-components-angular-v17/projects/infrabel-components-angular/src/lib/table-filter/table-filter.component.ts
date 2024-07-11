@@ -31,6 +31,7 @@ import { FilterDirective } from './filter.directive';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { InfUtils } from '../../public-api';
 
 export interface FilterConfig {
   filterField: string;
@@ -86,9 +87,6 @@ export class TableFilterComponent implements AfterViewInit {
       this.filterDirectives().filter((field) => field.value() !== undefined).length
   );
 
-  private filterButtonRef: ComponentRef<IconButtonComponent> | undefined = undefined;
-  private mobileFilterButtonRef: ComponentRef<IconButtonComponent> | undefined = 
-    undefined;
 
 
   destroy$ = InfUtils.destroy();
@@ -102,6 +100,7 @@ export class TableFilterComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.createToolbar();
+    this.updateInlineFilterClass();
   }
 
   private createToolbar(){

@@ -1,33 +1,30 @@
+import { CommonModule } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
-  ComponentRef,
-  EventEmitter,
-  Input,
-  Output,
+  EmbeddedViewRef,
   Signal,
+  ViewChild,
   ViewContainerRef,
   afterNextRender,
   computed,
   input,
-  output,
   signal,
-  viewChild,
+  viewChild
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { Table } from 'primeng/table';
-import { InfUtils } from '../inf-utils';
-import { Button, ButtonModule } from 'primeng/button';
 import { TranslateModule } from '@ngx-translate/core';
+import { ButtonModule } from 'primeng/button';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
-import { OverlayDirective } from '../overlay/overlay.directive';
+import { Table } from 'primeng/table';
+import { Observable, Subscription } from 'rxjs';
+import { InfUtils } from '../inf-utils';
+import { LinkComponent } from '../link/link.component';
 import { MenuState } from '../menu-resources/menu-state';
 import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
-import { LinkComponent } from '../link/link.component';
-import { Observable, Subscription } from 'rxjs';
+import { OverlayDirective } from '../overlay/overlay.directive';
 import { ToastComponent } from '../toast/toast.component';
 import { ToastSeverity } from '../toast/toast.severity';
-import { IconButtonComponent } from '../icon-button/icon-button.component';
 
 export interface InfTableActionItem {
   action: (selectedItems: any[]) => Observable<(() => void) | undefined>;
@@ -47,7 +44,6 @@ export interface InfTableActionItem {
     OverlayPanelModule,
     OverlayDirective,
     LinkComponent,
-    IconButtonComponent,
     ToastComponent,
   ],
   providers: [OverlayMenuState, MenuState],
@@ -55,15 +51,18 @@ export interface InfTableActionItem {
   styleUrls: ['./inf-table-action.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InfTableActionComponent {
+export class InfTableActionComponent implements AfterViewInit {
 
+  @ViewChild('actionButtons', { static: true}) actionButtonTemplate:any;
+  toaster = viewChild<ToastComponent>(ToastComponent);
+  overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
+  
   table = input.required<Table>();
   actions = input<InfTableActionItem[]>([]);
   selectedItems = signal<any[]>([]);
-  toaster = viewChild<ToastComponent>(ToastComponent);
-  overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
-  buttonInstance = signal<IconButtonComponent | undefined>(undefined);
-  iconbuttonRef: ComponentRef<IconButtonComponent>| undefined = undefined; 
+
+  buttonViewRef:EmbeddedViewRef<any>| undefined = undefined;
+  
   singleAction: Signal<InfTableActionItem | undefined> = computed(() =>
     this.actions().length > 0 ? this.actions()[0] : undefined,
   );
@@ -80,46 +79,17 @@ export class InfTableActionComponent {
         .pipe(this.destroy$())
         .subscribe((sel) => {
           this.selectedItems.set(sel);
-          this.updateActionButtons(sel);
         });
     });
   }
 
-  updateActionButtons(selectedItems: any[]){
-    if (selectedItems.length > 0 ){
-      if ( this.iconbuttonRef === undefined ) {
-      this.iconbuttonRef = this._vcr.createComponent(IconButtonComponent);
+  ngAfterViewInit(){
+    this.buttonViewRef = this._vcr.createEmbeddedView(this.actionButtonTemplate, {
+      actions: this.actions(),
+      selectedItems: this.selectedItems()
+    });
     
-      this.buttonInstance.set(this.iconbuttonRef.instance);
-      if ( this.actions().length === 1){
-        this.buttonInstance().icon = this.singleAction().icon;
-        this.buttonInstance().label = this.singleAction().name;
-        this.buttonInstance().customStyle="table-action-button";
-        this.buttonInstance().buttonClicked.pipe(
-          this.destroy$()
-        ).subscribe( (clickEvent) => {
-           this.executeCallback(clickEvent, this.singleAction().action) 
-        });
-      }else {
-        this.buttonInstance().icon = 'fas fa-caret-down';
-        this.buttonInstance().label = 'infrabel.tableAction';
-        this.buttonInstance().buttonClicked.pipe(
-            this.destroy$()
-          ).subscribe( (clickEvent) => {
-            this.overlayPanel().toggle(clickEvent);
-            });
-      }
-    }
-    } else { 
-      if ( this.iconbuttonRef !== undefined ) {
-        this._vcr.remove(this._vcr.indexOf(this.iconbuttonRef.hostView));
-        this.iconbuttonRef = undefined;
-        this.buttonInstance.set(undefined);
-      }
-    }
-}
-
- 
+  }
   executeCallback(
     $event: any,
     callback: (selectedItems: any[]) => Observable<(() => void) | undefined>,
