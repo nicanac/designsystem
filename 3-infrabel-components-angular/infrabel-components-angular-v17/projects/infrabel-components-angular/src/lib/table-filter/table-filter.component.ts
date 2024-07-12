@@ -1,21 +1,19 @@
 import { AsyncPipe, CommonModule, JsonPipe } from '@angular/common';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  contentChildren,
-  HostBinding,
-  input,
-  OnInit,
-  signal,
-  computed,
-  ViewContainerRef,
   AfterViewInit,
-  ComponentRef,
-  effect,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  HostBinding,
   ViewChild,
+  ViewContainerRef,
+  computed,
+  input,
+  signal
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FilterMetadata, FilterService } from 'primeng/api';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { FilterMetadata } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
@@ -26,12 +24,11 @@ import { SidebarModule } from 'primeng/sidebar';
 import { Table, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { TooltipModule } from 'primeng/tooltip';
+import { InfUtils } from '../../public-api';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
-import { FilterDirective } from './filter.directive';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
-import { InfUtils } from '../../public-api';
+import { FilterDirective } from './filter.directive';
 
 export interface FilterConfig {
   filterField: string;
@@ -69,12 +66,12 @@ export interface FilterConfig {
 export class TableFilterComponent implements AfterViewInit {
 
   @HostBinding('class.inline-filter') inlineFilterClass = false;
-  @ViewChild('filterButtons', {static: true}) 
+  @ViewChild('filterButtons') 
   buttonTemplate: any;
 
   table = input.required<Table>();
   nrOfActiveFilters = signal<number>(0);
-  filterDirectives = contentChildren<FilterDirective>(FilterDirective);
+  filterDirectives = input< readonly FilterDirective[]>([]);
   maxInlineFilters = 5;
   sidebarVisible = signal(false);
   filtersSubmitted = false;
@@ -95,12 +92,12 @@ export class TableFilterComponent implements AfterViewInit {
   constructor(
     private readonly _vcr: ViewContainerRef,
     private readonly translateService: TranslateService,
-  ) {
-  
-  }
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
 
   ngAfterViewInit(): void {
     this.createToolbar();
+    this.changeDetector.detectChanges();
     this.updateInlineFilterClass();
   }
 

@@ -19,6 +19,7 @@ import {
   InfTableActionItem,
   OverlayDirective,
   TableFilterComponent,
+  TableHeaderComponent
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { of } from 'rxjs';
 
@@ -45,6 +46,7 @@ import { of } from 'rxjs';
     TableFilterComponent,
     TranslateModule,
     InfTableActionComponent,
+    TableHeaderComponent
   ],
   providers: [MessageService, FilterService],
 })
