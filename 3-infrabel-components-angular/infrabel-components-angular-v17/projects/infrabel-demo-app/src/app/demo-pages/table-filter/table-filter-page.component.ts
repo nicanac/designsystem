@@ -14,6 +14,7 @@ import {
   OverlayDirective,
   TableFilterComponent,
   FilterDirective,
+  TableHeaderComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DividerModule } from 'primeng/divider';
@@ -52,6 +53,7 @@ interface User {
     DemoPageTitleComponent,
     TableFilterComponent,
     TranslocoDirective,
+    TableHeaderComponent
   ],
   providers: [MessageService, FilterService],
 })

@@ -57,7 +57,6 @@
 <ng-template #filterButtons let-sidebar="sidebar" let-activeFilters="activeFilters">
   @if( sidebarDisplay() ){
   <div class="table-actions">
-
     <p-button [label]="'infrabel.clearAll' | translate" [text]="true" (click)="clearFilters(false)"
       [disabled]="nrOfActiveFilters() === 0 " class="max-filterbreak:hidden"></p-button>
     <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>

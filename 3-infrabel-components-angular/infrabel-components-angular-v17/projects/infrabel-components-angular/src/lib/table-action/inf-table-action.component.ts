@@ -53,8 +53,9 @@ export interface InfTableActionItem {
 })
 export class InfTableActionComponent implements AfterViewInit {
 
-  @ViewChild('actionButtons', { static: true}) actionButtonTemplate:any;
-  toaster = viewChild<ToastComponent>(ToastComponent);
+  @ViewChild('actionButtons') actionButtonTemplate:any;
+  
+  toaster = input<ToastComponent>(undefined,{ alias: 'toast'}); 
   overlayPanel = viewChild<OverlayPanel>(OverlayPanel);
   
   table = input.required<Table>();
@@ -84,11 +85,12 @@ export class InfTableActionComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(){
+    
     this.buttonViewRef = this._vcr.createEmbeddedView(this.actionButtonTemplate, {
       actions: this.actions(),
       selectedItems: this.selectedItems()
     });
-    
+     
   }
   executeCallback(
     $event: any,
@@ -100,7 +102,7 @@ export class InfTableActionComponent implements AfterViewInit {
       .pipe(this.destroy$())
       .subscribe({
         next: (undoAction: (() => void) | undefined) => {
-          this.toaster().showToast(
+          this.toaster()?.showToast(
             ToastSeverity.INFO,
             'Action completed',
             null,
@@ -112,7 +114,7 @@ export class InfTableActionComponent implements AfterViewInit {
         },
         error: (error) => {
           console.error('Action execution failed', error);
-          this.toaster().showToast(
+          this.toaster()?.showToast(
             ToastSeverity.ERROR,
             'Action failed',
             'An error occurred while executing the action.',
