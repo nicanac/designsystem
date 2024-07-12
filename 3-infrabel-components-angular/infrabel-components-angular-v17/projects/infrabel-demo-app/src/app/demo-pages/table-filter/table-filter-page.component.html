@@ -1,5 +1,4 @@
-<ng-container *transloco="let t"
-  ><section class="section">
+<section class="section">
     <h1 class="section-title">List & Tables</h1>
     <h3 class="section-title --subtitle">Table Filters</h3>
     <div class="section-box --large --extended --transparent">
@@ -165,10 +164,10 @@
                 />
                 <div>
                   <div class="title-h5">
-                    {{ t('infrabel.noResultFound') }}
+                    {{'infrabel.noResultFound' | transloco}}
                   </div>
                   <p class="text-small">
-                    {{ t('infrabel.selectNewFilters') }}
+                    {{'infrabel.selectNewFilters' | transloco}}
                   </p>
                 </div>
               </div>
@@ -374,10 +373,10 @@
                 />
                 <div>
                   <div class="title-h5">
-                    {{ t('infrabel.noResultFound') }}
+                    {{'infrabel.noResultFound' | transloco}}
                   </div>
                   <p class="text-small">
-                    {{ t('infrabel.selectNewFilters') }}
+                    {{'infrabel.selectNewFilters' | transloco}}
                   </p>
                 </div>
               </div>
@@ -387,4 +386,3 @@
       </p-table>
     </div>
   </section>
-</ng-container>

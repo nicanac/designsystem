@@ -1,7 +1,6 @@
 import { JsonPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
 import { MessageService, FilterService } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
@@ -22,6 +21,7 @@ import {
   TableHeaderComponent
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { of } from 'rxjs';
+import { TranslocoModule } from '@jsverse/transloco';
 
 @Component({
   selector: 'table-filter-page',
@@ -44,9 +44,9 @@ import { of } from 'rxjs';
     TooltipModule,
     DemoPageTitleComponent,
     TableFilterComponent,
-    TranslateModule,
     InfTableActionComponent,
-    TableHeaderComponent
+    TableHeaderComponent,
+    TranslocoModule
   ],
   providers: [MessageService, FilterService],
 })

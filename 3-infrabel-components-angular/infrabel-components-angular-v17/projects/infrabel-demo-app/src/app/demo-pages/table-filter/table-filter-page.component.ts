@@ -19,7 +19,8 @@ import {
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DividerModule } from 'primeng/divider';
 import { JsonPipe } from '@angular/common';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoPipe } from '@jsverse/transloco';
+
 
 interface User {
   prod: string;
@@ -52,7 +53,7 @@ interface User {
     TooltipModule,
     DemoPageTitleComponent,
     TableFilterComponent,
-    TranslocoDirective,
+    TranslocoPipe,
     TableHeaderComponent
   ],
   providers: [MessageService, FilterService],

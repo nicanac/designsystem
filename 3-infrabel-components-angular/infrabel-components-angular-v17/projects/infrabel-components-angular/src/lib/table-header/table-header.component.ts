@@ -1,7 +1,6 @@
 import { JsonPipe, AsyncPipe, CommonModule } from "@angular/common";
 import { AfterContentInit, AfterViewInit, ChangeDetectionStrategy, Component, ContentChild, ViewContainerRef, computed, contentChildren, input } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { TranslateModule } from "@ngx-translate/core";
 import { AvatarModule } from "primeng/avatar";
 import { ButtonModule } from "primeng/button";
 import { ChipModule } from "primeng/chip";
@@ -17,15 +16,16 @@ import { ScrollDetectDirective } from "../scroll-detect/scroll-detect.directive"
 import { SwipeDirective } from "../swipe/swipe.directive";
 import { FilterDirective, InfTableActionItem, TableFilterComponent, ToastComponent } from "../../public-api";
 import { InfTableActionComponent } from "../table-action/inf-table-action.component";
+import { TranslocoPipe } from "@jsverse/transloco";
 
 @Component({
     selector: 'inf-table-header',
     standalone: true,
     imports: [
     CommonModule,
-    TranslateModule,
     InfTableActionComponent,
     TableFilterComponent,
+    TranslocoPipe
 ],
   
     templateUrl: './table-header.component.html',

@@ -1,6 +1,6 @@
-    <div class="table-header-content">
+   <div class="table-header-content">
     @if(title()){
-    <h2 class="table-title title-h5">{{ title() | translate }}</h2>
+    <h2 class="table-title title-h5">{{title() | transloco }}</h2>
     }
     @if(filterDirectives() && filterDirectives().length > 0 ){
         <inf-table-filter [table]="table()" [filterDirectives]="filterDirectives()">

@@ -13,7 +13,6 @@ import {
   signal,
   viewChild
 } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 import { ButtonModule } from 'primeng/button';
 import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { Table } from 'primeng/table';
@@ -25,6 +24,7 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { ToastComponent } from '../toast/toast.component';
 import { ToastSeverity } from '../toast/toast.severity';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 export interface InfTableActionItem {
   action: (selectedItems: any[]) => Observable<(() => void) | undefined>;
@@ -40,11 +40,11 @@ export interface InfTableActionItem {
   imports: [
     CommonModule,
     ButtonModule,
-    TranslateModule,
     OverlayPanelModule,
     OverlayDirective,
     LinkComponent,
     ToastComponent,
+    TranslocoPipe
   ],
   providers: [OverlayMenuState, MenuState],
   templateUrl: './inf-table-action.component.html',

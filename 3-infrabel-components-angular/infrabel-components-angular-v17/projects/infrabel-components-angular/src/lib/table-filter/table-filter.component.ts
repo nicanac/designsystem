@@ -13,7 +13,6 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FilterMetadata } from 'primeng/api';
-import { FilterMetadata } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
@@ -28,8 +27,9 @@ import { InfUtils } from '../../public-api';
 import { InputWrapperComponent } from '../input-wrapper/input-wrapper.component';
 import { ScrollDetectDirective } from '../scroll-detect/scroll-detect.directive';
 import { SwipeDirective } from '../swipe/swipe.directive';
-import { TranslocoDirective } from '@jsverse/transloco';
+
 import { FilterDirective } from './filter.directive';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 export interface FilterConfig {
   filterField: string;
@@ -57,7 +57,7 @@ export interface FilterConfig {
     InputWrapperComponent,
     AsyncPipe,
     CommonModule,
-    TranslocoDirective,
+    TranslocoPipe,
   ],
 
   templateUrl: './table-filter.component.html',
@@ -85,13 +85,12 @@ export class TableFilterComponent implements AfterViewInit {
       this.filterDirectives().filter((field) => field.value() !== undefined).length
   );
 
-
+  private filters: { [s: string]: FilterMetadata } = {};
 
   destroy$ = InfUtils.destroy();
 
   constructor(
     private readonly _vcr: ViewContainerRef,
-    private readonly translateService: TranslateService,
     private readonly changeDetector: ChangeDetectorRef
   ) {}
 
