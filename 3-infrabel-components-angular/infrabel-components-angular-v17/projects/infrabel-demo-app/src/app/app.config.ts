@@ -19,7 +19,7 @@ export class TranslocoHttpLoader implements TranslocoLoader {
 
   getTranslation(lang: string) {
     let translations: string[] = [];
-    const path = './assets/i18n';
+    const path = '/assets/i18n';
     if (!environment.production) {
       translations = [
         `${path}/infrabel/${lang}.json`,
