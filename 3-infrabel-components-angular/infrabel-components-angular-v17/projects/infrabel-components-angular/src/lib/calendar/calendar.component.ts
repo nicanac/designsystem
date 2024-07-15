@@ -1,6 +1,5 @@
 /* eslint-disable no-use-before-define */
 import {
-  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
@@ -57,7 +56,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
   templateUrl: './calendar.component.html',
   styleUrl: './calendar.component.scss',
 })
-export class CalendarComponent implements OnInit, ControlValueAccessor, AfterViewInit {
+export class CalendarComponent implements OnInit, ControlValueAccessor {
   /**
    * Reference to the span element.
    */
@@ -195,6 +194,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
   private _currentFormat = this._dateFormat;
   private _strDateTo: string;
   private _strDateFrom: string;
+  private _lastSelectedValue?: Date | Date[] = undefined;
 
   /**
    * Creates a new instance of the CalendarComponent class.
@@ -324,23 +324,27 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
     }
   }
 
+  /**
+   * Event handler for clicked outside of p-inputmask and p-overlayPanel of component
+   * @param event - The mouse event
+   */
   @HostListener('document:click', ['$event'])
-  onOutsideOverlayClick(event: MouseEvent) {
-    if (this.overlayPanel && this.overlayPanel.container) {
-      if (!this.overlayPanel.container.contains(event.target as Node)) {
-        console.log('click outside overlay panel');
+  onOutsideClick(event: MouseEvent) {
+    if (
+      this.overlayPanel &&
+      this.overlayPanel.container &&
+      this.inputMaskField &&
+      this.inputMaskField.el.nativeElement
+    ) {
+      const node = event.target as Node;
+      if (
+        !this.overlayPanel.container.contains(node) &&
+        !this.inputMaskField.el.nativeElement.contains(node)
+      ) {
+        this.selectedValue = this._lastSelectedValue;
       }
     }
   }
-  /*
-  ngAfterViewInit() {
-    const panelContainer = this.overlayPanel.container;
-    if (panelContainer) {
-      panelContainer.addEventListener('click', (event) => {
-        event.stopPropagation();
-      });
-    }
-  } */
 
   /**
    * Writes a new value to the calendar component.
@@ -390,6 +394,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
+    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
@@ -455,6 +460,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
+    this._lastSelectedValue = undefined;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -466,6 +472,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor, AfterVie
    */
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
+    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
