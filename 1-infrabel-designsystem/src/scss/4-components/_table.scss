@@ -35,14 +35,18 @@
     margin-bottom: var(--spacing-m);
     min-height: 4.3rem;
 
-    @container tableHeader (max-width: 699px) {
-        gap: 0;
-    }
+    // @container tableHeader (max-width: 699px) {
+    //     gap: 0;
+    // }
 
     @container tableHeader (min-width: 700px) {
         &:has(.inline-filter-list) {
             align-items: flex-end;
         }    
+
+            *:has(> .filterbreak\:hidden:only-child) {
+                display: none !important;
+            }
     }
 
 
@@ -62,9 +66,16 @@
         }
     }
 
-    .table-actions,
+    .table-actions {
+        margin-left: auto;
+    }
+
     p-button:has(.table-action-button) {
         margin-left: auto;
+
+        @container tableHeader (min-width: 700px) {
+            order: 200;
+        }
     }
 
     p-overlaypanel,
