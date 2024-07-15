@@ -59,7 +59,7 @@
         }
     }
 
-    .inline-filter {
+    inf-table-filter {
         &:has(p-sidebar) {
             position: absolute;
             z-index: zindex('modal');

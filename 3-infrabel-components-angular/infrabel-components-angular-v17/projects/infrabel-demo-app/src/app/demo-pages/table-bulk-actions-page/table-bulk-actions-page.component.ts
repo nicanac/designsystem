@@ -90,42 +90,7 @@ export class TableBulkActionsPageComponent {
       time: '11:37',
       image: './assets/images/avatar-picture.png',
     },
-    {
-      id: 5,
-      prod: 'Johannesbourg',
-      stat: 'Pending',
-      loc: 'Brussels',
-      user: 'User 5',
-      time: '11:37',
-      image: './assets/images/avatar-picture.png',
-    },
-    {
-      id: 6,
-      prod: 'Kinshasa',
-      stat: 'Success',
-      loc: 'Brussels',
-      user: 'User 6',
-      time: '11:37',
-      image: './assets/images/avatar-picture.png',
-    },
-    {
-      id: 7,
-      prod: 'Kinshasa',
-      stat: 'New',
-      loc: 'Brussels',
-      user: 'User 7',
-      time: '11:37',
-      image: './assets/images/avatar-picture.png',
-    },
-    {
-      id: 8,
-      prod: 'Montreal',
-      stat: 'Error',
-      loc: 'Brussels',
-      user: 'User 8',
-      time: '11:37',
-      image: './assets/images/avatar-picture.png',
-    },
+   
   ];
 
   public prodOptions = [...new Set(this.users.map((user) => user.prod))];

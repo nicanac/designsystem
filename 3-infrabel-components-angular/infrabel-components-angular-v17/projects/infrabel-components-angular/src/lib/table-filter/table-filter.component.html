@@ -48,7 +48,6 @@
 </p-sidebar>
 
 } @else {
-
 <div class="inline-filter-list" [ngClass]="{
   'max-filterbreak:hidden': !mobileInlineFiltersVisible(),
   '--active': mobileInlineFiltersVisible()
@@ -71,13 +70,13 @@
 <ng-template #filterButtons let-sidebar="sidebar" let-activeFilters="activeFilters">
   @if( sidebarDisplay() ){
   <div class="table-actions">
-    
-    <p-button [label]="'infrabel.clearAll' | transloco" [text]="true" (click)="clearFilters(false)"
+    @if ( nrOfActiveFilters() > 0 ) {
+      <p-button [label]="'infrabel.clearAll' | transloco" [text]="true" (click)="clearFilters(false)"
       [disabled]="nrOfActiveFilters() === 0 " class="max-filterbreak:hidden"></p-button>
-    <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>
+      <p-divider class="max-filterbreak:hidden" layout="vertical" class="ml-s mr-xl"></p-divider>
+    }
     <p-button type="button" (click)="openSidebar()" [outlined]="true"
       [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''">
-      Sidebar
       {{ 'infrabel.filterV' | transloco }}
       @if ( nrOfActiveFilters() > 0 ) {
         {{ '(' + nrOfActiveFilters() + ') ' }}
@@ -91,7 +90,6 @@
     <p-button type="button" (click)="toggleMobileInlineFilters()" [outlined]="true"
     [styleClass]="(filtersSubmitted  && nrOfActiveFilters() > 0) || mobileInlineFiltersVisible()  ? '--active' : ''"
     class="filterbreak:hidden">
-    Toggle
     {{ 'infrabel.filterV' | transloco }}
       @if (this.filtersSubmitted && nrOfActiveFilters()) {
       {{ '(' + nrOfActiveFilters() + ') ' }}
@@ -105,7 +103,6 @@
     <p-divider layout="vertical" class="ml-s mr-xl"></p-divider>
     <p-button (click)="submitFilters()" [outlined]="true"
       [styleClass]="filtersSubmitted && nrOfActiveFilters() > 0 ? '--active' : ''">
-      Inline
       <span class="filterbreak:hidden">{{
         'infrabel.applyFilters' | transloco
         }}</span>

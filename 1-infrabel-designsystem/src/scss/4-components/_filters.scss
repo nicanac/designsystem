@@ -74,18 +74,18 @@
             width: 100%;
             min-width: auto;
         }
+        @container tableHeader (min-width: 700px) {
 
-    .inline-filter-list:has(.inline-filter-element:nth-child(4)) & {
-        flex-grow: 1;
-        width: 15%;
-        min-width: auto;
-
-    }
-
-    .p-overlay {
-        min-width: 20rem !important;
-        width: 100%;
-    }
+            .inline-filter-list:has(.inline-filter-element:nth-child(4)) & {
+                flex-grow: 1;
+                width: 15%;
+                min-width: auto;
+            }
+            .p-overlay {
+                min-width: 20rem !important;
+                width: 100%;
+            }
+        }
 }
 
 .sidebar-filter-container{
