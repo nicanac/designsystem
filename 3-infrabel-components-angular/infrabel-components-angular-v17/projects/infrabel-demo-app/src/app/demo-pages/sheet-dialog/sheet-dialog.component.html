@@ -10,7 +10,6 @@
       [infScrollDetect]="sidebar"
       [modal]="true"
       [dismissible]="true"
-
     >
       <ng-template pTemplate="header">
         <span class="far fa-icons mr-s"></span>
@@ -24,8 +23,6 @@
               labelText="Field required"
               errorText="The field is required."
               successText="The field is valid."
-              [isValid]="inputText1.valid"
-              [isDirty]="inputText1.dirty"
             >
               <input
                 required
@@ -41,7 +38,7 @@
             <inf-input-wrapper
               labelFor="text2"
               labelText="Field"
-              [optional]="true"
+              optional
               descriptionText="This input is not required."
             >
               <input
@@ -58,7 +55,7 @@
               labelText="Field with a tooltip"
               tooltipPosition="left"
               tooltipText="This field is an example with a tooltip."
-              [optional]="true"
+              optional
             >
               <input
                 [(ngModel)]="textInput3"
@@ -72,7 +69,7 @@
             <inf-input-wrapper
               labelFor="text4"
               labelText="Simple field"
-              [optional]="true"
+              optional
             >
               <input
                 [(ngModel)]="textInput4"
@@ -144,3 +141,4 @@
     ></p-button>
   </div>
 </section>
+
