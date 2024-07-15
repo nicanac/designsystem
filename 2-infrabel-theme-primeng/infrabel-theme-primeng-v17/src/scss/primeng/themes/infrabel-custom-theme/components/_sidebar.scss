@@ -180,4 +180,5 @@
 
 .p-sidebar-mask {
   background-color: var(--theme-overlay-transparent);
+  z-index: zindex('modal', -1) !important;
 }

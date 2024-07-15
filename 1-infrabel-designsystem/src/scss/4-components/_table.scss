@@ -1,5 +1,4 @@
 .table-header {
-    
     position: relative;
     width: 100%;
     border-bottom: solid var(--theme-border-divider) 1px;
@@ -32,8 +31,9 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: var(--spacing-xl) 0;
-    padding-bottom: var(--spacing-m);
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-m);
+    min-height: 4.3rem;
 
     @container tableHeader (max-width: 699px) {
         gap: 0;
@@ -48,10 +48,28 @@
 
     .table-title {
         margin-bottom: 0;
+        flex-grow: 1;
         
         @container tableHeader (min-width: 700px) {
             width: 100%;
         }
+    }
+
+    .inline-filter {
+        &:has(p-sidebar) {
+            position: absolute;
+            z-index: zindex('modal');
+        }
+    }
+
+    .table-actions,
+    p-button:has(.table-action-button) {
+        margin-left: auto;
+    }
+
+    p-overlaypanel,
+    inf-table-action {
+        position: absolute;
     }
 }
 
@@ -66,8 +84,8 @@
 .table-actions {
     display: flex;
     align-items: center;
+}
 
-    .table-action-button {
-        margin-left: var(--spacing-xl);
-    }
+.table-action-button {
+    // margin-left: var(--spacing-xl);
 }

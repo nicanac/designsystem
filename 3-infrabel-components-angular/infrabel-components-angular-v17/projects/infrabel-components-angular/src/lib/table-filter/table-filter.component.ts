@@ -116,6 +116,7 @@ export class TableFilterComponent implements AfterViewInit {
   public toggleMobileInlineFilters(): void {
     this.mobileInlineFiltersVisible.set(!this.mobileInlineFiltersVisible());
   }
+  
   public toggleSheet(): void {
     this.sidebarVisible.set(!this.sidebarVisible());
   }

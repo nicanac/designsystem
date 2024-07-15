@@ -1,6 +1,6 @@
 <section class="section">
   <h1 class="section-title">List & Tables</h1>
-  <h3 class="section-title --subtitle">Table Bulk actions > 1</h3>
+  <h3 class="section-title --subtitle">Bulk multiple actions</h3>
   <div class="section-box --large --extended --transparent">
     <inf-table-header class="table-header" [table]="dt1" [title]="'Table 1 title'" [actions]="bulkActions">
       <ng-template infFilterField="prod" [filterLabel]="'City'" let-value let-filterChanged="filterValueChanged"
@@ -91,7 +91,7 @@
       </ng-template>
     </p-table>
   </div>
-   <h3 class="section-title --subtitle">Table with one bulk action</h3>
+   <h3 class="section-title --subtitle">Bulk single action</h3>
   <div class="section-box --large --extended --transparent">
     <inf-table-header class="table-header" [table]="dt2" [title]="'Table 2 title'" [actions]="[bulkActions[0]]">
       <ng-template infFilterField="prod" [filterLabel]="'City'" let-value let-filterChanged="filterValueChanged"
@@ -181,7 +181,7 @@
       </ng-template>
     </p-table>
   </div> 
-  <h3 class="section-title --subtitle">Table with more than 5 filters and more than 1 bulk actions</h3>
+  <h3 class="section-title --subtitle">Bulk action with Sidebar filters ( > 5 filters)</h3>
   <div class="section-box --large --extended --transparent">
     <inf-table-header class="table-header" [table]="dt5" [title]="'Table 3 title'" [actions]="bulkActions">
       <ng-template infFilterField="prod" [filterLabel]="'City'" let-value let-filterChanged="filterValueChanged"
@@ -296,7 +296,7 @@
       </ng-template>
     </p-table>
   </div>
-  <h3 class="section-title --subtitle">Table Bulk actions, no filters</h3>
+  <h3 class="section-title --subtitle">Bulk actions</h3>
   <div class="section-box --large --extended --transparent">
     <inf-table-header class="table-header" [table]="dt3" [title]="'Table 4 title'" [actions]="bulkActions">
     </inf-table-header>
