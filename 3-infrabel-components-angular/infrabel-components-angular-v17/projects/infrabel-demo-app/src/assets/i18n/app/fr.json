@@ -17,6 +17,11 @@
     "visuals": "Visuels & Media",
     "viewAll": "Voir tout",
     "showAll": "Tout montrer",
-    "entry1": "Entrée 1"
+    "entry1": "Entrée 1",
+    "traction": "Traction",
+    "length": "longueur",
+    "weight": "Charge",
+    "speed": "Vitesse",
+    "trainClass": "Classe de train"
   }
 }

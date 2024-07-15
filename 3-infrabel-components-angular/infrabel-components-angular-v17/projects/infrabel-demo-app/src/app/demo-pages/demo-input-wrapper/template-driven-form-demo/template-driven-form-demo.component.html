@@ -2,7 +2,7 @@
   (ngSubmit)="onSubmit()"
   #labelInputForm="ngForm"
   class="form-group"
-  style="max-width: 40rem;"
+  style="max-width: 40rem"
 >
   <!-- ERRORTEXT -->
   <inf-input-wrapper
@@ -10,8 +10,6 @@
     labelFor="required-label-input-form"
     errorText="This field is required."
     successText="This field is valid."
-    [isValid]="requiredInputForm.valid"
-    [isDirty]="requiredInputForm.dirty"
   >
     <input
       #requiredInputForm="ngModel"
@@ -29,8 +27,6 @@
   <inf-input-wrapper
     labelText="Required input with errorContent"
     labelFor="required-input-content-form"
-    [isDirty]="requiredInputContentForm.dirty"
-    [isValid]="requiredInputContentForm.valid"
   >
     <input
       #requiredInputContentForm="ngModel"
@@ -71,6 +67,7 @@
     >
   </div>
 </form>
-<br><br>
+<br /><br />
 <p>Value: {{ templateFormModel | json }}</p>
 <p [hidden]="!labelInputForm.submitted">Form Submitted</p>
+
