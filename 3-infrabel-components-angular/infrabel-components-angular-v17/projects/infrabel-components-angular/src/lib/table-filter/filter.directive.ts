@@ -10,20 +10,27 @@ export class FilterDirective {
 
   valueChanged = output<any>();
 
+  globalValueChanged = output<any>();
+
   matchMode = input<string>(FilterMatchMode.CONTAINS);
 
-  filterLabel = input.required<string>();  
-  
+  filterLabel = input.required<string>();
+
   public value = signal(undefined);
 
-  constructor(public templateRef: TemplateRef<any>) {}
+  constructor(public templateRef: TemplateRef<any>) { }
 
   public filterValueChanged: any = (value: any) => {
     this.value.set(value);
     this.valueChanged.emit(value);
   };
 
-  public setValue( value: any) {
+  public globalFilterValueChanged: any = (value: any) => {
+    this.value.set(value);
+    this.globalValueChanged.emit(value);
+  };
+
+  public setValue(value: any) {
     this.value.set(value);
     this.valueChanged.emit(value);
   }

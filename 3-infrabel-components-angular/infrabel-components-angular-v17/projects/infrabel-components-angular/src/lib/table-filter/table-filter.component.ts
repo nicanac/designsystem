@@ -92,7 +92,13 @@ export class TableFilterComponent implements OnInit {
       this.filterDirectives().length > this.maxInlineFilters;
     this.updateInlineFilterClass();
   }
-
+  ngAfterContentInit(): void {
+    this.filterDirectives().forEach((filterDirective: FilterDirective) => {
+      filterDirective.globalValueChanged.subscribe(() => {
+        this.submitGlobalFilter();
+      });
+    });
+  }
   public toggleSheet(): void {
     this.sidebarVisible = !this.sidebarVisible;
   }
@@ -104,24 +110,30 @@ export class TableFilterComponent implements OnInit {
   public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
+    this.table().reset();
 
     if (!isInSidebar) {
-      this.submitFilters();
+      this.toggleSheet();
     }
   }
 
   public submitFilters(isInSidebar: boolean = false): void {
     this.filters = {};
+    this.table().globalFilterFields = [];
     this.filterDirectives().forEach((element) => {
       const val = element.value();
       if (val !== undefined) {
-        this.filters = {
-          ...this.filters,
-          [element.infFilterField()]: {
-            value: [val],
-            matchMode: element.matchMode(),
-          },
-        };
+        if (element.infFilterField()) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            },
+          };
+        } else {
+          element.value.set('');
+        }
       }
     });
 
@@ -134,6 +146,16 @@ export class TableFilterComponent implements OnInit {
     if (isInSidebar) {
       this.toggleSheet();
     }
+  }
+
+  public submitGlobalFilter() {
+    this.filterDirectives().forEach((element) => {
+      const val = element.value();
+      if (val !== undefined && !element.infFilterField()) {
+        this.table().globalFilterFields = Object.keys(this.table().value[0]);
+        this.table().filterGlobal(val, element.matchMode());
+      }
+    });
   }
 
   public openSidebar(): void {
