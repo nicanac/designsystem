@@ -14,12 +14,14 @@ import {
   OverlayDirective,
   TableFilterComponent,
   FilterDirective,
+  TableHeaderComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DividerModule } from 'primeng/divider';
 import { JsonPipe } from '@angular/common';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
 import { InputTextModule } from 'primeng/inputtext';
+
 
 interface User {
   prod: string;
@@ -53,7 +55,9 @@ interface User {
     DemoPageTitleComponent,
     TableFilterComponent,
     TranslocoDirective,
-    InputTextModule
+    InputTextModule,
+    TranslocoPipe,
+    TableHeaderComponent
   ],
   providers: [MessageService, FilterService],
 })
