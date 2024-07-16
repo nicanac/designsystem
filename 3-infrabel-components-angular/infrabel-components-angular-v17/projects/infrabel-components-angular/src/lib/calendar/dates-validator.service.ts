@@ -33,8 +33,8 @@ export class DatesValidatorService {
   }
 
   /**
-   * Validates if the value of a control represents a valid date range.
-   * @returns A validator function that returns an object with the `range` property if the value is not a valid date range, or `null` if the value is valid.
+   * Validates if the value of a control represents a valid dates range.
+   * @returns A validator function that returns an object with the `range` property if the value is not a valid dates range, or `null` if the value is valid.
    */
   range(): ValidatorFn {
     return (c: AbstractControl): { [key: string]: boolean } | null => {
@@ -65,4 +65,3 @@ export class DatesValidatorService {
     return false;
   }
 }
-
