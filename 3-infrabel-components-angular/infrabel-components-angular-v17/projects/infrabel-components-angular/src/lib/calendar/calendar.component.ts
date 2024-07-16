@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   EventEmitter,
+  HostListener,
   Input,
   OnInit,
   Output,
@@ -193,6 +194,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _currentFormat = this._dateFormat;
   private _strDateTo: string;
   private _strDateFrom: string;
+  private _lastSelectedValue?: Date | Date[] = undefined;
 
   /**
    * Creates a new instance of the CalendarComponent class.
@@ -323,6 +325,28 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   /**
+   * Event handler for clicked outside of p-inputmask and p-overlayPanel of component
+   * @param event - The mouse event
+   */
+  @HostListener('document:click', ['$event'])
+  onOutsideClick(event: MouseEvent) {
+    if (
+      this.overlayPanel &&
+      this.overlayPanel.container &&
+      this.inputMaskField &&
+      this.inputMaskField.el.nativeElement
+    ) {
+      const node = event.target as Node;
+      if (
+        !this.overlayPanel.container.contains(node) &&
+        !this.inputMaskField.el.nativeElement.contains(node)
+      ) {
+        this.selectedValue = this._lastSelectedValue;
+      }
+    }
+  }
+
+  /**
    * Writes a new value to the calendar component.
    * @param value - The new value.
    */
@@ -370,6 +394,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
+    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
@@ -435,10 +460,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
+    this._lastSelectedValue = undefined;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
-    this.inputMaskField.focus();
   }
 
   /**
@@ -446,10 +471,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    */
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
+    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
-    this.inputMaskField.focus();
   }
 
   /**
