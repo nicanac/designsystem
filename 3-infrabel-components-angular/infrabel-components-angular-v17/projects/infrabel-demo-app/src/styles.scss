@@ -78,7 +78,7 @@ demo-menu .menu-header {
   }
 }
 
-.section {
+.demo-section {
   display: grid;
   grid-template-columns: 1fr;
 
@@ -132,59 +132,60 @@ demo-menu .menu-header {
   .section-box + demo-page-title {
     margin-top: 3rem;
   }
-}
-
-.section-box {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 2rem;
-  min-height: 200px;
-  height: 100%;
-  border-radius: var(--radius-l);
-  background-color: var(--theme-bg-page-lvl-100);
-  border: solid var(--theme-border-divider) 1px;
-  // overflow: auto;
-
-  &.--transparent {
-    background-color: transparent;
-  }
-
-  &.--large {
-    grid-column: 1 / -1;
-    min-height: 300px;
-  }
-
-  &.--extended {
-    grid-column: 1 / -1;
-    min-height: 300px;
-
-    --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
-
-    @include media("min", 912) {
-      margin-left: var(--extended-box-offset);
-      margin-right: var(--extended-box-offset);
+  
+  .section-box {
+    position: relative;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    min-height: 200px;
+    height: 100%;
+    border-radius: var(--radius-l);
+    background-color: var(--theme-bg-page-lvl-100);
+    border: solid var(--theme-border-divider) 1px;
+    // overflow: auto;
+  
+    &.--transparent {
+      background-color: transparent;
+    }
+  
+    &.--large {
+      grid-column: 1 / -1;
+      min-height: 300px;
+    }
+  
+    &.--extended {
+      grid-column: 1 / -1;
+      min-height: 300px;
+  
+      --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
+  
+      @include media("min", 912) {
+        margin-left: var(--extended-box-offset);
+        margin-right: var(--extended-box-offset);
+      }
+    }
+  
+    &.--full,
+    &.--extended.--full {
+      min-height: calc(100dvh - #{var(--header-height)} - (#{var(--spacing-l)} * 2));
+    }
+  
+    &.--row {
+      flex-direction: row;
+    }
+  
+    &.--icon {
+      padding: 2rem;
+      min-height: 12rem;
+      gap: var(--spacing-m);
     }
   }
-
-  &.--full,
-  &.--extended.--full {
-    min-height: calc(100dvh - #{var(--header-height)} - (#{var(--spacing-l)} * 2));
-  }
-
-  &.--row {
-    flex-direction: row;
-  }
-
-  &.--icon {
-    padding: 2rem;
-    min-height: 12rem;
-    gap: var(--spacing-m);
-  }
 }
+
 
 p-button.menu-trigger button.p-button {
   background-color: var(--theme-bg-page-lvl-100);
