@@ -122,13 +122,18 @@
     & > *:has(input) {
       width: 100%;
     }
-    
-    &:empty {
-      display: none;
-    }
 
-    &:not(:empty) + .p-sidebar-content {
+    &:has(input) + .p-sidebar-content {
       padding-top: 0;
+    }
+    
+    &:empty,
+    &:has(.p-sidebar-close:only-child) {
+      display: none;
+
+      & + * {
+        padding-top: var(--spacing-m);
+      }
     }
   }
 
@@ -140,7 +145,7 @@
   .p-sidebar-content {
     display: flex;
     flex-direction: column;
-    padding: var(--spacing-m) var(--main-grid-margin) var(--spacing-section-s);
+    padding: var(--spacing-m) var(--main-grid-margin) var(--spacing-xl);
 
     @include touch-device {
       @include hide-scrollbar;
@@ -153,6 +158,12 @@
 
   .p-sidebar-content-main {
     flex-grow: 1;
+  }
+
+  .p-sidebar-content-footer {
+    margin-top: var(--spacing-section-s);
+    padding-top: var(--spacing-l);
+    border-top: solid var(--theme-border-divider) 1px;
   }
 }
 

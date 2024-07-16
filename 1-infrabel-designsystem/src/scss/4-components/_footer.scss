@@ -31,7 +31,7 @@
         gap: var(--spacing-l);
         flex-wrap: wrap;
         width: 100%;
-        max-width: var(--main-grid-maxwidth);
+        max-width: var(--container-maxwidth);
 
         @include media('max', 'tablet') {
             flex-direction: column;
@@ -123,7 +123,7 @@
         gap: var(--spacing-s) var(--spacing-xs);
         flex-wrap: wrap;
         width: 100%;
-        max-width: var(--main-grid-maxwidth);
+        max-width: var(--container-maxwidth);
         margin: 0;
         padding: 0;
         padding-top: var(--spacing-l);

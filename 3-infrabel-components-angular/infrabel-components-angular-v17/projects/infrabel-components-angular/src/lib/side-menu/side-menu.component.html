@@ -80,11 +80,13 @@
           class="w-100"
         />
       }
+      @if (showLang()) {
+        <inf-language-switch
+          context="side-nav"
+          class="collapsed-hidden"
+        />
+      }
 
-      <inf-language-switch
-        context="side-nav"
-        class="collapsed-hidden"
-      />
     </div>
   </div>
 </div>

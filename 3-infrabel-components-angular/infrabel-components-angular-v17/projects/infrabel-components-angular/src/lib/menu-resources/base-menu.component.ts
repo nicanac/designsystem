@@ -36,6 +36,10 @@ export class BaseMenuComponent {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+  showLang = input(true, {
+    transform: (value: boolean | string) =>
+      typeof value === 'string' ? value === '' : value,
+  });
   onClickItem = output<ToggleItemEvent>();
   onShowItem = output<ShowMenuEvent>();
   onHideItem = output<HideMenuEvent>();

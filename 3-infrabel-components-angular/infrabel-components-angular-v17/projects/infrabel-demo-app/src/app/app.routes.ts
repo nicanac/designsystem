@@ -4,6 +4,7 @@ import {
   AccordionFAQComponent,
   ActionButtonPageComponent,
   AppLayoutCenteredPageComponent,
+  AppLayoutSidebarPageComponent,
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
@@ -470,6 +471,12 @@ export const layoutsRoutes: Routes = [
     path: 'app-layout-centered',
     component: AppLayoutCenteredPageComponent,
     title: 'App centered layout',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
+  {
+    path: 'app-layout-sidebar',
+    component: AppLayoutSidebarPageComponent,
+    title: 'App sidebar layout',
     data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
   {

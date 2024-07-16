@@ -6,6 +6,7 @@
     --main-grid-maxwidth : 1920px;
     --main-grid-gap : var(--spacing-l);
     --main-grid-margin: var(--spacing-l); //16px
+    --container-maxwidth : 1480px;
     --scrollbar-size: 24px;    
     --side-menu-width: 0;
     
@@ -15,7 +16,6 @@
             @include media('min', $break) {
             &:has(.side-menu) {
                     --side-menu-width: 34rem;
-
                     --header-height : 0 !important;
                 }
                 
