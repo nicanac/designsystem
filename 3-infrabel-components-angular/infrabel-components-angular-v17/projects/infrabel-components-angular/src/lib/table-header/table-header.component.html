@@ -1,0 +1,17 @@
+<div class="table-header-content">
+    @if(title()){
+    <h2 class="table-title title-h5">{{title() | transloco }}</h2>
+    }
+    @if(filterDirectives() && filterDirectives().length > 0 ){
+        <inf-table-filter [table]="table()" [filterDirectives]="filterDirectives()">
+        </inf-table-filter>
+    }
+    @if( actions().length > 0 ){
+        <inf-table-action
+        [actions]="actions()"
+        [table]="table()"
+        [toast]="toastComponent"
+        >
+        </inf-table-action>
+    }
+</div>
