@@ -3,6 +3,7 @@ import {
   AccordionComponent,
   AccordionFAQComponent,
   ActionButtonPageComponent,
+  AppLayoutCenteredPageComponent,
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
@@ -465,6 +466,12 @@ export const indicatorsRoutes: Routes = [
   },
 ];
 export const layoutsRoutes: Routes = [
+  {
+    path: 'app-layout-centered',
+    component: AppLayoutCenteredPageComponent,
+    title: 'App centered layout',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+  },
   {
     path: 'error-page',
     component: ErrorPageComponent,

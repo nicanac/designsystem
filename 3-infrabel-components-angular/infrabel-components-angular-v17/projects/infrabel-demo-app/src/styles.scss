@@ -38,7 +38,7 @@ body:has(inf-side-menu) {
   }
 }
 
-.page-container {
+.demo-page-container {
   position: relative;
   display: flex;
 
@@ -48,7 +48,7 @@ body:has(inf-side-menu) {
 
   }
 
-.page-content {
+.demo-page-content {
   flex-grow: 1;
 }
 
@@ -59,7 +59,7 @@ demo-menu .menu-header {
   }
 }
 
-.main {
+.demo-main {
   max-width: var(--demo-content-width);
   margin-left: auto;
   margin-right: auto;
@@ -209,4 +209,14 @@ p-button.menu-trigger button.p-button {
 
 .using-mouse:focus {
   outline: none !important;
+}
+
+.demo-body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  min-height: 100dvh;
+  @include make-custom-scrollbar;
+  z-index: 1000;
 }
