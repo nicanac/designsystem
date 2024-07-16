@@ -19,6 +19,10 @@ import { DatesValidatorService } from './dates-validator.service';
   ],
 })
 export class DatesRangeDirective implements Validator {
+  /**
+   * Creates a new instance of the DatesRangeDirective class.
+   * @param {DatesValidatorService} datesValidator - The dates validator service.
+   */
   constructor(private datesValidator: DatesValidatorService) {}
 
   /**

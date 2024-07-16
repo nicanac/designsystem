@@ -24,6 +24,12 @@ export class CalendarDirective implements AfterViewInit {
   private secondSpanUnit: HTMLSpanElement;
   private destroy$ = InfUtils.destroy();
 
+  /**
+   * Creates a new instance of the CalendarDirective class.
+   * @param calendar - The calendar primeng component.
+   * @param renderer - The renderer2.
+   * @param overlayPanel - The overlayPanel primeng component (optional).
+   */
   constructor(
     private calendar: Calendar,
     private renderer: Renderer2,

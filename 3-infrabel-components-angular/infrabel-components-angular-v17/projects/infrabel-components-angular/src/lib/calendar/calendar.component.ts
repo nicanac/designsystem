@@ -177,8 +177,20 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    */
   isDoneButtonDisabled = true;
 
+  /**
+   * Callback function that is called when the value changes.
+   *
+   * @param {(Date | Date[] | undefined)} value - The new value, which can be a single Date, an array of Date, or undefined.
+  */
   onChange: (value: Date | Date[] | undefined) => void;
+
+  /**
+   * Callback function that is called when the value is touched.
+   *
+   * @param {(Date | Date[] | undefined)} value - The touched value, which can be a single Date, an array of Date, or undefined.
+   */
   onTouched: (value: Date | Date[] | undefined) => void;
+
   // Private properties
   private _showTime = false;
   private _showSeconds = false;
@@ -325,7 +337,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   /**
-   * Event handler for clicked outside of p-inputmask and p-overlayPanel of component
+   * Event handler for when there is a click outside of the input and the popup of calendar.
    * @param event - The mouse event
    */
   @HostListener('document:click', ['$event'])

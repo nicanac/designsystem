@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
 import { AbstractControl, ValidatorFn } from '@angular/forms';
 
+/**
+ * A validator service which can be used in a reactive form to validate a date or a dates range.
+ */
 @Injectable({
   providedIn: 'root',
 })
