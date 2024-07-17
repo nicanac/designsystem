@@ -120,27 +120,29 @@
               </li>
             }
           </ul>
-      </footer>
+      
+          <ng-template
+            #withLink
+            let-item="item"
+          >
+            <a
+              [href]="item.link"
+              target="_blank"
+              rel="noopener"
+              >{{ item.label }}</a
+            >
+          </ng-template>
+          
+          <ng-template
+            #withoutLink
+            let-item="item"
+          >
+            {{ item.label }}
+          </ng-template>
+        </footer>
     </div>
 </body>
 
 
 
-<ng-template
-  #withLink
-  let-item="item"
->
-  <a
-    [href]="item.link"
-    target="_blank"
-    rel="noopener"
-    >{{ item.label }}</a
-  >
-</ng-template>
 
-<ng-template
-  #withoutLink
-  let-item="item"
->
-  {{ item.label }}
-</ng-template>
