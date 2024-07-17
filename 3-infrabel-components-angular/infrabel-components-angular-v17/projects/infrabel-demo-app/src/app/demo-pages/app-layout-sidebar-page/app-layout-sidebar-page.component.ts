@@ -94,7 +94,7 @@ export class AppLayoutSidebarPageComponent {
         { label: 'Sub entry 1', url: '/side-navigation' },
         { label: 'Sub entry 2', url: '/' },
         {
-          label: 'Sub entry 3',
+          label: 'Sub entry 3', url: '/'
         },
       ],
     },

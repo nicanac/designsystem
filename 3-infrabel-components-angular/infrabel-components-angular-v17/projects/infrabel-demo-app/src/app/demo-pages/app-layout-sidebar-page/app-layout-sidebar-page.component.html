@@ -1,73 +1,67 @@
 <body class="demo-body">
 
 
-<header
-  class="header-navigation tablet:hidden"
->
-  <div class="header-navigation-wrapper">
-    <div class="header-navigation-bar">
-      <div class="header-logo env-logo">
-        <a href="">
-          <inf-appname-logo
-            title="Design System V3"
-            shortTitle="DS.V3"
-          >
-          </inf-appname-logo>
-        </a>
-      </div>
-      <span class="header-navigation-spacer"> </span>
-
-      <!-- Theme switch -->
-      <inf-theme-switch class="max-desktop:hidden" />
-
-      <!-- Burger icon -->
-      <inf-burger
-        #burger
-        [(isMobileNavVisible)]="isMobileNavVisible"
-      />
-    </div>
-  </div>
-</header>
-<p-sidebar
-  #sidebar
-  infSwipe
-  [infScrollDetect]="sidebar"
-  [(visible)]="isMobileNavVisible"
-  styleClass="mobile-navigation"
-  class="tablet:hidden"
+  <header
+    class="header-navigation tablet:hidden"
   >
-  <inf-mega-menu-mobile
-    [trigger]="burger"
-    [model]="menuItems"
-    [(visible)]="isMobileNavVisible"
-    class="p-sidebar-content-main"
-  />
+    <div class="header-navigation-wrapper">
+      <div class="header-navigation-bar">
+        <div class="header-logo env-logo">
+          <a href="">
+            <inf-appname-logo
+              title="Design System V3"
+              shortTitle="DS.V3"
+            >
+            </inf-appname-logo>
+          </a>
+        </div>
+        <span class="header-navigation-spacer"> </span>
 
-  <div class="p-sidebar-content-footer">
-    <div
-      class="flex-align-center justify-content-between py-s"
-      style="height: var(--menu-item-height)"
-    >
-      <span class="text-small">Color Theme</span>
-      <inf-theme-switch />
+        <!-- Theme switch -->
+        <inf-theme-switch class="max-desktop:hidden" />
+
+        <!-- Burger icon -->
+        <inf-burger
+          #burger
+          [(isMobileNavVisible)]="isMobileNavVisible"
+        />
+      </div>
     </div>
-  </div>
-</p-sidebar>
-<inf-side-menu
-  #sideMenu
-  showSearchNav
-  [showLang] ="false"
-  [(visible)]="showSideMenu"
-  (visibleChange)="sideMenuVisibleChange($event)"
-  [model]="menuItems"
-  notificationsUrl="https://infrabel.be"
-  class="max-tablet:hidden"
-></inf-side-menu>
+  </header>
+  <p-sidebar
+    #sidebar
+    infSwipe
+    [infScrollDetect]="sidebar"
+    [(visible)]="isMobileNavVisible"
+    styleClass="mobile-navigation"
+    class="tablet:hidden"
+    >
+    <inf-mega-menu-mobile
+      [trigger]="burger"
+      [model]="menuItems"
+      [(visible)]="isMobileNavVisible"
+      class="p-sidebar-content-main"
+    />
 
-
-
-
-
+    <div class="p-sidebar-content-footer">
+      <div
+        class="flex-align-center justify-content-between py-s"
+        style="height: var(--menu-item-height)"
+      >
+        <span class="text-small">Color Theme</span>
+        <inf-theme-switch />
+      </div>
+    </div>
+  </p-sidebar>
+  <inf-side-menu
+    #sideMenu
+    [showLang] ="false"
+    [(visible)]="showSideMenu"
+    (visibleChange)="sideMenuVisibleChange($event)"
+    [model]="menuItems"
+    notificationsUrl="https://infrabel.be"
+    class="max-tablet:hidden"
+  ></inf-side-menu>
 
     <div class="main-container">
       <main class="main">

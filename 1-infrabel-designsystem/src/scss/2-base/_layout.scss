@@ -10,6 +10,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - #{var(--header-height)});
+    padding-left: var(--main-grid-left-padding);
     
     .main {
         flex-grow: 1;
@@ -31,10 +32,11 @@ body {
 }
 
 .section {
-    padding-left: var(--main-grid-margin);
+    padding-left: var(--main-grid-margin-left);
     padding-right: var(--main-grid-margin);
     margin-bottom: var(--spacing-section-s);
-
+    background-color: lightseagreen;
+    
     &--full {
         min-height: calc(100dvh - #{var(--header-height)});
         margin-bottom: 0;
@@ -43,6 +45,7 @@ body {
 
 
 .container {
+    background-color: lightsalmon;
     width: 100%;
     max-width: var(--container-maxwidth);
     margin-left: auto;

@@ -6,21 +6,33 @@
     --main-grid-maxwidth : 1920px;
     --main-grid-gap : var(--spacing-l);
     --main-grid-margin: var(--spacing-l); //16px
+    --main-grid-margin-left: var(--spacing-l); //16px
+    --main-grid-left-padding : 0;
     --container-maxwidth : 1480px;
     --scrollbar-size: 24px;    
-    --side-menu-width: 0;
+    --side-menu-width: 34rem;
+    --side-menu-collapsed-width: 6rem;
     
     // Breakpoints
     @each $break, $value in get-in-map($vars, 'breakpoints') {
         &:has(#{header}.#{$break}\:hidden) {
             @include media('min', $break) {
-            &:has(.side-menu) {
-                    --side-menu-width: 34rem;
-                    --header-height : 0 !important;
+
+                &:has(.side-menu) {
+                    --main-grid-left-padding: var(--side-menu-width);
+                    --header-height : 0px !important;
+
+                    @include media("max", "large") {
+                        &:has(.side-menu:not(.--collapsed)) {
+                            --main-grid-left-padding: var(--side-menu-collapsed-width);
+                        }
+                    }
                 }
                 
                 &:has(.side-menu.--collapsed) {
-                    --side-menu-width: 6rem;
+                    --side-menu-width: var(--side-menu-collapsed-width);
+                    --main-grid-left-padding: var(--side-menu-collapsed-width);
+                    --main-grid-margin-left: calc(#{var(--main-grid-margin)} + 2.8rem);
                 }
             }
         }
