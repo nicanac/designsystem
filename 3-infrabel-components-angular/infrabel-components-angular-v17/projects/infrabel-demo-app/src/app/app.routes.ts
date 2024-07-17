@@ -3,6 +3,8 @@ import {
   AccordionComponent,
   AccordionFAQComponent,
   ActionButtonPageComponent,
+  AppLayoutCenteredPageComponent,
+  AppLayoutSidebarPageComponent,
   AppnameLogoPageComponent,
   AvatarComponent,
   BadgeComponent,
@@ -465,6 +467,18 @@ export const indicatorsRoutes: Routes = [
   },
 ];
 export const layoutsRoutes: Routes = [
+  {
+    path: 'app-layout-centered',
+    component: AppLayoutCenteredPageComponent,
+    title: 'App centered layout',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'app-layout-sidebar',
+    component: AppLayoutSidebarPageComponent,
+    title: 'App sidebar layout',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
   {
     path: 'error-page',
     component: ErrorPageComponent,

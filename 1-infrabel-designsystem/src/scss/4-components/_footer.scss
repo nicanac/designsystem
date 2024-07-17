@@ -1,6 +1,9 @@
 .footer-navigation {
     background-color: var(--theme-footer-surface);
-    padding: var(--spacing-xl) var(--main-grid-margin);
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    padding-left: var(--main-grid-margin-left);
+    padding-right: var(--main-grid-margin);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -31,7 +34,7 @@
         gap: var(--spacing-l);
         flex-wrap: wrap;
         width: 100%;
-        max-width: var(--main-grid-maxwidth);
+        max-width: var(--container-maxwidth);
 
         @include media('max', 'tablet') {
             flex-direction: column;
@@ -123,7 +126,7 @@
         gap: var(--spacing-s) var(--spacing-xs);
         flex-wrap: wrap;
         width: 100%;
-        max-width: var(--main-grid-maxwidth);
+        max-width: var(--container-maxwidth);
         margin: 0;
         padding: 0;
         padding-top: var(--spacing-l);

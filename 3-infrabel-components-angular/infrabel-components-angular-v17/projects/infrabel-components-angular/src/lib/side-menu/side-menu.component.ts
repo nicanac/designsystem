@@ -73,6 +73,11 @@ export class SideMenuComponent
   implements OnInit, OnDestroy
 {
   @HostBinding('class.side-menu') sideMenuClass = true;
+  
+  logoTitle = input('');
+  logoAcroTitle = input('');
+  logoUrl = input('');
+  
   nav = viewChild<NavComponent>('nav');
   visible = model(false);
   onShow = output<MouseEvent>();
@@ -93,6 +98,7 @@ export class SideMenuComponent
   notifications = input<Notification[]>();
   searchTerm = signal('');
   protected destroy$ = InfUtils.destroy();
+
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
