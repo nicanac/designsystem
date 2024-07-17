@@ -10,7 +10,7 @@ body {
     display: flex;
     flex-direction: column;
     min-height: calc(100dvh - #{var(--header-height)});
-    padding-left: var(--main-grid-left-padding);
+    padding-left: var(--main-grid-sided-padding-left);
     
     .main {
         flex-grow: 1;
@@ -18,7 +18,19 @@ body {
 }
 
 .main {
-    padding-top: var(--spacing-section-s);
+    padding-top: var(--spacing-xxl);
+
+    @include media('min', 'desktop') {
+        padding-top: var(--spacing-section-s);
+    }
+
+    @each $break, $value in get-in-map($vars, 'breakpoints') {
+        body:has(.side-menu):has(#{header}.#{$break}\:hidden) & {
+            @include media('min', $break) {
+                padding-top: var(--spacing-section-s);
+                }
+            }
+        }
 
     &:has(footer) {
         .section:has( + footer) {
@@ -27,7 +39,7 @@ body {
     }
 
     &:has(.section--full:first-child) {
-        padding-top: 0;
+        padding-top: 0 !important;
     }
 }
 
@@ -35,7 +47,6 @@ body {
     padding-left: var(--main-grid-margin-left);
     padding-right: var(--main-grid-margin);
     margin-bottom: var(--spacing-section-s);
-    background-color: lightseagreen;
     
     &--full {
         min-height: calc(100dvh - #{var(--header-height)});
@@ -45,7 +56,6 @@ body {
 
 
 .container {
-    background-color: lightsalmon;
     width: 100%;
     max-width: var(--container-maxwidth);
     margin-left: auto;

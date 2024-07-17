@@ -62,19 +62,22 @@
         </div>
     </p-sidebar>
 
-    
+    <!-- View main container -> Main + Footer -->
     <div class="main-container">
+
+      <!-- Main -->
       <main class="main">
-          <section class="section">
-            <div class="container">
-              <h1>Page title</h1>
-              <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
-              <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
-              <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
-            </div>
-          </section>
+        <section class="section">
+          <div class="container">
+            <h1 class="title-h2">Page title</h1>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+          </div>
+        </section>
       </main>
       
+      <!-- Footer -->
       <footer class="footer-navigation">
           <div class="footer-main">
             <div class="footer-main-logo">
@@ -107,27 +110,27 @@
               </li>
             }
           </ul>
+          
+          <ng-template
+          #withLink
+          let-item="item"
+          >
+          <a
+            [href]="item.link"
+            target="_blank"
+            rel="noopener"
+            >{{ item.label }}</a
+          >
+          </ng-template>
+
+          <ng-template
+          #withoutLink
+          let-item="item"
+          >
+          {{ item.label }}
+          </ng-template>
+
       </footer>
     </div>
 </body>
 
-
-
-<ng-template
-  #withLink
-  let-item="item"
->
-  <a
-    [href]="item.link"
-    target="_blank"
-    rel="noopener"
-    >{{ item.label }}</a
-  >
-</ng-template>
-
-<ng-template
-  #withoutLink
-  let-item="item"
->
-  {{ item.label }}
-</ng-template>

@@ -6,33 +6,36 @@
     --main-grid-maxwidth : 1920px;
     --main-grid-gap : var(--spacing-l);
     --main-grid-margin: var(--spacing-l); //16px
-    --main-grid-margin-left: var(--spacing-l); //16px
-    --main-grid-left-padding : 0;
-    --container-maxwidth : 1480px;
+    --main-grid-margin-left: var(--main-grid-margin);
+    --main-grid-sided-padding-left : 0;
+    --container-maxwidth : 1280px;
     --scrollbar-size: 24px;    
     --side-menu-width: 34rem;
     --side-menu-collapsed-width: 6rem;
     
-    // Breakpoints
+    // If sidemeny, apply style only when Header is not Hidden anymore
     @each $break, $value in get-in-map($vars, 'breakpoints') {
         &:has(#{header}.#{$break}\:hidden) {
             @include media('min', $break) {
 
                 &:has(.side-menu) {
-                    --main-grid-left-padding: var(--side-menu-width);
+                    --main-grid-sided-padding-left: var(--side-menu-width);
                     --header-height : 0px !important;
 
                     @include media("max", "large") {
                         &:has(.side-menu:not(.--collapsed)) {
-                            --main-grid-left-padding: var(--side-menu-collapsed-width);
+                            --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
                         }
                     }
                 }
                 
                 &:has(.side-menu.--collapsed) {
                     --side-menu-width: var(--side-menu-collapsed-width);
-                    --main-grid-left-padding: var(--side-menu-collapsed-width);
-                    --main-grid-margin-left: calc(#{var(--main-grid-margin)} + 2.8rem);
+                    --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
+                    
+                    @include media("max", 1300) {
+                        --main-grid-margin-left: calc(#{var(--main-grid-margin)} + 2.8rem);
+                    }
                 }
             }
         }
@@ -50,7 +53,12 @@
             --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
         }
     }
-    
+    @include media('min', 1300) {
+        .main, footer {
+            --main-grid-margin: 6rem;
+            --main-grid-margin-left: var(--main-grid-margin);
+        }
+    }
     @include media('min', 'maxlayout') {
         --main-grid-gap : var(--spacing-xl);
     }

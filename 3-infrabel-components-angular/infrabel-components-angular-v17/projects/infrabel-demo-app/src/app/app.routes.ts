@@ -471,13 +471,13 @@ export const layoutsRoutes: Routes = [
     path: 'app-layout-centered',
     component: AppLayoutCenteredPageComponent,
     title: 'App centered layout',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'app-layout-sidebar',
     component: AppLayoutSidebarPageComponent,
     title: 'App sidebar layout',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'error-page',

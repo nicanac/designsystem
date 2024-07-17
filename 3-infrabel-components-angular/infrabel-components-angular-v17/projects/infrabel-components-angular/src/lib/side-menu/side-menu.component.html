@@ -1,10 +1,10 @@
 <div class="side-menu__container">
   <div class="side-menu__header">
     <div class="side-menu__logo env-logo">
-      <a href="">
+      <a href="{{ logoUrl()? logoUrl : '/' }}">
         <inf-appname-logo
-          shortTitle="DS.V3"
-          acroTitle="DS"
+          shortTitle="{{ logoTitle() }}"
+          acroTitle="{{ logoAcroTitle() }}"
           [showLogoAcro]="!visible()"
         ></inf-appname-logo>
       </a>
