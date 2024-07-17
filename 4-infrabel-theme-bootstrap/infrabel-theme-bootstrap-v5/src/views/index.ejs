@@ -9,14 +9,16 @@
     />
     <link
       rel="stylesheet"
-      href="/dist/css/navigation.css"
+      href="/dist/css/main.css"
     />
     <title><%= title %></title>
   </head>
   <body>
     <%- include('partials/header') %>
-    <main><%- include(page) %></main>
+    <!-- Main content -->
+    <div id="main">
+      <main><%- include(page) %></main>
+    </div>
     <%- include('partials/footer') %>
-    <script src="../../dist/js/buttons.js"></script>
   </body>
 </html>

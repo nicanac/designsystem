@@ -1,3 +1,5 @@
+import { bootstrap } from 'bootstrap';
+
 document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('.custom-nav .nav-link');
     navLinks.forEach(link => {

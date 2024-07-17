@@ -26,14 +26,16 @@ app.get('/', (req, res) => {
     res.render('index', { title: 'Home', page: 'pages/home' });
 });
 
-app.get('/features', (req, res) => {
+app.get('/accordion', (req, res) => {
     res.render('index', { title: 'Accordion', page: 'pages/accordion' });
 });
 
-app.get('/pricing', (req, res) => {
+app.get('/buttons', (req, res) => {
     res.render('index', { title: 'Buttons', page: 'pages/buttons' });
 });
-
+app.get('/nav', (req, res) => {
+    res.render('index', { title: 'Buttons', page: 'pages/navigation' });
+});
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

@@ -1,5 +1,3 @@
-import 'bootstrap/js/dist/util';
-import 'bootstrap/js/dist/collapse';
 import '../components/accordion';
 
 if (module.hot) {
