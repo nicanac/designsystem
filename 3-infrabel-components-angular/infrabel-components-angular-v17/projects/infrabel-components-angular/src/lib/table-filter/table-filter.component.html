@@ -23,6 +23,7 @@
                 temp.templateRef;
                 context: {
                   filterValueChanged: temp.filterValueChanged,
+                  globalFilterValueChanged: temp.globalFilterValueChanged,
                   $implicit: temp.value()
                 }
               "></ng-content>
@@ -58,6 +59,7 @@
               temp.templateRef;
               context: {
                 filterValueChanged: temp.filterValueChanged,
+                globalFilterValueChanged: temp.globalFilterValueChanged,
                 $implicit: temp.value()
               }
             "></ng-content>

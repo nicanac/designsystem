@@ -19,7 +19,8 @@ import {
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DividerModule } from 'primeng/divider';
 import { JsonPipe } from '@angular/common';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
+import { InputTextModule } from 'primeng/inputtext';
 
 
 interface User {
@@ -53,6 +54,8 @@ interface User {
     TooltipModule,
     DemoPageTitleComponent,
     TableFilterComponent,
+    TranslocoDirective,
+    InputTextModule,
     TranslocoPipe,
     TableHeaderComponent
   ],
@@ -131,6 +134,15 @@ export class TableFilterPageComponent {
       stat: 'Error',
       loc: 'Brussels',
       user: 'User 8',
+      time: '11:37',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      id: 9,
+      prod: 'Antwerpen',
+      stat: 'New',
+      loc: 'Antwerpen',
+      user: 'User 1',
       time: '11:37',
       image: './assets/images/avatar-picture.png',
     },

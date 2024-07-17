@@ -81,6 +81,18 @@
             >
             </p-dropdown>
           </ng-template>
+          <ng-template 
+           infFilterField=""
+           [filterLabel]="'Global'"
+           let-value let-filterChanged="globalFilterValueChanged"
+           >
+            <input
+             pInputText
+             type="text"
+             [ngModel]="value"
+             (ngModelChange)="filterChanged($event)"
+             placeholder="Search global">
+          </ng-template>
         </inf-table-header>
         <p-table
           #dt1
@@ -204,10 +216,7 @@
               >
                   <label>{{ option }}</label>
               </ng-template>
-              <ng-template
-                let-option
-                pTemplate="selectedItems"
-              >
+              <ng-template let-option pTemplate="selectedItems">
                 {{ generateLabel2(option, multiselect1) }}
               </ng-template>
             </p-multiSelect>
@@ -229,20 +238,9 @@
             >
             </p-dropdown>
           </ng-template>
-          <ng-template
-            infFilterField="loc"
-            [filterLabel]="'Location'"
-            let-value
-            let-filterChanged="filterValueChanged"
-          >
-            <p-dropdown
-              placeholder="Select a location"
-              #locDD
-              [infOverlay]="locDD"
-              [ngModel]="value"
-              (onChange)="filterChanged($event.value)"
-              [options]="locOptions"
-            >
+          <ng-template infFilterField="loc" [filterLabel]="'Location'" let-value let-filterChanged="filterValueChanged">
+            <p-dropdown placeholder="Select a location" #locDD [infOverlay]="locDD" [ngModel]="value"
+              (onChange)="filterChanged($event.value)" [options]="locOptions">
             </p-dropdown>
           </ng-template>
           <ng-template
@@ -293,6 +291,18 @@
         >
         </p-dropdown>
       </ng-template>
+      <ng-template 
+      infFilterField=""
+      [filterLabel]="'Global'"
+      let-value let-filterChanged="globalFilterValueChanged"
+      >
+       <input
+        pInputText
+        type="text"
+        [ngModel]="value"
+        (ngModelChange)="filterChanged($event)"
+        placeholder="Search global">
+     </ng-template>
       </inf-table-header>
       
       <p-table
@@ -317,20 +327,14 @@
           </tr>
         </ng-template>
 
-        <ng-template
-          pTemplate="body"
-          let-users
-        >
+        <ng-template pTemplate="body" let-users>
           <tr>
             <td>
               {{ users.prod }} <br />
               <small>{{ users.loc }}</small>
             </td>
             <td>
-              <p-chip
-                [label]="users.stat"
-                [styleClass]="'p-chip--' + getSeverity(users.stat)"
-              >
+              <p-chip [label]="users.stat" [styleClass]="'p-chip--' + getSeverity(users.stat)">
               </p-chip>
             </td>
             <td>
@@ -345,19 +349,13 @@
             </td>
             <td>
               <div class="flex-align-center gap-s">
-                <p-avatar
-                  [image]="users.image"
-                  shape="circle"
-                ></p-avatar>
+                <p-avatar [image]="users.image" shape="circle"></p-avatar>
                 {{ users.user }}
               </div>
             </td>
             <td class="cell--shrink">
               <div class="flex-align-center gap-l">
-                <p-button
-                  label="Button"
-                  [outlined]="true"
-                ></p-button>
+                <p-button label="Button" [outlined]="true"></p-button>
                 <p-button label="Button"></p-button>
               </div>
             </td>
@@ -367,14 +365,8 @@
         <ng-template pTemplate="emptymessage">
           <tr>
             <td colspan="7">
-              <div
-                class="flex-align-center justify-content-center gap-xxl py-xl my-xl"
-              >
-                <img
-                  style="width: 20rem"
-                  src="../../../assets/images/error-images/401.svg"
-                  alt=""
-                />
+              <div class="flex-align-center justify-content-center gap-xxl py-xl my-xl">
+                <img style="width: 20rem" src="../../../assets/images/error-images/401.svg" alt="" />
                 <div>
                   <div class="title-h5">
                     {{'infrabel.noResultFound' | transloco}}

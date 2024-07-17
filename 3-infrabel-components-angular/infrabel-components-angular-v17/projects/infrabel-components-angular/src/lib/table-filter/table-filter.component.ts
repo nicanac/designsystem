@@ -67,22 +67,22 @@ export interface FilterConfig {
 export class TableFilterComponent implements AfterViewInit {
 
   @HostBinding('class.inline-filter') inlineFilterClass = false;
-  @ViewChild('filterButtons') 
+  @ViewChild('filterButtons')
   buttonTemplate: any;
 
   table = input.required<Table>();
   nrOfActiveFilters = signal<number>(0);
-  filterDirectives = input< readonly FilterDirective[]>([]);
+  filterDirectives = input<readonly FilterDirective[]>([]);
   maxInlineFilters = 5;
   sidebarVisible = signal(false);
   filtersSubmitted = false;
   mobileInlineFiltersVisible = signal(false);
-  sidebarDisplay = computed(() => 
-      this.filterDirectives() !== undefined &&
-      this.filterDirectives().length > this.maxInlineFilters);
+  sidebarDisplay = computed(() =>
+    this.filterDirectives() !== undefined &&
+    this.filterDirectives().length > this.maxInlineFilters);
 
   nrOfNonemptyFilterFields = computed(() =>
-      this.filterDirectives().filter((field) => field.value() !== undefined).length
+    this.filterDirectives().filter((field) => field.value() !== undefined).length
   );
 
   private filters: { [s: string]: FilterMetadata } = {};
@@ -92,16 +92,21 @@ export class TableFilterComponent implements AfterViewInit {
   constructor(
     private readonly _vcr: ViewContainerRef,
     private readonly changeDetector: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngAfterViewInit(): void {
     this.createToolbar();
     this.changeDetector.detectChanges();
     this.updateInlineFilterClass();
+    this.filterDirectives().forEach((filterDirective: FilterDirective) => {
+      filterDirective.globalValueChanged.subscribe(() => {
+        this.submitGlobalFilter();
+      });
+    });
   }
 
-  private createToolbar(){
-    const ref = this._vcr.createEmbeddedView(this.buttonTemplate,{
+  private createToolbar() {
+    const ref = this._vcr.createEmbeddedView(this.buttonTemplate, {
       sidebar: this.sidebarDisplay(),
       activeFilters: this.nrOfActiveFilters()
     });
@@ -116,31 +121,36 @@ export class TableFilterComponent implements AfterViewInit {
   public toggleMobileInlineFilters(): void {
     this.mobileInlineFiltersVisible.set(!this.mobileInlineFiltersVisible());
   }
-  
+
   public toggleSheet(): void {
     this.sidebarVisible.set(!this.sidebarVisible());
   }
-  
+
   public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
     if (!isInSidebar) {
-      this.submitFilters();
+      this.toggleSheet();
     }
   }
 
   public submitFilters(isInSidebar: boolean = false): void {
     this.filters = {};
+    this.table().globalFilterFields = [];
     this.filterDirectives().forEach((element) => {
       const val = element.value();
       if (val !== undefined) {
-        this.filters = {
-          ...this.filters,
-          [element.infFilterField()]: {
-            value: [val],
-            matchMode: element.matchMode(),
-          },
-        };
+        if (element.infFilterField()) {
+          this.filters = {
+            ...this.filters,
+            [element.infFilterField()]: {
+              value: [val],
+              matchMode: element.matchMode(),
+            },
+          };
+        } else {
+          element.value.set('');
+        }
       }
     });
 
@@ -154,6 +164,16 @@ export class TableFilterComponent implements AfterViewInit {
       this.toggleSheet();
     }
     this.table().toggleRowsWithCheckbox(null, false);
+  }
+
+  public submitGlobalFilter() {
+    this.filterDirectives().forEach((element) => {
+      const val = element.value();
+      if (val !== undefined && !element.infFilterField()) {
+        this.table().globalFilterFields = Object.keys(this.table().value[0]);
+        this.table().filterGlobal(val, element.matchMode());
+      }
+    });
   }
 
   public openSidebar(): void {
@@ -181,6 +201,6 @@ export class TableFilterComponent implements AfterViewInit {
     const prefix = val ? val[0] : '';
     return prefix + (selection.length > 1 ? ' ,...' : '');
   }
-  
+
 }
 
