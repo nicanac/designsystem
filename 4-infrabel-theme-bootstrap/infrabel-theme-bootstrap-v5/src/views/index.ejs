@@ -11,14 +11,25 @@
       rel="stylesheet"
       href="/dist/css/main.css"
     />
+    <link
+      rel="stylesheet"
+      href="/dist/css/demo.css"
+    />
     <title><%= title %></title>
   </head>
   <body>
     <%- include('partials/header') %>
-    <!-- Main content -->
-    <div id="main">
-      <main><%- include(page) %></main>
-    </div>
-    <%- include('partials/footer') %>
+    
+    <div class="page-container">
+      
+      <%- include('partials/menu') %>
+
+        <!-- Main content -->
+        <div class="page-content">
+          <main class="main">
+            <%- include(page) %>
+          </main>
+        </div>
+     </div>
   </body>
 </html>

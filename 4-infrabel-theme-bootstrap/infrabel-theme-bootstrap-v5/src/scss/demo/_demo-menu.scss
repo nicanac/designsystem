@@ -1,0 +1,34 @@
+
+.demo-menu {
+    position: fixed;
+    top: var(--demo-header-height);
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    display: block;
+    width: var(--demo-side-menu-width);
+    background: var(--theme-bg-page-lvl-100);
+    border-right: var(--theme-border-divider) solid 1px;
+    overflow: hidden;
+}
+
+.demo-menu .menu-header {
+  input {
+    height: 4.4rem;
+    font-size: 1.4rem;
+  }
+}
+
+.menu-scroller {
+    overflow-y: auto;
+    width: 100%;
+    height: 100%;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    & {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+    }
+  }

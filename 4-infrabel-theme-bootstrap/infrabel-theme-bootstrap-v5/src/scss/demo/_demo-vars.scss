@@ -1,0 +1,13 @@
+:root {
+    --demo-header-height: 6.5rem;
+    --demo-side-menu-width: 28rem;
+    --demo-content-width: calc(100vw - #{var(--demo-side-menu-width)});
+  
+    @media (min-width: 1120px) {
+        --demo-content-width: 840px;
+    }
+
+  &:has(.demo-menu.--collapsed) {
+    --demo-side-menu-width: 5.6rem;
+  }
+}
