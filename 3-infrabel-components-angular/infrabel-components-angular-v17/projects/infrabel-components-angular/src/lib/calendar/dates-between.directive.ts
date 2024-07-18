@@ -24,6 +24,10 @@ export class DatesBetweenDirective implements Validator {
    */
   @Input('infDatesBetween') range: Date[] = [];
 
+  /**
+   * Creates a new instance of the DatesBetweenDirective class.
+   * @param {DatesValidatorService} datesValidator - The dates validator service.
+   */
   constructor(private datesValidator: DatesValidatorService) {}
 
   /**
