@@ -1,0 +1,60 @@
+/* Delete this file when: */
+/* -> 1st folder compilated scss is imported */
+
+
+:root {
+    --header-bar-height: 5.6rem;
+    --header-menu-height: 4.4rem;
+    --header-height: var(--header-bar-height);
+    --main-grid-maxwidth: 1920px;
+    --main-grid-gap: var(--spacing-l);
+    --main-grid-margin: var(--spacing-l);
+    --side-menu-width: 0;
+}
+:root {
+    --font-family-main: "Inter", sans-serif;
+}
+:root {
+    --shadow-s: 0 .2rem .4rem var(--theme-shadow-close);
+    --shadow-l: 0 .6rem 1.2rem var(--theme-shadow-far);
+}
+:root {
+    --radius-xs: .2rem;
+    --radius-s: .4rem;
+    --radius-m: .8rem;
+    --radius-l: 1.2rem;
+}
+@media (min-width: 768px) {
+    :root {
+        --fz-heading-1: 4.2rem;
+        --fz-heading-2: 3.4rem;
+        --fz-heading-3: 2.8rem;
+        --fz-heading-4: 2.4rem;
+        --fz-heading-5: 2rem;
+        --fz-heading-6: 1.6rem;
+    }
+}
+:root {
+    --fz-default: 1.6rem;
+    --fz-text-l: 1.8rem;
+    --fz-text-m: var(--fz-default);
+    --fz-text-s: 1.4rem;
+    --fz-text-xs: 1.2rem;
+}
+:root {
+    --spacing-auto: auto;
+    --spacing-0: 0;
+    --spacing-xs: 0.4rem;
+    --spacing-s: 0.8rem;
+    --spacing-m: 1.2rem;
+    --spacing-l: 1.6rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 2.4rem;
+    --spacing-big: 3.2rem;
+    --spacing-section-s: 4rem;
+    --spacing-section-m: 5.2rem;
+    --spacing-section-l: 6.4rem;
+    --spacing-section-xl: 8rem;
+    --spacing-section-xxl: 12rem;
+    --spacing-section-big: 16rem;
+}
