@@ -5,6 +5,17 @@ import { LoaderComponent } from '../../../../../infrabel-components-angular/src/
 import { ProgressBarModule } from 'primeng/progressbar';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/**
+ * Displays different type of loader based on type attribute.
+ * There are four spinner types: spinner, spinner-small, horizontal, vertical.
+ * Can also add text under the loader. Example usage:
+ *
+ * @example
+ * <inf-loader
+ *       type="spinner"
+ *       loadingText="Loading"
+ * />
+ */
 @Component({
   selector: 'loader-spinner',
   standalone: true,
