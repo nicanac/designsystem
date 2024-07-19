@@ -4,9 +4,19 @@ const webpack = require('webpack');
 const webpackConfig = require('../webpack.config');
 const webpackDevMiddleware = require('webpack-dev-middleware');
 const webpackHotMiddleware = require('webpack-hot-middleware');
+var livereload = require("livereload");
+var connectLiveReload = require("connect-livereload");
+
+const liveReloadServer = livereload.createServer();
+liveReloadServer.server.once("connection", () => {
+    setTimeout(() => {
+        liveReloadServer.refresh("/");
+    }, 100);
+});
 
 const app = express();
 const compiler = webpack(webpackConfig);
+app.use(connectLiveReload());
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
