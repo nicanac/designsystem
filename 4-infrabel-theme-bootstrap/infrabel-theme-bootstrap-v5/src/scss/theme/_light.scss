@@ -1,0 +1,9 @@
+ 
+:root {
+    color-scheme: light;
+    --theme-special : blue;
+    
+    // @each $key, $val in $theme-colors {
+    //     --theme-#{$key}: #{get-in-map($val, "light")};
+    // }
+}

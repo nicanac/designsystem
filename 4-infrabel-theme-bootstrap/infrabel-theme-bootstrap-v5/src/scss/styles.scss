@@ -12,17 +12,6 @@
 
 //
 // Bring in Bootstrap
-//
-
-// Option 1
-//
-// Import all of Bootstrap's CSS
-
-@import "../../node_modules/bootstrap/scss/bootstrap";
-
-// Option 2
-//
-// Place variable overrides first, then import just the styles you need. Note that some stylesheets are required no matter  what.
 
 // Toggle global options
 $enable-gradients: true;
@@ -85,14 +74,12 @@ $success: #7952b3;
 // Utilities
 @import "../../node_modules/bootstrap/scss/utilities/api";
 
-// Infrabel core style
+// Infrabel core styles
 @import "../../../../1-infrabel-designsystem/src/styles.scss";
-
 
 //
 // Custom styles
 //
-
 @import url(./components/_buttons.scss);
 @import url(./components/_nav.scss);
 @import url(./components/_side-nav.scss);
