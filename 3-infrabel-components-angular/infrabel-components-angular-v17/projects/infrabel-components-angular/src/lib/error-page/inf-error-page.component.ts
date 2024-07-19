@@ -21,6 +21,9 @@ import {
 } from '../../public-api';
 import { filter } from 'rxjs';
 
+/**
+ * A component for displaying error pages based on HTTP error status codes.
+ */
 @Component({
   selector: 'inf-error-page',
   standalone: true,
@@ -39,9 +42,22 @@ import { filter } from 'rxjs';
 export class InfErrorPageComponent implements AfterViewInit {
   @ViewChildren(InfTemplateDirective)
   templates!: QueryList<InfTemplateDirective>;
+
+  /**
+   * The HTTP error response object.
+   */
   error: HttpErrorResponse;
+
+  /**
+   * Custom error data model.
+   */
   data: ErrorDataModel;
+
+  /**
+   * A signal that holds the template reference for the error page.
+   */
   errorTemplate = signal<TemplateRef<any>>(null);
+
   private destroy$ = InfUtils.destroy();
 
   constructor(private router: Router) {
@@ -66,6 +82,12 @@ export class InfErrorPageComponent implements AfterViewInit {
     this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
   }
 
+  /**
+   * Retrieves the appropriate template based on the HTTP error status code.
+   *
+   * @param id - The HTTP error status code as a string.
+   * @returns The template reference for the error page or null if no template is found.
+   */
   getTemplate(id: string): TemplateRef<any> | null {
     if (!this.templates) return null;
     const searchedTemplate = this.templates
@@ -76,4 +98,3 @@ export class InfErrorPageComponent implements AfterViewInit {
       : this.templates.last.template;
   }
 }
-

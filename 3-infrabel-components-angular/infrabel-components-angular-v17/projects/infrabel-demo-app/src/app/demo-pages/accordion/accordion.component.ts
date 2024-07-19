@@ -12,12 +12,20 @@ import {
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
+
+/**
+ * Interface representing a list element with a name, code, and optional disabled property.
+ */
 interface ListElement {
   name: string;
   code: string;
   disabled?: boolean;
 }
 
+/**
+ * AccordionComponent is a component that demonstrates the usage of PrimeNG's Accordion module.
+ * It includes a checkbox, dropdown, and a list of cities.
+ */
 @Component({
   selector: 'demo-accordion',
   standalone: true,
@@ -39,8 +47,16 @@ interface ListElement {
 export class AccordionComponent {
   simpleCheckbox = true;
 
+  /**
+   * List of cities to populate the dropdown.
+   */
   cities: ListElement[];
+
+  /**
+   * Selected city from the dropdown.
+   */
   selectedCity1: ListElement;
+
   constructor() {
     this.cities = [
       { name: 'New York', code: 'NY' },
@@ -51,4 +67,3 @@ export class AccordionComponent {
     ];
   }
 }
-
