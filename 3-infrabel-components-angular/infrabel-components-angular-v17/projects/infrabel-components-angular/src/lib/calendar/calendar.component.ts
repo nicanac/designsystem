@@ -343,6 +343,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   @HostListener('document:click', ['$event'])
   onOutsideClick(event: MouseEvent) {
     if (
+      !this.timeOnly &&
       this.overlayPanel &&
       this.overlayPanel.container &&
       this.inputMaskField &&
