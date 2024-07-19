@@ -15,6 +15,11 @@ import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.co
 import { MenuState } from '../menu-resources/menu-state';
 import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 
+/**
+ * Represents the CatalogComponent class.
+ * This component is responsible for displaying a catalog of items.
+ * It extends the BaseMenuOverlayComponent class and implements the OnDestroy interface.
+ */
 @Component({
   selector: 'inf-catalog',
   standalone: true,
@@ -28,17 +33,44 @@ export class CatalogComponent
   extends BaseMenuOverlayComponent
   implements OnDestroy
 {
-  // btlLa
+  /**
+   * The label for the button.
+   */
   btnLabel = input.required();
+
+  /**
+   * The small label for the button.
+   */
   btnSmallLabel = input<string>();
+
+  /**
+   * The element to which the overlay should be appended.
+   */
   appendTo = input<any>();
+
+  /**
+   * Event emitted when the overlay is shown.
+   */
   onShow = output<MouseEvent>();
+
+  /**
+   * Event emitted when the overlay is hidden.
+   */
   onHide = output<MouseEvent>();
 
+  /**
+   * Constructs a new instance of the CatalogComponent class.
+   * @param el - The ElementRef instance.
+   */
   constructor(protected override el: ElementRef) {
     super(el);
   }
 
+  /**
+   * Toggles the overlay visibility.
+   * @param e - The MouseEvent that triggered the toggle.
+   * @param trigger - The trigger element for the overlay.
+   */
   toggleOverlay(e: MouseEvent, trigger?: any) {
     this.trigger = trigger || e.currentTarget || e.target;
     this.menuState.toggleOverlay(e, trigger, this.overlay());
@@ -46,6 +78,10 @@ export class CatalogComponent
     else this.onHide.emit(e);
   }
 
+  /**
+   * Hides the menu item and the overlay.
+   * @param e - The HideMenuEvent object.
+   */
   override hideItem(e: HideMenuEvent) {
     super.hideItem(e);
     if (e.item?.items) return;
