@@ -12,6 +12,9 @@ import { InfUtils } from '../inf-utils';
 import { Theme, ThemeSwitchService } from './theme-switch.service';
 import { filter } from 'rxjs';
 
+/**
+ * Represents a theme switch component.
+ */
 @Component({
   selector: 'inf-theme-switch',
   standalone: true,
@@ -25,12 +28,21 @@ export class ThemeSwitchComponent implements OnInit {
   private isAnimationFrozen = false;
   private destroy$ = InfUtils.destroy();
 
+  /**
+   * Creates an instance of ThemeSwitchComponent.
+   * @param document - The document object.
+   * @param themeService - The theme switch service.
+   * @param renderer - The renderer object.
+   */
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private themeService: ThemeSwitchService,
     private renderer: Renderer2,
   ) {}
 
+  /**
+   * Initializes the component.
+   */
   ngOnInit(): void {
     this.themeService.setStylesheet(
       this.document?.getElementById('style-mode') as HTMLLinkElement,
@@ -46,6 +58,9 @@ export class ThemeSwitchComponent implements OnInit {
       });
   }
 
+  /**
+   * Switches the theme.
+   */
   switchTheme() {
     this.freezeAnimations();
     const theme = this.isDarkTheme ? 'dark' : 'light';
@@ -59,7 +74,10 @@ export class ThemeSwitchComponent implements OnInit {
     this.isDarkTheme = theme === 'dark';
     this.themeService.setTheme(theme);
   }
-
+  /**
+   * Freezes the animations. because the animations are not working properly when the theme is switched.
+   * @param init boolean value indicating whether the animations should be frozen.
+   */
   private freezeAnimations(init = true) {
     if (!init) {
       this.renderer.removeClass(this.document.body, 'freeze-animation');
@@ -72,4 +90,3 @@ export class ThemeSwitchComponent implements OnInit {
     }
   }
 }
-
