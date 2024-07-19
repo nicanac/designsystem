@@ -1,0 +1,47 @@
+{
+  "name": "@infrabel/infrabel-theme-bootstrap",
+  "description": "Infrabel html/js library of the design systeme that include Bootstrap's source Sass and individual JavaScript plugins with Webpack.",
+  "version": "5.3.3",
+  "private": true,
+  "scripts": {
+    "start:dev": "webpack-dev-server --mode development --open",
+    "start": "node ./src/app.js",
+    "watch": "nodemon --ext *",
+    "build:sass": "webpack --mode production --stats-error-details",
+    "build": "webpack build --mode=production",
+    "test": "npm run build",
+    "clean": "rimraf dist",
+    "build:clean": "npm run clean && webpack --mode production"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "^5.3.3",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.8",
+    "@babel/preset-env": "^7.24.8",
+    "autoprefixer": "^10.4.19",
+    "babel-loader": "^9.1.3",
+    "clean-webpack-plugin": "^4.0.0",
+    "connect-livereload": "^0.6.1",
+    "css-loader": "^7.1.2",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.0",
+    "livereload": "^0.9.3",
+    "mini-css-extract-plugin": "^2.9.0",
+    "nodemon": "^3.1.4",
+    "postcss": "^8.4.39",
+    "postcss-loader": "^8.1.1",
+    "postcss-preset-env": "^9.6.0",
+    "sass": "^1.77.4",
+    "sass-loader": "^14.2.1",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.93.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-middleware": "^7.2.1",
+    "webpack-dev-server": "^5.0.4",
+    "webpack-hot-middleware": "^2.26.1"
+  }
+}
