@@ -77,10 +77,12 @@ $success: #7952b3;
 // Infrabel core styles
 @import "../../../../1-infrabel-designsystem/src/styles.scss";
 
-// Theme
+// Color Theme
 @import "theme/light";
 @import "theme/dark";
 
+// Infrabel theme base 
+@import "base/fonts";
 
 // Custom styles
 @import "components/buttons";
