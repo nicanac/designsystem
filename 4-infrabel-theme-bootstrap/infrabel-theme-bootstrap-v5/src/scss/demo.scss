@@ -1,11 +1,9 @@
 /* This SCSS is only used in the demo app. */
 
-@import url(./demo/_temp-core-vars.scss);
-@import url(./demo/_temp-color-vars.scss);
-@import url(./demo/_demo-vars.scss);
-@import url(./demo/_demo-layout.scss);
-@import url(./demo/_demo-header.scss);
-@import url(./demo/_demo-menu.scss);
+@import "demo/demo-vars";
+@import "demo/demo-layout";
+@import "demo/demo-header";
+@import "demo/demo-menu";
 
 
 

@@ -3,6 +3,10 @@ html {
     font-size: 62.5%;
 }
 
+// body {
+//   border: solid red !important;
+// }
+
 body {
     min-height: 100%;
     background-color: var(--theme-bg-page);
@@ -16,7 +20,7 @@ body {
 }
 
 
-.page-container {
+.demo-page-container {
   position: relative;
   display: flex;
 
@@ -26,13 +30,13 @@ body {
 
   }
 
-.page-content {
+.demo-page-content {
   flex-grow: 1;
 }
 
 
 
-.main {
+.demo-main {
   max-width: var(--demo-content-width);
   margin-left: auto;
   margin-right: auto;
@@ -52,7 +56,7 @@ body {
 }
 
 
-.section {
+.demo-section {
     display: grid;
     grid-template-columns: 1fr;
   
@@ -141,7 +145,7 @@ body {
   
       --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
   
-      @include media("min", 912) {
+      @media (min-width: 912px) {
         margin-left: var(--extended-box-offset);
         margin-right: var(--extended-box-offset);
       }

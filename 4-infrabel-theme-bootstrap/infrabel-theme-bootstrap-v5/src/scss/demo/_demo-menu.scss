@@ -79,7 +79,7 @@
         &.--active {
           &, &:hover {
             color: var(--theme-menu-item-active-text);
-            background-color: var(--theme-primary);
+            background-color: var(--theme-menu-item-active-surface);
             font-weight: 600;
           }
         }
