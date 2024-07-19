@@ -3,6 +3,10 @@ import { DomHandler } from 'primeng/dom';
 import { TabView, TabPanel } from 'primeng/tabview';
 import { AddTabDirective } from './add-tab-directive';
 
+/**
+ * Directive providing support for moving in the tabs using the keyboard and scroll
+ * through tabs when there is a long list of elements.
+ */
 @Directive({
   selector: '[infTabView]',
   standalone: true,
