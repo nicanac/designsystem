@@ -85,6 +85,9 @@ $success: #7952b3;
 // Utilities
 @import "../../node_modules/bootstrap/scss/utilities/api";
 
+// Infrabel core style
+@import "../../../../1-infrabel-designsystem/src/styles.scss";
+
 
 //
 // Custom styles

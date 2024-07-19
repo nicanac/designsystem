@@ -20,12 +20,33 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.scss$/,
+        test: /.scss$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+            },
+          },
+        ],
+      },
+      {
+        test: /\.(scss|css)$/,
         use: [
           MiniCssExtractPlugin.loader,
-          'css-loader',
-          'sass-loader'
-        ]
+          {
+            loader: 'css-loader',
+            options: {
+              url: false,
+            },
+          },
+          {
+            loader: 'sass-loader',
+            options: {
+              sourceMap: true, // <-- !!IMPORTANT!!
+            },
+          },
+        ],
       },
       {
         test: /\.js$/,
@@ -47,5 +68,8 @@ module.exports = {
     new webpack.HotModuleReplacementPlugin(),
     new webpack.NoEmitOnErrorsPlugin()
   ],
-  mode: 'development'
+  mode: 'development',
+  stats: {
+    errorDetails: true // Enable detailed error information
+  }
 };
