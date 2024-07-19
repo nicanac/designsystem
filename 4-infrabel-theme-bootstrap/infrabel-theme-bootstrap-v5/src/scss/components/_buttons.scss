@@ -36,3 +36,9 @@
             box-shadow: var(--shadow-s);
     }
 }
+
+
+.btn-link,
+.btn.btn-link {
+    @include make-btn-link;
+}
