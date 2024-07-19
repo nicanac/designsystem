@@ -13,3 +13,26 @@
         @include make-btn('text');
     }
 } 
+
+
+.btn-icon {
+    @include btn-base('circle');
+    background-image: none;
+
+    &-primary {
+        @include make-btn('primary', 'circle');
+
+    }
+    &-secondary {
+        @include make-btn('secondary', 'circle');
+    }
+    &-text {
+        @include make-btn('text', 'circle');
+    }
+} 
+
+.--floating {
+    &[class*="btn"] {
+            box-shadow: var(--shadow-s);
+    }
+}
