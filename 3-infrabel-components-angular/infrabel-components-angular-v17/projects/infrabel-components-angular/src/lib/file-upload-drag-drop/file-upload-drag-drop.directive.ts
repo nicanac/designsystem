@@ -3,6 +3,12 @@ import { Observable } from 'rxjs';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { FileUpload } from 'primeng/fileupload';
 
+/**
+ * Custom directive for the upload component.
+ * This directive adds drag & drop functionality for the primeng file upload component.
+ * Hides default element and shows dragged element if there is a drag over event.
+ * Shows default element and hides dragged element otherwise.
+ */
 @Directive({
   selector: '[infFileUploadDragDrop]',
   standalone: true
@@ -18,11 +24,20 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
   private dragOver = signal(false);
   private dragOver$: Observable<boolean>;
 
+   /**
+   * Creates a new instance of the FileUploadDrag&DropDirective class.
+   * @param fileUpload - The file upload component.
+   * @param elementRef - The elementRef.
+   * @param renderer - The renderer2.
+   */
   constructor(
     private fileUpload: FileUpload,
     private elementRef: ElementRef,
     private renderer: Renderer2) {}
 
+  /**
+   * Called after Angular has initialized all data-bound properties of the directive to create an observable on drag over signal (boolean) and subscribes to it.
+   */
   ngOnInit() {
     if (!this.fileUpload.disabled) {
       this.dragOver$ = toObservable(this.dragOver, { injector: this.injector });
@@ -30,6 +45,12 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Called after Angular has fully initialized the directive's view.
+   * Adds event listeners on drag over, drag leave and drop events of file upload componant.
+   * Initializes drag over signal to false.
+   * Drag over is true if there is a drag over event, false otherwise.
+   */
   ngAfterViewInit(): void {
 
     if (!this.fileUpload.disabled) {
@@ -52,6 +73,12 @@ export class FileUploadDragDropDirective implements OnInit, AfterViewInit {
       }
     }
   }
+
+  /**
+   * Check if the drag event is inside the content element of the upload file component.
+   * @param event - Drag event.
+   * @returns True if drag event is inside, false otherwise.
+   */
 
   isMouseInDropZone(event: DragEvent): boolean {
     const targetElement = this.fileUpload.content.nativeElement;

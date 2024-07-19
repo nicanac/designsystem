@@ -17,20 +17,68 @@ import { InfUtils } from '../inf-utils';
 import { DOCUMENT } from '@angular/common';
 import { TranslocoService } from '@jsverse/transloco';
 
+/**
+ * Custom directive for the table pagination and paginator primeng component.
+ * This directive adds features to pagination such as styling, the number of page links based on screen size, and scrolling of a paginated table according to page changes.
+ *
+ * For the table pagination :
+ * - Enable "paginator" property of "dt" table : [paginator]="true".
+ * - The implicit table paginator isn't shown.
+ * - So a paginator with the paginator directive have to be added.
+ * - Link these paginator with the "dt" table : [table]="dt".
+ *
+ *
+ *              <p-table
+ *                #dt
+ *                [columns]="cols"
+ *                [value]="cars"
+ *                [paginator]="true"
+ *                [rows]="5"
+ *              >
+ *                ...
+ *              </p-table>
+ *              <p-paginator
+ *                [showFirstLastIcon]="true"
+ *                [showCurrentPageReport]="true"
+ *                infPaginator
+ *                [table]="dt"
+ *              >
+ *              </p-paginator>
+ *
+ */
 @Directive({
   selector: '[infPaginator]',
   standalone: true,
 })
 export class PaginatorDirective implements OnInit, AfterViewInit {
+  /**
+   * Number of page links to display on desktop.
+   */
   desktopPageLinksSize = 5;
+
+  /**
+   * Number of page links to display on tablet.
+   */
   tabletMobilePageLinksSize = 3;
 
+  /**
+   * Subject on window resizing.
+   */
   resize$ = new Subject<void>();
+
   private destroy$ = InfUtils.destroy();
   private window: Window;
   private _table: Table;
   private translocoService = inject(TranslocoService);
 
+  /**
+   * Creates a new instance of the PaginatorDirective class.
+   * @param paginator - The paginator component.
+   * @param elementRef - The element ref.
+   * @param renderer - The renderer2.
+   * @param changeDetectorRef - The change detector ref.
+   * @param document - The document.
+   */
   constructor(
     private paginator: Paginator,
     private elementRef: ElementRef,
@@ -41,20 +89,33 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.window = document.defaultView;
   }
 
+  /**
+   * Get the primeng table component linked to paginator.
+   */
   get table() {
     return this._table;
   }
 
+  /**
+   * Set a primeng table component to link to the paginator.
+   */
   @Input() set table(val: Table) {
     this._table = val;
     this.addTablePaginatorAttributes();
   }
 
+  /**
+   * Decorator listens for the resize event on the window object.
+   */
   @HostListener('window:resize')
   onResize(): void {
     this.resize$.next();
   }
 
+  /**
+   * Called after Angular has initialized all data-bound properties of the directive.
+   * Adds infrabel attributes, adapts table on page change and determines the page link size.
+   */
   ngOnInit(): void {
     this.translocoService
       .selectTranslation()
@@ -72,6 +133,10 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
       .subscribe(() => this.determinePageLinkSize());
   }
 
+  /**
+   * Called after Angular has fully initialized the directive's view.
+   * Add a p-paginator-element-list element.
+   */
   ngAfterViewInit() {
     const referenceElement = this.elementRef.nativeElement.querySelector(
       '.p-paginator-current',
