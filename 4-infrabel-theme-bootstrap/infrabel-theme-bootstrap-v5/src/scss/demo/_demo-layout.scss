@@ -43,6 +43,12 @@ body {
   padding-bottom: 100px;
   padding-left: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
   padding-right: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
+  padding-top: 3rem;
+
+  &:has(.section-title),
+  &:has(.demo-section.--full) {
+    padding-top: 0;
+  }
 
   @media (min-width: 768px) {
     body:has(.side-menu) & {
@@ -50,7 +56,7 @@ body {
     }
   }
 
-  &:has(.section.--full.--center:only-child) {
+  &:has(.demo-section.--full:only-child) {
     padding-bottom: 0;
   }
 }
