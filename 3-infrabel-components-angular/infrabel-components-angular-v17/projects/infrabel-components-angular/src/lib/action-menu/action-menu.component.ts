@@ -50,6 +50,7 @@ export class ActionMenuComponent
 {
   /**
    * Used to determine if an input in the menu is an input switch
+   * <example-url>https://tst-example.infrabel.be/designsystemng/action-menu</example-url>
    * @example
    * <inf-action-menu ... >
    *     <ng-template infTemplate="itemSwitch">

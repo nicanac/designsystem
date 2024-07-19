@@ -9,6 +9,11 @@ import { InputNumber } from 'primeng/inputnumber';
 import { InfUtils } from '../inf-utils';
 import { NgModel } from '@angular/forms';
 
+/**
+ * Directive for a counter component.
+ * This directive enhances the functionality of an input element to behave as a counter.
+ * It provides buttons to increment and decrement the value of the input.
+ */
 @Directive({
   selector: '[infCounter]',
   standalone: true,
@@ -36,6 +41,10 @@ export class CounterDirective implements AfterViewInit {
     });
   }
 
+  /**
+   * Sets the size of the counter.
+   * @param val - A boolean value indicating whether the counter should be small.
+   */
   @Input({ transform: booleanAttribute }) set small(val: boolean) {
     if (val) this.inputNumber.styleClass = 'p-inputnumber--small';
   }
@@ -49,6 +58,10 @@ export class CounterDirective implements AfterViewInit {
     );
   }
 
+  /**
+   * Event handler for the mouse down event on the decrement button.
+   * @param event - The mouse event object.
+   */
   onDownButtonMouseDown(event: MouseEvent) {
     if (event.button === 2) {
       this.inputNumber.clearTimer();
@@ -61,6 +74,10 @@ export class CounterDirective implements AfterViewInit {
     }
   }
 
+  /**
+   * Event handler for the mouse down event on the increment button.
+   * @param event - The mouse event object.
+   */
   onUpButtonMouseDown(event: MouseEvent) {
     if (event.button === 2) {
       this.inputNumber.clearTimer();

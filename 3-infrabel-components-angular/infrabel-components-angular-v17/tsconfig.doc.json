@@ -1,0 +1,25 @@
+{
+    "include": ["projects/infrabel-components-angular/src/**/*.ts"],
+    "exclude": ["src/test.ts", "src/**/*.spec.ts"],
+    "compilerOptions": {
+        "emitDecoratorMetadata": true
+      },
+      "navTabConfig": [
+        {
+            "id": "example",
+            "label": "Overview",
+        },
+        {
+            "id": "info",
+            "label": "API"
+        },
+        {
+            "id": "source",
+            "label": "Source"
+        },
+        {
+            "id": "tree",
+            "label": "DOM Tree"
+        }
+    ],
+}

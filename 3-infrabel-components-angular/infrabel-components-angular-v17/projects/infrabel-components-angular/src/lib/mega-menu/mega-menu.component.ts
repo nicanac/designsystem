@@ -12,6 +12,24 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 import { BaseMenuOverlayComponent } from '../menu-resources/base-menu-overlay.component';
 import { NavComponent } from '../nav/nav.component';
 
+/**
+ * Represents a mega menu component.
+ *
+ * @remarks
+ * This component is responsible for rendering a mega menu, which is a large dropdown menu typically used in navigation bars.
+ * It extends the `BaseMenuOverlayComponent` class and implements the `OnDestroy` interface.
+ *
+ * @example
+ * ```html
+ * <inf-mega-menu></inf-mega-menu>
+ * ```
+ *
+ * @publicApi
+ */
+/**
+ * Represents the MegaMenuComponent which is a custom Angular component used for displaying a mega menu.
+ * It extends the BaseMenuOverlayComponent and implements the OnDestroy interface.
+ */
 @Component({
   selector: 'inf-mega-menu',
   standalone: true,
@@ -32,5 +50,8 @@ export class MegaMenuComponent
   extends BaseMenuOverlayComponent
   implements OnDestroy
 {
+  /**
+   * Represents the HostBinding decorator that adds the 'header-menu' class to the component.
+   */
   @HostBinding('class.header-menu') headerMenuClass = true;
 }
