@@ -27,23 +27,23 @@ import { TranslocoService } from '@jsverse/transloco';
  * - So a paginator with the paginator directive have to be added.
  * - Link these paginator with the "dt" table : [table]="dt".
  *
- *
- *              <p-table
- *                #dt
- *                [columns]="cols"
- *                [value]="cars"
- *                [paginator]="true"
- *                [rows]="5"
- *              >
- *                ...
- *              </p-table>
- *              <p-paginator
- *                [showFirstLastIcon]="true"
- *                [showCurrentPageReport]="true"
- *                infPaginator
- *                [table]="dt"
- *              >
- *              </p-paginator>
+ * @example
+ * <p-table
+ *   #dt
+ *   [columns]="cols"
+ *   [value]="cars"
+ *   [paginator]="true"
+ *   [rows]="5"
+ * >
+ *    ...
+ * </p-table>
+ * <p-paginator
+ *   [showFirstLastIcon]="true"
+ *   [showCurrentPageReport]="true"
+ *   infPaginator
+ *   [table]="dt"
+ * >
+ * </p-paginator>
  *
  */
 @Directive({
