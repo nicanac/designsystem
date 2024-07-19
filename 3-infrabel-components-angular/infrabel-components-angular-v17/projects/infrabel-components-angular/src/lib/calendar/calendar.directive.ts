@@ -42,6 +42,10 @@ export class CalendarDirective implements AfterViewInit {
     this.calendar.firstDayOfWeek = 1;
   }
 
+  /**
+   * Called after Angular has fully initialized the directive's view.
+   * Adds hour, minute and second units on the time part of the calendar.
+   */
   ngAfterViewInit(): void {
     if (this.calendar.showTime) {
       this.hourSpanUnit = this.createSpanUnit();
