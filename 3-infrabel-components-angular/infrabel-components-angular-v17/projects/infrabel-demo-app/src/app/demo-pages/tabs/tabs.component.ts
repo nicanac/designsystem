@@ -10,6 +10,12 @@ import {
   TagSetEditComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 
+/**
+ * TabsComponent is a component that demonstrates the usage of PrimeNG's TabViewModule.
+ * Different states and styles of tabs are implemented such as the standard dynamic
+ * tabs, tab disabled state, multiple tabs with a scroll option to display the complete list,
+ * tabs with icons, delete option, tags in the name and a function to dynamically add a tab.
+ */
 @Component({
   selector: 'demo-tabs',
   standalone: true,
@@ -27,8 +33,17 @@ import {
 })
 export class TabsComponent {
   @ViewChildren(TemplateRef) templates: QueryList<TemplateRef<Object>>;
+  /**
+   * The index is used for adding new tabs dynamically
+   */
   index = 0;
+  /**
+   * @ignore
+   */
   singleDemo: Tag[] = [{ label: 'Technician', icon: null, disabled: false }];
+  /**
+   * Example of a simple tab array
+   */
   defaultTabs: any = [
     {
       header: 'Tab 1',
@@ -43,6 +58,9 @@ export class TabsComponent {
       content: 'Default content 3',
     },
   ];
+  /**
+   * Example of a simple tab array used for the dynamic add feature
+   */
   tabs: any = [
     {
       header: 'Tab 1',
@@ -57,8 +75,12 @@ export class TabsComponent {
       content: 'Default content 3',
     },
   ];
+
   lastIndex = this.tabs.length;
 
+  /**
+   * Dynamically adds a new tab to the tabs array
+   */
   addTab() {
     this.tabs.push({
       header: 'Added Tab' + this.lastIndex++,
@@ -70,6 +92,11 @@ export class TabsComponent {
     }, 0);
   }
 
+  /**
+   * Used to remove the last added tab when leaving the demo page
+   * @ignore
+   * @param event
+   */
   handleClose(event: any) {
     this.tabs.splice(event.index, 1);
     this.index = this.tabs.length;

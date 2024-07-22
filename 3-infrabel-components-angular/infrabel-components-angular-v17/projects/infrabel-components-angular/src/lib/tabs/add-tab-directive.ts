@@ -8,6 +8,9 @@ import {
   OnDestroy,
 } from '@angular/core';
 
+/**
+ * Directive adding an add icon to the tab list to dynamically add a new tab
+ */
 @Directive({
   selector: '[infAddTab]',
   standalone: true,
