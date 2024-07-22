@@ -22,6 +22,10 @@ import {
 } from './models';
 import { LinkComponent } from '../link/link.component';
 
+/**
+ * Common base (by inheritance) for SideMenuComponent, MegaMenuMobileComponent, BaseMenuOverlayComponent. It should never be used directly in a project.
+ */
+
 @Component({
   standalone: true,
   imports: [Button, LinkComponent, NgClass, NgTemplateOutlet],
@@ -31,28 +35,53 @@ import { LinkComponent } from '../link/link.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BaseMenuComponent {
+  /**
+   * The CSS class(es) to be applied to the menu component.
+   */
   styleClass = input('');
-  showSearchNav = input(false, {
-    transform: (value: boolean | string) =>
-      typeof value === 'string' ? value === '' : value,
-  });
-  showLang = input(true, {
-    transform: (value: boolean | string) =>
-      typeof value === 'string' ? value === '' : value,
-  });
-  onClickItem = output<ToggleItemEvent>();
-  onShowItem = output<ShowMenuEvent>();
-  onHideItem = output<HideMenuEvent>();
+
+  /**
+   * Array of menu items for the inherited menucomponents.
+   */
   model: ModelSignal<InfMenuItem[]> = model([]);
+  /**
+   * The processed model of the menu.
+   * It is computed based on the menu state and the current model.
+   */
   processedModel = computed(() => this.menuState.processItems(this.model()));
+  /**
+   * Event emitter for the toggle item event.
+   * @event onClickItem
+   * @type {EventEmitter<ToggleItemEvent>}
+   */
+  onClickItem = output<ToggleItemEvent>();
+  /**
+   * Event emitter for showing a menu item.
+   *
+   * @remarks
+   * This event emitter is used to emit events when a menu item needs to be shown.
+   *
+   * @typeParam T - The type of the event payload.
+   */
+  onShowItem = output<ShowMenuEvent>();
+  /**
+   * Event emitter for hiding the menu item.
+   */
+  onHideItem = output<HideMenuEvent>();
   isInputSearch = false;
 
+  /**
+   * Represents the state of the menu.
+   */
   readonly menuState = inject(MenuState);
 
   protected activeItem = signal<any>(null);
 
-  constructor() {}
-
+  /**
+   * Toggles the visibility of a menu item.
+   *
+   * @param e - The toggle item event containing the item and event information.
+   */
   toggleMenuItem(e?: ToggleItemEvent) {
     const item = e ? e.item : undefined;
     const event = e ? e.event : undefined;
@@ -79,6 +108,10 @@ export class BaseMenuComponent {
     this.onHideItem.emit(e);
   }
 
+  /**
+   * Handles the click event of a menu item.
+   * @param e - The toggle item event containing the event and the clicked item.
+   */
   clickItem(e: ToggleItemEvent) {
     this.isInputSearch = false;
     const { event, item } = e;
@@ -92,6 +125,10 @@ export class BaseMenuComponent {
     this.toggleMenuItem(e);
   }
 
+  /**
+   * Handles the keydown event for the menu item.
+   * @param e - The keydown event object.
+   */
   keydown(e: KeydownEvent) {
     const { event, btn } = e;
     if (event.key === 'Escape') {

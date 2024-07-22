@@ -11,7 +11,7 @@ import { NgModel } from '@angular/forms';
 
 /**
  * Directive for a counter component.
- * This directive enhances the functionality of an input element to behave as a counter.
+ * This directive enhances the functionality of the `<p-inputNumber>` element to behave as a counter.
  * It provides buttons to increment and decrement the value of the input.
  */
 @Directive({

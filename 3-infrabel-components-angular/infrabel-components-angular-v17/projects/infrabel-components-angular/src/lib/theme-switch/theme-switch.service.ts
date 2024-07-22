@@ -4,6 +4,9 @@ import { DOCUMENT } from '@angular/common';
 import { BehaviorSubject, fromEvent, take } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 export type Theme = 'dark' | 'light';
+/**
+ * Service responsible for managing the theme switching functionality. It observes changes from the OS switch mode, stores and provides the desired theme in localStorage, and updates the stylesheets accordingly.
+ */
 @Injectable({
   providedIn: 'root',
 })
@@ -30,6 +33,12 @@ export class ThemeSwitchService {
         this.setTheme(e.matches ? 'light' : 'dark');
       });
   }
+  /**
+   * Gets the current theme.
+   * The theme is determined based on the user's preference or the default theme.
+   *
+   * @returns The current theme.
+   */
   get theme(): Theme {
     const themeMediaPreference = this.window.matchMedia(
       '(prefers-color-scheme: light)',
@@ -50,6 +59,11 @@ export class ThemeSwitchService {
     this._prevTheme = theme;
   }
 
+  /**
+   * Sets the theme for the application and updates the stylesheet accordingly.
+   *
+   * @param theme - The theme to be set.
+   */
   public setTheme(theme: Theme): void {
     this.prevTheme = theme;
     // if (this.getTheme() === theme) return;
@@ -58,6 +72,11 @@ export class ThemeSwitchService {
     this.updateStylesheet();
   }
 
+  /**
+   * Sets the stylesheet for the theme switch service.
+   * If the provided stylesheet is already set for the current theme, no action is taken.
+   * @param stylesheet - The HTMLLinkElement representing the stylesheet to be set.
+   */
   setStylesheet(stylesheet: HTMLLinkElement) {
     if (stylesheet?.href.includes(this.theme)) return;
     this.stylesheet = stylesheet;

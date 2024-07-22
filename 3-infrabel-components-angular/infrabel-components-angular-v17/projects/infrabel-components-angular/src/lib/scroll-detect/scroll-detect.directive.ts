@@ -13,15 +13,10 @@ import { InfUtils } from '../../public-api';
  * Directive for detecting scroll events.
  *
  * @usageNotes
- * To use this directive, add `[infScrollDetect]` to an HTML element.
+ * To use this directive, add `[infScrollDetect]` to an HTML element (usually a `<p-sidebar />` or a `<p-table />`).
  *
  * @publicApi
  */
-@Directive({
-  selector: '[infScrollDetect]',
-  standalone: true,
-})
-export class ScrollDetectDirective implements AfterViewInit {
 @Directive({
   selector: '[infScrollDetect]',
   standalone: true,
@@ -50,12 +45,12 @@ export class ScrollDetectDirective implements AfterViewInit {
     this._host = val;
   }
 
-  @HostListener('window:resize')
   /**
    * Triggers the toggleScrollable method when the window is resized.
    *
    * @return {void} Does not return anything.
    */
+  @HostListener('window:resize')
   onResize(): void {
     this.toggleScrollable();
   }

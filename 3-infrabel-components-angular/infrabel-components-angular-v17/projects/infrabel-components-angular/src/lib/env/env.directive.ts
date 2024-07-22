@@ -8,6 +8,9 @@ import {
   input,
 } from '@angular/core';
 
+/**
+ * Represents the environment groups.
+ */
 export enum EnvironmentGroup {
   NONE = '',
   DEV = 'DEV',
@@ -16,8 +19,17 @@ export enum EnvironmentGroup {
   PRE = 'PRE',
 }
 
+/**
+ * Represents the CSS environment variable.
+ */
 interface CssEnvVar {
+  /**
+   * The color of the environment.
+   */
   envColor: string;
+  /**
+   * The opacity of the environment.
+   */
   envOpacity: string;
 }
 
@@ -41,6 +53,11 @@ export class EnvDirective implements AfterViewInit {
    * The label for the environment, displayed in the tag.
    */
   envLabel = input<string>(undefined);
+  /**
+   * The computed key based on the environment group.
+   * If the environment group is not a string, it returns the lowercase value of EnvironmentGroup.NONE.
+   * Otherwise, it returns the lowercase value of the environment group.
+   */
   key = computed(() => {
     const envGroup = this.envGroup();
     if (typeof envGroup !== 'string')
@@ -48,6 +65,9 @@ export class EnvDirective implements AfterViewInit {
     return this.envGroup()?.toLowerCase();
   });
 
+  /**
+   * The HTMLDivElement element that represents the tag.
+   */
   tag: HTMLDivElement;
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
@@ -84,6 +104,11 @@ export class EnvDirective implements AfterViewInit {
   ngAfterViewInit(): void {
     this.addTag();
   }
+  /**
+   * Adds a tag to the logo container element.
+   * If the element or tag already exists, the method returns early.
+   * If the logo container element is not found, an error is logged.
+   */
   private addTag() {
     if (!this.el.nativeElement || !!this.tag) return;
     const logoContainer = this.el.nativeElement.querySelector('.env-logo');
@@ -98,6 +123,10 @@ export class EnvDirective implements AfterViewInit {
       );
   }
 
+  /**
+   * Updates the style of the element based on the current environment key.
+   * If the key is empty or undefined, the style is removed.
+   */
   private updateStyle() {
     const key = this.key();
     if (!this.el) return;
@@ -111,6 +140,11 @@ export class EnvDirective implements AfterViewInit {
     );
   }
 
+  /**
+   * Handles the tag based on the environment group and label.
+   * If there is no environment group, the tag will be hidden.
+   * If there is an environment group, the tag will be shown and its inner text will be set to the environment label or the environment group itself.
+   */
   private handleTag() {
     const envGroup: EnvironmentGroup = this.envGroup();
     const envLabel = this.envLabel();

@@ -13,7 +13,8 @@ import { Theme, ThemeSwitchService } from './theme-switch.service';
 import { filter } from 'rxjs';
 
 /**
- * Represents a theme switch component.
+ * Represents a theme switch component. If no theme has been previously selected and if OS has no selected mode, default theme is light.
+ * Uses ThemeSwitchService to get the current theme from LocalStorage and switch between light and dark mode.
  */
 @Component({
   selector: 'inf-theme-switch',
@@ -90,3 +91,4 @@ export class ThemeSwitchComponent implements OnInit {
     }
   }
 }
+

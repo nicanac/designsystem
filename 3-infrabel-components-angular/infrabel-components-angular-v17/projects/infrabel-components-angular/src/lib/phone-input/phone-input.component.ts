@@ -29,19 +29,33 @@ import { DropdownModule } from 'primeng/dropdown';
 import { JsonPipe, LowerCasePipe, NgClass } from '@angular/common';
 import { ChangeData } from './change-data.model';
 import { LocalPhoneUtils } from './local-phone-utils';
+/**
+ * Represents a country.
+ */
 export interface Country {
+  /** Name of the country. */
   name: string;
+  /** Code of the country, usually 2 letters in lowercase. */
   iso2: string;
+  /** Dial code of the country, usually 2 or 3 digits. */
   dialCode: string;
+  /** @ignore */
   priority: number;
+  /** @ignore */
   areaCodes?: string[];
+  /** @ignore */
   htmlId: string;
+  /** @ignore */
   flagClass: string;
+  /** Placeholder of the country number: a full number with dial code, or just the number. */
   placeHolder: {
     withDialCode: string;
     withoutDialCode: string;
   }[];
 }
+/**
+ * Represents a phone input component.
+ */
 @Component({
   // tslint:disable-next-line: component-selector
   selector: 'inf-phone-input',
@@ -75,32 +89,94 @@ export interface Country {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PhoneInputComponent implements OnInit {
+  /**
+   * Array of preferred countries to be displayed in the phone input component dropdown.
+   */
   onlyCountries = input<Array<string>>([]);
+  /**
+   * The ID of the input element.
+   */
   inputId = input.required();
+  /**
+   * Indicates whether the input is required or not.
+   * @default false
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-phone-input required />
+   * ```
+   */
   required = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+  /**
+   * Determines whether the dial code should be merged.
+   * @defaultValue `false`
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-phone-input mergeDialCode />
+   * ```
+   */
   mergeDialCode = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+  /**
+   * Determines whether the placeholder should be disabled or not.
+   *
+   * @defaultValue `false`
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-phone-input disablePlaceHolder />
+   * ```
+   */
   disablePlaceHolder = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
 
+  /**
+   * The type of phone number for the phone input component. Can be either `PhoneNumberType.FIXED_LINE_OR_MOBILE`, `PhoneNumberType.MOBILE` or `PhoneNumberType.FIXED_LINE`.
+   * @defaultValue `PhoneNumberType.FIXED_LINE_OR_MOBILE`
+   */
   phoneType = model<lpn.PhoneNumberType>(
     lpn.PhoneNumberType.FIXED_LINE_OR_MOBILE,
   );
+  /**
+   * The format of the phone number. Can be either `PhoneNumberFormat.INTERNATIONAL` or `PhoneNumberFormat.NATIONAL`.
+   * @defaultValue `PhoneNumberFormat.INTERNATIONAL`
+   */
   numberFormat = input<lpn.PhoneNumberFormat>(
     lpn.PhoneNumberFormat.INTERNATIONAL,
   );
+  /**
+   * The selected country code for the phone input component.
+   * It represents the country code of the selected country.
+   * @defaultValue `CountryISO.Belgium`
+   */
   selectedCountryCode = model<string>(CountryISO.Belgium);
 
+  /**
+   * Represents the output event emitted when the selected country changes.
+   * @typeParam Country - The type of the country object.
+   */
   countryChange = output<Country>();
+  /**
+   * Event emitter for the focus event.
+   */
   onFocus = output<Event>();
+  /**
+   * Event emitted when the input loses focus.
+   */
   onBlur = output<Event>();
+  /**
+   * Represents the event emitter for the change data event.
+   * @typeParam T - The type of data emitted by the event.
+   */
+  onChangeData = output<ChangeData>();
   isTouched = signal(false);
   isBlurred = signal(false);
   focused = signal(false);
@@ -126,13 +202,24 @@ export class PhoneInputComponent implements OnInit {
         return 'infrabel.phone.fixedOrMobile';
     }
   });
+  /**
+   * The computed property that returns the help text for the phone input component.
+   * It resolves the help text based on the phone number type.
+   *
+   * @returns The help text for the phone input component.
+   */
   helpTextPhone1 = computed(() =>
     this.resolveHelpTextPhone(lpn.PhoneNumberType.FIXED_LINE),
   );
+  /**
+   * The computed property that returns the help text for the phone input component.
+   * It resolves the help text based on the phone number type (in this case, mobile).
+   *
+   * @returns The help text for the phone input component.
+   */
   helpTextPhone2 = computed(() =>
     this.resolveHelpTextPhone(lpn.PhoneNumberType.MOBILE),
   );
-  onChangeData = output<ChangeData>();
   selectedCountry = computed<Country>(() => this.resolveSelectedCountry());
 
   constructor() {}
@@ -160,6 +247,11 @@ export class PhoneInputComponent implements OnInit {
     }
   }
 
+  /**
+   * Updates the selected country code and triggers a phone number change when a country is selected from the dropdown.
+   * @param e - The event object containing the selected country.
+   * @param el - The element to focus after updating the selected country code.
+   */
   selectCountryFromDropdown(e: any, el: { focus: () => void }): void {
     const country: Country = e.value;
     this.selectedCountryCode.set(country.iso2);
@@ -167,6 +259,11 @@ export class PhoneInputComponent implements OnInit {
     el.focus();
   }
 
+  /**
+   * Updates the phone number value and triggers the necessary change events.
+   * @param val - The new phone number value.
+   * @returns void
+   */
   changePhoneNumber(val: string): void {
     if (!val) {
       this.value = null;
@@ -183,11 +280,20 @@ export class PhoneInputComponent implements OnInit {
     this.markAsTouched();
   }
 
+  /**
+   * Handles the focus event when the input field is focused.
+   * @param event - The focus event object.
+   */
   onInputFocus(event: Event) {
     this.focused.set(true);
     this.onFocus.emit(event);
   }
 
+  /**
+   * Handles the blur event when the input loses focus.
+   * Sets the focused state to false, marks the input as blurred, and emits the blur event.
+   * @param event - The blur event object.
+   */
   onInputBlur(event: Event) {
     this.focused.set(false);
     this.isBlurred.set(true);
@@ -195,6 +301,12 @@ export class PhoneInputComponent implements OnInit {
     this.onBlur.emit(event);
   }
 
+  /**
+   * Handles the key press event for the input field.
+   * Only allows certain characters and key combinations.
+   *
+   * @param event - The keyboard event object.
+   */
   inputKeyPress(event: KeyboardEvent): void {
     const allowedChars = /[0-9\+\-\(\)\ ]/;
     const allowedCtrlChars = /[axcv]/; // Allows copy-pasting
@@ -219,10 +331,20 @@ export class PhoneInputComponent implements OnInit {
     }
   }
 
+  /**
+   * Sets the disabled state of the phone input component.
+   * @param isDisabled - A boolean value indicating whether the component should be disabled or not.
+   */
   setDisabledState(isDisabled: boolean): void {
     this.disabled.set(isDisabled);
   }
 
+  /**
+   * Validates the phone input control.
+   *
+   * @param control - The form control to validate.
+   * @returns The validation result.
+   */
   validate(control: FormControl) {
     const value: ChangeData = control.value;
     if (this.required() && (!value || !value?.rawNumber)) {
@@ -295,6 +417,15 @@ export class PhoneInputComponent implements OnInit {
     });
   }
 
+  /**
+   * Resolves the placeholder text for the phone input component.
+   * If the phone type is not provided or is not a number, an error is logged.
+   * If the placeholder is disabled or the selected country does not have a placeholder,
+   * an empty string is returned.
+   * Otherwise, the placeholder text is obtained based on the phone type and returned.
+   *
+   * @returns The resolved placeholder text for the phone input component.
+   */
   private resolvePlaceholder() {
     if (typeof this.phoneType() !== 'number' && !this.phoneType()) {
       console.error('phone type should not be empty');
@@ -310,6 +441,11 @@ export class PhoneInputComponent implements OnInit {
     return this.getPhoneTextByCountry(this.phoneType());
   }
 
+  /**
+   * Resolves the help text for the phone input based on the phone type.
+   * @param phoneType - The type of phone number.
+   * @returns The help text for the phone input.
+   */
   private resolveHelpTextPhone(phoneType: lpn.PhoneNumberType) {
     if (!this.selectedCountry()?.placeHolder) return '';
     if (this.phoneType() !== lpn.PhoneNumberType.FIXED_LINE_OR_MOBILE) {
@@ -320,12 +456,21 @@ export class PhoneInputComponent implements OnInit {
     return this.getPhoneTextByCountry(phoneType);
   }
 
+  /**
+   * Returns the phone text based on the provided phone type.
+   * @param phoneType - The type of phone number.
+   * @returns The phone text with or without dial code based on the selected country.
+   */
   private getPhoneTextByCountry(phoneType: lpn.PhoneNumberType) {
     return this.mergeDialCode()
       ? this.selectedCountry().placeHolder[phoneType].withDialCode
       : this.selectedCountry().placeHolder[phoneType].withoutDialCode;
   }
 
+  /**
+   * Resolves the selected country based on the selected country code.
+   * @returns The selected country object or undefined if the countries list is missing or the selected country code is empty.
+   */
   private resolveSelectedCountry() {
     if (!this.allCountries) {
       console.error('Countries list is missing');
