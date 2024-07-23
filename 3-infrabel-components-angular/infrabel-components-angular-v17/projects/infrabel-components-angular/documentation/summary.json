@@ -6,5 +6,9 @@
   {
     "title": "Icons",
     "file": "icons.doc.md"
+  },
+  {
+    "title": "PrimeNG components",
+    "file": "prime-ng.doc.md"
   }
 ]
