@@ -6,5 +6,67 @@
   {
     "title": "Icons",
     "file": "icons.doc.md"
+  },
+  {
+    "title": "Styles",
+    "file": "styles/styles.md",
+    "children": [
+      {
+        "title": "Layout",
+        "file": "styles/layouts/layouts.md",
+        "children": [
+          {
+            "title": "Sidebar layout",
+            "file": "styles/layouts/sidebar-layout.md"
+          },
+          {
+            "title": "Centred layout",
+            "file": "styles/layouts/centred-layout.md"
+          }
+        ]
+      },
+      {
+        "title": "Utility classes",
+        "file": "styles/utility-classes/utility-classes.md",
+        "children": [
+          {
+            "title": "Border radius",
+            "file": "styles/utility-classes/border-radius.md"
+          },
+          {
+            "title": "Colors",
+            "file": "styles/utility-classes/colors.md"
+          },
+          {
+            "title": "Flags",
+            "file": "styles/utility-classes/flags.md"
+          },
+          {
+            "title": "Flex",
+            "file": "styles/utility-classes/flex.md"
+          },
+          {
+            "title": "Grid",
+            "file": "styles/utility-classes/grid.md"
+          },
+          {
+            "title": "Hidden elements",
+            "file": "styles/utility-classes/hidden-elements.md"
+          },
+          {
+            "title": "Media query prefixes",
+            "file": "styles/utility-classes/media-query.md"
+          },
+          {
+            "title": "Spacing",
+            "file": "styles/utility-classes/spacing.md"
+          },
+          {
+            "title": "Typography",
+            "file": "styles/utility-classes/typography.md"
+          }
+        ]
+      }
+    ]
   }
 ]
