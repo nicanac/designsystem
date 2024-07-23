@@ -10,12 +10,19 @@ import { Country } from './phone-input.component';
  * Represents the data for a phone number change.
  */
 export class ChangeData {
+  /** Raw phone number */
   rawNumber: string;
+  /** International number (with dial code) */
   internationalNumber: string;
+  /** National number  (without dial code) */
   nationalNumber: string;
+  /** Number formatted in e164 */
   e164Number: string;
+  /** Code of the country, usually 2 letters in lowercase. */
   countryCode: string | undefined;
+  /** Dial code, usually 2 or 3 digits. */
   dialCode: string;
+  /** Number without dial code */
   numberWithoutDial: string;
 
   /**
