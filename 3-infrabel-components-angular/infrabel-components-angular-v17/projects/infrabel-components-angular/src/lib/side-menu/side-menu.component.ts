@@ -82,6 +82,9 @@ export class SideMenuComponent
   extends BaseMenuComponent
   implements OnInit, OnDestroy
 {
+  /**
+   * Sets 'side-menu' class to the component.
+   */
   @HostBinding('class.side-menu') sideMenuClass = true;
   /**
    * The title for the logo
@@ -167,6 +170,9 @@ export class SideMenuComponent
    * In order to be displayed, should be used with showNotifications
    */
   notifications = input<Notification[]>();
+  /**
+   * The number of unread items.
+   */
   unreadNumber = '0';
 
   nav = viewChild<NavComponent>('nav');
@@ -191,9 +197,22 @@ export class SideMenuComponent
    */
   onClickNotifications = output<MouseEvent>();
 
+  /**
+   * The search term used for filtering the side menu items.
+   */
   searchTerm = signal('');
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   protected destroy$ = InfUtils.destroy();
 
+  /**
+   * Constructs a new instance of the SideMenuComponent.
+   *
+   * @param el - The ElementRef used to access the component's DOM element.
+   * @param renderer - The Renderer2 used to manipulate the component's DOM element.
+   * Subscribes to menu state toggle and adds effects for isInputSearch and showNotifications.
+   */
   constructor(
     private el: ElementRef,
     private renderer: Renderer2,
@@ -225,10 +244,16 @@ export class SideMenuComponent
       );
     });
   }
+  /**
+   * adds class '--collapsed' to the side menu if the side menu is open, removes it if it is collapsed.
+   */
   @HostBinding('class.--collapsed') get isOpen() {
     return !this.visible();
   }
 
+  /**
+   * Adds class 'left-bar--transition' to the element of the side menu
+   */
   ngOnInit(): void {
     this.el = this.el.nativeElement;
 
@@ -238,6 +263,10 @@ export class SideMenuComponent
     }, 100);
   }
 
+  /**
+   * Handles the click event for the notification button.
+   * Sets the unreadNumber to '0' and emits the onClickNotifications event.
+   */
   clickNotification() {
     this.unreadNumber = '0';
     this.onClickNotifications.emit(null);
@@ -253,11 +282,19 @@ export class SideMenuComponent
     if (this.activeItem())
       this.menuState.bindOutsideClickListener(this.nav().el);
   }
+  /**
+   * Handles the click event on a menu item.
+   * Overrides the base class's clickItem method and performs additional logic.
+   * @param e - The ToggleItemEvent object containing information about the clicked item.
+   */
   override clickItem(e: ToggleItemEvent): void {
     super.clickItem(e);
     this.menuState.unbindOutsideClickListener();
     if (!this.visible()) this.menuState.bindOutsideClickListener(this.nav().el);
   }
+  /**
+   * Unsubscriptions
+   */
   ngOnDestroy() {
     this.menuState.unbindOutsideClickListener();
     this.menuState.unbindResizeListener();

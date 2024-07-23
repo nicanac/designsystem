@@ -8,6 +8,11 @@ import { Directive, ElementRef, Input, Renderer2 } from '@angular/core';
   standalone: true,
 })
 export class PopupDialogSeverityDirective {
+  /**
+   * Creates an instance of the PopupDialogSeverityDirective.
+   * @param renderer - The renderer used to manipulate the DOM.
+   * @param elementRef - The reference to the host element.
+   */
   constructor(
     private renderer: Renderer2,
     private elementRef: ElementRef<HTMLElement>,

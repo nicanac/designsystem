@@ -16,8 +16,18 @@ import { InfUtils } from '../inf-utils';
 import { LinkComponent } from '../link/link.component';
 import { ToastSeverity } from './toast.severity';
 
+/**
+ * Represents the data for a link in the toast component.
+ */
 interface LinkData {
+  /**
+   * The URL of the link.
+   */
   link?: string;
+
+  /**
+   * The action to be performed when the link is clicked.
+   */
   action?: () => void;
 }
 /**
@@ -262,3 +272,4 @@ export class ToastComponent {
       .subscribe();
   }
 }
+

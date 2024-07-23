@@ -40,6 +40,9 @@ import { filter } from 'rxjs';
   styleUrl: './inf-error-page.component.scss',
 })
 export class InfErrorPageComponent implements AfterViewInit {
+  /**
+   * Represents a collection of template directives.
+   */
   @ViewChildren(InfTemplateDirective)
   templates!: QueryList<InfTemplateDirective>;
 
@@ -58,8 +61,14 @@ export class InfErrorPageComponent implements AfterViewInit {
    */
   errorTemplate = signal<TemplateRef<any>>(null);
 
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   private destroy$ = InfUtils.destroy();
 
+  /**
+   * Subscribes to router events
+   */
   constructor(private router: Router) {
     router.events
       .pipe(
@@ -77,7 +86,9 @@ export class InfErrorPageComponent implements AfterViewInit {
         this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
       });
   }
-
+  /**
+   * Sets error template according to the error status
+   */
   ngAfterViewInit(): void {
     this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
   }
@@ -98,3 +109,4 @@ export class InfErrorPageComponent implements AfterViewInit {
       : this.templates.last.template;
   }
 }
+

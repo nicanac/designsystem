@@ -192,6 +192,68 @@ If tips or validations are needed, to be preferably used with `<inf-input-wrappe
 
 ```
 
+## [Search (input fields)](https://primeng.org/chips)
+
+Can be a simple autocomplete. Should be used with infAutocomplete &
+infOverlay directives.
+
+```
+<p-autoComplete
+  #ac1
+  [infAutocomplete]="dataToFilter"
+  [infOverlay]="ac1"
+  [(ngModel)]="selectedItem1"
+  [ngModelOptions]="{ standalone: true }"
+  (onSelect)="select($event)"
+  placeholder="Country"
+/>
+```
+
+## [Horizontal Stepper](https://primeng.org/stepper)
+
+Horizontal stepper should be used with infStepper directive to manage the focus on the active step in the stepper.
+
+```
+<p-stepper
+  infStepper
+  [(activeStep)]="activeHorizontalIndex"
+>
+  <p-stepperPanel>
+    <ng-template
+      pTemplate="header"
+      let-index="index"
+      let-onClick="onClick"
+    >
+      <button
+        type="button"
+        class="p-stepper-header-title"
+        [ngClass]="{ 'p-valid': horizontalStepValidations[index] }"
+        (click)="clickOnHorizontalStepNumber(onClick, index)"
+      >
+        <span>Step 1</span>
+        <small>Subtitle 1</small>
+      </button>
+    </ng-template>
+    <ng-template
+      pTemplate="content"
+      let-nextCallback="nextCallback"
+    >
+      <div class="p-stepper-header-title-mobile">
+        <span>Step 1</span>
+        <small>Subtitle 1</small>
+      </div>
+      .....
+      <div class="button-group">
+        <p-button
+          (click)="moveToNextHorizontalStep(nextCallback)"
+          label="Next"
+        />
+      </div>
+    </ng-template>
+  </p-stepperPanel>
+</p-stepper>
+```
+
 ## [Status/Chips](https://primeng.org/chips)
 
 ```

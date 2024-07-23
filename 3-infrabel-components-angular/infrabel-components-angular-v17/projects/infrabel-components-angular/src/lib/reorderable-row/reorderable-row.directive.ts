@@ -9,6 +9,9 @@ import { fromEvent } from 'rxjs';
   standalone: true,
 })
 export class ReorderableRowDirective {
+  /**
+   * Subscribe to mousedown event and disable the draggable property of the element.
+   */
   constructor(private el: ElementRef) {
     fromEvent(this.el.nativeElement, 'mousedown', this.onMouseUp.bind(this));
   }

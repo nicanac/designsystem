@@ -177,21 +177,63 @@ export class PhoneInputComponent implements OnInit {
    * @typeParam T - The type of data emitted by the event.
    */
   onChangeData = output<ChangeData>();
+  /**
+   * Indicates whether the phone input has been touched or not.
+   */
   isTouched = signal(false);
+  /**
+   * Indicates whether the phone input has been blurred.
+   */
   isBlurred = signal(false);
+  /**
+   * Indicates whether the phone input is currently focused or not.
+   */
   focused = signal(false);
+  /**
+   * Indicates whether the phone input is disabled.
+   */
   disabled = signal(false);
 
+  /**
+   * The input field element for the phone input component.
+   */
   inputField = viewChild<HTMLInputElement>('inputField');
 
+  /**
+   * The ID of the element(s) that describe the phone input component.
+   * This is used for accessibility purposes.
+   */
   ariaDescribedby = computed(() => `${this.inputId()}-described-by`);
 
+  /**
+   * Represents the validations for the phone input component.
+   */
   validations = signal(undefined);
+  /**
+   * Array of all countries.
+   */
   allCountries: Array<Country> = [];
+  /**
+   * Utility class for phone number handling.
+   */
   phoneUtil: any = lpn.PhoneNumberUtil.getInstance();
+  /**
+   * The search text used for filtering the list of countries in the phone input component.
+   */
   countrySearchText = '';
+  /**
+   * The value of the phone input component.
+   * @type {Nullable<string>}
+   */
   value: Nullable<string> = null;
+  /**
+   * The placeholder number for the phone input component.
+   */
   placeholder = computed(() => this.resolvePlaceholder());
+  /**
+   * The computed field name based on the phone type.
+   * @returns The field name.
+   */
   fieldName = computed(() => {
     switch (this.phoneType()) {
       case lpn.PhoneNumberType.FIXED_LINE:
@@ -220,23 +262,49 @@ export class PhoneInputComponent implements OnInit {
   helpTextPhone2 = computed(() =>
     this.resolveHelpTextPhone(lpn.PhoneNumberType.MOBILE),
   );
+  /**
+   * The selected country for the phone input component.
+   */
   selectedCountry = computed<Country>(() => this.resolveSelectedCountry());
 
-  constructor() {}
-
+  /**
+   * A callback function that is called when the value of the phone input changes.
+   */
   onChange: Function = () => {};
+  /**
+   * A function that is called when the input is touched.
+   */
   onTouched: Function = () => {};
+  /**
+   * Writes a new value to the phone input component.
+   * @param val - The new value to be written.
+   */
   writeValue(val: string): void {
     this.changePhoneNumber(val);
   }
 
+  /**
+   * Registers a callback function to be invoked when the value of the phone input changes.
+   * @param fn - The callback function to be registered.
+   */
   registerOnChange(fn: Function): void {
     this.onChange = fn;
   }
 
+  /**
+   * Registers a callback function that should be called when the control receives a "blur" event.
+   * This is used by Angular forms to update the control's "touched" state.
+   *
+   * @param fn - The callback function to be registered.
+   */
   registerOnTouched(fn: Function): void {
     this.onTouched = fn;
   }
+  /**
+   * Initializes the component.
+   * - Fetches country data.
+   * - Filters the list of all countries based on the `onlyCountries` property.
+   */
   ngOnInit() {
     this.fetchCountryData();
 
@@ -486,6 +554,10 @@ export class PhoneInputComponent implements OnInit {
     );
   }
 
+  /**
+   * Marks the phone input as touched.
+   * This method invokes the `onTouched` callback and sets the `isTouched` flag to true.
+   */
   private markAsTouched() {
     this.onTouched();
     this.isTouched.set(true);

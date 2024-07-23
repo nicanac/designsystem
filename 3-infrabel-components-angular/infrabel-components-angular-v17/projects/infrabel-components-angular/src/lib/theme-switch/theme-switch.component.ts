@@ -24,9 +24,18 @@ import { filter } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemeSwitchComponent implements OnInit {
+  /**
+   * Represents the current theme mode of the component.
+   */
   isDarkTheme = false;
 
+  /**
+   * Indicates whether the animation is frozen or not.
+   */
   private isAnimationFrozen = false;
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   private destroy$ = InfUtils.destroy();
 
   /**
@@ -42,7 +51,7 @@ export class ThemeSwitchComponent implements OnInit {
   ) {}
 
   /**
-   * Initializes the component.
+   * Initializes the component: set stylesheet and subscribe to theme changes.
    */
   ngOnInit(): void {
     this.themeService.setStylesheet(
@@ -71,6 +80,10 @@ export class ThemeSwitchComponent implements OnInit {
     }, 1000);
   }
 
+  /**
+   * Sets the theme.
+   * @param theme The theme to set.
+   */
   private setTheme(theme: Theme) {
     this.isDarkTheme = theme === 'dark';
     this.themeService.setTheme(theme);

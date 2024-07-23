@@ -45,9 +45,24 @@ export class LanguageSwitchComponent implements OnInit {
    */
   @Input() context: string;
 
+  /**
+   * Array of language options.
+   */
   private _langs: Array<LanguageOption>;
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   private destroy$ = InfUtils.destroy();
 
+  /**
+   * Constructs a new instance of the LanguageSwitchComponent.
+   * @param languageService - The language service.
+   * @param translocoService - The Transloco service.
+   * @param primengConfig - The PrimeNG config.
+   * @param renderer - The renderer.
+   * @param document - The document.
+   * @param el - The element reference.
+   */
   constructor(
     private languageService: LanguageService,
     private translocoService: TranslocoService,
@@ -120,6 +135,9 @@ export class LanguageSwitchComponent implements OnInit {
     this.setHTMLAttribute();
   }
 
+  /**
+   * Initializes the translation service with the available languages.
+   */
   private initTranslateService() {
     const availableLangs = this.langs.map(
       (languageOption) => languageOption.value,
@@ -127,6 +145,9 @@ export class LanguageSwitchComponent implements OnInit {
     this.translocoService.setAvailableLangs(availableLangs);
   }
 
+  /**
+   * Sets the 'lang' attribute of the HTML element to the selected language.
+   */
   private setHTMLAttribute() {
     this.renderer.setAttribute(
       this.document.querySelector('html'),

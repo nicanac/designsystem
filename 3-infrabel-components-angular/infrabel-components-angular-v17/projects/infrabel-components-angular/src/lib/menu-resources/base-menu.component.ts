@@ -68,6 +68,9 @@ export class BaseMenuComponent {
    * Event emitter for hiding the menu item.
    */
   onHideItem = output<HideMenuEvent>();
+  /**
+   * Indicates whether there is a current search from the navigation filter or not.
+   */
   isInputSearch = false;
 
   /**
@@ -75,6 +78,9 @@ export class BaseMenuComponent {
    */
   readonly menuState = inject(MenuState);
 
+  /**
+   * Represents the currently active item in the menu.
+   */
   protected activeItem = signal<any>(null);
 
   /**
@@ -100,10 +106,15 @@ export class BaseMenuComponent {
     } else this.showItem({ event, item });
   }
 
+  /**
+   * When item is shown, emits the onShowItem output
+   */
   showItem(e: ShowMenuEvent) {
     this.onShowItem.emit(e);
   }
-
+  /**
+   * When item is hidden, emits the onHideItem output
+   */
   hideItem(e?: HideMenuEvent) {
     this.onHideItem.emit(e);
   }
@@ -137,6 +148,14 @@ export class BaseMenuComponent {
     }
   }
 
+  /**
+   * Toggles the expanded state of menu items recursively.
+   *
+   * @param items - The array of menu items.
+   * @param itemId - The ID of the item to toggle.
+   * @param shouldHide - A boolean indicating whether the item should be hidden.
+   * @returns The updated array of menu items.
+   */
   protected toggleExpanded(
     items: InfMenuItem[],
     itemId: string,

@@ -4,6 +4,9 @@ import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/**
+ * Represents the Default Error Page Component.
+ */
 @Component({
   selector: 'inf-default-page',
   standalone: true,
@@ -13,7 +16,56 @@ import { TranslocoDirective } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DefaultErrorPageComponent {
-  // Define default values for error data properties
+  /**
+   * Input property for the error title.
+   * @defaultValue `infrabel.error.default.title`
+   */
+  @Input() title = 'infrabel.error.default.title';
+
+  /**
+   * Input property for the error image.
+   * @defaultValue `assets/images/error-images/500.svg`
+   */
+  @Input() image = 'assets/images/error-images/500.svg';
+
+  /**
+   * Input property for the error image class.
+   * @defaultValue `server`
+   */
+  @Input() imageClass = 'server';
+
+  /**
+   * Input property for the error subtitle.
+   * @defaultValue `infrabel.error.default.subTitle`
+   */
+  @Input() subTitle = 'infrabel.error.default.subTitle';
+
+  /**
+   * Input property for the error text.
+   * @defaultValue `infrabel.error.default.text`
+   */
+  @Input() text = 'infrabel.error.default.text';
+
+  /**
+   * Input property for showing the error button.
+   * @defaultValue `true`
+   */
+  @Input() showButton = true;
+
+  /**
+   * Input property for the error button text.
+   * @defaultValue `infrabel.error.default.buttonText`
+   */
+  @Input() buttonText = 'infrabel.error.default.buttonText';
+
+  /**
+   * Input property for the error button link.
+   * @defaultValue `/`
+   */
+  @Input() buttonLink = '/';
+  /**
+   * Define default values for error data properties.
+   */
   defaultValues: ErrorDataModel = {
     showButton: true,
     title: 'infrabel.error.default.title',
@@ -23,16 +75,6 @@ export class DefaultErrorPageComponent {
     buttonText: 'infrabel.error.default.buttonText',
     buttonLink: '/',
   };
-
-  // Input properties for error data
-  @Input() title = 'infrabel.error.default.title';
-  @Input() image = 'assets/images/error-images/500.svg';
-  @Input() imageClass = 'server';
-  @Input() subTitle = 'infrabel.error.default.subTitle';
-  @Input() text = 'infrabel.error.default.text';
-  @Input() showButton = true;
-  @Input() buttonText = 'infrabel.error.default.buttonText';
-  @Input() buttonLink = '/';
 
   /**
    * Setter for the error data input.
@@ -62,12 +104,23 @@ export class DefaultErrorPageComponent {
     }
   }
 
-  // Private method to get default value for a specific property
+  /**
+   * Private method to get the default value for a specific property.
+   *
+   * @param property - The property for which to get the default value.
+   * @returns The default value for the specified property.
+   */
   private getDefaultValue(property: keyof ErrorDataModel): any {
     return this.defaultValues[property];
   }
 
-  // Private method to set value for a specific property, using default value if provided value is null or undefined
+  /**
+   * Private method to set the value for a specific property, using the default value if the provided value is null or undefined.
+   *
+   * @param property - The property for which to set the value.
+   * @param value - The value to set for the specified property.
+   * @returns The value to be set for the specified property.
+   */
   private setValueIfNullOrUndefined(
     property: keyof ErrorDataModel,
     value: any,
