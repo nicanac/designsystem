@@ -6,7 +6,9 @@
     "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run test:lib:coverage",
     "setup": "npm install && npx husky install && npx husky add .husky/commit-msg 'npx --no -- commitlint --edit \"$1\"'",
     "prepare": "husky install",
-    "commitmsg": "commitlint --edit \"$1\""
+    "commitmsg": "commitlint --edit \"$1\"",
+    "compodoc": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run compodoc",
+    "compodoc:serve": "cd ./3-infrabel-components-angular/infrabel-components-angular-v17 && npm run compodoc:serve"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",

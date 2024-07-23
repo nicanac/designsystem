@@ -9,6 +9,18 @@ import {
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 
+/**
+ * Represents a directive that adds label functionality to an element.
+ *
+ * @remarks
+ * This directive is used to display a label for an input element (usually an inputswitch, a radio button or a checkbox) and provides additional options for positioning and styling the label.
+ * It also supports optional fields and associating the label with an input switch element.
+ *
+ * @example
+ * ```html
+ * <p-inputSwitch infLabelText="Username" infHasLabelRight="true" inputId="username" />
+ * ```
+ */
 @Directive({
   selector: '[infLabelText]',
   standalone: true,
@@ -47,6 +59,9 @@ export class LabelTextDirective {
    */
   inputId = input('');
 
+  /**
+   * Represents a computed property that returns an HTMLLabelElement.
+   */
   label = computed<HTMLLabelElement>(() => {
     const labelText = this.infLabelText();
 
@@ -54,7 +69,9 @@ export class LabelTextDirective {
     label.innerText = labelText;
 
     if (this.optional())
-      label.innerText += `(${this.translocoService.translate('infrabel.optional')})`;
+      label.innerText += `(${this.translocoService.translate(
+        'infrabel.optional',
+      )})`;
     if (this.inputId())
       this.renderer.setAttribute(label, 'for', this.inputId());
     return label;

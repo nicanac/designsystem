@@ -120,23 +120,23 @@
       "intro": "Votre mot de passe doit contenir au moins:",
       "minChars": {
         "none": "",
-        "singular": "{{minNumber}} lettre",
-        "plural": "{{minNumber}} lettres"
+        "singular": "{{number}} lettre",
+        "plural": "{{number}} lettres"
       },
       "minCaps": {
         "none": "",
-        "singular": "{{minNumber}} majuscule",
-        "plural": "{{minNumber}} majuscules"
+        "singular": "{{number}} majuscule",
+        "plural": "{{number}} majuscules"
       },
       "minNumbers": {
         "none": "",
-        "singular": "{{minNumber}} chiffre",
-        "plural": "{{minNumber}} chiffres"
+        "singular": "{{number}} chiffre",
+        "plural": "{{number}} chiffres"
       },
       "minSpecChars": {
         "none": "",
-        "singular": "{{minNumber}} special character",
-        "plural": "{{minNumber}} special characters"
+        "singular": "{{number}} special character",
+        "plural": "{{number}} special characters"
       }
     }
   }

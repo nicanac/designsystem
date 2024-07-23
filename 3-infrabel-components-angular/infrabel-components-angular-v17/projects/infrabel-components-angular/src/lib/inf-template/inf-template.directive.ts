@@ -12,7 +12,7 @@ import { Directive, Input, TemplateRef } from '@angular/core';
  * </ng-template>
  *
  * @usageNotes
- * This directive should be used within the `InfErrorPageComponent` template.
+ * This directive should be used within the `InfErrorPageComponent` template and Action menu (for itemSwitch).
  * The `infTemplate` attribute specifies the error status code for which the template should be used.
  * If no template is found for a specific status code, the last template defined will be used.
  */
@@ -22,19 +22,19 @@ import { Directive, Input, TemplateRef } from '@angular/core';
 })
 export class InfTemplateDirective {
   /**
- * The error status code for which the template should be used.
- */
+   * The error status code for which the template should be used.
+   */
   @Input() type: string | undefined;
   /**
    * The template reference for the custom error page content.
    */
   @Input() infTemplate?: string;
   /**
-    * Constructor that injects the TemplateRef.
-    *
-    * @param template - The TemplateRef to be used by the directive.
-    */
-  constructor(public template: TemplateRef<any>) { }
+   * Constructor that injects the TemplateRef.
+   *
+   * @param template - The TemplateRef to be used by the directive.
+   */
+  constructor(public template: TemplateRef<any>) {}
   /**
    * Returns the name of the template.
    *

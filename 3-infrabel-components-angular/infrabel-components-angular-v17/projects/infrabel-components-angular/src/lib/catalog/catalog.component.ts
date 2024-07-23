@@ -18,7 +18,11 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 /**
  * Represents the CatalogComponent class.
  * This component is responsible for displaying a catalog of items.
- * It extends the BaseMenuOverlayComponent class and implements the OnDestroy interface.
+ *
+ * @extends BaseMenuOverlayComponent
+ *  It inherits some elements from BaseMenuComponent:
+ * - styleClass: input for The CSS class(es) to be applied to the navigation block.
+ * - model: input which is an Array of menu items for the navigation block.
  */
 @Component({
   selector: 'inf-catalog',
@@ -34,7 +38,7 @@ export class CatalogComponent
   implements OnDestroy
 {
   /**
-   * The label for the button.
+   * The label for the button (required).
    */
   btnLabel = input.required();
 

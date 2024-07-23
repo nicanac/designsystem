@@ -20,15 +20,18 @@ import { NavComponent } from '../nav/nav.component';
  * It extends the `BaseMenuOverlayComponent` class and implements the `OnDestroy` interface.
  *
  * @example
- * ```html
+ * ```
  * <inf-mega-menu></inf-mega-menu>
  * ```
  *
  * @publicApi
  */
 /**
- * Represents the MegaMenuComponent which is a custom Angular component used for displaying a mega menu.
- * It extends the BaseMenuOverlayComponent and implements the OnDestroy interface.
+ * Represents the MegaMenuComponent which is a custom Angular component used for displaying a sub navigation mega menu. It should be used within the <header>.
+ * @extends BaseMenuOverlayComponent
+ * It inherits some elements from BaseMenuComponent:
+ * - styleClass: input for The CSS class(es) to be applied to the navigation block.
+ * - model: input which is an Array of menu items for the navigation block.
  */
 @Component({
   selector: 'inf-mega-menu',

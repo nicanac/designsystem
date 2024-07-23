@@ -1,25 +1,34 @@
 {
-    "include": ["projects/infrabel-components-angular/src/**/*.ts"],
-    "exclude": ["src/test.ts", "src/**/*.spec.ts"],
-    "compilerOptions": {
-        "emitDecoratorMetadata": true
-      },
-      "navTabConfig": [
-        {
-            "id": "example",
-            "label": "Overview",
-        },
-        {
-            "id": "info",
-            "label": "API"
-        },
-        {
-            "id": "source",
-            "label": "Source"
-        },
-        {
-            "id": "tree",
-            "label": "DOM Tree"
-        }
-    ],
+  "include": [
+    "projects/infrabel-components-angular/src/**/*.ts",
+    "projects/infrabel-components-angular/documentation"
+  ],
+  "exclude": [
+    "src/test.ts",
+    "src/**/*.spec.ts",
+    "projects/infrabel-components-angular/src/lib/test-utils.ts",
+    "projects/infrabel-components-angular/src/lib/data-utils.ts"
+  ],
+  "compilerOptions": {
+    "emitDecoratorMetadata": true
+  },
+  "navTabConfig": [
+    {
+      "id": "example",
+      "label": "Overview"
+    },
+    {
+      "id": "info",
+      "label": "API"
+    },
+    {
+      "id": "source",
+      "label": "Source"
+    },
+    {
+      "id": "tree",
+      "label": "DOM Tree"
+    }
+  ]
 }
+

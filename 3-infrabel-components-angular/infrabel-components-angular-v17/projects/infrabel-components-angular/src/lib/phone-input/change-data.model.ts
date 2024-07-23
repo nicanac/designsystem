@@ -6,6 +6,9 @@ import {
 import { LocalPhoneUtils } from './local-phone-utils';
 import { Country } from './phone-input.component';
 
+/**
+ * Represents the data for a phone number change.
+ */
 export class ChangeData {
   rawNumber: string;
   internationalNumber: string;
@@ -15,6 +18,11 @@ export class ChangeData {
   dialCode: string;
   numberWithoutDial: string;
 
+  /**
+   * Creates a new instance of the ChangeData class.
+   * @param rawNumber - The raw phone number input.
+   * @param selectedCountry - The selected country for the phone number.
+   */
   constructor(rawNumber?: string, selectedCountry?: Country) {
     let phoneNumber: PhoneNumber;
     const utils = PhoneNumberUtil.getInstance();

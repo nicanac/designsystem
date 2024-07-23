@@ -13,25 +13,50 @@ import { InfUtils } from '../inf-utils';
 import { Subject, Subscription, debounceTime, fromEvent, take } from 'rxjs';
 import { Sidebar } from 'primeng/sidebar';
 
+/**
+ * Directive that enables swipe functionality for the `<p-sidebar />` component.
+ * It allows the sidebar to be closed by touch gestures on small devices.
+ */
 @Directive({
   selector: '[infSwipe]',
   standalone: true,
 })
-/**
- * Directive that enables swipe functionality for a sidebar component.
- * It allows the sidebar to be closed by touch gestures on small devices.
- */
 export class SwipeDirective implements OnInit, AfterViewInit {
+  /**
+   * A subject that emits a void value whenever a resize event occurs.
+   */
   resize$ = new Subject<void>();
   private window: Window;
   private destroy$ = InfUtils.destroy();
 
+  /**
+   * Indicates whether the element is currently being touched.
+   */
   private touching = false;
+  /**
+   * The maximum value for the swipe directive.
+   */
   private max = 0;
+  /**
+   * The starting position for the swipe gesture.
+   */
   private startPos = 0;
+  /**
+   * The ending position of the swipe gesture.
+   */
   private endPos = 0;
+  /**
+   * The position of the swipe directive.
+   * Possible values are 'left', 'right', 'top', or 'bottom'.
+   */
   private _position: 'left' | 'right' | 'top' | 'bottom' = 'right';
+  /**
+   * The initial position of the swipe directive.
+   */
   private initialPos = this._position;
+  /**
+   * Indicates whether the swipe direction is vertical or horizontal.
+   */
   private isVertical = false;
 
   private onTouchMoveListener: Subscription;
@@ -54,6 +79,11 @@ export class SwipeDirective implements OnInit, AfterViewInit {
   get position() {
     return this._position;
   }
+
+  /**
+   * Sets the position of the swipe directive.
+   * @param val - The position value. Can be one of 'left', 'right', 'top', or 'bottom'.
+   */
   @HostBinding('position')
   @Input()
   set position(val: 'left' | 'right' | 'top' | 'bottom') {
@@ -64,6 +94,9 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     this.isVertical = this._position === 'top' || this._position === 'bottom';
   }
   @HostListener('window:resize')
+  /**
+   * Handles the resize event.
+   */
   onResize(): void {
     this.resize$.next();
   }
@@ -102,6 +135,11 @@ export class SwipeDirective implements OnInit, AfterViewInit {
       });
   }
 
+  /**
+   * Handles the touch start event.
+   *
+   * @param e - The touch event.
+   */
   onTouchStart(e: TouchEvent) {
     this._host.transitionOptions = '0ms';
     const touch = e.touches;
@@ -126,6 +164,11 @@ export class SwipeDirective implements OnInit, AfterViewInit {
       .subscribe();
   }
 
+  /**
+   * Handles the touch move event.
+   *
+   * @param e - The touch event object.
+   */
   onTouchMove(e: any) {
     if (
       this._host.position === 'bottom' &&
@@ -142,6 +185,9 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     e.stopPropagation();
   }
 
+  /**
+   * Handles the touch end event.
+   */
   onTouchEnd() {
     this.touching = false;
     this.onTouchMoveListener.unsubscribe();
@@ -149,6 +195,15 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     this.animate();
   }
 
+  /**
+   * Resizes the element based on certain conditions.
+   * If the initial position is 'right', it checks if the host element has a style class of 'mobile-navigation',
+   * and if the window width is less than or equal to 479 pixels and the device has no hover capability.
+   * If the conditions are met, it sets the position to 'bottom' and enables vertical scrolling.
+   * Otherwise, it sets the position to the initial position.
+   * If the host element has a style class of 'mobile-navigation', it hides the close icon and
+   * hides the host element if the window width is greater than 479 pixels.
+   */
   private resize() {
     if (this.initialPos === 'right') {
       if (
@@ -170,6 +225,13 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Animates the swipe movement based on the touch position.
+   * If the touch is released, it determines whether to snap the swipe to the maximum or minimum position.
+   * If the touch is still active, it adjusts the end position based on the swipe direction and position.
+   * Finally, it applies the transform style to the host container element.
+   * If the swipe reaches the maximum position, it triggers the close event after a delay.
+   */
   private animate() {
     if (!this.touching) {
       this.endPos =
@@ -191,6 +253,10 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Returns the maximum value based on the current position.
+   * @returns The maximum value.
+   */
   private getMax() {
     let max = 0;
     switch (this._position) {

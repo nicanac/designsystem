@@ -121,23 +121,23 @@
       "intro": "Your password must contain at least:",
       "minChars": {
         "none": "",
-        "singular": "{{minNumber}} letter",
-        "plural": "{{minNumber}} letters"
+        "singular": "{{number}} letter",
+        "plural": "{{number}} letters"
       },
       "minCaps": {
         "none": "",
-        "singular": "{{minNumber}} capital letter",
-        "plural": "{{minNumber}} capital letters"
+        "singular": "{{number}} capital letter",
+        "plural": "{{number}} capital letters"
       },
       "minNumbers": {
         "none": "",
-        "singular": "{{minNumber}} number",
-        "plural": "{{minNumber}} numbers"
+        "singular": "{{number}} number",
+        "plural": "{{number}} numbers"
       },
       "minSpecChars": {
         "none": "",
-        "singular": "{{minNumber}} special character",
-        "plural": "{{minNumber}} special characters"
+        "singular": "{{number}} special character",
+        "plural": "{{number}} special characters"
       }
     }
   }

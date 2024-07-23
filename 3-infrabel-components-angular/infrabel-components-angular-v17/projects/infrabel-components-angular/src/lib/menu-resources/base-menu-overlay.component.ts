@@ -19,6 +19,15 @@ import { InfUtils } from '../inf-utils';
 import { MenuState } from './menu-state';
 import { Subscription, filter } from 'rxjs';
 import { OverlayPanel } from 'primeng/overlaypanel';
+/**
+ * Represents a base menu overlay component.
+ * This component extends the `BaseMenuComponent` class and is a base (by inheritance) for menus with overlays, such as the mega menu. It should never be used directly in a project.
+
+   * @extends BaseMenuComponent
+   * It inherits some elements from BaseMenuComponent:
+   * - styleClass: input for The CSS class(es) to be applied to the navigation block.
+   * - model: input which is an Array of menu items for the navigation block.
+ */
 
 @Component({
   standalone: true,
@@ -32,12 +41,28 @@ export class BaseMenuOverlayComponent
   extends BaseMenuComponent
   implements OnDestroy
 {
+  /**
+   * The trigger element that will open the menu overlay.
+   */
   trigger: any;
+  /**
+   * The overlay panel used for displaying the menu resources.
+   */
   overlay = viewChild(OverlayPanel);
+  /**
+   * Represents the state of the menu overlay.
+   */
   override readonly menuState = inject(OverlayMenuState);
   protected destroy$ = InfUtils.destroy();
+  /**
+   * Subscription for the overlay.
+   */
   private overlaySubscription: Subscription;
 
+  /**
+   * Constructs a new instance of the BaseMenuOverlayComponent.
+   * @param el - The ElementRef representing the component's element.
+   */
   constructor(protected el: ElementRef) {
     super();
 
@@ -73,6 +98,11 @@ export class BaseMenuOverlayComponent
     });
   }
 
+  /**
+   * Handles the keydown event for the menu overlay component.
+   * Overrides the base implementation and adds additional functionality.
+   * @param e - The keydown event object.
+   */
   override keydown(e: KeydownEvent) {
     super.keydown(e);
     if (e.event.key === 'Escape') {

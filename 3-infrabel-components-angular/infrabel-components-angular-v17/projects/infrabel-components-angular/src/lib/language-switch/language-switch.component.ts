@@ -18,6 +18,10 @@ import { InfUtils } from './../inf-utils';
 import { LanguageOption, LanguageService } from './language.service';
 import { TranslocoService } from '@jsverse/transloco';
 
+/**
+ * Represents a language switch component.
+ * Uses LanguageService to get the available languages and display them in a dropdown. Default available languages can be changed, as well as default selected language.
+ */
 @Component({
   selector: 'inf-language-switch',
   standalone: true,
@@ -26,9 +30,21 @@ import { TranslocoService } from '@jsverse/transloco';
   styleUrl: './language-switch.component.scss',
 })
 export class LanguageSwitchComponent implements OnInit {
+  /**
+   * Event emitted when the selected language is changed.
+   */
   @Output() onChangeLanguage: EventEmitter<string> = new EventEmitter();
+
+  /**
+   * Determines whether the component is displayed in full mode.
+   */
   @Input({ transform: booleanAttribute }) isFull: boolean;
+
+  /**
+   * The context of the component.
+   */
   @Input() context: string;
+
   private _langs: Array<LanguageOption>;
   private destroy$ = InfUtils.destroy();
 
@@ -41,24 +57,41 @@ export class LanguageSwitchComponent implements OnInit {
     public el: ElementRef,
   ) {}
 
+  /**
+   * Gets the currently selected language.
+   */
   get selectedLang() {
     return this.languageService.getLanguage();
   }
 
+  /**
+   * Gets the available languages.
+   */
   get langs() {
     return this._langs;
   }
 
+  /**
+   * Sets the array of available languages and sorts them alphabetically.
+   */
   @Input() set langs(val: Array<LanguageOption>) {
     this._langs = val.sort((a, b) =>
       a.label < b.label ? -1 : a.label > b.label ? 1 : 0,
     );
   }
+
+  /**
+   * Sets the selected language and updates the component.
+   * @param val - The selected language.
+   */
   @Input() set selectedLang(val: string) {
     this.languageService.setLanguage(val);
     this.changeLang();
   }
 
+  /**
+   * Initializes the component and primeng translation.
+   */
   ngOnInit() {
     this.translocoService
       .selectTranslation()
@@ -77,6 +110,9 @@ export class LanguageSwitchComponent implements OnInit {
     this.changeLang();
   }
 
+  /**
+   * Changes the selected language and updates the component.
+   */
   changeLang() {
     this.translocoService.setActiveLang(this.selectedLang);
     this.translocoService.setDefaultLang(this.selectedLang);

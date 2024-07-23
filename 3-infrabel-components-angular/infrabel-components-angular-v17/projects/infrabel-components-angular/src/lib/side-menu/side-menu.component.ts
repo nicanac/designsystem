@@ -37,6 +37,16 @@ import { InfUtils } from '../inf-utils';
 import { DividerModule } from 'primeng/divider';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/**
+ * Represents a side menu component that extends BaseMenuComponent.
+ *
+ * @extends BaseMenuComponent
+ * It inherits some elements from BaseMenuComponent:
+ * - styleClass: input for The CSS class(es) to be applied to the navigation block.
+ * - model: input which is an Array of menu items for the navigation block.
+ * @remarks
+ * This component is responsible for rendering a side menu on desktop with various features such as logo, navigation items, user menu, and notifications.
+ */
 @Component({
   selector: 'inf-side-menu',
   standalone: true,
@@ -73,29 +83,114 @@ export class SideMenuComponent
   implements OnInit, OnDestroy
 {
   @HostBinding('class.side-menu') sideMenuClass = true;
-  
+  /**
+   * The title for the logo
+   * @type {string}
+   */
   logoTitle = input('');
+  /**
+   * The acronym for the logo
+   * @type {string}
+   */
   logoAcroTitle = input('');
+  /**
+   * The url for the logo
+   * @type {string}
+   */
   logoUrl = input('');
-  
-  nav = viewChild<NavComponent>('nav');
-  visible = model(false);
-  onShow = output<MouseEvent>();
-  onHide = output<MouseEvent>();
-  onClickNotifications = output<MouseEvent>();
+  /**
+   * The URL for the notifications page.
+   */
   notificationsUrl = input('');
+  /**
+   * User object for the user menu.
+   */
   user = input(null);
+  /**
+   * User menu items for the user menu displayed in side menu component.
+   */
   userMenuItems = input([]);
+  /**
+   * Determines whether the search navigation is shown or hidden.
+   *
+   * @defaultValue `false`
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-side-menu showSearchNav />
+   * ```
+   */
+  showSearchNav = input(false, {
+    transform: (value: boolean | string) =>
+      typeof value === 'string' ? value === '' : value,
+  });
+  /**
+   * Determines whether the language should be shown.
+   *
+   * @defaultValue `true`
+   */
+  showLang = input(true, {
+    transform: (value: boolean | string) =>
+      typeof value === 'string' ? value === '' : value,
+  });
+  /**
+   * Determines whether notifications should be shown.
+   *
+   * @defaultValue `false`
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-side-menu showNotifications />
+   * ```
+   */
   showNotifications = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+  /**
+   * Determines whether user icon should be shown.
+   *
+   * @defaultValue `false`
+   * If true, no param is needed
+   * @example
+   * ```
+   * <inf-side-menu showUserIcon />
+   * ```
+   */
   showUserIcon = input(false, {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
-  unreadNumber = '0';
+  /**
+   * An array of Notifications items.
+   *
+   * In order to be displayed, should be used with showNotifications
+   */
   notifications = input<Notification[]>();
+  unreadNumber = '0';
+
+  nav = viewChild<NavComponent>('nav');
+  /**
+   * Visibility of the side menu component (2 way binding)
+   * @type {boolean}
+   */
+  visible = model(false);
+  /**
+   * Event emitter when Side menu is displayed
+   * @type {Mousevent}
+   */
+  onShow = output<MouseEvent>();
+  /**
+   * Event emitter when Side menu is hidden
+   * @type {Mousevent}
+   */
+  onHide = output<MouseEvent>();
+  /**
+   * Event emitter when notifications are clicked
+   * @type {Mousevent}
+   */
+  onClickNotifications = output<MouseEvent>();
+
   searchTerm = signal('');
   protected destroy$ = InfUtils.destroy();
 
@@ -148,6 +243,10 @@ export class SideMenuComponent
     this.onClickNotifications.emit(null);
   }
 
+  /**
+   * Toggles the visibility of the menu and updates the menu state accordingly.
+   * If an active item is set, it binds an outside click listener to the navigation element.
+   */
   toggleMenu() {
     this.visible.set(!this.visible());
     this.menuState.unbindOutsideClickListener();

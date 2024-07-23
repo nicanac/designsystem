@@ -1,5 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+/**
+ * Capitalizes the first letter of a string.
+ * @param value - The input string.
+ * @returns The input string with the first letter capitalized.
+ */
 @Pipe({
   name: 'firstCap',
   standalone: true,

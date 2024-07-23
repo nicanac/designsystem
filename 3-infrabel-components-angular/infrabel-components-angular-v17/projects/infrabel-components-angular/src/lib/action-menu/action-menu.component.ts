@@ -25,6 +25,25 @@ import { OverlayMenuState } from '../menu-resources/overlay-menu-state';
 import { NavComponent } from '../nav/nav.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
 
+/**
+ * Represents the Action Menu component.
+ * This component is responsible for displaying a menu with various actions.
+ * It can be used as a standalone component or as a popup floating menu.
+ *
+ * @extends BaseMenuOverlayComponent
+ * It inherits some elements from BaseMenuComponent:
+ * - styleClass: input for The CSS class(es) to be applied to the navigation block.
+ * - model: input which is an Array of menu items for the navigation block.
+ *
+ * @example
+ * <inf-action-menu ... >
+ *     <ng-template infTemplate="itemSwitch">
+ *         <div class="action-menu__switch">
+ *             <p-inputSwitch ... />
+ *         </div>
+ *     </ng-template>
+ * </inf-action-menu>
+ */
 @Component({
   selector: 'inf-action-menu',
   standalone: true,
@@ -49,17 +68,7 @@ export class ActionMenuComponent
   implements OnDestroy
 {
   /**
-   * Used to determine if an input in the menu is an input switch
-   * <example-url>https://tst-example.infrabel.be/designsystemng/action-menu</example-url>
-   * @example
-   * <inf-action-menu ... >
-   *     <ng-template infTemplate="itemSwitch">
-   *         <div class="action-menu__switch">
-   *             <p-inputSwitch ... />
-   *         </div>
-   *     </ng-template>
-   * </inf-action-menu>
-   * @type {Signal<ReadonlyArray<InfTemplateDirective>>}
+   * Represents the collection of InfTemplateDirective instances. Used to add an itemSwitch template if necessary
    */
   infTemplates = contentChildren(InfTemplateDirective);
 
@@ -67,8 +76,6 @@ export class ActionMenuComponent
    * Triggered when the menu is opened.
    * @example
    * <inf-action-menu
-   *   ...
-   *   popup
    *   (onShow)="onShow()"
    * >
    *     ...
@@ -80,8 +87,6 @@ export class ActionMenuComponent
    * Triggered when the menu is hidden.
    * @example
    * <inf-action-menu
-   *   ...
-   *   popup
    *   (onHide)="onHide()"
    * >
    *     ...
@@ -96,7 +101,6 @@ export class ActionMenuComponent
    * Default mode is false
    * @example
    * <inf-action-menu
-   *   ...
    *   popup
    * >
    *     ...
@@ -108,9 +112,9 @@ export class ActionMenuComponent
       typeof value === 'string' ? value === '' : value,
   });
   /**
-   * @deprecated Never used ! Should be deleted !
+   * The computed property that returns the template for the item switch.
+   * @returns A nullable TemplateRef object.
    */
-  btnLabel = input('');
   itemSwitchTemplate = computed<Nullable<TemplateRef<any>>>(() => {
     const infTemplates = this.infTemplates();
     let switchTemplate;
@@ -166,6 +170,11 @@ export class ActionMenuComponent
     this.onHide.emit(e.event);
   }
 
+  /**
+   * Toggles the menu item and applies additional styling to its submenu if present.
+   *
+   * @param e - The toggle item event.
+   */
   override toggleMenuItem(e?: ToggleItemEvent) {
     const { subMenu } = e;
     super.toggleMenuItem(e);

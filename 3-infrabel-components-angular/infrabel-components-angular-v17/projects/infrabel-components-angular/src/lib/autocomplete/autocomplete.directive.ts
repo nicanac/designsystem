@@ -11,6 +11,9 @@ import {
 import { AutoComplete, AutoCompleteCompleteEvent } from 'primeng/autocomplete';
 import { InfUtils } from '../inf-utils';
 import { HighlightACPipe } from './highlight-ac.pipe';
+/**
+ * @ignore
+ */
 @Component({
   selector: 'any',
   standalone: true,
@@ -28,15 +31,28 @@ class ExternalComponent {
   acValue: string;
 }
 
+/**
+ * AutocompleteDirective is a directive that provides autocomplete functionality to an input element.
+ * It filters a list of suggestions based on user input and displays them in a dropdown.
+ */
 @Directive({
   selector: '[infAutocomplete]',
   standalone: true,
 })
 export class AutocompleteDirective implements AfterContentInit {
+  /**
+   * The data to filter for autocomplete suggestions.
+   */
   @Input('infAutocomplete') dataToFilter: string[];
+
+  /**
+   * Suggestions to display in the autocomplete dropdown.
+   */
   @Input() suggestions: any;
+
   private externalComponent: ComponentRef<ExternalComponent>;
   private destroy$ = InfUtils.destroy();
+
   constructor(
     private viewRef: ViewContainerRef,
     private host: AutoComplete,
@@ -48,6 +64,10 @@ export class AutocompleteDirective implements AfterContentInit {
       .subscribe((e) => this.search(e));
   }
 
+  /**
+   * Filters the data based on the user input and updates the autocomplete suggestions.
+   * @param event - The AutoCompleteCompleteEvent containing the user input.
+   */
   search(event: AutoCompleteCompleteEvent) {
     const query = event.query.toLowerCase();
     this.externalComponent.instance.acValue = query;
@@ -55,6 +75,7 @@ export class AutocompleteDirective implements AfterContentInit {
       option.toLocaleLowerCase().includes(query),
     );
   }
+
   ngAfterContentInit() {
     this.host.itemTemplate = this.externalComponent.instance.itemTemplate;
   }

@@ -3,6 +3,9 @@ import { InfMenuItem } from './models';
 import { BehaviorSubject, Subscription, debounceTime, fromEvent } from 'rxjs';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
+/**
+ * Represents the state of the menu.
+ */
 @Injectable()
 export class MenuState {
   toggle$ = new BehaviorSubject(null);
@@ -13,6 +16,13 @@ export class MenuState {
     @Inject(PLATFORM_ID) protected platformId: any,
   ) {}
 
+  /**
+   * Processes the menu items recursively and adds necessary properties.
+   * @param items - The menu items to process.
+   * @param level - The level of the menu items.
+   * @param parent - The parent menu item.
+   * @returns The processed menu items.
+   */
   processItems(items: InfMenuItem[], level = 0, parent: any = {}) {
     return items.map((menuItem) => {
       menuItem.id = menuItem.id || Math.random().toString(36).substring(2);
@@ -25,6 +35,11 @@ export class MenuState {
     });
   }
 
+  /**
+   * Binds an outside click listener to the specified element.
+   * @param el - The element to bind the listener to.
+   * @param trigger - The trigger element.
+   */
   bindOutsideClickListener(el: ElementRef, trigger?: HTMLElement) {
     if (isPlatformBrowser(this.platformId)) {
       if (!this.outsideClickListener) {
@@ -46,6 +61,9 @@ export class MenuState {
     }
   }
 
+  /**
+   * Unbinds the outside click listener.
+   */
   unbindOutsideClickListener() {
     if (this.outsideClickListener) {
       this.outsideClickListener.unsubscribe();
@@ -53,6 +71,9 @@ export class MenuState {
     }
   }
 
+  /**
+   * Binds a resize listener to the window.
+   */
   bindResizeListener() {
     if (isPlatformBrowser(this.platformId)) {
       if (!this.resizeListener) {
@@ -65,6 +86,9 @@ export class MenuState {
     }
   }
 
+  /**
+   * Unbinds the resize listener.
+   */
   unbindResizeListener() {
     if (this.resizeListener) {
       this.resizeListener.unsubscribe();

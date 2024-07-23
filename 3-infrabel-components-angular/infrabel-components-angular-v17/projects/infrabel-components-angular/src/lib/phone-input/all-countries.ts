@@ -1,5 +1,20 @@
 import { CountryISO } from './enums/country-iso.enum';
 
+/**
+ * Array containing information about all countries.
+ * Each element in the array represents a country and contains the following information:
+ * - Country name
+ * - Country ISO code
+ * - Country dial code
+ * - Additional dial codes (if applicable)
+ *
+ * @example
+ * const allCountries = [
+ *   ['Afghanistan (‫افغانستان‬‎)', CountryISO.Afghanistan, '93'],
+ *   ['Albania (Shqipëri)', CountryISO.Albania, '355'],
+ *   // ...
+ * ];
+ */
 export const allCountries = [
   ['Afghanistan (‫افغانستان‬‎)', CountryISO.Afghanistan, '93'],
   ['Albania (Shqipëri)', CountryISO.Albania, '355'],

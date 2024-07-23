@@ -123,7 +123,7 @@ export class BasketPageComponent {
   removeItemFromBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item removed`);
   }
-  deleteItemFromBasket(e: any) {
+  dropItemFromBasket(e: any) {
     console.log(`Shopping basket item ${e}: : 1 item deleted`);
   }
 }

@@ -54,11 +54,7 @@ describe('ShoppingBasketComponent', () => {
       By.css('.p-overlaypanel-content'),
     );
 
-    expect(
-      divElement.nativeElement.innerText.includes(
-        'empty',
-      ),
-    ).toBe(true);
+    expect(divElement.nativeElement.innerText.includes('empty')).toBe(true);
   });
 
   it('Should have a shopping basket text when item', () => {
@@ -118,7 +114,7 @@ describe('ShoppingBasketComponent', () => {
     });
   });
 
-  it('should emit onDeleteItem and onEmitChange events', () => {
+  it('should emit onDropItem and onEmitChange events', () => {
     component.url = '/test';
     const items = [
       {
@@ -142,12 +138,12 @@ describe('ShoppingBasketComponent', () => {
     component.show(new MouseEvent('click'), component.btn.el.nativeElement);
     fixture.detectChanges();
 
-    const emitOnDeleteItemSpy = jest.spyOn(component.onDeleteItem, 'emit');
+    const emitOnDropItemSpy = jest.spyOn(component.onDropItem, 'emit');
     const emitItemsChangeSpy = jest.spyOn(component.itemsChange, 'emit');
 
-    component.deleteItem('item1');
+    component.dropItem('item1');
 
-    expect(emitOnDeleteItemSpy).toHaveBeenCalledWith('item1');
+    expect(emitOnDropItemSpy).toHaveBeenCalledWith('item1');
     expect(emitItemsChangeSpy).toHaveBeenCalledWith([items[1]]);
   });
 
