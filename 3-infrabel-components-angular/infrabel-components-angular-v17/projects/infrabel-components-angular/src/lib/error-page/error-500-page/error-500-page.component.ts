@@ -4,6 +4,10 @@ import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/**
+ * Error500PageComponent is a standalone Angular component that displays a customizable error page with an image, title, subtitle, text, and an optional button.
+ * It uses the provided inputs to customize the error page content and behavior.
+ */
 @Component({
   selector: 'inf-500-page',
   standalone: true,
@@ -13,6 +17,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Error500PageComponent {
+  // Default values for the error page properties
   defaultValues: ErrorDataModel = {
     showButton: true,
     title: 'infrabel.error.500.title',
@@ -22,6 +27,8 @@ export class Error500PageComponent {
     buttonText: 'infrabel.error.500.buttonText',
     buttonLink: '/',
   };
+
+  // Input properties for customizing the error page content
   @Input() title = 'infrabel.error.500.title';
   @Input() image = 'assets/images/error-images/500.svg';
   @Input() imageClass = 'server';
@@ -31,6 +38,13 @@ export class Error500PageComponent {
   @Input() buttonText = 'infrabel.error.500.buttonText';
   @Input() buttonLink = '/';
 
+  /**
+   * Setter for the `data` input property.
+   * It updates the error page properties based on the provided `val` object.
+   * If a property in `val` is null or undefined, it falls back to the default value.
+   *
+   * @param val - Partial object containing new values for the error page properties.
+   */
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
@@ -52,10 +66,12 @@ export class Error500PageComponent {
     }
   }
 
+  // Private method to get the default value for a specific property
   private getDefaultValue(property: keyof ErrorDataModel): any {
     return this.defaultValues[property];
   }
 
+  // Private method to set a property value, falling back to the default value if it's null or undefined
   private setValueIfNullOrUndefined(
     property: keyof ErrorDataModel,
     value: any,
@@ -65,4 +81,3 @@ export class Error500PageComponent {
       : this.getDefaultValue(property);
   }
 }
-

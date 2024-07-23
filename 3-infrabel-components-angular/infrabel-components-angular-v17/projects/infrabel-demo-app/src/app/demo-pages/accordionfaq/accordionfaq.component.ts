@@ -8,6 +8,14 @@ import { LabelTextDirective } from '../../../../../infrabel-components-angular/s
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TranslocoDirective } from '@jsverse/transloco';
 
+/** 
+ * The `interface ListElement` is defining a structure for objects that will be used in the `cities`
+* array within the `AccordionFAQComponent` class. It specifies that each object in the `cities` array
+* should have properties `name` and `code` of type string. Additionally, it includes an optional
+* property `disabled` of type boolean. This interface helps enforce a specific shape for the objects
+* stored in the `cities` array, making it easier to work with and ensuring consistency in the data
+* structure used within the component. 
+* */
 interface ListElement {
   name: string;
   code: string;
@@ -33,6 +41,9 @@ interface ListElement {
 export class AccordionFAQComponent {
   cities: ListElement[];
   selectedCity1: ListElement;
+/**
+ * This constructor initializes an array of city objects with name and code properties.
+ */
   constructor() {
     this.cities = [
       { name: 'New York', code: 'NY' },

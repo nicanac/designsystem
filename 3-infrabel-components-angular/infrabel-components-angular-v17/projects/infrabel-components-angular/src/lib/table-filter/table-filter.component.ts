@@ -98,6 +98,16 @@ export class TableFilterComponent implements AfterViewInit {
     this.createToolbar();
     this.changeDetector.detectChanges();
     this.updateInlineFilterClass();
+    /* The code snippet `this.filterDirectives().forEach((filterDirective: FilterDirective) => {
+      filterDirective.globalValueChanged.subscribe(() => {
+        this.submitGlobalFilter();
+      });
+    });` is iterating over each `FilterDirective` in the `filterDirectives` array and subscribing to the
+    `globalValueChanged` event of each `FilterDirective`. When the `globalValueChanged` event is
+    triggered for a specific `FilterDirective`, it calls the `submitGlobalFilter()` method of the
+    `TableFilterComponent` class. This setup allows for reacting to changes in the filter values of
+    individual directives and triggering a global filter update on the table when any of the global filter
+    values change. */
     this.filterDirectives().forEach((filterDirective: FilterDirective) => {
       filterDirective.globalValueChanged.subscribe(() => {
         this.submitGlobalFilter();
@@ -166,6 +176,10 @@ export class TableFilterComponent implements AfterViewInit {
     this.table().toggleRowsWithCheckbox(null, false);
   }
 
+  /**
+   * The function `submitGlobalFilter` iterates through filter directives, sets global filter fields, and
+   * filters the table globally based on the filter values and match mode.
+   */
   public submitGlobalFilter() {
     this.filterDirectives().forEach((element) => {
       const val = element.value();

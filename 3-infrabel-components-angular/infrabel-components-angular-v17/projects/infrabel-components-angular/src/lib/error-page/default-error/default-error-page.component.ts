@@ -13,6 +13,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DefaultErrorPageComponent {
+  // Define default values for error data properties
   defaultValues: ErrorDataModel = {
     showButton: true,
     title: 'infrabel.error.default.title',
@@ -22,6 +23,8 @@ export class DefaultErrorPageComponent {
     buttonText: 'infrabel.error.default.buttonText',
     buttonLink: '/',
   };
+
+  // Input properties for error data
   @Input() title = 'infrabel.error.default.title';
   @Input() image = 'assets/images/error-images/500.svg';
   @Input() imageClass = 'server';
@@ -31,6 +34,13 @@ export class DefaultErrorPageComponent {
   @Input() buttonText = 'infrabel.error.default.buttonText';
   @Input() buttonLink = '/';
 
+  /**
+   * Setter for the error data input.
+   * If a value is provided for a specific property, it will be used.
+   * Otherwise, the default value will be used.
+   *
+   * @param val - Partial ErrorDataModel object containing new values for error data properties.
+   */
   @Input('data') set _data(val: Partial<ErrorDataModel>) {
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
@@ -52,10 +62,12 @@ export class DefaultErrorPageComponent {
     }
   }
 
+  // Private method to get default value for a specific property
   private getDefaultValue(property: keyof ErrorDataModel): any {
     return this.defaultValues[property];
   }
 
+  // Private method to set value for a specific property, using default value if provided value is null or undefined
   private setValueIfNullOrUndefined(
     property: keyof ErrorDataModel,
     value: any,
@@ -65,4 +77,3 @@ export class DefaultErrorPageComponent {
       : this.getDefaultValue(property);
   }
 }
-

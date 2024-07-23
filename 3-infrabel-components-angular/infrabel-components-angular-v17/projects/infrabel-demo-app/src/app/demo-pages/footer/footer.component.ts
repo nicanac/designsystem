@@ -16,6 +16,9 @@ interface FooterLink {
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {
+  /**
+ * An array of legal links to be displayed in the footer.
+ */
   legals: FooterLink[] = [
     { label: 'Accessibility', link: 'https://infrabel.be' },
     { label: 'Legal Notice', link: 'https://infrabel.be' },
@@ -23,11 +26,17 @@ export class FooterComponent {
     { label: 'Cookies', link: 'https://infrabel.be' },
     { label: 'Help', link: 'https://infrabel.be' },
   ];
+  /**
+ * An array of general links to be displayed in the footer.
+ */
   generals: FooterLink[] = [
     { label: '© Infrabel 2024' },
     { label: 'Service catalog', link: 'https://infrabel.be' },
     { label: '20230525.1' },
   ];
-  constructor() {}
+  /**
+ * Constructs a new instance of the FooterComponent.
+ */
+  constructor() { }
 }
 

@@ -1,3 +1,6 @@
+/**
+ * Import necessary Angular modules and components.
+ */
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DropdownModule } from 'primeng/dropdown';
@@ -5,12 +8,18 @@ import { MultiSelectModule } from 'primeng/multiselect';
 import { OverlayDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
+/**
+ * Define the interface for list elements.
+ */
 interface ListElement {
   name: string;
   code: string;
   disabled?: boolean;
 }
 
+/**
+ * DropdownComponent is a standalone Angular component that demonstrates dropdown and multiselect features.
+ */
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
@@ -25,23 +34,48 @@ interface ListElement {
   styleUrl: './dropdown.component.scss',
 })
 export class DropdownComponent {
+  /**
+   * List of cities with their respective codes.
+   */
   cities: ListElement[];
 
+  /**
+   * Selected city from the cities list.
+   */
   selectedCity1: ListElement;
 
+  /**
+   * Selected country from the countries list.
+   */
   selectedCountry: ListElement;
 
+  /**
+   * Selected country from the countries list (alternative property).
+   */
   selectedCountry1: ListElement;
 
+  /**
+   * List of countries with their respective codes.
+   */
   countries: ListElement[];
 
+  /**
+   * List of countries with their respective codes, with one item disabled.
+   */
   countriesDisabledItem: ListElement[];
 
+  /**
+   * Selected item from the multi-select dropdown.
+   */
   selectedItemMulti: string;
 
+  /**
+   * Selected item from the multi-select dropdown (alternative property).
+   */
   selectedItemMulti1: string;
 
   constructor() {
+    // Initialize cities list
     this.cities = [
       { name: 'New York', code: 'NY' },
       { name: 'Rome', code: 'RM' },
@@ -50,6 +84,7 @@ export class DropdownComponent {
       { name: 'Paris', code: 'PRS' },
     ];
 
+    // Initialize countries list
     this.countries = [
       { name: 'Belgium', code: 'BE' },
       { name: 'Brazil', code: 'BR' },
@@ -63,12 +98,13 @@ export class DropdownComponent {
       { name: 'United States', code: 'US' },
     ];
 
+    // Initialize countries list with one item disabled
     this.countriesDisabledItem = [
       { name: 'Australia', code: 'AU', disabled: true },
       ...this.countries,
     ];
 
+    // Set the initial selected item for the multi-select dropdown
     this.selectedItemMulti1 = this.countries[0].name;
   }
 }
-
