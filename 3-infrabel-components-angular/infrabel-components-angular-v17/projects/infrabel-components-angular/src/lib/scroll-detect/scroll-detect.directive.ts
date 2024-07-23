@@ -42,18 +42,10 @@ export class ScrollDetectDirective implements AfterViewInit {
     private el: ElementRef,
   ) {}
 
-/**
- * Sets the host value.
- *
- * @param {any} val - The value to set as the host.
- */
-<<<<<<<<<<<<<  ✨ Codeium AI Suggestion  >>>>>>>>>>>>>>
-+/**
-+ * Sets the host value.
-+ *
-+ * @param {any} val - The value to set as the host.
-+ */
-<<<<<  bot-fc3b1816-5562-4abd-9f2f-0722fd43bd22  >>>>>
+  /**
+   * Sets the host element to be observed for scroll events.
+   *
+   * @param val - The host element to be observed.  */
   @Input({ alias: 'infScrollDetect', required: true }) set host(val: any) {
     this._host = val;
   }
