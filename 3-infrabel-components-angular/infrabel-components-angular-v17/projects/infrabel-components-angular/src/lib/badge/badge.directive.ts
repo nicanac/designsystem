@@ -9,8 +9,27 @@ import { BadgeDirective } from 'primeng/badge';
 import { DomHandler } from 'primeng/dom';
 
 /**
- * Directive for displaying a badge.
- * This directive extends the `BadgeDirective` and implements the `AfterViewInit` and `OnChanges` interfaces.
+ * `InfBadgeDirective` is a directive that extends `BadgeDirective` and implements `AfterViewInit` and `OnChanges` interfaces.
+ * It is used to modify the display of badge elements, specifically to handle cases where the badge value exceeds 99.
+ *
+ * The directive is marked with a selector `[infBadge]` and is designed to be standalone, meaning it doesn't need to be declared in any NgModule.
+ *
+ * Usage:
+ * Apply this directive to any element that should display a badge. The directive listens for changes to its input properties,
+ * specifically the `value` property, and updates the badge's display accordingly.
+ *
+ * Example:
+ * `<span infBadge [value]="yourValue"></span>`
+ *
+ * When the `value` input property changes, the `ngOnChanges` method is triggered. If the new value is greater than 99,
+ * it sets the badge's value to '99+'. This is to prevent excessively large numbers from breaking the layout of the badge.
+ *
+ * The directive queries the DOM for an element with the class `.p-badge` within its host element and updates this element's text content.
+ * If no such element is found, the method exits early.
+ *
+ * @example <caption>Example usage of `infBadge` directive</caption>
+ * `<div infBadge [value]="150"></div>` - This will display a badge with the text '99+'.
+ *
  * <example-url>https://tst-example.infrabel.be/designsystemng/badge</example-url>
  */
 @Directive({
