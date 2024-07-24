@@ -55,7 +55,13 @@ export class TagSetEditComponent implements OnInit {
   addTag(tag: Tag): boolean {
     return this.tagSet.add(tag);
   }
-
+  /**
+   * remove a tag to the tag set.
+   * @param {Tag} tag - The tag to be added.otherwise.
+   */
+  onRemoveTag(tag: Tag) {
+    this.removeTag(tag);
+  }
   /**
    * Removes a tag from the tag set.
    * @param {Tag} tag - The tag to be removed.
