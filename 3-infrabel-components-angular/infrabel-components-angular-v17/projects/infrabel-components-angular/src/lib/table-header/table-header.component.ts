@@ -5,6 +5,10 @@ import { FilterDirective, InfTableActionItem, TableFilterComponent, ToastCompone
 import { InfTableActionComponent } from "../table-action/inf-table-action.component";
 import { TranslocoPipe } from "@jsverse/transloco";
 
+/**
+ * Creates the header section of a table, containing all specified table filters and bulk action menu entries. 
+ * The table header uses the {@link TableFilterComponent} for creating the filters  and {@link InfTableActionComponent} for creating the bulk action buttons/menu
+ */
 @Component({
   selector: 'inf-table-header',
   standalone: true,
@@ -21,12 +25,30 @@ import { TranslocoPipe } from "@jsverse/transloco";
 })
 export class TableHeaderComponent implements AfterContentInit {
 
+  /**
+   * A toast container created dynamically, in order to facilitate the display of notifications following bulk actions executed on the table 
+   */
   public toastComponent: ToastComponent | undefined;
 
+  /**
+   * Collects all specified table filters, based on the templates th at use {@link FilterDirective} in the content of the header
+   */
   filterDirectives = contentChildren<FilterDirective>(FilterDirective);
+
   outputDirectives = computed(() => this.filterDirectives());
+
+  /**
+   * Allows the specification of bluk action items that can be executed on the selected rows of hte table.
+   * For the detailed description of the action items see {@link InfTableActionItem}
+   */
   actions = input<InfTableActionItem[]>([]);
+  /**
+   * The table title 
+   */
   title = input<string>(undefined);
+  /**
+   * A required reference to the table to which the header belongs 
+   */
   table = input.required<Table>();
 
   constructor(private readonly _vcr: ViewContainerRef) { }
