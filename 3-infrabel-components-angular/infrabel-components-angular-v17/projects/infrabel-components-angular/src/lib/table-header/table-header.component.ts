@@ -1,12 +1,25 @@
-import { CommonModule } from "@angular/common";
-import { AfterContentInit, ChangeDetectionStrategy, Component, ViewContainerRef, computed, contentChildren, input } from "@angular/core";
-import { Table } from "primeng/table";
-import { FilterDirective, InfTableActionItem, TableFilterComponent, ToastComponent } from "../../public-api";
-import { InfTableActionComponent } from "../table-action/inf-table-action.component";
-import { TranslocoPipe } from "@jsverse/transloco";
+import { CommonModule } from '@angular/common';
+import {
+  AfterContentInit,
+  ChangeDetectionStrategy,
+  Component,
+  ViewContainerRef,
+  computed,
+  contentChildren,
+  input,
+} from '@angular/core';
+import { Table } from 'primeng/table';
+import {
+  FilterDirective,
+  InfTableActionItem,
+  TableFilterComponent,
+  ToastComponent,
+} from '../../public-api';
+import { InfTableActionComponent } from '../table-action/inf-table-action.component';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 /**
- * Creates the header section of a table, containing all specified table filters and bulk action menu entries. 
+ * Creates the header section of a table, containing all specified table filters and bulk action menu entries.
  * The table header uses the {@link TableFilterComponent} for creating the filters  and {@link InfTableActionComponent} for creating the bulk action buttons/menu
  */
 @Component({
@@ -16,7 +29,7 @@ import { TranslocoPipe } from "@jsverse/transloco";
     CommonModule,
     InfTableActionComponent,
     TableFilterComponent,
-    TranslocoPipe
+    TranslocoPipe,
   ],
 
   templateUrl: './table-header.component.html',
@@ -24,9 +37,8 @@ import { TranslocoPipe } from "@jsverse/transloco";
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableHeaderComponent implements AfterContentInit {
-
   /**
-   * A toast container created dynamically, in order to facilitate the display of notifications following bulk actions executed on the table 
+   * A toast container created dynamically, in order to facilitate the display of notifications following bulk actions executed on the table
    */
   public toastComponent: ToastComponent | undefined;
 
@@ -35,6 +47,9 @@ export class TableHeaderComponent implements AfterContentInit {
    */
   filterDirectives = contentChildren<FilterDirective>(FilterDirective);
 
+  /**
+   * The computed property that returns the filtered directives.
+   */
   outputDirectives = computed(() => this.filterDirectives());
 
   /**
@@ -43,21 +58,21 @@ export class TableHeaderComponent implements AfterContentInit {
    */
   actions = input<InfTableActionItem[]>([]);
   /**
-   * The table title 
+   * The table title
    */
   title = input<string>(undefined);
   /**
-   * A required reference to the table to which the header belongs 
+   * A required reference to the table to which the header belongs
    */
   table = input.required<Table>();
 
-  constructor(private readonly _vcr: ViewContainerRef) { }
+  constructor(private readonly _vcr: ViewContainerRef) {}
 
+  /**
+   * Creates a ToastComponent instance
+   */
   ngAfterContentInit(): void {
     this.toastComponent = this._vcr.createComponent(ToastComponent).instance;
   }
-
-
-
-
 }
+

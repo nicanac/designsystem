@@ -2,28 +2,16 @@
  * Represents a tag.
  */
 export interface Tag {
-  /**
-   * The label of the tag.
-   */
+  /** Label of the tag */
   label: string;
-
-  /**
-   * The URL of the tag.
-   */
+  /** URL of the tag (optional) */
   url?: string;
-
-  /**
-   * The router link of the tag.
-   */
+  /** Routerlink of the tag (optional) */
   routerLink?: string;
-
-  /**
-   * The icon of the tag.
-   */
+  /** Icon of the tag (optional) */
   icon?: string;
-
   /**
-   * Specifies whether the tag is disabled or not.
+   * Specifies whether the tag is disabled or not (optional).
    */
   disabled?: boolean;
 }

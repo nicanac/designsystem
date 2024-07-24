@@ -20,6 +20,10 @@ import { InfUtils } from '../inf-utils';
 import { FormControlName, NgModel } from '@angular/forms';
 import { fromEvent, Subscription, take } from 'rxjs';
 
+/**
+ * Represents the InputWrapperComponent class.
+ * This component is responsible for wrapping input elements and providing additional functionality such as validation, tooltips, and error/success messages.
+ */
 @Component({
   selector: 'inf-input-wrapper',
   standalone: true,
@@ -36,6 +40,9 @@ import { fromEvent, Subscription, take } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputWrapperComponent {
+  /**
+   * The CSS class name applied to the input wrapper component.
+   */
   @HostBinding('class')
   className = 'input-wrapper';
   destroy$ = InfUtils.destroy();
@@ -76,6 +83,9 @@ export class InputWrapperComponent {
    */
   descriptionText = input<string>(undefined);
 
+  /**
+   * The content child representing the description template.
+   */
   descriptionContent = contentChild<TemplateRef<any>>('descriptionContent');
   /**
    * A simple success text that will be wrapped into a <p> tag and set after a green icon.
@@ -111,9 +121,29 @@ export class InputWrapperComponent {
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+  /**
+   * Represents the reactive form control associated with the input wrapper component.
+   */
   inputReactive = contentChild<FormControlName>(FormControlName);
+  /**
+   * Represents the template driven form control associated with the input wrapper component.
+   */
   inputModel = contentChild<NgModel>(NgModel);
+  /**
+   * The ARIA describedby attribute for the input wrapper component.
+   * It is a computed property that returns the value of `${this.labelFor()}-described-by`.
+   */
   ariaDescribedby = computed(() => `${this.labelFor()}-described-by`);
+  /**
+   * Determines whether the describedBy section should be shown or not.
+   * The describedBy section is shown if any of the following conditions are met:
+   * - There is a description content
+   * - There is a description text
+   * - There is an error text
+   * - There is an error content
+   * - There is a success text
+   * - There is a success content
+   */
   showDescribedBy = computed(
     () =>
       !!this.descriptionContent() ||
@@ -132,12 +162,27 @@ export class InputWrapperComponent {
    */
   isInputDirty = signal(undefined);
 
+  /**
+   * The renderer used for manipulating the DOM.
+   */
   private renderer = inject(Renderer2);
+  /**
+   * Reference to the Document object.
+   */
   private doc = inject<Document>(DOCUMENT);
+  /**
+   * The reference to the input element.
+   */
   private inputEl: HTMLElement;
+  /**
+   * Represents a subscription to an observable.
+   */
   private subscription: Subscription;
+  /**
+   * Indicates whether the ARIA attributes have been set.
+   */
   private isAriaSet = false;
-
+  /** Add effects for component initialization: subscribe to input value changes, switch input classes, set aria-describedby */
   constructor() {
     effect(() => {
       const inputField = this.inputReactive() || this.inputModel();
@@ -167,6 +212,12 @@ export class InputWrapperComponent {
       this.setAriaDescribedby();
     });
   }
+  /**
+   * Determines whether the 'input-wrapper--error' class should be applied to the host element.
+   * The 'input-wrapper--error' class is applied when either the custom control or the input control is dirty and invalid.
+   *
+   * @returns {boolean} True if the 'input-wrapper--error' class should be applied, false otherwise.
+   */
   @HostBinding('class.input-wrapper--error') get classErrorName() {
     return (
       (this.isCustomDirty() || this.isInputDirty()) &&
@@ -174,6 +225,15 @@ export class InputWrapperComponent {
     );
   }
 
+  /**
+   * Switches the input classes based on the provided predicate.
+   * Adds the `toAdd` class and removes the `toRemove` class if the predicate is true,
+   * otherwise adds the `toRemove` class and removes the `toAdd` class.
+   *
+   * @param predicate - The condition to determine which classes to add or remove.
+   * @param toAdd - The class to add if the predicate is true.
+   * @param toRemove - The class to remove if the predicate is true.
+   */
   private switchInputClasses(
     predicate: boolean,
     toAdd: string,
@@ -184,6 +244,15 @@ export class InputWrapperComponent {
     this.renderer.removeClass(this.inputEl, predicate ? toRemove : toAdd);
   }
 
+  /**
+   * Sets the aria-describedby attribute for the input element.
+   * This method is responsible for setting the aria-describedby attribute
+   * on the input element based on the provided conditions.
+   * If the showDescribedBy method returns false or if the aria-describedby
+   * attribute is already set, this method will return early.
+   * Otherwise, it will set the aria-describedby attribute on the input element
+   * and subscribe to the blur event to update the isInputDirty flag.
+   */
   private setAriaDescribedby() {
     if (!this.showDescribedBy() || this.isAriaSet) return;
     setTimeout(() => {

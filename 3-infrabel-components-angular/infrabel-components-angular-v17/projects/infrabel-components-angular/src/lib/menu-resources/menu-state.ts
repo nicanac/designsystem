@@ -8,8 +8,17 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
  */
 @Injectable()
 export class MenuState {
+  /**
+   * Represents the toggle behavior of the menu state.
+   */
   toggle$ = new BehaviorSubject(null);
+  /**
+   * Subscription for the outside click listener.
+   */
   private outsideClickListener: Subscription;
+  /**
+   * Subscription for the resize event listener.
+   */
   private resizeListener: Subscription;
   constructor(
     @Inject(DOCUMENT) protected document: Document,
@@ -96,6 +105,13 @@ export class MenuState {
     }
   }
 
+  /**
+   * Checks if the clicked element is not within the container element.
+   * @param event - The pointer event object.
+   * @param el - The ElementRef of the container element.
+   * @param trigger - Optional. The HTMLElement trigger element.
+   * @returns A boolean indicating whether the clicked element is not within the container element.
+   */
   private getClickedIsNotInContainer(
     event: PointerEvent,
     el: ElementRef,

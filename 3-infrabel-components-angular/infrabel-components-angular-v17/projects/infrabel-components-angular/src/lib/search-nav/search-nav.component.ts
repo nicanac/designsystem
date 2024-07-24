@@ -39,7 +39,13 @@ import { TranslocoDirective } from '@jsverse/transloco';
   styleUrl: './search-nav.component.scss',
 })
 export class SearchNavComponent {
+  /**
+   * The search term used in the search navigation component.
+   */
   term = model('');
+  /**
+   * Represents the search term model.
+   */
   termModel = '';
 
   /**

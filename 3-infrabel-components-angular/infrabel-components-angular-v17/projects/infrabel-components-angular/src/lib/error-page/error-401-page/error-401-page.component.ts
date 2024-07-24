@@ -23,6 +23,47 @@ import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
 })
 export class Error401PageComponent {
   /**
+   * The title of the error page.
+   * @defaultValue `infrabel.error.401.title`
+   */
+  @Input() title = 'infrabel.error.401.title';
+  /**
+   * The image to be displayed on the error 401 page.
+   * It should be a path to the image file.
+   * @defaultValue `assets/images/error-images/401.svg`
+   */
+  @Input() image = 'assets/images/error-images/401.svg';
+  /**
+   * The CSS class to be applied to the image element in the error 401 page component.
+   * @defaultValue `agent`
+   */
+  @Input() imageClass = 'agent';
+  /**
+   * The subtitle for the error 401 page.
+   * @defaultValue `infrabel.error.401.subTitle`
+   */
+  @Input() subTitle = 'infrabel.error.401.subTitle';
+  /**
+   * The text for the error 401 page.
+   * @defaultValue `infrabel.error.401.text`
+   */
+  @Input() text = 'infrabel.error.401.text';
+  /**
+   * Indicates whether the button should be shown or not.
+   * @defaultValue `true`
+   */
+  @Input() showButton = true;
+  /**
+   * The text button for the error 401 page.
+   * @defaultValue `infrabel.error.401.buttonText`
+   */
+  @Input() buttonText = 'infrabel.error.401.buttonText';
+  /**
+   * The link of the button for the error 401 page.
+   * @defaultValue `/`
+   */
+  @Input() buttonLink = '/';
+  /**
    * Default values for the error page properties.
    */
   defaultValues: ErrorDataModel = {
@@ -34,20 +75,6 @@ export class Error401PageComponent {
     buttonText: 'infrabel.error.401.buttonText',
     buttonLink: '/',
   };
-
-  /**
-   * Input properties for the error page.
-   *
-   * @default 'infrabel.error.401.title'
-   */
-  @Input() title = 'infrabel.error.401.title';
-  @Input() image = 'assets/images/error-images/401.svg';
-  @Input() imageClass = 'agent';
-  @Input() subTitle = 'infrabel.error.401.subTitle';
-  @Input() text = 'infrabel.error.401.text';
-  @Input() showButton = true;
-  @Input() buttonText = 'infrabel.error.401.buttonText';
-  @Input() buttonLink = '/';
 
   /**
    * Input property for setting the error page data.
@@ -101,3 +128,4 @@ export class Error401PageComponent {
       : this.getDefaultValue(property);
   }
 }
+

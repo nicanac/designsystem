@@ -17,6 +17,47 @@ import { TranslocoDirective } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Error500PageComponent {
+  /**
+   * The title of the error page.
+   * @defaultValue `infrabel.error.500.title`
+   */
+  @Input() title = 'infrabel.error.500.title';
+  /**
+   * The image to be displayed on the error page.
+   * It should be a path to the image file.
+   * @defaultValue `assets/images/error-images/500.svg`
+   */
+  @Input() image = 'assets/images/error-images/500.svg';
+  /**
+   * The CSS class to be applied to the image element in the error 401 page component.
+   * @defaultValue `server`
+   */
+  @Input() imageClass = 'server';
+  /**
+   * The subtitle for the error page.
+   * @defaultValue `infrabel.error.500.subTitle`
+   */
+  @Input() subTitle = 'infrabel.error.500.subTitle';
+  /**
+   * The text for the error page.
+   * @defaultValue `infrabel.error.500.text`
+   */
+  @Input() text = 'infrabel.error.500.text';
+  /**
+   * Indicates whether the button should be shown or not.
+   * @defaultValue `true`
+   */
+  @Input() showButton = true;
+  /**
+   * The text button for the error page.
+   * @defaultValue `infrabel.error.500.buttonText`
+   */
+  @Input() buttonText = 'infrabel.error.500.buttonText';
+  /**
+   * The link of the button for the error page.
+   * @defaultValue `/`
+   */
+  @Input() buttonLink = '/';
   // Default values for the error page properties
   defaultValues: ErrorDataModel = {
     showButton: true,
@@ -27,16 +68,6 @@ export class Error500PageComponent {
     buttonText: 'infrabel.error.500.buttonText',
     buttonLink: '/',
   };
-
-  // Input properties for customizing the error page content
-  @Input() title = 'infrabel.error.500.title';
-  @Input() image = 'assets/images/error-images/500.svg';
-  @Input() imageClass = 'server';
-  @Input() subTitle = 'infrabel.error.500.subTitle';
-  @Input() text = 'infrabel.error.500.text';
-  @Input() showButton = true;
-  @Input() buttonText = 'infrabel.error.500.buttonText';
-  @Input() buttonLink = '/';
 
   /**
    * Setter for the `data` input property.
@@ -81,3 +112,4 @@ export class Error500PageComponent {
       : this.getDefaultValue(property);
   }
 }
+

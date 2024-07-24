@@ -31,8 +31,17 @@ import { TagSet } from './tag-set';
   styleUrl: './tag-set-edit.component.scss',
 })
 export class TagSetEditComponent implements OnInit {
+  /**
+   * The array of tags to be displayed and edited.
+   */
   @Input() tags: Tag[];
+  /**
+   * Indicates whether the tag is removable or not.
+   */
   @Input() removable: boolean;
+  /**
+   * Represents a tag set.
+   */
   tagSet: TagSet;
 
   /**
@@ -71,3 +80,4 @@ export class TagSetEditComponent implements OnInit {
     this.tagSet.remove(tag.label);
   }
 }
+

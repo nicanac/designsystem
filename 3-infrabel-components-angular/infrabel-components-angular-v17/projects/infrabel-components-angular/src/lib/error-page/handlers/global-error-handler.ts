@@ -7,18 +7,19 @@ import { NavigationExtras, Router } from '@angular/router';
  */
 @Injectable()
 export class GlobalErrorHandler implements ErrorHandler {
-    constructor(
-        private router: Router
-    ) { }
+  /**
+   * Global error handler class.
+   */
+  constructor(private router: Router) {}
 
-    /**
-     * Handles the error by navigating to the error route and logging the error to the console.
-     *
-     * @param error - The error that occurred.
-     */
-    handleError(error: any) {
-        const navigationExtras: NavigationExtras = { state: { error: error } };
-        this.router.navigate(["/error"], navigationExtras);
-        console.error('Error from global error handler', error);
-    }
+  /**
+   * Handles the error by navigating to the error route and logging the error to the console.
+   *
+   * @param error - The error that occurred.
+   */
+  handleError(error: any) {
+    const navigationExtras: NavigationExtras = { state: { error: error } };
+    this.router.navigate(['/error'], navigationExtras);
+    console.error('Error from global error handler', error);
+  }
 }

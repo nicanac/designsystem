@@ -20,7 +20,13 @@ import { NgModel } from '@angular/forms';
 })
 export class CounterDirective implements AfterViewInit {
   private destroy$ = InfUtils.destroy();
+  /**
+   * The minus button element.
+   */
   private minusBtn: HTMLButtonElement;
+  /**
+   * The plus button element.
+   */
   private plusBtn: HTMLButtonElement;
 
   constructor(
@@ -48,7 +54,7 @@ export class CounterDirective implements AfterViewInit {
   @Input({ transform: booleanAttribute }) set small(val: boolean) {
     if (val) this.inputNumber.styleClass = 'p-inputnumber--small';
   }
-
+  /** Get the minus and plus buttons */
   ngAfterViewInit(): void {
     this.minusBtn = this.inputNumber.el.nativeElement.querySelector(
       '.p-inputnumber-button-down',
@@ -91,6 +97,12 @@ export class CounterDirective implements AfterViewInit {
     }
   }
 
+  /**
+   * Handles the button states based on the current value.
+   * Disables the minus button if the current value is less than or equal to the minimum value.
+   * Disables the plus button if the current value is greater than or equal to the maximum value.
+   * @param currentValue The current value of the counter.
+   */
   private handleBtns(currentValue: number) {
     currentValue <= this.inputNumber.min
       ? this.renderer.setAttribute(this.minusBtn, 'disabled', 'true')

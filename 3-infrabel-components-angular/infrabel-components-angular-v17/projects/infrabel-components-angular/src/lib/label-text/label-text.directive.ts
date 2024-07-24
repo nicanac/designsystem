@@ -13,12 +13,12 @@ import { TranslocoService } from '@jsverse/transloco';
  * Represents a directive that adds label functionality to an element.
  *
  * @remarks
- * This directive is used to display a label for an input element (usually an inputswitch, a radio button or a checkbox) and provides additional options for positioning and styling the label.
+ * This directive is used to display a label for an inputswitch element and provides additional options for positioning and styling the label.
  * It also supports optional fields and associating the label with an input switch element.
  *
  * @example
  * ```html
- * <p-inputSwitch infLabelText="Username" infHasLabelRight="true" inputId="username" />
+ * <p-inputSwitch infLabelText="Username" infHasLabelRight inputId="username" />
  * ```
  */
 @Directive({
@@ -77,10 +77,22 @@ export class LabelTextDirective {
     return label;
   });
 
+  /**
+   * The renderer used for manipulating the DOM.
+   */
   private renderer = inject(Renderer2);
+  /**
+   * The TranslocoService instance used for translation.
+   */
   private translocoService = inject(TranslocoService);
+  /**
+   * Reference to the host element.
+   */
   private elementRef = inject(ElementRef<any>);
 
+  /**
+   * Adds effects: create a wrapper on infHasLabelRight change, add id attribute to input or textarea element, add id attribute to label
+   */
   constructor() {
     this.el = this.elementRef.nativeElement;
 
@@ -101,6 +113,11 @@ export class LabelTextDirective {
     });
   }
 
+  /**
+   * Creates a wrapper element for the label-text directive.
+   *
+   * @param reverse - Indicates whether the wrapper should have the --reverse class or not.
+   */
   private createWrapper(reverse: boolean = false) {
     if (this.el.tagName === 'P-INPUTSWITCH') {
       const wrapper = <HTMLDivElement>this.renderer.createElement('div');
