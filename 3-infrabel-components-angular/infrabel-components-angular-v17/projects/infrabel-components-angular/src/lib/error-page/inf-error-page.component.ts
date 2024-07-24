@@ -77,7 +77,10 @@ export class InfErrorPageComponent implements AfterViewInit {
         this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
       });
   }
-
+  
+  /**
+   * It sets the appropriate error template based on the HTTP error status code.
+   */
   ngAfterViewInit(): void {
     this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
   }
