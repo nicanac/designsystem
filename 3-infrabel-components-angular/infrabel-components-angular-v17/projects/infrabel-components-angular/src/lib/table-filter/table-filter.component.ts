@@ -36,6 +36,19 @@ export interface FilterConfig {
   isMultiSelect?: boolean;
   isSearchable?: boolean;
 }
+/**
+ * Component for creating embedded filter fields in a table. This should not be used directly. Instead use the @link TableHeaderComponent 
+ * and specify the desired filters with their corresponding templates inside the inf-table-header. The template should always use 
+ * the infFilterField directive {@link FilterDirective} to specify the name of the property that we are filtering on. 
+ *  <ng-template
+              infFilterField="prod"
+              [filterLabel]="'City'"
+              let-value
+              let-filterChanged="filterValueChanged"
+              [matchMode]="'matchesAny'"
+            >
+    </ng-template>
+ */
 @Component({
   selector: 'inf-table-filter',
   standalone: true,
@@ -70,6 +83,9 @@ export class TableFilterComponent implements AfterViewInit {
   @ViewChild('filterButtons')
   buttonTemplate: any;
 
+  /**
+   * Mandatory input that is a reference to the table that we are filtering on.
+   */
   table = input.required<Table>();
   nrOfActiveFilters = signal<number>(0);
   filterDirectives = input<readonly FilterDirective[]>([]);
@@ -136,6 +152,10 @@ export class TableFilterComponent implements AfterViewInit {
     this.sidebarVisible.set(!this.sidebarVisible());
   }
 
+  /**
+   * Resets the filter fields to their initial value
+   * @param isInSidebar when in sidebar mode, this method also closes the sidebar 
+   */
   public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
@@ -190,6 +210,10 @@ export class TableFilterComponent implements AfterViewInit {
     });
   }
 
+  /**
+   * Opens the sidebar view of hte table filters. It also resets the filter fields displayed in the sidebar to 
+   * the current value of the table filters 
+   */
   public openSidebar(): void {
     this.table().toggleRowsWithCheckbox(null, false);
     this.filterDirectives().forEach((element) => {
@@ -207,6 +231,9 @@ export class TableFilterComponent implements AfterViewInit {
     this.toggleSheet();
   }
 
+  /**
+   * Creates the correct label based on the selected filter values 
+   */
   public generateLabel(selection: any[]): string {
     if (!selection || selection.length === 0) {
       return '';
