@@ -4,7 +4,7 @@ import { TabView, TabPanel } from 'primeng/tabview';
 import { AddTabDirective } from './add-tab-directive';
 
 /**
- * Directive providing support for moving in the tabs using the keyboard and scroll
+ * Directive used on `<p-tabView>` providing support for moving in the tabs using the keyboard and scroll
  * through tabs when there is a long list of elements.
  */
 @Directive({
@@ -12,7 +12,16 @@ import { AddTabDirective } from './add-tab-directive';
   standalone: true,
 })
 export class TabViewDirective {
+  /**
+   * Specifies whether the tab view is scrollable or not.
+   */
   @Input() scrollable = true;
+  /**
+   * Constructs a new instance of the TabViewDirective class.
+   * @param tabView The TabView instance.
+   * @param addDirective The AddTabDirective instance (optional).
+   * overrides tabView functions to handle keyboard navigation and scrolling.
+   */
   constructor(
     private tabView: TabView,
     @Optional() @Host() public addDirective: AddTabDirective,
@@ -24,6 +33,10 @@ export class TabViewDirective {
     this.tabView.updateScrollBar = this.updateScrollBar.bind(this);
   }
 
+  /**
+   * Updates the scroll bar to bring the specified tab header into view.
+   * @param index - The index of the tab header to scroll to.
+   */
   updateScrollBar(index: number) {
     const tabHeader = (this.tabView.navbar as ElementRef).nativeElement
       .children[index];
@@ -33,6 +46,9 @@ export class TabViewDirective {
     }
   }
 
+  /**
+   * Updates the state of the buttons in the tab view based on the current scroll position.
+   */
   updateButtonState() {
     const content = (this.tabView.content as ElementRef).nativeElement;
     const width = DomHandler.getWidth(content);
@@ -46,6 +62,9 @@ export class TabViewDirective {
           DomHandler.getWidth(this.addDirective.el.nativeElement) / 2);
   }
 
+  /**
+   * Navigates forward in the tab view content.
+   */
   navForward() {
     const content = (this.tabView.content as ElementRef).nativeElement;
     const width = DomHandler.getWidth(content);
@@ -54,6 +73,11 @@ export class TabViewDirective {
     content.scrollLeft = pos >= lastPos ? lastPos : pos;
   }
 
+  /**
+   * Handles the keydown event for the tab view.
+   * @param event - The keyboard event.
+   * @param tab - The tab panel associated with the event.
+   */
   onTabKeyDown(event: KeyboardEvent, tab: TabPanel): void {
     switch (event.code) {
       case 'ArrowLeft':

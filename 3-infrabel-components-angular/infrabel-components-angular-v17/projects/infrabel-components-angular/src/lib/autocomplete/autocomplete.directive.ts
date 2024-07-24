@@ -50,7 +50,14 @@ export class AutocompleteDirective implements AfterContentInit {
    */
   @Input() suggestions: any;
 
+  /**
+   * Reference to an  external component containing a template to be injected in the dropdown.
+   */
   private externalComponent: ComponentRef<ExternalComponent>;
+
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   private destroy$ = InfUtils.destroy();
 
   constructor(
@@ -75,7 +82,9 @@ export class AutocompleteDirective implements AfterContentInit {
       option.toLocaleLowerCase().includes(query),
     );
   }
-
+  /**
+   * Injects the external itemTemplate into the dropdown.
+   */
   ngAfterContentInit() {
     this.host.itemTemplate = this.externalComponent.instance.itemTemplate;
   }

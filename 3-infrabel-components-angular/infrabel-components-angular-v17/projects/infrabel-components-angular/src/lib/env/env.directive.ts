@@ -69,6 +69,9 @@ export class EnvDirective implements AfterViewInit {
    * The HTMLDivElement element that represents the tag.
    */
   tag: HTMLDivElement;
+  /**
+   * Represents a collection of CSS environment variables.
+   */
   cssEnvVars: Record<string, CssEnvVar> = {
     dev: {
       envColor: 'var(--theme-env-dev)',
@@ -100,7 +103,9 @@ export class EnvDirective implements AfterViewInit {
       this.updateStyle();
     });
   }
-
+  /**
+   * Adds a tag to the logo container element after view init.
+   * */
   ngAfterViewInit(): void {
     this.addTag();
   }

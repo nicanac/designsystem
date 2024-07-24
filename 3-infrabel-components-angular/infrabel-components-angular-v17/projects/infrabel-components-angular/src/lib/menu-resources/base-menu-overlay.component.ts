@@ -110,6 +110,9 @@ export class BaseMenuOverlayComponent
     }
   }
 
+  /**
+   * Unbinds the outside click listener and the resize listener.
+   */
   ngOnDestroy() {
     if (this.overlaySubscription) this.overlaySubscription.unsubscribe();
     this.menuState.unbindOutsideClickListener();

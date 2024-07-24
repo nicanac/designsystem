@@ -5,7 +5,9 @@ import {
   PhoneNumberUtil,
 } from 'google-libphonenumber';
 import { allCountries } from './all-countries';
-
+/**
+ * Utility class for working with local phone numbers.
+ */
 export class LocalPhoneUtils {
   /**
    * Returns parse PhoneNumber object.
@@ -27,6 +29,12 @@ export class LocalPhoneUtils {
     }
   }
 
+  /**
+   * Returns the phone number placeholder based on the country code and phone type.
+   * @param countryCode - The country code.
+   * @param phoneType - The phone number type.
+   * @returns An object containing the phone number placeholder with and without the dial code.
+   */
   public static getPhoneNumberPlaceHolderByType(
     countryCode: string,
     phoneType: lpn.PhoneNumberType,
@@ -82,9 +90,14 @@ export class LocalPhoneUtils {
 
     return matchedCountry;
   }
+
   /**
-   * Cleans dialcode from phone number string.
-   * @param phoneNumber string
+   * Removes the dial code from a phone number.
+   * If the country code is not provided, the original phone number is returned.
+   *
+   * @param phoneNumber - The phone number to remove the dial code from.
+   * @param countryCode - The country code associated with the phone number.
+   * @returns The phone number without the dial code.
    */
   public static removeDialCode(
     phoneNumber: string,
@@ -101,9 +114,12 @@ export class LocalPhoneUtils {
   }
 
   /**
-   * Gets formatted example phone number from phoneUtil.
-   * @param numberFormat
-   * @param countryCode
+   * Returns the placeholder value for a phone number based on the country code, phone type, and phone format.
+   *
+   * @param countryCode - The country code for the phone number.
+   * @param phoneType - The type of phone number.
+   * @param phoneFormat - The format of the phone number.
+   * @returns The placeholder value for the phone number.
    */
   private static getPhoneNumberPlaceHolder(
     countryCode: string,

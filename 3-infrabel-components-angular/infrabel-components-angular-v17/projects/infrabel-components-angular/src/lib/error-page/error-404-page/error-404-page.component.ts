@@ -4,7 +4,6 @@ import { Button } from 'primeng/button';
 import { ErrorDataModel, FallbackImageDirective } from '../../../public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
 
-
 /**
  * A component for displaying a custom 404 error page.
  *
@@ -25,6 +24,58 @@ import { TranslocoDirective } from '@jsverse/transloco';
 })
 export class Error404PageComponent {
   /**
+   * The title for the error 404 page.
+   * @defaultValue `infrabel.error.404.title`
+   */
+  @Input() title = 'infrabel.error.404.title';
+  /**
+   * The top image to be displayed on the error 404 page.
+   * It should be a path to the image file.
+   * @defaultValue `assets/images/error-images/404-clouds.svg`
+   */
+  @Input() imageTop = 'assets/images/error-images/404-clouds.svg';
+  /**
+   * The CSS class to be applied to the top image element in the error page.
+   * * @defaultValue `clouds`
+   */
+  @Input() imageTopClass = 'clouds';
+  /**
+   * The bottom image to be displayed on the error 404 page.
+   * It should be a path to the image file.
+   * @defaultValue `assets/images/error-images/404-train.svg`
+   */
+  @Input() imageBottom = 'assets/images/error-images/404-train.svg';
+  /**
+   * The CSS class to be applied to the bottom image element in the error page.
+   * * @defaultValue `train`
+   */
+  @Input() imageBottomClass = 'train';
+  /**
+   * The subtitle for the error 404 page.
+   * @defaultValue `infrabel.error.404.subTitle`
+   */
+  @Input() subTitle = 'infrabel.error.404.subTitle';
+  /**
+   * The text for the error 404 page.
+   * @defaultValue `infrabel.error.404.text`
+   */
+  @Input() text = 'infrabel.error.404.text';
+  /**
+   * Indicates whether the button should be shown or not.
+   * @defaultValue `true`
+   */
+  @Input() showButton = true;
+  /**
+   * The text button for the error 404 page.
+   * @defaultValue `infrabel.error.404.buttonText`
+   */
+  @Input() buttonText = 'infrabel.error.404.buttonText';
+  /**
+   * The link of the button for the error 404 page.
+   * @defaultValue `/`
+   */
+  @Input() buttonLink = '/';
+  /**
    * Default values for the error page properties.
    */
   defaultValues: ErrorDataModel = {
@@ -36,22 +87,6 @@ export class Error404PageComponent {
     buttonText: 'infrabel.error.404.buttonText',
     buttonLink: '/',
   };
-
-  /**
-   * Input properties for the error page.
-   *
-   * @default 'infrabel.error.404.title'
-   */
-  @Input() title = 'infrabel.error.404.title';
-  @Input() imageTop = 'assets/images/error-images/404-clouds.svg';
-  @Input() imageTopClass = 'clouds';
-  @Input() imageBottom = 'assets/images/error-images/404-train.svg';
-  @Input() imageBottomClass = 'train';
-  @Input() subTitle = 'infrabel.error.404.subTitle';
-  @Input() text = 'infrabel.error.404.text';
-  @Input() showButton = true;
-  @Input() buttonText = 'infrabel.error.404.buttonText';
-  @Input() buttonLink = '/';
 
   /**
    * Input property for setting the error page data.
@@ -109,3 +144,4 @@ export class Error404PageComponent {
       : this.getDefaultValue(property);
   }
 }
+

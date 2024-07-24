@@ -25,6 +25,33 @@ import { AutocompleteDirective } from '../autocomplete/autocomplete.directive';
 import { LinkComponent } from '../link/link.component';
 import { OverlayDirective } from '../overlay/overlay.directive';
 import { TranslocoDirective } from '@jsverse/transloco';
+/**
+ * Represents a search bar component.
+ * @remarks
+ * 3 types of display: a simple link to a page, an autoComplete input, or a custom template that you can define in `<ng-template #customTemplate></ng-template>`.
+ *
+ * @example
+ * <inf-search-bar
+ *    type="link"
+ *    url="https://infrabel.be"
+ *   class="max-tablet:hidden flex gap-s"
+ * />
+ * <inf-search-bar
+ *   [dataToFilter]="searchDataToFilter"
+ *  (onSelect)="selectSearch($event)"
+ *  class="max-tablet:hidden flex gap-s"
+ * >
+ * <inf-search-bar
+ *  type="custom"
+ *  url="https://infrabel.be"
+ *  [dataToFilter]="searchDataToFilter"
+ *  (onSelect)="selectSearch($event)"
+ *  (onClickToggleBtn)="customTemplate.overlay.toggle($event)"
+ *  class="max-tablet:hidden flex gap-s"
+ * >
+ *  <ng-template #customTemplate></ng-template>
+ * </inf-search-bar>
+ */
 @Component({
   selector: 'inf-search-bar',
   standalone: true,
@@ -43,23 +70,69 @@ import { TranslocoDirective } from '@jsverse/transloco';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchBarComponent implements AfterContentInit {
+  /**
+   * The router link for the search bar.
+   */
   @Input() routerLink: string;
+
+  /**
+   * The URL for the search bar.
+   */
   @Input() url: string;
+
+  /**
+   * The type of the search bar.
+   */
   @Input() type: string;
+
+  /**
+   * The data to filter for the search bar when type is default (autocomplete).
+   */
   @Input() dataToFilter: string[];
+
+  /**
+   * Indicates whether the search bar is on the mobile navigation.
+   */
   @Input({ transform: booleanAttribute }) isOnMobileNav = false;
 
+  /**
+   * The custom template for the search bar.
+   */
   @ContentChild('customTemplate') customTemplate: TemplateRef<any>;
 
+  /**
+   * Event emitted when an item is selected.
+   */
   @Output() onSelect: EventEmitter<any> = new EventEmitter<any>();
+
+  /**
+   * Event emitted when the toggle button is clicked.
+   */
   @Output() onClickToggleBtn: EventEmitter<MouseEvent> = new EventEmitter();
 
+  /**
+   * The autocomplete component.
+   */
   @ViewChild('ac') ac: AutoComplete;
+
+  /**
+   * The button component.
+   */
   @ViewChild('btn') btn: Button;
 
+  /**
+   * Indicates whether the search bar is visible.
+   */
   isSearchVisible = false;
+
+  /**
+   * The value of the search bar.
+   */
   value = '';
 
+  /**
+   * The document click listener.
+   */
   private documentClickListener: VoidListener;
 
   constructor(
@@ -79,6 +152,10 @@ export class SearchBarComponent implements AfterContentInit {
     }
   }
 
+  /**
+   * Toggles the search bar.
+   * @param e - The event object.
+   */
   toggle(e: any) {
     if (this.type === 'custom' && !!this.customTemplate) {
       this.onClickToggleBtn.emit(e);
@@ -101,20 +178,35 @@ export class SearchBarComponent implements AfterContentInit {
     });
   }
 
+  /**
+   * Selects an item.
+   * @param e - The event object.
+   */
   selectItem(e: any) {
     this.handleSelect({ originalEvent: e.originalEvent, value: e.value });
   }
 
+  /**
+   * Handles key up event.
+   * @param e - The event object.
+   */
   keyUp(e: any) {
     if (e.key !== 'Enter') return;
     this.handleSelect({ originalEvent: e, value: this.ac.value });
   }
 
+  /**
+   * Handles the selection of an item.
+   * @param e - The event object.
+   */
   protected handleSelect(e: any) {
     this.onSelect.emit(e);
     this.toggle(e);
   }
 
+  /**
+   * Binds the document click listener.
+   */
   private bindDocumentClickListener() {
     if (isPlatformBrowser(this.platformId)) {
       if (!this.documentClickListener) {
@@ -140,6 +232,10 @@ export class SearchBarComponent implements AfterContentInit {
       }
     }
   }
+
+  /**
+   * Unbinds the document click listener.
+   */
   private unbindDocumentClickListener() {
     if (this.documentClickListener) {
       this.documentClickListener();

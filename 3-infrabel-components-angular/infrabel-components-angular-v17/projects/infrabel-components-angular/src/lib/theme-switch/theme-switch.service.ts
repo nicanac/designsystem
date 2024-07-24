@@ -11,6 +11,9 @@ export type Theme = 'dark' | 'light';
   providedIn: 'root',
 })
 export class ThemeSwitchService {
+  /**
+   * Represents the current theme as an observable stream.
+   */
   theme$: BehaviorSubject<Theme>;
 
   private destroy$ = InfUtils.destroy();
@@ -19,6 +22,12 @@ export class ThemeSwitchService {
   private renderer: Renderer2;
   private _prevTheme: Theme;
 
+  /**
+   * Constructs a new instance of the ThemeSwitchService. Subscribe to the window matchmedia change event to set the current theme.
+   *
+   * @param document - The document object representing the current HTML document.
+   * @param rendererFactory - The renderer factory used to create a renderer.
+   */
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private rendererFactory: RendererFactory2,
@@ -52,9 +61,18 @@ export class ThemeSwitchService {
     );
   }
 
+  /**
+   * Gets the previous theme.
+   * @returns The previous theme.
+   */
   get prevTheme(): Theme {
     return this._prevTheme;
   }
+  /**
+   * Sets the previous theme.
+   *
+   * @param {Theme} theme - The previous theme to set.
+   */
   set prevTheme(theme: Theme) {
     this._prevTheme = theme;
   }
@@ -82,6 +100,10 @@ export class ThemeSwitchService {
     this.stylesheet = stylesheet;
   }
 
+  /**
+   * Updates the stylesheet by creating a new link element and appending it to the document head.
+   * If a previous stylesheet exists, it is removed after the new stylesheet is loaded.
+   */
   private updateStylesheet() {
     const prevStylesheet = this.stylesheet;
     this.stylesheet = this.document.createElement('link');

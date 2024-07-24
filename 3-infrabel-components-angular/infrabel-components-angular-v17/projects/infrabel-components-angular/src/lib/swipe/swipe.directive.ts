@@ -26,7 +26,13 @@ export class SwipeDirective implements OnInit, AfterViewInit {
    * A subject that emits a void value whenever a resize event occurs.
    */
   resize$ = new Subject<void>();
+  /**
+   * Reference to the global `Window` object.
+   */
   private window: Window;
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
   private destroy$ = InfUtils.destroy();
 
   /**
@@ -59,10 +65,29 @@ export class SwipeDirective implements OnInit, AfterViewInit {
    */
   private isVertical = false;
 
+  /**
+   * Subscription for the touch move event listener.
+   */
   private onTouchMoveListener: Subscription;
+  /**
+   * Subscription for the touch end event listener.
+   */
   private onTouchEndListener: Subscription;
+  /**
+   * The transition options for the swipe directive.
+   */
   private _transitionOptions = '';
 
+  /**
+   * Constructs a new instance of the SwipeDirective.
+   *
+   * @param document - The document object representing the current HTML document.
+   * @param _host - The Sidebar instance that the directive is attached to.
+   * @param renderer - The Renderer2 object used to manipulate the DOM.
+   * Listen to window resize events and call the `resize` method.
+   * Sets host.modal to false
+   * Records host transitionOptions
+   */
   constructor(
     @Inject(DOCUMENT) private document: Document,
     private _host: Sidebar,
@@ -76,6 +101,10 @@ export class SwipeDirective implements OnInit, AfterViewInit {
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() => this.resize());
   }
+  /**
+   * Gets the current position of the swipe directive.
+   * @returns The current position.
+   */
   get position() {
     return this._position;
   }
@@ -93,10 +122,10 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     this._host.position = this.position;
     this.isVertical = this._position === 'top' || this._position === 'bottom';
   }
-  @HostListener('window:resize')
   /**
    * Handles the resize event.
    */
+  @HostListener('window:resize')
   onResize(): void {
     this.resize$.next();
   }
@@ -105,6 +134,10 @@ export class SwipeDirective implements OnInit, AfterViewInit {
     this.resize();
   }
 
+  /**
+   * Check if we are on a mobile device (window.matchMedia('(hover: none)').matches).
+   * If mobile device, subscribe to the visibleChange observable of the sidebar. If sidebar is visible, add the 'is-infSwipe-open' class to the sidebar and subscribe to touch events. Otherwise, remove the 'is-infSwipe-open' class, resets the transition options of the host to its original ones and unsubscribe from the touch events.
+   */
   ngAfterViewInit(): void {
     if (!this.window.matchMedia('(hover: none)').matches) return;
     let touchStartListener: Subscription;
