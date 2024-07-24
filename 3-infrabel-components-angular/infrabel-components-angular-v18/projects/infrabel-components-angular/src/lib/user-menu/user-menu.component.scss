@@ -1,0 +1,48 @@
+
+:host {
+
+  ::ng-deep {
+    p-button {
+      width: 100%;
+    }
+    
+    button.p-button  {
+      width: 100%;
+      justify-content: flex-start;
+
+      i:last-child {
+        margin-left: auto;
+      }
+    }
+  }
+}
+
+
+
+// .action-menu__list--head {
+//   min-width: 10rem;
+//   width: auto;
+//   max-width: 40rem;
+//   padding-top: var(--spacing-s);
+//   padding-bottom: var(--spacing-s);
+//   padding-left: 1.35rem;
+//   padding-right: 1.35rem;
+//   border-radius: var(--radius-l);
+//   border: none;
+//   box-shadow: var(--shadow-l);
+//   font-weight: 400;
+//   font-size: var(--fz-text-s);
+
+//   &::before {
+//     display: none;
+//   }
+//   .action-menu__list {
+//     gap: 0;
+//   }
+//   .action-menu__item + .action-menu__item {
+//     border-top: 1px solid var(--theme-border-divider);
+//     margin-top: 0.25rem;
+//     padding-top: 0.25rem;
+//   }
+
+// }

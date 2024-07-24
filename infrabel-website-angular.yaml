@@ -11,8 +11,8 @@ variables:
   nodejsVersion: 18.19.x
   projectFolder1: "./1-infrabel-designsystem"
   projectFolder2: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
-  projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v17"
-  resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v17/dist/infrabel-demo-app/browser"
+  projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v18"
+  resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18/dist/infrabel-demo-app/browser"
   artifactName: "designsystemv3_snippets_website"
 
 pool:

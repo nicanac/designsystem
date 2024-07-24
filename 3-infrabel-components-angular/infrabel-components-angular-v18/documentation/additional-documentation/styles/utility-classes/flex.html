@@ -1,0 +1,382 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+	   <link rel="stylesheet" href="../../../styles/style.css">
+        <link rel="stylesheet" href="../../../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../../../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>Flex Classes</h1>
+<p>Assign Flex classes to the closest parent of an elements list. Below classes are shortcuts to quickly assign flex display and center elements.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex</td>
+<td>Assign display flex</td>
+</tr>
+<tr>
+<td>.flex-center</td>
+<td>Assign display flex and center children elements</td>
+</tr>
+<tr>
+<td>.flex-align-center</td>
+<td>Assign display flex and center vertically</td>
+</tr>
+<tr>
+<td>.flex-justify-center</td>
+<td>Assign display flex and center horizontally</td>
+</tr>
+</tbody>
+</table>
+<h1>Flex directions</h1>
+<p>Add direction classes to the same element to control the layout and order of the list.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex-row</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-row-reverse</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-column</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-column-reverse</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Usage Example</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ul class=&quot;flex flex-row-reverse&quot;&gt;
+  &lt;li&gt;Item1&lt;li&gt;
+  &lt;li&gt;Item2&lt;li&gt;
+  ...
+&lt;/ul&gt;</code></pre></div><p>/</p>
+<h1>Align Items</h1>
+<p>Add align classes to the same element to control alignment of the children of the list.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.align-items-stretch</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-start</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-center</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-end</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-baseline</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Usage Example</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ul class=&quot;flex align-items-end&quot;&gt;
+  &lt;li&gt;Item1&lt;li&gt;
+  &lt;li&gt;Item2&lt;li&gt;
+  ...
+&lt;/ul&gt;</code></pre></div><p>/</p>
+<h1>Justify Content</h1>
+<p>Add justify classes to the same element to control justify display of the children of the list.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.justify-content-start</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-end</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-center</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-between</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-around</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-evenly</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Usage Example</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ul class=&quot;flex justify-content-end&quot;&gt;
+  &lt;li&gt;Item1&lt;li&gt;
+  &lt;li&gt;Item2&lt;li&gt;
+  ...
+&lt;/ul&gt;</code></pre></div><p>/</p>
+<h1>Gap</h1>
+<p>Gap classes add spacings between elements of the list.
+Some exemples: .gap-s, .gap-m, .gap-l ...</p>
+<p>More details about spacing with gap classes in <a href="https://dev.azure.com/INFRABEL/i-ict-213/_wiki/wikis/i-ict-213.wiki/4844/Spacings"> Spacing utility classes </a></p>
+<p>/</p>
+<h1>Force sizing</h1>
+<p>Force your element shrink or grow (inside flex parent).</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex-grow</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-shrink</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Usage Example</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ul class=&quot;flex&quot;&gt;
+  &lt;li class=&quot;flex-grow&quot;&gt;Item1&lt;li&gt;
+  &lt;li&gt;Item2&lt;li&gt;
+  ...
+&lt;/ul&gt;</code></pre></div><p>/</p>
+<h1>Media query prefixes</h1>
+<p>Use breakpoints classes prefix to apply flex variations from X pixels or until X pixels screenwidth. 
+Flex classes are mobile first, you can&#39;t use .max-... prefixes using max-width media queries.
+See the examples below.</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class exemples</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.phone:flex-row</td>
+<td>Align horizontally from  480px screen width (min-width)</td>
+</tr>
+<tr>
+<td>.desktop:align-items-end</td>
+<td>Align to bottom from  992px screen width (min-width)</td>
+</tr>
+<tr>
+<td>.large:justify-content-center</td>
+<td>Center horizontally from 1200px screen width (min-width)</td>
+</tr>
+</tbody>
+</table>
+<h3>Usage Example</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;ul class=&quot;flex flex-column align-items-center tablet:flex-row tablet:justify-content-between&quot;&gt;
+  &lt;li&gt;Item1&lt;li&gt;
+  &lt;li&gt;Item2&lt;li&gt;
+  ...
+&lt;/ul&gt;</code></pre></div><p>More about <a href="https://dev.azure.com/INFRABEL/i-ict-213/_wiki/wikis/i-ict-213.wiki/4848/Media-Query-Prefixes">Class Prefixes for media queries </a></p>
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 3;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'flex.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../../../js/libs/custom-elements.min.js"></script>
+       <script src="../../../js/libs/lit-html.js"></script>
+
+       <script src="../../../js/menu-wc.js" defer></script>
+       <script nomodule src="../../../js/menu-wc_es5.js" defer></script>
+
+       <script src="../../../js/libs/bootstrap-native.js"></script>
+
+       <script src="../../../js/libs/es6-shim.min.js"></script>
+       <script src="../../../js/libs/EventDispatcher.js"></script>
+       <script src="../../../js/libs/promise.min.js"></script>
+       <script src="../../../js/libs/zepto.min.js"></script>
+
+       <script src="../../../js/compodoc.js"></script>
+
+       <script src="../../../js/tabs.js"></script>
+       <script src="../../../js/menu.js"></script>
+       <script src="../../../js/libs/clipboard.min.js"></script>
+       <script src="../../../js/libs/prism.js"></script>
+       <script src="../../../js/sourceCode.js"></script>
+          <script src="../../../js/search/search.js"></script>
+          <script src="../../../js/search/lunr.min.js"></script>
+          <script src="../../../js/search/search-lunr.js"></script>
+          <script src="../../../js/search/search_index.js"></script>
+       <script src="../../../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

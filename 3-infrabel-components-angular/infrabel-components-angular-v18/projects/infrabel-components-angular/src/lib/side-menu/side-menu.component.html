@@ -1,0 +1,96 @@
+<div class="side-menu__container">
+  <div class="side-menu__header">
+    <div class="side-menu__logo env-logo">
+      <a href="{{ logoUrl()? logoUrl : '/' }}">
+        <inf-appname-logo
+          shortTitle="{{ logoTitle() }}"
+          acroTitle="{{ logoAcroTitle() }}"
+          [showLogoAcro]="!visible()"
+        ></inf-appname-logo>
+      </a>
+    </div>
+    <p-button
+      #btn
+      icon="fa fa-chevron-left"
+      [outlined]="true"
+      styleClass="side-menu__toggle"
+      (click)="toggleMenu()"
+    ></p-button>
+  </div>
+
+  <ng-container *transloco="let t">
+    <nav class="side-menu__main">
+      @if (showSearchNav()) {
+        <inf-search-nav
+          [(term)]="searchTerm"
+          class="collapsed-hidden mb-m"
+        ></inf-search-nav>
+      }
+      @if (
+        showNotifications() &&
+        !!notificationsUrl() &&
+        (!searchTerm() ||
+          (t('infrabel.notifications') | lowercase).includes(
+            searchTerm() | lowercase
+          ))
+      ) {
+        <div class="side-menu__item side-menu__item--level-0">
+          <inf-link
+            linkLabel="infrabel.notifications"
+            icon="far fa-bell"
+            [url]="notificationsUrl()"
+            infBadge
+            [value]="unreadNumber"
+            (onClick)="clickNotification()"
+            styleClass="side-menu__link side-menu__link--level-0"
+          ></inf-link>
+          <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>
+        </div>
+      }
+      @if (model()) {
+        <inf-nav
+          classPrefix="side-menu"
+          #nav
+          [model]="processedModel() | filterNav: searchTerm() : isInputSearch"
+          [styleClass]="styleClass()"
+          (onClickItem)="clickItem($event)"
+          (onKeydown)="keydown($event)"
+        />
+      }
+    </nav>
+  </ng-container>
+  <div
+    class="side-menu__footer flex flex-column gap-s"
+    #footer
+  >
+    <div
+      class="flex-align-center justify-content-between py-m collapsed-hidden"
+    >
+      <span class="text-small collapsed-hidden">Color Theme</span>
+      <inf-theme-switch />
+    </div>
+
+    <div class="flex-align-center justify-content-between gap-s">
+      @if (user()) {
+        <inf-user-menu
+          alignMenu="left"
+          [user]="user()"
+          [showIcon]="showUserIcon()"
+          [model]="userMenuItems()"
+          class="w-100"
+        />
+      }
+      @if (showLang()) {
+        <inf-language-switch
+          context="side-nav"
+          class="collapsed-hidden"
+        />
+      }
+
+    </div>
+  </div>
+</div>
+<div
+  class="side-menu__mask"
+  (click)="toggleMenu()"
+></div>

@@ -1,0 +1,787 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AppnameLogoComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+        <li class="nav-item">
+            <a href="#example" class="nav-link"
+                role="tab" id="example-tab" data-bs-toggle="tab" data-link="example">Examples</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Represents the Appname Logo component.
+<example-url><a href="https://tst-example.infrabel.be/designsystemng/app-name">https://tst-example.infrabel.be/designsystemng/app-name</a></example-url></p>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>inf-appname-logo</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./appname-logo.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./appname-logo.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#className" >className</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#acroTitle" >acroTitle</a>
+                            </li>
+                            <li>
+                                <a href="#logoColor" >logoColor</a>
+                            </li>
+                            <li>
+                                <a href="#shortTitle" >shortTitle</a>
+                            </li>
+                            <li>
+                                <a href="#showLogoAcro" >showLogoAcro</a>
+                            </li>
+                            <li>
+                                <a href="#title" >title</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostBindings</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#class" >class</a>
+                            </li>
+                            <li>
+                                <a href="#class.appname-logo--acro" >class.appname-logo--acro</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#classAcroName" >classAcroName</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="acroTitle"></a>
+                        <b>acroTitle</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:28</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The acronym title of the logo.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="logoColor"></a>
+                        <b>logoColor</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:38</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The color of the logo.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="shortTitle"></a>
+                        <b>shortTitle</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:23</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The short title of the logo.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showLogoAcro"></a>
+                        <b>showLogoAcro</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:33</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Determines whether to show the logo acronym.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="title"></a>
+                        <b>title</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:18</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The title of the logo.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    <h3>HostBindings</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="class"></a>
+                    <span class="name">
+                        <span ><b>class</b></span>
+                        <a href="#class"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;appname-logo&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The CSS class name for the component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="class.appname-logo--acro"></a>
+                    <span class="name">
+                        <span ><b>class.appname-logo--acro</b></span>
+                        <a href="#class.appname-logo--acro"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gets the CSS class name for the component when the logo acronym is shown.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="className"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>className</b></span>
+                        <a href="#className"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;appname-logo&#x27;</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @HostBinding(&#x27;class&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The CSS class name for the component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="classAcroName"></a>
+                        <span class="name"><b>classAcroName</b><a href="#classAcroName"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>classAcroName()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts:49</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the CSS class name for the component when the logo acronym is shown.</p>
+</div>
+
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, HostBinding, Input, booleanAttribute } from &#x27;@angular/core&#x27;;
+
+/**
+ * Represents the Appname Logo component.
+ * &lt;example-url&gt;https://tst-example.infrabel.be/designsystemng/app-name&lt;/example-url&gt;
+ */
+@Component({
+  selector: &#x27;inf-appname-logo&#x27;,
+  standalone: true,
+  imports: [],
+  templateUrl: &#x27;./appname-logo.component.html&#x27;,
+  styleUrl: &#x27;./appname-logo.component.scss&#x27;,
+})
+export class AppnameLogoComponent {
+  /**
+   * The title of the logo.
+   */
+  @Input() title: string;
+
+  /**
+   * The short title of the logo.
+   */
+  @Input() shortTitle: string;
+
+  /**
+   * The acronym title of the logo.
+   */
+  @Input() acroTitle: string;
+
+  /**
+   * Determines whether to show the logo acronym.
+   */
+  @Input({ transform: booleanAttribute }) showLogoAcro &#x3D; false;
+
+  /**
+   * The color of the logo.
+   */
+  @Input() logoColor: string;
+
+  /**
+   * The CSS class name for the component.
+   */
+  @HostBinding(&#x27;class&#x27;)
+  className &#x3D; &#x27;appname-logo&#x27;;
+
+  /**
+   * Gets the CSS class name for the component when the logo acronym is shown.
+   */
+  @HostBinding(&#x27;class.appname-logo--acro&#x27;) get classAcroName() {
+    return this.showLogoAcro;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;svg class&#x3D;&quot;appname-logo-icon&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot; 
+viewBox&#x3D;&quot;0 0 26 26&quot; 
+width&#x3D;&quot;26&quot; 
+height&#x3D;&quot;26&quot; 
+fill&#x3D;&quot;none&quot;
+[style.--env-color]&#x3D;&quot;logoColor&quot;
+&gt;
+    &lt;path [attr.fill]&#x3D;&quot;logoColor&quot; d&#x3D;&quot;M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z&quot;/&gt;
+&lt;/svg&gt;
+@if(title) {
+    &lt;span class&#x3D;&quot;appname-logo-title appname-logo-title--long&quot;&gt;{{ title }}&lt;/span&gt;
+}
+@if(shortTitle) {
+    &lt;span class&#x3D;&quot;appname-logo-title appname-logo-title--short&quot; [attr.aria-hidden]&#x3D;&quot;title? &#x27;true&#x27; : null&quot;&gt;{{ shortTitle }}&lt;/span&gt;
+}
+@if(acroTitle) {
+    &lt;span class&#x3D;&quot;appname-logo-code&quot; [attr.aria-hidden]&#x3D;&quot;title? &#x27;true&#x27; : null&quot;&gt;{{ acroTitle }}&lt;/span&gt;
+}</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade " id="example">
+            <iframe class="exampleContainer" src="https://tst-example.infrabel.be/designsystemng/app-name">
+                <p>no-iframes</p>
+            </iframe>
+    </div>
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><svg class="appname-logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none"[style.--env-color]="logoColor">    <path [attr.fill]="logoColor" d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"/></svg>@if(title) {    <span class="appname-logo-title appname-logo-title--long">{{ title }}</span>}@if(shortTitle) {    <span class="appname-logo-title appname-logo-title--short" [attr.aria-hidden]="title? \'true\' : null">{{ shortTitle }}</span>}@if(acroTitle) {    <span class="appname-logo-code" [attr.aria-hidden]="title? \'true\' : null">{{ acroTitle }}</span>}</div>'
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+    var ACTUAL_COMPONENT = {'name': 'AppnameLogoComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AppnameLogoComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

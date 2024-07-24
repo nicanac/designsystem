@@ -1,0 +1,36 @@
+<p-dropdown
+  #dd
+  [infOverlay]="dd"
+  [options]="langs"
+  [(ngModel)]="selectedLang"
+  (onChange)="changeLang()"
+  [ngClass]="{
+    '--input-small': !isFull,
+    '--uc': !isFull,
+    '--language-header': context === 'header',
+    '--language-side-nav': context === 'side-nav',
+  }"
+>
+  <ng-template
+    pTemplate="selectedItem"
+    let-selected
+  >
+    @if (isFull) {
+      {{ selected.label }}
+    } @else {
+      {{ selected.value }}
+    }
+  </ng-template>
+  <ng-template
+    pTemplate="item"
+    let-option
+  >
+    @if (option !== selectedLang) {
+      @if (isFull) {
+        {{ option.label }}
+      } @else {
+        {{ option.value }}
+      }
+    }
+  </ng-template>
+</p-dropdown>

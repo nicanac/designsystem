@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+  <p-inputGroup>
+    <div class="p-input-icon-left">
+      <label
+        for="term"
+        class="sr-only"
+        >{{ t('infrabel.search') }}</label
+      >
+      <i class="far fa-search"></i>
+      <input
+        pInputText
+        type="text"
+        id="term"
+        (input)="onInput()"
+        [placeholder]="t('infrabel.search')"
+        [(ngModel)]="termModel"
+      />
+    </div>
+    @if (termModel) {
+      <p-button
+        icon="fa fa-close"
+        [text]="true"
+        [ariaLabel]="t('infrabel.reset')"
+        (click)="reset()"
+        class="p-input-reset"
+      />
+    }
+  </p-inputGroup>
+</ng-container>

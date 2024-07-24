@@ -1,0 +1,759 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content directive">
+                   <div class="content-data">
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Directives</li>
+  <li class="breadcrumb-item" >OverlayDirective</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Directive for handling overlays in the application.
+This directive is responsible for positioning and aligning overlays based on the host element.
+It supports various types of overlays such as menus, dropdowns, calendars, etc.</p>
+
+            </p>
+
+
+
+
+        <section data-compodoc="block-metadata">
+            <h3>Metadata</h3>
+            <table class="table table-sm table-hover metadata">
+                <tbody>
+
+                    <tr>
+                        <td class="col-md-3">Selector</td>
+                        <td class="col-md-9"><code>[infOverlay]</code></td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-3">Standalone</td>
+                        <td class="col-md-9"><code>true</code></td>
+                    </tr>
+
+
+
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#host" >host</a>
+                            </li>
+                            <li>
+                                <a href="#infOverlayAlign" >infOverlayAlign</a>
+                            </li>
+                            <li>
+                                <a href="#infOverlayTrigger" >infOverlayTrigger</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#infOverlayTrigger" >infOverlayTrigger</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(renderer: Renderer2, document: Document)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts:63</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>renderer</td>
+                                                  
+                                                        <td>
+                                                                    <code>Renderer2</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>document</td>
+                                                  
+                                                        <td>
+                                                                    <code>Document</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="infOverlayTrigger"></a>
+                        <b>infOverlayTrigger</b>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts:44</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The infOverlayTrigger input contains the element (such as a button) that triggers the opening of the overlay.
+Should not be added when the host is a dropdown or a calendar.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="host"></a>
+                    <span class="name">
+                        <span ><b>host</b></span>
+                        <a href="#host"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input.required&lt;any&gt;({ alias: &#x27;infOverlay&#x27; })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The required infOverlay input for the directive contains the host.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infOverlayAlign"></a>
+                    <span class="name">
+                        <span ><b>infOverlayAlign</b></span>
+                        <a href="#infOverlayAlign"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input&lt;&#x27;left&#x27; | &#x27;center&#x27; | &#x27;right&#x27;&gt;(&#x27;center&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The optional infOverlayAlign input Forces the horizontal alignment of the overlay and is very rarely used.
+The infOverlayAlign can be set to one of the following values:</p>
+<ul>
+<li><code>&#39;left&#39;</code> - Aligns the overlay to the left.</li>
+<li><code>&#39;center&#39;</code> - Aligns the overlay to the center.</li>
+<li><code>&#39;right&#39;</code> - Aligns the overlay to the right.</li>
+</ul>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="infOverlayTrigger"></a>
+                    <span class="name">
+                        <span ><b>infOverlayTrigger</b></span>
+                        <a href="#infOverlayTrigger"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The infOverlayTrigger input contains the element (such as a button) that triggers the opening of the overlay.
+Should not be added when the host is a dropdown or a calendar.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { DOCUMENT } from &#x27;@angular/common&#x27;;
+import {
+  Directive,
+  EventEmitter,
+  Inject,
+  Renderer2,
+  RendererStyleFlags2,
+  computed,
+  effect,
+  input,
+} from &#x27;@angular/core&#x27;;
+import { Dropdown } from &#x27;primeng/dropdown&#x27;;
+import { MultiSelect } from &#x27;primeng/multiselect&#x27;;
+import { filter, fromEvent, take, takeUntil, tap } from &#x27;rxjs&#x27;;
+import { InfUtils } from &#x27;../inf-utils&#x27;;
+import { Calendar } from &#x27;primeng/calendar&#x27;;
+import { Menu } from &#x27;primeng/menu&#x27;;
+import { OverlayPanel } from &#x27;primeng/overlaypanel&#x27;;
+export enum overlayCls {
+  TOP &#x3D; &#x27;p-overlay--is-top&#x27;,
+  RIGHT &#x3D; &#x27;p-overlay--is-right&#x27;,
+  BOTTOM &#x3D; &#x27;p-overlay--is-bottom&#x27;,
+  LEFT &#x3D; &#x27;p-overlay--is-left&#x27;,
+}
+/**
+ * Directive for handling overlays in the application.
+ * This directive is responsible for positioning and aligning overlays based on the host element.
+ * It supports various types of overlays such as menus, dropdowns, calendars, etc.
+ */
+@Directive({
+  selector: &#x27;[infOverlay]&#x27;,
+  standalone: true,
+})
+export class OverlayDirective {
+  /**
+   * The required infOverlay input for the directive contains the host.
+   */
+  host &#x3D; input.required&lt;any&gt;({ alias: &#x27;infOverlay&#x27; });
+  /**
+   * The infOverlayTrigger input contains the element (such as a button) that triggers the opening of the overlay.
+   * @remarks
+   * Should not be added when the host is a dropdown or a calendar.
+   */
+  infOverlayTrigger &#x3D; input&lt;any&gt;();
+  /**
+   * The optional infOverlayAlign input Forces the horizontal alignment of the overlay and is very rarely used.
+   * @remarks
+   * The infOverlayAlign can be set to one of the following values:
+   * - &#x60;&#x27;left&#x27;&#x60; - Aligns the overlay to the left.
+   * - &#x60;&#x27;center&#x27;&#x60; - Aligns the overlay to the center.
+   * - &#x60;&#x27;right&#x27;&#x60; - Aligns the overlay to the right.
+   */
+  infOverlayAlign &#x3D; input&lt;&#x27;left&#x27; | &#x27;center&#x27; | &#x27;right&#x27;&gt;(&#x27;center&#x27;);
+
+  private triggerEl &#x3D; computed&lt;HTMLElement&gt;(
+    () &#x3D;&gt;
+      this.infOverlayTrigger()?.el?.nativeElement || this.infOverlayTrigger(),
+  );
+  private destroy$ &#x3D; InfUtils.destroy();
+  private el: HTMLElement;
+  private overlay: Element;
+  private onShowEvent: EventEmitter&lt;any&gt;;
+  private onHideEvent: EventEmitter&lt;any&gt;;
+  constructor(
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document,
+  ) {
+    effect(() &#x3D;&gt; {
+      const host &#x3D; this.host();
+      // ensure it&#x27;s triggered only once - no other choice than using effect()
+      if (!host || this.onShowEvent) return;
+      this.el &#x3D; host.el.nativeElement;
+      this.onShowEvent &#x3D;
+        host instanceof MultiSelect ? host.onPanelShow : host.onShow;
+      this.onHideEvent &#x3D;
+        host instanceof MultiSelect ? host.onPanelHide : host.onHide;
+
+      switch (true) {
+        case host instanceof OverlayPanel:
+          this.handleOverlayPanel();
+          break;
+        case host instanceof Menu:
+          setTimeout(() &#x3D;&gt; {
+            this.checkTrigger();
+            this.handleMenu();
+          });
+          break;
+        case host instanceof Calendar:
+          this.handleCalendar();
+          break;
+        default:
+          this.handleDefaultOverlay();
+      }
+    });
+  }
+
+  private checkTrigger() {
+    if (!this.triggerEl())
+      console.error(
+        &#x27;please add the parameter [infOverlayTrigger] in order to position the menu relative to its trigger&#x27;,
+      );
+  }
+
+  private handleDefaultOverlay() {
+    this.subscribeToShowEvent(() &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.overlay &#x3D;
+          this.el.querySelector(&#x27;.p-overlay&#x27;) ||
+          this.document.body.querySelector(&#x27;.p-overlay&#x27;);
+
+        this.getPositionAndAddClass();
+        this.handleFocus();
+      });
+    });
+  }
+
+  private handleFocus() {
+    if (this.host() instanceof Dropdown || this.host() instanceof MultiSelect) {
+      const overlay &#x3D; this.host().overlayViewChild?.el?.nativeElement;
+      const filterInput &#x3D; overlay?.querySelector(&#x27;.p-dropdown-filter&#x27;);
+      this.addFocusedClass(overlay?.querySelector(&#x27;.p-focus&#x27;), filterInput);
+      if (filterInput)
+        fromEvent(filterInput, &#x27;mousedown&#x27;)
+          .pipe(takeUntil(this.onHideEvent))
+          .subscribe(() &#x3D;&gt;
+            this.addFocusedClass(
+              overlay?.querySelector(&#x27;.p-focus&#x27;),
+              filterInput,
+            ),
+          );
+    }
+  }
+
+  private addFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.addClass(focusedEl, &#x27;is-focused&#x27;);
+    if (filterInput) this.renderer.addClass(filterInput, &#x27;is-focused&#x27;);
+
+    fromEvent(document, &#x27;keydown&#x27;)
+      .pipe(
+        filter(
+          (e: KeyboardEvent) &#x3D;&gt; e.key &#x3D;&#x3D;&#x3D; &#x27;ArrowUp&#x27; || e.key &#x3D;&#x3D;&#x3D; &#x27;ArrowDown&#x27;,
+        ),
+        takeUntil(this.onHideEvent),
+        take(1),
+      )
+      .subscribe(() &#x3D;&gt; this.removeFocusedClass(focusedEl, filterInput));
+  }
+
+  private removeFocusedClass(focusedEl: HTMLElement, filterInput: HTMLElement) {
+    this.renderer.removeClass(focusedEl, &#x27;is-focused&#x27;);
+    if (filterInput) this.renderer.removeClass(filterInput, &#x27;is-focused&#x27;);
+  }
+
+  private handleMenu() {
+    this.subscribeToShowEvent(() &#x3D;&gt; {
+      this.overlay &#x3D;
+        this.el.querySelector(&#x27;.p-menu-overlay&#x27;) ||
+        this.document.body.querySelector(&#x27;.p-menu-overlay&#x27;);
+      this.getPositionAndAddClass();
+    });
+  }
+  private handleOverlayPanel() {
+    this.subscribeToShowEvent(() &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.checkTrigger();
+        this.overlay &#x3D; this.host().container;
+
+        this.getPositionAndAddClass();
+        this.centerOverlay();
+      });
+    });
+  }
+
+  private handleTieredMenu() {
+    this.subscribeToShowEvent(() &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.overlay &#x3D; this.host().container;
+        this.getPositionAndAddClass();
+        this.centerOverlay();
+      });
+    });
+  }
+
+  private handleCalendar() {
+    this.subscribeToShowEvent(() &#x3D;&gt; {
+      setTimeout(() &#x3D;&gt; {
+        this.checkTrigger();
+        this.overlay &#x3D;
+          this.el.querySelector(&#x27;.p-datepicker&#x27;) ||
+          this.document.body.querySelector(&#x27;.p-datepicker&#x27;);
+        this.getPositionAndAddClass();
+      });
+    });
+  }
+
+  private subscribeToShowEvent(callBackFn: () &#x3D;&gt; void) {
+    this.onShowEvent.pipe(this.destroy$(), tap(callBackFn)).subscribe();
+  }
+
+  private getPositionAndAddClass() {
+    if (this.triggerEl()) this.getPositionRelativeToTrigger();
+    else this.getPositionDefault();
+
+    if (this.overlay)
+      this.renderer.addClass(
+        this.overlay,
+        &#x60;p-overlay--force-align-${this.infOverlayAlign()}&#x60;,
+      );
+  }
+
+  private getPositionRelativeToTrigger() {
+    this.onHideEvent
+      .pipe(take(1))
+      .subscribe(() &#x3D;&gt;
+        this.renderer.removeClass(this.triggerEl(), &#x27;--expanded&#x27;),
+      );
+
+    this.renderer.addClass(this.triggerEl(), &#x27;--expanded&#x27;);
+    const refData &#x3D; this.triggerEl().getBoundingClientRect();
+    const overlayData &#x3D; this.overlay?.getBoundingClientRect();
+    if (!overlayData) return;
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(overlayData.top &lt; refData.bottom),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(overlayData.left &lt; refData.left),
+    );
+  }
+
+  private getPositionDefault() {
+    this.renderer.addClass(
+      this.overlay,
+      this.getVerticalClass(
+        parseInt((&lt;HTMLElement&gt;this.overlay).style.top.replace(&#x27;px&#x27;, &#x27;&#x27;)) &lt; 0,
+      ),
+    );
+    this.renderer.addClass(
+      this.overlay,
+      this.getHorizontalClass(
+        parseInt((&lt;HTMLElement&gt;this.overlay).style.left.replace(&#x27;px&#x27;, &#x27;&#x27;)) &lt; 0,
+      ),
+    );
+  }
+
+  private getVerticalClass(isAbove &#x3D; false) {
+    return isAbove ? overlayCls.TOP : overlayCls.BOTTOM;
+  }
+
+  private getHorizontalClass(isLeft &#x3D; false) {
+    return isLeft ? overlayCls.LEFT : overlayCls.RIGHT;
+  }
+
+  private centerOverlay() {
+    this.renderer.setStyle(
+      this.overlay,
+      &#x27;--trigger-size&#x27;,
+      &#x60;${this.triggerEl().getBoundingClientRect().width}px&#x60;,
+      RendererStyleFlags2.DashCase,
+    );
+
+    this.renderer.setStyle(
+      this.overlay,
+      &#x27;--trigger-position-left&#x27;,
+      &#x60;${this.triggerEl().getBoundingClientRect().left}px&#x60;,
+      RendererStyleFlags2.DashCase,
+    );
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'directive';
+            var COMPODOC_CURRENT_PAGE_URL = 'OverlayDirective.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

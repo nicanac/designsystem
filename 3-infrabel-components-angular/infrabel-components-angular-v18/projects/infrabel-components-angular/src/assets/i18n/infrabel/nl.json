@@ -1,0 +1,143 @@
+{
+  "infrabel": {
+    "add": "Toevoegen",
+    "applyFilters": "Filters toepassen",
+    "calendar.cancel": "Annuleren",
+    "calendar.done": "Gereed",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "done": "Gedaan",
+    "faq": "FAQ",
+    "goToCheckout": "Ga naar de kassa",
+    "loading": "Laden...",
+    "loadingInProgress": "Laden",
+    "markAsRead": "Markeer als gelezen",
+    "noFaq": "Er bestaat geen FAQ",
+    "noNotifications": "Je hebt geen meldingen",
+    "noResultFound": "Geen overeenkomende resultaten gevonden",
+    "notifications": "Meldingen",
+    "now": "Nu",
+    "optional": "Optioneel",
+    "openNav": "Open Navigation menu",
+    "closeNav": "Close Navigation menu",
+    "pageReport": "{first} tot {last} weergegeven van {totalRecords}",
+    "phone": {
+      "mobile": "Mobile phone",
+      "fixed": "Fixed phone",
+      "fixedOrMobile": "Phone number",
+      "formatFalidation": "Format must be",
+      "or": "ou"
+    },
+    "quantity": "Kwantiteit",
+    "remove": "Verwijder",
+    "search": "Zoek",
+    "seeAll": "Alles weergeven",
+    "clearAll": "Wis alles",
+    "selectAll": "Select all",
+    "unselectAll": "Unselect all",
+    "filterN": "Filter",
+    "filterV": "Filteren",
+    "filters": "Filtres",
+    "seeMoreFaq": "See more FAQ",
+    "selectNewFilters": "Probeer verschillende filters te selecteren",
+    "shoppingBasket": "Winkelmandje",
+    "shoppingBasket.empty": "Uw winkelmandje is leeg",
+    "showBasket": "Winkelmandje tonen",
+    "showNotifications": "Show notifications",
+    "to": "tot",
+    "units": {
+      "hour": {
+        "long": "uur",
+        "short": "u"
+      }
+    },
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Ongeldige bestandsgrootte, ",
+      "invalidFileSizeMessageDetail": "Maximale uploadgrootte is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Ongeldig bestandstype, ",
+      "invalidFileTypeMessageDetail": "Toegestane bestandstypes: {0}.",
+      "invalidFileLimitMessageDetail": "Maximale toegestane limiet is {0}.",
+      "invalidFileLimitMessageSummary": "Maximaal aantal bestanden overschreden, ",
+      "invalidFileHttpResponse": "code: {{status}} - url: {{url}} - type: {{type}}",
+      "invalidFileErrorEvent": "{{source}} - line: {{line}} - column: {{column}}",
+      "invalidFileNamePattern": "Ongeldige bestandsnaam of extensie",
+      "invalidFileNameRequired": "Bestandsnaam is vereist",
+      "invalidUrlDocumentPattern": "Opgegeven URL is ongeldig",
+      "invalidUploadUrlDocument": "Error: de download van het document ({{url}}) is mislukt.",
+      "defaultLabel": "Sleep bestanden naar hier om te uploaden",
+      "draggedLabel1": "Sleep bestanden naar hier",
+      "draggedLabel2": "en je bestanden zullen toegevoegd worden aan de upload-lijst ",
+      "supportedFiles": "Ondersteunde bestanden: ",
+      "uploading": "Upload bezig",
+      "uploaded": "Upload afgerond",
+      "files": "bestanden",
+      "remaining": "resterend",
+      "stopped": "gestopt",
+      "urlDocument": "Bestands-URL",
+      "addNewUrlDocument": "Voeg een nieuwe bestands-URL toe",
+      "or": "of",
+      "browse": "bladeren"
+    },
+    "error": {
+      "default": {
+        "title": "Sorry, er is iets misgegaan",
+        "subTitle": "Fout",
+        "text": "",
+        "buttonText": "Ga naar de startpagina"
+      },
+      "401": {
+        "title": "Anonieme gebruiker",
+        "subTitle": "Fout 401",
+        "text": "We weten niet wie u bent! We moeten een nieuwe verificatie uitvoeren. Probeer opnieuw in te loggen.",
+        "buttonText": "Probeer opnieuw in te loggen"
+      },
+      "404": {
+        "title": "Oeps, we kunnen uw bestemming niet vinden",
+        "subTitle": "Fout 404",
+        "text": "Deze pagina kan niet gevonden worden. Maar geen paniek, we zullen een betere plek voor u vinden.",
+        "buttonText": "Ga naar de startpagina"
+      },
+      "500": {
+        "title": "Sorry, er is iets misgegaan",
+        "subTitle": "Fout 500",
+        "text": "",
+        "buttonText": "Ga naar de startpagina"
+      },
+      "504": {
+        "title": "Server reageert niet",
+        "subTitle": "Fout 504",
+        "text": "We ondervinden een intern serverprobleem.<br> Probeer het later opnieuw.",
+        "buttonText": "Ga naar de startpagina"
+      }
+    },
+    "required": "Le champ {{fieldName}} est requis",
+    "and": "en",
+    "password": {
+      "fieldName": "password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "clear": "Clear password",
+      "intro": "Votre mot de passe doit contenir au moins:",
+      "minChars": {
+        "none": "",
+        "singular": "{{number}} lettre",
+        "plural": "{{number}} lettres"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{number}} majuscule",
+        "plural": "{{number}} majuscules"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{number}} chiffre",
+        "plural": "{{number}} chiffres"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{number}} special character",
+        "plural": "{{number}} special characters"
+      }
+    }
+  }
+}

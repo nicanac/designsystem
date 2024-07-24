@@ -1,0 +1,69 @@
+<form
+  [formGroup]="reactiveFormGroup"
+  (ngSubmit)="onSubmitReactive()"
+  class="form-group"
+  style="max-width: 40rem"
+>
+  <!-- ERRORTEXT -->
+  <inf-input-wrapper
+    labelText="Required input with errorText"
+    labelFor="required-input-form-reactive"
+    errorText="This field is required."
+    successText="This field is valid."
+  >
+    <input
+      name="required-input-form-reactive"
+      id="required-input-form-reactive"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      formControlName="requiredInputFormValue"
+    />
+  </inf-input-wrapper>
+
+  <!-- ERRORCONTENT -->
+  <inf-input-wrapper
+    labelText="Required input with errorContent"
+    labelFor="required-inputcontent-form-reactive"
+  >
+    <input
+      name="required-inputcontent-form-reactive"
+      id="required-inputcontent-form-reactive"
+      type="text"
+      pInputText
+      placeholder="Placeholder"
+      formControlName="requiredInputContentFormValue"
+    />
+    <ng-template #errorContent>
+      <p>
+        This field is
+        <strong class="color-error"> extremely</strong> required.
+      </p>
+    </ng-template>
+    <ng-template #successContent>
+      <p>
+        This field is
+        <strong class="color-success"> extremely</strong> valid.
+      </p>
+    </ng-template>
+  </inf-input-wrapper>
+
+  <!-- BUTTONS -->
+  <div class="button-group">
+    <p-button
+      type="submit"
+      [disabled]="!reactiveFormGroup.valid"
+    >
+      Submit
+    </p-button>
+    <p-button
+      type="button"
+      (click)="onResetReactive(); reactiveFormGroup.reset()"
+      >Reset</p-button
+    >
+  </div>
+</form>
+<br /><br />
+<p>Value: {{ reactiveFormGroup.value | json }}</p>
+<p [hidden]="!submittedReactive">Form Submitted</p>
+

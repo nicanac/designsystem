@@ -68,6 +68,18 @@ export class Error500PageComponent {
     buttonText: 'infrabel.error.500.buttonText',
     buttonLink: '/',
   };
+  /**
+   * Represents the partial error data model.
+   */
+  private _data: Partial<ErrorDataModel>;
+
+  /**
+   * Gets the data for the error-504-page component.
+   * @returns The data for the error-504-page component.
+   */
+  get data() {
+    return this._data;
+  }
 
   /**
    * Setter for the `data` input property.
@@ -76,7 +88,8 @@ export class Error500PageComponent {
    *
    * @param val - Partial object containing new values for the error page properties.
    */
-  @Input('data') set _data(val: Partial<ErrorDataModel>) {
+  @Input() set data(val: Partial<ErrorDataModel>) {
+    this._data = val;
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
       this.image = this.setValueIfNullOrUndefined('image', val.image);
