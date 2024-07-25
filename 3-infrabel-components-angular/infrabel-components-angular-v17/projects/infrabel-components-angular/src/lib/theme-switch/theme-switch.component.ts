@@ -5,12 +5,12 @@ import {
   Inject,
   OnInit,
   Renderer2,
+  signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { InfUtils } from '../inf-utils';
 import { Theme, ThemeSwitchService } from './theme-switch.service';
-import { filter } from 'rxjs';
 
 /**
  * Represents a theme switch component. If no theme has been previously selected and if OS has no selected mode, default theme is light.
@@ -27,7 +27,7 @@ export class ThemeSwitchComponent implements OnInit {
   /**
    * Represents the current theme mode of the component.
    */
-  isDarkTheme = false;
+  isDarkTheme = signal(false);
 
   /**
    * Indicates whether the animation is frozen or not.
@@ -54,18 +54,13 @@ export class ThemeSwitchComponent implements OnInit {
    * Initializes the component: set stylesheet and subscribe to theme changes.
    */
   ngOnInit(): void {
+    this.themeService.theme$.pipe(this.destroy$()).subscribe((t: Theme) => {
+      this.isDarkTheme.set(t === 'dark');
+      this.setTheme(t);
+    });
     this.themeService.setStylesheet(
       this.document?.getElementById('style-mode') as HTMLLinkElement,
     );
-
-    this.themeService.theme$
-      .pipe(
-        filter((t) => t !== this.themeService.prevTheme),
-        this.destroy$(),
-      )
-      .subscribe((t: Theme) => {
-        this.setTheme(t);
-      });
   }
 
   /**
@@ -73,7 +68,7 @@ export class ThemeSwitchComponent implements OnInit {
    */
   switchTheme() {
     this.freezeAnimations();
-    const theme = this.isDarkTheme ? 'dark' : 'light';
+    const theme = this.isDarkTheme() ? 'dark' : 'light';
     this.setTheme(theme);
     setTimeout(() => {
       this.freezeAnimations(false);
@@ -85,8 +80,8 @@ export class ThemeSwitchComponent implements OnInit {
    * @param theme The theme to set.
    */
   private setTheme(theme: Theme) {
-    this.isDarkTheme = theme === 'dark';
-    this.themeService.setTheme(theme);
+    if (theme !== this.themeService.prevTheme)
+      this.themeService.setTheme(theme);
   }
   /**
    * Freezes the animations. because the animations are not working properly when the theme is switched.
