@@ -170,21 +170,6 @@ export class TableFilterComponent implements AfterViewInit {
     this.createToolbar();
     this.changeDetector.detectChanges();
     this.updateInlineFilterClass();
-    /* The code snippet `this.filterDirectives().forEach((filterDirective: FilterDirective) => {
-      filterDirective.globalValueChanged.subscribe(() => {
-        this.submitGlobalFilter();
-      });
-    });` is iterating over each `FilterDirective` in the `filterDirectives` array and subscribing to the
-    `globalValueChanged` event of each `FilterDirective`. When the `globalValueChanged` event is
-    triggered for a specific `FilterDirective`, it calls the `submitGlobalFilter()` method of the
-    `TableFilterComponent` class. This setup allows for reacting to changes in the filter values of
-    individual directives and triggering a global filter update on the table when any of the global filter
-    values change. */
-    this.filterDirectives().forEach((filterDirective: FilterDirective) => {
-      filterDirective.globalValueChanged.subscribe(() => {
-        this.submitGlobalFilter();
-      });
-    });
   }
 
   /**
@@ -208,18 +193,22 @@ export class TableFilterComponent implements AfterViewInit {
   public clearFilters(isInSidebar: boolean = false): void {
     this.filterDirectives().forEach((filter) => filter.reset());
     this.filtersSubmitted = false;
+    this.table().reset();
     if (!isInSidebar) {
       this.toggleSheet();
     }
   }
 
   /**
-   * Submits the filters and applies them to the table.
-   * @param isInSidebar - Indicates whether the filters are being submitted from the sidebar.
+   * Submits the filter values to the table and optionally closes the sidebar.
+   *
+   * @param isInSidebar - Indicates whether the function is called from the sidebar view.
+   *                      If true, the sidebar will be closed after submitting the filters.
+   *                      Default value is false.
+   *
+   * @returns {void}
    */
   public submitFilters(isInSidebar: boolean = false): void {
-    this.filters = {};
-    this.table().globalFilterFields = [];
     this.filterDirectives().forEach((element) => {
       const val = element.value();
       if (val !== undefined) {
@@ -231,8 +220,6 @@ export class TableFilterComponent implements AfterViewInit {
               matchMode: element.matchMode(),
             },
           };
-        } else {
-          element.value.set('');
         }
       }
     });
@@ -243,6 +230,7 @@ export class TableFilterComponent implements AfterViewInit {
     };
     this.table()._filter();
     this.filtersSubmitted = true;
+    this.submitGlobalFilter();
     if (isInSidebar) {
       this.toggleSheet();
     }
@@ -257,6 +245,7 @@ export class TableFilterComponent implements AfterViewInit {
     this.filterDirectives().forEach((element) => {
       const val = element.value();
       if (val !== undefined && !element.infFilterField()) {
+        this.nrOfActiveFilters.set(this.nrOfActiveFilters() + 1);
         this.table().globalFilterFields = Object.keys(this.table().value[0]);
         this.table().filterGlobal(val, element.matchMode());
       }
@@ -277,8 +266,6 @@ export class TableFilterComponent implements AfterViewInit {
             ? currentFilterValue
             : currentFilterValue[0],
         );
-      } else {
-        element.reset();
       }
     });
     this.toggleSheet();
