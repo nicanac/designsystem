@@ -1,0 +1,69 @@
+<ng-container *transloco="let t">
+  <header
+    class="header-navigation tablet:hidden"
+    #header
+  >
+    <div class="header-navigation-wrapper">
+      <div class="header-navigation-bar">
+        <div class="header-logo env-logo">
+          <a href="">
+            <inf-appname-logo
+              [title]="title"
+              [shortTitle]="shortTitle"
+              [acroTitle]="acroTitle"
+            >
+            </inf-appname-logo>
+          </a>
+        </div>
+        <span class="header-navigation-spacer"></span>
+
+        <inf-language-switch context="header" />
+        <span>{{ t('app.welcome') }}</span>
+        <!-- Separator -->
+        <span class="header-navigation-separator max-phone:hidden"></span>
+
+        <!-- Theme switch -->
+        <inf-theme-switch class="max-desktop:hidden" />
+        <inf-burger
+          #burger
+          [(isMobileNavVisible)]="isMobileNavVisible"
+        />
+      </div>
+    </div>
+  </header>
+
+  <p-sidebar
+    #sidebar
+    infSwipe
+    [infScrollDetect]="sidebar"
+    [(visible)]="isMobileNavVisible"
+    styleClass="mobile-navigation"
+    class="tablet:hidden"
+  >
+    <inf-mega-menu-mobile
+      showSearchNav
+      [trigger]="burger"
+      [model]="items()"
+      [(visible)]="isMobileNavVisible"
+      class="p-sidebar-content-main"
+    />
+
+    <div class="p-sidebar-content-footer">
+      <div class="flex-align-center justify-content-between py-s">
+        <span class="text-small">{{ t('infrabel.colorTheme') }}</span>
+        <inf-theme-switch />
+      </div>
+
+      <inf-language-switch class="phone:hidden" />
+    </div>
+  </p-sidebar>
+  <inf-side-menu
+    class="max-tablet:hidden"
+    [logoAcroTitle]="acroTitle"
+    [logoTitle]="title"
+    [model]="items()"
+    [visible]="true"
+    [user]="user()"
+  ></inf-side-menu>
+</ng-container>
+
