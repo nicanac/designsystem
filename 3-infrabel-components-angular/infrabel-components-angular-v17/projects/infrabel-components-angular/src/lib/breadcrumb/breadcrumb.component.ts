@@ -1,3 +1,9 @@
+/**
+ * @fileoverview This file defines the `BreadcrumbComponent` which is a component for creating a breadcrumb navigation in an Angular application. It utilizes the PrimeNG TieredMenuModule instead of
+ * PrimeNG's own BreadcrumbModule. The reason for that is that the latter does not have the desired functionality to collapse the inner breadcrumbs into a button when resizing causes
+ * that not all breadcrumbs fit into one line. Clicking the button brings up the hidden breadcrumbs again in a dropdown menu (TieredMenuModule).
+ */
+
 import { NgClass, NgIf } from '@angular/common';
 import {
   AfterViewInit,
@@ -16,7 +22,23 @@ import { Breadcrumb } from './breadcrumb';
 import { OverlayDirective } from '../overlay/overlay.directive';
 
 /**
- * Component for displaying breadcrumb navigation.
+ * @component
+ * @selector inf-breadcrumb
+ * @standalone
+ * @imports NgIf, NgClass, TieredMenuModule, OverlayDirective, Button
+ * @templateUrl ./breadcrumb.component.html
+ * @styleUrl ./breadcrumb.component.scss
+ * 
+ * <example-url>https://tst-example.infrabel.be/designsystemng/breadcrumb</example-url>
+ * 
+ * Breadcrumb provides contextual information about page hierarchy.
+ * 
+ * @property {ElementRef} breadcrumb - Reference to the ViewChild.
+ * @property {ElementRef} breadcrumbDesktop - Reference to the ViewChild.
+ * @property {MenuItem[]} breadcrumbMenuItems - The list of all breadcrumbs.
+ * @property {MenuItem[]} breadcrumbMenuItemsMidSection - The list of breadcrumbs without the first and last breadcrumb.
+ * @property {number} breadcrumbDesktopWidth - The width necessary to display all breadcrumbs in one line.
+ * @property {boolean} fits - Indicates whether the width of the container is enough to to display all breadcrumbs in one line.
  */
 @Component({
   selector: 'inf-breadcrumb',
@@ -134,4 +156,3 @@ export class BreadcrumbComponent implements AfterViewInit {
       this.breadcrumbDesktopWidth + this.SWITCH_THRESHOLD;
   }
 }
-

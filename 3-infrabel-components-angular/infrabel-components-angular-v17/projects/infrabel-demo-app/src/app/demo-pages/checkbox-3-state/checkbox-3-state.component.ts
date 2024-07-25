@@ -105,7 +105,7 @@ export class Checkbox3StateComponent implements OnInit {
       ),
     );
 
-    // create a hidden reuired formControl to keep status of checkbox group
+    // create a hidden required formControl to keep status of checkbox group
     const hiddenControl = new FormControl(
       this.mapFlowers(this.checkboxGroup.value),
       Validators.required,
