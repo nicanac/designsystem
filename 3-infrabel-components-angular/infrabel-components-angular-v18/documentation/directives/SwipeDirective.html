@@ -1,0 +1,1284 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content directive">
+                   <div class="content-data">
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Directives</li>
+  <li class="breadcrumb-item" >SwipeDirective</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Directive that enables swipe functionality for the <code>&lt;p-sidebar /&gt;</code> component.
+It allows the sidebar to be closed by touch gestures on small devices.</p>
+
+            </p>
+
+
+            <p class="comment">
+                <h3>Implements</h3>
+            </p>
+            <p class="comment">
+                        <code>OnInit</code>
+                        <code>AfterViewInit</code>
+            </p>
+
+
+        <section data-compodoc="block-metadata">
+            <h3>Metadata</h3>
+            <table class="table table-sm table-hover metadata">
+                <tbody>
+
+                    <tr>
+                        <td class="col-md-3">Selector</td>
+                        <td class="col-md-9"><code>[infSwipe]</code></td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-3">Standalone</td>
+                        <td class="col-md-9"><code>true</code></td>
+                    </tr>
+
+
+
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#resize$" >resize$</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngAfterViewInit" >ngAfterViewInit</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#onResize" >onResize</a>
+                            </li>
+                            <li>
+                                <a href="#onTouchEnd" >onTouchEnd</a>
+                            </li>
+                            <li>
+                                <a href="#onTouchMove" >onTouchMove</a>
+                            </li>
+                            <li>
+                                <a href="#onTouchStart" >onTouchStart</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#position" >position</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#window:resize" >window:resize</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#position" >position</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(document: Document, _host: Sidebar, renderer: Renderer2)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:79</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructs a new instance of the SwipeDirective.</p>
+<p>Listen to window resize events and call the <code>resize</code> method.
+Sets host.modal to false
+Records host transitionOptions</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>document</td>
+                                                  
+                                                        <td>
+                                                                    <code>Document</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>The document object representing the current HTML document.</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>_host</td>
+                                                  
+                                                        <td>
+                                                                    <code>Sidebar</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>The Sidebar instance that the directive is attached to.</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>renderer</td>
+                                                  
+                                                        <td>
+                                                                    <code>Renderer2</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>The Renderer2 object used to manipulate the DOM.
+Listen to window resize events and call the <code>resize</code> method.
+Sets host.modal to false
+Records host transitionOptions</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="position"></a>
+                        <b>position</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;left&quot; | &quot;right&quot; | &quot;top&quot; | &quot;bottom&quot;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:118</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets the position of the swipe directive.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+            <section data-compodoc="block-host-listener">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:resize"></a>
+                    <span class="name">
+                        <b>
+                            window:resize
+                        </b>
+                        <a href="#window:resize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-line">Defined in <a href="" data-line="129"
+                            class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:129</a></div>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Handles the resize event.</p>
+</div>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngAfterViewInit"></a>
+                    <span class="name">
+                        <span ><b>ngAfterViewInit</b></span>
+                        <a href="#ngAfterViewInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngAfterViewInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="141"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Check if we are on a mobile device (window.matchMedia(&#39;(hover: none)&#39;).matches).
+If mobile device, subscribe to the visibleChange observable of the sidebar. If sidebar is visible, add the &#39;is-infSwipe-open&#39; class to the sidebar and subscribe to touch events. Otherwise, remove the &#39;is-infSwipe-open&#39; class, resets the transition options of the host to its original ones and unsubscribe from the touch events.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:133</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onResize"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>onResize</b></span>
+                        <a href="#onResize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onResize()</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:resize&#x27;)<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:129</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the resize event.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTouchEnd"></a>
+                    <span class="name">
+                        <span ><b>onTouchEnd</b></span>
+                        <a href="#onTouchEnd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onTouchEnd()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="224"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:224</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the touch end event.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTouchMove"></a>
+                    <span class="name">
+                        <span ><b>onTouchMove</b></span>
+                        <a href="#onTouchMove"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onTouchMove(e: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="205"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:205</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the touch move event.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>e</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The touch event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTouchStart"></a>
+                    <span class="name">
+                        <span ><b>onTouchStart</b></span>
+                        <a href="#onTouchStart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onTouchStart(e: TouchEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the touch start event.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>e</td>
+                                            <td>
+                                                        <code>TouchEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The touch event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resize$"></a>
+                    <span class="name">
+                        <span ><b>resize$</b></span>
+                        <a href="#resize$"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Subject&lt;void&gt;()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>A subject that emits a void value whenever a resize event occurs.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="position"></a>
+                        <span class="name"><b>position</b><a href="#position"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>position()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:108</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the current position of the swipe directive.</p>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>position(val: "left" | "right" | "top" | "bottom")</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts:118</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets the position of the swipe directive.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                        <td>Description</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>val</td>
+                                                    
+                                                            <td>
+                                                                        <code>&quot;left&quot; | &quot;right&quot; | &quot;top&quot; | &quot;bottom&quot;</code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                            <td>
+                                                                    <ul>
+<li>The position value. Can be one of &#39;left&#39;, &#39;right&#39;, &#39;top&#39;, or &#39;bottom&#39;.</li>
+</ul>
+
+                                                            </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { DOCUMENT } from &#x27;@angular/common&#x27;;
+import {
+  Directive,
+  Inject,
+  Input,
+  Renderer2,
+  AfterViewInit,
+  HostBinding,
+  HostListener,
+  OnInit,
+} from &#x27;@angular/core&#x27;;
+import { InfUtils } from &#x27;../inf-utils&#x27;;
+import { Subject, Subscription, debounceTime, fromEvent, take } from &#x27;rxjs&#x27;;
+import { Sidebar } from &#x27;primeng/sidebar&#x27;;
+
+/**
+ * Directive that enables swipe functionality for the &#x60;&lt;p-sidebar /&gt;&#x60; component.
+ * It allows the sidebar to be closed by touch gestures on small devices.
+ */
+@Directive({
+  selector: &#x27;[infSwipe]&#x27;,
+  standalone: true,
+})
+export class SwipeDirective implements OnInit, AfterViewInit {
+  /**
+   * A subject that emits a void value whenever a resize event occurs.
+   */
+  resize$ &#x3D; new Subject&lt;void&gt;();
+  /**
+   * Reference to the global &#x60;Window&#x60; object.
+   */
+  private window: Window;
+  /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
+  private destroy$ &#x3D; InfUtils.destroy();
+
+  /**
+   * Indicates whether the element is currently being touched.
+   */
+  private touching &#x3D; false;
+  /**
+   * The maximum value for the swipe directive.
+   */
+  private max &#x3D; 0;
+  /**
+   * The starting position for the swipe gesture.
+   */
+  private startPos &#x3D; 0;
+  /**
+   * The ending position of the swipe gesture.
+   */
+  private endPos &#x3D; 0;
+  /**
+   * The position of the swipe directive.
+   * Possible values are &#x27;left&#x27;, &#x27;right&#x27;, &#x27;top&#x27;, or &#x27;bottom&#x27;.
+   */
+  private _position: &#x27;left&#x27; | &#x27;right&#x27; | &#x27;top&#x27; | &#x27;bottom&#x27; &#x3D; &#x27;right&#x27;;
+  /**
+   * The initial position of the swipe directive.
+   */
+  private initialPos &#x3D; this._position;
+  /**
+   * Indicates whether the swipe direction is vertical or horizontal.
+   */
+  private isVertical &#x3D; false;
+
+  /**
+   * Subscription for the touch move event listener.
+   */
+  private onTouchMoveListener: Subscription;
+  /**
+   * Subscription for the touch end event listener.
+   */
+  private onTouchEndListener: Subscription;
+  /**
+   * The transition options for the swipe directive.
+   */
+  private _transitionOptions &#x3D; &#x27;&#x27;;
+
+  /**
+   * Constructs a new instance of the SwipeDirective.
+   *
+   * @param document - The document object representing the current HTML document.
+   * @param _host - The Sidebar instance that the directive is attached to.
+   * @param renderer - The Renderer2 object used to manipulate the DOM.
+   * Listen to window resize events and call the &#x60;resize&#x60; method.
+   * Sets host.modal to false
+   * Records host transitionOptions
+   */
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private _host: Sidebar,
+    private renderer: Renderer2,
+  ) {
+    this.window &#x3D; document.defaultView;
+    this._host.modal &#x3D; false;
+    this._transitionOptions &#x3D; this._host.transitionOptions;
+
+    this.resize$
+      .pipe(debounceTime(100), this.destroy$())
+      .subscribe(() &#x3D;&gt; this.resize());
+  }
+  /**
+   * Gets the current position of the swipe directive.
+   * @returns The current position.
+   */
+  get position() {
+    return this._position;
+  }
+
+  /**
+   * Sets the position of the swipe directive.
+   * @param val - The position value. Can be one of &#x27;left&#x27;, &#x27;right&#x27;, &#x27;top&#x27;, or &#x27;bottom&#x27;.
+   */
+  @HostBinding(&#x27;position&#x27;)
+  @Input()
+  set position(val: &#x27;left&#x27; | &#x27;right&#x27; | &#x27;top&#x27; | &#x27;bottom&#x27;) {
+    if (!val) return;
+    this._position &#x3D; val;
+    this.initialPos &#x3D; this._position;
+    this._host.position &#x3D; this.position;
+    this.isVertical &#x3D; this._position &#x3D;&#x3D;&#x3D; &#x27;top&#x27; || this._position &#x3D;&#x3D;&#x3D; &#x27;bottom&#x27;;
+  }
+  /**
+   * Handles the resize event.
+   */
+  @HostListener(&#x27;window:resize&#x27;)
+  onResize(): void {
+    this.resize$.next();
+  }
+
+  ngOnInit() {
+    this.resize();
+  }
+
+  /**
+   * Check if we are on a mobile device (window.matchMedia(&#x27;(hover: none)&#x27;).matches).
+   * If mobile device, subscribe to the visibleChange observable of the sidebar. If sidebar is visible, add the &#x27;is-infSwipe-open&#x27; class to the sidebar and subscribe to touch events. Otherwise, remove the &#x27;is-infSwipe-open&#x27; class, resets the transition options of the host to its original ones and unsubscribe from the touch events.
+   */
+  ngAfterViewInit(): void {
+    if (!this.window.matchMedia(&#x27;(hover: none)&#x27;).matches) return;
+    let touchStartListener: Subscription;
+
+    this._host.visibleChange
+      .pipe(this.destroy$())
+      .subscribe((visible: boolean) &#x3D;&gt; {
+        if (visible) {
+          this.renderer.addClass(
+            this._host.el.nativeElement,
+            &#x27;is-infSwipe-open&#x27;,
+          );
+          touchStartListener &#x3D; fromEvent(
+            this._host.container,
+            &#x27;touchstart&#x27;,
+            this.onTouchStart.bind(this),
+          )
+            .pipe(this.destroy$())
+            .subscribe();
+        } else {
+          this.renderer.removeClass(
+            this._host.el.nativeElement,
+            &#x27;is-infSwipe-open&#x27;,
+          );
+          this._host.transitionOptions &#x3D; this._transitionOptions;
+          touchStartListener.unsubscribe();
+        }
+      });
+  }
+
+  /**
+   * Handles the touch start event.
+   *
+   * @param e - The touch event.
+   */
+  onTouchStart(e: TouchEvent) {
+    this._host.transitionOptions &#x3D; &#x27;0ms&#x27;;
+    const touch &#x3D; e.touches;
+    this.max &#x3D; this.getMax();
+    this.startPos &#x3D; this.isVertical ? touch[0].pageY : touch[0].pageX;
+    this.touching &#x3D; true;
+    this.renderer.setStyle(this._host.container, &#x27;transition&#x27;, &#x27;all 0.1s ease&#x27;);
+
+    this.onTouchMoveListener &#x3D; fromEvent(
+      this.document,
+      &#x27;touchmove&#x27;,
+      this.onTouchMove.bind(this),
+    )
+      .pipe(this.destroy$())
+      .subscribe();
+    this.onTouchEndListener &#x3D; fromEvent(
+      this.document,
+      &#x27;touchend&#x27;,
+      this.onTouchEnd.bind(this),
+    )
+      .pipe(take(1), this.destroy$())
+      .subscribe();
+  }
+
+  /**
+   * Handles the touch move event.
+   *
+   * @param e - The touch event object.
+   */
+  onTouchMove(e: any) {
+    if (
+      this._host.position &#x3D;&#x3D;&#x3D; &#x27;bottom&#x27; &amp;&amp;
+      this._host.container.querySelector(&#x27;.--scrolling&#x27;)
+    )
+      return;
+    const touch &#x3D; e.touches;
+    // ensure swiping with one touch and not pinching
+    if ((touch &amp;&amp; touch.length &gt; 1) || (e.scale &amp;&amp; e.scale !&#x3D;&#x3D; 1)) return;
+    this.endPos &#x3D; this.isVertical
+      ? touch[0].pageY - this.startPos
+      : touch[0].pageX - this.startPos;
+    this.animate();
+    e.stopPropagation();
+  }
+
+  /**
+   * Handles the touch end event.
+   */
+  onTouchEnd() {
+    this.touching &#x3D; false;
+    this.onTouchMoveListener.unsubscribe();
+    this.onTouchEndListener.unsubscribe();
+    this.animate();
+  }
+
+  /**
+   * Resizes the element based on certain conditions.
+   * If the initial position is &#x27;right&#x27;, it checks if the host element has a style class of &#x27;mobile-navigation&#x27;,
+   * and if the window width is less than or equal to 479 pixels and the device has no hover capability.
+   * If the conditions are met, it sets the position to &#x27;bottom&#x27; and enables vertical scrolling.
+   * Otherwise, it sets the position to the initial position.
+   * If the host element has a style class of &#x27;mobile-navigation&#x27;, it hides the close icon and
+   * hides the host element if the window width is greater than 479 pixels.
+   */
+  private resize() {
+    if (this.initialPos &#x3D;&#x3D;&#x3D; &#x27;right&#x27;) {
+      if (
+        this._host.styleClass !&#x3D;&#x3D; &#x27;mobile-navigation&#x27; &amp;&amp;
+        this.window.outerWidth &lt;&#x3D; 479 &amp;&amp;
+        this.window.matchMedia(&#x27;(hover: none)&#x27;)?.matches
+      ) {
+        this._position &#x3D; &#x27;bottom&#x27;;
+        this.isVertical &#x3D; true;
+      } else {
+        this._position &#x3D; this.initialPos;
+      }
+      this._host.position &#x3D; this._position;
+    }
+
+    if (this._host.styleClass &#x3D;&#x3D;&#x3D; &#x27;mobile-navigation&#x27;) {
+      this._host.showCloseIcon &#x3D; false;
+      if (this.window.outerWidth &gt; 479) this._host.visible &#x3D; false;
+    }
+  }
+
+  /**
+   * Animates the swipe movement based on the touch position.
+   * If the touch is released, it determines whether to snap the swipe to the maximum or minimum position.
+   * If the touch is still active, it adjusts the end position based on the swipe direction and position.
+   * Finally, it applies the transform style to the host container element.
+   * If the swipe reaches the maximum position, it triggers the close event after a delay.
+   */
+  private animate() {
+    if (!this.touching) {
+      this.endPos &#x3D;
+        Math.abs(this.endPos) &gt; Math.abs(this.max) / 2 ? this.max : 0;
+    } else {
+      if (this._position &#x3D;&#x3D;&#x3D; &#x27;bottom&#x27; || this._position &#x3D;&#x3D;&#x3D; &#x27;right&#x27;)
+        this.endPos &#x3D; this.endPos &lt; 0 ? 0 : this.endPos;
+      else this.endPos &#x3D; this.endPos &gt; 0 ? 0 : this.endPos;
+    }
+    const style &#x3D; this.isVertical
+      ? &#x60;translateY(${this.endPos}px)&#x60;
+      : &#x60;translateX(${this.endPos}px)&#x60;;
+    this.renderer.setStyle(this._host.container, &#x27;transform&#x27;, style);
+
+    if (Math.abs(this.endPos) &gt;&#x3D; Math.abs(this.max)) {
+      setTimeout(() &#x3D;&gt; {
+        this._host.close(new MouseEvent(&#x27;click&#x27;));
+      }, 150);
+    }
+  }
+
+  /**
+   * Returns the maximum value based on the current position.
+   * @returns The maximum value.
+   */
+  private getMax() {
+    let max &#x3D; 0;
+    switch (this._position) {
+      case &#x27;top&#x27;:
+        max &#x3D; -this.window.outerHeight;
+        break;
+      case &#x27;right&#x27;:
+        max &#x3D; this.window.outerWidth;
+        break;
+      case &#x27;bottom&#x27;:
+        max &#x3D; this.window.outerHeight;
+        break;
+      default:
+        max &#x3D; -this.window.outerWidth;
+    }
+
+    return max;
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'directive';
+            var COMPODOC_CURRENT_PAGE_URL = 'SwipeDirective.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

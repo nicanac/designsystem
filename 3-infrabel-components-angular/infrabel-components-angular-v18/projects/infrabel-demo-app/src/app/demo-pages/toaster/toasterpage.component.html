@@ -1,0 +1,52 @@
+<section class="demo-section">
+  <inf-toast />
+  <h2 class="section-title">Message types</h2>
+  <demo-page-title subtitle></demo-page-title>
+
+  <div class="section-box">
+    <p-button
+      (click)="showToastDefaultIcon(toastSeverity.INFO)"
+      label="Info toast"
+    ></p-button>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="showToastDefaultIcon(toastSeverity.SUCCESS)"
+      label="Success toast"
+    ></p-button>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="showToastDefaultIcon(toastSeverity.WARNING)"
+      label="Warning toast"
+    ></p-button>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="showToastDefaultIcon(toastSeverity.ERROR)"
+      label="Error toast"
+    ></p-button>
+  </div>
+
+  <h3 class="section-title --subtitle">Variations</h3>
+  <div class="section-box">
+    <p-button
+      (click)="showToastWithoutIcon(toastSeverity.SUCCESS)"
+      label="No icon toast"
+    ></p-button>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="showToastWithAction(toastSeverity.ERROR)"
+      label="With action button"
+    ></p-button>
+  </div>
+
+  <h3 class="section-title --subtitle">Without timer</h3>
+  <div class="section-box">
+    <p-button
+      (click)="showToastDefaultIconWithoutTimer(toastSeverity.INFO)"
+      label="Toast without timer"
+    ></p-button>
+  </div>
+</section>

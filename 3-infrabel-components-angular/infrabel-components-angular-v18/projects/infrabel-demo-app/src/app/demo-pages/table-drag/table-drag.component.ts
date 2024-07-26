@@ -1,0 +1,141 @@
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AvatarModule } from 'primeng/avatar';
+import { Button, ButtonDirective } from 'primeng/button';
+import { ChipModule } from 'primeng/chip';
+import { TableModule } from 'primeng/table';
+import { TagModule } from 'primeng/tag';
+import { CommonModule } from '@angular/common';
+import { TooltipModule } from 'primeng/tooltip';
+import {
+  ScrollDetectDirective,
+  TableTristateCheckboxComponent,
+} from '../../../../../infrabel-components-angular/src/public-api';
+import { ReorderableRowDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+
+interface User {
+  prod: string;
+  stat: string;
+  loc: string;
+  user: string;
+  act: string;
+  time: string;
+  image: string;
+}
+
+enum Severity {
+  Error = 'error',
+  Success = 'success',
+  Warning = 'warning',
+  Pending = 'pending',
+  Info = 'info',
+}
+
+@Component({
+  selector: 'demo-table-drag',
+  standalone: true,
+  imports: [
+    DemoPageTitleComponent,
+    TableModule,
+    FormsModule,
+    Button,
+    ButtonDirective,
+    TagModule,
+    AvatarModule,
+    ReorderableRowDirective,
+    ChipModule,
+    CommonModule,
+    ScrollDetectDirective,
+    TableTristateCheckboxComponent,
+    TooltipModule,
+  ],
+  templateUrl: './table-drag.component.html',
+  styleUrl: './table-drag.component.scss',
+})
+export class TableDragComponent {
+  users = [
+    {
+      prod: 'Brussels',
+      stat: 'New',
+      loc: 'Brussels',
+      user: 'User 1',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Brussels',
+      stat: 'Error',
+      loc: 'Brussels',
+      user: 'User 2',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Brussels',
+      stat: 'Warning',
+      loc: 'Brussels',
+      user: 'User 3',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Johannesbourg',
+      stat: 'Success',
+      loc: 'Brussels',
+      user: 'User 4',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Johannesbourg',
+      stat: 'Pending',
+      loc: 'Brussels',
+      user: 'User 5',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Kinshasa',
+      stat: 'Success',
+      loc: 'Brussels',
+      user: 'User 6',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Kinshasa',
+      stat: 'New',
+      loc: 'Brussels',
+      user: 'User 7',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Montreal',
+      stat: 'Error',
+      loc: 'Brussels',
+      user: 'User 8',
+      image: './assets/images/avatar-picture.png',
+    },
+  ];
+
+  cols = [
+    { field: 'prod', header: 'Product' },
+    { field: 'stat', header: 'Status' },
+    { field: 'loc', header: 'Location' },
+    { field: 'time', header: 'Time' },
+    { field: 'user', header: 'Participants' },
+    { field: 'act', header: 'Action' },
+  ];
+
+  selectedUser!: User;
+
+  getSeverity(status: string): string {
+    const classMap: { [key: string]: Severity } = {
+      Error: Severity.Error,
+      Success: Severity.Success,
+      Warning: Severity.Warning,
+      Pending: Severity.Pending,
+    };
+    return classMap[status] || Severity.Info;
+  }
+
+  onMouseUp(event: MouseEvent) {
+    (<HTMLElement>event.currentTarget).draggable = false;
+  }
+}
+

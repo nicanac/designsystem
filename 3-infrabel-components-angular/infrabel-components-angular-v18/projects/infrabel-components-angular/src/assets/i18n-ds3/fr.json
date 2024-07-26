@@ -1,0 +1,241 @@
+{
+	"infrabel": {
+		"add": "Ajouter",
+		"applyFilters": "Appliquer les filtres",
+		"calendar.cancel": "Annuler",
+		"calendar.done": "Valider",
+		"cancel": "Annuler",
+		"delete": "Supprimer",
+		"colorTheme": "Couleur du thème",
+		"done": "Fait",
+		"faq": "FAQ",
+		"goToCheckout": "Passer à la caisse",
+		"loading": "Chargement...",
+		"loadingInProgress": "Chargement en cours",
+		"markAsRead": "Marquer comme lu",
+		"noFaq": "Il n'y a pas de questions",
+		"noResultFound": "Aucun résultat trouvé",
+		"noNotifications": "Vous n'avez pas de notifications",
+		"notifications": "Notifications",
+		"now": "Maintenant",
+		"optional": "Optionnel",
+		"openNav": "Ouvrir le menu de navigation",
+		"closeNav": "Fermer le menu de navigation",
+		"pageReport": "Affichage des entrées {first} à {last} sur {totalRecords}",
+		"phone": {
+			"mobile": "Téléphone mobile",
+			"fixed": "Téléphone fixe",
+			"fixedOrMobile": "Téléphone",
+			"formatFalidation": "Le format doit être:",
+			"or": "ou"
+		},
+		"quantity": "Quantité",
+		"remove": "Retirer",
+		"search": "Rechercher..",
+		"seeAll": "Voir tout",
+		"clearAll": "Tout effacer",
+		"selectAll": "Tout sélectionner",
+		"unselectAll": "Tout désélectionner",
+		"filterN": "Filtre",
+		"filterV": "Filtrer",
+		"filters": "Filtres",
+		"seeMoreFaq": "See more FAQ",
+		"selectNewFilters": "Essayez en sélectionnant d'autres filtres",
+		"shoppingBasket": "Panier",
+		"shoppingBasket.empty": "Votre panier est vide",
+		"showBasket": "Voir le panier",
+		"showNotifications": "Voir les notifications",
+		"to": "à",
+		"units": {
+			"hour": {
+				"long": "heure",
+				"short": "h"
+			}
+		},
+		"upload": {
+			"invalidFileSizeMessageSummary": "{0}: Taille du fichier invalide, ",
+			"invalidFileSizeMessageDetail": "la taille maximum de téléchargement est {0}.",
+			"invalidFileTypeMessageSummary": "{0}: Type de fichier invalide, ",
+			"invalidFileTypeMessageDetail": "types de fichiers permis: {0}.",
+			"invalidFileLimitMessageDetail": "la limite est {0} au plus.",
+			"invalidFileLimitMessageSummary": "Nombre maximum de fichiers dépassé, ",
+			"invalidFileHttpResponse": "code: {{status}} - url: {{url}} - {type}: {{type}}",
+			"invalidFileErrorEvent": "{{source}} - ligne: {{line}} - colonne: {{column}}",
+			"invalidFileNamePattern": "le nom du fichier (ou son extension) est invalide",
+			"invalidFileNameRequired": "le nom du fichier est requis",
+			"invalidUrlDocumentPattern": "l'url du document est invalide",
+			"invalidUploadUrlDocument": "Erreur: le téléchargement du document ({{url}}) a échoué.",
+			"defaultLabel": "Glisser-déposer un ou plusieurs fichiers à télécharger",
+			"draggedLabel1": "Déposez vos fichiers ici",
+			"draggedLabel2": "Et vos fichiers seront ajoutés à la liste de téléchargement.",
+			"supportedFiles": "Fichiers pris en charge: ",
+			"uploading": "Téléchargement",
+			"uploaded": "Téléchargé",
+			"files": "fichiers",
+			"remaining": "restant",
+			"stopped": "Arrêté",
+			"urlDocument": "URL du document",
+			"addNewUrlDocument": "Ajouter une nouvelle URL de document",
+			"or": "ou",
+			"browse": "parcourir"
+		},
+		"error": {
+			"401": {
+				"title": "Utilisateur anonyme",
+				"subTitle": "Erreur 401",
+				"text": "Nous n'avons aucun moyen de savoir qui vous êtes ! Nous devons effectuer une nouvelle vérification. Réessayez de vous connecter.",
+				"buttonText": "Réessayez de vous connecter"
+			},
+			"404": {
+				"title": "Oups, nous ne trouvons pas votre destination",
+				"subTitle": "Erreur 404",
+				"text": "Cette page est introuvable. Mais ne paniquez pas, nous allons trouver un meilleur endroit pour vous.",
+				"buttonText": "Aller à la page d'accueil"
+			},
+			"500": {
+				"title": "Désolé, quelque chose s'est mal passé",
+				"subTitle": "Erreur 500",
+				"text": "",
+				"buttonText": "Aller à la page d'accueil"
+			},
+			"504": {
+				"title": "Le serveur ne répond pas",
+				"subTitle": "Erreur 504",
+				"text": "Nous rencontrons un problème interne avec le serveur.<br> Veuillez réessayer plus tard.",
+				"buttonText": "Aller à la page d'accueil"
+			},
+			"default": {
+				"title": "Désolé, quelque chose s'est mal passé",
+				"subTitle": "Erreur",
+				"text": "",
+				"buttonText": "Aller à la page d'accueil"
+			}
+		},
+		"required": "Le champ {{fieldName}} est requis",
+		"and": "et",
+		"password": {
+			"show": "Montrer le mot de passe",
+			"hide": "Cacher le mot de passe",
+			"clear": "Effacer le mot de passe",
+			"fieldName": "mot de passe",
+			"intro": "Votre mot de passe doit contenir au moins:",
+			"minChars": {
+				"none": "",
+				"singular": "{{number}} lettre",
+				"plural": "{{number}} lettres"
+			},
+			"minCaps": {
+				"none": "",
+				"singular": "{{number}} majuscule",
+				"plural": "{{number}} majuscules"
+			},
+			"minNumbers": {
+				"none": "",
+				"singular": "{{number}} chiffre",
+				"plural": "{{number}} chiffres"
+			},
+			"minSpecChars": {
+				"none": "",
+				"singular": "{{number}} caractère spécial",
+				"plural": "{{number}} caractères spéciaux"
+			}
+		}
+	},
+	"primeng": {
+		"startsWith": "Commence avec",
+		"contains": "Contient",
+		"notContains": "Ne contient pas",
+		"endsWith": "Se termine avec",
+		"equals": "Égale",
+		"notEquals": "N'égale pas",
+		"noFilter": "Pas de filtre",
+		"lt": "Inférieur à",
+		"lte": "Inférieur ou égal à",
+		"gt": "Supérieur à",
+		"gte": "Supérieur ou égal à",
+		"is": "Est",
+		"isNot": "N'est pas",
+		"before": "Avant",
+		"after": "Après",
+		"dateIs": "Date est",
+		"dateIsNot": "Date n'est pas",
+		"dateBefore": "Date antérieure à",
+		"dateAfter": "Date postérieure à",
+		"clear": "Supprimer",
+		"apply": "Appliquer",
+		"matchAll": "Tout",
+		"matchAny": "N'importe lequel",
+		"addRule": "Ajouter une règle",
+		"removeRule": "Supprimer la règle",
+		"accept": "Oui",
+		"reject": "Non",
+		"choose": "Choisir",
+		"upload": "Envoyer",
+		"cancel": "Annuler",
+		"dayNames": [
+			"Dimanche",
+			"Lundi",
+			"Mardi",
+			"Mercredi",
+			"Jeudi",
+			"Vendredi",
+			"Samedi"
+		],
+		"dayNamesShort": [
+			"Dim",
+			"Lun",
+			"Mar",
+			"Mer",
+			"Jeu",
+			"Ven",
+			"Sam"
+		],
+		"dayNamesMin": [
+			"Di",
+			"Lu",
+			"Ma",
+			"Me",
+			"Je",
+			"Ve",
+			"Sa"
+		],
+		"monthNames": [
+			"Janvier",
+			"Février",
+			"Mars",
+			"Avril",
+			"Mai",
+			"Juin",
+			"Juillet",
+			"Août",
+			"Septembre",
+			"Octobre",
+			"Novembre",
+			"Décembre"
+		],
+		"monthNamesShort": [
+			"Janv",
+			"Févr",
+			"Mars",
+			"Avr",
+			"Mai",
+			"Juin",
+			"Juil",
+			"Août",
+			"Sept",
+			"Oct",
+			"Nov",
+			"Déc"
+		],
+		"dateFormat": "dd/mm/yy",
+		"firstDayOfWeek": 1,
+		"today": "Aujourd'hui",
+		"weekHeader": "Sem",
+		"weak": "Faible",
+		"medium": "Moyen",
+		"strong": "Fort",
+		"passwordPrompt": "Entrer un mot de passe",
+		"emptyMessage": "Aucun résultat",
+		"emptyFilterMessage": "Aucun résultat"
+	}
+}

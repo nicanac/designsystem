@@ -1,0 +1,116 @@
+<ng-container *transloco="let t">
+  @if (type === 'link' && url && url !== '') {
+    <inf-link
+      ariaLabel="infrabel.showNotifications"
+      icon="far fa-bell"
+      [outlined]="true"
+      [url]="url"
+      infBadge
+      displayAsButton
+      [value]="unreadNumber()"
+      (onClick)="onClickToggleBtn.emit($event)"
+    ></inf-link>
+  } @else {
+    <p-overlayPanel
+      #overlay
+      [infOverlay]="overlay"
+      [infOverlayTrigger]="btn"
+      [ariaLabel]="ariaLabel"
+      [ariaLabelledBy]="ariaLabelledBy"
+      [ariaCloseLabel]="ariaCloseLabel"
+      [dismissable]="true"
+      [appendTo]="appendTo"
+      [showCloseIcon]="true"
+      styleClass="position-fixed"
+    >
+      <h2 class="p-overlaypanel-title">
+        {{ t('infrabel.notifications') }}
+      </h2>
+
+      @if (!notifications || !notifications.length) {
+        <div class="p-overlaypanel-body">
+          {{ t('infrabel.noNotifications') }}
+        </div>
+      } @else {
+        @if (type === 'custom' && customTemplate) {
+          <div class="p-overlaypanel-body">
+            <ng-content></ng-content>
+          </div>
+        } @else {
+          <div class="p-overlaypanel-body">
+            <ul class="p-overlaypanel-nav">
+              @for (item of notifications; track item.id) {
+                <li class="p-overlaypanel-navitem">
+                  @if (item.url) {
+                    <inf-link
+                      [url]="item.url"
+                      styleClass="p-overlaypanel-navlink"
+                    >
+                      <div
+                        class="flex-align-center"
+                        #customTemplate
+                      >
+                        <div class="p-overlaypanel-navlinkicon">
+                          <i class="fa fa-icons"></i>
+                          <span>{{ t('infrabel.now') }}</span>
+                        </div>
+                        <div>
+                          <h3>{{ t(item.title) }}</h3>
+                          <small [innerHTML]="t(item.description)"></small>
+                        </div>
+                      </div>
+                    </inf-link>
+                  } @else {
+                    <p-button
+                      (click)="clickNotification(item)"
+                      styleClass="p-overlaypanel-navlink"
+                    >
+                      <div
+                        class="flex-align-center"
+                        #customTemplate
+                      >
+                        <div class="p-overlaypanel-navlinkicon">
+                          <i class="fa fa-icons"></i>
+                          <span>{{ t('infrabel.now') }}</span>
+                        </div>
+                        <div>
+                          <h3>{{ t(item.title) }}</h3>
+                          <small [innerHTML]="t(item.description)"></small>
+                        </div>
+                      </div>
+                    </p-button>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+        <div class="p-overlaypanel-footer">
+          <div class="p-overlaypanel-buttons">
+            <inf-link
+              displayAsButton
+              [url]="url"
+              [buttonText]="true"
+              linkLabel="infrabel.seeAll"
+            ></inf-link>
+            <p-button
+              [text]="true"
+              (click)="clear()"
+              >{{ t('infrabel.clearAll') }}</p-button
+            >
+          </div>
+        </div>
+      }
+    </p-overlayPanel>
+
+    <p-button
+      #btn
+      (click)="toggle($event)"
+      [outlined]="true"
+      icon="far fa-bell"
+      [attr.aria-label]="t('infrabel.showNotifications')"
+      infBadge
+      [value]="unreadNumber()"
+    />
+  }
+</ng-container>

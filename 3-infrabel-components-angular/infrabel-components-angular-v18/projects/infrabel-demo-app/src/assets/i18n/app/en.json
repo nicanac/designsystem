@@ -1,0 +1,27 @@
+{
+  "app": {
+    "actions": "Actions",
+    "catalog": "Catalog",
+    "faq": "Question",
+    "faqText": "Some translated text with <strong>html tags</strong>",
+    "formElements": "Form Elements",
+    "itBackOffice": "IT BackOffice",
+    "logout": "Log out",
+    "navigation": "Navigation",
+    "notification": "Notification",
+    "notificationText": "Some translated text with <strong>html tags</strong>",
+    "preferences": "Preferences",
+    "products": "Products",
+    "showFaq": "Need help?",
+    "test": "Test EN",
+    "visuals": "Visuals & Media",
+    "viewAll": "See all",
+    "showAll": "Show all",
+    "entry1": "Entry 1",
+    "traction": "Traction",
+    "length": "Length",
+    "weight": "Weight",
+    "speed": "Speed",
+    "trainClass": "Train class"
+  }
+}

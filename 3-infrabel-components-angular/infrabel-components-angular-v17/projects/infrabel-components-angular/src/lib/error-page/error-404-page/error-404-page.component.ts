@@ -87,13 +87,26 @@ export class Error404PageComponent {
     buttonText: 'infrabel.error.404.buttonText',
     buttonLink: '/',
   };
+  /**
+   * Represents the partial error data model.
+   */
+  private _data: Partial<ErrorDataModel>;
+
+  /**
+   * Gets the data for the error-504-page component.
+   * @returns The data for the error-504-page component.
+   */
+  get data() {
+    return this._data;
+  }
 
   /**
    * Input property for setting the error page data.
    *
    * If the value is not null or undefined, it updates the corresponding properties.
    */
-  @Input('data') set _data(val: Partial<ErrorDataModel>) {
+  @Input() set data(val: Partial<ErrorDataModel>) {
+    this._data = val;
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
       this.imageTop = this.setValueIfNullOrUndefined('imageTop', val.imageTop);

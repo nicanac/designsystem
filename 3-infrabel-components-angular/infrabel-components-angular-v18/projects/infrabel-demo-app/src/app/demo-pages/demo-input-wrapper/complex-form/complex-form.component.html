@@ -1,0 +1,60 @@
+<form
+  novalidate
+  autocomplete="off"
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  style="width: 100%"
+>
+  <p-accordion
+    #accordion
+    formArrayName="items"
+    [activeIndex]="0"
+  >
+    @for (sbItem of sbItems; track sbItem.trainId; let i = $index) {
+      <p-accordionTab [formGroupName]="i">
+        <ng-template pTemplate="header">
+          <div
+            class="flex justify-content-between align-items-center"
+            style="width: 100%"
+          >
+            <div>
+              <div class="h3">{{ sbItem?.from?.ptcarLabel }}</div>
+              <div class="fs-14">{{ sbItem?.from?.outTime }}</div>
+            </div>
+            <div>
+              <div class="h3">{{ sbItem?.to?.ptcarLabel }}</div>
+              <div class="fs-14">{{ sbItem?.to?.inTime }}</div>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <group-dates-table
+            class="d-block mt-half"
+            [sbItem]="sbItem"
+            [editedDate]="sbEditedItemNumber === i && editedDate"
+            [isValidFormSubmitted]="isValidFormSubmitted"
+            (onEditDate)="editDate($event, i)"
+          />
+          <edit-form-group
+            class="d-block mb-1"
+            [sbItem]="sbItem"
+            [formGroup]="getControls(i)"
+            [isValidFormSubmitted]="isValidFormSubmitted"
+            [trainClassOptions]="classesOptions"
+            [minCP1]="minCP1"
+            [minCP2]="minCP2"
+            [editedDate]="sbEditedItemNumber === i && editedDate"
+            (onUpdatePcValidators)="updatePcValidators($event, i)"
+            (onGoFromEditedDateToGroup)="
+              goFromEditedDateToGroup({
+                originalEvent: $event,
+                index: i,
+              })
+            "
+            (onResetDateCharsToGroup)="resetEditedDateCharsToGroup(i)"
+          />
+        </ng-template>
+      </p-accordionTab>
+    }
+  </p-accordion>
+</form>

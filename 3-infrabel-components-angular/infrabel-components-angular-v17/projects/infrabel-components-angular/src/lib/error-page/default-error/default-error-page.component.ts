@@ -75,6 +75,18 @@ export class DefaultErrorPageComponent {
     buttonText: 'infrabel.error.default.buttonText',
     buttonLink: '/',
   };
+  /**
+   * Represents the partial error data model.
+   */
+  private _data: Partial<ErrorDataModel>;
+
+  /**
+   * Gets the data for the error-504-page component.
+   * @returns The data for the error-504-page component.
+   */
+  get data() {
+    return this._data;
+  }
 
   /**
    * Setter for the error data input.
@@ -83,7 +95,8 @@ export class DefaultErrorPageComponent {
    *
    * @param val - Partial ErrorDataModel object containing new values for error data properties.
    */
-  @Input('data') set _data(val: Partial<ErrorDataModel>) {
+  @Input() set data(val: Partial<ErrorDataModel>) {
+    this._data = val;
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
       this.image = this.setValueIfNullOrUndefined('image', val.image);
@@ -130,3 +143,4 @@ export class DefaultErrorPageComponent {
       : this.getDefaultValue(property);
   }
 }
+

@@ -1,0 +1,79 @@
+<div
+  class="breadcrumb"
+  #breadcrumb
+>
+  <!-- Desktop variant -->
+  <ol
+    class="breadcrumb-list"
+    #breadcrumbDesktop
+    [class.hidden]="!fits"
+  >
+    @for (
+      item of breadcrumbMenuItems;
+      track item;
+      let index = $index, length = $count
+    ) {
+      <li class="breadcrumb-item">
+        @if (index === length - 1) {
+          <span class="breadcrumb-link breadcrumb-link--current">{{
+            item.label
+          }}</span>
+        } @else {
+          <a
+            class="breadcrumb-link"
+            [routerLink]="item.routerLink"
+            >{{ item.label }}</a
+          >
+        }
+      </li>
+    } @empty {
+      <li class="breadcrumb-item">
+        <span>Home</span>
+      </li>
+    }
+  </ol>
+
+  <!-- Mobile variant -->
+  <ol
+    class="breadcrumb-list"
+    #breadcrumbMobile
+    [class.hidden]="fits"
+  >
+    <li class="breadcrumb-item">
+      <a
+        class="breadcrumb-link"
+        [href]="breadcrumbMenuItems[0]?.url"
+        >{{ breadcrumbMenuItems[0]?.label }}</a
+      >
+    </li>
+
+    @if (breadcrumbMenuItems.length > 1) {
+      <li class="breadcrumb-item">
+        <p-button
+          #breadcrumbMobileButton
+          label="..."
+          [outlined]="true"
+          styleClass="breadcrumb-dropdown"
+          (click)="menu.toggle($event)"
+        ></p-button>
+
+        <!-- Mobile Submenu -->
+        <p-tieredMenu
+          #menu
+          [model]="breadcrumbMenuItemsMidSection"
+          [popup]="true"
+          appendTo="body"
+          [infOverlay]="menu"
+          [infOverlayTrigger]="breadcrumbMobileButton"
+        />
+      </li>
+
+      <li class="breadcrumb-item">
+        <span class="breadcrumb-link breadcrumb-link--current">
+          {{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}
+        </span>
+      </li>
+    }
+  </ol>
+</div>
+

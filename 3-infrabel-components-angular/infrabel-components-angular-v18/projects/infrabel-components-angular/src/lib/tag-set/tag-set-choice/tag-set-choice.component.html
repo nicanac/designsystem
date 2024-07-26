@@ -1,0 +1,24 @@
+<div class="p-tag-set p-tag-container">
+  <!-- tag-set-choice -->
+  <div class="p-tag-list">
+    <!-- tag-scroller -->
+    @for(tag of tags; track tag) {
+    <p-tag
+      tabindex="0"
+      (click)="onClickTag(tag)"
+      (keydown)="onKeyDown($event, tag)"
+      [rounded]="true"
+      [class]="{
+        'p-highlight': tag.selected,
+        'p-disabled': tag.disabled,
+      }"
+      [value]="tag.label"
+    >
+      @if(tag.icon) {
+      <i [class]="tag.icon"></i>
+      }
+    </p-tag>
+    }
+  </div>
+</div>
+

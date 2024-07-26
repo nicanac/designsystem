@@ -1,0 +1,1242 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../../../images/favicon.ico">
+	   <link rel="stylesheet" href="../../../styles/style.css">
+        <link rel="stylesheet" href="../../../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../../../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>Flag Utility Class Documentation</h1>
+<h2>Overview</h2>
+<p>The <code>.flag</code> utility class is designed to display flags using CSS background images. It allows you to easily integrate flags into your web application or website.</p>
+<h2>Usage</h2>
+<p>To use the <code>.flag</code> class, simply apply it to an HTML element. Optionally, you can also use the <code>.--square</code> modifier class to display square flags.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">&lt;span class=&quot;flag flag-xx&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;flag flag-xx --square&quot;&gt;&lt;/span&gt;
+</code></pre></div><h2>Available Nation Variables</h2>
+<p>Here is a list of all nation variables available for use with the .flag class:</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Class</th>
+<th>Nation</th>
+<th>Class</th>
+<th>Nation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flag-ad</td>
+<td>Andorra</td>
+<td>.flag-pk</td>
+<td>Pakistan</td>
+</tr>
+<tr>
+<td>.flag-ae</td>
+<td>United Arab Emirates</td>
+<td>.flag-pl</td>
+<td>Poland</td>
+</tr>
+<tr>
+<td>.flag-af</td>
+<td>Afghanistan</td>
+<td>.flag-pm</td>
+<td>Saint Pierre and Miquelon</td>
+</tr>
+<tr>
+<td>.flag-ag</td>
+<td>Antigua and Barbuda</td>
+<td>.flag-pn</td>
+<td>Pitcairn</td>
+</tr>
+<tr>
+<td>.flag-ai</td>
+<td>Anguilla</td>
+<td>.flag-pr</td>
+<td>Puerto Rico</td>
+</tr>
+<tr>
+<td>.flag-al</td>
+<td>Albania</td>
+<td>.flag-ps</td>
+<td>Palestine</td>
+</tr>
+<tr>
+<td>.flag-am</td>
+<td>Armenia</td>
+<td>.flag-pt</td>
+<td>Portugal</td>
+</tr>
+<tr>
+<td>.flag-an</td>
+<td>Netherlands Antilles</td>
+<td>.flag-pw</td>
+<td>Palau</td>
+</tr>
+<tr>
+<td>.flag-ao</td>
+<td>Angola</td>
+<td>.flag-py</td>
+<td>Paraguay</td>
+</tr>
+<tr>
+<td>.flag-aq</td>
+<td>Antarctica</td>
+<td>.flag-qa</td>
+<td>Qatar</td>
+</tr>
+<tr>
+<td>.flag-ar</td>
+<td>Argentina</td>
+<td>.flag-re</td>
+<td>Réunion</td>
+</tr>
+<tr>
+<td>.flag-as</td>
+<td>American Samoa</td>
+<td>.flag-ro</td>
+<td>Romania</td>
+</tr>
+<tr>
+<td>.flag-at</td>
+<td>Austria</td>
+<td>.flag-rs</td>
+<td>Serbia</td>
+</tr>
+<tr>
+<td>.flag-au</td>
+<td>Australia</td>
+<td>.flag-ru</td>
+<td>Russia</td>
+</tr>
+<tr>
+<td>.flag-aw</td>
+<td>Aruba</td>
+<td>.flag-rw</td>
+<td>Rwanda</td>
+</tr>
+<tr>
+<td>.flag-az</td>
+<td>Azerbaijan</td>
+<td>.flag-sa</td>
+<td>Saudi Arabia</td>
+</tr>
+<tr>
+<td>.flag-ba</td>
+<td>Bosnia and Herzegovina</td>
+<td>.flag-sb</td>
+<td>Solomon Islands</td>
+</tr>
+<tr>
+<td>.flag-bb</td>
+<td>Barbados</td>
+<td>.flag-sc</td>
+<td>Seychelles</td>
+</tr>
+<tr>
+<td>.flag-bd</td>
+<td>Bangladesh</td>
+<td>.flag-sd</td>
+<td>Sudan</td>
+</tr>
+<tr>
+<td>.flag-be</td>
+<td>Belgium</td>
+<td>.flag-se</td>
+<td>Sweden</td>
+</tr>
+<tr>
+<td>.flag-bf</td>
+<td>Burkina Faso</td>
+<td>.flag-sg</td>
+<td>Singapore</td>
+</tr>
+<tr>
+<td>.flag-bg</td>
+<td>Bulgaria</td>
+<td>.flag-sh</td>
+<td>Saint Helena</td>
+</tr>
+<tr>
+<td>.flag-bh</td>
+<td>Bahrain</td>
+<td>.flag-si</td>
+<td>Slovenia</td>
+</tr>
+<tr>
+<td>.flag-bi</td>
+<td>Burundi</td>
+<td>.flag-sj</td>
+<td>Svalbard and Jan Mayen</td>
+</tr>
+<tr>
+<td>.flag-bj</td>
+<td>Benin</td>
+<td>.flag-sk</td>
+<td>Slovakia</td>
+</tr>
+<tr>
+<td>.flag-bm</td>
+<td>Bermuda</td>
+<td>.flag-sl</td>
+<td>Sierra Leone</td>
+</tr>
+<tr>
+<td>.flag-bn</td>
+<td>Brunei Darussalam</td>
+<td>.flag-sm</td>
+<td>San Marino</td>
+</tr>
+<tr>
+<td>.flag-bo</td>
+<td>Bolivia</td>
+<td>.flag-sn</td>
+<td>Senegal</td>
+</tr>
+<tr>
+<td>.flag-br</td>
+<td>Brazil</td>
+<td>.flag-so</td>
+<td>Somalia</td>
+</tr>
+<tr>
+<td>.flag-bs</td>
+<td>Bahamas</td>
+<td>.flag-sr</td>
+<td>Suriname</td>
+</tr>
+<tr>
+<td>.flag-bt</td>
+<td>Bhutan</td>
+<td>.flag-ss</td>
+<td>South Sudan</td>
+</tr>
+<tr>
+<td>.flag-bv</td>
+<td>Bouvet Island</td>
+<td>.flag-st</td>
+<td>Sao Tome and Principe</td>
+</tr>
+<tr>
+<td>.flag-bw</td>
+<td>Botswana</td>
+<td>.flag-sv</td>
+<td>El Salvador</td>
+</tr>
+<tr>
+<td>.flag-by</td>
+<td>Belarus</td>
+<td>.flag-sy</td>
+<td>Syria</td>
+</tr>
+<tr>
+<td>.flag-bz</td>
+<td>Belize</td>
+<td>.flag-sz</td>
+<td>Eswatini (Swaziland)</td>
+</tr>
+<tr>
+<td>.flag-ca</td>
+<td>Canada</td>
+<td>.flag-tc</td>
+<td>Turks and Caicos Islands</td>
+</tr>
+<tr>
+<td>.flag-cc</td>
+<td>Cocos (Keeling) Islands</td>
+<td>.flag-td</td>
+<td>Chad</td>
+</tr>
+<tr>
+<td>.flag-cd</td>
+<td>Democratic Republic of the Congo</td>
+<td>.flag-tf</td>
+<td>French Southern Territories</td>
+</tr>
+<tr>
+<td>.flag-cf</td>
+<td>Central African Republic</td>
+<td>.flag-tg</td>
+<td>Togo</td>
+</tr>
+<tr>
+<td>.flag-cg</td>
+<td>Republic of the Congo</td>
+<td>.flag-th</td>
+<td>Thailand</td>
+</tr>
+<tr>
+<td>.flag-ch</td>
+<td>Switzerland</td>
+<td>.flag-tj</td>
+<td>Tajikistan</td>
+</tr>
+<tr>
+<td>.flag-ci</td>
+<td>Côte d&#39;Ivoire</td>
+<td>.flag-tk</td>
+<td>Tokelau</td>
+</tr>
+<tr>
+<td>.flag-ck</td>
+<td>Cook Islands</td>
+<td>.flag-tl</td>
+<td>Timor-Leste</td>
+</tr>
+<tr>
+<td>.flag-cl</td>
+<td>Chile</td>
+<td>.flag-tm</td>
+<td>Turkmenistan</td>
+</tr>
+<tr>
+<td>.flag-cm</td>
+<td>Cameroon</td>
+<td>.flag-tn</td>
+<td>Tunisia</td>
+</tr>
+<tr>
+<td>.flag-cn</td>
+<td>China</td>
+<td>.flag-to</td>
+<td>Tonga</td>
+</tr>
+<tr>
+<td>.flag-co</td>
+<td>Colombia</td>
+<td>.flag-tp</td>
+<td>East Timor (former Portuguese Timor)</td>
+</tr>
+<tr>
+<td>.flag-cr</td>
+<td>Costa Rica</td>
+<td>.flag-tr</td>
+<td>Turkey</td>
+</tr>
+<tr>
+<td>.flag-cu</td>
+<td>Cuba</td>
+<td>.flag-tt</td>
+<td>Trinidad and Tobago</td>
+</tr>
+<tr>
+<td>.flag-cv</td>
+<td>Cape Verde</td>
+<td>.flag-tv</td>
+<td>Tuvalu</td>
+</tr>
+<tr>
+<td>.flag-cx</td>
+<td>Christmas Island</td>
+<td>.flag-tw</td>
+<td>Taiwan</td>
+</tr>
+<tr>
+<td>.flag-cy</td>
+<td>Cyprus</td>
+<td>.flag-ty</td>
+<td>Tajikistan</td>
+</tr>
+<tr>
+<td>.flag-cz</td>
+<td>Czech Republic</td>
+<td>.flag-tz</td>
+<td>Tanzania</td>
+</tr>
+<tr>
+<td>.flag-de</td>
+<td>Germany</td>
+<td>.flag-ua</td>
+<td>Ukraine</td>
+</tr>
+<tr>
+<td>.flag-dj</td>
+<td>Djibouti</td>
+<td>.flag-ug</td>
+<td>Uganda</td>
+</tr>
+<tr>
+<td>.flag-dk</td>
+<td>Denmark</td>
+<td>.flag-gb</td>
+<td>United Kingdom</td>
+</tr>
+<tr>
+<td>.flag-dm</td>
+<td>Dominica</td>
+<td>.flag-um</td>
+<td>United States Minor Outlying Islands</td>
+</tr>
+<tr>
+<td>.flag-do</td>
+<td>Dominican Republic</td>
+<td>.flag-us</td>
+<td>United States</td>
+</tr>
+<tr>
+<td>.flag-dz</td>
+<td>Algeria</td>
+<td>.flag-uy</td>
+<td>Uruguay</td>
+</tr>
+<tr>
+<td>.flag-ec</td>
+<td>Ecuador</td>
+<td>.flag-uz</td>
+<td>Uzbekistan</td>
+</tr>
+<tr>
+<td>.flag-ee</td>
+<td>Estonia</td>
+<td>.flag-va</td>
+<td>Vatican City</td>
+</tr>
+<tr>
+<td>.flag-eg</td>
+<td>Egypt</td>
+<td>.flag-vc</td>
+<td>Saint Vincent and the Grenadines</td>
+</tr>
+<tr>
+<td>.flag-eh</td>
+<td>Western Sahara</td>
+<td>.flag-ve</td>
+<td>Venezuela</td>
+</tr>
+<tr>
+<td>.flag-er</td>
+<td>Eritrea</td>
+<td>.flag-vg</td>
+<td>British Virgin Islands</td>
+</tr>
+<tr>
+<td>.flag-es</td>
+<td>Spain</td>
+<td>.flag-vi</td>
+<td>United States Virgin Islands</td>
+</tr>
+<tr>
+<td>.flag-et</td>
+<td>Ethiopia</td>
+<td>.flag-vn</td>
+<td>Vietnam</td>
+</tr>
+<tr>
+<td>.flag-fi</td>
+<td>Finland</td>
+<td>.flag-vu</td>
+<td>Vanuatu</td>
+</tr>
+<tr>
+<td>.flag-fj</td>
+<td>Fiji</td>
+<td>.flag-wf</td>
+<td>Wallis and Futuna</td>
+</tr>
+<tr>
+<td>.flag-fk</td>
+<td>Falkland Islands (Malvinas)</td>
+<td>.flag-ws</td>
+<td>Samoa</td>
+</tr>
+<tr>
+<td>.flag-fm</td>
+<td>Micronesia</td>
+<td>.flag-ye</td>
+<td>Yemen</td>
+</tr>
+<tr>
+<td>.flag-fo</td>
+<td>Faroe Islands</td>
+<td>.flag-za</td>
+<td>South Africa</td>
+</tr>
+<tr>
+<td>.flag-fr</td>
+<td>France</td>
+<td>.flag-zm</td>
+<td>Zambia</td>
+</tr>
+<tr>
+<td>.flag-ga</td>
+<td>Gabon</td>
+<td>.flag-zr</td>
+<td>Zaire</td>
+</tr>
+<tr>
+<td>.flag-gb</td>
+<td>United Kingdom</td>
+<td>.flag-zw</td>
+<td>Zimbabwe</td>
+</tr>
+<tr>
+<td>.flag-gd</td>
+<td>Grenada</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ge</td>
+<td>Georgia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gf</td>
+<td>French Guiana</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gg</td>
+<td>Guernsey</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gh</td>
+<td>Ghana</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gi</td>
+<td>Gibraltar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gl</td>
+<td>Greenland</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gm</td>
+<td>Gambia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gn</td>
+<td>Guinea</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gp</td>
+<td>Guadeloupe</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gq</td>
+<td>Equatorial Guinea</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gr</td>
+<td>Greece</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gs</td>
+<td>South Georgia and the South Sandwich Islands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gt</td>
+<td>Guatemala</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gu</td>
+<td>Guam</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gw</td>
+<td>Guinea-Bissau</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-gy</td>
+<td>Guyana</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-hk</td>
+<td>Hong Kong</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-hm</td>
+<td>Heard Island and McDonald Islands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-hn</td>
+<td>Honduras</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-hr</td>
+<td>Croatia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ht</td>
+<td>Haiti</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-hu</td>
+<td>Hungary</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-id</td>
+<td>Indonesia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ie</td>
+<td>Ireland</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-il</td>
+<td>Israel</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-im</td>
+<td>Isle of Man</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-in</td>
+<td>India</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-io</td>
+<td>British Indian Ocean Territory</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-iq</td>
+<td>Iraq</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ir</td>
+<td>Iran</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-is</td>
+<td>Iceland</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-it</td>
+<td>Italy</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-je</td>
+<td>Jersey</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-jm</td>
+<td>Jamaica</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-jo</td>
+<td>Jordan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-jp</td>
+<td>Japan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ke</td>
+<td>Kenya</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kg</td>
+<td>Kyrgyzstan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kh</td>
+<td>Cambodia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ki</td>
+<td>Kiribati</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-km</td>
+<td>Comoros</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kn</td>
+<td>Saint Kitts and Nevis</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kp</td>
+<td>North Korea</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kr</td>
+<td>South Korea</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kw</td>
+<td>Kuwait</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ky</td>
+<td>Cayman Islands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-kz</td>
+<td>Kazakhstan</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-la</td>
+<td>Laos</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lb</td>
+<td>Lebanon</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lc</td>
+<td>Saint Lucia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-li</td>
+<td>Liechtenstein</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lk</td>
+<td>Sri Lanka</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lr</td>
+<td>Liberia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ls</td>
+<td>Lesotho</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lt</td>
+<td>Lithuania</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lu</td>
+<td>Luxembourg</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-lv</td>
+<td>Latvia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ly</td>
+<td>Libya</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ma</td>
+<td>Morocco</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mc</td>
+<td>Monaco</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-md</td>
+<td>Moldova</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-me</td>
+<td>Montenegro</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mf</td>
+<td>Saint Martin</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mg</td>
+<td>Madagascar</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mh</td>
+<td>Marshall Islands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mk</td>
+<td>North Macedonia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ml</td>
+<td>Mali</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mm</td>
+<td>Myanmar (Burma)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mn</td>
+<td>Mongolia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mo</td>
+<td>Macau</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mp</td>
+<td>Northern Mariana Islands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mq</td>
+<td>Martinique</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mr</td>
+<td>Mauritania</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ms</td>
+<td>Montserrat</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mt</td>
+<td>Malta</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mu</td>
+<td>Mauritius</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mv</td>
+<td>Maldives</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mw</td>
+<td>Malawi</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mx</td>
+<td>Mexico</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-my</td>
+<td>Malaysia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-mz</td>
+<td>Mozambique</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-na</td>
+<td>Namibia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nc</td>
+<td>New Caledonia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ne</td>
+<td>Niger</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nf</td>
+<td>Norfolk Island</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ng</td>
+<td>Nigeria</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ni</td>
+<td>Nicaragua</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nl</td>
+<td>Netherlands</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-no</td>
+<td>Norway</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-np</td>
+<td>Nepal</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nr</td>
+<td>Nauru</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nu</td>
+<td>Niue</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-nz</td>
+<td>New Zealand</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-om</td>
+<td>Oman</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-pa</td>
+<td>Panama</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-pe</td>
+<td>Peru</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-pf</td>
+<td>French Polynesia</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-pg</td>
+<td>Papua New Guinea</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>.flag-ph</td>
+<td>Philippines</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 3;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'flags.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../../../js/libs/custom-elements.min.js"></script>
+       <script src="../../../js/libs/lit-html.js"></script>
+
+       <script src="../../../js/menu-wc.js" defer></script>
+       <script nomodule src="../../../js/menu-wc_es5.js" defer></script>
+
+       <script src="../../../js/libs/bootstrap-native.js"></script>
+
+       <script src="../../../js/libs/es6-shim.min.js"></script>
+       <script src="../../../js/libs/EventDispatcher.js"></script>
+       <script src="../../../js/libs/promise.min.js"></script>
+       <script src="../../../js/libs/zepto.min.js"></script>
+
+       <script src="../../../js/compodoc.js"></script>
+
+       <script src="../../../js/tabs.js"></script>
+       <script src="../../../js/menu.js"></script>
+       <script src="../../../js/libs/clipboard.min.js"></script>
+       <script src="../../../js/libs/prism.js"></script>
+       <script src="../../../js/sourceCode.js"></script>
+          <script src="../../../js/search/search.js"></script>
+          <script src="../../../js/search/lunr.min.js"></script>
+          <script src="../../../js/search/search-lunr.js"></script>
+          <script src="../../../js/search/search_index.js"></script>
+       <script src="../../../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

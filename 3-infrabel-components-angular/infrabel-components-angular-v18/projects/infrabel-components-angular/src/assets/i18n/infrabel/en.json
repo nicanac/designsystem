@@ -1,0 +1,145 @@
+{
+  "infrabel": {
+    "add": "Add",
+    "applyFilters": "Apply Filters",
+    "calendar.cancel": "Cancel",
+    "calendar.done": "Done",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "colorTheme": "Color theme",
+    "done": "Done",
+    "faq": "FAQ",
+    "goToCheckout": "Go to checkout",
+    "loading": "Loading...",
+    "loadingInProgress": "Loading in progress",
+    "markAsRead": "Mark as read",
+    "noFaq": "There is no FAQ",
+    "noNotifications": "You have no new notifications",
+    "noResultFound": "No matching results found",
+    "notifications": "Notifications",
+    "now": "Now",
+    "optional": "Optional",
+    "openNav": "Open Navigation menu",
+    "closeNav": "Close Navigation menu",
+    "pageReport": "Showing {first} to {last} of {totalRecords} entries",
+    "phone": {
+      "mobile": "Mobile phone",
+      "fixed": "Fixed phone",
+      "fixedOrMobile": "Phone number",
+      "formatFalidation": "Format must be",
+      "or": "or"
+    },
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "search": "Search..",
+    "seeAll": "See all",
+    "clearAll": "Clear all",
+    "selectAll": "Select all",
+    "unselectAll": "Unselect all",
+    "filterN": "Filter",
+    "filterV": "Filter",
+    "filters": "Filters",
+    "tableAction": "Action",
+    "seeMoreFaq": "See more FAQ",
+    "selectNewFilters": "Try selecting different filters",
+    "shoppingBasket": "Basket",
+    "shoppingBasket.empty": "Your shopping basket is empty",
+    "showBasket": "See Shopping basket",
+    "showNotifications": "Show notifications",
+    "to": "to",
+    "units": {
+      "hour": {
+        "long": "hour",
+        "short": "h"
+      }
+    },
+    "upload": {
+      "invalidFileSizeMessageSummary": "{0}: Invalid file size, ",
+      "invalidFileSizeMessageDetail": "maximum upload size is {0}.",
+      "invalidFileTypeMessageSummary": "{0}: Invalid file type, ",
+      "invalidFileTypeMessageDetail": "allowed file types: {0}.",
+      "invalidFileLimitMessageDetail": "limit is {0} at most.",
+      "invalidFileLimitMessageSummary": "Maximum number of files exceeded, ",
+      "invalidFileHttpResponse": "code: {{status}} - url: {{url}} - type: {{type}}",
+      "invalidFileErrorEvent": "{{source}} - line: {{line}} - column: {{column}}",
+      "invalidFileNamePattern": "file name (or extension) is invalid",
+      "invalidFileNameRequired": "file name is required",
+      "invalidUrlDocumentPattern": "url document is invalid",
+      "invalidUploadUrlDocument": "Error: document download ({{url}}) failed.",
+      "defaultLabel": "Drag and drop one or more files to upload",
+      "draggedLabel1": "Drop your files here",
+      "draggedLabel2": "And your files will be added to the upload list",
+      "supportedFiles": "Supported files: ",
+      "uploading": "Uploading",
+      "uploaded": "Uploaded",
+      "files": "files",
+      "remaining": "remaining",
+      "stopped": "Stopped",
+      "urlDocument": "URL Document",
+      "addNewUrlDocument": "Add a new URL document",
+      "or": "or",
+      "browse": "browse"
+    },
+    "error": {
+      "default": {
+        "title": "Sorry, something went wrong",
+        "subTitle": "Error",
+        "text": "",
+        "buttonText": "Go to homepage"
+      },
+      "401": {
+        "title": "Anonymous user",
+        "subTitle": "Error 401",
+        "text": "We have no way of knowing who you are! We have to run a new verification.Try login again",
+        "buttonText": "Try login again"
+      },
+      "404": {
+        "title": "Oops, we can’t find your destination",
+        "subTitle": "Error 404",
+        "text": "This page can’t be found. But don't panic, we’ll find a better place for you to go.",
+        "buttonText": "Go to homepage"
+      },
+      "500": {
+        "title": "Sorry, something went wrong",
+        "subTitle": "Error 500",
+        "text": "",
+        "buttonText": "Go to homepage"
+      },
+      "504": {
+        "title": "Server is not responding",
+        "subTitle": "Error 504",
+        "text": "We're experiencing an internal server problem.<br> Please try again later.",
+        "buttonText": "Go to homepage"
+      }
+    },
+    "required": "Field {{fieldName}} is required",
+    "and": "and",
+    "password": {
+      "fieldName": "password",
+      "show": "Show password",
+      "hide": "Hide password",
+      "clear": "Clear password",
+      "intro": "Your password must contain at least:",
+      "minChars": {
+        "none": "",
+        "singular": "{{number}} letter",
+        "plural": "{{number}} letters"
+      },
+      "minCaps": {
+        "none": "",
+        "singular": "{{number}} capital letter",
+        "plural": "{{number}} capital letters"
+      },
+      "minNumbers": {
+        "none": "",
+        "singular": "{{number}} number",
+        "plural": "{{number}} numbers"
+      },
+      "minSpecChars": {
+        "none": "",
+        "singular": "{{number}} special character",
+        "plural": "{{number}} special characters"
+      }
+    }
+  }
+}

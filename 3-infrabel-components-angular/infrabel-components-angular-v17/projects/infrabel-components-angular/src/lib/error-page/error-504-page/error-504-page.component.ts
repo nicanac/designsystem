@@ -17,19 +17,6 @@ import { TranslocoDirective } from '@jsverse/transloco';
 })
 export class Error504PageComponent {
   /**
-   * Default values for the error page properties.
-   */
-  defaultValues: ErrorDataModel = {
-    showButton: true,
-    title: 'infrabel.error.504.title',
-    image: 'assets/images/error-images/500.svg',
-    subTitle: 'infrabel.error.504.subTitle',
-    text: 'infrabel.error.504.text',
-    buttonText: 'infrabel.error.504.buttonText',
-    buttonLink: '/',
-  };
-
-  /**
    * Input property for the error page title.
    * Defaults to 'infrabel.error.504.title'.
    */
@@ -76,6 +63,30 @@ export class Error504PageComponent {
    * Defaults to '/'.
    */
   @Input() buttonLink = '/';
+  /**
+   * Default values for the error page properties.
+   */
+  defaultValues: ErrorDataModel = {
+    showButton: true,
+    title: 'infrabel.error.504.title',
+    image: 'assets/images/error-images/500.svg',
+    subTitle: 'infrabel.error.504.subTitle',
+    text: 'infrabel.error.504.text',
+    buttonText: 'infrabel.error.504.buttonText',
+    buttonLink: '/',
+  };
+  /**
+   * Represents the partial error data model.
+   */
+  private _data: Partial<ErrorDataModel>;
+
+  /**
+   * Gets the data for the error-504-page component.
+   * @returns The data for the error-504-page component.
+   */
+  get data() {
+    return this._data;
+  }
 
   /**
    * Sets the input data for the error page.
@@ -83,7 +94,8 @@ export class Error504PageComponent {
    *
    * @param val - The input data for the error page.
    */
-  @Input('data') set _data(val: Partial<ErrorDataModel>) {
+  @Input() set data(val: Partial<ErrorDataModel>) {
+    this._data = val;
     if (val) {
       this.title = this.setValueIfNullOrUndefined('title', val.title);
       this.image = this.setValueIfNullOrUndefined('image', val.image);
@@ -130,3 +142,4 @@ export class Error504PageComponent {
       : this.getDefaultValue(property);
   }
 }
+

@@ -28,11 +28,11 @@ import { OverlayDirective } from '../overlay/overlay.directive';
  * @imports NgIf, NgClass, TieredMenuModule, OverlayDirective, Button
  * @templateUrl ./breadcrumb.component.html
  * @styleUrl ./breadcrumb.component.scss
- * 
+ *
  * <example-url>https://tst-example.infrabel.be/designsystemng/breadcrumb</example-url>
- * 
+ *
  * Breadcrumb provides contextual information about page hierarchy.
- * 
+ *
  * @property {ElementRef} breadcrumb - Reference to the ViewChild.
  * @property {ElementRef} breadcrumbDesktop - Reference to the ViewChild.
  * @property {MenuItem[]} breadcrumbMenuItems - The list of all breadcrumbs.
