@@ -81,7 +81,7 @@ steps:
   displayName: "Build documentation"
   inputs:
     command: "custom"
-    customCommand: run compodoc
+    customCommand: run build:compodoc
     workingDir: $(projectFolder3)
 
 - task: Npm@1
