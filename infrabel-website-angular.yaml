@@ -12,7 +12,10 @@ variables:
   projectFolder1: "./1-infrabel-designsystem"
   projectFolder2: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
   projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v18"
+  docFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18"
+  docResultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18/documentation"
   resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18/dist/infrabel-demo-app/browser"
+  docArtifactName: "designsystemv3_snippets_documentation"
   artifactName: "designsystemv3_snippets_website"
 
 pool:
@@ -86,4 +89,11 @@ steps:
   inputs:
     targetPath: $(resultFolder)
     artifactName: '$(artifactName)'
+  condition:  succeeded()
+
+  - task: PublishPipelineArtifact@1
+  displayName: 'Publish documentation'
+  inputs:
+    targetPath: $(docResultFolder)
+    artifactName: '$(docArtifactName)'
   condition:  succeeded()
