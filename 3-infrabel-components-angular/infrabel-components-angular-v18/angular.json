@@ -119,7 +119,8 @@
                 "glob": "**/*.css",
                 "input": "../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/",
                 "output": "css/"
-              }
+              },
+              { "glob": "**/*", "input": "./documentation", "output": "" }
             ],
             "styles": [
               "primeng/resources/primeng.min.css",

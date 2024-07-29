@@ -79,6 +79,14 @@ export class DemoMenuComponent implements AfterViewInit {
   updateNavItems() {
     this.items = [
       {
+        label: '📂 ' + 'Documentation',
+        items: [{
+          label: <string>'Documentation',
+          url: './documentation',
+          statusClass: 2,
+        }],
+      },
+      {
         label: '📷 ' + this.translocoService.translate('app.visuals'),
         items: this.mapRoutes(visualsMediaRoutes),
       },

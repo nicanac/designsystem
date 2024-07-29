@@ -78,6 +78,13 @@ steps:
     verbose: true    
 
 - task: Npm@1
+  displayName: "Build documentation"
+  inputs:
+    command: "custom"
+    customCommand: run compodoc
+    workingDir: $(projectFolder3)
+
+- task: Npm@1
   displayName: "Build the project 3"
   inputs:
     command: "custom"
@@ -89,11 +96,4 @@ steps:
   inputs:
     targetPath: $(resultFolder)
     artifactName: '$(artifactName)'
-  condition:  succeeded()
-
-- task: PublishPipelineArtifact@1
-  displayName: 'Publish documentation'
-  inputs:
-    targetPath: $(docResultFolder)
-    artifactName: '$(docArtifactName)'
   condition:  succeeded()
