@@ -91,7 +91,7 @@ steps:
     artifactName: '$(artifactName)'
   condition:  succeeded()
 
-  - task: PublishPipelineArtifact@1
+- task: PublishPipelineArtifact@1
   displayName: 'Publish documentation'
   inputs:
     targetPath: $(docResultFolder)
