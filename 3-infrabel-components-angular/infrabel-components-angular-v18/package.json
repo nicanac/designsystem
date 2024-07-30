@@ -9,7 +9,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build:webpack": "webpack build --config webpack.config.js --mode production",
-    "build:compodoc": "compodoc -p tsconfig.doc.json --disablePrivate --includes projects/infrabel-components-angular/documentation -a projects/infrabel-components-angular/screenshots",
+    "compodoc": "compodoc -p tsconfig.doc.json --disablePrivate --includes projects/infrabel-components-angular/documentation -a projects/infrabel-components-angular/screenshots",
     "compodoc:serve": "compodoc -s",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
