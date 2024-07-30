@@ -16,7 +16,7 @@ import { SidebarModule } from 'primeng/sidebar';
 import { routes } from '../../../app.routes';
 
 @Component({
-  selector: 'app-sidebar-menu',
+  selector: 'side-nav',
   standalone: true,
   imports: [
     AppnameLogoComponent,
@@ -30,13 +30,13 @@ import { routes } from '../../../app.routes';
     TranslocoDirective,
     SwipeDirective,
   ],
-  templateUrl: './sidebar-menu.component.html',
-  styleUrl: './sidebar-menu.component.scss',
+  templateUrl: './side-nav.component.html',
+  styleUrl: './side-nav.component.scss',
 })
-export class SidebarMenuComponent {
-  protected title = 'DS3 Template';
-  protected acroTitle = 'DS';
-  protected shortTitle = 'DS3';
+export class SideNavComponent {
+  protected title = 'IOB';
+  protected acroTitle = 'IOB';
+  protected shortTitle = 'IOB';
   protected isMobileNavVisible = false;
   protected items = signal<InfMenuItem[]>([]);
   protected user = signal<User>({ fullname: 'John Doe' });

@@ -1,5 +1,17 @@
 {
   "app": {
     "welcome": "Bienvenue"
+  },
+  "footer": {
+    "accessibilityText": "Accessibilité",
+    "accessibilityLink": "https://infrabel.be/fr/declaration_accessibilite_infrabel",
+    "legalText": "Conditions d'utilisation",
+    "legalLink": "https://infrabel.be/fr/conditions-dutilisation",
+    "privacyText": "Déclaration de confidentialité",
+    "privacyLink": "https://infrabel.be/fr/declaration-de-confidentialite",
+    "cookiesText": "Cookies",
+    "cookiesLink": "https://infrabel.be/fr/cookies",
+    "helpText": "Aide",
+    "helpLink": "https://info.infrabel.be/fr-FR/"
   }
 }
