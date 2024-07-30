@@ -1,0 +1,66 @@
+<ng-container *transloco="let t"
+  ><header
+    class="header-navigation"
+    #header
+    infEnv
+    [envGroup]="envGroup()"
+  >
+    <div class="header-navigation-wrapper">
+      <div class="header-navigation-bar">
+        <div class="header-logo env-logo">
+          <a href="">
+            <inf-appname-logo
+              title="IOB"
+              shortTitle="IOB"
+            ></inf-appname-logo>
+          </a>
+        </div>
+
+        <span class="header-navigation-spacer"></span>
+
+        <!-- User menu -->
+        <inf-user-menu
+          [user]="user()"
+          [appendTo]="header"
+        />
+
+        <!-- Separator -->
+        <span class="header-navigation-separator max-phone:hidden"></span>
+        <!-- Language switch -->
+        <inf-language-switch
+          context="header"
+          class="max-phone:hidden text-small"
+        />
+
+        <!-- Theme switch -->
+        <inf-theme-switch class="max-desktop:hidden" />
+
+        <!-- Burger icon -->
+        <inf-burger
+          class="desktop:hidden"
+          #burger
+          [(isMobileNavVisible)]="isMobileNavVisible"
+        />
+      </div>
+    </div>
+  </header>
+  <p-sidebar
+    #sidebar
+    [infScrollDetect]="sidebar"
+    [(visible)]="isMobileNavVisible"
+    infSwipe
+    styleClass="mobile-navigation"
+  >
+    <div class="p-sidebar-content-footer">
+      <div
+        class="flex-align-center justify-content-between py-s mb-m"
+        style="height: var(--menu-item-height)"
+      >
+        <span class="text-small">{{ t('infrabel.colorTheme') }}</span>
+        <inf-theme-switch />
+      </div>
+
+      <inf-language-switch class="phone:hidden" />
+    </div>
+  </p-sidebar>
+</ng-container>

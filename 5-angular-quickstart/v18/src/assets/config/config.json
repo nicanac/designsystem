@@ -1,0 +1,6 @@
+{
+  "applicationName": "DS3",
+  "envName": "DEV",
+  "appVersion": "#{Build.BuildNumber}#",
+  "isProduction": false
+}
