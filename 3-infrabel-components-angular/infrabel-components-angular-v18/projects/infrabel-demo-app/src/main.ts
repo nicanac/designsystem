@@ -11,12 +11,12 @@ xhttp.onreadystatechange = () => {
       StorageKey.CONFIGURATION,
       xhttp.responseText,
     );
+    bootstrapApplication(AppComponent, appConfig).catch((err) =>
+      console.error(err),
+    );
   }
 };
 xhttp.open('GET', 'assets/config/config.json', true);
 xhttp.send();
 
-bootstrapApplication(AppComponent, appConfig).catch((err) =>
-  console.error(err),
-);
 
