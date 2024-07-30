@@ -2,11 +2,13 @@
   <header
     class="header-navigation tablet:hidden"
     #header
+    infEnv
+    [envGroup]="envGroup()"
   >
     <div class="header-navigation-wrapper">
       <div class="header-navigation-bar">
         <div class="header-logo env-logo">
-          <a href="">
+          <a [routerLink]="['/']">
             <inf-appname-logo
               [title]="title"
               [shortTitle]="shortTitle"

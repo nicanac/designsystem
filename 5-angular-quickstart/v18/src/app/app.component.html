@@ -1,8 +1,17 @@
-<app-sidebar-menu></app-sidebar-menu>
-
+<side-nav />
 <div class="main-container">
   <main class="main">
-    <router-outlet></router-outlet>
+    <div style="max-width: 74.8rem; padding: 2rem">
+      <h1>Welcome</h1>
+      <p>
+        If you need a top navigation instead of a side navigation, import the
+        component "TopNavigationComponent" from the core folder/components,
+        delete the SideNavComponent from the folder and replace the tag
+        `&lt;side-nav />` with `&lt;top-nav />`.
+      </p>
+    </div>
+    <router-outlet />
   </main>
-  <footer class="footer-navigation"></footer>
+  <app-footer />
 </div>
+
