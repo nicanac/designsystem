@@ -334,8 +334,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="102"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/inf-error-page.component.ts:102</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/inf-error-page.component.ts:103</a></div>
                         </td>
                     </tr>
 
@@ -411,15 +411,15 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="92"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/inf-error-page.component.ts:92</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="93"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/inf-error-page.component.ts:93</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Sets error template according to the error status</p>
+                        <div class="io-description"><p>It sets the appropriate error template based on the HTTP error status code.</p>
 </div>
 
                         <div class="io-description">
@@ -667,8 +667,9 @@ export class InfErrorPageComponent implements AfterViewInit {
         this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));
       });
   }
+
   /**
-   * Sets error template according to the error status
+   * It sets the appropriate error template based on the HTTP error status code.
    */
   ngAfterViewInit(): void {
     this.errorTemplate.set(this.getTemplate(this.error?.status.toString()));

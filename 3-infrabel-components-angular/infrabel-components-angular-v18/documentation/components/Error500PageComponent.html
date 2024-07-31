@@ -266,7 +266,7 @@ It uses the provided inputs to customize the error page content and behavior.</p
                         <td class="col-md-4">
                             <ul class="index-list">
                                 <li>
-                                    <a href="#_data" >_data</a>
+                                    <a href="#data" >data</a>
                                 </li>
                             </ul>
                         </td>
@@ -358,14 +358,14 @@ It uses the provided inputs to customize the error page content and behavior.</p
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts:79</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts:92</a></div>
                             </td>
                         </tr>
                 <tr>
                     <td class="col-md-4">
-                        <div class="io-description"><p>Setter for the <code>data</code> input property.
-It updates the error page properties based on the provided <code>val</code> object.
-If a property in <code>val</code> is null or undefined, it falls back to the default value.</p>
+                        <div class="io-description"><p>Setter for the error data input.
+If a value is provided for a specific property, it will be used.
+Otherwise, the default value will be used.</p>
 </div>
                     </td>
                 </tr>
@@ -623,27 +623,46 @@ It should be a path to the image file.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-                        <a name="_data"></a>
-                        <span class="name"><b>_data</b><a href="#_data"><span class="icon ion-ios-link"></span></a></span>
+                        <a name="data"></a>
+                        <span class="name"><b>data</b><a href="#data"><span class="icon ion-ios-link"></span></a></span>
                     </td>
                 </tr>
 
-
                 <tr>
                     <td class="col-md-4">
-                        <span class="accessor"><b>set</b><code>_data(val: <a href="../interfaces/ErrorDataModel.html" target="_self">Partial&lt;ErrorDataModel&gt;</a>)</code></span>
+                        <span class="accessor"><b>get</b><code>data()</code></span>
                     </td>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts:79</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts:81</a></div>
                                 </td>
                             </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-description"><p>Setter for the <code>data</code> input property.
-It updates the error page properties based on the provided <code>val</code> object.
-If a property in <code>val</code> is null or undefined, it falls back to the default value.</p>
+                                <div class="io-description"><p>Gets the data for the error-500-page component.</p>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>data(val: <a href="../interfaces/ErrorDataModel.html" target="_self">Partial&lt;ErrorDataModel&gt;</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts:92</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Setter for the error data input.
+If a value is provided for a specific property, it will be used.
+Otherwise, the default value will be used.</p>
 </div>
 
                                 <div class="io-description">
@@ -671,7 +690,7 @@ If a property in <code>val</code> is null or undefined, it falls back to the def
                                                         
                                                             <td>
                                                                     <ul>
-<li>Partial object containing new values for the error page properties.</li>
+<li>Partial ErrorDataModel object containing new values for error data properties.</li>
 </ul>
 
                                                             </td>
@@ -766,13 +785,26 @@ export class Error500PageComponent {
   };
 
   /**
-   * Setter for the &#x60;data&#x60; input property.
-   * It updates the error page properties based on the provided &#x60;val&#x60; object.
-   * If a property in &#x60;val&#x60; is null or undefined, it falls back to the default value.
-   *
-   * @param val - Partial object containing new values for the error page properties.
+   * Represents partial error data model.
    */
-  @Input(&#x27;data&#x27;) set _data(val: Partial&lt;ErrorDataModel&gt;) {
+  private _data: Partial&lt;ErrorDataModel&gt;;
+
+  /**
+   * Gets the data for the error-500-page component.
+   * @returns The data for the error-500-page component.
+   */
+  get data() {
+    return this._data;
+  }
+
+  /**
+   * Setter for the error data input.
+   * If a value is provided for a specific property, it will be used.
+   * Otherwise, the default value will be used.
+   *
+   * @param val - Partial ErrorDataModel object containing new values for error data properties.
+   */
+  @Input() set data(val: Partial&lt;ErrorDataModel&gt;) {
     if (val) {
       this.title &#x3D; this.setValueIfNullOrUndefined(&#x27;title&#x27;, val.title);
       this.image &#x3D; this.setValueIfNullOrUndefined(&#x27;image&#x27;, val.image);

@@ -518,8 +518,8 @@ let-filterChanged=&quot;filterValueChanged&quot;
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="208"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:208</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="193"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:193</a></div>
                         </td>
                     </tr>
 
@@ -598,8 +598,8 @@ let-filterChanged=&quot;filterValueChanged&quot;
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="290"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:290</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="277"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:277</a></div>
                         </td>
                     </tr>
 
@@ -706,8 +706,8 @@ let-filterChanged=&quot;filterValueChanged&quot;
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="270"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:270</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="259"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:259</a></div>
                         </td>
                     </tr>
 
@@ -748,16 +748,17 @@ the current value of the table filters</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="220"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:220</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="211"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:211</a></div>
                         </td>
                     </tr>
 
 
             <tr>
                 <td class="col-md-4">
-                        <div class="io-description"><p>Submits the filters and applies them to the table.</p>
-</div>
+                        <div class="io-description"><p>Submits the filter values to the table and optionally closes the sidebar.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">                 If true, the sidebar will be closed after submitting the filters.
+                 Default value is false.</code></pre></div></div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -789,7 +790,9 @@ the current value of the table filters</p>
 
                                             <td>
                                                     <ul>
-<li>Indicates whether the filters are being submitted from the sidebar.</li>
+<li>Indicates whether the function is called from the sidebar view.
+If true, the sidebar will be closed after submitting the filters.
+Default value is false.</li>
 </ul>
 
                                             </td>
@@ -830,8 +833,8 @@ the current value of the table filters</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="256"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:256</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="244"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:244</a></div>
                         </td>
                     </tr>
 
@@ -872,8 +875,8 @@ filters the table globally based on the filter values and match mode.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="193"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:193</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="178"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:178</a></div>
                         </td>
                     </tr>
 
@@ -913,8 +916,8 @@ filters the table globally based on the filter values and match mode.</p>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="200"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:200</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:185</a></div>
                         </td>
                     </tr>
 
@@ -1488,21 +1491,6 @@ export class TableFilterComponent implements AfterViewInit {
     this.createToolbar();
     this.changeDetector.detectChanges();
     this.updateInlineFilterClass();
-    /* The code snippet &#x60;this.filterDirectives().forEach((filterDirective: FilterDirective) &#x3D;&gt; {
-      filterDirective.globalValueChanged.subscribe(() &#x3D;&gt; {
-        this.submitGlobalFilter();
-      });
-    });&#x60; is iterating over each &#x60;FilterDirective&#x60; in the &#x60;filterDirectives&#x60; array and subscribing to the
-    &#x60;globalValueChanged&#x60; event of each &#x60;FilterDirective&#x60;. When the &#x60;globalValueChanged&#x60; event is
-    triggered for a specific &#x60;FilterDirective&#x60;, it calls the &#x60;submitGlobalFilter()&#x60; method of the
-    &#x60;TableFilterComponent&#x60; class. This setup allows for reacting to changes in the filter values of
-    individual directives and triggering a global filter update on the table when any of the global filter
-    values change. */
-    this.filterDirectives().forEach((filterDirective: FilterDirective) &#x3D;&gt; {
-      filterDirective.globalValueChanged.subscribe(() &#x3D;&gt; {
-        this.submitGlobalFilter();
-      });
-    });
   }
 
   /**
@@ -1526,18 +1514,22 @@ export class TableFilterComponent implements AfterViewInit {
   public clearFilters(isInSidebar: boolean &#x3D; false): void {
     this.filterDirectives().forEach((filter) &#x3D;&gt; filter.reset());
     this.filtersSubmitted &#x3D; false;
+    this.table().reset();
     if (!isInSidebar) {
       this.toggleSheet();
     }
   }
 
   /**
-   * Submits the filters and applies them to the table.
-   * @param isInSidebar - Indicates whether the filters are being submitted from the sidebar.
+   * Submits the filter values to the table and optionally closes the sidebar.
+   *
+   * @param isInSidebar - Indicates whether the function is called from the sidebar view.
+   *                      If true, the sidebar will be closed after submitting the filters.
+   *                      Default value is false.
+   *
+   * @returns {void}
    */
   public submitFilters(isInSidebar: boolean &#x3D; false): void {
-    this.filters &#x3D; {};
-    this.table().globalFilterFields &#x3D; [];
     this.filterDirectives().forEach((element) &#x3D;&gt; {
       const val &#x3D; element.value();
       if (val !&#x3D;&#x3D; undefined) {
@@ -1549,8 +1541,6 @@ export class TableFilterComponent implements AfterViewInit {
               matchMode: element.matchMode(),
             },
           };
-        } else {
-          element.value.set(&#x27;&#x27;);
         }
       }
     });
@@ -1561,6 +1551,7 @@ export class TableFilterComponent implements AfterViewInit {
     };
     this.table()._filter();
     this.filtersSubmitted &#x3D; true;
+    this.submitGlobalFilter();
     if (isInSidebar) {
       this.toggleSheet();
     }
@@ -1575,6 +1566,7 @@ export class TableFilterComponent implements AfterViewInit {
     this.filterDirectives().forEach((element) &#x3D;&gt; {
       const val &#x3D; element.value();
       if (val !&#x3D;&#x3D; undefined &amp;&amp; !element.infFilterField()) {
+        this.nrOfActiveFilters.set(this.nrOfActiveFilters() + 1);
         this.table().globalFilterFields &#x3D; Object.keys(this.table().value[0]);
         this.table().filterGlobal(val, element.matchMode());
       }
@@ -1595,8 +1587,6 @@ export class TableFilterComponent implements AfterViewInit {
             ? currentFilterValue
             : currentFilterValue[0],
         );
-      } else {
-        element.reset();
       }
     });
     this.toggleSheet();

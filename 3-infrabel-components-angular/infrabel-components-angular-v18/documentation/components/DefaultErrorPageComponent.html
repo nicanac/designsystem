@@ -265,7 +265,7 @@
                         <td class="col-md-4">
                             <ul class="index-list">
                                 <li>
-                                    <a href="#_data" >_data</a>
+                                    <a href="#data" >data</a>
                                 </li>
                             </ul>
                         </td>
@@ -357,7 +357,7 @@
                 </tr>
                         <tr>
                             <td class="col-md-2" colspan="2">
-                                    <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts:86</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts:99</a></div>
                             </td>
                         </tr>
                 <tr>
@@ -627,20 +627,39 @@ Otherwise, the default value will be used.</p>
             <tbody>
                 <tr>
                     <td class="col-md-4">
-                        <a name="_data"></a>
-                        <span class="name"><b>_data</b><a href="#_data"><span class="icon ion-ios-link"></span></a></span>
+                        <a name="data"></a>
+                        <span class="name"><b>data</b><a href="#data"><span class="icon ion-ios-link"></span></a></span>
                     </td>
                 </tr>
 
-
                 <tr>
                     <td class="col-md-4">
-                        <span class="accessor"><b>set</b><code>_data(val: <a href="../interfaces/ErrorDataModel.html" target="_self">Partial&lt;ErrorDataModel&gt;</a>)</code></span>
+                        <span class="accessor"><b>get</b><code>data()</code></span>
                     </td>
                 </tr>
                             <tr>
                                 <td class="col-md-4">
-                                    <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts:86</a></div>
+                                    <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts:88</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the data for the error-500-page component.</p>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>data(val: <a href="../interfaces/ErrorDataModel.html" target="_self">Partial&lt;ErrorDataModel&gt;</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="99" class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts:99</a></div>
                                 </td>
                             </tr>
                     <tr>
@@ -777,13 +796,27 @@ export class DefaultErrorPageComponent {
   };
 
   /**
+   * Represents partial error data model.
+   */
+  private _data: Partial&lt;ErrorDataModel&gt;;
+
+  /**
+   * Gets the data for the error-500-page component.
+   * @returns The data for the error-500-page component.
+   */
+  get data() {
+    return this._data;
+  }
+
+  /**
    * Setter for the error data input.
    * If a value is provided for a specific property, it will be used.
    * Otherwise, the default value will be used.
    *
    * @param val - Partial ErrorDataModel object containing new values for error data properties.
    */
-  @Input(&#x27;data&#x27;) set _data(val: Partial&lt;ErrorDataModel&gt;) {
+  @Input() set data(val: Partial&lt;ErrorDataModel&gt;) {
+    this._data &#x3D; val;
     if (val) {
       this.title &#x3D; this.setValueIfNullOrUndefined(&#x27;title&#x27;, val.title);
       this.image &#x3D; this.setValueIfNullOrUndefined(&#x27;image&#x27;, val.image);
@@ -830,6 +863,7 @@ export class DefaultErrorPageComponent {
       : this.getDefaultValue(property);
   }
 }
+
 </code></pre>
     </div>
 
