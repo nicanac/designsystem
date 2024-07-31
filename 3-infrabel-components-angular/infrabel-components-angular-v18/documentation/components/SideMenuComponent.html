@@ -2871,7 +2871,7 @@ export class SideMenuComponent
         <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;side-menu__container&quot;&gt;
   &lt;div class&#x3D;&quot;side-menu__header&quot;&gt;
     &lt;div class&#x3D;&quot;side-menu__logo env-logo&quot;&gt;
-      &lt;a href&#x3D;&quot;{{ logoUrl()? logoUrl : &#x27;/&#x27; }}&quot;&gt;
+      &lt;a href&#x3D;&quot;{{ logoUrl() ? logoUrl : &#x27;/&#x27; }}&quot;&gt;
         &lt;inf-appname-logo
           shortTitle&#x3D;&quot;{{ logoTitle() }}&quot;
           acroTitle&#x3D;&quot;{{ logoAcroTitle() }}&quot;
@@ -2928,37 +2928,37 @@ export class SideMenuComponent
         /&gt;
       }
     &lt;/nav&gt;
-  &lt;/ng-container&gt;
-  &lt;div
-    class&#x3D;&quot;side-menu__footer flex flex-column gap-s&quot;
-    #footer
-  &gt;
+
     &lt;div
-      class&#x3D;&quot;flex-align-center justify-content-between py-m collapsed-hidden&quot;
+      class&#x3D;&quot;side-menu__footer flex flex-column gap-s&quot;
+      #footer
     &gt;
-      &lt;span class&#x3D;&quot;text-small collapsed-hidden&quot;&gt;Color Theme&lt;/span&gt;
-      &lt;inf-theme-switch /&gt;
-    &lt;/div&gt;
+      &lt;div
+        class&#x3D;&quot;flex-align-center justify-content-between py-m collapsed-hidden&quot;
+      &gt;
+        &lt;span class&#x3D;&quot;text-small collapsed-hidden&quot;&gt;{{t(&#x27;infrabel.colorTheme&#x27;)}}&lt;/span&gt;
+        &lt;inf-theme-switch /&gt;
+      &lt;/div&gt;
 
-    &lt;div class&#x3D;&quot;flex-align-center justify-content-between gap-s&quot;&gt;
-      @if (user()) {
-        &lt;inf-user-menu
-          alignMenu&#x3D;&quot;left&quot;
-          [user]&#x3D;&quot;user()&quot;
-          [showIcon]&#x3D;&quot;showUserIcon()&quot;
-          [model]&#x3D;&quot;userMenuItems()&quot;
-          class&#x3D;&quot;w-100&quot;
-        /&gt;
-      }
-      @if (showLang()) {
-        &lt;inf-language-switch
-          context&#x3D;&quot;side-nav&quot;
-          class&#x3D;&quot;collapsed-hidden&quot;
-        /&gt;
-      }
-
+      &lt;div class&#x3D;&quot;flex-align-center justify-content-between gap-s&quot;&gt;
+        @if (user()) {
+          &lt;inf-user-menu
+            alignMenu&#x3D;&quot;left&quot;
+            [user]&#x3D;&quot;user()&quot;
+            [showIcon]&#x3D;&quot;showUserIcon()&quot;
+            [model]&#x3D;&quot;userMenuItems()&quot;
+            class&#x3D;&quot;w-100&quot;
+          /&gt;
+        }
+        @if (showLang()) {
+          &lt;inf-language-switch
+            context&#x3D;&quot;side-nav&quot;
+            class&#x3D;&quot;collapsed-hidden&quot;
+          /&gt;
+        }
+      &lt;/div&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
+  &lt;/ng-container&gt;
 &lt;/div&gt;
 &lt;div
   class&#x3D;&quot;side-menu__mask&quot;
@@ -2993,7 +2993,7 @@ export class SideMenuComponent
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><div class="side-menu__container">  <div class="side-menu__header">    <div class="side-menu__logo env-logo">      <a href="{{ logoUrl()? logoUrl : \'/\' }}">        <inf-appname-logo          shortTitle="{{ logoTitle() }}"          acroTitle="{{ logoAcroTitle() }}"          [showLogoAcro]="!visible()"        ></inf-appname-logo>      </a>    </div>    <p-button      #btn      icon="fa fa-chevron-left"      [outlined]="true"      styleClass="side-menu__toggle"      (click)="toggleMenu()"    ></p-button>  </div>  <ng-container *transloco="let t">    <nav class="side-menu__main">      @if (showSearchNav()) {        <inf-search-nav          [(term)]="searchTerm"          class="collapsed-hidden mb-m"        ></inf-search-nav>      }      @if (        showNotifications() &&        !!notificationsUrl() &&        (!searchTerm() ||          (t(\'infrabel.notifications\') | lowercase).includes(            searchTerm() | lowercase          ))      ) {        <div class="side-menu__item side-menu__item--level-0">          <inf-link            linkLabel="infrabel.notifications"            icon="far fa-bell"            [url]="notificationsUrl()"            infBadge            [value]="unreadNumber"            (onClick)="clickNotification()"            styleClass="side-menu__link side-menu__link--level-0"          ></inf-link>          <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>        </div>      }      @if (model()) {        <inf-nav          classPrefix="side-menu"          #nav          [model]="processedModel() | filterNav: searchTerm() : isInputSearch"          [styleClass]="styleClass()"          (onClickItem)="clickItem($event)"          (onKeydown)="keydown($event)"        />      }    </nav>  </ng-container>  <div    class="side-menu__footer flex flex-column gap-s"    #footer  >    <div      class="flex-align-center justify-content-between py-m collapsed-hidden"    >      <span class="text-small collapsed-hidden">Color Theme</span>      <inf-theme-switch />    </div>    <div class="flex-align-center justify-content-between gap-s">      @if (user()) {        <inf-user-menu          alignMenu="left"          [user]="user()"          [showIcon]="showUserIcon()"          [model]="userMenuItems()"          class="w-100"        />      }      @if (showLang()) {        <inf-language-switch          context="side-nav"          class="collapsed-hidden"        />      }    </div>  </div></div><div  class="side-menu__mask"  (click)="toggleMenu()"></div></div>'
+        var COMPONENT_TEMPLATE = '<div><div class="side-menu__container">  <div class="side-menu__header">    <div class="side-menu__logo env-logo">      <a href="{{ logoUrl() ? logoUrl : \'/\' }}">        <inf-appname-logo          shortTitle="{{ logoTitle() }}"          acroTitle="{{ logoAcroTitle() }}"          [showLogoAcro]="!visible()"        ></inf-appname-logo>      </a>    </div>    <p-button      #btn      icon="fa fa-chevron-left"      [outlined]="true"      styleClass="side-menu__toggle"      (click)="toggleMenu()"    ></p-button>  </div>  <ng-container *transloco="let t">    <nav class="side-menu__main">      @if (showSearchNav()) {        <inf-search-nav          [(term)]="searchTerm"          class="collapsed-hidden mb-m"        ></inf-search-nav>      }      @if (        showNotifications() &&        !!notificationsUrl() &&        (!searchTerm() ||          (t(\'infrabel.notifications\') | lowercase).includes(            searchTerm() | lowercase          ))      ) {        <div class="side-menu__item side-menu__item--level-0">          <inf-link            linkLabel="infrabel.notifications"            icon="far fa-bell"            [url]="notificationsUrl()"            infBadge            [value]="unreadNumber"            (onClick)="clickNotification()"            styleClass="side-menu__link side-menu__link--level-0"          ></inf-link>          <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>        </div>      }      @if (model()) {        <inf-nav          classPrefix="side-menu"          #nav          [model]="processedModel() | filterNav: searchTerm() : isInputSearch"          [styleClass]="styleClass()"          (onClickItem)="clickItem($event)"          (onKeydown)="keydown($event)"        />      }    </nav>    <div      class="side-menu__footer flex flex-column gap-s"      #footer    >      <div        class="flex-align-center justify-content-between py-m collapsed-hidden"      >        <span class="text-small collapsed-hidden">{{t(\'infrabel.colorTheme\')}}</span>        <inf-theme-switch />      </div>      <div class="flex-align-center justify-content-between gap-s">        @if (user()) {          <inf-user-menu            alignMenu="left"            [user]="user()"            [showIcon]="showUserIcon()"            [model]="userMenuItems()"            class="w-100"          />        }        @if (showLang()) {          <inf-language-switch            context="side-nav"            class="collapsed-hidden"          />        }      </div>    </div>  </ng-container></div><div  class="side-menu__mask"  (click)="toggleMenu()"></div></div>'
     var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
     var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
     var ACTUAL_COMPONENT = {'name': 'SideMenuComponent'};

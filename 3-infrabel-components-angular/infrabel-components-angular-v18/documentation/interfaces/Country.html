@@ -371,9 +371,10 @@ import { CountryISO } from &#x27;./enums/country-iso.enum&#x27;;
 
 import { OverlayDirective } from &#x27;../overlay/overlay.directive&#x27;;
 import { DropdownModule } from &#x27;primeng/dropdown&#x27;;
-import { JsonPipe, LowerCasePipe, NgClass } from &#x27;@angular/common&#x27;;
+import { LowerCasePipe, NgClass } from &#x27;@angular/common&#x27;;
 import { ChangeData } from &#x27;./change-data.model&#x27;;
 import { LocalPhoneUtils } from &#x27;./local-phone-utils&#x27;;
+import { TranslocoDirective } from &#x27;@jsverse/transloco&#x27;;
 /**
  * Represents a country.
  */
@@ -400,6 +401,7 @@ export interface Country {
 }
 /**
  * Represents a phone input component.
+ * Example url: https://tst-example.infrabel.be/designsystemng/phone-input
  */
 @Component({
   // tslint:disable-next-line: component-selector
@@ -411,10 +413,10 @@ export interface Country {
     DropdownModule,
     FormsModule,
     NgClass,
-    JsonPipe,
     LowerCasePipe,
     InputTextModule,
     OverlayDirective,
+    TranslocoDirective,
   ],
   providers: [
     {

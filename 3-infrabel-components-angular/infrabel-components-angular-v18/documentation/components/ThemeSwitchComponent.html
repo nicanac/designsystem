@@ -402,8 +402,8 @@ Uses ThemeSwitchService to get the current theme from LocalStorage and switch be
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="74"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.component.ts:74</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.component.ts:69</a></div>
                         </td>
                     </tr>
 
@@ -440,7 +440,7 @@ Uses ThemeSwitchService to get the current theme from LocalStorage and switch be
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>false</code>
+                        <i>Default value : </i><code>signal(false)</code>
                     </td>
                 </tr>
                     <tr>
@@ -471,12 +471,12 @@ import {
   Inject,
   OnInit,
   Renderer2,
+  signal,
 } from &#x27;@angular/core&#x27;;
 import { FormsModule } from &#x27;@angular/forms&#x27;;
 import { InputSwitchModule } from &#x27;primeng/inputswitch&#x27;;
 import { InfUtils } from &#x27;../inf-utils&#x27;;
 import { Theme, ThemeSwitchService } from &#x27;./theme-switch.service&#x27;;
-import { filter } from &#x27;rxjs&#x27;;
 
 /**
  * Represents a theme switch component. If no theme has been previously selected and if OS has no selected mode, default theme is light.
@@ -493,7 +493,7 @@ export class ThemeSwitchComponent implements OnInit {
   /**
    * Represents the current theme mode of the component.
    */
-  isDarkTheme &#x3D; false;
+  isDarkTheme &#x3D; signal(false);
 
   /**
    * Indicates whether the animation is frozen or not.
@@ -520,18 +520,13 @@ export class ThemeSwitchComponent implements OnInit {
    * Initializes the component: set stylesheet and subscribe to theme changes.
    */
   ngOnInit(): void {
+    this.themeService.theme$.pipe(this.destroy$()).subscribe((t: Theme) &#x3D;&gt; {
+      this.isDarkTheme.set(t &#x3D;&#x3D;&#x3D; &#x27;dark&#x27;);
+      this.setTheme(t);
+    });
     this.themeService.setStylesheet(
       this.document?.getElementById(&#x27;style-mode&#x27;) as HTMLLinkElement,
     );
-
-    this.themeService.theme$
-      .pipe(
-        filter((t) &#x3D;&gt; t !&#x3D;&#x3D; this.themeService.prevTheme),
-        this.destroy$(),
-      )
-      .subscribe((t: Theme) &#x3D;&gt; {
-        this.setTheme(t);
-      });
   }
 
   /**
@@ -539,7 +534,7 @@ export class ThemeSwitchComponent implements OnInit {
    */
   switchTheme() {
     this.freezeAnimations();
-    const theme &#x3D; this.isDarkTheme ? &#x27;dark&#x27; : &#x27;light&#x27;;
+    const theme &#x3D; this.isDarkTheme() ? &#x27;dark&#x27; : &#x27;light&#x27;;
     this.setTheme(theme);
     setTimeout(() &#x3D;&gt; {
       this.freezeAnimations(false);
@@ -551,8 +546,8 @@ export class ThemeSwitchComponent implements OnInit {
    * @param theme The theme to set.
    */
   private setTheme(theme: Theme) {
-    this.isDarkTheme &#x3D; theme &#x3D;&#x3D;&#x3D; &#x27;dark&#x27;;
-    this.themeService.setTheme(theme);
+    if (theme !&#x3D;&#x3D; this.themeService.prevTheme)
+      this.themeService.setTheme(theme);
   }
   /**
    * Freezes the animations. because the animations are not working properly when the theme is switched.
