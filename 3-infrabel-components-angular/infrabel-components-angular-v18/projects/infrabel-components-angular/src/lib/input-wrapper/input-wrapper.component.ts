@@ -18,7 +18,7 @@ import { FirstCapPipe } from '../pipes/first-cap.pipe';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { InfUtils } from '../inf-utils';
 import { FormControlName, NgModel } from '@angular/forms';
-import { fromEvent, Subscription, take } from 'rxjs';
+import { fromEvent, Subscription } from 'rxjs';
 
 /**
  * Represents the InputWrapperComponent class.
@@ -266,7 +266,7 @@ export class InputWrapperComponent {
         ariaDescribedby,
       );
       fromEvent(this.inputEl, 'blur')
-        .pipe(take(1), this.destroy$())
+        .pipe(this.destroy$())
         .subscribe(() => {
           this.isInputDirty.set(true);
         });
