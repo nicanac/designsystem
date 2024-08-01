@@ -34,7 +34,8 @@ steps:
 - task: Npm@1
   displayName: 'Restore the package (npm install)'
   inputs:
-    command: 'install --legacy-peer-deps'
+    command: 'custom'
+    customCommand: install --legacy-peer-deps
     workingDir: '$(projectFolder)'
  
 - task: Npm@1
