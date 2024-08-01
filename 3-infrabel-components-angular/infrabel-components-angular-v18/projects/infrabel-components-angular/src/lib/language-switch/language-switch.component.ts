@@ -122,7 +122,6 @@ export class LanguageSwitchComponent implements OnInit {
       this.langs = this.languageService.getDefaultConfig().languages;
 
     this.initTranslateService();
-    this.changeLang();
   }
 
   /**
