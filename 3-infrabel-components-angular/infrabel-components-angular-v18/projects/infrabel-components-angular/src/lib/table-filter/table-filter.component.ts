@@ -209,18 +209,23 @@ export class TableFilterComponent implements AfterViewInit {
    * @returns {void}
    */
   public submitFilters(isInSidebar: boolean = false): void {
+    this.filters = {};
     this.filterDirectives().forEach((element) => {
       const val = element.value();
-      if (val !== undefined) {
-        if (element.infFilterField()) {
-          this.filters = {
-            ...this.filters,
-            [element.infFilterField()]: {
-              value: [val],
-              matchMode: element.matchMode(),
-            },
-          };
-        }
+      const filterField = element.infFilterField();
+      const isArray = Array.isArray(val);
+    
+      // Check if value is not undefined and is either not an array or is a non-empty array
+      const isValidValue = val !== undefined && (!isArray || (isArray && val.length > 0));
+    
+      if (isValidValue && filterField) {
+        this.filters = {
+          ...this.filters,
+          [filterField]: {
+            value: [val],
+            matchMode: element.matchMode(),
+          },
+        };
       }
     });
 
