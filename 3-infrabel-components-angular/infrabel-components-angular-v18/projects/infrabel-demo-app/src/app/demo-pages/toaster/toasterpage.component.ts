@@ -27,6 +27,7 @@ export class ToasterPageComponent {
       'far fa-icons',
       null,
       null,
+      null,
       true,
     );
   }
@@ -55,6 +56,7 @@ export class ToasterPageComponent {
       'Toast with action',
       'The action creates a new toast of the same severity',
       icon,
+      null,
       'Replicate Toast!',
       () => {
         this.toaster.showToast(

@@ -15,6 +15,7 @@ import { filter, interval, takeWhile, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
 import { LinkComponent } from '../link/link.component';
 import { ToastSeverity } from './toast.severity';
+import { TranslocoDirective } from '@jsverse/transloco';
 
 /**
  * Represents the data for a link in the toast component.
@@ -24,6 +25,10 @@ interface LinkData {
    * The URL of the link.
    */
   link?: string;
+  /**
+   * The label of the link.
+   */
+  linkLabel?: string;
 
   /**
    * The action to be performed when the link is clicked.
@@ -47,7 +52,14 @@ interface LinkData {
 @Component({
   selector: 'inf-toast',
   standalone: true,
-  imports: [ToastModule, Button, JsonPipe, AsyncPipe, LinkComponent],
+  imports: [
+    ToastModule,
+    Button,
+    JsonPipe,
+    AsyncPipe,
+    LinkComponent,
+    TranslocoDirective,
+  ],
   providers: [MessageService],
   templateUrl: './toast.component.html',
   styleUrl: './toast.component.scss',
@@ -179,6 +191,7 @@ export class ToastComponent {
     detail: string,
     icon?: string,
     link?: string,
+    linkLabel?: string,
     action?: () => void,
     sticky: boolean = false,
   ): void {
@@ -195,6 +208,7 @@ export class ToastComponent {
       detail,
       data: {
         link,
+        linkLabel,
         action,
       } as LinkData,
       sticky: sticky,

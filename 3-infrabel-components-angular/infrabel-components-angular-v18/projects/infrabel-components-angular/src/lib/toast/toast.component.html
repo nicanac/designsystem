@@ -1,81 +1,84 @@
-<p-toast [life]="messageLife">
-  <ng-template
-    let-message
-    pTemplate="headless"
-  >
-    <div
-      [id]="message.id"
-      (mouseenter)="delayToast($event, message)"
-      (mouseleave)="resumeToast($event, message)"
-      (touchstart)="touchstart($event, message)"
+<ng-container *transloco="let t">
+  <p-toast [life]="messageLife">
+    <ng-template
+      let-message
+      pTemplate="headless"
     >
-      <div>
+      <div
+        [id]="message.id"
+        (mouseenter)="delayToast($event, message)"
+        (mouseleave)="resumeToast($event, message)"
+        (touchstart)="touchstart($event, message)"
+      >
         <div>
-          <div class="p-toastmessage-header">
-            @if (message.icon) {
-              <span class="{{ message.icon }}"></span>
-            }
-            <span>{{ message.summary }}</span>
-          </div>
-
-          <div class="p-toastmessage-close">
-            <svg
-              class="progress-ring"
-              width="34"
-              height="34"
-              [style.--circumference]="progressCircleCircumference"
-              [style.--percentage]="
-                (progressCircleCircumference *
-                  elapsedTimesByMessage().get(message.id)) /
-                messageLife
-              "
-            >
-              @if (!message.sticky) {
-                <circle
-                  class="circle-bkg"
-                  stroke-width="2"
-                  [attr.r]="progressCircleRadius"
-                  cx="50%"
-                  cy="50%"
-                />
-                <circle
-                  class="circle"
-                  stroke-width="2"
-                  [attr.r]="progressCircleRadius"
-                  cx="50%"
-                  cy="50%"
-                />
+          <div>
+            <div class="p-toastmessage-header">
+              @if (message.icon) {
+                <span class="{{ message.icon }}"></span>
               }
-            </svg>
-            <p-button
-              icon="fa fa-close"
-              (click)="closeToast(message)"
-              [text]="true"
-            ></p-button>
+              <span>{{ t(message.summary) }}</span>
+            </div>
+
+            <div class="p-toastmessage-close">
+              <svg
+                class="progress-ring"
+                width="34"
+                height="34"
+                [style.--circumference]="progressCircleCircumference"
+                [style.--percentage]="
+                  (progressCircleCircumference *
+                    elapsedTimesByMessage().get(message.id)) /
+                  messageLife
+                "
+              >
+                @if (!message.sticky) {
+                  <circle
+                    class="circle-bkg"
+                    stroke-width="2"
+                    [attr.r]="progressCircleRadius"
+                    cx="50%"
+                    cy="50%"
+                  />
+                  <circle
+                    class="circle"
+                    stroke-width="2"
+                    [attr.r]="progressCircleRadius"
+                    cx="50%"
+                    cy="50%"
+                  />
+                }
+              </svg>
+              <p-button
+                icon="fa fa-close"
+                (click)="closeToast(message)"
+                [text]="true"
+              ></p-button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div>
+            <p>{{ t(message.detail) }}</p>
+            @if (message.data.link && !message.data.action) {
+              <inf-link
+                [url]="message.data.link"
+                [linkLabel]="t(message.data.linkLabel) || message.data.link"
+                styleClass="p-button-link"
+                displayAsButton
+              />
+            } @else if (
+              message.data.action !== undefined && message.data.action !== null
+            ) {
+              <p-button
+                (click)="message.data.action()"
+                [link]="true"
+                [label]="t(message.data.linkLabel)"
+              ></p-button>
+            }
           </div>
         </div>
       </div>
-      <div>
-        <div>
-          <p>{{ message.detail }}</p>
-          @if (message.data.link && !message.data.action) {
-            <inf-link
-              [url]="message.data.link"
-              [linkLabel]="message.data.link"
-              styleClass="p-button-link"
-              displayAsButton
-            />
-          } @else if (
-            message.data.action !== undefined && message.data.action !== null
-          ) {
-            <p-button
-              (click)="message.data.action()"
-              [link]="true"
-              [label]="message.data.link"
-            ></p-button>
-          }
-        </div>
-      </div>
-    </div>
-  </ng-template>
-</p-toast>
+    </ng-template>
+  </p-toast>
+</ng-container>
+
