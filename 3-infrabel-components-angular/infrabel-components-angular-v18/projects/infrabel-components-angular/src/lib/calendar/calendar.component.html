@@ -14,6 +14,7 @@
     <p-inputMask
       type="text"
       #refinputfield
+      [inputId]="inputId()"
       [mask]="mask"
       [(ngModel)]="selectedInputValue"
       [disabled]="disabled"
@@ -38,7 +39,6 @@
       <p-calendar
         #refcalendar
         infCalendar
-        name="inputcalendar"
         [selectionMode]="selectionMode"
         [timeOnly]="timeOnly"
         [showTime]="showTime"
