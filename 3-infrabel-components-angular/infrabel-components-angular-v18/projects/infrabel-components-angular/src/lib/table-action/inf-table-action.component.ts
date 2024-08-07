@@ -175,7 +175,7 @@ export class InfTableActionComponent implements AfterViewInit {
             null,
             undoAction ? 'fa fa-undo' : null,
             undoAction ? 'Undo Action' : null,
-            undoAction ?? null,
+            undoAction ? () => undoAction() : null,
             false,
           );
         },

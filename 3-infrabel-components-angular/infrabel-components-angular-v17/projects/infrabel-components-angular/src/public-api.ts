@@ -82,6 +82,8 @@ export * from './lib/error-page/error-500-page/error-500-page.component';
 export * from './lib/error-page/error-504-page/error-504-page.component';
 export * from './lib/error-page/inf-error-page.component';
 export * from './lib/error-page/model/error-data.model';
+export * from './lib/error-page/interceptors/http-loading.interceptor';
+export * from './lib/error-page/handlers/global-error-handler';
 export * from './lib/table-action/inf-table-action.component';
 export * from './lib/table-header/table-header.component';
 

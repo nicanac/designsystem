@@ -9,6 +9,8 @@ import {
   Output,
   ViewChild,
   forwardRef,
+  inject,
+  input,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import {
@@ -156,6 +158,10 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * Event emitted when the calendar component is completed.
    */
   @Output() onComplete: EventEmitter<any> = new EventEmitter<any>();
+  /**
+   .* The id of the input
+   */
+  inputId = input<string>(undefined);
 
   /**
    * Indicates whether the calendar component has focus.
@@ -181,7 +187,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * Callback function that is called when the value changes.
    *
    * @param {(Date | Date[] | undefined)} value - The new value, which can be a single Date, an array of Date, or undefined.
-  */
+   */
   onChange: (value: Date | Date[] | undefined) => void;
 
   /**
@@ -190,6 +196,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * @param {(Date | Date[] | undefined)} value - The touched value, which can be a single Date, an array of Date, or undefined.
    */
   onTouched: (value: Date | Date[] | undefined) => void;
+
+  protected el = inject(ElementRef);
 
   // Private properties
   private _showTime = false;

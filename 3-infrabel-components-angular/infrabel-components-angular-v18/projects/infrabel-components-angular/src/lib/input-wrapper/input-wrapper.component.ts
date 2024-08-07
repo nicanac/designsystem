@@ -2,6 +2,7 @@ import { DOCUMENT, NgClass, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   HostBinding,
   Renderer2,
   TemplateRef,
@@ -163,25 +164,30 @@ export class InputWrapperComponent {
   isInputDirty = signal(undefined);
 
   /**
+   * The element ref.
+   */
+  protected el = inject(ElementRef);
+
+  /**
    * The renderer used for manipulating the DOM.
    */
-  private renderer = inject(Renderer2);
+  protected renderer = inject(Renderer2);
   /**
    * Reference to the Document object.
    */
-  private doc = inject<Document>(DOCUMENT);
+  protected doc = inject<Document>(DOCUMENT);
   /**
    * The reference to the input element.
    */
-  private inputEl: HTMLElement;
+  protected inputEl: HTMLElement;
   /**
    * Represents a subscription to an observable.
    */
-  private subscription: Subscription;
+  protected subscription: Subscription;
   /**
    * Indicates whether the ARIA attributes have been set.
    */
-  private isAriaSet = false;
+  protected isAriaSet = false;
   /** Add effects for component initialization: subscribe to input value changes, switch input classes, set aria-describedby */
   constructor() {
     effect(() => {
