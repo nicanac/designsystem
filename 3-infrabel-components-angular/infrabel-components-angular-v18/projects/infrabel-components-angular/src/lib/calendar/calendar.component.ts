@@ -9,6 +9,7 @@ import {
   Output,
   ViewChild,
   forwardRef,
+  inject,
   input,
 } from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
@@ -195,6 +196,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * @param {(Date | Date[] | undefined)} value - The touched value, which can be a single Date, an array of Date, or undefined.
    */
   onTouched: (value: Date | Date[] | undefined) => void;
+
+  protected el = inject(ElementRef);
 
   // Private properties
   private _showTime = false;
