@@ -1,0 +1,54 @@
+# Node.js with Angular
+
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+
+trigger:
+  branches:
+    include:
+    - develop
+  paths:
+    include:
+      - ./1-infrabel-designsystem
+  tags:
+    include:
+    - 'release-alpha-*'
+
+pool:
+  vmImage: 'windows-latest'
+
+
+variables:
+  projectFolder: './1-infrabel-designsystem'
+  resultFolder: './1-infrabel-designsystem/dist'
+  artifactName: 'infrabel-designsystem'
+
+steps:
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '$(projectFolder)/.npmrc'
+    
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '18.19'
+- task: Npm@1
+  displayName: 'Restore the package (npm install)'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder)'
+ 
+- task: Npm@1
+  displayName: 'Build the library'
+  inputs:
+    command: 'custom'
+    customCommand: run buildPackage
+    workingDir: $(projectFolder)
+ 
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish artifact'
+  inputs:
+    ArtifactName: '$(artifactName)'
+    PathtoPublish: '$(resultFolder)'
