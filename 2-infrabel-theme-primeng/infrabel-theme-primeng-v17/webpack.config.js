@@ -63,6 +63,11 @@ module.exports = {
         },
         'package.json',
         '.npmrc',
+        {
+          from: path.resolve(__dirname, './README.md'),
+          to: 'README.md',
+          force: true,
+        },
       ],
     }),
     new MiniCssExtractPlugin({
