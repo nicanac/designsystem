@@ -114,6 +114,9 @@
                         <li>
                             <a href="#allCountries" title="projects/infrabel-components-angular/src/lib/phone-input/all-countries.ts" ><b>allCountries</b>&nbsp;&nbsp;&nbsp;(projects/.../all-countries.ts)</a>
                         </li>
+                        <li>
+                            <a href="#errorInterceptorFn" title="projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts" ><b>errorInterceptorFn</b>&nbsp;&nbsp;&nbsp;(projects/.../http-loading.interceptor.ts)</a>
+                        </li>
                     </ul>
                 </td>
             </tr>
@@ -492,6 +495,48 @@ Each element in the array represents a country and contains the following inform
 <li>Country dial code</li>
 <li>Additional dial codes (if applicable)</li>
 </ul>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorInterceptorFn"></a>
+                    <span class="name">
+                        <span ><b>errorInterceptorFn</b></span>
+                        <a href="#errorInterceptorFn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>HttpInterceptorFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(request, next) &#x3D;&gt; {
+  return next(request).pipe(
+    catchError((err) &#x3D;&gt; {
+      return throwError(() &#x3D;&gt; err);
+    })
+  );
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>A custom HTTP interceptor function designed to handle errors in Angular HTTP requests.
+This interceptor catches any errors that occur during the request and alerts the user.</p>
 </div>
                 </td>
             </tr>

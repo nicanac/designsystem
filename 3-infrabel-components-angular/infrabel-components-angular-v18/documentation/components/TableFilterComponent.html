@@ -598,8 +598,8 @@ let-filterChanged=&quot;filterValueChanged&quot;
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="277"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:277</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="282"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:282</a></div>
                         </td>
                     </tr>
 
@@ -706,8 +706,8 @@ let-filterChanged=&quot;filterValueChanged&quot;
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="259"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:259</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="264"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:264</a></div>
                         </td>
                     </tr>
 
@@ -833,8 +833,8 @@ Default value is false.</li>
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="244"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:244</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="249"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts:249</a></div>
                         </td>
                     </tr>
 
@@ -1530,18 +1530,23 @@ export class TableFilterComponent implements AfterViewInit {
    * @returns {void}
    */
   public submitFilters(isInSidebar: boolean &#x3D; false): void {
+    this.filters &#x3D; {};
     this.filterDirectives().forEach((element) &#x3D;&gt; {
       const val &#x3D; element.value();
-      if (val !&#x3D;&#x3D; undefined) {
-        if (element.infFilterField()) {
-          this.filters &#x3D; {
-            ...this.filters,
-            [element.infFilterField()]: {
-              value: [val],
-              matchMode: element.matchMode(),
-            },
-          };
-        }
+      const filterField &#x3D; element.infFilterField();
+      const isArray &#x3D; Array.isArray(val);
+    
+      // Check if value is not undefined and is either not an array or is a non-empty array
+      const isValidValue &#x3D; val !&#x3D;&#x3D; undefined &amp;&amp; (!isArray || (isArray &amp;&amp; val.length &gt; 0));
+    
+      if (isValidValue &amp;&amp; filterField) {
+        this.filters &#x3D; {
+          ...this.filters,
+          [filterField]: {
+            value: [val],
+            matchMode: element.matchMode(),
+          },
+        };
       }
     });
 

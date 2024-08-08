@@ -1,25 +1,254 @@
-# Design system V3
-[Download the starter template](https://dev.azure.com/INFRABEL/8baee5ce-88c1-4401-9529-f74b6c396c1b/_apis/git/repositories/54284148-b13f-4911-88c0-0b0a5a8127d5/Items?path=/.attachments/v18-631f9d71-0dde-413c-b73f-a50b30cf5a03.zip&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&includeContentMetadata=true&versionDescriptor.version=wikiMaster)
-Note: Make sure you have Node.js and Angular CLI installed on your machine before proceeding with the installation.
 
-Usage:
-- Download and extract the zip file containing the starter template.
-- Open the extracted folder in your preferred code editor.
-- Clone the repository to your local machine.
-- Open a terminal or command prompt and navigate to the project directory.
-- Run the following command to install the project dependencies:
-```
-npm install
-```
-- Once the dependencies are installed, you can start the development server by running:
-```
-ng serve
-```
-- Open your web browser and navigate to `http://localhost:4200` to view the application.
+# Infrabel Angular Project Setup Guide
 
-Features:
-- Includes the Infrabel Design System v3, which provides a set of pre-designed components and styles for building user interfaces.
-- Provides a solid foundation for starting a new project, saving you time and effort in setting up the initial structure and dependencies.
-- Offers clear and extensive documentation to guide you through the setup process and explain how to use the Infrabel Design System components effectively.
+## 1. Install Angular CLI
 
-Please refer to the README file included in the zip file for detailed instructions on how to use this starter template and the Infrabel Design System v3.
+Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:
+
+```bash
+npm install -g @angular/cli
+```
+
+## 2. Set Up Infrabel feed
+
+### Windows:
+
+1. **Install `vsts-npm-auth`:**
+
+   ```bash
+   npm i -g vsts-npm-auth
+   ```
+
+2. **Create a `.npmrc` File:**
+
+   In your project root, create a `.npmrc` file and add the following lines:
+
+   ```ini
+   @infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL%40Release/npm/registry/
+   registry=https://registry.npmjs.org/
+   @infrabel:always-auth=true
+   ```
+
+3. **Generate Authentication Token:**
+
+   Run the following command to configure `vsts-npm-auth`:
+
+   ```bash
+   vsts-npm-auth -config .npmrc
+   ```
+
+   If you want to set up global authentication, specify the target config:
+
+   ```bash
+   vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc
+   ```
+
+### Linux/Mac:
+
+`vsts-npm-auth` is not supported. Instead, generate a Personal Access Token (PAT) with appropriate scopes. Use the following steps to encode it and set up your `.npmrc`:
+
+1. **Create a `.npmrc` File:**
+
+   ```ini
+   @infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL%40Release/npm/registry/
+   always-auth=true
+   ```
+
+2. **Base64 Encode the PAT:**
+
+   Use the following Node.js script to encode your PAT:
+
+   ```bash
+   node -e "require('readline').createInterface({input:process.stdin,output:process.stdout,historySize:0}).question('PAT> ',p => { b64=Buffer.from(p.trim()).toString('base64');console.log(b64);process.exit(); })"
+   ```
+
+   Insert the encoded token in the `.npmrc` file:
+
+   ```ini
+   //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:username=INFRABEL
+   //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:_password=[BASE64_ENCODED_PERSONAL_ACCESS_TOKEN]
+   //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn't use the value
+   ```
+
+## 3. Install the PrimeNG and Infrabel Packages
+
+Once authentication is configured, you can proceed with installing the necessary packages. Make sure to install PrimeNg, as it is a dependency for the infrabel-component.
+
+```bash
+npm install @infrabel/infrabel-theme-primeng @infrabel/infrabel-components-angular
+```
+
+## 4. Configure `angular.json`
+
+### Add to "assets":
+
+```json
+"assets": [
+  "src/favicon.ico",
+  "src/assets",
+  {
+    "glob": "**/*",
+    "input": "node_modules/@infrabel/infrabel-designsystem/assets/images",
+    "output": "assets/images"
+  },
+  {
+    "glob": "**/*",
+    "input": "node_modules/@infrabel/infrabel-components-angular/assets/",
+    "output": "assets/"
+  },
+  {
+    "glob": "**/*.css",
+    "input": "node_modules/@infrabel/infrabel-theme-primeng/",
+    "output": "css/"
+  }
+]
+```
+
+### Add to "styles":
+
+```json
+"styles": [
+  "@infrabel/infrabel-theme-primeng/infrabel-common.min.css",
+  "@infrabel/infrabel-components-angular/styles.min.css",
+  "src/styles.scss"
+]
+```
+
+(If you use CSS instead of SCSS, replace `src/styles.scss` with `src/styles.css`.)
+
+## 5. Translation Management
+
+### In `app.config.ts`, add:
+
+```typescript
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, inject, Injectable, isDevMode } from '@angular/core';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
+import { provideTransloco, Translation, TranslocoLoader } from '@jsverse/transloco';
+import { forkJoin, map, Observable } from 'rxjs';
+import { routes } from './app.routes';
+
+declare const VERSION: string;
+
+@Injectable({ providedIn: 'root' })
+export class TranslocoHttpLoader implements TranslocoLoader {
+  private http = inject(HttpClient);
+
+  getTranslation(lang: string) {
+    const path = './assets/i18n';
+
+    const suffix = typeof VERSION !== 'undefined' ? `.json?v=${VERSION}` : '.json';
+    const translations = [
+      `./assets/i18n-ds3/${lang}${suffix}`,
+      `${path}/app/${lang}${suffix}`,
+    ];
+    const httpArray: Observable<Translation>[] = [];
+    translations.forEach((t) => {
+      httpArray.push(this.http.get<Translation>(t));
+    });
+    let combined = {};
+
+    return forkJoin(httpArray).pipe(
+      map((translation) => {
+        translation.forEach((t) => {
+          combined = { ...combined, ...t };
+        });
+        return combined;
+      }),
+    );
+  }
+}
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideAnimations(),
+    provideHttpClient(),
+    provideTransloco({
+      config: {
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+        missingHandler: {
+          allowEmpty: true,
+          logMissingKey: false,
+        },
+      },
+      loader: TranslocoHttpLoader,
+    }),
+  ],
+};
+```
+
+## 6. Additional Setup in `app.component.ts`
+In order to have the correct styles on focused inputs, add the following into app.component.ts (implemented in a separate project quickstart): [QuickStart](https://dev.azure.com/INFRABEL/8baee5ce-88c1-4401-9529-f74b6c396c1b/_apis/git/repositories/54284148-b13f-4911-88c0-0b0a5a8127d5/Items?path=/.attachments/v18-631f9d71-0dde-413c-b73f-a50b30cf5a03.zip&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&includeContentMetadata=true&versionDescriptor.version=wikiMaster)   
+To ensure the correct styles for focused inputs, add the following in `app.component.ts`:
+
+```typescript
+import { Component, Inject, Renderer2 } from '@angular/core';
+import { InfUtils } from '@infrabel/infrabel-components-angular';
+import { DOCUMENT } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
+})
+export class AppComponent {
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private renderer: Renderer2
+  ) {
+    InfUtils.handleInputFocus(this.document, this.renderer);
+  }
+}
+```
+
+## 7. Example `tsconfig.json` Configuration
+
+```json
+{
+  "compileOnSave": false,
+  "preserveWhitespaces": false,
+  "compilerOptions": {
+    "rootDir": "./src",
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "sourceMap": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "useDefineForClassFields": false,
+    "lib": ["ES2022", "dom"],
+    "strictPropertyInitialization": false,
+    "strictNullChecks": false,
+    "strictFunctionTypes": false,
+    "paths": {
+      "primeng/*": ["./node_modules/primeng/*"]
+    },
+    "resolveJsonModule": true
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true,
+    "paths": {
+      "primeng/*": ["./node_modules/primeng/*"]
+    },
+    "preserveSymlinks": true
+  }
+}
+```

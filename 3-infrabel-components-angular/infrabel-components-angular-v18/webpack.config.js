@@ -25,6 +25,15 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: '../styles.min.css',
     }),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, './README.md'),
+          to: path.resolve(__dirname, './projects/infrabel-components-angular/src/extract/README.md'),
+          force: true,
+        },
+      ],
+    }),
     new RemovePlugin({
       after: {
         include: ['./projects/infrabel-components-angular/src/extract'],

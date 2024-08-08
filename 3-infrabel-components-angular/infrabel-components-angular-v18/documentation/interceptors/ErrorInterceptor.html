@@ -183,8 +183,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="29"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts:29</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="42"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts:42</a></div>
                         </td>
                     </tr>
 
@@ -192,7 +192,14 @@
             <tr>
                 <td class="col-md-4">
                         <div class="io-description"><p>Intercepts HTTP requests and handles errors.</p>
-</div>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html">```typescript
+import { provideHttpClient, withInterceptors } from &#39;&#64;angular/common/http&#39;;</code></pre></div><p>@NgModule({
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+  ],
+})
+export class AppModule { }</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none"></code></pre></div></div>
 
                             <div class="io-description">
                                 <b>Parameters :</b>
@@ -266,9 +273,10 @@
   HttpHandler,
   HttpEvent,
   HttpErrorResponse,
+  HttpInterceptorFn,
 } from &#x27;@angular/common/http&#x27;;
 import { Injectable } from &#x27;@angular/core&#x27;;
-import { Observable, catchError } from &#x27;rxjs&#x27;;
+import { Observable, catchError, throwError } from &#x27;rxjs&#x27;;
 
 /**
  * An HTTP interceptor for handling errors in Angular applications.
@@ -280,6 +288,7 @@ import { Observable, catchError } from &#x27;rxjs&#x27;;
  */
 @Injectable()
 export class ErrorInterceptor implements HttpInterceptor {
+
   /**
    * Intercepts HTTP requests and handles errors.
    *
@@ -287,18 +296,57 @@ export class ErrorInterceptor implements HttpInterceptor {
    * @param {HttpHandler} next The next interceptor in the chain, or the backend if no interceptors remain in the chain.
    * @returns {Observable&lt;HttpEvent&lt;unknown&gt;&gt;} The event stream of HTTP response events.
    * @memberof ErrorInterceptor
-   */
+    * @example
+ * &#x60;&#x60;&#x60;typescript
+ * import { provideHttpClient, withInterceptors } from &#x27;@angular/common/http&#x27;;
+ *
+ * @NgModule({
+ *   providers: [
+ *     { provide: HTTP_INTERCEPTORS, useClass: ErrorInterceptor, multi: true },
+ *   ],
+ * })
+ * export class AppModule { }
+ * &#x60;&#x60;&#x60;
+ */
   intercept(
     request: HttpRequest&lt;unknown&gt;,
     next: HttpHandler,
   ): Observable&lt;HttpEvent&lt;unknown&gt;&gt; {
     return next.handle(request).pipe(
       catchError((err: HttpErrorResponse) &#x3D;&gt; {
+        // Handle the error here, for example, logging or displaying a message to the user.
         throw err;
       }),
     );
   }
 }
+/**
+ * A custom HTTP interceptor function designed to handle errors in Angular HTTP requests.
+ * This interceptor catches any errors that occur during the request and alerts the user.
+ *
+ * @param request - The outgoing HTTP request.
+ * @param next - The next interceptor in the chain.
+ * @returns - An Observable that either continues with the next interceptor or terminates with an error.
+ *
+ * @example
+ * &#x60;&#x60;&#x60;typescript
+ * import { provideHttpClient, withInterceptors } from &#x27;@angular/common/http&#x27;;
+ *
+ * @NgModule({
+ *   providers: [
+ *     provideHttpClient(withInterceptors([errorInterceptorFn])),
+ *   ],
+ * })
+ * export class AppModule { }
+ * &#x60;&#x60;&#x60;
+ */
+export const errorInterceptorFn: HttpInterceptorFn &#x3D; (request, next) &#x3D;&gt; {
+  return next(request).pipe(
+    catchError((err) &#x3D;&gt; {
+      return throwError(() &#x3D;&gt; err);
+    })
+  );
+};
 </code></pre>
     </div>
 </div>
