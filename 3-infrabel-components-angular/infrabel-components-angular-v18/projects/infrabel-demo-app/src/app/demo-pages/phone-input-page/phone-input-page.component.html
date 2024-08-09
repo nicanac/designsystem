@@ -18,6 +18,7 @@
           [disablePlaceHolder]="disablePlaceHolder1"
           [numberFormat]="numberFormat1"
           [phoneType]="phoneType1"
+          [customFieldName]="'ddd'"
           (onChangeData)="changeData($event)"
         ></inf-phone-input>
       </inf-input-wrapper>
@@ -33,26 +34,26 @@
     <div>
       <div class="input-wrapper">
         <p-inputSwitch
-        inputId="required1"
-        infLabelText="Required"
-        infHasLabelLeft
-        [(ngModel)]="required1"
+          inputId="required1"
+          infLabelText="Required"
+          infHasLabelLeft
+          [(ngModel)]="required1"
         />
       </div>
       <div class="input-wrapper">
         <p-inputSwitch
-        inputId="mergeDialCode1"
-        infLabelText="Merge dial Code"
-        infHasLabelLeft
-        [(ngModel)]="mergeDialCode1"
+          inputId="mergeDialCode1"
+          infLabelText="Merge dial Code"
+          infHasLabelLeft
+          [(ngModel)]="mergeDialCode1"
         />
       </div>
       <div class="input-wrapper">
         <p-inputSwitch
-        inputId="disablePlaceHolder1"
-        infLabelText="Disable placeholder"
-        infHasLabelLeft
-        [(ngModel)]="disablePlaceHolder1"
+          inputId="disablePlaceHolder1"
+          infLabelText="Disable placeholder"
+          infHasLabelLeft
+          [(ngModel)]="disablePlaceHolder1"
         />
       </div>
 
@@ -79,7 +80,6 @@
         ></p-radioButton>
       </div>
     </div>
-
   </div>
 
   <h3 class="section-title --subtitle">Reactive</h3>
@@ -116,18 +116,18 @@
     <div>
       <div class="input-wrapper">
         <p-inputSwitch
-        inputId="required2"
-        infLabelText="Required"
-        infHasLabelLeft
-        [(ngModel)]="required2"
+          inputId="required2"
+          infLabelText="Required"
+          infHasLabelLeft
+          [(ngModel)]="required2"
         />
       </div>
       <div class="input-wrapper">
         <p-inputSwitch
-        inputId="mergeDialCode2"
-        infLabelText="Merge dial Code"
-        infHasLabelLeft
-        [(ngModel)]="mergeDialCode2"
+          inputId="mergeDialCode2"
+          infLabelText="Merge dial Code"
+          infHasLabelLeft
+          [(ngModel)]="mergeDialCode2"
         />
       </div>
       <div class="input-wrapper">
@@ -140,7 +140,7 @@
       </div>
       <div class="p-radiobutton-list">
         <p class="p-radiobutton-list-label">Phone type:</p>
-  
+
         <p-radioButton
           [value]="phoneNumberType.FIXED_LINE_OR_MOBILE"
           [(ngModel)]="phoneType2"
