@@ -2,12 +2,13 @@ import {
   Directive,
   ElementRef,
   Renderer2,
-  computed,
   effect,
   inject,
   input,
+  signal,
 } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { InfUtils } from '../inf-utils';
 
 /**
  * Represents a directive that adds label functionality to an element.
@@ -58,24 +59,10 @@ export class LabelTextDirective {
    * The ID of the input switch element associated with the label.
    */
   inputId = input('');
-
   /**
-   * Represents a computed property that returns an HTMLLabelElement.
+   * Represents a signal property that returns an HTMLLabelElement.
    */
-  label = computed<HTMLLabelElement>(() => {
-    const labelText = this.infLabelText();
-
-    const label = <HTMLLabelElement>this.renderer.createElement('label');
-    label.innerText = labelText;
-
-    if (this.optional())
-      label.innerText += `(${this.translocoService.translate(
-        'infrabel.optional',
-      )})`;
-    if (this.inputId())
-      this.renderer.setAttribute(label, 'for', this.inputId());
-    return label;
-  });
+  labelTag = signal<HTMLLabelElement>(undefined);
 
   /**
    * The renderer used for manipulating the DOM.
@@ -91,25 +78,41 @@ export class LabelTextDirective {
   private elementRef = inject(ElementRef<any>);
 
   /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
+  private destroy$ = InfUtils.destroy();
+
+  /**
    * Adds effects: create a wrapper on infHasLabelRight change, add id attribute to input or textarea element, add id attribute to label
    */
   constructor() {
     this.el = this.elementRef.nativeElement;
-
+    this.labelTag.set(<HTMLLabelElement>this.renderer.createElement('label'));
+    this.translocoService.langChanges$.pipe(this.destroy$()).subscribe(() => {
+      this.labelTag().innerText = this.getTotalLabel();
+    });
     effect(() => {
       this.createWrapper(this.infHasLabelRight());
     });
+
+    effect(() => {
+      const labelText = this.infLabelText();
+      if (!labelText) return;
+      this.labelTag().innerText = this.getTotalLabel();
+    });
+
     effect(() => {
       const inputId = this.inputId();
-      const label = this.label();
+      const label = this.labelTag();
 
       if (!inputId) return;
+      this.renderer.setAttribute(this.labelTag(), 'for', this.inputId());
 
       if (this.el.tagName === 'INPUT' || this.el.tagName === 'TEXTAREA') {
         this.renderer.setAttribute(this.el, 'id', inputId);
       }
       if (!label) return;
-      this.renderer.setAttribute(this.label(), 'for', inputId);
+      this.renderer.setAttribute(this.labelTag(), 'for', inputId);
     });
   }
 
@@ -123,9 +126,19 @@ export class LabelTextDirective {
       const wrapper = <HTMLDivElement>this.renderer.createElement('div');
       this.renderer.addClass(wrapper, 'p-inputswitch-wrapper');
       if (reverse) this.renderer.addClass(wrapper, '--reverse');
-      this.renderer.appendChild(wrapper, this.label());
+      this.renderer.appendChild(wrapper, this.labelTag());
       this.el.parentNode.insertBefore(wrapper, this.el);
       wrapper.appendChild(this.el);
     }
+  }
+
+  /** Creates the inner text of the <label> tag */
+
+  private getTotalLabel() {
+    let labelText = this.translocoService.translate(this.infLabelText());
+
+    if (this.optional())
+      labelText += `(${this.translocoService.translate('infrabel.optional')})`;
+    return labelText;
   }
 }
