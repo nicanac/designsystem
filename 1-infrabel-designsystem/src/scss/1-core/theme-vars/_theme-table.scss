@@ -1,0 +1,20 @@
+// Table Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'table-row-hover': (
+      'light': rgba(7,121,207,.03),
+      'dark': rgba(0,0,0,.07),
+    ),
+    'table-row-hover-error': (
+      'light': rgba(218,23,23,.02),
+      'dark': rgba(73,34,41, .5),
+    ),
+    'table-column-even': (
+        'light': var(--color-bluish-200),
+        'dark': var(--color-cyan-dark),
+    ),
+  ),
+  $theme-colors
+);
+

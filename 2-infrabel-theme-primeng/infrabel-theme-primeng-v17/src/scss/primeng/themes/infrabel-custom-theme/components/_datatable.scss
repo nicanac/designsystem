@@ -11,8 +11,8 @@
     @include text-small;
 
     tr {
-        margin-bottom: 2rem;
-        padding-bottom: 2rem;
+        // margin-bottom: 2rem;
+        // padding-bottom: 2rem;
 
         &[draggable="true"] {
             opacity: .32 !important;        
@@ -20,6 +20,7 @@
     }
 
     th {
+        position: relative;
         vertical-align: bottom;
         white-space: nowrap;
 
@@ -45,6 +46,10 @@
             color: var(--theme-text);
         }
 
+        &[rowspan] {
+            vertical-align: middle;
+        }
+
         p-sorticon {
             margin-left: calc(#{var(--spacing-s)} - .2rem);
         }
@@ -59,6 +64,21 @@
                 outline-offset: -1px;
             }
         }
+
+        &::before { 
+            content:'';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background-color: transparent;
+            border-style: solid;
+            border: none;
+            border-radius: 0;
+        }
+
     }
 
     tbody {
@@ -68,11 +88,12 @@
             
             &:hover {
                 td::after {
-                    background-color: var(--theme-bg-page-lvl-60);
+                    opacity: 1;
                 }
             }
 
             &:has(p-tablecheckbox input:checked) {
+                td::before,
                 td::after {
                     border-color: var(--theme-text); 
                 }
@@ -93,6 +114,7 @@
                 padding-right: var(--spacing-l);
             }
 
+            &::before,
             &::after { // Table Row box style
                 content:'';
                 position: absolute;
@@ -109,13 +131,20 @@
                 border-bottom-width: 1px;
                 border-radius: 0;
             }
+
+            &::after {
+                background-color: var(--theme-table-row-hover);
+                opacity: 0;
+            }
             
+            &:first-child::before,
             &:first-child::after {
                 border-left-width: 1px;
                 border-top-left-radius: var(--radius-s);
                 border-bottom-left-radius: var(--radius-s);
             }
             
+            &:last-child::before,
             &:last-child::after {
                 border-right-width: 1px;
                 border-top-right-radius: var(--radius-s);
@@ -123,17 +152,6 @@
             }
 
         }  
-    }
-
-    // Highilight sorted column'cells.
-    @for $i from 1 through 20 {
-        &:has(th.p-sortable-column.p-highlight:nth-child(#{$i})) {
-            tbody tr td:nth-child(#{$i}) {
-                &::after {
-                    background-color: var(--theme-bg-items-hover-50);
-                }
-            }
-        }
     }
 
 
@@ -152,16 +170,15 @@
                 background-color: var(--theme-bg-page);
             }
             
-            &::before {
-                background-color: var(--theme-bg-page-lvl-100);
-            }
+            // &::before {
+            //     background-color: var(--theme-bg-page-lvl-100);
+            // }
             
             &:first-child {
                 left: 0;
             }
     
-            &:first-child:has(p-tableheadercheckbox) +  .cell--sticky,
-            &:first-child:has(p-tablecheckbox) +  .cell--sticky {
+            &:first-child:has(input[type='checkbox']) +  .cell--sticky {
                 left: 4.2rem;
             }
             
@@ -169,8 +186,7 @@
             &:first-child:has(.p-datatable-reorderablerow-handle) +  .cell--sticky {
                 left: 4.8rem;
 
-                &:has(p-tableheadercheckbox) +  .cell--sticky,
-                &:has(p-tablecheckbox) +  .cell--sticky {
+                &:has(input[type='checkbox']) +  .cell--sticky {
                     left: calc(4.8rem + 3.6rem);
                 }   
             }   
@@ -190,9 +206,9 @@
     &.--scrollable-x:not(.--scrolling-x) td {
         // end of row
         &.cell--sticky:last-child {
-            padding-left: var(--spacing-xl);
+            // padding-left: var(--spacing-xl);
     
-            &::after {
+            &::before {
                 border-left: solid var(--theme-border-divider) 1px;        
             }
         }
@@ -201,18 +217,18 @@
     &.--scrolling-x:not(.--scrolling-x-end) td {
         // start of row
         &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            padding-right: var(--spacing-xxl);
+            // padding-right: var(--spacing-xxl);
     
-            &::after {
+            &::before {
                 border-right: solid var(--theme-border-divider) 1px;
             }
         }
         
         // end of row
         &.cell--sticky:last-child {
-            padding-left: var(--spacing-xl);
+            // padding-left: var(--spacing-xl);
     
-            &::after {
+            &::before {
                 border-left: solid var(--theme-border-divider) 1px;        
             }
         }
@@ -221,9 +237,9 @@
     &.--scrolling-x.--scrolling-x-end td {
         // start of row
         &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            padding-right: var(--spacing-xxl);
+            // padding-right: var(--spacing-xxl);
     
-            &::after {
+            &::before {
                 border-right: solid var(--theme-border-divider) 1px;
             }
         }
@@ -243,7 +259,7 @@
     &:is(button) {
         cursor: grab;
     }
-    &::after {
+    &::before {
         content:'';
         position: absolute;
         top: 50%;
@@ -256,3 +272,4 @@
         background-color: transparent;
     }
 }
+

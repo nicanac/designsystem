@@ -12,7 +12,10 @@
 @import 'card';
 @import 'carousel';
 @import 'chip';
-@import 'datatable';
+@layer inf-ngDatatable {
+    @import 'datatable';
+}  
+@import 'datatable-variations';
 @import 'dialog';
 @import 'divider';
 @import 'dropdown-overlay';
