@@ -49,6 +49,7 @@ import {
   TableComponent,
   TableDragComponent,
   TablePaginatorComponent,
+  TableStylesPageComponent,
   TabsComponent,
   TagPageComponent,
   TextAreaComponent,
@@ -327,6 +328,12 @@ export const listTablesRoutes: Routes = [
     path: 'filters',
     component: TableFilterPageComponent,
     title: 'Table Filters',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'table-styles',
+    component: TableStylesPageComponent,
+    title: 'Table Styles',
     data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];

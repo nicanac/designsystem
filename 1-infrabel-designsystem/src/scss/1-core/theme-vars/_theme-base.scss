@@ -127,6 +127,10 @@ $theme-colors: map-extend(
       "light": var(--color-red),
       "dark": var(--color-red-light)
     ),
+    "functional-error-shade": (
+      "light": var(--color-red-shade),
+      "dark": var(--color-red-shade-dark)
+    ),
     "functional-info": (
       "light": var(--color-blue),
       "dark": var(--color-white)

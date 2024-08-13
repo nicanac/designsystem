@@ -18,6 +18,7 @@ $utils-colors: (
   'surface' : var(--theme-bg-page-lvl-100),
   'surface-disabled' : var(--theme-disabled-surface),
   'error' : var(--theme-functional-error),
+  'error-shade' : var(--theme-functional-error-shade),
   'info' : var(--theme-functional-info),
   'success' : var(--theme-functional-success),
   'warning' : var(--theme-functional-warning),
@@ -41,6 +42,6 @@ $utils-colors: (
 } 
 @each $class, $value in $utils-colors {
     .border-#{$class} {
-        border-color: $value !important ;
+        border-color: solid $value 1px !important ;
     }
 } 

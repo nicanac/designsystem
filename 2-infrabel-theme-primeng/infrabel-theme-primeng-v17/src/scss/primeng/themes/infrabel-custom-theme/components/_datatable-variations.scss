@@ -1,0 +1,126 @@
+.p-datatable {
+    // Highilight sorted column'cells.
+    @for $i from 1 through 20 {
+        &:has(th.p-sortable-column.p-highlight:nth-child(#{$i})) {
+            tbody tr td:nth-child(#{$i}) {
+                &::before {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+        }
+    }
+
+    tr.row--error td,
+    tr td.cell--error {
+        &::before {
+            background-color: var(--theme-functional-error-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-error);
+        }
+    }
+
+    .cell--odd::before {
+            background-color: var(--theme-bg-items-hover-50);
+    }
+    .cell--even::before {
+            background-color: var(--theme-table-column-even);
+    }
+}
+
+@layer inf-ngTableClassic {
+    .p-datatable--classic,
+    .p-datatable--timetable {
+        tr {
+            td {
+                height: 6rem;
+                padding-top: var(--spacing-xs);
+                padding-bottom: var(--spacing-xs);
+    
+                &::before,
+                &::after {
+                    top: 0;
+                    bottom: 0;
+                    border-radius: 0;
+                }
+            }
+    
+            &:not(:last-child) td::before,
+            &:not(:last-child) td::after {
+                    border-bottom: none;
+            }
+    
+            &:first-child td:first-child::before,
+            &:first-child td:first-child::after {
+                border-top-left-radius: var(--radius-s);
+            }
+            &:first-child td:last-child::before,
+            &:first-child td:last-child::after {
+                border-top-right-radius: var(--radius-s);
+            }
+    
+            &:last-child td:first-child::before,
+            &:last-child td:first-child::after {
+                border-bottom-left-radius: var(--radius-s);
+            }
+            &:last-child td:last-child::before,
+            &:last-child td:last-child::after {
+                border-bottom-right-radius: var(--radius-s);
+            }
+        } 
+    }
+
+    .p-datatable--striped {
+        tr {
+            &:nth-child(odd) td::before {
+                background-color: var(--theme-bg-page-lvl-100);
+            }
+            &:nth-child(even) td::before {
+                background-color: var(--theme-bg-page-lvl-60);
+            }
+        }
+    }
+
+    .p-datatable--timetable {
+        margin-bottom: var(--spacing-xs);
+
+   
+        tr {
+            th {
+                padding-top: var(--spacing-s);
+                padding-bottom: var(--spacing-s);
+                min-height: 3.6rem;
+    
+                &::before {
+                    background: var(--theme-bg-page-lvl-100);
+                }
+
+                &:first-child::before {
+                    border-top-left-radius: var(--radius-s);
+                    border-bottom-left-radius: var(--radius-s);
+                }
+                &:last-child::before {
+                    border-top-right-radius: var(--radius-s);
+                    border-bottom-right-radius: var(--radius-s);
+                }
+            }
+
+            & + tr th::before  {
+                border-radius: 0 !important;
+            }
+
+            &:has(+tr th) th:not([rowspan]) {
+                padding-bottom: 0;
+            }
+         
+        }
+
+        &:has(thead) tbody {
+            transform: translateY(var(--spacing-xs));
+        }
+        
+        td.cell--error {
+            color: var(--theme-functional-error);
+        }
+    }
+}
