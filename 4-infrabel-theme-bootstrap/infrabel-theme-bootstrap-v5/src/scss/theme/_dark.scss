@@ -1,0 +1,8 @@
+:root:has( body.theme-dark),
+:root:has(#themeSwitch:checked) {
+        color-scheme: dark;
+      
+        @each $key, $val in $theme-colors {
+          --theme-#{$key}: #{get-in-map($val, "dark")};
+        }
+}

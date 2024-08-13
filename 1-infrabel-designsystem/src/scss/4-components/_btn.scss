@@ -214,6 +214,10 @@
 @mixin make-btn-link {
   @include btn-reset;
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-s);
   padding: 0;
   border-radius: 0;
   padding-bottom: 0.4rem;
@@ -221,6 +225,7 @@
   color: var(--theme-primary);
   font-size: var(--fz-text-s);
   font-weight: 400;
+  line-height: normal;
 
   &:is(a) {
       color: var(--theme-primary);
