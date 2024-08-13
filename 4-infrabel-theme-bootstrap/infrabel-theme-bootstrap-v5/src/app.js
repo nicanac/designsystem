@@ -27,7 +27,13 @@ app.use(
         stats: { colors: true },
     })
 );
+// Middleware to set the current path
+app.use((req, res, next) => {
+    res.locals.currentPath = req.path;
+    next();
+  });
 
+  
 app.use(webpackHotMiddleware(compiler));
 
 app.use('/dist', express.static(path.join(__dirname, 'dist')));
