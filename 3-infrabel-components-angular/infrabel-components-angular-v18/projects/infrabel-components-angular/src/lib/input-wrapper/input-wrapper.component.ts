@@ -20,6 +20,8 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { InfUtils } from '../inf-utils';
 import { FormControlName, NgModel } from '@angular/forms';
 import { fromEvent, Subscription } from 'rxjs';
+import { CalendarComponent } from '../calendar/calendar.component';
+import { Dropdown } from 'primeng/dropdown';
 
 /**
  * Represents the InputWrapperComponent class.
@@ -47,6 +49,8 @@ export class InputWrapperComponent {
   @HostBinding('class')
   className = 'input-wrapper';
   destroy$ = InfUtils.destroy();
+  cal = contentChild<CalendarComponent>('cal');
+  dd = contentChild<Dropdown>('dd');
 
   /**
    * Should be used when you want to define a custom "valid" param which is different from the one of the wrapped input, for example when there is no form. Other Examples in radiobutton page, checkbox 3 state page, checkbox page  or no form demo component
@@ -191,6 +195,26 @@ export class InputWrapperComponent {
   /** Add effects for component initialization: subscribe to input value changes, switch input classes, set aria-describedby */
   constructor() {
     effect(() => {
+      const cal = this.cal();
+      if (!cal) return;
+      cal.formControl.statusChanges.pipe(this.destroy$()).subscribe(() => {
+        this.isInputValid.set(cal.formControl.valid);
+      });
+      cal.onClose.pipe(this.destroy$()).subscribe(() => {
+        this.isInputDirty.set(true);
+      });
+    });
+
+    effect(() => {
+      const dd = this.dd();
+      if (!dd) return;
+      this.dd()
+        .onHide.pipe(this.destroy$())
+        .subscribe(() => {
+          this.isInputDirty.set(true);
+        });
+    });
+    effect(() => {
       const inputField = this.inputReactive() || this.inputModel();
       if (!inputField) return undefined;
       if (this.subscription) this.subscription.unsubscribe();
@@ -271,11 +295,12 @@ export class InputWrapperComponent {
         'aria-describedby',
         ariaDescribedby,
       );
-      fromEvent(this.inputEl, 'blur')
-        .pipe(this.destroy$())
-        .subscribe(() => {
-          this.isInputDirty.set(true);
-        });
+      if (!this.cal())
+        fromEvent(this.inputEl, 'blur')
+          .pipe(this.destroy$())
+          .subscribe(() => {
+            this.isInputDirty.set(true);
+          });
     }, 150);
     this.isAriaSet = true;
   }
