@@ -12,6 +12,12 @@
     &-text {
         @include make-btn('text');
     }
+
+    @each $color, $value in $inf-theme-colors {
+        &-#{$color} {
+            background-color: $value;
+        }
+    }
 } 
 
 
@@ -26,7 +32,8 @@
     &-secondary {
         @include make-btn('secondary', 'circle');
         @include color-btn-transparent('hover');
-
+        font-size: var(--fz-text-m);
+        
         &:not(:hover) {
             border-color: transparent;
         }

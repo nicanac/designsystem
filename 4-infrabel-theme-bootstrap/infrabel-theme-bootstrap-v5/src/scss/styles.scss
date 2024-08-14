@@ -19,8 +19,7 @@
 
     $offcanvas-box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
 
-    // Erase default bootstrap variables with inf-theme variables
-    @import "base/inf-bootstrap-variables";
+
 
     // Include functions first
     @import "../../node_modules/bootstrap/scss/functions";
@@ -78,10 +77,11 @@
 // Color Theme
 @import "theme/light";
 @import "theme/dark";
-
+@import "base/inf-bootstrap-variables";
 
 // Infrabel theme base 
 @import "base/fonts";
 
 // Custom styles
 @import "components/buttons";
+@import "components/badge";

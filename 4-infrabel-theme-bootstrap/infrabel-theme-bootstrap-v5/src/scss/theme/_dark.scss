@@ -1,5 +1,4 @@
-:root:has( body.theme-dark),
-:root:has(#themeSwitch:checked) {
+[data-bs-theme="dark"] {
         color-scheme: dark;
       
         @each $key, $val in $theme-colors {

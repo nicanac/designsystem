@@ -1,0 +1,27 @@
+.badge {
+    --bs-badge-padding-x: .1rem;
+    --bs-badge-padding-y: .1rem;
+    --bs-badge-font-size: var(--fz-text-xs);
+    --bs-badge-font-weight: 600;
+    --bs-badge-color: var(--color-white);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    border-radius: 10rem;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    background-image: none;
+    background-color: var(--theme-functional-error);
+
+    .btn &,
+    .btn-icon & {
+        position: absolute;
+        top: .6rem;
+        right: .4rem;
+        transform: translate(50%, -50%);
+        transform-origin: 100% 0;
+        margin: 0;
+    }
+}
