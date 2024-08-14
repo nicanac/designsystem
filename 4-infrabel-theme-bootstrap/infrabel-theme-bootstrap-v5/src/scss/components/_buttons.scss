@@ -21,11 +21,17 @@
 
     &-primary {
         @include make-btn('primary', 'circle');
-
     }
+
     &-secondary {
         @include make-btn('secondary', 'circle');
+        @include color-btn-transparent('hover');
+
+        &:not(:hover) {
+            border-color: transparent;
+        }
     }
+
     &-text {
         @include make-btn('text', 'circle');
     }
@@ -33,7 +39,7 @@
 
 .--floating {
     &[class*="btn"] {
-            box-shadow: var(--shadow-s);
+        box-shadow: var(--shadow-s);
     }
 }
 
