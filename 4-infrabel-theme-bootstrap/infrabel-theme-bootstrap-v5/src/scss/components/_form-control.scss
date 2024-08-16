@@ -1,6 +1,6 @@
 .form-control {
     @include input-base;
-
+    
     &:focus,
     &:focus-visible {
         box-shadow: none;
@@ -16,4 +16,9 @@
     &.is-invalid {
         border-color: var(--theme-functional-error);
     }
+    
+}
+
+textarea.form-control {
+    @include input-textarea;
 }

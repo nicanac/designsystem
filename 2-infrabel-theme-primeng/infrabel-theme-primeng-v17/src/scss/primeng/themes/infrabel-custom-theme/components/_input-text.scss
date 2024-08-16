@@ -62,19 +62,7 @@ p-inputmask,
 }
 
 .p-inputtextarea {
-    position: relative;
-    resize: vertical;
-    min-height: 4.6rem;
-    height: var(--spacing-section-xxl);
-    background-repeat: no-repeat;
-    background-position: calc(100% - .5rem) calc(100% - .5rem);
-    background-image: var(--theme-textarea-resizer-icon);
-
-    @include make-custom-scrollbar;
-
-    &::-webkit-resizer {
-        display: none;
-    }
+    @include input-textarea;
     
 }
 
