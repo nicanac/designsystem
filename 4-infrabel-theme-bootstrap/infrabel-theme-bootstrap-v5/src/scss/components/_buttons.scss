@@ -12,6 +12,12 @@
     &-text {
         @include make-btn('text');
     }
+
+    @each $color, $value in $inf-theme-colors {
+        &-#{$color} {
+            background-color: $value;
+        }
+    }
 } 
 
 
@@ -21,11 +27,18 @@
 
     &-primary {
         @include make-btn('primary', 'circle');
-
     }
+
     &-secondary {
         @include make-btn('secondary', 'circle');
+        @include color-btn-transparent('hover');
+        font-size: var(--fz-text-m);
+        
+        &:not(:hover) {
+            border-color: transparent;
+        }
     }
+
     &-text {
         @include make-btn('text', 'circle');
     }
@@ -33,7 +46,7 @@
 
 .--floating {
     &[class*="btn"] {
-            box-shadow: var(--shadow-s);
+        box-shadow: var(--shadow-s);
     }
 }
 

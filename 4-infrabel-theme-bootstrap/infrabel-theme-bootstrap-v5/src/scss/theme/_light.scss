@@ -1,5 +1,5 @@
  
-:root {
+[data-bs-theme="light"] {
     color-scheme: light;
     
     @each $key, $val in $theme-colors {

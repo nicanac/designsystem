@@ -17,6 +17,7 @@
 
 @mixin btn-base( $shape: 'default') {  // $shape: default, circle
   @include btn-reset;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
