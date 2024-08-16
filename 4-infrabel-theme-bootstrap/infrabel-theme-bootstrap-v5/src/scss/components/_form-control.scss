@@ -1,0 +1,19 @@
+.form-control {
+    @include input-base;
+
+    &:focus,
+    &:focus-visible {
+        box-shadow: none;
+
+        @include button-focus;
+    }
+    
+    &:disabled {
+        @include input-disabled;
+    }
+
+    &:invalid,
+    &.is-invalid {
+        border-color: var(--theme-functional-error);
+    }
+}

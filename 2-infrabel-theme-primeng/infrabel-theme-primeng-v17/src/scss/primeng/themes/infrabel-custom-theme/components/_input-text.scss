@@ -2,10 +2,7 @@
 // ----------------------------------------------------------------
 
 @mixin p-input-basefix {
-    border-radius: var(--radius-s);
-    padding: var(--spacing-m);
-    width: 100%;
-    min-width: 11rem;
+    @include input-base;
 }
 
 // Styles
@@ -44,15 +41,7 @@ p-inputmask,
     }
 
     &:disabled {
-        border-color: var(--theme-disabled-border);
-        background-color: var(--theme-disabled-surface);
-        color: var(--theme-disabled-text);
-        pointer-events: none;
-        
-        &::placeholder {
-            color: var(--theme-disabled-text);
-            opacity: .7;
-        }
+        @include input-disabled;
 
         & + .far {
             pointer-events: none;
