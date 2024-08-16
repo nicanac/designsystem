@@ -7,6 +7,11 @@ const webpackHotMiddleware = require('webpack-hot-middleware');
 var livereload = require("livereload");
 var connectLiveReload = require("connect-livereload");
 
+const iconsRegular = require('./data/icons-regular');
+const iconsBrands = require('./data/icons-brands');
+const iconsSolid = require('./data/icons-solid');
+const iconsIllustrative = require('./data/icons-illustrative');
+
 const liveReloadServer = livereload.createServer();
 liveReloadServer.server.once("connection", () => {
     setTimeout(() => {
@@ -20,6 +25,7 @@ app.use(connectLiveReload());
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
+
 
 app.use(
     webpackDevMiddleware(compiler, {
@@ -38,19 +44,23 @@ app.use(webpackHotMiddleware(compiler));
 
 app.use('/dist', express.static(path.join(__dirname, 'dist')));
 
-const renderPage = (route, title, page) => {
-    app.get(route, (_, res) => {
-        res.render('index', { title, page });
-    });
+// Définir les routes spécifiques en dehors de renderPage
+
+const renderPage = (route, title, page, data) => {
+
+        app.get(route, (_, res) => {
+            res.render('index', { title, page, data });
+        });
 };
+
 const routes = [
     { route: '/', title: 'Home', page: 'pages/home' },
     { route: '/accordion', title: 'Accordion', page: 'pages/accordion' },
     { route: '/buttons', title: 'Buttons', page: 'pages/buttons' },
     { route: '/nav', title: 'Nav', page: 'pages/navigation' },
     { route: '/app-name', title: 'App Name', page: 'pages/app-name'},
-    { route: '/icons', title: 'Icons', page: 'pages/icons' },
-    { route: '/illustrative-icons', title: 'Illustrative Icons', page: 'pages/illustrative-icons' },
+    { route: '/icons', title: 'Icons', page: 'pages/icons', data: {iconsRegular, iconsBrands, iconsSolid} },
+    { route: '/illustrative-icons', title: 'Illustrative Icons', page: 'pages/illustrative-icons', data: {iconsIllustrative} },
     { route: '/image', title: 'Image', page: 'pages/image' },
     { route: '/infrabel-logo', title: 'Infrabel Logo', page: 'pages/infrabel-logo' },
     { route: '/action-button', title: 'Action Button', page: 'pages/action-button' },
@@ -111,10 +121,11 @@ const routes = [
     { route: '/error-page-layout', title: 'Error Page Layout', page: 'pages/error-page-layout' },
 ];
 
-routes.forEach(({ route, title, page }) => {
-    renderPage(route, title, page);
+routes.forEach(({ route, title, page, data = false }) => {
+    renderPage(route, title, page, data);
 });
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+

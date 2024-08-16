@@ -1,1 +1,91 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section --icons">
+    <h1 class="section-title">
+        Illustrative Icons
+    </h1>
+    <h2 class="section-title --subtitle">
+        Sizing
+    </h2>
+   
+    <div class="section-box --icon">
+        <div class="illustrative-icon">
+            <svg
+            aria-hidden="true"
+            class="cr-icon"
+            >
+                <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+            </svg>
+        </div>
+        Default
+    </div>
+
+    <div class="section-box --icon">
+        <div class="illustrative-icon illustrative-icon--s">
+            <svg
+            aria-hidden="true"
+            class="cr-icon"
+            >
+                <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+            </svg>
+        </div>
+        S
+    </div>
+
+    <div class="section-box --icon">
+        <div class="illustrative-icon illustrative-icon--m">
+            <svg
+            aria-hidden="true"
+            class="cr-icon"
+            >
+                <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+            </svg>
+        </div>
+        M
+    </div>
+
+    <div class="section-box --icon">
+        <div class="illustrative-icon illustrative-icon--L">
+            <svg
+            aria-hidden="true"
+            class="cr-icon"
+            >
+                <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+            </svg>
+        </div>
+        L
+    </div>
+
+    <div class="section-box --icon">
+        <div class="illustrative-icon illustrative-icon--xl">
+            <svg
+            aria-hidden="true"
+            class="cr-icon"
+            >
+                <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+            </svg>
+        </div>
+        XL
+    </div>
+
+
+
+    <h2 class="section-title --subtitle">
+        Icons list
+    </h2>
+    <% data.iconsIllustrative.forEach(function(icon) { %>
+        <div class="section-box --icon">
+            <div class="illustrative-icon">
+                <svg
+                aria-hidden="true"
+                class="cr-icon"
+                >
+                    <use href="dist/assets/images/inf-icons.svg#<%= icon %>"></use>
+                </svg>
+            </div>
+
+            <%= icon %>
+        </div>
+    <% }); %>
+    
+  
+    
+</section>
