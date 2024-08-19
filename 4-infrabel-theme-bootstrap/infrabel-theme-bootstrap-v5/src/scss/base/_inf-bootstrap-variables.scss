@@ -6,3 +6,12 @@ $inf-theme-colors: (
   "light":      var(--theme-binary-light),
   "dark":       var(--theme-binary-dark)
 );
+
+:root {
+  --bs-border-width: 1px;
+  --bs-border-color: var(--theme-borders);
+  --bs-form-valid-color: var(--theme-functional-success);
+  --bs-form-valid-border-color: var(--theme-functional-success);
+  --bs-form-invalid-color: var(--theme-functional-error);
+  --bs-form-invalid-border-color: var(--theme-functional-error);
+}

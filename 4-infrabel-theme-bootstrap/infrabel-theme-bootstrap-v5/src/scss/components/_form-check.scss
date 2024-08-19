@@ -1,0 +1,135 @@
+.form-check:not(.form-switch) {
+    // bootstrap reset
+    padding: 0;
+    margin: 0;
+    min-height: auto ;
+
+    // style
+
+    .form-check-input {
+        // bootstrap reset
+       float: none;
+       margin: 0;
+    
+        // style
+       @include absolute-hidden;
+   }
+
+
+    &:has(label) {
+        @include checkbox-container;
+    }
+
+    // Checkbox
+    // ================================
+    &:has(input[type='checkbox']) {
+        label::before {
+            @include checkbox-box('base', 'true');
+            @include checkbox-box('position');
+        }
+
+        &:has(:checked) {
+            label::before {
+                @include checkbox-box('checked');
+            }
+        }
+    }
+
+    &:has(input[type='checkbox']:not(:checked)) {
+        label:hover::before {
+            @include checkbox-box('hover');
+        }
+    }
+
+    &:has(input[type='checkbox']:disabled) {
+        label {
+            pointer-events: none;
+            opacity: 1;
+
+            &::before {
+                @include checkbox-box('disabled');
+            }
+        }
+    }
+    
+    &:has(input[type='checkbox']:checked:disabled) {
+            label::before {
+                @include checkbox-box('disabled-checked');
+            }
+    }
+
+
+    // Withouth label
+    &:has(input[type='checkbox']:only-child) {
+        
+        .form-check-input {
+            position: relative !important;
+            height: 4rem;
+            width: 4rem;
+            pointer-events: auto !important;
+            cursor: pointer;
+        }
+
+        &::before {
+            @include checkbox-box('base', 'true');
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            pointer-events: none;
+        }
+    }
+    &:has(input[type='checkbox']:not(:checked):hover:only-child) {
+        &::before {
+            @include checkbox-box('hover');
+        }
+    }
+
+    &:has(input[type='checkbox']:checked:only-child) {
+        &::before {
+            @include checkbox-box('checked');
+        }
+    }
+
+
+    // Radio Button
+    // ================================
+    &:has(input[type='radio']) {
+        label::before {
+            content:'';
+            @include radiobutton-box('base');
+            @include checkbox-box('position');
+        }
+
+        &:has(:checked) {
+            label::before {
+                @include radiobutton-box('checked');
+            }
+        }
+    }
+
+    &:has(input[type='radio']:not(:checked)) {
+        label:hover::before {
+            @include checkbox-box('hover');
+        }
+    }
+
+    &:has(input[type='radio']:disabled) {
+        label {
+            pointer-events: none;
+            opacity: 1;
+
+            &::before {
+                @include radiobutton-box('disabled');
+            }
+        }
+    }
+
+    &:has(input[type='radio']:checked:disabled) {
+        label::before {
+            @include radiobutton-box('disabled-checked');
+        }
+}
+}
+
+
