@@ -1,0 +1,38 @@
+.form-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+
+    label {
+        cursor: pointer;
+    }
+    
+    .form-switch-container {
+        @include switch-container;
+    }
+
+    &:has(label) {
+        gap: var(--spacing-m);
+    }
+
+    &:has(input[type='checkbox']) {
+        .form-switch-container {
+            @include switch-slider;
+        }
+    }
+
+    &:has(input[type='checkbox']:hover) .form-switch-container {
+        @include switch-slider('hover')
+    }
+
+    &:has(input[type='checkbox']:checked) .form-switch-container {
+        @include switch-slider('checked')
+    }
+
+    &:has(input[type='checkbox']:checked:hover) .form-switch-container {
+        @include switch-slider('hover-checked')
+    }
+
+}
