@@ -1,0 +1,106 @@
+:root {
+    --chexboxlist-extra-padding-y: .6rem;
+    --chexboxlist-extra-padding-x: var(--spacing-s);
+}
+
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin checkbox-list ($direction : 'column') {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    @if ($direction == 'row') {
+        flex-direction: row;
+        gap: var(--spacing-m) var(--spacing-l);
+        flex-wrap: wrap;
+    }
+}
+
+
+@mixin checkbox-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+
+    label {
+        display: block;
+        font-weight: 400;
+        font-size: var(--fz-text-s);
+        line-height: 1.4;
+        margin-left: calc(var(--chexboxlist-extra-padding-x)* -1);
+        padding: var(--chexboxlist-extra-padding-y) var(--chexboxlist-extra-padding-x);
+        padding-left: calc(1.6rem + var(--chexboxlist-extra-padding-x) + var(--spacing-s));
+        border-radius: var(--radius-m);
+        cursor: pointer;
+    }
+
+    &:has(input[type="checkbox"]:disabled) label {
+        color: var(--theme-disabled-text);
+    }
+}
+
+@mixin checkbox-box ($properties: 'base', $isPseudoElement: 'false') {
+    @if $properties == 'base' {
+        @if $isPseudoElement == 'true' {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Pro";
+        }
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid var(--theme-borders);
+        width: 1.6rem;
+        height: 1.6rem;
+        background-color: var(--theme-input-surface);
+        font-size: 1.4rem;
+        line-height: 1;
+        color: transparent;
+        border-radius: var(--radius-s);
+        outline-color: transparent;
+    }
+
+    @else if $properties == 'position' {
+        position: absolute;
+        top: var(--chexboxlist-extra-padding-y);
+        left: 0;
+        margin-top: 0.2rem;
+        pointer-events: none;
+    }
+
+    @else if $properties == 'checked' {
+        border-color: transparent;
+        background-color: var(--theme-primary);
+        color: var(--theme-text-invert);
+    }
+
+    @else if $properties == 'hover' {
+        background-color: var(--theme-bg-page);
+        border-color: var(--theme-borders);
+    }
+    
+    @else if $properties == 'disabled' {
+        background-color: var(--theme-disabled-surface);
+        border-color: var(--theme-disabled-border);
+        color: var(--theme-disabled-surface);
+    }
+
+    @else if $properties == 'disabled-checked' {
+        border-color: var(--theme-disabled-text);
+        background-color: var(--theme-disabled-text);
+    }
+}
+
+
+// Styles
+// ----------------------------------------------------------------
+
+.checkbox-list,
+.radiobutton-list {
+    @include checkbox-list;
+}
