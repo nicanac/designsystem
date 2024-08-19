@@ -20,6 +20,8 @@
         @include checkbox-container;
     }
 
+    // Checkbox
+    // ================================
     &:has(input[type='checkbox']) {
         label::before {
             @include checkbox-box('base', 'true');
@@ -88,6 +90,46 @@
             @include checkbox-box('checked');
         }
     }
+
+
+    // Radio Button
+    // ================================
+    &:has(input[type='radio']) {
+        label::before {
+            content:'';
+            @include radiobutton-box('base');
+            @include checkbox-box('position');
+        }
+
+        &:has(:checked) {
+            label::before {
+                @include radiobutton-box('checked');
+            }
+        }
+    }
+
+    &:has(input[type='radio']:not(:checked)) {
+        label:hover::before {
+            @include checkbox-box('hover');
+        }
+    }
+
+    &:has(input[type='radio']:disabled) {
+        label {
+            pointer-events: none;
+            opacity: 1;
+
+            &::before {
+                @include radiobutton-box('disabled');
+            }
+        }
+    }
+
+    &:has(input[type='radio']:checked:disabled) {
+        label::before {
+            @include radiobutton-box('disabled-checked');
+        }
+}
 }
 
 

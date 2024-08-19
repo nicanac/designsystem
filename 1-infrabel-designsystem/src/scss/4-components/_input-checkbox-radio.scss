@@ -47,7 +47,7 @@
         cursor: pointer;
     }
 
-    &:has(input[type="checkbox"]:disabled) label {
+    &:has(input:disabled) label {
         color: var(--theme-disabled-text);
     }
 }
@@ -71,6 +71,7 @@
         color: transparent;
         border-radius: var(--radius-s);
         outline-color: transparent;
+        box-sizing: border-box;
     }
 
     @else if $properties == 'position' {
@@ -104,6 +105,40 @@
     }
 }
 
+@mixin radiobutton-box ($properties: 'base') {
+    @if $properties == 'base' {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid var(--theme-borders);
+        background: var(--theme-input-surface);
+        width: 1.6rem;
+        height: 1.6rem;
+        color: var(--theme-text);
+        border-radius: 50%;
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+        outline-color: transparent;
+    }
+    @else if $properties == 'checked' {
+        border-color: var(--theme-primary);
+        border-width: .4rem;
+        background-color: var(--color-white);
+    }
+
+    @else if $properties == 'disabled' {
+        background-color: var(--theme-disabled-surface);
+        border-color: var(--theme-disabled-border);
+        color: var(--theme-disabled-surface);
+    }
+
+    @else if $properties == 'disabled-checked' {
+        border-color: var(--theme-disabled-border);
+        border-width: 1px;
+        background-color: var(--theme-disabled-text);
+        box-shadow: inset 0px 0px 0px 3px var(--theme-disabled-surface);
+    }
+}
+
 
 // Styles
 // ----------------------------------------------------------------
@@ -111,6 +146,11 @@
 .checkbox-list,
 .radiobutton-list {
     @include checkbox-list;
+}
+
+.checkbox-list-row,
+.radiobutton-list-row {
+    @include checkbox-list('row');
 }
 
 .checkbox-list-label,
