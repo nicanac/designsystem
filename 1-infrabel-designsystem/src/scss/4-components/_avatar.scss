@@ -15,4 +15,61 @@ $avatar-sizes : (
 @mixin make-circle-avatar($size: 's') {
     width: get-in-map($avatar-sizes, $size);
     height: get-in-map($avatar-sizes, $size);
+
+    @if $size == 'xl' {
+        font-size: var(--fz-text-l);
+    }
+}
+
+
+@mixin avatar() {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    @include make-circle-avatar;
+    border-radius: 50%;
+    overflow: hidden;
+    text-transform: uppercase;
+    user-select: none;
+    background-color: var(--theme-bg-items-hover);
+    @include text-small;
+    line-height: 1;
+
+    &:has(img) {
+        border: solid var(--color-white) 1px;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+// Styles
+// ----------------------------------------------------------------
+
+.avatar {
+    @include avatar;
+
+    &:has(.avatar-icon) {
+        background-color: var(--color-cyan);
+        color: var(--color-white)
+    }
+
+    &--l {
+        @include make-circle-avatar('m');
+        
+        .avatar-icon {
+            font-size: var(--fz-text-s);
+        }
+    }
+
+    &--xl {
+        @include make-circle-avatar('xl');
+
+        .avatar-icon {
+            font-size: 2rem;
+        }
+    }
 }
