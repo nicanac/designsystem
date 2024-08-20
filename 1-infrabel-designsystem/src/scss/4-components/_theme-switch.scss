@@ -1,0 +1,86 @@
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin theme-switch($state : 'default') {
+    @if $state == 'default' {
+
+        @include switch-container;
+
+        display: block;
+        color: var(--theme-text);
+        border: solid 1px var(--theme-disabled-text);
+        background-color: transparent;
+        border-radius: 100rem;
+
+        &::before,
+        &::after {
+          position: absolute;
+          display: block;
+          top: 50%;
+          right: 0.4rem;
+          bottom: auto;
+          left: auto;
+          transform-origin: center center;
+          width: 1.6rem;
+          height: 1.6rem;
+          font-family: "Font Awesome 6 Pro";
+          font-weight: 900;
+          font-size: 1.6rem;
+          line-height: 1;
+          color: currentColor;
+          background-color: transparent;
+          border-radius: 0;
+          transition-property: transform;
+          transition-timing-function: linear;
+          transition-duration: 0.4s;
+          margin-top: 0;
+          animation: none;
+          pointer-events: none;
+        }
+
+        &::before {
+            content: "\f186";
+            opacity: 0;
+            transform: translate(0, -50%) rotate(45deg);
+        }
+
+        &::after {
+            content: "\e0c9";
+            opacity: 1;
+            transform: translate(0, -50%) rotate(0deg);
+        }
+    }
+    @else if $state == 'hover' {
+            border-color: currentColor;
+            background-color: var(--theme-menu-item-hover-surface);
+    }
+    @else if $state == 'checked' {
+        &::before {
+            opacity: 1;
+            transform: translate(calc((1.6rem - 0.2rem) * -1), -50%) rotate(0deg);
+          }
+          &::after {
+            opacity: 0;
+            transform: translate(calc((1.6rem - 0.2rem) * -1), -50%) rotate(-45deg);
+          }
+    }
+    @else if $state == 'focus' {
+        @include button-focus;
+    }
+}
+
+
+// Styles
+// ----------------------------------------------------------------
+
+.theme-switch {
+    @include theme-switch;
+
+    &:has(input[type="checkbox"]:hover) {
+        @include theme-switch('hover');
+    }
+
+    &:has(input[type="checkbox"]:checked) {
+        @include theme-switch('checked');
+    }
+}

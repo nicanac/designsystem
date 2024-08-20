@@ -1,6 +1,10 @@
 @layer inf-ngSwitch {
 
-    .p-inputswitch {
+    p-inputswitch{
+        display: flex;
+    }
+
+    .p-inputswitch:not(.theme-switch) {
         display: inline-block;
         width: auto;
         height: auto;
@@ -37,6 +41,7 @@
     .p-inputswitch-slider {
         display: none;
     }
+
     .p-inputswitch-wrapper {
         display: flex;
         align-items: center;
