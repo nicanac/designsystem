@@ -83,4 +83,8 @@
     &:has(input[type="checkbox"]:checked) {
         @include theme-switch('checked');
     }
+
+    &:has(input[type="checkbox"]:focus-visible) {
+        @include theme-switch('focus');
+    }
 }
