@@ -6,9 +6,9 @@
     >
       <div
         [id]="message.id"
-        (mouseenter)="delayToast($event, message)"
-        (mouseleave)="resumeToast($event, message)"
-        (touchstart)="touchstart($event, message)"
+        (mouseenter)="delay(message)"
+        (mouseleave)="resume(message)"
+        (touchstart)="touchstart(message)"
       >
         <div>
           <div>
@@ -50,7 +50,7 @@
               </svg>
               <p-button
                 icon="fa fa-close"
-                (click)="closeToast(message)"
+                (click)="delete(message)"
                 [text]="true"
               ></p-button>
             </div>
