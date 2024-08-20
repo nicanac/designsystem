@@ -17,10 +17,10 @@ export class ToasterPageComponent {
   @ViewChild(ToastComponent)
   toaster: ToastComponent;
 
-  public toastSeverity = ToastSeverity;
+  toastSeverity = ToastSeverity;
 
-  public showToastDefaultIconWithoutTimer(severity: ToastSeverity) {
-    this.toaster.showToast(
+  showToastDefaultIconWithoutTimer(severity: ToastSeverity) {
+    this.toaster.add(
       severity,
       'Toast title',
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
@@ -32,8 +32,8 @@ export class ToasterPageComponent {
     );
   }
 
-  public showToastDefaultIcon(severity: ToastSeverity) {
-    this.toaster.showToast(
+  showToastDefaultIcon(severity: ToastSeverity) {
+    this.toaster.add(
       severity,
       'Toast title',
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
@@ -41,8 +41,8 @@ export class ToasterPageComponent {
     );
   }
 
-  public showToastWithoutIcon(severity: ToastSeverity) {
-    this.toaster.showToast(
+  showToastWithoutIcon(severity: ToastSeverity) {
+    this.toaster.add(
       severity,
       'Toast title',
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus quis congue nisi.',
@@ -50,8 +50,8 @@ export class ToasterPageComponent {
     );
   }
 
-  public showToastWithAction(severity: ToastSeverity, icon?: string) {
-    this.toaster.showToast(
+  showToastWithAction(severity: ToastSeverity, icon?: string) {
+    this.toaster.add(
       severity,
       'Toast with action',
       'The action creates a new toast of the same severity',
@@ -59,7 +59,7 @@ export class ToasterPageComponent {
       null,
       'Replicate Toast!',
       () => {
-        this.toaster.showToast(
+        this.toaster.add(
           severity,
           'Action created toast',
           null,
@@ -67,6 +67,10 @@ export class ToasterPageComponent {
         );
       },
     );
+  }
+
+  clearAll() {
+    this.toaster.deleteAll();
   }
 }
 
