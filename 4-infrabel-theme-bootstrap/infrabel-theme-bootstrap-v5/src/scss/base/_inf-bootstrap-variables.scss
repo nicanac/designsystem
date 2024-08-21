@@ -1,10 +1,9 @@
 $inf-theme-colors: (
+  "primary":    var(--theme-primary),
   "success":    var(--theme-functional-success),
   "info":       var(--theme-functional-info),
   "warning":    var(--theme-functional-warning),
   "danger":     var(--theme-functional-error),
-  "light":      var(--theme-binary-light),
-  "dark":       var(--theme-binary-dark)
 );
 
 :root {
