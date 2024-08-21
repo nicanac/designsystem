@@ -36,39 +36,29 @@ p-paginator {
             margin-right: auto;
         }
     }
-    
-    .p-paginator-element-list {
-    }
 
     .p-paginator-element {
-        width: $paginatorElementWidth;
-        border-radius: 50%;
-        flex-grow: 0;
-        flex-shrink: 0;
+        @include pagination-item;
+
+        &:hover {
+            @include pagination-item('hover');
+        }
 
         &:focus-visible {
-            @include button-focus;
-            background-color:var(--theme-bg-items-hover);
-            border-color: transparent;
+            @include pagination-item('focus');
         }
 
-        &.p-highlight {
-            background-color: var(--theme-paginator-item-active-surface);
-            color: var(--theme-text);
-            border-color: var(--theme-border-divider);
-        }
-
+        &.p-highlight,
         &:active {
-            border-color: var(--theme-border-divider);
+            @include pagination-item('active');
         }
 
         &.p-disabled,
         &:disabled {
-            color: var(--theme-disabled-text);
+            @include pagination-item('disabled');
         }
 
         @container paginator (max-width: 510px) {
-
             &.p-paginator-first,
             &.p-paginator-last {
                 display: none;

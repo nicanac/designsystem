@@ -15,7 +15,7 @@ body {
     margin: 0;
 
     &:has(header) {
-        padding-top: var(--demo-header-height);
+        padding-top: var(--header-height);
     }
 }
 
