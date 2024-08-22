@@ -2,18 +2,15 @@
 /*  Utility Classes - Hidden
 /*===================================================================================*/
 
-.hidden {
-    display: none !important;
-}
 
-.absolute-hidden {
-    position: absolute !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
+@mixin absolute-hidden {
+        position: absolute !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
 }
 
 
-// Breakpoints
+// Breakpoints for Hidden class
 @each $break, $value in get-in-map($vars, 'breakpoints') {
     @include media('max', $break) {
                 .max-#{$break}\:hidden {
@@ -25,5 +22,13 @@
             display: none !important;
         }
 }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.absolute-hidden {
+ @include absolute-hidden;
 }
 

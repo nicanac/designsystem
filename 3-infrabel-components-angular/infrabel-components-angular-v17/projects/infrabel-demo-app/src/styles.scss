@@ -73,7 +73,7 @@ demo-menu .menu-header {
     }
   }
 
-  &:has(.section.--full.--center:only-child) {
+  &:has(.demo-section.--full:only-child) {
     padding-bottom: 0;
   }
 }

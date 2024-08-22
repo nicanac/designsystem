@@ -1,4 +1,42 @@
 @layer inf-ngSwitch {
+
+    .p-inputswitch {
+        display: inline-block;
+        width: auto;
+        height: auto;
+
+        .p-hidden-accessible {
+            @include switch-container;
+
+            &:has(input[type='checkbox']) {
+                @include switch-slider;
+            }
+
+            &:has(input[type='checkbox']:hover) {
+                @include switch-slider('hover');
+            }
+
+            &:has(input[type='checkbox']:checked) {
+                @include switch-slider('checked');
+            }
+
+            &:has(input[type='checkbox']:hover:checked) {
+                @include switch-slider('hover-checked');
+            }
+
+            &:has(input[type='checkbox']:focus-visible) {
+                @include switch-slider('focus');
+            } 
+        
+            &:has(input.is-focused)::before {
+                outline: none !important;
+            } 
+        }
+    }
+
+    .p-inputswitch-slider {
+        display: none;
+    }
     .p-inputswitch-wrapper {
         display: flex;
         align-items: center;
@@ -15,60 +53,4 @@
         }
     }
     
-    .p-inputswitch {
-        display: block;
-    
-        &:has(input:focus-visible) {
-            @include button-focus;
-            border-radius: 100rem;
-            border-color: transparent;
-        } 
-    
-        &:has(input.is-focused) {
-            outline: none !important;
-        } 
-    }
-    
-    @keyframes animateSwitchHandle {
-        0% {
-            width: $inputSwitchHandleWidth;
-            left: .4rem;
-        }
-        33% {
-            width: 2.2rem;
-            left: .4rem;
-        }
-        66% {
-            width: 2.2rem;
-            left: 1.3rem;
-        }
-        100% {
-            width: $inputSwitchHandleWidth;
-            left: 1.9rem;
-        }
-    }
-    
-    
-    .p-inputswitch-slider {
-        &::before {
-            left: .4rem;
-            height: 1.6rem;
-            width: 1.6rem;
-            border-radius: 100rem;
-            transform: none;
-            padding-left: 0;
-            
-            .p-inputswitch:not(.p-inputswitch-checked) & {
-                transition: left .2s, width .2s,  padding-left .2s .1s;
-            }
-                
-            .p-inputswitch-checked & {
-                width: 1rem;
-                padding-left: .6rem;
-                left: 1.9rem;
-                transition: padding-left .2s, left .2s .1s, width .2s .1s;
-            }
-        }
-       
-    }
 }

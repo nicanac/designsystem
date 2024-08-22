@@ -1,0 +1,7 @@
+[data-bs-theme="dark"] {
+        color-scheme: dark;
+      
+        @each $key, $val in $theme-colors {
+          --theme-#{$key}: #{get-in-map($val, "dark")};
+        }
+}

@@ -12,7 +12,10 @@
 @import 'card';
 @import 'carousel';
 @import 'chip';
-@import 'datatable';
+@layer inf-ngDatatable {
+    @import 'datatable';
+}  
+@import 'datatable-variations';
 @import 'dialog';
 @import 'divider';
 @import 'dropdown-overlay';
@@ -21,6 +24,7 @@
 @import 'form';
 @import 'form-inline';
 @import 'header-user-button';
+@import 'inf-icon';
 @import 'input-checkbox-radiobutton';
 @import 'input-date-time-picker';
 @import 'input-dropdown';

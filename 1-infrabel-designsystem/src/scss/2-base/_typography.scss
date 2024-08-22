@@ -5,6 +5,7 @@
   font-weight: 500;
   margin-top: 0;
   margin-bottom: 0.5em;
+  line-height: normal;
 }
 
 @mixin title($hx) {
@@ -73,6 +74,7 @@
 p {
   margin-top: 0;
   line-height: 1.45;
+  margin-bottom: var(--spacing-l);
 }
 
 strong, b, .bold {
