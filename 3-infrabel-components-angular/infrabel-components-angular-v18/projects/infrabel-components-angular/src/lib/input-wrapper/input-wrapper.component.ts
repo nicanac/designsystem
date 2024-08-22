@@ -8,6 +8,7 @@ import {
   TemplateRef,
   computed,
   contentChild,
+  contentChildren,
   effect,
   inject,
   input,
@@ -15,13 +16,15 @@ import {
 } from '@angular/core';
 import { ButtonDirective } from 'primeng/button';
 import { TooltipModule } from 'primeng/tooltip';
-import { FirstCapPipe } from '../pipes/first-cap.pipe';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { InfUtils } from '../inf-utils';
 import { FormControlName, NgModel } from '@angular/forms';
 import { fromEvent, Subscription } from 'rxjs';
-import { CalendarComponent } from '../calendar/calendar.component';
 import { Dropdown } from 'primeng/dropdown';
+import { RadioButton } from 'primeng/radiobutton';
+import { Checkbox } from 'primeng/checkbox';
+import { FirstCapPipe } from '../pipes/first-cap.pipe';
+import { CalendarComponent } from '../calendar/calendar.component';
+import { InfUtils } from '../inf-utils';
 
 /**
  * Represents the InputWrapperComponent class.
@@ -50,6 +53,8 @@ export class InputWrapperComponent {
   className = 'input-wrapper';
   destroy$ = InfUtils.destroy();
   cal = contentChild<CalendarComponent>('cal');
+  radio = contentChildren<RadioButton>('radio');
+  checkbox = contentChildren<Checkbox>('checkbox');
   dd = contentChild<Dropdown>('dd');
 
   /**
@@ -183,7 +188,7 @@ export class InputWrapperComponent {
   /**
    * The reference to the input element.
    */
-  protected inputEl: HTMLElement;
+  protected inputEls: HTMLElement[];
   /**
    * Represents a subscription to an observable.
    */
@@ -256,6 +261,46 @@ export class InputWrapperComponent {
   }
 
   /**
+   * Sets the aria-describedby attribute for the input element.
+   * This method is responsible for setting the aria-describedby attribute
+   * on the input element based on the provided conditions.
+   * If the showDescribedBy method returns false or if the aria-describedby
+   * attribute is already set, this method will return early.
+   * Otherwise, it will set the aria-describedby attribute on the input element
+   * and subscribe to the blur event to update the isInputDirty flag.
+   */
+  protected setAriaDescribedby() {
+    if (!this.showDescribedBy() || this.isAriaSet) return;
+    setTimeout(() => {
+      const inputEl = this.doc.getElementById(this.labelFor());
+      this.inputEls = inputEl ? [inputEl] : null;
+      const ariaDescribedby = this.ariaDescribedby();
+      if (!this.inputEls && (this.radio() || this.checkbox())) {
+        const elementsList = this.radio() ?? this.checkbox();
+        this.inputEls = elementsList.map((r) => r.inputViewChild.nativeElement);
+      }
+
+      if (!this.inputEls || !ariaDescribedby) return;
+
+      this.inputEls.forEach((element) => {
+        this.renderer.setAttribute(
+          element,
+          'aria-describedby',
+          ariaDescribedby,
+        );
+        if (!this.cal()) {
+          fromEvent(element, 'blur')
+            .pipe(this.destroy$())
+            .subscribe(() => {
+              this.isInputDirty.set(true);
+            });
+        }
+      });
+    }, 150);
+    this.isAriaSet = true;
+  }
+
+  /**
    * Switches the input classes based on the provided predicate.
    * Adds the `toAdd` class and removes the `toRemove` class if the predicate is true,
    * otherwise adds the `toRemove` class and removes the `toAdd` class.
@@ -269,40 +314,11 @@ export class InputWrapperComponent {
     toAdd: string,
     toRemove: string,
   ) {
-    if (!this.inputEl) return;
-    this.renderer.addClass(this.inputEl, predicate ? toAdd : toRemove);
-    this.renderer.removeClass(this.inputEl, predicate ? toRemove : toAdd);
-  }
-
-  /**
-   * Sets the aria-describedby attribute for the input element.
-   * This method is responsible for setting the aria-describedby attribute
-   * on the input element based on the provided conditions.
-   * If the showDescribedBy method returns false or if the aria-describedby
-   * attribute is already set, this method will return early.
-   * Otherwise, it will set the aria-describedby attribute on the input element
-   * and subscribe to the blur event to update the isInputDirty flag.
-   */
-  private setAriaDescribedby() {
-    if (!this.showDescribedBy() || this.isAriaSet) return;
-    setTimeout(() => {
-      this.inputEl = this.doc.getElementById(this.labelFor());
-      const ariaDescribedby = this.ariaDescribedby();
-      if (!this.inputEl || !ariaDescribedby) return;
-
-      this.renderer.setAttribute(
-        this.inputEl,
-        'aria-describedby',
-        ariaDescribedby,
-      );
-      if (!this.cal())
-        fromEvent(this.inputEl, 'blur')
-          .pipe(this.destroy$())
-          .subscribe(() => {
-            this.isInputDirty.set(true);
-          });
-    }, 150);
-    this.isAriaSet = true;
+    if (!this.inputEls || !this.inputEls.length) return;
+    this.inputEls.forEach((element) => {
+      this.renderer.addClass(element, predicate ? toAdd : toRemove);
+      this.renderer.removeClass(element, predicate ? toRemove : toAdd);
+    });
   }
 }
 
