@@ -5,6 +5,7 @@ import { Button } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
+import { RadioButtonModule } from 'primeng/radiobutton';
 
 @Component({
   selector: 'reactive-form-demo',
@@ -16,6 +17,7 @@ import { InputWrapperComponent } from '../../../../../../infrabel-components-ang
     JsonPipe,
     ReactiveFormsModule,
     InputTextModule,
+    RadioButtonModule,
   ],
   templateUrl: './reactive-form-demo.component.html',
   styleUrl: './reactive-form-demo.component.scss',
@@ -24,6 +26,7 @@ export class ReactiveFormDemoComponent {
   reactiveFormGroup = this.formBuilder.group({
     requiredInputFormValue: [null, Validators.required],
     requiredInputContentFormValue: [null, Validators.required],
+    requiredRadio: [null, Validators.required],
   });
 
   submittedReactive = false;

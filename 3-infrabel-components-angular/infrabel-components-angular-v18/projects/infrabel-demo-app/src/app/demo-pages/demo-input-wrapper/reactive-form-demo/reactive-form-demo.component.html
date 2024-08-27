@@ -48,6 +48,28 @@
     </ng-template>
   </inf-input-wrapper>
 
+  <inf-input-wrapper
+    labelText="Required radio with errorText"
+    labelFor="required-radio-form-reactive"
+    errorText="This field is required."
+    successText="This field is valid."
+  >
+    <p-radioButton
+      #radio
+      value="1"
+      label="Option 1"
+      inputId="option1"
+      formControlName="requiredRadio"
+    />
+    <p-radioButton
+      #radio
+      value="2"
+      label="Option 2"
+      inputId="option2"
+      formControlName="requiredRadio"
+    />
+  </inf-input-wrapper>
+
   <!-- BUTTONS -->
   <div class="button-group">
     <p-button

@@ -27,11 +27,6 @@
       class="input-helper"
       [ngClass]="{ '--right': descriptionRight() }"
     >
-      @if (descriptionContent()) {
-        <ng-container [ngTemplateOutlet]="descriptionContent()"></ng-container>
-      } @else if (descriptionText()) {
-        <p>{{ descriptionText() }}</p>
-      }
       @if (isCustomDirty() || isInputDirty()) {
         @if (errorContent() && !isCustomValid() && !isInputValid()) {
           <i class="fa-regular fa-exclamation --error"></i
@@ -46,6 +41,10 @@
           <i class="fa-regular fa-check --success"></i>
           <p>{{ successText() }}</p>
         }
+      } @else if (descriptionContent()) {
+        <ng-container [ngTemplateOutlet]="descriptionContent()"></ng-container>
+      } @else if (descriptionText()) {
+        <p>{{ descriptionText() }}</p>
       }
     </div>
   }
