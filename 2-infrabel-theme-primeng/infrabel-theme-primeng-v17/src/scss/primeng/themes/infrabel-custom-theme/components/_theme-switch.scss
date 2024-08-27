@@ -1,71 +1,23 @@
 inf-theme-switch p-inputSwitch {
   display: flex;
 
-  .p-inputswitch {
-    display: inline-block;
+  .p-hidden-accessible {
+    @include theme-switch;
 
-    .p-inputswitch-slider {
-      color: var(--theme-text);
-      border: solid 1px var(--theme-disabled-text);
-      background-color: transparent;
+    &:hover {
+        @include theme-switch('hover');
+    }
 
-      &:hover {
-        border-color: currentColor;
-      }
+    &:has(input[type="checkbox"]:checked) {
+        @include theme-switch('checked');
+    }
 
-      &::before,
-      &::after {
-        position: absolute;
-        display: block;
-        top: 50%;
-        right: 0.4rem;
-        bottom: auto;
-        left: auto;
-        transform-origin: center center;
-
-        font-family: "Font Awesome 6 Pro";
-        font-weight: 900;
-        color: currentColor;
-        background-color: transparent;
-        width: $inputSwitchHandleWidth;
-        height: $inputSwitchHandleHeight;
-        border-radius: 0;
-        transition-property: transform;
-        transition-timing-function: linear;
-        transition-duration: 0.4s;
-        margin-top: 0;
-        animation: none;
-      }
+    &:has(input[type="checkbox"]:focus-visible) {
+      @include theme-switch('focus');
 
       &::before {
-        content: "\f186";
-        opacity: 0;
-        transform: translate(0, -50%) rotate(45deg);
+        outline: none;
       }
-      &::after {
-        content: "\e0c9";
-        opacity: 1;
-        transform: translate(0, -50%) rotate(0deg);
-      }
-    }
-    
-    &.p-inputswitch-checked {
-      .p-inputswitch-slider {
-        &::before {
-          opacity: 1;
-          transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(0deg);
-        }
-        &::after {
-          opacity: 0;
-          transform: translate(calc(($inputSwitchHandleWidth - 0.2rem) * -1), -50%) rotate(-45deg);
-        }
-      }
-    }
-  }
-
-  .p-inputswitch:hover {
-    .p-inputswitch-slider {
-      background-color: var(--theme-menu-item-hover-surface);
     }
   }
 }

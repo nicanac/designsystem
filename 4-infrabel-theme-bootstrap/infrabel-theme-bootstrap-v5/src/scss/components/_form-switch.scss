@@ -34,5 +34,8 @@
     &:has(input[type='checkbox']:checked:hover) .form-switch-container {
         @include switch-slider('hover-checked')
     }
+    &:has(input[type='checkbox']:focus-visible) .form-switch-container {
+        @include switch-slider('focus')
+    }
 
 }

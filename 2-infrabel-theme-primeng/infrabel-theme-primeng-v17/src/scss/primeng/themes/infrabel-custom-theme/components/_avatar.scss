@@ -1,34 +1,21 @@
-.p-avatar {
+p-avatar {
     display: inline-flex;
-    @include make-circle-avatar;
-    border-radius: 50%;
-    overflow: hidden;
-    text-transform: uppercase;
-    user-select: none;
-    background-color: var(--theme-bg-items-hover);
-    @include text-small;
+}
+
+.p-avatar {
+    @include avatar;
     
-    &:has(img) {
-        border: solid var(--color-white) 1px;
-    }
-    
-    &,
     .p-avatar-icon {
         line-height: 1;
-        font-size: var(--fz-text-s);
+        font-size: 1em;
     }
     
     &.p-avatar-lg {
         @include make-circle-avatar('m');
-        
-        .p-avatar-icon {
-            font-size: var(--fz-text-s);
-        }
     }
     
     &.p-avatar-xl {
         @include make-circle-avatar('xl');
-        font-size: var(--fz-text-l);
 
         .p-avatar-icon {
             font-size: 2rem;
@@ -39,9 +26,4 @@
         background-color: var(--color-cyan);
         color: var(--color-white)
     }
-}
-
-
-p-avatar {
-    display: inline-flex;
 }
