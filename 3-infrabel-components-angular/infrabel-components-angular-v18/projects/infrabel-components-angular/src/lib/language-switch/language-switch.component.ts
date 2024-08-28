@@ -99,7 +99,8 @@ export class LanguageSwitchComponent implements OnInit {
    * Sets the selected language and updates the component.
    * @param val - The selected language.
    */
-  @Input() set selectedLang(val: string) {
+  @Input() set selectedLang(val: string | undefined) {
+    if (!val) return;
     this.languageService.setLanguage(val);
     this.changeLang();
   }

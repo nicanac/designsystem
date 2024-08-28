@@ -169,7 +169,7 @@ export class InfTableActionComponent implements AfterViewInit {
       .pipe(this.destroy$())
       .subscribe({
         next: (undoAction: (() => void) | undefined) => {
-          this.toaster()?.showToast(
+          this.toaster()?.add(
             ToastSeverity.INFO,
             'Action completed',
             null,
@@ -182,7 +182,7 @@ export class InfTableActionComponent implements AfterViewInit {
         },
         error: (error) => {
           console.error('Action execution failed', error);
-          this.toaster()?.showToast(
+          this.toaster()?.add(
             ToastSeverity.ERROR,
             'Action failed',
             'An error occurred while executing the action.',

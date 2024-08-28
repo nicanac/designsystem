@@ -112,6 +112,7 @@
       }
     },
     "required": "Le champ {{fieldName}} est requis",
+    "valid": "Le champ {{fieldName}} est valide",
     "and": "et",
     "password": {
       "show": "Montrer le mot de passe",

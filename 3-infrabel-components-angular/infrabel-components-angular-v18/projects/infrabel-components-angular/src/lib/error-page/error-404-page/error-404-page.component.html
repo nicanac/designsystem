@@ -15,11 +15,12 @@
         [innerHTML]="t(text)"
       ></p>
     }
-    <p-button
-      class="mt-xl"
-      [label]="t(buttonText)"
+    <a
+      class="mt-xl p-button"
       [routerLink]="[buttonLink]"
-    ></p-button>
+    >
+      {{ t(buttonText) }}
+    </a>
   </div>
 
   <div class="error-page-image-container --background --{{ imageTopClass }}">
@@ -42,3 +43,4 @@
     />
   </div>
 </ng-container>
+
