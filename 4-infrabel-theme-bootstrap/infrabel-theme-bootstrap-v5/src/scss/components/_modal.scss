@@ -1,0 +1,74 @@
+.modal {
+    padding-left: var(--main-grid-margin) !important;
+    padding-right: var(--main-grid-margin) !important;
+}
+.modal-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    @include make-modal-container;
+    
+    .modal-dialog--warning & {
+        @include make-modal-container('warning');
+
+        .modal-header {
+            color: var(--theme-functional-warning);
+        }
+    }
+    
+    .modal-dialog--danger &, .modal-dialog--error & {
+        @include make-modal-container('error');
+
+        .modal-header {
+            color: var(--theme-functional-error);
+        }
+    }
+}
+
+
+.modal-header,
+.modal-body,
+.modal-footer {
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.modal-header {
+    @include make-modal-header;
+
+    .btn-close {
+        @include modal-close-button;
+        margin-left: auto;
+        transform: translateX(.5rem);
+    }
+}
+
+.modal-body {
+    @include make-modal-content;
+}
+
+.modal-footer {
+    @include make-modal-footer;
+}
+
+.modal-backdrop {
+    background-color: transparent;
+    --bs-backdrop-opacity: 1;
+}
+
+.modal-title {
+    @include title('h5');
+    margin-bottom: 0;
+}
+
+body.modal-open {
+    padding-right: 0 !important;
+}

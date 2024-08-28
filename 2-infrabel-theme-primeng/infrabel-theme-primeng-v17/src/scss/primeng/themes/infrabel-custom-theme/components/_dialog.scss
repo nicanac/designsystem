@@ -3,42 +3,27 @@
     width: 100%;
     margin-left: var(--main-grid-margin);
     margin-right: var(--main-grid-margin);
-    padding: var(--spacing-xxl);
-    background-color: var(--theme-bg-page-lvl-100);
-    border-radius: var(--radius-l);
-
-    @include media('min', 'phone') {
-      max-width: 35rem;
-    }
+    @include make-modal-container;
 
       .--dialog-popup-warning & {
-          border-left: solid 4px var(--theme-functional-warning);
+        @include make-modal-container('warning');
       }
 
       .--dialog-popup-error & {
-        border-left: solid 4px var(--theme-functional-error);
+          @include make-modal-container('error');
       } 
 
-      outline: solid var(--theme-overlay-transparent) 150vw;
 }
 
 
 .p-dialog-mask {
   background-color: transparent;
   pointer-events: auto;
+  animation: none;
 }
 
 .p-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--spacing-s);
-  @include title(h5);
-  padding: 0;
-  margin-bottom: 0;
-  width: 100%;
-  border: none;
-  background-color: transparent;
+  @include make-modal-header;
 
   .--dialog-popup-warning & {
       color: var(--theme-functional-warning);
@@ -51,33 +36,11 @@
 }
 
 .p-dialog-content {
-  @include text-small;
-  margin-top: var(--spacing-m);
-  background-color: transparent;
-  padding: 0;
-  overflow: visible;
-
-  p {
-    margin-top: 0;
-
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
+  @include make-modal-content;
 }
 
 .p-dialog-footer {
-  @include make-btn-group;
-  justify-content: flex-end;
-  background-color: transparent;
-  padding: 0;
-  padding-top: var(--spacing-xxl);
-  margin-top: var(--spacing-xxl);
-  border-top: solid 1px var(--theme-border-divider);
-
-  button, a {
-    margin: 0;
-  }
+  @include make-modal-footer;
 }
 
 .p-resizable-handle {
@@ -90,29 +53,8 @@ margin-left: auto;
 }
 
 .p-dialog-header-close {
-display: flex;
-align-items: center;
-justify-content: center;
-width: 2.4rem;
-height: 2.4rem;
-padding: 0;
-transform: translateX(.5rem);
-border-radius: 50%;
-
-  &, &:hover, &:focus, &:focus-visible {
-    background-color: transparent;
-  }
-
-  &:focus-visible {
-    @include button-focus;
-  }
-  
-  &::after {
-    content:"\f00d";
-    font-family: 'Font Awesome 6 Pro';
-    color: var(--theme-text);
-    
-  }
+  @include modal-close-button;
+  transform: translateX(.5rem);
 
   &:has(.p-dialog-header-close-icon:empty) {
     display: none;
@@ -123,23 +65,3 @@ border-radius: 50%;
     display: none;
   }
 }
-
-// .p-dialog-backdrop {
-//   position: absolute;
-//   top: 50%;
-//   left: 50%;
-//   transform: translate(-50%, -50%);
-//   display: block;
-//   width: 100vw;
-//   height: 100dvh;
-//   background-color: red;
-//   z-index: -100;
-
-//   button {
-//     width: 100%;
-//     height: 100%;
-//     border-radius: 0;
-//     background-color: transparent;
-//     cursor: default;
-//   }
-// }

@@ -1,34 +1,140 @@
 <section class="demo-section">
-    <h1 class="section-title">Navigation</h1>
-    <h2 class="section-title --subtitle">Footer</h2>
+  <h1 class="section-title">Overlays</h1>
+  <h2 class="section-title --subtitle">Popup dialog</h2>
+  <div class="section-box">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal1">
+      <i class="fa fa-icons"></i>
+      Closable modal
+    </button>
+  </div>
+  <div class="section-box">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal2">
+      <i class="fa fa-icons"></i>
+      Not closable modal
+    </button>
+  </div>
+  <div class="section-box">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal3">
+      <i class="fa fa-icons"></i>
+      Warning popup
+    </button>
+  </div>
+  <div class="section-box">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal4">
+      <i class="fa fa-icons"></i>
+      Error popup
+    </button>
+  </div>
+  <div class="section-box">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal5">
+      <i class="fa fa-icons"></i>
+      No action
+    </button>
+  </div>
+</section>
 
-    <!-- <div class="section-box --large">
-        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            <i class="fa fa-icons"></i>
-            With close icon
-        </button>
-    </div> -->
-  </section>
+
   
-  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-    Launch demo modal
-  </button>
-  
-  <!-- Modal -->
-  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          ...
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-primary">Save changes</button>
-        </div>
+    
+<!-- Modal 1 - closable -->
+<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Title comes here</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus nunc ac.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Button</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Button</button>
       </div>
     </div>
   </div>
+</div>
+
+<!-- Modal 2 - Not closable -->
+<div class="modal fade" id="exampleModal2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="fa fa-icons"></span>
+        <h5 class="modal-title" id="exampleModalLabel">Title comes here</h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus nunc ac.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Button</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Button</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3 - Warning -->
+<div class="modal fade" id="exampleModal3" tabindex="-1" data-bs-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog--warning">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="fa fa-icons"></span>
+        <h5 class="modal-title" id="exampleModalLabel">Title comes here</h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus nunc ac.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Button</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Button</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal 4 - Danger -->
+<div class="modal fade" id="exampleModal4" tabindex="-1" data-bs-backdrop="static" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog--danger">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="fa fa-icons"></span>
+        <h5 class="modal-title" id="exampleModalLabel">Title comes here</h5>
+      </div>
+      <div class="modal-body">
+        <p>
+          Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus nunc ac.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Button</button>
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Button</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal 1 - No action -->
+<div class="modal fade" id="exampleModal5" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Title comes here</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus nunc ac.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

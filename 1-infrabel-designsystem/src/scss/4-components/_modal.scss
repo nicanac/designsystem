@@ -1,0 +1,114 @@
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin make-modal-container ($properties : 'default') {
+    @if($properties == 'default') {
+        width: 100%;
+        padding: var(--spacing-xxl);
+        background-color: var(--theme-bg-page-lvl-100);
+        border-radius: var(--radius-l);
+        outline: solid var(--theme-overlay-transparent) 150vw;
+        max-height: none;
+        margin-top: 0;
+        margin-bottom: 0;
+        line-height: normal;
+        box-shadow: var(--shadow-l);
+        border: none;
+
+        @include media('min', 'phone') {
+            max-width: 35rem;
+          }
+    }
+    @else if($properties == 'warning') {
+        border-left: solid 4px var(--theme-functional-warning);
+    }
+    @else if($properties == 'error') {
+        border-left: solid 4px var(--theme-functional-error);
+    }
+}
+
+@mixin make-modal-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: var(--spacing-s);
+    width: 100%;
+    padding: 0;
+    line-height: normal;
+    margin-bottom: 0;
+    border: none;
+    background-color: transparent;
+    @include title('h5');
+}
+
+
+@mixin make-modal-content {
+    @include text-small;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--spacing-xxl);
+    padding-right: var(--spacing-xxl);
+    margin-right: calc(#{var(--spacing-xxl)} * -1);
+    margin-left: calc(#{var(--spacing-xxl)} * -1);
+    margin-top: var(--spacing-m);
+    max-height: calc(100vh - 40rem);
+    overflow-y: auto;
+    @include make-custom-scrollbar;
+    background-color: transparent;
+
+    
+    p:first-child {
+        margin-top: 0;
+    }
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@mixin make-modal-footer {
+    @include make-btn-group('right');
+    padding: 0;
+    padding-top: var(--spacing-xxl);
+    margin-top: var(--spacing-xxl);
+    margin-bottom: 0;
+    border-top: solid 1px var(--theme-border-divider);
+    background-color: transparent;
+
+    
+    a, button {
+        margin: 0;
+    }
+}
+
+
+@mixin modal-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: none;
+    background-image: none;
+    font-size: var(--fz-text-s);
+    color: var(--theme-text);
+    filter: none;
+    opacity: 1;
+
+    &, &:hover, &:focus, &:focus-visible {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+     @include button-focus;
+    }
+    
+    &::after {
+    content:"\f00d";
+    font-family: 'Font Awesome 6 Pro';
+    color: inherit;
+    }
+}
