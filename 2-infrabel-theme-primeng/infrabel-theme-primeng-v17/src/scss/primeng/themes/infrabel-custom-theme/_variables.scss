@@ -4,6 +4,9 @@ $primaryDarkColor: #213A53;
 $primaryDarkerColor: #2D3B43;
 $primaryTextColor: #213A53;
 
+$fa-style: 400;
+$fa-font-path: "../../../../assets/fonts" !default;
+
 // Mandatory Designer Variables 
 @import "./variables/general";
 @import "./variables/form";
