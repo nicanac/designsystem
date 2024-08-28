@@ -1,0 +1,25 @@
+.notification-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .1rem;
+    font-size: var(--fz-text-xs);
+    color: color('white');
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 10rem;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    background-image: none;
+    background-color: var(--theme-functional-error);
+
+    .btn &,
+    .btn-icon & {
+        position: absolute;
+        top: .6rem;
+        right: .4rem;
+        transform: translate(50%, -50%);
+        transform-origin: 100% 0;
+        margin: 0;
+    }
+}

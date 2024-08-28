@@ -1,0 +1,21 @@
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin make-badge-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    height: 2.4rem;
+    padding: 0 var(--spacing-s);
+    @include text-xs;
+    line-height: 1;
+    color: var(--theme-text-subdued);
+    border: solid currentColor 1px;
+    background-color: var(--theme-bg-page-lvl-100);
+    background-image: none;
+    border-radius: 100rem;
+
+    * {
+        color: currentColor;
+    }
+}

@@ -1,14 +1,6 @@
 .p-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-s);
-    height: 2.4rem;
-    padding: 0 var(--spacing-s);
-    @include text-xs;
-    line-height: 1;
+    @include make-badge-chip;
     color: var(--theme-primary);
-    border: solid currentColor 1px;
-    background-color: var(--theme-bg-page-lvl-100);
 
     .p-chip-text {
         line-height: 1;

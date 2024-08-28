@@ -1,0 +1,48 @@
+// Mixins
+// ----------------------------------------------------------------
+
+
+@mixin pagination-item ($properties : 'base') {
+    @if $properties == 'base' {
+        display: inline-flex;
+        flex-grow: 0;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin: var(--spacing-xs);
+        padding: 0;
+        height: 4.8rem;
+        width: 4.8rem;
+        min-width: 4.8rem;
+        overflow: hidden;
+        border-radius: 50%;
+        border: solid transparent 1px;
+        color: var(--theme-text);
+        background-color: transparent;
+        background-image: none;
+        @include text-default;
+        text-decoration: none;
+        line-height: 1;
+        user-select: none;
+        cursor: pointer;
+    }
+    @else if $properties == 'hover' {
+        background: var(--theme-bg-items-hover);
+        border-color: transparent;
+    }
+    @else if $properties == 'active' {
+        background-color: var(--theme-paginator-item-active-surface);
+        color: var(--theme-text);
+        border-color: var(--theme-border-divider);
+    }
+    @else if $properties == 'focus' {
+        @include button-focus;
+        background-color:var(--theme-bg-items-hover);
+        border-color: transparent;
+    }
+    @else if $properties == 'disabled' {
+        color: var(--theme-disabled-text);
+        pointer-events: none;
+    }
+}
