@@ -176,6 +176,8 @@ $fa-var-backward-fast: \f049;
 $fa-var-fast-backward: \f049;
 $fa-var-backward-step: \f048;
 $fa-var-step-backward: \f048;
+$fa-var-ban: \f05e;
+$fa-var-cancel: \f05e;
 $fa-var-bars-progress: \f828;
 $fa-var-tasks-alt: \f828;
 $fa-var-basket-shopping: \f291;
@@ -218,6 +220,8 @@ $fa-var-university: \f19c;
 $fa-var-bullhorn: \f0a1;
 $fa-var-bullseye: \f140;
 $fa-var-calendar: \f133;
+$fa-var-calendar-check: \f274;
+$fa-var-calendar-circle-exclamation: \e46e;
 $fa-var-calendar-days: \f073;
 $fa-var-calendar-alt: \f073;
 $fa-var-camera: \f030;
@@ -1121,6 +1125,8 @@ $fa-icons: (
   "fast-backward": $fa-var-fast-backward,
   "backward-step": $fa-var-backward-step,
   "step-backward": $fa-var-step-backward,
+  "ban": $fa-var-ban,
+  "cancel": $fa-var-cancel,
   "bars-progress": $fa-var-bars-progress,
   "tasks-alt": $fa-var-tasks-alt,
   "basket-shopping": $fa-var-basket-shopping,
@@ -1163,6 +1169,8 @@ $fa-icons: (
   "bullhorn": $fa-var-bullhorn,
   "bullseye": $fa-var-bullseye,
   "calendar": $fa-var-calendar,
+  "calendar-check": $fa-var-calendar-check,
+  "calendar-circle-exclamation": $fa-var-calendar-circle-exclamation,
   "calendar-days": $fa-var-calendar-days,
   "calendar-alt": $fa-var-calendar-alt,
   "camera": $fa-var-camera,
@@ -1940,14 +1948,5 @@ $fa-brand-icons: (
   "youtube": $fa-var-youtube,
 );
 
-
 $fa-custom-icons: (
-);
-
-
-$iconstest: (
-"yammer": $fa-var-yammer,
-"yarn": $fa-var-yarn,
-"yelp": $fa-var-yelp,
-"youtube": $fa-var-youtube,
 );
