@@ -1,15 +1,7 @@
 
-# Infrabel Angular Project Setup Guide
+# Infrabel Design System Setup Guide
 
-## 1. Install Angular CLI
-
-Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:
-
-```bash
-npm install -g @angular/cli
-```
-
-## 2. Set Up Infrabel feed
+## 1. Set Up Infrabel feed
 
 ### Windows:
 
@@ -70,9 +62,103 @@ npm install -g @angular/cli
    //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn't use the value
    ```
 
-## 3. Install and usage
 
- This package serves as the base style for the Infrabel-component library and is not intended to be used independently. In other words, it is designed to work in conjunction with the PrimeNG and Infrabel-component libraries.
+
+
+## 2. Install and Usage
+### 1. NPM install
+1. Install Angular CLI
+
+Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:
+
+```bash
+npm install -g @angular/cli
+```
+
+2. Install the packages:  `npm i @infrabel/infrabel-designsystem`
+
+- infrabel-theme-primeng: This package contains the customized PrimeNG theme.
+- infrabel-components-angular: This package contains the customized components.
+
+
+_Notice:_ you might have to change the base href to `"./"`
+### 2. in angular.json
+
+- In both "assets", add:
+```
+{
+  "glob": "**/*",
+  "input": "node_modules/@infrabel/infrabel-designsystem/assets/images",
+  "output": "assets/images"
+},
+```
+First is for some css, second is for translations
+	
+- Add in both "styles" array before _**"src/styles.scss"**_:  
+            
+```
+  "@infrabel/infrabel-designsystem/styles.css",
+```
+
+If you decided to use scss in your project, the result should be:
+       v
+```
+"assets": [
+  "src/favicon.ico",
+  "src/assets",
+  {
+    "glob": "**/*",
+    "input": "node_modules/@infrabel/infrabel-designsystem/assets/images",
+    "output": "assets/images"
+  },
+],
+"styles": [
+  "@infrabel/infrabel-designsystem/styles.css",
+  "src/styles.scss"
+]
+```
+### 2. Usage in Plain HTML
+
+If you need to use the styles provided by this package in a plain HTML file, follow these steps:
+
+1. **Include the CSS:**
+
+   In your HTML file, you can include the compiled CSS from this package (usually found in your project's `node_modules` directory after installation):
+
+   ```html
+   <link rel="stylesheet" href="node_modules/@infrabel/infrabel-designsystem/styles.css">
+   ```
+
+2. **Use the HTML Structure:**
+
+   Use the appropriate HTML structure required by the Infrabel-component library. Here's a basic example:
+
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Infrabel Component Example</title>
+       <link rel="stylesheet" href="node_modules/@infrabel/infrabel-designsystem/styles.css">
+   </head>
+   <body>
+       <div class="infrabel-component">
+           <!-- Your component structure goes here -->
+           <p>Welcome to Infrabel</p>
+       </div>
+   </body>
+   </html>
+   ```
+
+3. **Serve the HTML File:**
+
+   You can serve this HTML file using a local server or open it directly in a browser to see the styles applied.
+
+This approach allows you to use the styles from the Infrabel-component library in a plain HTML context without needing the full Angular setup.
+(If you decided to use css, just change src/styles.scss to src/styles.css).
+
+This package serves as the base style for the Infrabel-component library and is not intended to be used independently. In other words, it is designed to work in conjunction with the PrimeNG and Infrabel-component libraries.
 
 To use this package, you need to follow the installation instructions provided for the Infrabel-component library. It is important to note that this package alone cannot be used effectively without the other dependencies and configurations provided by the Infrabel-component library.
 
