@@ -1,1 +1,198 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h2 class="section-title">List & Tables</h2>
+    <h3 class="section-title --subtitle">Listbox</h3>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li class="listbox-item">
+                    <span class="listbox-item-content">Item <%= i %> </span>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li id="itemA<%= i %>" class="listbox-item">
+                    <span class="listbox-item-content">Item <%= i %> </span>
+
+                    <div class="listbox-item-remove">
+                        <button class="btn-icon btn-icon-text" aria-label="Remove"
+                        onclick="document.getElementById('itemA<%= i %>').remove()">
+                            <i class="far fa-remove"></i>
+                        </button>
+                    </div>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+
+    <h3 class="section-title --subtitle">Listbox with icons</h3>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li class="listbox-item">
+                    <i class="fa fa-face-laugh"></i>
+                    <span class="listbox-item-content">Item <%= i %> </span>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li class="listbox-item">
+                    <div class="avatar avatar--xl">
+                        <i class="avatar-icon fa fa-user"></i>
+                    </div>
+                    <span class="listbox-item-content">
+                        
+                        <span class="listbox-item-content"> 
+                            Chloe Frazier 
+                            <small class="listbox-item-description">I-ICT5</small>
+                    </span>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+
+
+
+    
+    <h3 class="section-title --subtitle">Selectable Listbox</h3>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li id="itemB<%= i %>" class="listbox-item">
+                    <label class="list-item-checkbox">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxB<%= i %>" >
+                        </div>
+                    </label>
+                    <span  id="label-B<%= i %>" class="listbox-item-content">Item <%= i %> </span>
+                    <div class="listbox-item-meta">
+                        <i class="fa fa-comment-alt-captions"></i>
+                    </div>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li id="itemC<%= i %>" class="listbox-item">
+                    <label class="list-item-checkbox list-item-checkbox--hidden">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxC<%= i %>">
+                        </div>
+                    </label>
+                    <div class="avatar avatar--xl">
+                        <i class="avatar-icon fa fa-user"></i>
+                    </div>
+                    <span class="listbox-item-content">
+                        
+                        <span class="listbox-item-content"> 
+                            Chloe Frazier 
+                            <small class="listbox-item-description">I-ICT5</small>
+                    </span>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+
+
+    <h3 class="section-title --subtitle">Selectable Listbox + remove</h3>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li id="itemD<%= i %>" class="listbox-item">
+                    <label class="list-item-checkbox">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxB<%= i %>" >
+                        </div>
+                    </label>
+                    <span  id="label-B<%= i %>" class="listbox-item-content">Item <%= i %> </span>
+                    <div class="listbox-item-remove">
+                        <button class="btn-icon btn-icon-text" aria-label="Remove"
+                        onclick="document.getElementById('itemD<%= i %>').remove()">
+                            <i class="far fa-remove"></i>
+                        </button>
+                    </div>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <% for (var i = 0; i < 5; i++) { %>
+                <li id="itemF<%= i %>" class="listbox-item">
+                    <label class="list-item-checkbox list-item-checkbox--hidden">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="checkboxF<%= i %>">
+                        </div>
+                    </label>
+                    <div class="avatar avatar--xl">
+                        <i class="avatar-icon fa fa-user"></i>
+                    </div>
+                    <span class="listbox-item-content">
+                        
+                        <span class="listbox-item-content"> 
+                            Chloe Frazier 
+                            <small class="listbox-item-description">I-ICT5</small>
+                    </span>
+                    <div class="listbox-item-remove">
+                        <button class="btn-icon btn-icon-text" aria-label="Remove"
+                        onclick="document.getElementById('itemF<%= i %>').remove()">
+                            <i class="far fa-remove"></i>
+                        </button>
+                    </div>
+                </li>
+            <% }; %> 
+        </ul>
+    </div>
+
+
+    
+    <h3 class="section-title --subtitle">Disabled state</h3>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+                <li id="itemE<%= i %>" class="listbox-item">
+                    <label class="list-item-checkbox">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" disabled id="checkboxE<%= i %>" >
+                        </div>
+                    </label>
+                    <span  id="label-E<%= i %>" class="listbox-item-content">Item 0</span>
+                    <div class="listbox-item-meta">
+                        <i class="fa fa-comment-alt-captions"></i>
+                    </div>
+                </li>
+        </ul>
+    </div>
+    <div class="section-box --transparent">
+        <ul class="listbox">
+            <li id="itemF<%= i %>" class="listbox-item">
+                <label class="list-item-checkbox list-item-checkbox--hidden">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" disabled id="checkboxF<%= i %>">
+                    </div>
+                </label>
+                <div class="avatar avatar--xl">
+                    <i class="avatar-icon fa fa-user"></i>
+                </div>
+                <span class="listbox-item-content">
+                    
+                    <span class="listbox-item-content"> 
+                        Chloe Frazier 
+                        <small class="listbox-item-description">I-ICT5</small>
+                </span>
+                <div class="listbox-item-remove">
+                    <button class="btn-icon btn-icon-text" aria-label="Remove"
+                    onclick="document.getElementById('itemF<%= i %>').remove()">
+                        <i class="far fa-remove"></i>
+                    </button>
+                </div>
+            </li>
+    </div>
+</section>
