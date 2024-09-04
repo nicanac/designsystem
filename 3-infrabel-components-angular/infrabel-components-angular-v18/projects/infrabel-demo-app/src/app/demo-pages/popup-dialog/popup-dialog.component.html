@@ -1,10 +1,11 @@
 <section class="demo-section">
-  <h2 class="section-title">Popup dialog</h2>
+  <h1 class="section-title">Overlays</h1>
+  <h2 class="section-title --subtitle">Popup dialog</h2>
   <div class="section-box">
     <p-button
       (click)="withoutIconVisible = !withoutIconVisible"
       icon="far fa-icons"
-      label="With close icon"
+      label="Closable modal"
     ></p-button>
     <p-dialog 
       [(visible)]="withoutIconVisible" 
@@ -45,7 +46,7 @@
     <p-button
       (click)="withIconVisible = !withIconVisible"
       icon="far fa-icons"
-      label="With optional icon"
+      label="Not closable modal"
     ></p-button>
     <p-dialog
       [(visible)]="withIconVisible"
