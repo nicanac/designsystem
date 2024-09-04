@@ -6,101 +6,49 @@ p-tabview {
 .p-tabview {
     z-index: 0;
 }
+.p-tabview-nav-container {
+    @include make-tabs-container;
+    overflow: visible;
+}
+
+.p-tabview-nav {
+    border: none;
+    margin-bottom: 1px;
+}
+
 
 .p-tabview-nav-content {
-    padding: 2px;
-    margin-left: -2px;
-    margin-right: -2px;
-    margin-top: -2px;
+    padding: 0;
+    margin: 0;
+    margin-bottom: -1px;
 }
 
 .p-tabview-nav-link {
-    display: inline-flex;
-    justify-content: center;
-    gap: var(--spacing-xs);
-    padding: var(--spacing-s) var(--spacing-l);
-    height: 4.4rem;
-    min-width: 5.2rem;
-    border: none;
-    overflow: visible;
-    border-radius: var(--radius-m) var(--radius-m) 0 0; 
-    @include text-small;
-
-    &:is(button) {
-        background-color: transparent;
-        color: var(--theme-text-subdued);
-    }
-
+    @include make-tab-link;
     
-    &:hover {
-        color: var(--theme-primary);
-    }
-
-    &:focus-visible {
-        @include button-focus;
-        outline-offset: -1px;
-    }
-
     .p-disabled & {
-        color: var(--theme-disabled-text);
-        opacity: .7;
-
-        &::before {
-            background-color: var(--theme-disabled-border);
-            height: 1px;
-        }
-    }
-
-    &::before {
-        content: '';
-        width: 100%;
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background-color: transparent;
+        @include make-tab-link('disabled');
     }
 
     .p-highlight > & {
-        &::before {
-            background-color: var(--theme-primary);
-        }
+        @include make-tab-link('active');
     }
 }
 
 
 .p-tabview-nav-btn {
-    position: absolute;
-    top: calc(50% - .1rem);
-    transform: translate(0, -50%);
-    width: 4rem;
-    height: 4rem;
-    box-shadow: none;
-    overflow: visible;
+    @include make-tab-nav-button;
+
 
     path {
         fill: var(--theme-text);
     }
     
-    &::before {
-        content:'';
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 6rem;
-        background: linear-gradient(90deg, var(--tabview-background-color) 50%, transparent 100%);
-        z-index: -1;
-        pointer-events: none;
+    &.p-tabview-nav-prev {
+        @include make-tab-nav-button('prev');
     }
 
     &.p-tabview-nav-next {
-
-        &::before {
-            left: auto;
-            right: 0;
-            background: linear-gradient(-90deg, var(--tabview-background-color) 50%, transparent 100%);
-        }
+        @include make-tab-nav-button('next');
     }
 }
