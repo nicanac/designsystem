@@ -1,0 +1,130 @@
+@mixin card($properties : 'default') {
+
+    @if($properties == 'default'){
+        --card-padding : var(--spacing-l);
+        
+        @include media('min', 'phone') {
+             --card-padding : var(--spacing-xxl);
+         }
+    
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        width: 100%;
+        @include tile-base;
+    }
+    @else if($properties == 'tile'){
+        gap: var(--spacing-xl);
+        padding: var(--spacing-xl);
+        background-color: var(--theme-bg-items);
+        border-color: var(--theme-tile-border);
+    }
+    @else if($properties == 'row'){
+        flex-direction: row;
+        align-items: center;
+        min-height: 11.6rem;
+    }
+    @else if($properties == 'hover'){
+        @include tile-hover;
+    }
+    @else if($properties == 'active'){
+        @include tile-selected;
+    }
+    @else if($properties == 'focus'){
+        @include tile-focus;
+    }
+    @else if($properties == 'disabled'){
+        @include tile-disabled;
+    }
+}
+
+@mixin card-link{
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+}
+
+@mixin card-image($properties : 'default') {
+    @if($properties == 'default'){
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        margin-bottom: var(--card-padding);
+    }
+    @else if($properties == 'disabled'){
+        filter: grayscale(1);
+        opacity: .6;
+    }
+}
+
+
+@mixin card-body($properties : 'default') {
+    @if($properties == 'default'){
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        padding: var(--card-padding);
+        padding-top: 0;
+        @include text-small;
+    }
+}
+
+
+@mixin card-footer($properties : 'default') {
+    @if($properties == 'default'){
+        @include make-btn-group;
+        justify-content: flex-end;
+        padding-top: var(--card-padding);
+    }
+}
+
+
+@mixin card-badge($properties : 'default') {
+    @if($properties == 'default'){
+        position: absolute;
+        top: var(--card-padding);
+        left: var(--card-padding);
+        z-index: 1;
+    }
+}
+
+
+@mixin card-date($properties : 'default') {
+    @if($properties == 'default'){
+        @include text-small;
+        color: var(--theme-text-subdued);
+        margin: 0 var(--card-padding);
+        margin-bottom: var(--spacing-s);
+        line-height: 2rem;
+    }
+    @else if($properties == 'disabled'){
+        color: var(--theme-disabled-text);
+    }
+}
+
+
+@mixin card-righticon($properties : 'default') {
+    @if($properties == 'default'){
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translate(0, -50%);
+    }
+}
+
+@mixin card-icon-svg($properties : 'default') {
+    @if($properties == 'default'){
+    }
+    @else if($properties == 'disabled'){
+        filter: grayscale(1);
+        opacity: .5;
+
+        svg {
+            path, circle {
+                fill: var(--theme-disabled-text);
+            }
+        }
+    }
+}
