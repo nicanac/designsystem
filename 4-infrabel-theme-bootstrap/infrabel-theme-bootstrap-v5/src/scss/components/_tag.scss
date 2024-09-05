@@ -1,3 +1,9 @@
+.tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+}
+
 .tag {
     display: inline-flex;
     align-items: center;
@@ -28,11 +34,55 @@
         background-color: transparent;
     }
 
-    &.active {
+    &.active,
+    &:has(input:checked) {
         background-color: var(--theme-tag-active-surface);
         border-color: var(--theme-tag-active-border);
         color: var(--theme-tag-active-text);
+
+        &:hover {
+            background-color: var(--theme-tag-active-hover-surface);
+            border-color: var(--theme-tag-active-hover-border);
+            color: var(--theme-tag-active-hover-text);            
+        }
     }
+
+    &:is(button:not(:disabled)),
+    &:has(input:not(:disabled)) {
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--theme-tag-hover-surface);
+            border-color: var(--theme-tag-hover-border);
+            color: var(--theme-tag-hover-text);            
+        }
+    }
+  
+    &.disabled,
+    &:is(button:disabled),
+    &:has(input:disabled) {
+        background-color: var(--theme-tag-disabled-surface);
+        border-color: var(--theme-tag-disabled-border);
+        color: var(--theme-tag-disabled-text);
+        pointer-events: none;
+    }
+
+    &.active.disabled,
+    &:is(button.active:disabled),
+    &:has(input:checked:disabled) {
+        background-color: var(--theme-tag-active-disabled-surface);
+        border-color: var(--theme-tag-active-disabled-border);
+        color: var(--theme-tag-active-disabled-text);
+    }
+
+    input[type="checkbox"],
+    input[type="radio"]{
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        pointer-events: none;
+    }
+
+
 }
 
 .tag-list {
