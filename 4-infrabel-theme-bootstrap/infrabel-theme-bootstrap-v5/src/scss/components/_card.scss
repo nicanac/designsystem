@@ -34,6 +34,7 @@
 .card-link {
     display: inline-block;
     text-decoration: none;
+    color: inherit;
 
     &:hover {
         .card {
@@ -61,7 +62,7 @@
 
     &.disabled {
         pointer-events: none;
-
+        
         .card {
             @include tile-disabled;
         }
@@ -70,17 +71,42 @@
             filter: grayscale(1);
             opacity: 0.5;
         }
+
+        .card-img {
+            filter: grayscale(1);
+            opacity: .6;
+        }
+
+        .badge, 
+        .card-date {
+            color: var(--theme-disabled-text);
+        }
+
+        .tag.active {
+            background-color: var(--theme-tag-active-disabled-surface);
+            border-color: var(--theme-tag-active-disabled-border);
+            color: var(--theme-tag-active-disabled-text);
+            border-color: transparent;
+        }
     }
 
 }
 
+.card-img {
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: var(--card-padding);
+}
 
 .card-body {
     position: relative;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    padding-top: var(--spacing-s);
+    padding: var(--card-padding);
+    // padding-top: var(--spacing-s);
+    padding-top: 0;
     font-weight: 400;
     font-size: var(--fz-text-s);
 
@@ -91,9 +117,15 @@
     &:has(.card-righticon) {
         padding-right: var(--spacing-section-s);
     }
+
+    .tag-list {
+        margin-bottom: var(--spacing-l);
+    }
 }
 
 .card-title {
+    font-size: var(--fz-heading-4);
+    font-weight: 500;
     margin-bottom: var(--spacing-xs);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -110,6 +142,13 @@
         font-size: var(--fz-heading-5);
         margin-bottom: var(--spacing-xs);
     }
+}
+
+.card-subtitle {
+    font-weight: 400;
+    font-size: var(--fz-text-l);
+    line-height: 1.34;
+    margin-bottom: var(--spacing-xs);
 }
 
 .card-content {
@@ -141,4 +180,25 @@
 
 .card-list {
     @include make-card-list;
+}
+
+.card-footer {
+    @include make-btn-group;
+    justify-content: flex-end;
+    padding-top: var(--card-padding);
+}
+
+.card-badge {
+    position: absolute;
+    top: var(--card-padding);
+    left: var(--card-padding);
+    z-index: 1;
+}
+
+.card-date {
+    font-weight: 400;
+    font-size: var(--fz-text-s);
+    color: var(--theme-text-subdued);
+    margin-bottom: var(--spacing-s);
+    line-height: 2rem;
 }
