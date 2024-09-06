@@ -44,6 +44,20 @@
         box-shadow: var(--shadow-s);
         clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
       }
+
+      .dropdown-menu {
+        @include media("min", "tablet") {
+            max-width: 23rem;
+            padding: var(--spacing-s) var(--spacing-m);
+            background-color: var(--theme-bg-page-lvl-100);
+            border-radius: var(--radius-l);
+            box-shadow: var(--shadow-l);
+          }
+
+          &::before {
+            display: none;
+          }
+      }
 }
 
 .dropdown-list {

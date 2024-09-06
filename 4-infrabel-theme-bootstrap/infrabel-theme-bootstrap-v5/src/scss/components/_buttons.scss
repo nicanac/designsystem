@@ -37,6 +37,10 @@
         &:not(:hover) {
             border-color: transparent;
         }
+
+        &.show {
+            @include color-btn-transparent('active');
+        }
     }
 
     &-text {

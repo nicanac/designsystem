@@ -10,6 +10,8 @@ p-dropdown  {
     border-radius: 0;
 
     .p-inputtext {
+        display: flex;
+        align-items: center;
         @extend .p-inputtext;
     }
 
@@ -193,6 +195,7 @@ p-dropdown.--language-header .p-dropdown {
         border-color: transparent;
         font-weight: 600;
         min-width: 6.4rem;
+        min-height: auto;
         border-radius: var(--radius-m);
 
         &:hover {

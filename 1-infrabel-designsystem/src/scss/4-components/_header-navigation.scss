@@ -61,6 +61,7 @@ header {
   .p-dropdown,
   .p-autocomplete {
       height: 4rem;
+      min-height: auto;
 
       .p-inputtext {
           padding-top: 1rem;

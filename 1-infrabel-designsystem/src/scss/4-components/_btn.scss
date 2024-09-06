@@ -25,7 +25,8 @@
   line-height: normal;
   font-weight: 500;
   border: solid 1px transparent;
-  
+  min-height: var(--input-height);
+
   @if $shape == 'default' {
     gap: var(--spacing-s);
     padding: var(--spacing-m) var(--spacing-l);
@@ -144,6 +145,7 @@
   padding: 0;
   height: 4rem;
   width: 4rem;
+  min-height: auto;
   gap: 0;
   border-radius: 50%;
 

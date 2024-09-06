@@ -3,9 +3,10 @@
 
 @mixin input-base {
     border-radius: var(--radius-s);
-    padding: var(--spacing-m);
+    padding: var(--spacing-s) var(--spacing-m);
     width: 100%;
     min-width: 11rem;
+    min-height: var(--input-height);
     font-size: 1.6rem;
     line-height: normal;
     color: var(--theme-text);
