@@ -1,6 +1,26 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
+- [Infrabel Angular Project Setup Guide](#infrabel-angular-project-setup-guide)
+   * [1. Install Angular CLI](#1-install-angular-cli)
+   * [2. Set Up Infrabel feed](#2-set-up-infrabel-feed)
+      + [Windows:](#windows)
+      + [Linux/Mac:](#linuxmac)
+   * [3. Install the PrimeNG and Infrabel Packages](#3-install-the-primeng-and-infrabel-packages)
+   * [4. Configure `angular.json`](#4-configure-angularjson)
+      + [Add to "assets":](#add-to-assets)
+      + [Add to "styles":](#add-to-styles)
+   * [5. Translation Management](#5-translation-management)
+      + [In `app.config.ts`, add:](#in-appconfigts-add)
+   * [6. Additional Setup in `app.component.ts`](#6-additional-setup-in-appcomponentts)
+   * [7. Example `tsconfig.json` Configuration](#7-example-tsconfigjson-configuration)
+
+<!-- TOC end -->
+
+
+<!-- TOC --><a name="infrabel-angular-project-setup-guide"></a>
 # Infrabel Angular Project Setup Guide
 
+<!-- TOC --><a name="1-install-angular-cli"></a>
 ## 1. Install Angular CLI
 
 Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:
@@ -9,8 +29,10 @@ Ensure you have the latest version of Node.js installed. Then, install the Angul
 npm install -g @angular/cli
 ```
 
+<!-- TOC --><a name="2-set-up-infrabel-feed"></a>
 ## 2. Set Up Infrabel feed
 
+<!-- TOC --><a name="windows"></a>
 ### Windows:
 
 1. **Install `vsts-npm-auth`:**
@@ -43,6 +65,7 @@ npm install -g @angular/cli
    vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc
    ```
 
+<!-- TOC --><a name="linuxmac"></a>
 ### Linux/Mac:
 
 `vsts-npm-auth` is not supported. Instead, generate a Personal Access Token (PAT) with appropriate scopes. Use the following steps to encode it and set up your `.npmrc`:
@@ -70,6 +93,7 @@ npm install -g @angular/cli
    //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn't use the value
    ```
 
+<!-- TOC --><a name="3-install-the-primeng-and-infrabel-packages"></a>
 ## 3. Install the PrimeNG and Infrabel Packages
 
 With the authentication set up, you can now install the required packages:
@@ -78,8 +102,10 @@ With the authentication set up, you can now install the required packages:
 npm install @infrabel/infrabel-theme-primeng @infrabel/infrabel-components-angular
 ```
 
+<!-- TOC --><a name="4-configure-angularjson"></a>
 ## 4. Configure `angular.json`
 
+<!-- TOC --><a name="add-to-assets"></a>
 ### Add to "assets":
 
 ```json
@@ -104,6 +130,7 @@ npm install @infrabel/infrabel-theme-primeng @infrabel/infrabel-components-angul
 ]
 ```
 
+<!-- TOC --><a name="add-to-styles"></a>
 ### Add to "styles":
 
 ```json
@@ -116,8 +143,10 @@ npm install @infrabel/infrabel-theme-primeng @infrabel/infrabel-components-angul
 
 (If you use CSS instead of SCSS, replace `src/styles.scss` with `src/styles.css`.)
 
+<!-- TOC --><a name="5-translation-management"></a>
 ## 5. Translation Management
 
+<!-- TOC --><a name="in-appconfigts-add"></a>
 ### In `app.config.ts`, add:
 
 ```typescript
@@ -180,6 +209,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
+<!-- TOC --><a name="6-additional-setup-in-appcomponentts"></a>
 ## 6. Additional Setup in `app.component.ts`
 In order to have the correct styles on focused inputs, add the following into app.component.ts (implemented in a separate project quickstart): [QuickStart](https://dev.azure.com/INFRABEL/8baee5ce-88c1-4401-9529-f74b6c396c1b/_apis/git/repositories/54284148-b13f-4911-88c0-0b0a5a8127d5/Items?path=/.attachments/v18-631f9d71-0dde-413c-b73f-a50b30cf5a03.zip&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&includeContentMetadata=true&versionDescriptor.version=wikiMaster)   
 To ensure the correct styles for focused inputs, add the following in `app.component.ts`:
@@ -205,6 +235,7 @@ export class AppComponent {
 }
 ```
 
+<!-- TOC --><a name="7-example-tsconfigjson-configuration"></a>
 ## 7. Example `tsconfig.json` Configuration
 
 ```json

@@ -1,8 +1,24 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
+- [Infrabel Design System Setup Guide](#infrabel-design-system-setup-guide)
+   * [1. Set Up Infrabel feed](#1-set-up-infrabel-feed)
+      + [Windows:](#windows)
+      + [Linux/Mac:](#linuxmac)
+   * [2. Install and Usage](#2-install-and-usage)
+      + [1. NPM install](#1-npm-install)
+      + [2. in angular.json](#2-in-angularjson)
+      + [2. Usage in Plain HTML](#2-usage-in-plain-html)
+
+<!-- TOC end -->
+
+
+<!-- TOC --><a name="infrabel-design-system-setup-guide"></a>
 # Infrabel Design System Setup Guide
 
+<!-- TOC --><a name="1-set-up-infrabel-feed"></a>
 ## 1. Set Up Infrabel feed
 
+<!-- TOC --><a name="windows"></a>
 ### Windows:
 
 1. **Install `vsts-npm-auth`:**
@@ -35,6 +51,7 @@
    vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc
    ```
 
+<!-- TOC --><a name="linuxmac"></a>
 ### Linux/Mac:
 
 `vsts-npm-auth` is not supported. Instead, generate a Personal Access Token (PAT) with appropriate scopes. Use the following steps to encode it and set up your `.npmrc`:
@@ -65,7 +82,9 @@
 
 
 
+<!-- TOC --><a name="2-install-and-usage"></a>
 ## 2. Install and Usage
+<!-- TOC --><a name="1-npm-install"></a>
 ### 1. NPM install
 1. Install Angular CLI
 
@@ -82,6 +101,7 @@ npm install -g @angular/cli
 
 
 _Notice:_ you might have to change the base href to `"./"`
+<!-- TOC --><a name="2-in-angularjson"></a>
 ### 2. in angular.json
 
 - In both "assets", add:
@@ -117,6 +137,7 @@ If you decided to use scss in your project, the result should be:
   "src/styles.scss"
 ]
 ```
+<!-- TOC --><a name="2-usage-in-plain-html"></a>
 ### 2. Usage in Plain HTML
 
 If you need to use the styles provided by this package in a plain HTML file, follow these steps:
