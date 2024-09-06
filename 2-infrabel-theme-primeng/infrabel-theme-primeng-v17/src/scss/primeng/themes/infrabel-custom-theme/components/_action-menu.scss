@@ -118,9 +118,14 @@
 .action-menu__switch {
   padding-top: var(--spacing-s);
   padding-bottom: var(--spacing-s);
+  padding-left: var(--spacing-s);
 
   .p-inputswitch-wrapper label {
     font-weight: 400;
+  }
+
+  .p-inputswitch-wrapper {
+    justify-content: flex-end;
   }
 }
 
