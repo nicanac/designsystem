@@ -1,10 +1,5 @@
 .action-menu__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xs);
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  @include dropdown-menu-list;     
 
   li {
     position: relative;
@@ -14,25 +9,12 @@
       width: 100%;
     }
 
-    &:has(.action-menu__submenu-wrapper)::after {
-      content: "\f054";
-      font-family: "Font Awesome 6 Pro";
-      position: absolute;
-      top: 1rem;
-      right: 0.8rem;
-      color: currentColor;
-      pointer-events: none;
-
-      @include media("max", "tablet") {
-        transform: rotate(90deg);
-        right: 0.8rem;
-      }
+    &:has(.action-menu__submenu-wrapper){
+      @include dropdown-menu-item-chevron;
     }
 
-    &:has(.--expanded)::after {
-      @include media("max", "tablet") {
-        transform: rotate(-90deg);
-      }
+    &:has(.--expanded){
+      @include dropdown-menu-item-chevron('active');
     }
   }
 
@@ -49,50 +31,10 @@
   &:is(button),
   &:is(a),
   & {
-    display: flex;
-    gap: var(--spacing-s);
-    width: 100%;
-    align-items: center;
-    justify-content: flex-start;
-    padding: var(--spacing-s);
-    min-height: auto;
-    text-align: left;
-    @include text-small;
-    font-weight: 400;
-    text-decoration: none;
-    color: var(--theme-text);
-    background-color: transparent;
-    border-radius: var(--radius-s);
-    overflow: visible;
+    @include dropdown-menu-item;
 
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.3rem;
-      bottom: 0.3rem;
-      display: block;
-      width: 0.4rem;
-      border-radius: 0;
-      background-color: transparent;
-      border-radius: 0;
-    }
-
-    &.--expanded::before {
-      background-color: var(--color-cyan);
-    }
-
-    &:hover {
-      background-color: var(--theme-menu-item-hover-surface);
-    }
-
-    &:active {
-      background-color: var(--theme-menu-item-hover-surface);
-    }
-
-    &:focus-visible {
-      background-color: transparent;
-      @include button-focus;
+    &.--expanded {
+      @include dropdown-menu-item('expanded');
     }
 
     small:last-child {
@@ -117,9 +59,8 @@
 }
 
 .action-menu__switch {
-  padding-top: var(--spacing-s);
-  padding-bottom: var(--spacing-s);
-  padding-left: var(--spacing-s);
+  @include dropdown-menu-form-item;
+
 
   .p-inputswitch-wrapper label {
     font-weight: 400;
