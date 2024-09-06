@@ -1,0 +1,165 @@
+.card {
+    max-width: 450px;
+    width: 100%;
+
+    @include card;
+
+
+    &--tile {
+        @include card('tile');     
+    }
+
+    &--row {
+        @include card('row');
+    }
+
+
+    .tag {
+        @include make-tag('active')
+    }
+}
+
+
+.card-link {
+    @include card-link;     
+
+
+    &:hover {
+        .card {
+            @include card('hover');     
+        }
+    }
+
+    &:active {
+        .card {
+            @include card('active');     
+
+            &--tile {
+                background-color: var(--theme-bg-items);
+            }
+        }
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: none;
+        
+        .card {
+            @include card('focus');     
+        }
+    }
+
+    &.disabled {
+        pointer-events: none;
+        
+        .card {
+            @include card('disabled');     
+        }
+
+        .card-icon {
+            @include card-icon-svg('disabled');
+        }
+
+        .card-img {
+            @include card-image('disabled');     
+        }
+
+        .badge, 
+        .card-date {
+            @include card-date('disabled');     
+        }
+
+        .tag {
+            @include make-tag('disabled')
+        }
+    }
+
+}
+
+.card-img {
+    @include card-image;
+}
+
+.card-body {
+    @include card-body;
+
+    .card--tile & {
+       padding: 0;
+    }
+
+    &:has(.card-righticon) {
+        padding-right: var(--spacing-section-s);
+    }
+
+    .tag-list {
+        margin-bottom: var(--spacing-l);
+    }
+}
+
+.card-title {
+    font-size: var(--fz-heading-4);
+    font-weight: 500;
+    margin-bottom: var(--spacing-xs);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    .card--tile & {
+        font-family: var(--font-family-main);
+        font-weight: 500;
+        margin-top: 0;
+        margin-bottom: 0.5em;
+        line-height: normal;
+        font-size: var(--fz-heading-5);
+        margin-bottom: var(--spacing-xs);
+    }
+}
+
+.card-subtitle {
+    font-weight: 400;
+    font-size: var(--fz-text-l);
+    line-height: 1.34;
+    margin-bottom: var(--spacing-xs);
+}
+
+.card-content {
+    margin: 0;
+    margin-top: var(--spacing-s);
+    padding: 0;
+    flex-grow: 1;
+
+    p {
+        margin: 0;
+        @include line-clamp(3);
+    }
+
+    .card--tile & {
+        margin-top: 0;
+
+        p {
+            @include line-clamp(2);
+        }
+    }
+}
+
+.card-righticon {
+    @include card-righticon;
+}
+
+.card-list {
+    @include make-card-list;
+}
+
+.card-footer {
+    @include card-footer;
+}
+
+.card-badge {
+    @include card-badge;
+}
+
+.card-date {
+    @include card-date;
+}

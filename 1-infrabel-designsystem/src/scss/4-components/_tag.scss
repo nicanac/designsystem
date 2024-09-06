@@ -1,0 +1,74 @@
+@mixin make-tag($properties : 'default') {
+    @if($properties == "default") {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        gap: var(--spacing-s);
+        height: 2.4rem;
+        @include text-xs;
+        color: var(--theme-tag-text);
+        background-color: var(--theme-tag-surface);
+        border: solid var(--theme-tag-border) 1px;
+        line-height: 1;
+        padding: var(--spacing-xs) var(--spacing-s);
+        border-radius: 10rem;
+    }
+    @else if($properties == "hover") {
+        background-color: var(--theme-tag-hover-surface);
+        border-color: var(--theme-tag-hover-border);
+        color: var(--theme-tag-hover-text);            
+    }
+    @else if($properties == "active") {
+        background-color: var(--theme-tag-active-surface);
+        border-color: var(--theme-tag-active-border);
+        color: var(--theme-tag-active-text);
+    }
+    @else if($properties == "active-hover") {
+        background-color: var(--theme-tag-active-hover-surface);
+        border-color: var(--theme-tag-active-hover-border);
+        color: var(--theme-tag-active-hover-text);            
+}
+    @else if($properties == "disabled") {
+        background-color: var(--theme-tag-disabled-surface);
+        border-color: var(--theme-tag-disabled-border);
+        color: var(--theme-tag-disabled-text);
+        pointer-events: none;
+    }
+    @else if($properties == "active-disabled") {
+        background-color: var(--theme-tag-active-disabled-surface);
+        border-color: var(--theme-tag-active-disabled-border);
+        color: var(--theme-tag-active-disabled-text);
+    }
+}
+
+@mixin make-tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+
+  @include touch-device {
+      flex-wrap: nowrap;
+    }
+}
+
+@mixin make-tag-list-container {
+
+    @include touch-device {
+        flex-wrap: nowrap;
+        max-width: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scroll-snap-align: start;
+        @include hide-scrollbar;
+    }
+}
+
+@mixin make-tag-remove-btn {
+    margin: 0;
+    padding: 0;
+    @include btn-reset;
+    color: inherit;
+    order: 10;
+    background-color: transparent;
+}
