@@ -8,31 +8,14 @@ p-card {
 }
 
 .p-card {
-    --card-padding : var(--spacing-l);
-    
-    @include media('min', 'phone') {
-         --card-padding : var(--spacing-xxl);
-     }
-
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    width: 100%;
-    @include tile-base;
+    @include card;
 
     img {
-        display: block;
-        aspect-ratio: 16/9;
-        object-fit: cover;
-        margin-bottom: var(--card-padding);
+        @include card-image;
     }
 
     .p-chip {
-        position: absolute;
-        top: var(--card-padding);
-        left: var(--card-padding);
-        z-index: 1;
+        @include card-badge;
     }
 
     .p-card-title {
@@ -45,12 +28,8 @@ p-card {
     }
 
     .p-card-body {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        flex-grow: 1;
+        @include card-body;
         padding-top: var(--spacing-s);
-        @include text-small;
     }
 
     .p-card-content {
@@ -66,17 +45,11 @@ p-card {
     }
 
     .p-card-date {
-        @include text-small;
-        color: var(--theme-text-subdued);
-        margin: 0 var(--card-padding);
-        margin-bottom: var(--spacing-s);
-        line-height: 2rem;
+        @include card-date;
     }
 
     .p-card-footer {
-        @include make-btn-group;
-        justify-content: flex-end;
-        padding-top: var(--card-padding);
+        @include card-footer;
     }
 
     .p-tag-container {
@@ -95,10 +68,7 @@ p-card {
 
     // Tile card
     &--tile {
-        gap: var(--spacing-xl);
-        padding: var(--spacing-xl);
-        background-color: var(--theme-bg-items);
-        border-color: var(--theme-tile-border);
+        @include card('tile');
 
         .p-card-body {
             padding: 0;
@@ -120,12 +90,14 @@ p-card {
                 @include line-clamp(2);
             }
         }
+
+        inf-icon {
+            display: block;
+        }
     }
 
     &--row {
-        flex-direction: row;
-        align-items: center;
-        min-height: 11.6rem;
+        @include card('row');
     }
 }
 
@@ -149,10 +121,7 @@ p-card {
 
 
 .p-card-righticon {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    transform: translate(0, -50%);
+    @include card-righticon;
 }
 
 
@@ -160,8 +129,8 @@ p-card {
 // Card Link
 
 .p-card-link {
-    display: inline-block;
-    text-decoration: none;
+    @include card-link;     
+
 
     .p-card {
         user-select: none;
@@ -173,13 +142,13 @@ p-card {
 
     &:hover {
         .p-card {
-            @include tile-hover;
+            @include card('hover');     
         }
     }
 
     &:active {
         .p-card {
-            @include tile-selected;
+            @include card('active');     
 
             &--tile {
                 background-color: var(--theme-bg-items);
@@ -189,7 +158,7 @@ p-card {
 
     &:focus-visible {
         .p-card {
-            @include tile-focus;
+            @include card('focus');     
         }
     }
 
@@ -197,29 +166,20 @@ p-card {
         pointer-events: none;
 
         .p-card {
-            @include tile-disabled;
+            @include card('disabled');     
         }
 
         .p-card-img {
-            filter: grayscale(1);
-            opacity: .6;
+            @include card-image('disabled');     
         }
 
         .p-chip, 
         .p-card-date {
-            color: var(--theme-disabled-text);
+            @include card-date('disabled');     
         }
 
         .p-card-icon {
-            filter: grayscale(1);
-            opacity: .5;
-
-            svg {
-                path, circle {
-                    fill: var(--theme-disabled-text);
-
-                }
-            }
+            @include card-icon-svg('disabled');     
         }
     }
 }

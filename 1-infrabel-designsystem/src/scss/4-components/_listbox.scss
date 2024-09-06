@@ -16,11 +16,13 @@
     min-height: 6rem;
     padding: var(--spacing-m) var(--spacing-xxl) var(--spacing-m) var(--spacing-xl);
 
-    &:has(.p-avatar) {
+    &:has(.p-avatar),
+    &:has(.avatar) {
         padding-left: var(--spacing-m);
     }
     
-    &:has(.p-avatar.p-avatar-xl) {
+    &:has(.p-avatar.p-avatar-xl),
+    &:has(.avatar.avatar--xl) {
         padding-top: calc(#{var(--spacing-m)} - .1rem);
         padding-bottom: calc(#{var(--spacing-m)} - .1rem);
     }
@@ -39,7 +41,8 @@
         }
     }
 
-    &:has(.p-checkbox-box):hover {
+    &:has(.p-checkbox-box):hover,
+    &:has(.list-item-checkbox):hover {
         @include tile-hover;
     }
 
@@ -54,11 +57,13 @@
     &:has(input[disabled]) {
         @include tile-disabled;
 
-        .p-avatar {
+        .p-avatar,
+        .avatar {
             filter: grayscale(1);
             opacity: .6;
         }
 
+        .listbox-item-remove .btn-icon,
         .listbox-item-remove .p-button-text,
         .listbox-item-description {
             color: currentColor;
@@ -67,6 +72,10 @@
     
     &:has(input:focus-visible) {
         @include tile-focus;
+
+        input:focus-visible {
+            outline: none !important;
+        }
     }
     &:has(input.is-focused) {
         outline: none !important;
@@ -77,6 +86,7 @@
         position: unset;
     }
     
+
     p-checkbox {
         position: unset;
 
@@ -96,7 +106,8 @@
         }
     }
     
-    .p-checkbox-box {
+    .p-checkbox-box,
+    .list-item-checkbox {
         &:not(.p-highlight) {
             background-color: transparent;
         }
@@ -106,13 +117,30 @@
             position: absolute;
             top: 0;
             left: 0;
-            z-index: -1;
+            z-index: 1;
             display: block;
             width: 100%;
             height: 100%;
             background-color: transparent;
             border-radius: var(--radius-l);
+            user-select: none;
+            cursor: pointer;
         }
+
+        &.list-item-checkbox--hidden {
+            position: absolute;
+            opacity: 0;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+        .form-check:not(.form-switch):has(input[type=checkbox]:only-child) .form-check-input {
+            width: 1.6rem;
+            height: 1.6rem;
+        }
+
     }
 }
 
@@ -120,7 +148,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
-
+    line-height: normal;
     @include text-default;
     font-weight: 500;
 }
@@ -167,3 +195,10 @@
 }
 
 
+
+.list-item-checkbox {
+    &:has(input:disabled),
+    input:disabled {
+        pointer-events: none;
+    }
+}

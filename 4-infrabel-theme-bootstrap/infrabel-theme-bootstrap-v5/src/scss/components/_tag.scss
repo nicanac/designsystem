@@ -1,0 +1,62 @@
+.tag-list {
+    display: flex;
+    gap: var(--spacing-m);
+    flex-wrap: wrap;
+}
+
+.tag {
+    @include make-tag;
+
+
+    .tag-remove {
+        @include make-tag-remove-btn;
+    }
+
+    &.active,
+    &:has(input:checked) {
+        @include make-tag('active');
+
+        &:hover {
+            @include make-tag('active-hover');
+        }
+    }
+
+    &:is(button:not(:disabled)),
+    &:has(input:not(:disabled)) {
+        cursor: pointer;
+
+        &:hover {
+            @include make-tag('hover');
+        }
+    }
+  
+    &.disabled,
+    &:is(button:disabled),
+    &:has(input:disabled) {
+        @include make-tag('disabled');
+    }
+
+    &.active.disabled,
+    &:is(button.active:disabled),
+    &:has(input:checked:disabled) {
+        @include make-tag('active-disabled');
+    }
+
+    input[type="checkbox"],
+    input[type="radio"]{
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        pointer-events: none;
+    }
+
+
+}
+
+.tag-list {
+    @include make-tag-list;
+}
+
+
+.tag-list-container {
+    @include make-tag-list-container;
+}

@@ -1,1 +1,152 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+        Content Blocks
+    </h1>
+    <h2 class="section-title --subtitle">
+        Tile
+    </h2>
+    <div class="section-box --large">
+        <a href="" class="card-link">
+            <div class="card card--tile">
+                <div class="card-header">
+                    <div class="illustrative-icon card-icon illustrative-icon--l">
+                        <svg aria-hidden="true">
+                            <use href="dist/assets/images/inf-icons.svg#home"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">
+                        This is a title
+                    </div>
+                    <div class="card-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="section-box">
+        <a href="" class="card-link">
+            <div class="card card--tile card--row">
+                <div class="card-header">
+                    <div class="illustrative-icon card-icon">
+                        <svg aria-hidden="true">
+                            <use href="dist/assets/images/inf-icons.svg#airpods"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">
+                        This is a title
+                    </div>
+                    <div class="card-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="section-box">
+        <a href="" class="card-link disabled" tabindex="-1">
+            <div class="card card--tile card--row">
+                <div class="card-header">
+                    <div class="illustrative-icon card-icon">
+                        <svg aria-hidden="true">
+                            <use href="dist/assets/images/inf-icons.svg#home"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">
+                        This is a title
+                    </div>
+                    <div class="card-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                    <div class="card-righticon">
+                        <i class="fa fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+
+
+    <h2 class="section-title --subtitle">
+        Tile + right icon
+    </h2>
+    <div class="section-box">
+        <a href="" class="card-link">
+            <div class="card card--tile card--row">
+                <div class="card-body">
+                    <div class="card-title">
+                        This is a title
+                    </div>
+                    <div class="card-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                    <div class="card-righticon">
+                        <i class="fa fa-house-blank"></i>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="section-box">
+        <a href="" class="card-link">
+            <div class="card card--tile card--row">
+                <div class="card-header">
+                    <div class="illustrative-icon card-icon">
+                        <svg aria-hidden="true">
+                            <use href="dist/assets/images/inf-icons.svg#home"></use>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-title">
+                        This is a title
+                    </div>
+                    <div class="card-content">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                    </div>
+                    <div class="card-righticon">
+                        <i class="fa fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+
+
+    <h2 class="section-title --subtitle">
+        Tiles List
+    </h2>
+    <div class="section-box --extended">
+        <div class="card-list">
+            <% for (var i = 0; i < 7; i++) { %>
+                <a href="" class="card-link">
+                    <div class="card card--tile card--row">
+                        <div class="card-header">
+                            <div class="illustrative-icon card-icon">
+                                <svg aria-hidden="true">
+                                    <use href="dist/assets/images/inf-icons.svg#home"></use>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">
+                                Title section
+                            </div>
+                            <div class="card-content">
+                                <p>Lorem ipsum dolor sit.</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            <% }; %> 
+        </div>
+    </div>
+
+</section>

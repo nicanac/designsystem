@@ -1,1 +1,268 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+        Navigation
+    </h1>
+    <h2 class="section-title --subtitle">
+        Tabs
+    </h2>
+    <div class="section-box">
+        <div class="nav-tabs-container">
+            <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                <a class="nav-link active" id="tabA1" data-bs-toggle="tab" href="#tabContentA1" role="tab" aria-controls="tabContentA1" aria-selected="true">Tab 1</a>
+                <a class="nav-link" id="tabA2" data-bs-toggle="tab" href="#tabContentA2" role="tab" aria-controls="tabContentA2" aria-selected="false">Tab 2</a>
+                <a class="nav-link" id="tabA3" data-bs-toggle="tab" href="#tabContentA3" role="tab" aria-controls="tabContentA3" aria-selected="false">Tab 3</a>
+            </nav>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane active" id="tabContentA1" role="tabpanel" aria-labelledby="tabA1">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentA2" role="tabpanel" aria-labelledby="tabA2">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentA3" role="tabpanel" aria-labelledby="tabA3">
+                <!-- Tab Content -->
+            </div>
+        </div>
+    </div>
+    <div class="section-box">
+        <div class="nav-tabs-container">
+            <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                <a class="nav-link active" id="tabA1" data-bs-toggle="tab" href="#tabContentA1" role="tab" aria-controls="tabContentA1" aria-selected="true">Tab 1</a>
+                <a class="nav-link disabled" id="tabA2" data-bs-toggle="tab" href="#tabContentA2" role="tab" aria-controls="tabContentA2" aria-selected="false">Tab 2</a>
+                <a class="nav-link disabled" id="tabA3" data-bs-toggle="tab" href="#tabContentA3" role="tab" aria-controls="tabContentA3" aria-selected="false">Tab 3</a>
+            </nav>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane active" id="tabContentA1" role="tabpanel" aria-labelledby="tabA1">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentA2" role="tabpanel" aria-labelledby="tabA2">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentA3" role="tabpanel" aria-labelledby="tabA3">
+                <!-- Tab Content -->
+            </div>
+        </div>
+    </div>
+
+    
+    <h2 class="section-title --subtitle">
+        Scrollable Tabs
+    </h2>
+    <div class="section-box --large">
+        <div class="nav-tabs-container">
+            <div class="nav-tabs-scroller">
+                <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <% for (var i = 1; i < 8; i++) { %>
+                        <a class="nav-link <%= i === 1 ? 'active' : '' %>" id="tabC<%= i %>" data-bs-toggle="tab" href="#tabContentC<%= i %>" role="tab" aria-controls="tabContentC<%= i %>" aria-selected="<%= i === 1 ? 'true' : 'false' %>">Long tab name <%= i %></a>
+                    <% }; %> 
+                </nav>
+            </div>
+            <button class="nav-tabs-arrow nav-tabs-arrow--prev hidden" aria-label="Slide to left"><i class="fa fa-chevron-left"></i></button>
+            <button class="nav-tabs-arrow nav-tabs-arrow--next hidden" aria-label="Slide to right"><i class="fa fa-chevron-right"></i></button>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <% for (var i = 1; i < 8; i++) { %>
+                <div class="tab-pane <%= i === 1 ? 'active' : '' %>" id="tabContentC<%= i %>" role="tabpanel" aria-labelledby="tabC<%= i %>">
+                    <!-- Tab Content <%= i %> -->
+                </div>
+            <% }; %> 
+        </div>
+    </div>
+
+       
+    <div class="section-box --large --transparent">
+        <div class="nav-tabs-container" style="--tabview-background-color: var(--theme-bg-page)">
+            <div class="nav-tabs-scroller">
+                <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                    <% for (var i = 1; i < 8; i++) { %>
+                        <a class="nav-link <%= i === 1 ? 'active' : '' %>" id="tabD<%= i %>" data-bs-toggle="tab" href="#tabContentD<%= i %>" role="tab" aria-controls="tabContentD<%= i %>" aria-selected="<%= i === 1 ? 'true' : 'false' %>">Long tab name <%= i %></a>
+                    <% }; %> 
+                </nav>
+            </div>
+            <button class="nav-tabs-arrow nav-tabs-arrow--prev hidden" aria-label="Slide to left"><i class="fa fa-chevron-left"></i></button>
+            <button class="nav-tabs-arrow nav-tabs-arrow--next hidden" aria-label="Slide to right"><i class="fa fa-chevron-right"></i></button>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <% for (var i = 1; i < 8; i++) { %>
+                <div class="tab-pane <%= i === 1 ? 'active' : '' %>" id="tabContentD<%= i %>" role="tabpanel" aria-labelledby="tabD<%= i %>">
+                    <!-- Tab Content <%= i %> -->
+                </div>
+            <% }; %> 
+        </div>
+    </div>
+
+
+    <h2 class="section-title --subtitle">
+        Tabs Variations
+    </h2>
+    <div class="section-box">
+        <div class="nav-tabs-container">
+            <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                <a class="nav-link active" id="tabE1" data-bs-toggle="tab" href="#tabContentE1" role="tab" aria-controls="tabContentE1" aria-selected="true"><i class="far fa-train"></i> Tab 1</a>
+                <a class="nav-link" id="tabE2" data-bs-toggle="tab" href="#tabContentE2" role="tab" aria-controls="tabContentE2" aria-selected="false"><i class="far fa-subway"></i> Tab 2</a>
+                <a class="nav-link" id="tabE3" data-bs-toggle="tab" href="#tabContentE3" role="tab" aria-controls="tabContentE3" aria-selected="false"><i class="far fa-ticket"></i> Tab 3</a>
+            </nav>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane active" id="tabContentE1" role="tabpanel" aria-labelledby="tabE1">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentE2" role="tabpanel" aria-labelledby="tabE2">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentE3" role="tabpanel" aria-labelledby="tabE3">
+                <!-- Tab Content -->
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <div class="nav-tabs-container">
+            <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                <a class="nav-link active" id="tabF1" data-bs-toggle="tab" href="#tabContentF1" role="tab" aria-controls="tabContentF1" aria-selected="true">
+                    Tab 1
+                    <button class="nav-link-remove" aria-label="Remove tab"
+                        onclick="document.getElementById('tabF1').remove()">
+                            <i class="far fa-remove"></i>
+                    </button>
+                </a>
+                <a class="nav-link" id="tabF2" data-bs-toggle="tab" href="#tabContentF2" role="tab" aria-controls="tabContentF2" aria-selected="false">
+                    Tab 2
+                    <button class="nav-link-remove" aria-label="Remove"
+                        onclick="document.getElementById('tabF2').remove()">
+                            <i class="far fa-remove"></i>
+                    </button>
+                </a>
+                <a class="nav-link" id="tabF3" data-bs-toggle="tab" href="#tabContentF3" role="tab" aria-controls="tabContentF3" aria-selected="false">
+                    Tab 3
+                    <button class="nav-link-remove" aria-label="Remove"
+                        onclick="document.getElementById('tabF3').remove()">
+                            <i class="far fa-remove"></i>
+                    </button>
+                </a>
+            </nav>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane active" id="tabContentF1" role="tabpanel" aria-labelledby="tabF1">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentF2" role="tabpanel" aria-labelledby="tabF2">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentF3" role="tabpanel" aria-labelledby="tabF3">
+                <!-- Tab Content -->
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-box">
+        <div class="nav-tabs-container">
+            <nav class="nav nav-tabs" id="nav-tab" role="tablist">
+                <a class="nav-link active" id="tabG1" data-bs-toggle="tab" href="#tabContentG1" role="tab" aria-controls="tabContentG1" aria-selected="true">Tab 1 <div class="notification-badge">10</div></a>
+                <a class="nav-link" id="tabG2" data-bs-toggle="tab" href="#tabContentG2" role="tab" aria-controls="tabContentG2" aria-selected="false">Tab 2</a>
+                <a class="nav-link" id="tabG3" data-bs-toggle="tab" href="#tabContentG3" role="tab" aria-controls="tabContentG3" aria-selected="false">Tab 3</a>
+            </nav>
+        </div>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane active" id="tabContentG1" role="tabpanel" aria-labelledby="tabG1">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentG2" role="tabpanel" aria-labelledby="tabG2">
+                <!-- Tab Content -->
+            </div>
+            <div class="tab-pane" id="tabContentG3" role="tabpanel" aria-labelledby="tabG3">
+                <!-- Tab Content -->
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+  const tabScrollers = document.querySelectorAll('.nav-tabs-scroller');
+
+  tabScrollers.forEach(tabScroller => {
+    const prevButton = tabScroller.parentElement.querySelector('.nav-tabs-arrow--prev');
+    const nextButton = tabScroller.parentElement.querySelector('.nav-tabs-arrow--next');
+
+    function checkScrollable() {
+      const isScrollable = tabScroller.scrollWidth > tabScroller.clientWidth;
+      console.log(isScrollable, tabScroller.scrollWidth, tabScroller.clientWidth);
+      
+
+      if (isScrollable) {
+        prevButton.classList.remove('hidden');
+        nextButton.classList.remove('hidden');
+      } else {
+        prevButton.classList.add('hidden');
+        nextButton.classList.add('hidden');
+      }
+
+      updateButtons();
+    }
+    
+    window.addEventListener("resize", checkScrollable);
+
+    function updateButtons() {
+      const maxScrollLeft = tabScroller.scrollWidth - tabScroller.clientWidth;
+        console.log('update button', tabScroller.scrollLeft);
+        
+      if (tabScroller.scrollLeft === 0) {
+        prevButton.classList.add('hidden');
+      } else {
+        prevButton.classList.remove('hidden');
+      }
+
+      if (tabScroller.scrollLeft >= maxScrollLeft) {
+        nextButton.classList.add('hidden');
+      } else {
+        nextButton.classList.remove('hidden');
+      }
+    }
+    tabScroller.addEventListener('scroll', updateButtons);
+
+
+    function scrollToTab(tab) {
+        const tabRect = tab.getBoundingClientRect();
+        const scrollerRect = tabScroller.getBoundingClientRect();
+        const margin = prevButton.offsetWidth;
+        // Calculate the amount to scroll
+        const offset = tabRect.left - scrollerRect.left - margin;
+
+        // Scroll the scroller to bring the tab into view
+        tabScroller.scrollBy({ left: offset, behavior: 'smooth' });
+
+      updateButtons();
+    }
+
+    function activateTab(tab) {
+      scrollToTab(tab);
+    }
+
+    // Event listeners for arrow buttons
+    prevButton.addEventListener('click', function() {
+    tabScroller.scrollBy({ left: -tabScroller.clientWidth * 0.5, behavior: 'smooth' });
+    });
+
+    nextButton.addEventListener('click', function() {
+    tabScroller.scrollBy({ left: tabScroller.clientWidth * 0.5, behavior: 'smooth' });
+    });
+
+    // Scroll to tab when clicked
+    tabScroller.querySelectorAll('.nav-link').forEach(tab => {
+      tab.addEventListener('click', function() {
+        activateTab(this);
+      });
+    });
+
+    // Initial check
+    checkScrollable();
+  });
+});
+
+</script>

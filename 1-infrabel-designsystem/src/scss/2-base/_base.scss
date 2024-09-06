@@ -16,7 +16,7 @@ body {
   color: var(--theme-text);
   font-family: var(--font-family-main);
   font-size: var(--fz-default);
-
+  line-height: normal;
   margin: 0;
 
   &:has(header) {
