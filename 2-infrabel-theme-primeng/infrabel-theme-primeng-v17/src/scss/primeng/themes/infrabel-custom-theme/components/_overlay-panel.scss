@@ -29,6 +29,10 @@
   &.p-overlay--force-align-left {
     transform: none !important;
   }
+  @include media("max", "phone") {
+    width: 30rem;
+    --overlaypanel-padding: var(--spacing-s);
+  }
 
   @include media("min", "phone") {
     

@@ -18,8 +18,8 @@
       content: "\f054";
       font-family: "Font Awesome 6 Pro";
       position: absolute;
-      top: 0.8rem;
-      right: 0.2rem;
+      top: 1rem;
+      right: 0.8rem;
       color: currentColor;
       pointer-events: none;
 
@@ -55,6 +55,7 @@
     align-items: center;
     justify-content: flex-start;
     padding: var(--spacing-s);
+    min-height: auto;
     text-align: left;
     @include text-small;
     font-weight: 400;
