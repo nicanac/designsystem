@@ -92,7 +92,7 @@ const routes = [
     { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table' },
     { route: '/tabs', title: 'Tabs', page: 'pages/tabs' },
     { route: '/theme-switch', title: 'Theme Switch', page: 'pages/theme-switch' },
-    { route: '/listbox', title: 'Listbox', page: 'pages/listbox'  },
+    { route: '/listbox', title: 'Listbox', page: 'pages/listbox' },
     { route: '/table', title: 'Table', page: 'pages/table' },
     { route: '/table-bulk-actions', title: 'Table Bulk Actions', page: 'pages/table-bulk-actions' },
     { route: '/table-drag-drop', title: 'Table Drag Drop', page: 'pages/table-drag-drop' },

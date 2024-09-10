@@ -1,1 +1,109 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+        Indicators
+    </h1>
+    <h2 class="section-title --subtitle">
+        Tag
+    </h2>
+    <div class="section-box">
+        <label class="tag">
+            <input type="checkbox" autocomplete="off">
+            Technician
+        </label>
+    </div>
+    <div class="section-box">
+        <span id="tagA" class="tag">
+            Technician
+            <button class="tag-remove" aria-label="Remove" onclick="document.getElementById('tagA').remove()" >
+                <i class="fa fa-close"></i>
+            </button>
+        </span>
+    </div>
+
+
+    <h2 class="section-title --subtitle">
+        Tag Set Choice
+    </h2>
+    <div class="section-box --large">
+        <div class="tag-list-container">
+            <div class="tag-list">
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    Armchair
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    Bed
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    Carpet
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    Chair
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    <i class="fa fa-icons"></i>
+                    Desk
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off">
+                    <i class="fa fa-icons"></i>
+                    Lamp
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off" disabled>
+                    <i class="fa fa-icons"></i>
+                    Mirror
+                </label>
+                <label class="tag">
+                    <input type="checkbox" autocomplete="off" checked disabled>
+                    <i class="fa fa-icons"></i>
+                    Workbench
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title --subtitle">
+        Tag Set Choice
+    </h2>
+    <div class="section-box --large">
+        <div class="tag-list-container">
+            <div class="tag-list">
+                <span id="tag2A" class="tag">
+                    Apple
+    
+                    <button class="tag-remove" aria-label="Remove" onclick="document.getElementById('tag2A').remove()" >
+                        <i class="fa fa-close"></i>
+                    </button>
+                </span>
+                <span id="tag2B" class="tag disabled">
+                    Banana
+    
+                    <button class="tag-remove" aria-label="Remove" onclick="document.getElementById('tag2B').remove()" >
+                        <i class="fa fa-close"></i>
+                    </button>
+                </span>
+                <span id="tag2C" class="tag">
+                    <i class="fa fa-icons"></i>
+                    Cherry
+    
+                    <button class="tag-remove" aria-label="Remove" onclick="document.getElementById('tag2C').remove()" >
+                        <i class="fa fa-close"></i>
+                    </button>
+                </span>
+                <span id="tag2D" class="tag">
+                    <i class="fa fa-icons"></i>
+                    Strawberry
+    
+                    <button class="tag-remove" aria-label="Remove" onclick="document.getElementById('tag2D').remove()" >
+                        <i class="fa fa-close"></i>
+                    </button>
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
