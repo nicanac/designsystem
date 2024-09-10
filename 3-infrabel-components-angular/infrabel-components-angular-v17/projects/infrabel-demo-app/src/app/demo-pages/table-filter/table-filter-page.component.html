@@ -86,12 +86,16 @@
            [filterLabel]="'Global'"
            let-value let-filterChanged="globalFilterValueChanged"
            >
+           <span class="p-input-icon-left">
+            <i class="far fa-search"></i>
             <input
              pInputText
              type="text"
              [ngModel]="value"
              (ngModelChange)="filterChanged($event)"
              placeholder="Search global">
+          </span>
+            
           </ng-template>
         </inf-table-header>
         <p-table
@@ -296,12 +300,16 @@
       [filterLabel]="'Global'"
       let-value let-filterChanged="globalFilterValueChanged"
       >
-       <input
+      <span class="p-input-icon-left">
+        <i class="far fa-search"></i>
+        <input
         pInputText
         type="text"
         [ngModel]="value"
         (ngModelChange)="filterChanged($event)"
         placeholder="Search global">
+      </span>
+       
      </ng-template>
       </inf-table-header>
       

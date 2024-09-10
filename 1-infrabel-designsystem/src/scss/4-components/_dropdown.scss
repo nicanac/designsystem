@@ -1,0 +1,139 @@
+@mixin dropdown-container {
+    --overlaypanel-padding: var(--spacing-xxl);
+
+    padding: var(--overlaypanel-padding);
+    margin: 0;
+    background: var(--theme-bg-page-lvl-100);
+    color: var(--theme-text);
+    border-color: transparent;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-l);
+}
+
+@mixin dropdown-pin {
+    &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        pointer-events: none;
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: 0.3rem 0;
+        background-color: var(--theme-bg-page-lvl-100);
+        left: 50%;
+        bottom: 100%;
+        transform: translate(-50%, 50%) rotate(45deg);
+        transform-origin: center center;
+        margin: 0;
+        border: none;
+        box-shadow: var(--shadow-s);
+        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
+      }
+}
+
+
+@mixin dropdown-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+@mixin dropdown-menu-item($properties : 'default') {
+    @if($properties == 'default'){
+        position: relative;
+        display: flex;
+        gap: var(--spacing-s);
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: auto;
+        padding: var(--spacing-s);
+        text-align: left;
+        @include text-small;
+        text-decoration: none;
+        color: var(--theme-text);
+        background-color: transparent;
+        background-image: none;
+        border-radius: var(--radius-s);
+        overflow: visible;   
+        cursor: pointer;
+        
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.3rem;
+            bottom: 0.3rem;
+            display: block;
+            width: 0.4rem;
+            border-radius: 0;
+            background-color: transparent;
+            border-radius: 0;
+        }
+
+        &:hover {
+            background-color: var(--theme-menu-item-hover-surface);
+        }
+    
+        &:active {
+            background-color: var(--theme-menu-item-hover-surface);
+        }
+
+        &:focus-visible {
+            background-color: transparent;
+            @include button-focus;
+        }
+    }
+ 
+    @else if($properties == 'expanded'){
+        &:before {
+            background-color: var(--color-cyan);
+        }
+    }
+    @else if($properties == 'focus'){
+        @include button-focus;
+    }
+    @else if($properties == 'disabled'){
+        color: var(--theme-disabled-text);
+        opacity: 0.8;
+    }
+}
+
+@mixin dropdown-menu-form-item {
+    padding-top: var(--spacing-s);
+    padding-bottom: var(--spacing-s);
+    padding-left: var(--spacing-s);
+    line-height: 1;
+}
+
+
+
+@mixin dropdown-menu-item-chevron($properties : 'default') {
+    @if($properties == 'default'){
+        &::after {
+            content: "\f054";
+            font-family: "Font Awesome 6 Pro";
+            position: absolute;
+            top: 1rem;
+            right: 0.8rem;
+            color: currentColor;
+            pointer-events: none;
+
+            @include media("max", "tablet") {
+                transform: rotate(90deg);
+                right: 0.8rem;
+              }
+        }
+    }    
+    @else if($properties == 'active') {
+        @include media("max", "tablet") {
+            &::after {
+                transform: rotate(-90deg);
+            }
+          }
+    }
+}    
+

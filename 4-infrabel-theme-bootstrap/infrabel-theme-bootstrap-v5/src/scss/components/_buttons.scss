@@ -34,8 +34,12 @@
         @include color-btn-transparent('hover');
         font-size: var(--fz-text-m);
         
-        &:not(:hover) {
+        &:not(:hover):not(.show) {
             border-color: transparent;
+        }
+
+        &.show {
+            @include color-btn-transparent('active');
         }
     }
 

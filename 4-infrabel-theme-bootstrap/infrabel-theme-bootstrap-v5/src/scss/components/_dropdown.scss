@@ -1,0 +1,102 @@
+.dropdown-menu {
+    @include dropdown-container;
+    --overlaypanel-padding: var(--spacing-s);
+    width: 30rem;
+    margin-top: var(--spacing-s) !important;
+    top: 100% !important;
+
+    .dropstart &,
+    .dropend & {
+        top: 0 !important;
+        margin-top: calc(#{var(--spacing-s)} * -1) !important;
+    }
+
+
+    // Pin decoration
+    @include dropdown-pin; 
+
+
+    .dropdown-menu {
+        @include media("min", "tablet") {
+            max-width: 23rem;
+            padding: var(--spacing-s) var(--spacing-m);
+            background-color: var(--theme-bg-page-lvl-100);
+            border-radius: var(--radius-l);
+            box-shadow: var(--shadow-l);
+        }
+
+        &::before {
+        display: none;
+        }
+    }
+}
+
+.dropdown-list {
+    @include dropdown-menu-list;     
+}
+
+.dropdown-item {
+    @include dropdown-menu-item;
+    
+    &:hover {
+        @include dropdown-menu-item('hover');
+    }
+    
+    &:focus {
+        outline: none;
+    }
+    
+    &:focus-visible {
+        @include dropdown-menu-item('focus');
+    }
+    
+    &.disabled {
+        @include dropdown-menu-item('disabled');
+    }
+}
+
+
+.dropdown-item-form {
+    @include dropdown-menu-form-item;
+}
+
+.dropdown-menu-center {
+    right: auto !important;
+    left: 50% !important;
+    transform: translate(-50%, 0) !important;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--theme-border-divider);
+    border: none;
+    margin-top: calc(#{var(--spacing-xs)} / 2);
+    margin-bottom: calc(#{var(--spacing-xs)} / 2);
+
+    .dropdown-list & {
+        margin: 0;
+    }
+}
+
+.dropdown-item-meta {
+    display: inline-block;
+    text-align: right;
+    margin-left: auto;
+    color: var(--theme-disabled-text);
+    @include text-xs;
+
+}
+
+// Second level dropdown
+.dropdown-menu [data-bs-toggle="dropdown"] {
+
+    @include dropdown-menu-item-chevron();
+
+    &.show{
+        @include dropdown-menu-item('expanded');
+    }  
+
+   
+}
+
+

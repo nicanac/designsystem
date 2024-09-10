@@ -1,16 +1,19 @@
 .p-overlaypanel {
-  --overlaypanel-padding: var(--spacing-xxl);
   --trigger-size: 0px;
-
-  padding: var(--overlaypanel-padding);
-  margin: 0;
+  @include dropdown-container;
+  white-space: nowrap;
   left: var(--trigger-position-left) !important;
   transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
-  background-color: var(--theme-bg-page-lvl-100);
-  color: var(--theme-text);
-  border-color: transparent;
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-l);
+  
+  &--right {
+    left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+    transform: translateX(-100%) !important;
+  }
+  
+  &--left {
+    transform: translateX(0) !important;
+  }
+
 
   &:has(.p-overlaypanel-footer) {
     padding-bottom: var(--spacing-m);
@@ -28,6 +31,10 @@
 
   &.p-overlay--force-align-left {
     transform: none !important;
+  }
+  @include media("max", "phone") {
+    width: 30rem;
+    --overlaypanel-padding: var(--spacing-s);
   }
 
   @include media("min", "phone") {
@@ -310,21 +317,7 @@
 
 .p-overlaypanel {
   // Arrow
-  &::before {
-    content: "";
-    display: block;
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 0.3rem 0;
-    background-color: var(--theme-bg-page-lvl-100);
-    left: 50%;
-    transform: translate(-50%, 50%) rotate(45deg);
-    transform-origin: center center;
-    margin: 0;
-    border: none;
-    box-shadow: var(--shadow-s);
-    clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
-  }
+  @include dropdown-pin; 
 
   // Overlaypanel used for Calendar
   ////////////////////////////

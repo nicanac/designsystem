@@ -4,6 +4,7 @@
     display: block;
     width: 4rem;
     height: 4rem;
+    min-height: auto;
     border-radius: 100rem;
 
     &.--active {

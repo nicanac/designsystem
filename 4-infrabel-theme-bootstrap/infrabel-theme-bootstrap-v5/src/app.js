@@ -64,7 +64,7 @@ const routes = [
     { route: '/image', title: 'Image', page: 'pages/image' },
     { route: '/infrabel-logo', title: 'Infrabel Logo', page: 'pages/infrabel-logo' },
     { route: '/action-button', title: 'Action Button', page: 'pages/action-button' },
-    { route: '/action-menu', title: 'Action Menu', page: 'pages/navigation' },
+    { route: '/action-menu', title: 'Action Menu', page: 'pages/action-menu' },
     { route: '/button', title: 'Button', page: 'pages/button' },
     { route: '/button-icon', title: 'Button Icon', page: 'pages/button-icon' },
     { route: '/button-link', title: 'Button Link', page: 'pages/button-link' },

@@ -42,6 +42,6 @@ $utils-colors: (
 } 
 @each $class, $value in $utils-colors {
     .border-#{$class} {
-        border-color: solid $value 1px !important ;
+        border: solid $value 1px !important ;
     }
 } 

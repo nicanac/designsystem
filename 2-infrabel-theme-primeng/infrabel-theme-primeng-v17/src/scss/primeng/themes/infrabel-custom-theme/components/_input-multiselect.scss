@@ -2,18 +2,19 @@ p-multiselect {
 
     .p-multiselect {
         &.p-disabled {
-            border-color: var(--theme-disabled-text);
-            background-color: var(--theme-input-disabled-surface);
-            color: var(--theme-disabled-text);
-            pointer-events: none;
+                @include input-disabled;
+
+                    &::after {
+                        color: currentColor;
+                    }
         }
     }
 
     .p-overlay {
         .p-multiselect-panel {
             border-radius: 0;
-            // padding: var(--spacing-l) var(--spacing-m);
-            padding: var(--spacing-l) 0;
+            padding: 0;
+          
             overflow-x: visible;
             overflow-y: auto;
             background-color: transparent;
@@ -25,19 +26,20 @@ p-multiselect {
         }
 
         .p-multiselect-items {
-            padding: 0;
+            padding: var(--spacing-s);
         }
 
         .p-multiselect-items-wrapper {
+            padding: 0;
             @include make-custom-scrollbar;
-            margin-top: 1rem;
         }
     }
 
     .p-multiselect-header {
         margin: 0;
-        padding-left: var(--spacing-m);
-        padding-right: var(--spacing-m);
+        padding-top: var(--spacing-m);
+        padding-left: var(--spacing-s);
+        padding-right: var(--spacing-s);
 
         .p-checkbox {
             display: none;
@@ -70,7 +72,7 @@ p-multiselect {
     p-multiselectitem {
         display: block;
         width: 100%;
-        padding-left: var(--spacing-m);
+        padding-left: var(--spacing-s);
 
         .p-multiselect-item {
             display: flex;
@@ -80,7 +82,6 @@ p-multiselect {
             padding-right: var(--spacing-s);
             border-radius: var(--radius-s);
             margin-left: calc(#{var(--spacing-s)} * -1);
-            // margin-left: var(--spacing-m);
             margin-right: var(--spacing-m);
 
             &:hover,
