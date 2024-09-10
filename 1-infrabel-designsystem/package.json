@@ -1,7 +1,7 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.13",
-  "description": "",
+  "version": "3.0.14",
+  "description": "CSS package for the Infrabel Design System",
   "main": "index.js",
   "scripts": {
     "start": "webpack build --config webpack-test.config.js --watch",
