@@ -4,6 +4,7 @@
   border-radius: var(--radius-l);
   padding: 0;
   margin-bottom: 0;
+  overflow: hidden;
 
   &:has(.p-autocomplete-items:empty) {
     display: none;
@@ -30,6 +31,5 @@
 }
 
 .p-overlay-content {
-  padding-top: var(--spacing-s);
-  padding-bottom: var(--spacing-s);
+  padding: 0;
 }

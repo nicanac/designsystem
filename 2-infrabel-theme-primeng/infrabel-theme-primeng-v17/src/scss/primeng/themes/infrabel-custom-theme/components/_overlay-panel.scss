@@ -1,9 +1,19 @@
 .p-overlaypanel {
   --trigger-size: 0px;
   @include dropdown-container;
-
+  white-space: nowrap;
   left: var(--trigger-position-left) !important;
   transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
+  
+  &--right {
+    left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+    transform: translateX(-100%) !important;
+  }
+  
+  &--left {
+    transform: translateX(0) !important;
+  }
+
 
   &:has(.p-overlaypanel-footer) {
     padding-bottom: var(--spacing-m);

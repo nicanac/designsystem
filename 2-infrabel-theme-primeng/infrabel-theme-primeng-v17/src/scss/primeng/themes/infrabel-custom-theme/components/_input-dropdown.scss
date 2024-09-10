@@ -13,6 +13,11 @@ p-dropdown  {
         display: flex;
         align-items: center;
         @extend .p-inputtext;
+
+        &.p-placeholder {
+            color: var(--theme-text-subdued);
+        }
+        
     }
 
     &.p-disabled:has(.p-dropdown-trigger) .p-inputtext {
@@ -71,23 +76,43 @@ chevrondownicon,
     overflow-y: auto;
     background-color: transparent;
     box-shadow: none;
-    padding: var(--spacing-s);
     
     @include make-custom-scrollbar;
 }
 
 .p-dropdown-panel {
-    padding-top: 0;
-    padding-bottom: 0;
+    // padding-top: 0;
+    // padding-bottom: 0;
+    // padding-left: var(--spacing-s);
+    // padding-right: var(--spacing-s);
+    padding: 0;
 }
 
 .p-dropdown-items-wrapper {
     overflow: visible;
+    padding: var(--spacing-s);
+
+    &:has(.p-dropdown-items) {
+        padding-bottom: 0;
+    }
+
 }
 
 .p-dropdown-items {
-    padding: 0;
-    // padding-right: var(--spacing-s);
+    // padding-top: var(--spacing-s);
+    padding-bottom: var(--spacing-s);
+    padding-top: 0;
+
+    // padding: var(--spacing-s);
+    // padding: 0;
+    
+    
+}
+
+.p-dropdown-header {
+    padding-left: var(--spacing-s);
+    padding-right: var(--spacing-s);
+    margin-bottom: 0;
 }
 
 p-dropdownitem {

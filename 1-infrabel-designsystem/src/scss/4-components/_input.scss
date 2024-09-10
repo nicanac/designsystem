@@ -6,7 +6,7 @@
     padding: var(--spacing-s) var(--spacing-m);
     width: 100%;
     min-width: 11rem;
-    min-height: var(--input-height);
+    height: var(--input-height);
     font-size: 1.6rem;
     line-height: normal;
     color: var(--theme-text);
@@ -14,6 +14,7 @@
     border: 1px solid var(--theme-borders);
     box-shadow: none;
     appearance: none;
+    transition: none;
 
     &::placeholder {
         color: var(--theme-input-disabled-placeholder);

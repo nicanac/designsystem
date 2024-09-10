@@ -3,7 +3,7 @@
 
     padding: var(--overlaypanel-padding);
     margin: 0;
-    background-color: var(--theme-bg-page-lvl-100);
+    background: var(--theme-bg-page-lvl-100);
     color: var(--theme-text);
     border-color: transparent;
     border-radius: var(--radius-l);
@@ -59,6 +59,7 @@
         background-image: none;
         border-radius: var(--radius-s);
         overflow: visible;   
+        cursor: pointer;
         
         &::before {
             content: "";

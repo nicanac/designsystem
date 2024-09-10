@@ -1,0 +1,70 @@
+.form-select,
+.my-form-select {
+    @include input-base;
+    cursor: pointer;
+    transition: none;
+
+    &::after {
+        content: "\f0d7";
+        font-family: "Font Awesome 6 Pro";
+        font-weight: 900;
+        position: absolute;
+        top: calc(50% - 0.08em);
+        right: 1.2rem;
+        transform: translate(0, -50%);
+        color: var(--theme-text);
+        pointer-events: none;
+    }
+
+    &:has(+.dropdown-menu.show) {
+        &::after {
+            top: calc(50% + .08em);
+            transform: translate(0, -50%) scaleY(-1) ;
+        }
+    }
+
+    .use-bootstrap-select & input[type=text] {
+        cursor: pointer;
+
+        &::placeholder {
+            color: var(--theme-input-disabled-placeholder);
+        }
+
+        &:disabled::placeholder {
+            color: var(--theme-disabled-text);
+            opacity: .7;
+        }
+    }
+    
+   .use-bootstrap-select  &.focus {
+        &, &:not(:hover) {
+           outline: none;
+           box-shadow: none;
+           border-color: var(--theme-borders);
+        }
+    }
+   .use-bootstrap-select &:hover{
+          border-color: var(--theme-borders);
+    }
+
+    .use-bootstrap-select  &.disabled {
+        @include input-disabled;
+
+        &::after {
+            color: var(--theme-disabled-text);
+        }
+    }
+
+}
+
+.use-bootstrap-select .dropdown-menu {
+    overflow: hidden;
+    --overlaypanel-padding: 0;
+    
+    & > div {
+        max-height: 20rem !important;
+        padding: var(--spacing-s);
+        @include make-custom-scrollbar;
+    }
+    
+}
