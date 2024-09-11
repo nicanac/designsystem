@@ -1,7 +1,8 @@
 @mixin dropdown-container {
-    --overlaypanel-padding: var(--spacing-xxl);
+    --overlaypanel-padding-y: var(--spacing-s);
+    --overlaypanel-padding-x: var(--spacing-s);
 
-    padding: var(--overlaypanel-padding);
+    padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
     margin: 0;
     background: var(--theme-bg-page-lvl-100);
     color: var(--theme-text);
@@ -52,7 +53,7 @@
         min-height: auto;
         padding: var(--spacing-s);
         text-align: left;
-        @include text-small;
+        @include text-default;
         text-decoration: none;
         color: var(--theme-text);
         background-color: transparent;
@@ -64,7 +65,7 @@
         &::before {
             content: "";
             position: absolute;
-            left: 0;
+            left: calc(#{var(--overlaypanel-padding-x)} * -1);
             top: 0.3rem;
             bottom: 0.3rem;
             display: block;
@@ -88,7 +89,9 @@
         }
     }
  
-    @else if($properties == 'expanded'){
+    @else if($properties == 'selected'){
+        font-weight: 600;
+        
         &:before {
             background-color: var(--color-cyan);
         }

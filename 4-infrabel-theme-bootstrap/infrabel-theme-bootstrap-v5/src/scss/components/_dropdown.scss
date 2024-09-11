@@ -1,28 +1,47 @@
 .dropdown-menu {
     @include dropdown-container;
-    --overlaypanel-padding: var(--spacing-s);
-    width: 30rem;
     margin-top: var(--spacing-s) !important;
     top: 100% !important;
-
+    transform: none !important;
+    
     .dropstart &,
-    .dropend & {
+    .dropend &{
         top: 0 !important;
         margin-top: calc(#{var(--spacing-s)} * -1) !important;
     }
+    
+    &[data-popper-placement="top-start"] {
+        top: auto !important;
+        bottom: 100% !important;
+        margin-bottom: var(--spacing-s) !important;
+    }
+
+    &--action{
+        --overlaypanel-padding-x: var(--spacing-m);
+        --overlaypanel-padding-y: var(--spacing-s);
+  
+        width: 30rem;
+
+        // Pin decoration
+        @include dropdown-pin; 
+      }
 
 
-    // Pin decoration
-    @include dropdown-pin; 
+    &--small {
+        min-width: 10rem;
+        width: auto;
+        
+        .dropdown-item {
+            font-size: var(--fz-text-s);
+        }
+    }
+
 
 
     .dropdown-menu {
         @include media("min", "tablet") {
+            --overlaypanel-padding-x: var(--spacing-s);
             max-width: 23rem;
-            padding: var(--spacing-s) var(--spacing-m);
-            background-color: var(--theme-bg-page-lvl-100);
-            border-radius: var(--radius-l);
-            box-shadow: var(--shadow-l);
         }
 
         &::before {
@@ -37,8 +56,13 @@
 
 .dropdown-item {
     @include dropdown-menu-item;
-    
-    &:hover {
+
+    .form-select--small + .dropdown-menu & {
+        font-size: var(--fz-text-s);
+    }
+
+    &:hover,
+    &.active {
         @include dropdown-menu-item('hover');
     }
     
@@ -53,6 +77,10 @@
     &.disabled {
         @include dropdown-menu-item('disabled');
     }
+
+    &.selected{
+        @include dropdown-menu-item('selected');
+    }
 }
 
 
@@ -60,7 +88,7 @@
     @include dropdown-menu-form-item;
 }
 
-.dropdown-menu-center {
+.dropdown-menu--center {
     right: auto !important;
     left: 50% !important;
     transform: translate(-50%, 0) !important;
@@ -93,7 +121,7 @@
     @include dropdown-menu-item-chevron();
 
     &.show{
-        @include dropdown-menu-item('expanded');
+        @include dropdown-menu-item('selected');
     }  
 
    

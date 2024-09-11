@@ -18,10 +18,17 @@
   &:has(.p-overlaypanel-footer) {
     padding-bottom: var(--spacing-m);
   }
+  
+  &:has(.button-group:last-child) {
+    padding-bottom: var(--spacing-l);
+  }
+
+  &.p-overlaypanel--large {
+    --overlaypanel-padding-x: var(--spacing-xxl);
+    --overlaypanel-padding-y: var(--spacing-xxl);
+  }
 
   &.p-overlaypanel--small {
-    --overlaypanel-padding: var(--spacing-s);
-    padding: var(--overlaypanel-padding) var(--spacing-m);
     width: auto;
 
     &::before {
@@ -34,7 +41,6 @@
   }
   @include media("max", "phone") {
     width: 30rem;
-    --overlaypanel-padding: var(--spacing-s);
   }
 
   @include media("min", "phone") {
@@ -42,13 +48,15 @@
     width: 35rem;
 
     &:not(.p-overlaypanel--small):has(.action-menu__list) {
-      --overlaypanel-padding: var(--spacing-s);
+      --overlaypanel-padding-x: var(--spacing-m);
+      --overlaypanel-padding-y: var(--spacing-s);
 
       width: 30rem;
     }
 
     &:has(.p-calendar) {
-      --overlaypanel-padding: var(--spacing-xl);
+      --overlaypanel-padding-x: var(--spacing-xl);
+      --overlaypanel-padding-y: var(--spacing-xl);
       --p-calendar-width: 36rem;
       
       @include media("min", $datepickerBreakpoint) {
@@ -75,7 +83,8 @@
       @include media("min", $datepickerBreakpoint) {
         &:has(.p-yearpicker),
         &:has(.p-monthpicker) {
-          --overlaypanel-padding: var(--spacing-m);
+          --overlaypanel-padding-x: var(--spacing-m);
+          --overlaypanel-padding-y: var(--spacing-m);
           --p-calendar-width: 28rem;
           width: var(--p-calendar-width);
           padding-bottom: var(--spacing-xxl);
@@ -104,6 +113,7 @@
 
 .p-overlaypanel-content {
   padding: 0;
+  white-space: normal;
 }
 
 .p-overlaypanel-body {
@@ -207,6 +217,10 @@
     &:hover {
       background-color: var(--theme-bg-page-lvl-60);
     }
+
+    div {
+      white-space: pre-wrap;
+    }
   }
 
   &::after {
@@ -214,7 +228,7 @@
     font-family: "Font Awesome 6 Pro";
     position: absolute;
     top: 50%;
-    right: var(--spacing-s);
+    right:  var(--spacing-s);
     transform: translate(0, -50%);
     color: var(--theme-tag-text);
   }
@@ -246,8 +260,8 @@
     flex-basis: 100%;
     display: flex;
     align-items: center;
-    padding-left: var(--spacing-s);
-    padding-right: var(--spacing-s);
+    padding-left:  var(--overlaypanel-padding-x);
+    padding-right:  var(--overlaypanel-padding-x);
 
     &:not(:first-child) {
       &::before {
@@ -299,8 +313,8 @@
 .p-overlaypanel-close {
   @include make-circle-icon(3.2rem);
   background-color: transparent;
-  top: calc(#{var(--overlaypanel-padding)} - 0.4rem);
-  right: calc(#{var(--overlaypanel-padding)} - 0.4rem);
+  top: calc(#{ var(--overlaypanel-padding-y)} - 0.4rem);
+  right: calc(#{ var(--overlaypanel-padding-x)} - 0.4rem);
 
   &:hover {
     background-color: transparent;
@@ -432,7 +446,7 @@
           display: flex;
           flex-direction: column;
           min-height: 100%;
-          padding-bottom: var(--overlaypanel-padding);
+          padding-bottom:  var(--overlaypanel-padding-y);
         }
       }
     }
