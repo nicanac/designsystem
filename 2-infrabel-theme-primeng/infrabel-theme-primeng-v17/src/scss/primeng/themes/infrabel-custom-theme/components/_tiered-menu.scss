@@ -1,14 +1,10 @@
 .p-tieredmenu {
-   min-width: 30rem;
-   max-width: 40rem;
-   padding-top: var(--spacing-s);
-   padding-bottom: var(--spacing-s);
-   padding-left: 1.35rem;
-   padding-right: 1.35rem;
-   border-radius: var(--radius-l);
-   border: none;
-   box-shadow: var(--shadow-l);
-   @include text-small;
+    @include dropdown-container;
+    @include text-small;
+    width: auto;
+    min-width: 30rem;
+    max-width: 40rem;
+    margin-top: var(--spacing-s) !important;
 
    &--small {
     min-width: 10rem;

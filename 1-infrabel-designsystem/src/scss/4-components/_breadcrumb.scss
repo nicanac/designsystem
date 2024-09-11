@@ -51,7 +51,7 @@
     &.active {
         @include active-breadcrumb-item;
     }
-    
+ 
 }
 
 .breadcrumb-link {
@@ -78,7 +78,8 @@
 
 }
 
-.breadcrumb-dropdown {
+.breadcrumb-dropdown,
+.breadcrumb .dropdown .btn {
     &,
     &:is(button).p-button {
         height: 1.8rem;
@@ -89,7 +90,8 @@
         padding: var(--spacing-s) var(--spacing-xs);
         font-size: var(--fz-text-xs);
 
-        .--expanded & {
+        .--expanded &,
+        &:has(+ .dropdown-menu.show) {
             border-color: currentColor;
         }
     }

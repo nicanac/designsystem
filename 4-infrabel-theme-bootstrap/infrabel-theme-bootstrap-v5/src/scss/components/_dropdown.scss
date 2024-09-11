@@ -2,11 +2,18 @@
     @include dropdown-container;
     margin-top: var(--spacing-s) !important;
     top: 100% !important;
-
+    transform: none !important;
+    
     .dropstart &,
-    .dropend & {
+    .dropend &{
         top: 0 !important;
         margin-top: calc(#{var(--spacing-s)} * -1) !important;
+    }
+    
+    &[data-popper-placement="top-start"] {
+        top: auto !important;
+        bottom: 100% !important;
+        margin-bottom: var(--spacing-s) !important;
     }
 
     &--action{
@@ -19,6 +26,15 @@
         @include dropdown-pin; 
       }
 
+
+    &--small {
+        min-width: 10rem;
+        width: auto;
+        
+        .dropdown-item {
+            font-size: var(--fz-text-s);
+        }
+    }
 
 
 

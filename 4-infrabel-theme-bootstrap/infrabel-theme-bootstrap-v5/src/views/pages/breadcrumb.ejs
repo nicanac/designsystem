@@ -7,19 +7,19 @@
         Breadcrumb
     </h2>
     <div class="section-box --large">
-            <nav class="breadcrumb">
-                <ol class="breadcrumb-list hidden">
+        <nav class="breadcrumb" data-js="breadcrumb">
+            <ol class="breadcrumb-list" data-js="desktop">
                     <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
                     <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Software</a></li>
                     <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Project Management</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Microsoft Project</li>
                 </ol>
-                <!-- <ol class="breadcrumb-list">
+                <ol class="breadcrumb-list hidden" data-js="mobile">
                     <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
                     <li class="breadcrumb-item">
                         <div class="dropdown">
                             <button class="btn btn-secondary" aria-label="Toggle breadcrumb" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">...</button>
-                            <div class="dropdown-menu">
+                            <div class="dropdown-menu dropdown-menu--small">
                                 <div class="dropdown-list">
                                     <a class="dropdown-item" href="#">
                                         Software
@@ -32,33 +32,50 @@
                         </div>
                     </li>
                     <li class="breadcrumb-item active" aria-current="page">Microsoft Project</li>
-                </ol> -->
+                </ol>
             </nav>
-
-            
     </div>
 
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          Dropdown button
-        </button>
-        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-          <a class="dropdown-item" href="#">Action</a>
-          <a class="dropdown-item" href="#">Another action</a>
-          <a class="dropdown-item" href="#">Something else here</a>
-        </div>
-      </div>
-  </section>
+    <div class="section-box --large">
+        <nav class="breadcrumb" data-js="breadcrumb">
+            <ol class="breadcrumb-list" data-js="desktop">
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Software</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Project Management</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Microsoft Project</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Just one more</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Just two more</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Just three more</li>
+            </ol>
+            <ol class="breadcrumb-list hidden" data-js="mobile">
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+                <li class="breadcrumb-item">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary" aria-label="Toggle breadcrumb" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">...</button>
+                        <div class="dropdown-menu dropdown-menu--small">
+                            <div class="dropdown-list">
+                                <a class="dropdown-item" href="#">
+                                    Software
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    Project Management
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    Microsoft Project
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    Just one more
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    Just two more
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">Just three more</li>
+            </ol>
+        </nav>
+    </div>
+</section>
   
-
-  <script>
-        document.addEventListener('DOMContentLoaded', function(){
-        let menuItems = document.querySelectorAll('.dropdown-menu [data-bs-toggle="dropdown"], .dropdown-noclose');
-        
-        for (let item of menuItems) {
-            item.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
-        }
-    });
-  </script>
