@@ -1,4 +1,4 @@
-<div class="demo-menu">
+<div id="demoMenu" class="demo-menu">
     <div class="menu-scroller">
       <div class="menu-container">
         <ul class="menu-list">
@@ -206,3 +206,28 @@
       </div>
     </div>
   </div>
+
+  <script>
+    const menu = document.getElementById('demoMenu');
+    const menuScroller = menu.querySelector('.menu-scroller');
+    let activeItem = menuScroller.querySelector('.menu-link.--active');
+
+
+    // Scroll to the position of the active item
+    if (activeItem) {
+      menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+
+      let previousElement = activeItem.parentElement.previousElementSibling;
+
+        while (previousElement) {
+            if (previousElement.classList.contains('menu-label')) {
+                activeItem = previousElement;
+
+                break; 
+            }
+            previousElement = previousElement.previousElementSibling;
+        }
+
+        menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+    }
+  </script>
