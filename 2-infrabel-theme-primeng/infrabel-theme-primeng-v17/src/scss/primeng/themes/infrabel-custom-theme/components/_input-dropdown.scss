@@ -224,7 +224,7 @@ p-dropdown.--language-header .p-dropdown {
     }
 
     .p-dropdown-item {
-        @include text-small;
+        font-size: var(--fz-text-s);
     }
 }
 
@@ -232,7 +232,7 @@ p-dropdown.--language-header .p-dropdown,
 p-dropdown.--language-side-nav .p-dropdown {
     .p-overlay-content, .p-dropdown-items {
         padding-right: 0;
-        @include text-small;
+        font-size: var(--fz-text-s);
         text-transform: uppercase;
     }
 }

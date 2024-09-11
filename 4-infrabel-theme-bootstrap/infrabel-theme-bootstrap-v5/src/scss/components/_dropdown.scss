@@ -26,11 +26,6 @@
         @include media("min", "tablet") {
             --overlaypanel-padding-x: var(--spacing-s);
             max-width: 23rem;
-
-            // padding:  var(--overlaypanel-padding-y)  var(--overlaypanel-padding-x);
-            // background-color: var(--theme-bg-page-lvl-100);
-            // border-radius: var(--radius-l);
-            // box-shadow: var(--shadow-l);
         }
 
         &::before {
@@ -45,6 +40,10 @@
 
 .dropdown-item {
     @include dropdown-menu-item;
+
+    .form-select--small + .dropdown-menu & {
+        font-size: var(--fz-text-s);
+    }
 
     &:hover,
     &.active {
