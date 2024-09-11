@@ -17,10 +17,6 @@
       @include dropdown-menu-item-chevron('active');
     }
   }
-
-  &--level-1 {
-    margin: 0 var(--spacing-xs);
-  }
 }
 
 .action-menu__separator {
@@ -34,7 +30,7 @@
     @include dropdown-menu-item;
 
     &.--expanded {
-      @include dropdown-menu-item('expanded');
+      @include dropdown-menu-item('selected');
     }
 
     small:last-child {
@@ -82,14 +78,13 @@
   }
 
   @include media("min", "tablet") {
+    @include dropdown-container;
+    --overlaypanel-padding-x: var(--spacing-s);
+    
     position: absolute;
     left: calc(100% + var(--spacing-s));
     top: calc(#{var(--spacing-xs)} * -1);
     max-width: 23rem;
-    padding: var(--spacing-s) var(--spacing-m);
-    background-color: var(--theme-bg-page-lvl-100);
-    border-radius: var(--radius-l);
-    box-shadow: var(--shadow-l);
 
     &--left {
       left: auto;

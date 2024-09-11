@@ -59,11 +59,15 @@
 
 .use-bootstrap-select .dropdown-menu {
     overflow: hidden;
-    --overlaypanel-padding: 0;
+    padding: 0;
     
+    &::before {
+        display: none;
+    }
+
     & > div {
         max-height: 20rem !important;
-        padding: var(--spacing-s);
+        padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
         @include make-custom-scrollbar;
     }
     

@@ -1,9 +1,7 @@
 .p-overlay {
-  background: var(--theme-bg-page-lvl-100);
+  @include dropdown-container;
   box-shadow: var(--shadow-s);
-  border-radius: var(--radius-l);
   padding: 0;
-  margin-bottom: 0;
   overflow: hidden;
 
   &:has(.p-autocomplete-items:empty) {
