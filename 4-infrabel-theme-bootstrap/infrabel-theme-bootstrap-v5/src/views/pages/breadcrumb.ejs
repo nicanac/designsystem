@@ -1,1 +1,64 @@
-<%- include('../partials/emptypage') %>
+
+<section class="demo-section">
+    <h1 class="section-title">
+        Navigation
+    </h1>
+    <h2 class="section-title --subtitle">
+        Breadcrumb
+    </h2>
+    <div class="section-box --large">
+            <nav class="breadcrumb">
+                <ol class="breadcrumb-list hidden">
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Software</a></li>
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Project Management</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Microsoft Project</li>
+                </ol>
+                <!-- <ol class="breadcrumb-list">
+                    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+                    <li class="breadcrumb-item">
+                        <div class="dropdown">
+                            <button class="btn btn-secondary" aria-label="Toggle breadcrumb" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">...</button>
+                            <div class="dropdown-menu">
+                                <div class="dropdown-list">
+                                    <a class="dropdown-item" href="#">
+                                        Software
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        Project Management
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">Microsoft Project</li>
+                </ol> -->
+            </nav>
+
+            
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Dropdown button
+        </button>
+        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+          <a class="dropdown-item" href="#">Action</a>
+          <a class="dropdown-item" href="#">Another action</a>
+          <a class="dropdown-item" href="#">Something else here</a>
+        </div>
+      </div>
+  </section>
+  
+
+  <script>
+        document.addEventListener('DOMContentLoaded', function(){
+        let menuItems = document.querySelectorAll('.dropdown-menu [data-bs-toggle="dropdown"], .dropdown-noclose');
+        
+        for (let item of menuItems) {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+            });
+        }
+    });
+  </script>
