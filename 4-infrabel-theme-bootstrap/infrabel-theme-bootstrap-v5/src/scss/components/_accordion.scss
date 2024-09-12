@@ -1,0 +1,49 @@
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    width: 100%;
+}
+
+.accordion-item {
+    // background-color: var(--theme-bg-items);
+    border: solid var(--theme-border-divider) 1px;
+    border-radius: var(--radius-l);
+    color: var(--theme-text);
+    position: relative;
+    background-color: var(--theme-bg-page-lvl-70);
+    border-radius: var(--radius-l);
+    transition: border-radius 0.4s ease;
+    overflow: visible;
+
+    button {
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+}
+
+.accordion-header {
+    margin: 0;
+}
+
+.accordion-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    min-height: 7.2rem;
+    border: none;
+    border-radius: var(--radius-l);
+    color: currentColor;
+    background-color: transparent;
+    transition: border-radius 0.4s ease;
+
+    margin-right: auto;
+    font-weight: 400;
+    font-size: var(--fz-text-l);
+    line-height: 1.34;
+    font-weight: 400;
+    color: currentColor;
+
+}
