@@ -240,14 +240,14 @@
                                         the width of the container.
                                       </p>
 
-                                      <div class="accordion" id="accordionDemo<%= v %>_6_3">
+                                      <div class="accordion" id="accordionDemo<%= v %>_6_3_<%= bi %>">
                                         <% for (var ci=0; ci < 2; ci++) { %>
                                           <div class="accordion-item">
-                                            <h2 class="accordion-header" id="heading<%= v %>_6_3_<%= ci %>">
+                                            <h2 class="accordion-header" id="heading<%= v %>_6_3_<%= bi %>_<%= ci %>">
                                               <button class="accordion-button collapsed " type="button"
                                                 data-bs-toggle="collapse"
-                                                data-bs-target="#collapse<%= v %>_6_3_<%= ci %>" aria-expanded="true"
-                                                aria-controls="collapse<%= v %>_6_3_<%= ci %>">
+                                                data-bs-target="#collapse<%= v %>_6_3_<%= bi %>_<%= ci %>" aria-expanded="true"
+                                                aria-controls="collapse<%= v %>_6_3_<%= bi %>_<%= ci %>">
                                                 <div class="accordion-title">Title 3</div>
 
                                                 <div class="accordion-button-meta">
@@ -255,9 +255,9 @@
                                                 </div>
                                               </button>
                                             </h2>
-                                            <div id="collapse<%= v %>_6_3_<%= ci %>" class="accordion-collapse collapse"
-                                              aria-labelledby="heading<%= v %>_6_3_<%= ci %>"
-                                              data-bs-parent="#accordionDemo<%= v %>_6_3">
+                                            <div id="collapse<%= v %>_6_3_<%= bi %>_<%= ci %>" class="accordion-collapse collapse"
+                                              aria-labelledby="heading<%= v %>_6_3_<%= bi %>_<%= ci %>"
+                                              data-bs-parent="#accordionDemo<%= v %>_6_3_<%= bi %>">
                                               <div class="accordion-body">
                                                 <p>
                                                   If you need to put anything else than text or form-field in this
