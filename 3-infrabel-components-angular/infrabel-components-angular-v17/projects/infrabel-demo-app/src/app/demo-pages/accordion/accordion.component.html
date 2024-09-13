@@ -43,7 +43,7 @@
 
   <!-- Borderless version -->
   <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--borderless">
+    <p-accordion styleClass="p-accordion--flush">
       @for (e of [].constructor(3); track e) {
         <p-accordionTab header="Title 1">
           <ng-template pTemplate="header">
@@ -128,7 +128,7 @@
 
   <!-- Disabled - Borderless version-->
   <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--borderless">
+    <p-accordion styleClass="p-accordion--flush">
       <p-accordionTab
         header="Title 1"
         [disabled]="true"
@@ -230,7 +230,7 @@
 
   <!-- 2 Levels Borderless version -->
   <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--borderless">
+    <p-accordion styleClass="p-accordion--flush">
       <p-accordionTab
         header="Title 1"
         [selected]="true"
@@ -347,7 +347,7 @@
 
   <!-- 3 levels Borderless version -->
   <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--borderless">
+    <p-accordion styleClass="p-accordion--flush">
       <p-accordionTab
         header="Title 1"
         [selected]="true"

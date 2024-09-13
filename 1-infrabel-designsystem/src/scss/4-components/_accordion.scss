@@ -50,7 +50,13 @@
                 opacity: 0;
             }
         }
-
+        
+        @else if ($properties == "active") {
+            @include tile-selected;
+        }
+        @else if ($properties == "focus") {
+            @include tile-focus;
+        }
         @else if ($properties == "disabled") {
             pointer-events: none;
             border-color: var(--theme-disabled-border);

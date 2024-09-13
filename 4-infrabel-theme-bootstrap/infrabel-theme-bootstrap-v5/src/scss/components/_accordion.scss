@@ -28,7 +28,7 @@
         border-color: var(--theme-border-items-hover);
 
         .accordion-flush & {
-            border-color: var(--theme-text);
+            @include accordion-container( "active");
         }
     }
 
@@ -41,8 +41,12 @@
         }
     }
 
-    &:has(.accordion-button:disabled) {
+    &:has(> .accordion-header .accordion-button:disabled) {
         @include accordion-container( "disabled");
+    }
+
+    &:has(> .accordion-header .accordion-button:focus-visible) {
+        @include accordion-container( "focus");
     }
 }
 
@@ -224,7 +228,7 @@
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                border-color: var(--theme-text);
+                @include accordion-container( "active");
                 background-color: var(--theme-bg-page-lvl-70);
             }
         }
