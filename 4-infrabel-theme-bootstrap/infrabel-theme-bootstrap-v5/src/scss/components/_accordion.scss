@@ -94,16 +94,21 @@
 .accordion-body {
     padding: var(--spacing-l) var(--spacing-xl);
     padding-top: 0;
+    @include text-small;
 
     p {
-        font-weight: 400;
-        font-size: var(--fz-text-s);
         margin-top: 0;
     }
 
-    & > p:last-child {
-        margin-bottom: 0;
-    }
+    // & > p:last-child {
+    //     margin-bottom: 0;
+    // }
+
+  .accordion--faq & {
+    padding-left: var(--spacing-xxl);
+    padding-right: var(--spacing-xxl);
+
+  }
 }
 
 .accordion-footer {

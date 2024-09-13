@@ -75,7 +75,16 @@ p {
   margin-top: 0;
   line-height: 1.45;
   margin-bottom: var(--spacing-l);
+  
+  a {
+    color: var(--theme-primary);
+  
+    &:hover {
+      color: var(--theme-button-primary-surface-hover);
+    }
+  }
 }
+
 
 strong, b, .bold {
   font-weight: 600;
