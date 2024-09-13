@@ -19,12 +19,7 @@ p-accordion {
 }
 
 .p-accordion-tab {
-  @include tile-base;
-  position: relative;
-  background-color: var(--theme-bg-page-lvl-70);
-  border-radius: var(--radius-l);
-  transition: border-radius 0.4s ease;
-  overflow: visible;
+  @include accordion-container( "default");
 
   .p-accordion & {
     margin-bottom: 0;

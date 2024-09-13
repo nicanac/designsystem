@@ -1,0 +1,141 @@
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin accordion-container($properties: "default") {
+        
+        @if ($properties == "default") {
+            --accordion-radius: var(--radius-l);
+            --accordion-padding: var(--spacing-xl);
+
+            @include tile-base;
+            position: relative;
+            background-color: var(--theme-bg-page-lvl-70);
+            border-radius: var(--accordion-radius);
+            overflow: visible;
+            transition: border-radius 0.4s ease;
+            margin-left: 0;
+            margin-right: 0;
+
+            &::before {
+                display: none;
+            }
+        } 
+        
+        @else if ($properties == "level2") {
+            margin-left: calc(#{var(--accordion-padding)} * -1);
+            margin-right: calc(#{var(--accordion-padding)} * -1);
+            background-color: transparent;
+        } 
+        
+        @else if ($properties == "flush") {
+            border-radius: 0;
+            border-top-width: 0;
+            border-left-width: 0;
+            border-right-width: 0;
+            margin-bottom: 0;
+            background-color: transparent;
+
+            &::before {
+                content: "";
+                display:  block;
+                position: absolute;
+                top: -1px;
+                width: 100%;
+                left: 0;
+                height: 1px;
+                z-index: 1;
+                background-color: var(--theme-text);
+                // background-color: var(--theme-text); // active
+                
+                opacity: 0;
+            }
+        }
+
+        @else if ($properties == "disabled") {
+            pointer-events: none;
+            border-color: var(--theme-disabled-border);
+            background-color: var(--theme-disabled-surface);
+            color: var(--theme-disabled-text);
+    
+            & > .accordion-header {
+                .badge {
+                    color: currentColor;
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+
+
+
+@mixin accordion-button($properties: "default" ) {
+    @if ($properties == "default") {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-s);
+        padding: var(--spacing-xxl) var(--accordion-padding);
+        min-height: 7.2rem;
+        line-height: 1;
+        border: none;
+        color: currentColor;
+        background-color: transparent;
+        box-shadow: none;
+        border-radius: var(--accordion-radius);
+        transition: border-radius 0.4s ease;
+
+        &::after {
+            content: "\f078";
+            font-family: "Font Awesome 6 Pro";
+            font-size: var(--fz-text-l);
+            font-weight: 400;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 2.4rem;
+            height: 2.4rem;
+            border-radius: 50%;
+            color: currentColor;
+            background-color: transparent;
+            background-image: none;
+            margin: 0;
+            transform: rotate(0deg);
+            transition: none;
+        }
+    } 
+    
+    @else if ($properties == "flush") {
+        border-radius: 0;
+    }
+  
+    @else if ($properties == "active") {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    @else if ($properties == "level2") {
+        padding-top: var(--spacing-l);
+        padding-bottom: var(--spacing-l);
+        min-height: 5.6rem;
+    } 
+    @else if ($properties == "active") {
+        &::after {
+            transform: rotate(-180deg);
+        }
+    }
+}
+
+
+@mixin accordion-title($properties: "default" ) {
+    @if ($properties == "default") {
+        margin-right: auto;
+        font-size: var(--fz-text-l);
+        line-height: 1.34;
+        font-weight: 400;
+        color: currentColor;
+    }
+
+    @if ($properties == "level2") {
+        @include text-default;
+        font-weight: 600;
+    }
+}

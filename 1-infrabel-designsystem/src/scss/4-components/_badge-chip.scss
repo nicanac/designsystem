@@ -4,6 +4,7 @@
 @mixin make-badge-chip {
     display: inline-flex;
     align-items: center;
+    white-space: nowrap;
     gap: var(--spacing-s);
     height: 2.4rem;
     padding: 0 var(--spacing-s);

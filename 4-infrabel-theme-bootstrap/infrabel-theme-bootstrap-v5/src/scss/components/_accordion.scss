@@ -3,47 +3,218 @@
     flex-direction: column;
     gap: var(--spacing-s);
     width: 100%;
+
+    &.accordion-flush {
+        gap: 0;
+    }
 }
 
 .accordion-item {
-    // background-color: var(--theme-bg-items);
-    border: solid var(--theme-border-divider) 1px;
-    border-radius: var(--radius-l);
-    color: var(--theme-text);
-    position: relative;
-    background-color: var(--theme-bg-page-lvl-70);
-    border-radius: var(--radius-l);
-    transition: border-radius 0.4s ease;
-    overflow: visible;
+    @include accordion-container( "default");
 
-    button {
-        &:focus {
-            outline: none;
-            box-shadow: none;
+    .accordion-flush > & {
+        @include accordion-container( "flush");
+    }
+    
+    .accordion-flush > &:first-child {
+        &::before {
+            display: none;
         }
+    }
+
+    &:has(> .accordion-header .accordion-button:hover),
+    &:has(> .accordion-collapse.show),
+    &:has(> .accordion-collapse.collapsing) {
+        border-color: var(--theme-border-items-hover);
+
+        .accordion-flush & {
+            border-color: var(--theme-text);
+        }
+    }
+
+    &:has(> .accordion-collapse.show),
+    &:has(> .accordion-collapse.collapsing) {
+        .accordion-flush & {
+            &:not(:first-child)::before {
+                opacity: 1;
+            }
+        }
+    }
+
+    &:has(.accordion-button:disabled) {
+        @include accordion-container( "disabled");
     }
 }
 
 .accordion-header {
     margin: 0;
+    line-height: 1;
 }
 
 .accordion-button {
-    display: flex;
-    align-items: center;
+    @include accordion-button('default');
+
+    .accordion-title {
+        @include accordion-title('default');
+    }
+
+    .accordion-flush & {
+        @include accordion-button('flush');
+    }
+
+    &.collapsed::after {
+        transform: rotate(0deg);
+    }
+
+    &:not(.collapsed) {
+        @include accordion-button('active');
+    }
+
+    &:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+            
+    .accordion-item:has(.show) > .accordion-header &,
+    .accordion-item:has(.collapsing) > .accordion-header &  {
+        border-bottom-left-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+    }
+}
+
+.accordion-button-meta {
+    margin-left: auto;
+}
+
+.accordion-body {
+    padding: var(--spacing-l) var(--spacing-xl);
+    padding-top: 0;
+
+    p {
+        font-weight: 400;
+        font-size: var(--fz-text-s);
+        margin-top: 0;
+    }
+
+    & > p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.accordion-footer {
+    @include text-small;
+    padding-top: var(--spacing-l);
+    padding-bottom: var(--spacing-l);
+    padding-left: var(--spacing-xl);
+    padding-right: var(--spacing-xl);
+    border-top: solid var(--theme-borders) 1px;
+    border-bottom-left-radius: var(--accordion-radius);
+    border-bottom-right-radius: var(--accordion-radius);
+
+    @include tile-selected;
+
+    &:has(input[type="checkbox"]),
+    &:has(input[type="radio"]) {
+        padding-top: var(--spacing-s);
+        padding-bottom: var(--spacing-s);
+    }
+}
+
+// Accordion 2nd level 
+// //////////////////
+.accordion .accordion {
+    gap: 0;
+    margin-bottom: calc(#{var(--spacing-l)} * -1);
+
+    & > .accordion-item {
+        @include accordion-container( "flush");
+        @include accordion-container( "level2");
+
+        &:first-child::before {
+            background-color: var(--theme-disabled-border);
+            opacity: 1;
+        }
+
+        &:last-child,
+        &:last-child > .accordion-header .accordion-button {
+            border-bottom-left-radius: var(--accordion-radius);
+            border-bottom-right-radius: var(--accordion-radius);
+        }
+
+        &:has(> .accordion-header .accordion-button:hover),
+        &:has(> .accordion-collapse.show),
+        &:has(> .accordion-collapse.collapsing) {
+            border-color: var(--theme-borders);
+            background-color: var(--theme-bg-page-lvl-50);
+
+            & > .accordion-header .accordion-button {
+                background-color: var(--theme-bg-items-hover-70);
+            }
+        }
+
+        & > .accordion-header .accordion-button {
+            @include accordion-button( "flush");
+            @include accordion-button( "level2");
+
+            .accordion-title {
+                @include accordion-title( "level2");
+            }
+        }
+
+        & > .accordion-collapse {
+            padding-top: var(--spacing-xxl);
+        }
+    }
+}
+
+.accordion.accordion-flush .accordion {
+    & > .accordion-item {
+        &:first-child::before {
+            background-color: var(--theme-disabled-border);
+            opacity: 1;
+        }
+        &:last-child,
+        &:last-child > .accordion-header .accordion-button {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+}
+
+.accordion.accordion-flush .accordion .accordion {
+    & > .accordion-item {
+        &:last-child,
+        &:last-child .accordion-button {
+            border-bottom-left-radius: var(--accordion-radius);
+            border-bottom-right-radius: var(--accordion-radius);
+
+        }
+
+        
+        // &:has(.show) > .accordion-header .accordion-button,
+        // &:has(.collapsing) > .accordion-header .accordion-button  {
+        //     border-bottom-left-radius: 0;
+        //     border-bottom-right-radius: 0;
+        // }
+    }
+}
+
+// Accordion 3nd level
+// //////////////////
+.accordion .accordion .accordion {
     gap: var(--spacing-s);
-    min-height: 7.2rem;
-    border: none;
-    border-radius: var(--radius-l);
-    color: currentColor;
-    background-color: transparent;
-    transition: border-radius 0.4s ease;
+    margin-bottom: 0;
 
-    margin-right: auto;
-    font-weight: 400;
-    font-size: var(--fz-text-l);
-    line-height: 1.34;
-    font-weight: 400;
-    color: currentColor;
+    & > .accordion-item {
+        @include accordion-container( "default");
+        background-color: var(--theme-bg-items);
 
+
+        & > .accordion-header .accordion-button {
+            border-radius: var(--accordion-radius);
+            @include accordion-button( "level2");
+        }
+
+    }
 }
