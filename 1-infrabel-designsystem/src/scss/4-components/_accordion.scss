@@ -6,6 +6,10 @@
         @if ($properties == "default") {
             --accordion-radius: var(--radius-l);
             --accordion-padding: var(--spacing-xl);
+        
+            @include media('max', 'phone') {
+                --accordion-padding: var(--main-grid-margin);
+            }
 
             @include tile-base;
             position: relative;

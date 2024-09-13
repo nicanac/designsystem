@@ -236,7 +236,13 @@ p-accordion {
         margin-left: calc(#{var(--spacing-xl)} * -1);
         margin-right: calc(#{var(--spacing-xl)} * -1);
         background-color: transparent;
-        
+
+        @include media('max', 'phone') {
+          margin-left: calc(#{var(--main-grid-margin)} * -1);
+          margin-right: calc(#{var(--main-grid-margin)} * -1);
+  
+        }
+      
       
         & > .p-accordion-header {
           .p-accordion-header-link {
