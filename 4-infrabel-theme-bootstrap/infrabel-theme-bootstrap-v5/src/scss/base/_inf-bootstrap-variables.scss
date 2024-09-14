@@ -7,6 +7,7 @@ $inf-theme-colors: (
 );
 
 :root {
+    --bs-body-font-size: var(--fz-default);
   --bs-border-width: 1px;
   --bs-border-color: var(--theme-borders);
   --bs-form-valid-color: var(--theme-functional-success);

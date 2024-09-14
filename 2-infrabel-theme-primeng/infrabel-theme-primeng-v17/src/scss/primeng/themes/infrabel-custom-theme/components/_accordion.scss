@@ -13,18 +13,13 @@ p-accordion {
     width: 100%;
   }
 
-  &.p-accordion--borderless {
+  &.p-accordion--flush {
     gap: 0;
   }
 }
 
 .p-accordion-tab {
-  @include tile-base;
-  position: relative;
-  background-color: var(--theme-bg-page-lvl-70);
-  border-radius: var(--radius-l);
-  transition: border-radius 0.4s ease;
-  overflow: visible;
+  @include accordion-container( "default");
 
   .p-accordion & {
     margin-bottom: 0;
@@ -147,7 +142,7 @@ p-accordion {
 // Borderless accordion
 // //////////////////
 
-.p-accordion--borderless > p-accordiontab {
+.p-accordion--flush > p-accordiontab {
   & > .p-accordion-tab {
     border-radius: 0;
     border-top: 0;
@@ -211,7 +206,7 @@ p-accordion {
     background-color: transparent;
   }
 
-  .p-accordion--borderless & {
+  .p-accordion--flush & {
     border-color: var(--theme-disabled-border);
   }
 }
@@ -241,7 +236,13 @@ p-accordion {
         margin-left: calc(#{var(--spacing-xl)} * -1);
         margin-right: calc(#{var(--spacing-xl)} * -1);
         background-color: transparent;
-        
+
+        @include media('max', 'phone') {
+          margin-left: calc(#{var(--main-grid-margin)} * -1);
+          margin-right: calc(#{var(--main-grid-margin)} * -1);
+  
+        }
+      
       
         & > .p-accordion-header {
           .p-accordion-header-link {
@@ -295,7 +296,7 @@ p-accordion {
       }
     }
   }
-  & > .p-accordion.p-accordion--borderless {
+  & > .p-accordion.p-accordion--flush {
       p-accordion {
         p-accordiontab .p-accordion-tab.p-accordion-tab-active {
           background-color: var(--theme-bg-page-lvl-60);
