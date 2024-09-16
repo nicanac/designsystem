@@ -1,0 +1,94 @@
+@keyframes p-progress-spinner-rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes p-progress-spinner-dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -35px;
+    }
+    100% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -124px;
+    }
+}
+
+
+.loader {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    label,
+    .loader-label {
+        @include text-small;
+        color: var(--theme-text-subdued);
+        margin-top: 0;
+    }
+}
+
+.loader-spinner {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+    width: 10rem;
+    height: 10rem;
+    
+    --progress-spinner-bg-offset: .8rem;
+
+    &::before {
+        content: "";
+        display: block;
+        padding-top: 100%;
+    }
+
+    &::after {
+        content:'';
+        position: absolute;
+        top: var(--progress-spinner-bg-offset);
+        left: var(--progress-spinner-bg-offset);
+        right: var(--progress-spinner-bg-offset);
+        bottom: var(--progress-spinner-bg-offset);
+        display: block;
+        border: solid 4px var(--theme-disabled-surface);
+        border-radius: 50%;
+    }
+
+    
+    &--small {
+        width: 4.6rem;
+        height: 4.6rem;
+
+        &::after {
+            --progress-spinner-bg-offset: .4rem;
+            border-width: 2px;
+        }
+    }
+
+    svg {
+        animation: p-progress-spinner-rotate 2s linear infinite;
+        height: 100%;
+        transform-origin: center center;
+        width: 100%;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        z-index: 1;
+
+        circle {
+            stroke-dasharray: 89, 200;
+            stroke-dashoffset: 0;
+            stroke: var(--color-cyan);
+            animation: p-progress-spinner-dash 1.5s ease-in-out infinite;
+            stroke-linecap: round;
+            fill: none;
+        }
+    }
+}

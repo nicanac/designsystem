@@ -17,7 +17,8 @@
   }
 }
 
-inf-loader {
+inf-loader,
+.loader {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -29,7 +30,8 @@ inf-loader {
   }
 }
 
-.inf-loader {
+.inf-loader,
+.loader-infrabel {
   span {
     display: block;
     width: 1rem;
@@ -37,7 +39,8 @@ inf-loader {
     background-color: var(--theme-loader-subdued-surface);
   }
 
-  &:not(.inf-loader--vertical) {
+  &:not(.inf-loader--vertical),
+  &:not(.loader-infrabel--vertical) {
     @for $i from 1 through 10 {
       span:nth-child(#{$i}) {
         animation: animate-loader-span infinite 0.8s #{math.div(($i * 0.75), 10)}s linear both;
@@ -45,7 +48,8 @@ inf-loader {
     }
   }
 
-  &.inf-loader--vertical {
+  &.inf-loader--vertical,
+  &.loader-infrabel--vertical {
     @for $i from 1 through 6/2 {
       span:nth-child(#{$i}),
       span:nth-last-child(#{$i}) {
@@ -55,14 +59,17 @@ inf-loader {
   }
 }
 
-.inf-loader-container {
+.inf-loader-container,
+.loader-infrabel {
   display: flex;
   gap: 1rem;
   transform: skewX(-17deg);
 
-  .inf-loader--vertical & {
+  .inf-loader--vertical &,
+  &.loader-infrabel--vertical {
     display: grid;
     grid-template-columns: auto auto;
     gap: 0 1rem;
   }
 }
+

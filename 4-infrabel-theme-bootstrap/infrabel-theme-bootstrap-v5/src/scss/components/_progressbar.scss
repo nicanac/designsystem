@@ -1,0 +1,72 @@
+@keyframes p-progressbar-indeterminate-anim {
+    0% {
+        left: -35%;
+        right: 100%;
+    }
+    60% {
+        left: 100%;
+        right: -90%;
+    }
+    
+    100% {
+        left: 100%;
+        right: -90%;
+    }
+}
+@keyframes p-progressbar-indeterminate-anim-short {
+    0% {
+        left: -200%;
+        right: 100%;
+    }
+    60% {
+        left: 107%;
+        right: -8%;
+    }
+    100% {
+        left: 107%;
+        right: -8%;
+    }
+}
+
+
+.progressbar {
+    display: block;
+    position: relative;
+    width: 284px;
+    height: 0.4rem;
+    background: var(--theme-slider-surface);
+    overflow: hidden;
+    border-radius: 10rem;
+    border: 0 none;
+}
+
+.progressbar-value {
+    border: 0 none;
+    margin: 0;
+    background: var(--color-cyan);
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        background-color: inherit;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        border-radius: 10rem;
+        will-change: left, right;
+        animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(.65,.815,.735,.395) infinite;
+    }
+
+    &::after {
+        animation: p-progressbar-indeterminate-anim-short 2.1s cubic-bezier(.165,.84,.44,1) infinite;
+        animation-delay: 1.15s;
+    }
+}
+
+.loader:has(.progressbar) {
+    label,
+    .loader-label {
+        margin-top: var(--spacing-m);
+    }
+}
