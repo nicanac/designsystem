@@ -23,8 +23,8 @@ p-progressspinner {
 
     
     &--small {
-        width: 4.6rem;
-        height: 4.6rem;
+        width: $spinner_size_small;
+        height: $spinner_size_small;
 
         &::after {
             --progress-spinner-bg-offset: .4rem;

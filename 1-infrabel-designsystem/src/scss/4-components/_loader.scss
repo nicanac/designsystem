@@ -1,4 +1,8 @@
 @use "sass:math";
+
+$spinner_size : 10rem;
+$spinner_size_small : 4.6rem;
+
 @keyframes animate-loader-span {
   0% {
     background-color: var(--theme-loader-subdued-surface);
@@ -17,6 +21,16 @@
   }
 }
 
+@mixin loader-label {
+  @include text-small;
+  color: var(--theme-text-subdued);
+  
+  @include media('max', 'phone') {
+    display: none;
+  }
+}
+
+
 inf-loader,
 .loader {
   display: inline-flex;
@@ -24,8 +38,7 @@ inf-loader,
   align-items: center;
 
   label {
-    @include text-small;
-    color: var(--theme-text-subdued);
+    @include loader-label();
     margin-top: var(--spacing-m);
   }
 }

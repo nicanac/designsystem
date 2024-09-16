@@ -1,10 +1,10 @@
-@keyframes p-progress-spinner-rotate {
+@keyframes progress-spinner-rotate {
     100% {
         transform: rotate(360deg);
     }
 }
 
-@keyframes p-progress-spinner-dash {
+@keyframes progress-spinner-dash {
     0% {
         stroke-dasharray: 1, 200;
         stroke-dashoffset: 0;
@@ -28,8 +28,7 @@
 
     label,
     .loader-label {
-        @include text-small;
-        color: var(--theme-text-subdued);
+        @include loader-label();
         margin-top: 0;
     }
 }
@@ -38,8 +37,8 @@
     position: relative;
     display: inline-block;
     margin: 0 auto;
-    width: 10rem;
-    height: 10rem;
+    width: $spinner_size;
+    height: $spinner_size;
     
     --progress-spinner-bg-offset: .8rem;
 
@@ -63,8 +62,8 @@
 
     
     &--small {
-        width: 4.6rem;
-        height: 4.6rem;
+        width: $spinner_size_small;
+        height: $spinner_size_small;
 
         &::after {
             --progress-spinner-bg-offset: .4rem;
@@ -73,7 +72,7 @@
     }
 
     svg {
-        animation: p-progress-spinner-rotate 2s linear infinite;
+        animation: progress-spinner-rotate 2s linear infinite;
         height: 100%;
         transform-origin: center center;
         width: 100%;
@@ -86,7 +85,7 @@
             stroke-dasharray: 89, 200;
             stroke-dashoffset: 0;
             stroke: var(--color-cyan);
-            animation: p-progress-spinner-dash 1.5s ease-in-out infinite;
+            animation: progress-spinner-dash 1.5s ease-in-out infinite;
             stroke-linecap: round;
             fill: none;
         }
