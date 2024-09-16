@@ -1,4 +1,4 @@
-@keyframes p-progressbar-indeterminate-anim {
+@keyframes progressbar-infinite-anim {
     0% {
         left: -35%;
         right: 100%;
@@ -13,7 +13,7 @@
         right: -90%;
     }
 }
-@keyframes p-progressbar-indeterminate-anim-short {
+@keyframes progressbar-infinite-anim-short {
     0% {
         left: -200%;
         right: 100%;
@@ -28,45 +28,74 @@
     }
 }
 
+.progress-container {
+    width: 100%;
+    max-width: 284px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-m) var(--spacing-xs);
 
-.progressbar {
+    label {
+        @include text-small;
+        color: var(--theme-text-subdued);
+    }
+}
+
+.progress {
+    flex-grow: 1;
+    flex-shrink: 1;
     display: block;
     position: relative;
-    width: 284px;
     height: 0.4rem;
     background: var(--theme-slider-surface);
-    overflow: hidden;
     border-radius: 10rem;
     border: 0 none;
 }
 
-.progressbar-value {
+.progress-bar {
     border: 0 none;
     margin: 0;
     background: var(--color-cyan);
+    height: 100%;
+    border-radius: 10rem;
 
-    &::before,
-    &::after {
-        content: "";
-        position: absolute;
-        background-color: inherit;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        border-radius: 10rem;
-        will-change: left, right;
-        animation: p-progressbar-indeterminate-anim 2.1s cubic-bezier(.65,.815,.735,.395) infinite;
+    &--infinite {
+        height: 0;
+        
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            background-color: inherit;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            border-radius: 10rem;
+            will-change: left, right;
+            animation: progressbar-infinite-anim 2.1s cubic-bezier(.65,.815,.735,.395) infinite;
+        }
+    
+        &::after {
+            animation: progressbar-infinite-anim-short 2.1s cubic-bezier(.165,.84,.44,1) infinite;
+            animation-delay: 1.15s;
+        }
     }
 
-    &::after {
-        animation: p-progressbar-indeterminate-anim-short 2.1s cubic-bezier(.165,.84,.44,1) infinite;
-        animation-delay: 1.15s;
-    }
 }
 
-.loader:has(.progressbar) {
-    label,
-    .loader-label {
-        margin-top: var(--spacing-m);
-    }
+.progress-label {
+    width: 100%;
+    flex-grow: 1;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.progress-value {
+    flex-shrink: 1;
+    margin-top: 0;
+    min-width: 4rem;
+    text-align: right;
+    line-height: 0;
 }

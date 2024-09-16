@@ -1,1 +1,98 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">Indicators</h1>
+    <h2 class="section-title --subtitle">Progress Bar</h2>
+    <div class="section-box --large">
+        <div class="progress-container js-progress-demo">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <label class="progress-value">0%</label>
+            <label class="progress-label">
+                Loading in progress
+            </label>
+        </div>
+    </div>
+    <div class="section-box">
+        <div class="progress-container js-progress-demo">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <label class="progress-label">
+                Loading in progress
+            </label>
+        </div>
+    </div>
+    <div class="section-box">
+        <div class="progress-container js-progress-demo">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <h2 class="section-title --subtitle">Indeterminate loading</h2>
+    <div class="section-box --large">
+        <div class="progress-container ">
+            <div class="progress">
+                <div class="progress-bar progress-bar--infinite"></div>
+            </div>
+            <label class="progress-label">
+                Loading in progress
+            </label>
+        </div>
+    </div>
+
+
+    <h2 class="section-title --subtitle">Fixed values</h2>
+    <div class="section-box">
+        <div class="progress-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <label class="progress-value">50%</label>
+            <label class="progress-label">
+                Loading in progress
+            </label>
+        </div>
+    </div>
+    <div class="section-box">
+        <div class="progress-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.js-progress-demo').forEach(progress => {
+            let value = 0;
+            const incrementInterval = 100; // milliseconds
+            const maxValue = 100;
+            const bar = progress.querySelector('.progress-bar');
+            const label = progress.querySelector('.progress-value');
+            function increment() {
+                if (value < maxValue) {
+                    value++;
+                    bar.style.width = value + '%';
+                    bar.setAttribute('aria-valuenow', value);
+
+                    if(label) {
+                        label.innerHTML = value + '%';
+                    }
+
+                    setTimeout(increment, incrementInterval);
+                }
+            }
+
+            increment();
+        })
+
+    });
+</script>
