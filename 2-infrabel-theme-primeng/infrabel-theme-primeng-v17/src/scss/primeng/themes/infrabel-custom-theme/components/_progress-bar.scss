@@ -1,7 +1,7 @@
 p-progressbar {
     display: block;
     position: relative;
-    width: 284px;
+    width: $progressbar_size;
 
     @include media('min', 'phone') {
         &:has(.p-progressbar-label > div) {
@@ -10,13 +10,8 @@ p-progressbar {
     }
 
     & + label {
-        @include text-small;
+        @include loader-label();
         margin-top: var(--spacing-m);
-        color: var(--theme-text-subdued);
-
-        @include media('max', 'phone') {
-           display: none;
-        }
     }
 }
 
@@ -44,12 +39,7 @@ p-progressbar {
 }
 
 .p-progressbar-label {
-    @include text-small;
-    color: var(--theme-text-subdued);
-    
-    @include media('max', 'phone') {
-        display: none;
-     }
+    @include loader-label();
 
     & > * {
         position: absolute;
@@ -57,7 +47,5 @@ p-progressbar {
         top: 50%;
         transform: translate(0,-50%);
         line-height: 1;
-
-      
     }
 }

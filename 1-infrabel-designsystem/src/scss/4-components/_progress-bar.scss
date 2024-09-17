@@ -1,0 +1,18 @@
+$progressbar_size : 284px;
+
+@mixin progress-bar-bg {
+    position: relative;
+    display: block;
+    height: 0.4rem;
+    background: var(--theme-slider-surface);
+    border-radius: 10rem;
+    border: 0 none;
+}
+
+@mixin progress-bar-front {
+    border: 0 none;
+    margin: 0;
+    background: var(--color-cyan);
+    height: 100%;
+    border-radius: 10rem;
+}
