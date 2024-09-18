@@ -1,6 +1,8 @@
 .p-datatable-wrapper {
     @include make-custom-scrollbar('x');
     padding-bottom: var(--spacing-s);
+    border: solid red 1px;
+
 }
 
 .p-datatable-table {

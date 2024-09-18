@@ -1,3 +1,95 @@
 .bootstrap-table {
     width: 100%;
+
+
+       // Highilight sorted column'cells.
+       @for $i from 1 through 20 {
+        &:has(th:nth-child(#{$i}) .sortable.asc),
+        &:has(th:nth-child(#{$i}) .sortable.desc) {
+            tbody tr td:nth-child(#{$i}) {
+                &::before {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+        }
+    }
+}
+
+.bootstrap-table .fixed-table-container .table thead th {
+    user-select: none;
+
+    .sortable {
+        background-image: none;
+        padding-right: 1rem !important;
+
+        &:hover {
+            color: var(--theme-text);
+        }
+        
+        &::after {
+            content: "\f0dc";
+            font-family: "Font Awesome 6 Pro";
+            font-weight: normal;
+            display: inline-block;
+            margin-left: calc(var(--spacing-s) - 0.2rem);
+            padding-left: var(--spacing-xs);
+            color: currentColor;
+        }
+
+        &.asc::after {
+            content: "\f0dd";
+            transform: translateY(-0.2em);
+            font-weight: bold;
+        }
+      
+        &.desc::after {
+            content: "\f0de";
+            transform: translateY(0.3em);
+            font-weight: bold;
+        }
+    }
+} 
+
+
+// Table Checkbox
+
+.bootstrap-table {
+    tr:has(.bs-checkbox input:checked) {
+        td::before,
+        td::after {
+            border-color: var(--theme-text); 
+        }
+    }
+
+
+    .bs-checkbox {
+        label {
+            @include checkbox-container;
+
+            &::before {
+                content:'';
+                @include checkbox-box('base', 'true');
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%,-50%);
+                pointer-events: none;
+                // margin-top: 0;
+            }
+
+            &:has(:checked)::before {
+                @include checkbox-box('checked');
+            }
+
+            input {
+                position: relative !important;
+                width: 1.6rem;
+                height: 1.6rem;
+                pointer-events: auto;
+                cursor: pointer;
+                opacity: 0;
+                margin: 0;
+            }
+        }
+    }
 }
