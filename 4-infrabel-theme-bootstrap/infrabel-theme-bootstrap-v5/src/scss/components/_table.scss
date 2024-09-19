@@ -154,12 +154,18 @@
                     background-color: var(--theme-bg-page);
                 }
                 
+                
                 &:first-child {
                     left: 0;
                 }
+
+                &:first-child:has(input[type='checkbox']) +  .cell--sticky {
+                    left: 4.2rem;
+                }
         
                 &:last-child {
-                    right: 0;
+                    // right: 0;
+                    right: -1px;
                 }
             }
         }

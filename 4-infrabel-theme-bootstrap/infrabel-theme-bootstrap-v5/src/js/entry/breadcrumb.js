@@ -1,6 +1,5 @@
 export function initBreadcrumb () {
     const breadcrumbs = document.querySelectorAll('[data-js="breadcrumb"]');
-    console.log(breadcrumbs);
     
     breadcrumbs.forEach(item => {
         const breadcrumb = initResponsiveBreadcrumb(item);

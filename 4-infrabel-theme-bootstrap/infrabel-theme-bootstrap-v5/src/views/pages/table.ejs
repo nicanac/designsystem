@@ -128,7 +128,7 @@
         <div class="table-wrapper">
             <table class="table"  
             data-toggle="table"
-            data-sortable="true"
+            data-sortable="false"
             >
                 <thead>
                     <tr> 
@@ -169,6 +169,92 @@
                             </div>
                         </td>
                         <td class="cell--shrink ">
+                            <div class="flex-align-center gap-l">
+                                <button class="btn btn-secondary">Button</button>
+                                <button class="btn btn-primary">Button</button>
+                            </div>
+                        </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+    
+    <h2 class="section-title --subtitle">
+        Long table with sticky columns
+    </h2>
+    <div class="section-box --extended --transparent">
+        <div class="table-wrapper" data-js="scrolldetect" data-scroll-direction="x">
+            <table class="table"  
+            data-toggle="table"
+            data-sortable="true"
+            >
+                <thead>
+                    <tr> 
+                        <th data-checkbox="true" class="cell--shrink cell--sticky"></th>
+                        <th data-sortable="true" class="cell--shrink cell--sticky">Product</th>
+                        <th data-sortable="true">Status</th>
+                        <th data-sortable="true">Location</th>
+                        <th data-sortable="true">Time</th>
+                        <th data-sortable="true">Participants</th>
+                        <th data-sortable="true">Status</th>
+                        <th data-sortable="true">Location</th>
+                        <th data-sortable="true">Time</th>
+                        <th data-sortable="true">Participants</th>
+                        <th data-sortable="true" class="cell--shrink cell--sticky">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.users.forEach(function(user) { %>
+                    <tr>
+                        <td  class="cell--shrink cell--sticky"></td>
+                        <td  class="cell--shrink cell--sticky">
+                            <strong><%= user.prod %></strong> <br>
+                            <small><%= user.loc %></small>
+                        </td>
+                        <td class=""><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-map-location"></i><%= user.loc %>
+                            </div>
+                        </td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class=""><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-map-location"></i><%= user.loc %>
+                            </div>
+                        </td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td class="">
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class="cell--shrink cell--sticky">
                             <div class="flex-align-center gap-l">
                                 <button class="btn btn-secondary">Button</button>
                                 <button class="btn btn-primary">Button</button>
