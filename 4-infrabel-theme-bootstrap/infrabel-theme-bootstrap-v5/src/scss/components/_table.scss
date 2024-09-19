@@ -1,16 +1,10 @@
 .table-wrapper {
-    @include make-custom-scrollbar('x');
-    padding-bottom: var(--spacing-s);
-    width: 100%;
+    @include make-table-wrapper('base');
 }
 
 @layer inf-table {
     .table {
-        --table-row-gap : var(--spacing-xs);
-        @include text-small;
-        width: 100%;
-        vertical-align: middle;
-        margin-bottom: 0;
+        @include make-table('base');
 
         &, thead, tbody, tfoot, tr, td, th {
             border: none;
@@ -28,48 +22,11 @@
         }
     
         th {
-            position: relative;
-            vertical-align: bottom;
-            white-space: nowrap;
-            padding: 1rem 1rem;
-            @include text-small;
-            color: var(--theme-text-subdued);
-    
-            &:first-child {
-                padding-left: var(--spacing-l);
-            }
-    
-            &:last-child {
-                padding-right: var(--spacing-l);
-            }
+            @include make-th('base');
     
             &:has(.inline-filter-container) {
                 padding: 0;
             }
-    
-            &.p-highlight {
-                background-color: transparent;
-                color: var(--theme-text);
-            }
-    
-            &[rowspan] {
-                vertical-align: middle;
-            }
-    
-            &::before { 
-                content:'';
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: -1;
-                background-color: transparent;
-                border-style: solid;
-                border: none;
-                border-radius: 0;
-            }
-    
         }
     
         tbody {
@@ -78,63 +35,14 @@
                 z-index: 0;
                 
                 &:hover {
-                    td::after {
-                        opacity: 1;
+                    td {
+                        @include make-td('hover');
                     }
                 }
-            } 
+            }  
                 
             td {
-                position: relative;
-                z-index: 0;
-                height: calc(#{var(--table-row-gap)} + 6rem);
-                padding: 1rem 1rem;
-    
-                &:first-child {
-                    padding-left: var(--spacing-l);
-                }
-    
-                &:last-child {
-                    padding-right: var(--spacing-l);
-                }
-    
-                &::before,
-                &::after { // Table Row box style
-                    content:'';
-                    position: absolute;
-                    top: calc(#{var(--table-row-gap)} / 2);
-                    left: 0;
-                    right: 0;
-                    bottom: calc(#{var(--table-row-gap)} / 2);
-                    z-index: -1;
-                    background-color: var(--theme-bg-page-lvl-100);
-                    border-style: solid;
-                    border-color: var(--theme-border-divider);
-                    border-width: 0px;
-                    border-top-width: 1px;
-                    border-bottom-width: 1px;
-                    border-radius: 0;
-                }
-    
-                &::after {
-                    background-color: var(--theme-table-row-hover);
-                    opacity: 0;
-                }
-                
-                &:first-child::before,
-                &:first-child::after {
-                    border-left-width: 1px;
-                    border-top-left-radius: var(--radius-s);
-                    border-bottom-left-radius: var(--radius-s);
-                }
-                
-                &:last-child::before,
-                &:last-child::after {
-                    border-right-width: 1px;
-                    border-top-right-radius: var(--radius-s);
-                    border-bottom-right-radius: var(--radius-s);
-                }
-    
+                @include make-td('base');
             }  
         }
     
@@ -143,34 +51,11 @@
         //  Column sizing + sticky
         td, th {
             &.cell--shrink {
-                width: 1%;
-
-                .btn {
-                    white-space: nowrap;
-                }
+                @include make-td('shrink');
             }
         
             &.cell--sticky {
-                z-index: 1;
-                position: sticky;
-    
-                &:is(th) {
-                    background-color: var(--theme-bg-page);
-                }
-                
-                
-                &:first-child {
-                    left: 0;
-                }
-
-                &:first-child:has(input[type='checkbox']) +  .cell--sticky {
-                    left: 4.2rem;
-                }
-        
-                &:last-child {
-                    right: 0;
-                    // right: -1px;
-                }
+                @include make-td('sticky');
             }
         }
     }
@@ -180,19 +65,14 @@
     // Error style.
     tr.row--error td,
     tr td.cell--error {
-        &::before {
-            background-color: var(--theme-functional-error-shade) !important;
-        }
-        &::after {
-            background-color: var(--theme-table-row-hover-error);
-        }
+        @include make-td('error');
     }
 
     .cell--odd::before {
-            background-color: var(--theme-bg-items-hover-50);
+        background-color: var(--theme-bg-items-hover-50);
     }
     .cell--even::before {
-            background-color: var(--theme-table-column-even);
+        background-color: var(--theme-table-column-even);
     }
 }
 
@@ -203,51 +83,15 @@
 .table--timetable {
     tr {
         td {
-            height: 6rem;
-            padding-top: var(--spacing-xs);
-            padding-bottom: var(--spacing-xs);
-
-            &::before,
-            &::after {
-                top: 0;
-                bottom: 0;
-                border-radius: 0;
-            }
+            @include make-td('classic');
         }
-
-        &:not(:last-child) td::before,
-        &:not(:last-child) td::after {
-                border-bottom: none;
-        }
-
-        &:first-child td:first-child::before,
-        &:first-child td:first-child::after {
-            border-top-left-radius: var(--radius-s);
-        }
-        &:first-child td:last-child::before,
-        &:first-child td:last-child::after {
-            border-top-right-radius: var(--radius-s);
-        }
-
-        &:last-child td:first-child::before,
-        &:last-child td:first-child::after {
-            border-bottom-left-radius: var(--radius-s);
-        }
-        &:last-child td:last-child::before,
-        &:last-child td:last-child::after {
-            border-bottom-right-radius: var(--radius-s);
-        }
+        @include make-td('classic', 'true');
     } 
 }
 
 .table--striped {
     tr {
-        &:nth-child(odd) td::before {
-            background-color: var(--theme-bg-page-lvl-100);
-        }
-        &:nth-child(even) td::before {
-            background-color: var(--theme-bg-page-lvl-60);
-        }
+        @include make-td('striped', 'true');
     }
 }
 
@@ -255,33 +99,7 @@
     margin-bottom: var(--spacing-xs);
 
     tr {
-        th {
-            padding-top: var(--spacing-s);
-            padding-bottom: var(--spacing-s);
-            min-height: 3.6rem;
-
-            &::before {
-                background: var(--theme-bg-page-lvl-100);
-            }
-
-            &:first-child::before {
-                border-top-left-radius: var(--radius-s);
-                border-bottom-left-radius: var(--radius-s);
-            }
-            &:last-child::before {
-                border-top-right-radius: var(--radius-s);
-                border-bottom-right-radius: var(--radius-s);
-            }
-        }
-
-        & + tr th::before  {
-            border-radius: 0 !important;
-        }
-
-        &:has(+tr th) th:not([rowspan]) {
-            padding-bottom: 0;
-        }
-        
+        @include make-th('timetable', 'true');
     }
 
     &:has(thead) tbody {
@@ -300,8 +118,6 @@
     &.--scrollable-x:not(.--scrolling-x) td {
         // end of row
         &.cell--sticky:last-child {
-            // padding-left: var(--spacing-xl);
-    
             &::before {
                 border-left: solid var(--theme-border-divider) 1px;        
             }
@@ -311,8 +127,6 @@
     &.--scrolling-x:not(.--scrolling-x-end) td {
         // start of row
         &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            // padding-right: var(--spacing-xxl);
-    
             &::before {
                 border-right: solid var(--theme-border-divider) 1px;
             }
@@ -320,8 +134,6 @@
         
         // end of row
         &.cell--sticky:last-child {
-            // padding-left: var(--spacing-xl);
-    
             &::before {
                 border-left: solid var(--theme-border-divider) 1px;        
             }
@@ -331,8 +143,6 @@
     &.--scrolling-x.--scrolling-x-end td {
         // start of row
         &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            // padding-right: var(--spacing-xxl);
-    
             &::before {
                 border-right: solid var(--theme-border-divider) 1px;
             }
@@ -347,4 +157,4 @@
     &.collapsed {
         transform: scaleY(-1);
     }
-}
+} 

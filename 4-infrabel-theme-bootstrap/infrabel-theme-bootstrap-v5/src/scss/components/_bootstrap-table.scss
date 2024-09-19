@@ -26,6 +26,14 @@
         padding-left: var(--spacing-l);
     }
 
+    &[rowspan] {
+        vertical-align: middle;
+    }
+    
+    &.text-align-center .th-inner {
+        justify-content: center;
+    }
+
     .th-inner {
         padding: 0;
         display: flex;
@@ -50,6 +58,10 @@
             margin-left: calc(var(--spacing-s) - 0.2rem);
             padding-left: var(--spacing-xs);
             color: currentColor;
+        }
+
+        &.asc, &.desc {
+            color: var(--theme-text);
         }
 
         &.asc::after {

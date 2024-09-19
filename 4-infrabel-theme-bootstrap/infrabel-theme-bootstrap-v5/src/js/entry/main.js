@@ -13,9 +13,10 @@ initPopevers(); // Initialize popover bootstrap
 
 
 // Document ready
+initTheme();
+
 document.addEventListener('DOMContentLoaded', (event) => {
 
-    initTheme();
     initScrollDetect();
     initSelects();
     initBreadcrumb();
