@@ -1,7 +1,6 @@
 .bootstrap-table {
     width: 100%;
 
-
        // Highilight sorted column'cells.
        @for $i from 1 through 20 {
         &:has(th:nth-child(#{$i}) .sortable.asc),
@@ -15,8 +14,25 @@
     }
 }
 
+.bootstrap-table .fixed-table-container .fixed-table-body {
+    overflow: visible;
+}
+
 .bootstrap-table .fixed-table-container .table thead th {
     user-select: none;
+    padding: 1rem;
+
+    &:first-child{
+        padding-left: var(--spacing-l);
+    }
+
+    .th-inner {
+        padding: 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
 
     .sortable {
         background-image: none;
