@@ -266,4 +266,103 @@
             </table>
         </div>
     </div>
-  </section>
+
+
+
+
+       
+    <h2 class="section-title --subtitle">
+        Expandable Row Table
+    </h2>
+    <div class="section-box --extended --transparent">
+        <div class="table-wrapper">
+            <table class="table"  
+            data-toggle="table"
+            data-sortable="true">
+                <thead>
+                    <tr> 
+                        <!-- <th data-checkbox="true"></th> -->
+                        <th data-sortable="true">Product</th>
+                        <th data-sortable="true">Status</th>
+                        <th data-sortable="true">Location</th>
+                        <th data-sortable="true">Time</th>
+                        <th data-sortable="true">Participants</th>
+                        <th data-sortable="true">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.users.forEach(function(user, index) { %>
+                        <tr>
+                            <!-- <td class="cell--shrink"></td> -->
+                            <td class="">
+                                <strong><%= user.prod %></strong> <br>
+                                <small><%= user.loc %></small>
+                            </td>
+                            <td class="">
+                                <span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>">
+                                    <%= user.stat %>
+                                </span>
+                            </td>
+                            <td class="">
+                                <div class="flex-align-center gap-s">
+                                    <i class="fa fa-map-location"></i><%= user.loc %>
+                                </div>
+                            </td>
+                            <td class="">
+                                <div class="flex-align-center gap-s">
+                                    <i class="fa fa-clock-rotate-left"></i>11:27
+                                </div>
+                            </td>
+                            <td class="">
+                                <div class="flex-align-center gap-s">
+                                    <div class="avatar avatar--l">
+                                        <img src="<%= user.image %>" alt="">
+                                    </div>
+                                    <%= user.user %>
+                                </div>
+                            </td>
+                            <td class="cell--shrink ">
+                                <div class="flex-align-center gap-l">
+                                    <button class="btn btn-primary">Button</button>
+                                    <button class="btn-icon btn-icon-text table-expand-btn collapsed"
+                                        type="button" 
+                                        data-bs-toggle="collapse" 
+                                        data-bs-target="#collapseExample<%= index %>" 
+                                        aria-expanded="false" 
+                                        aria-controls="collapseExample<%= index %>"
+                                        aria-label="Show details"
+                                        >
+                                        <i class="far fa-chevron-up">
+                                        </i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="collapse" id="collapseExample<%= index %>">
+                            <td colspan="6" class="py-0 px-l collapse" id="collapseExample<%= index %>">
+                                <div class="grid pt-l">
+                                    <% data.product_data.forEach(function(prod) { %>
+                                        <div class="flex flex-column gap-s text-xs mb-l pr-s col-6 tablet:col-3 ng-star-inserted">
+                                            <label for="" class="color-text-light">
+                                                <i class="<%= prod.iconClass %> mr-s"></i><%= prod.field %>
+                                            </label>
+                                            <span>
+                                                <strong class="bolder">
+                                                    <%= prod.value %>
+                                                </strong>
+                                            </span>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    
+</section>
+
+

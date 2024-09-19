@@ -82,6 +82,7 @@
     border-color: currentColor;
 
      &:hover,
+     &:is(a):hover,
      &.--active:hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
@@ -102,6 +103,7 @@
     @include color-btn-transparent('default', $textColor : var(--theme-primary));
 
      &:hover,
+     &:is(a):hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
     }
@@ -119,6 +121,7 @@
     @include color-btn-primary;
 
     &:hover,
+    &:is(a):hover,
     &.--active:hover,
     &:focus-visible {
       @include color-btn-primary('hover');
@@ -249,6 +252,7 @@
 
 
   &:hover,
+  &:is(a):hover,
   &:focus-visible {
       background-color: transparent;
 

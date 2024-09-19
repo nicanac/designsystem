@@ -79,7 +79,7 @@ p {
   a {
     color: var(--theme-primary);
   
-    &:hover {
+    &:not(.btn):not(.btn-link):hover {
       color: var(--theme-button-primary-surface-hover);
     }
   }

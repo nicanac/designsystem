@@ -20,19 +20,19 @@ export function initScrollDetect () {
             
             if (isScrollable()) {
               if (scrollDirection === 'x') {
-                element.classList.add('scrollable-x');
+                element.classList.add('--scrollable-x');
               } else {
-                element.classList.add('scrollable-y');
+                element.classList.add('--scrollable-y');
               }
             } else {
-              element.classList.remove('scrollable-x');
-              element.classList.remove('scrollable-y');
-              element.classList.remove('scrolled-x');
-              element.classList.remove('scrolled-y');
-              element.classList.remove('scrolling-x-start');
-              element.classList.remove('scrolling-x-end');
-              element.classList.remove('scrolling-y-start');
-              element.classList.remove('scrolling-y-end');
+              element.classList.remove('--scrollable-x');
+              element.classList.remove('--scrollable-y');
+              element.classList.remove('--scrolling-x');
+              element.classList.remove('--scrolling-y');
+              element.classList.remove('--scrolling-x-start');
+              element.classList.remove('--scrolling-x-end');
+              element.classList.remove('--scrolling-y-start');
+              element.classList.remove('--scrolling-y-end');
             }
           }
       
@@ -40,41 +40,41 @@ export function initScrollDetect () {
           function checkScrollPosition() {
             if (scrollDirection === 'x') {
               if (element.scrollLeft === 0) {
-                element.classList.add('scrolling-x-start');
+                element.classList.add('--scrolling-x-start');
               } else {
-                element.classList.remove('scrollingv-start');
+                element.classList.remove('--scrolling-x-start');
               }
 
               if (element.scrollLeft > 0) {
-                element.classList.add('scrolling-x');
+                element.classList.add('--scrolling-x');
               } else {
-                element.classList.remove('scrolling-x');
+                element.classList.remove('--scrolling-x');
               }
 
-              if (element.scrollLeft + element.clientWidth >= element.scrollWidth) {
-                element.classList.add('scrolling-x-end');
+              if (element.scrollLeft + element.clientWidth >= element.scrollWidth -2) {
+                element.classList.add('--scrolling-x-end');
               } else {
-                element.classList.remove('scrolling-x-end');
+                element.classList.remove('--scrolling-x-end');
               }
 
             } else {
 
               if (element.scrollTop === 0) {
-                element.classList.add('scrolling-y-start');
+                element.classList.add('--scrolling-y-start');
               } else {
-                element.classList.remove('scrolling-y-start');
+                element.classList.remove('--scrolling-y-start');
               }  
               
               if (element.scrollTop > 0) {
-                element.classList.add('scrolled-y');
+                element.classList.add('--scrolling-y');
               } else {
-                element.classList.remove('scrolled-y');
+                element.classList.remove('--scrolling-y');
               }
       
-              if (element.scrollTop + element.clientHeight >= element.scrollHeight) {
-                element.classList.add('scrolling-end-y');
+              if (element.scrollTop + element.clientHeight >= element.scrollHeight -2) {
+                element.classList.add('--scrolling-y-end');
               } else {
-                element.classList.remove('scrolling-end-y');
+                element.classList.remove('--scrolling-y-end');
               }
             }
           }
