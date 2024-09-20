@@ -10,9 +10,6 @@
     @include make-table('base');
 
     tr {
-        // margin-bottom: 2rem;
-        // padding-bottom: 2rem;
-
         &[draggable="true"] {
             opacity: .32 !important;        
         }
@@ -35,9 +32,6 @@
             color: var(--theme-text);
         }
 
-        p-sorticon {
-            margin-left: calc(#{var(--spacing-s)} - .2rem);
-        }
 
         &.p-sortable-column {
             &:hover {
@@ -104,48 +98,7 @@
 
 //  Column sticky separator 
 .p-datatable-wrapper {
-    &.--scrollable-x:not(.--scrolling-x) td {
-        // end of row
-        &.cell--sticky:last-child {
-            // padding-left: var(--spacing-xl);
-    
-            &::before {
-                border-left: solid var(--theme-border-divider) 1px;        
-            }
-        }
-    }
-
-    &.--scrolling-x:not(.--scrolling-x-end) td {
-        // start of row
-        &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            // padding-right: var(--spacing-xxl);
-    
-            &::before {
-                border-right: solid var(--theme-border-divider) 1px;
-            }
-        }
-        
-        // end of row
-        &.cell--sticky:last-child {
-            // padding-left: var(--spacing-xl);
-    
-            &::before {
-                border-left: solid var(--theme-border-divider) 1px;        
-            }
-        }
-    }
-
-    &.--scrolling-x.--scrolling-x-end td {
-        // start of row
-        &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            // padding-right: var(--spacing-xxl);
-    
-            &::before {
-                border-right: solid var(--theme-border-divider) 1px;
-            }
-        }
-        
-    }
+    @include make-td-sticky-onscroll;
 }
 
 

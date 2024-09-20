@@ -46,34 +46,19 @@
         background-image: none;
         padding-right: 1rem !important;
 
-        &:hover {
+        &:hover, &.asc, &.desc {
             color: var(--theme-text);
         }
         
-        &::after {
-            content: "\f0dc";
-            font-family: "Font Awesome 6 Pro";
-            font-weight: normal;
-            display: inline-block;
-            margin-left: calc(var(--spacing-s) - 0.2rem);
-            padding-left: var(--spacing-xs);
-            color: currentColor;
-        }
+        @include make-sort-icon();
 
-        &.asc, &.desc {
-            color: var(--theme-text);
-        }
 
-        &.asc::after {
-            content: "\f0dd";
-            transform: translateY(-0.2em);
-            font-weight: bold;
+        &.asc {
+            @include make-sort-icon('asc');
         }
       
-        &.desc::after {
-            content: "\f0de";
-            transform: translateY(0.3em);
-            font-weight: bold;
+        &.desc {
+            @include make-sort-icon('desc');
         }
     }
 } 

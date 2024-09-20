@@ -233,3 +233,66 @@
         }
     }
 }
+
+@mixin make-td-sticky-onscroll {
+    &.--scrollable-x:not(.--scrolling-x) td {
+        // end of row
+        &.cell--sticky:last-child {
+            &::before {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x:not(.--scrolling-x-end) td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            &::before {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+        // end of row
+        &.cell--sticky:last-child {
+            &::before {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x.--scrolling-x-end td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            &::before {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+    }
+}
+
+@mixin make-sort-icon($properties: 'default') {
+    &::after {
+        @if ($properties == 'default') {
+            content: "\f0dc";
+            font-weight: normal;
+        }
+        @else if ($properties == 'asc') {
+            content: "\f0dd";
+            transform: translateY(-0.2em);
+            font-weight: bold;
+        }
+        @else if ($properties == 'desc') {
+            content: "\f0de";
+            transform: translateY(0.3em);
+            font-weight: bold;
+        }
+        font-family: "Font Awesome 6 Pro";
+        display: inline-block;
+        margin-left: calc(var(--spacing-s) - 0.2rem);
+        padding-left: var(--spacing-xs);
+        color: currentColor;
+
+        @content;
+    }
+}

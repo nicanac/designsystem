@@ -115,40 +115,7 @@
 
 //  Column sticky separator 
 .table-wrapper {
-    &.--scrollable-x:not(.--scrolling-x) td {
-        // end of row
-        &.cell--sticky:last-child {
-            &::before {
-                border-left: solid var(--theme-border-divider) 1px;        
-            }
-        }
-    }
-
-    &.--scrolling-x:not(.--scrolling-x-end) td {
-        // start of row
-        &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            &::before {
-                border-right: solid var(--theme-border-divider) 1px;
-            }
-        }
-        
-        // end of row
-        &.cell--sticky:last-child {
-            &::before {
-                border-left: solid var(--theme-border-divider) 1px;        
-            }
-        }
-    }
-
-    &.--scrolling-x.--scrolling-x-end td {
-        // start of row
-        &.cell--sticky:has(+ td:not(.cell--sticky)) {
-            &::before {
-                border-right: solid var(--theme-border-divider) 1px;
-            }
-        }
-        
-    }
+ @include make-td-sticky-onscroll;
 }
 
 
