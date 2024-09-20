@@ -1,0 +1,108 @@
+.bootstrap-table {
+    width: 100%;
+
+       // Highilight sorted column'cells.
+       @for $i from 1 through 20 {
+        &:has(th:nth-child(#{$i}) .sortable.asc),
+        &:has(th:nth-child(#{$i}) .sortable.desc) {
+            tbody tr td:nth-child(#{$i}) {
+                &::before {
+                    background-color: var(--theme-bg-items-hover-50);
+                }
+            }
+        }
+    }
+}
+
+.bootstrap-table .fixed-table-container .fixed-table-body {
+    overflow: visible;
+}
+
+.bootstrap-table .fixed-table-container .table thead th {
+    user-select: none;
+    padding: 1rem;
+
+    &:first-child{
+        padding-left: var(--spacing-l);
+    }
+
+    &[rowspan] {
+        vertical-align: middle;
+    }
+    
+    &.text-align-center .th-inner {
+        justify-content: center;
+    }
+
+    .th-inner {
+        padding: 0;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+
+    .sortable {
+        background-image: none;
+        padding-right: 1rem !important;
+
+        &:hover, &.asc, &.desc {
+            color: var(--theme-text);
+        }
+        
+        @include make-sort-icon();
+
+
+        &.asc {
+            @include make-sort-icon('asc');
+        }
+      
+        &.desc {
+            @include make-sort-icon('desc');
+        }
+    }
+} 
+
+
+// Table Checkbox
+
+.bootstrap-table {
+    tr:has(.bs-checkbox input:checked) {
+        td::before,
+        td::after {
+            border-color: var(--theme-text); 
+        }
+    }
+
+
+    .bs-checkbox {
+        label {
+            @include checkbox-container;
+
+            &::before {
+                content:'';
+                @include checkbox-box('base', 'true');
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%,-50%);
+                pointer-events: none;
+                // margin-top: 0;
+            }
+
+            &:has(:checked)::before {
+                @include checkbox-box('checked');
+            }
+
+            input {
+                position: relative !important;
+                width: 1.6rem;
+                height: 1.6rem;
+                pointer-events: auto;
+                cursor: pointer;
+                opacity: 0;
+                margin: 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,205 @@
+<section class="demo-section">
+    <h1 class="section-title">
+        Table style variations
+    </h1>
+    <h2 class="section-title --subtitle">
+      Default
+    </h2>
+       
+    <div class="section-box --extended --transparent">
+        <div class="table-wrapper">
+            <table class="table"  
+            >
+                <thead>
+                    <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.users.forEach(function(user) { %>
+                    <tr>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <strong><%= user.prod %></strong> <br>
+                            <small><%= user.loc %></small>
+                        </td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>"><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>"><%= user.loc %></td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class="cell--shrink <%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-l">
+                                <button class="btn btn-secondary">Button</button>
+                                <button class="btn btn-primary">Button</button>
+                            </div>
+                        </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <h2 class="section-title --subtitle">
+        Classic
+      </h2>
+         
+      <div class="section-box --extended --transparent">
+        <div class="table-wrapper">
+            <table class="table table--classic table--striped"  
+            >
+                <thead>
+                    <tr>
+                    <th>Product</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th>Time</th>
+                    <th>Participants</th>
+                    <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.users.forEach(function(user) { %>
+                    <tr>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <strong><%= user.prod %></strong> <br>
+                            <small><%= user.loc %></small>
+                        </td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>"><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>"><%= user.loc %></td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td class="<%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class="cell--shrink <%= user.type === 'error' ? 'cell--error' : '' %>">
+                            <div class="flex-align-center gap-l">
+                                <button class="btn btn-secondary">Button</button>
+                                <button class="btn btn-primary">Button</button>
+                            </div>
+                        </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+      </div>
+
+      <h2 class="section-title --subtitle">
+        Timetable
+      </h2>
+         
+      <div class="section-box --extended --transparent">
+        <div class="table-wrapper">
+            <table class="table table--timetable">
+                <thead>
+                  <tr>
+                      <th rowspan="2">Station</th>
+                      <th rowspan="2">Aard</th>
+      
+                      <th colspan="2" class="cell--odd text-align-center">Seizoenstrein</th>
+                      <th colspan="2" class="cell--even text-align-center">Dagtrein</th>
+                      <th colspan="2" class="cell--odd text-align-center">Traffic Control</th>
+                      <th colspan="2" class="cell--even text-align-center">Forecast/Melding</th> 
+                      
+                      <th rowspan="2">Lijn</th>
+                      <th rowspan="2">Spoor</th>
+                      <th rowspan="2"></th>
+      
+                  </tr>
+                  <tr>
+      
+                      <th class="cell--odd text-align-center">Aank.</th>
+                      <th class="cell--odd text-align-center">Vert.</th>
+      
+      
+                      <th class="cell--even text-align-center">Aank.</th>
+                      <th class="cell--even text-align-center">Vert.</th>
+      
+                      <th class="cell--odd text-align-center">Aank.</th>
+                      <th class="cell--odd text-align-center">Vert.</th>
+      
+                      <th class="cell--even text-align-center">Aank.</th>
+                      <th class="cell--even text-align-center">Vert.</th>
+      
+                  </tr>
+                    </tr>
+                </thead>
+                <tbody>
+                      <% data.users.forEach(function(user) { %>
+                          <tr>
+                              <td>
+                                  <div class="flex-align-center gap-s">
+                                      <i class="fa fa-map-location"></i> Brussels 
+                                  </div>
+                              </td>
+                              <td>
+                                  <span class="badge badge-primary ">
+                                      <i class="fa fa-arrow-right-to-line"></i>
+                                  </span>
+                              </td>
+                              <td class="cell--odd cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--odd cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--even cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--even cell--error cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--odd cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--odd cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--even cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+                              <td class="cell--even cell--shrink text-align-center" style="width: 7.5rem;">
+                                  12:56
+                              </td>
+  
+                              <td>
+                                  50A
+                              </td>
+                              <td>
+                                  C-V.19
+                              </td>
+                              <td class="cell--shrink">
+                                  <a href="#" class="btn btn-primary">Button</a>
+                              </td>
+                          </tr>
+                      <% }); %>
+                </tbody>
+            </table>
+        </div>
+      </div>
+  </section>
