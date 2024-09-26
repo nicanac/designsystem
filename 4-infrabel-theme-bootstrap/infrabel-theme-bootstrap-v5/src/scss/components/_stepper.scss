@@ -11,81 +11,32 @@
 
     &--circle {
         justify-content: flex-start;
-        gap: var(--spacing-m);
+        gap: var(--spacing-s);
+        
+        @include media('min', 'tablet') {
+            gap: var(--spacing-m);
+        }
     }
 }
 
 
 .stepper-link {
-    --stepper-index-size: 3.2rem;
     counter-increment: steps_counter;
 
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    padding: var(--spacing-s) 0;
-    font-weight: 600;
-    color: var(--theme-disabled-text);
-    background-color: transparent;
-    border-radius: var(--radius-m);
-    margin: 0;
-
+    @include stepper-header-button('base');
+    @include stepper-button-index('base');
+   
     @include media('min', 'tablet') {
         padding-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-s)});
     }
 
-    &:is(button),
-    &:is(a) {
-        @include btn-reset;
-        font-weight: 600;
-        text-align: left;
-        align-items: flex-start;
-        text-decoration: none;
-        margin: 0;
-    }
-
-
-
-    &::before {
-        content: counter(steps_counter);
-        @include make-stepper-index;
-
-        @include media('min', 'tablet') {
-            position: absolute;
-            top: 50%;
-            left: 0;
-            transform: translate(0,-50%);
-        }
-    }
-    
-    &:focus-visible {
-        @include button-focus;
-     }
-    
     &.active {
-        color: var(--theme-text);
-        
-        &::before {
-            @include make-stepper-index-active;
-        }
+        @include stepper-header-button('active');
+        @include stepper-button-index('active');
     }
 
     &.valid:not(.active) {
-        &::before {
-            content:'\f00c';
-            font-family: 'Font Awesome 6 Pro';
-            background-color: var(--theme-functional-success);
-            color: var(--color-white);
-        }
-    }
-    
-
-    small,
-    &.active small {
-        @include text-xs;
-        color: var(--theme-disabled-text);
+        @include stepper-button-index('valid');
     }
 
     @include media('max', 'tablet') {
@@ -98,45 +49,18 @@
 
 
 .stepper-link-separator {
-    display: block;
-    flex-grow: 1;
-    flex-grow: auto;
-    height: 1px;
-    margin-left: var(--spacing-s);
-    margin-right: var(--spacing-s);
-    background-color: var(--theme-borders);
-
+  @include stepper-separator-horizontal('base');
+  
     &:has(~ .active) {
-        background-color: var(--theme-primary);
+        @include stepper-separator-horizontal('active');
     }
 }
 
 .stepper-title{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    text-align: left;
-    @include text-default;
-    font-weight: 600;
+    @include stepper-header-title('base');
 
- 
-
-    small {
-        @include text-xs;
-    }
-    
     &--mobile {
-        text-align: center;
-        margin-top: var(--spacing-s);
-        margin-bottom: var(--spacing-xxl);
-        justify-content: center;
-        align-items: center;
-
-
-        @include media('min', 'tablet') {
-            display: none;
-        }
+        @include stepper-header-title('mobile');
     }
 }
 
@@ -146,9 +70,8 @@
     margin-top: var(--spacing-xxl);
 
     &:has(.stepper-title) {
-        margin-top: 0;
+        @include media('max', 'tablet') {
+             margin-top: 0;
+        }
     }
-    // @include media('min', 'tablet') {
-    //     margin-top: var(--spacing-xxl);
-    // }
 }
