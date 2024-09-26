@@ -1,0 +1,84 @@
+<section class="demo-section">
+    <h1 class="section-title">
+      Navigation
+    </h1>
+    <h2 class="section-title --subtitle">
+      Horizontal Stepper
+    </h2>
+
+    <div class="section-box --large">
+      <div class="stepper-header">
+          <nav class="nav stepper-nav" id="nav-tab" role="tablist">
+              <a class="stepper-link valid" id="tabA1" data-bs-toggle="tab" href="#stepperContentA1" role="tab" aria-controls="stepperContentA1" aria-selected="false">
+                <span>Step 1</span>
+                <small>Subtitle 1</small>
+              </a>
+              <span class="stepper-link-separator"></span>
+              <a class="stepper-link active" id="tabA2" data-bs-toggle="tab" href="#stepperContentA2" role="tab" aria-controls="stepperContentA2" aria-selected="true">
+                <span>Step 2</span>
+                <small>Subtitle 2</small>
+              </a>
+              <span class="stepper-link-separator"></span>
+              <a class="stepper-link" id="tabA3" data-bs-toggle="tab" href="#stepperContentA3" role="tab" aria-controls="stepperContentA3" aria-selected="false">
+                <span>Step 3</span>
+                <small>Subtitle 3</small>
+              </a>
+          </nav>
+      </div>
+      <div class="tab-content stepper-content" id="nav-tabContent">
+          <div class="tab-pane stepper-pane" id="stepperContentA1" role="tabpanel" aria-labelledby="tabA1">
+              <div class="stepper-pane-title-mobile">
+                <span>Step 1</span>
+                <small>Subtitle 1</small>
+              </div>
+              <form class="form-group">
+                <% for (var i = 0; i < 3; i++) { %>
+                <div class="input-wrapper">
+                      <label for="exampleFormControlInput<%= i %>">Step1 input<%= i+1 %></label>
+                      <input type="text" class="form-control" id="exampleFormControlInput<%= i %>" placeholder="Placeholder">
+                </div>
+                <% }; %> 
+                <div class="button-group">
+                  <button class="btn btn-primary" disabled>Next</button>
+                </div>
+              </form>
+            </div>
+            <div class="tab-pane stepper-pane active" id="stepperContentA2" role="tabpanel" aria-labelledby="tabA2">
+              <div class="stepper-pane-title-mobile">
+                <span>Step 2</span>
+                <small>Subtitle 2</small>
+              </div>
+              <form class="form-group">
+                <% for (var i = 0; i < 3; i++) { %>
+                <div class="input-wrapper">
+                      <label for="exampleFormControlInput2<%= i %>">Step2 input<%= i+1 %></label>
+                      <input type="text" class="form-control" id="exampleFormControlInput2<%= i %>" placeholder="Placeholder">
+                </div>
+                <% }; %> 
+                <div class="button-group">
+                  <button class="btn btn-primary" disabled>Next</button>
+                </div>
+              </form>
+            </div>
+            <div class="tab-pane stepper-pane" id="stepperContentA3" role="tabpanel" aria-labelledby="tabA3">
+              <div class="stepper-pane-title-mobile">
+                <span>Step 3</span>
+                <small>Subtitle 3</small>
+              </div>
+              <form class="form-group">
+                <% for (var i = 0; i < 3; i++) { %>
+                <div class="input-wrapper">
+                      <label for="exampleFormControlInput3<%= i %>">Step3 input<%= i+1 %></label>
+                      <input type="text" class="form-control" id="exampleFormControlInput3<%= i %>" placeholder="Placeholder">
+                </div>
+                <% }; %> 
+                <div class="button-group">
+                  <button class="btn btn-primary" >Previous</button>
+                  <button class="btn btn-primary" disabled>Submit</button>
+                </div>
+              </form>
+          </div>
+      </div>
+  </div>
+
+  </section>
