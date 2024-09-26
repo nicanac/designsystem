@@ -1,4 +1,5 @@
 @mixin make-stepper-index {
+    font-family: var(--font-family-main);
     display: grid;
     place-items: center;
     width: var(--stepper-index-size);

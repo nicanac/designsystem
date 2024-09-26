@@ -92,6 +92,7 @@ const routes = [
     { route: '/navigation-side', title: 'Navigation Side', page: 'pages/navigation-side' },
     { route: '/pagination', title: 'Pagination', page: 'pages/pagination' },
     { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table' },
+    { route: '/stepper', title: 'Stepper', page: 'pages/stepper' },
     { route: '/tabs', title: 'Tabs', page: 'pages/tabs' },
     { route: '/theme-switch', title: 'Theme Switch', page: 'pages/theme-switch' },
     { route: '/listbox', title: 'Listbox', page: 'pages/listbox' },

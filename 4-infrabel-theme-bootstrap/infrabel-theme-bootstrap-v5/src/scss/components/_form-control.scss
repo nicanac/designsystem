@@ -14,7 +14,9 @@
 
     &:invalid,
     &.is-invalid {
-        border-color: var(--theme-functional-error);
+        &, &:hover {
+            border-color: var(--theme-functional-error);
+        }
     }
     
 }

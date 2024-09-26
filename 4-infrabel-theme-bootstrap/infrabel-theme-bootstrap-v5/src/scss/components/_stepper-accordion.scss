@@ -1,0 +1,78 @@
+.stepper-accordion {
+    --stepper-index-size: 3.2rem;
+    --stepper-vertical-offset: 2.1rem;
+    counter-reset: steps_counter;
+
+   .accordion-item {
+        counter-increment: steps_counter;
+        position: relative;
+        display: block;
+
+   
+
+        @include media('min', 'tablet' ) {
+            margin-left: calc(#{var(--stepper-index-size)} + #{var(--spacing-l)} );
+        }
+
+        &::before {
+            content: counter(steps_counter);
+            @include make-stepper-index;
+            position: absolute;
+            top: var(--stepper-vertical-offset);
+            left: var(--spacing-l);
+            z-index: 2;
+
+            @include media('min', 'tablet' ) {
+                left: calc((#{var(--stepper-index-size)} + #{var(--spacing-l)}) * -1 );
+            }
+        }
+
+        &:has(.accordion-collapse.show),
+        &:has(.accordion-collapse.collapsing) {
+            &::before {
+                @include make-stepper-index-active;
+            }
+        }
+
+        &.valid:has(.accordion-collapse:not(.show)):has(.accordion-collapse:not(.collapsing)) {
+            &::before {
+                content:'\f00c';
+                font-family: 'Font Awesome 6 Pro';
+                background-color: var(--theme-functional-success);
+                color: var(--color-white);
+            }
+        }
+
+        &::after {
+            content:'';
+            position: absolute;
+            left: calc(((#{var(--stepper-index-size)} + #{var(--spacing-l)}) * -1 ) + (#{var(--stepper-index-size)} / 2  ));
+
+            top: calc(#{var(--stepper-vertical-offset)} + #{var(--stepper-index-size)} + #{var(--spacing-m)});
+            bottom: calc((#{var(--stepper-vertical-offset)} - .4rem) * -1);
+            width: 1px;
+            background-color: var(--theme-borders);
+
+            @include media('max', 'tablet' ) {
+                display: none;
+            }
+        }
+
+        &:has(~ p-accordiontab .p-accordion-tab-active) {
+            &::after {
+                background-color: var(--theme-primary);
+            }
+        }
+
+        &:last-child::after {
+            display: none;
+        }
+
+        .accordion-button {
+            @include media('max', 'tablet' ) {
+                padding-left: calc(#{var(--stepper-index-size)} + #{var(--accordion-padding)} + #{var(--spacing-s)});
+            }
+        }
+
+    }
+}

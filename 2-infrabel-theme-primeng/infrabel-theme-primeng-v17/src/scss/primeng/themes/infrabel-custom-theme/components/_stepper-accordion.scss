@@ -3,10 +3,6 @@
     --stepper-vertical-offset: 2.1rem;
     counter-reset: steps_counter;
 
-    container-type: inline-size;
-    container-name: stepperAccordion;
-
-
     p-accordiontab {
         counter-increment: steps_counter;
         position: relative;
