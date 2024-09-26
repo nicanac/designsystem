@@ -15,8 +15,21 @@
         pointer-events: none;
     }
 
-    &:has(+.dropdown-menu.show) {
+    &:hover,
+    .dropdown.use-bootstrap-select &:hover {
+        border-color: var(--theme-text);
+
         &::after {
+            color: var(--theme-text);
+        }
+    }
+
+    &:has(+.dropdown-menu.show),
+    .dropdown.use-bootstrap-select &:has(+.dropdown-menu.show) {
+        border-color: var(--theme-text);
+
+        &::after {
+            color: var(--theme-text);
             top: calc(50% + .08em);
             transform: translate(0, -50%) scaleY(-1) ;
         }
