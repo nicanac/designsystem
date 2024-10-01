@@ -23,7 +23,8 @@
       @if (showSearchNav()) {
         <inf-search-nav
           [(term)]="searchTerm"
-          class="collapsed-hidden mb-m"
+          (click)="!isOpen ? null : toggleMenu()"
+          class="mt-s"
         ></inf-search-nav>
       }
       @if (
@@ -44,8 +45,8 @@
             (onClick)="clickNotification()"
             styleClass="side-menu__link side-menu__link--level-0"
           ></inf-link>
-          <p-divider class="collapsed-hidden mt-s mb-0"></p-divider>
         </div>
+        <p-divider></p-divider>
       }
       @if (model()) {
         <inf-nav

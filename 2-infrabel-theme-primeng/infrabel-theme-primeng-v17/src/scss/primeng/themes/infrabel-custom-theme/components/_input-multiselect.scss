@@ -1,6 +1,7 @@
 p-multiselect {
 
     .p-multiselect {
+        height: var(--input-height);
         &.p-disabled {
                 @include input-disabled;
 
