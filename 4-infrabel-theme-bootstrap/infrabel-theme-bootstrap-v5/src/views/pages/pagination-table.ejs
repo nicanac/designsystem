@@ -41,7 +41,7 @@
         
         <div class="pagination-container">
             <nav class="pagination-row"  aria-label="Page navigation example">
-                <div class="pagination-summary mr-auto">
+                <div class="pagination-label">
                     Showing 1 to 5 of 30 entries
                 </div>
                 <ul class="pagination">
@@ -68,7 +68,9 @@
             data-pagination="true"
             data-page-size="5"
             data-page-list="[5]"
-            paginationLoop: false 
+            data-pagination-loop="false"
+            data-pagination-successively-size="5"
+            data-pagination-pages-by-side="2"
             >
                 <thead>
                     <tr>
@@ -79,7 +81,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <% for (let i = 0; i < 2; i++) { %>
+                    <% for (let i = 0; i < 5; i++) { %>
                         <% data.cars.forEach(function(car) { %>
                         <tr>
                             <td class="">

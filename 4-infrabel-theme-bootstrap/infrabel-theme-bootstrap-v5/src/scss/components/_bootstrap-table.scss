@@ -113,7 +113,14 @@
     .fixed-table-pagination {
         margin-top: var(--spacing-xl);
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
+        justify-content: center;
+        gap: var(--spacing-l);
+
+        container-type: inline-size;
+        container-name: paginator;
+
 
         > .pagination-detail{
             margin-top: 0;
@@ -121,8 +128,123 @@
             margin-right: auto;
             margin-left: 0;
             @include text-small;
+            min-width: 18rem;
+
+            @container paginator (max-width: 709px) {
+                margin-left: auto;
+            }
     
+            
+            .pagination-info {
+                line-height: normal;
+            }
+        }
+
+        > .pagination{
+            margin: 0
         }
     }
+
+
+
+    // Custom pagination index.
+    .pagination{
+        &:has(.page-last-separator),
+        &:has(.page-first-separator) {
+        // .page-item {
+
+             .page-item {
+                 display: none; 
+                
+                &.page-first,
+                &.page-pre,
+                &.page-next,
+                &.page-last {
+                    display: inline-block;
+                }
+            }
+            
+            .page-item.active,
+            .page-item.active + .page-item, 
+            .page-item:has( + .active)
+            {
+                display: inline-block;
+            }
+            @container paginator (max-width: 509px) {
+                .page-pre + .active {
+                    & + .page-item + .page-item {
+                        display: inline-block;
+                    }
+                }
+                &:has(.active + .page-next) {
+                    .page-item:has( + .page-item  + .active ) {
+                        display: inline-block;
+                    }
+                }
+            }
+
+            @container paginator (min-width: 510px) {
+                .page-item.active + .page-item + .page-item,
+                .page-item:has( + .page-item + .active)
+                {
+                    display: inline-block;
+                }
+            }
+
+            @container paginator (min-width: 510px) {
+                .page-pre + .active {
+                    & + .page-item + .page-item + .page-item,
+                    & + .page-item + .page-item + .page-item + .page-item {
+                        display: inline-block;
+                    }
+                }
+      
+                .page-pre + .page-item + .active {
+                    & + .page-item + .page-item + .page-item {
+                        display: inline-block;
+                    }
+                }
     
+                &:has(.active + .page-next) {
+                    .page-item:has( + .page-item + .page-item  + .active),
+                    .page-item:has( + .page-item + .page-item + .page-item  + .active) {
+                        display: inline-block;
+                    }
+                }
+                &:has(.active + .page-item + .page-next) {
+                    .page-item:has( + .page-item + .page-item  + .active) {
+                        display: inline-block;
+                    }
+                }
+            }
+        
+
+            // &.page-last-separator {
+            //     display: none;
+
+            //     ~ .page-item {
+            //         display: none;
+
+            //         &.page-next {
+            //             display: block;
+            //         }
+            //     }
+            // }
+
+            // &:has(~ .page-first-separator) {
+            //     display: none;
+
+            //     &.page-pre {
+            //         display: block;
+            //     }
+            // }
+
+            // &.page-first-separator {
+            //     display: none;
+            // }
+
+            
+        // }
+    }
+    }
 }
