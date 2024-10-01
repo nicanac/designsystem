@@ -12,6 +12,7 @@ const iconsBrands = require('./data/icons-brands');
 const iconsSolid = require('./data/icons-solid');
 const iconsIllustrative = require('./data/icons-illustrative');
 const users = require('./data/table-users');
+const cars = require('./data/table-cars');
 const product_data = require('./data/product-data');
 
 const liveReloadServer = livereload.createServer();
@@ -91,7 +92,7 @@ const routes = [
     { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header' },
     { route: '/navigation-side', title: 'Navigation Side', page: 'pages/navigation-side' },
     { route: '/pagination', title: 'Pagination', page: 'pages/pagination' },
-    { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table' },
+    { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table', data: {cars}  },
     { route: '/stepper', title: 'Stepper', page: 'pages/stepper' },
     { route: '/tabs', title: 'Tabs', page: 'pages/tabs' },
     { route: '/theme-switch', title: 'Theme Switch', page: 'pages/theme-switch' },

@@ -106,3 +106,23 @@
         }
     }
 }
+
+// Pagination
+
+.bootstrap-table {
+    .fixed-table-pagination {
+        margin-top: var(--spacing-xl);
+        display: flex;
+        align-items: center;
+
+        > .pagination-detail{
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-right: auto;
+            margin-left: 0;
+            @include text-small;
+    
+        }
+    }
+    
+}
