@@ -1,16 +1,14 @@
 .tooltip {
     --tooltip-offset: var(--spacing-m);
     
-    // --theme-tooltip-surface : var(--color-white);
-    // --theme-tooltip-text : var(--color-blue-dark);
-    
     @include text-small;
     max-width: 20rem;
     padding: 0;
     pointer-events: auto !important;
     background-color: var(--theme-tooltip-surface);
     border-radius: var(--radius-s);
-
+    z-index: 1;
+    
     &.show {
         opacity: 1;
     }
@@ -67,25 +65,16 @@
     margin: 0;
     pointer-events: none;
 
-    &::before {
-        content:"";
-        display: block;
-        width: 1.4rem;
-        height: 1.4rem;
-        border-radius: .3rem 0;
+    @include dropdown-pin {
         background-color: var(--theme-tooltip-surface);
-        transform-origin: center center;
-        margin: 0;
-        border: none;
-        box-shadow: var(--shadow-s);
-        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
     }
+   
     
     .bs-tooltip-top & {
         left: 50% !important;
         top: 100% !important;
         transform: translate(-50%, 0) !important;
-    
+
         &::before {
             transform: translate(-50%, -50%) rotate(45deg) scale(-1) ;
         }
@@ -95,7 +84,8 @@
         left: 50% !important;
         top: 0 !important;
         transform: translate(-50%, 0) !important;
-    
+        margin-bottom: -1px;
+
         &::before {
             transform: translate(-50%, 50%) rotate(45deg) ;
         }
@@ -105,9 +95,10 @@
         left: 0% !important;
         top: 50% !important;
         transform: translate(0, -50%) !important;
-    
+        margin-right: -1px;
+
         &::before {
-            transform: translate(50%, -50%) rotate(-45deg) ;
+           transform: translate(-50%, 50%) rotate(-45deg);
         }
     }
 
@@ -115,9 +106,9 @@
         left: 100% !important;
         top: 50% !important;
         transform: translate(0, -50%) !important;
-    
+        margin-left: -1px;
         &::before {
-            transform: translate(-50%, -50%) rotate(135deg) ;
+            transform: translate(-50%, 50%) rotate(135deg) ;
         }
     }
 }

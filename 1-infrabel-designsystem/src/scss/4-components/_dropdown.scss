@@ -29,7 +29,10 @@
         border: none;
         box-shadow: var(--shadow-s);
         clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
-      }
+        
+        @content;
+    
+    }
 }
 
 
