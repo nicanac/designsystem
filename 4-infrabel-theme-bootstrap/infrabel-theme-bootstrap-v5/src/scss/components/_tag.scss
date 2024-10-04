@@ -17,12 +17,11 @@
         @include make-tag('active');
 
         &:hover {
-            @include make-tag('active-hover');
+            @include make-tag('active');
         }
     }
 
-    &:is(button:not(:disabled)),
-    &:has(input:not(:disabled)) {
+    &:not(:disabled) {
         cursor: pointer;
 
         &:hover {

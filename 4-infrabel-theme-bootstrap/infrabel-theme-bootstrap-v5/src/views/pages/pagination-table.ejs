@@ -1,1 +1,107 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h2 class="section-title">Navigation</h2>
+    <h3 class="section-title --subtitle">Pagination Table</h3>
+  
+    <div class="section-box --large">
+        <div class="table-wrapper">
+            <table class="table"  style="opacity: .4;" 
+            >
+                <thead>
+                    <tr>
+                        <th>VIN</th>
+                        <th>Year</th>
+                        <th>Brand</th>
+                        <th>Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% let count = 0; %>
+                    <% data.cars.forEach(function(car) { %>
+                        <% if (count < 5) { %>
+                        <tr>
+                            <td class="">
+                                <%= car.id %>
+                            </td>
+                            <td class="">
+                                <%= car.year %>
+                            </td>
+                            <td class="">
+                                <%= car.make %>
+                            </td>
+                            <td class="">
+                                <%= car.color %>
+                            </td>
+                        </tr>
+                        <% count++; %>
+                        <% } %>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="pagination-container">
+            <nav class="pagination-row"  aria-label="Page navigation example">
+                <div class="pagination-label">
+                    Showing 1 to 5 of 30 entries
+                </div>
+                <ul class="pagination">
+                    <li class="page-item disabled page-item--first"><a class="page-link" href="#" aria-label="First page" tabindex="-1"><i class="fa fa-chevron-double-left"></i></a></li>
+                    <li class="page-item disabled page-item--prev"><a class="page-link" href="#" aria-label="Previous page" tabindex="-1"><i class="fa fa-chevron-left"></i></a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">4</a></li>
+                    <li class="page-item"><a class="page-link" href="#">5</a></li>
+                    <li class="page-item page-item--next"><a class="page-link" href="#" aria-label="Next page"><i class="fa fa-chevron-right"></i></a></li>
+                    <li class="page-item page-item--last"><a class="page-link" href="#" aria-label="Last page"><i class="fa fa-chevron-double-right"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <h3 class="section-title --subtitle">Using Bootstrap Table</h3>
+
+    <div class="section-box --large">
+        <div class="table-wrapper">
+            <table class="table"  style="opacity: .4;" 
+            data-toggle="table"
+            data-pagination="true"
+            data-page-size="5"
+            data-page-list="[5]"
+            data-pagination-loop="false"
+            data-pagination-successively-size="5"
+            data-pagination-pages-by-side="2"
+            >
+                <thead>
+                    <tr>
+                        <th>VIN</th>
+                        <th>Year</th>
+                        <th>Brand</th>
+                        <th>Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% for (let i = 0; i < 5; i++) { %>
+                        <% data.cars.forEach(function(car) { %>
+                        <tr>
+                            <td class="">
+                                <%= car.id %>
+                            </td>
+                            <td class="">
+                                <%= car.year %>
+                            </td>
+                            <td class="">
+                                <%= car.make %>
+                            </td>
+                            <td class="">
+                                <%= car.color %>
+                            </td>
+                        <% }); %>
+                    <% }; %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+  </section>
+  
+  

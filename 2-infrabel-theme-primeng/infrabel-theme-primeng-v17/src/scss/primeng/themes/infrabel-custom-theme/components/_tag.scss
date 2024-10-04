@@ -53,18 +53,14 @@ p-tag {
         cursor: pointer;
         user-select: none;
 
-        @include no-touch-device {
             &:hover {
                 @include make-tag('hover');          
             }
-        }
     }
 
     .p-highlight .p-tag  {
-        @include no-touch-device {
             &:hover {
-                @include make-tag('active-hover');       
-            }
+                @include make-tag('active');       
         }
     }
 }
