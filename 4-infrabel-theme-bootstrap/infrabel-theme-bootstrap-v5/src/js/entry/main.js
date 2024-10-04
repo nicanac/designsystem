@@ -7,6 +7,7 @@ import { initScrollDetect } from './scrolldetect.js';
 import { initSelects } from './select.js';
 import { initPopevers } from './popover.js';
 import { initBreadcrumb } from './breadcrumb.js';
+import { initTooltips } from './tooltip.js';
 
 // Create an example popover
 initPopevers(); // Initialize popover bootstrap
@@ -20,5 +21,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initScrollDetect();
     initSelects();
     initBreadcrumb();
+    initTooltips();
 
 });

@@ -1,0 +1,123 @@
+.tooltip {
+    --tooltip-offset: var(--spacing-m);
+    
+    // --theme-tooltip-surface : var(--color-white);
+    // --theme-tooltip-text : var(--color-blue-dark);
+    
+    @include text-small;
+    max-width: 20rem;
+    padding: 0;
+    pointer-events: auto !important;
+    background-color: var(--theme-tooltip-surface);
+    border-radius: var(--radius-s);
+
+    &.show {
+        opacity: 1;
+    }
+    
+    &.bs-tooltip-start {
+        margin-right: var(--tooltip-offset) !important;
+    }
+
+    &.bs-tooltip-end {
+        margin-left: var(--tooltip-offset) !important;
+    }
+
+    &.bs-tooltip-top {
+        margin-bottom: var(--tooltip-offset) !important;
+    }
+
+    &.bs-tooltip-bottom {
+        margin-top: var(--tooltip-offset) !important;
+    }
+
+    &:has(.tooltip-inner > *) {
+        --theme-tooltip-surface : var(--color-white);
+        --theme-tooltip-text : var(--color-blue-dark);
+
+        .tooltip-inner {
+            padding: var(--spacing-m);
+            text-align: left;
+        }
+    }
+
+}
+
+.tooltip-inner {
+    padding: 1rem var(--spacing-m);
+    background-color: transparent;
+    border-radius: 0;
+    font-family: var(--font-family-main);
+    color: var(--theme-tooltip-text );
+
+    h2,h3,h4,h5,h6 {
+        @include title('h6');
+        margin-bottom: var(--spacing-xs);
+    }
+}
+
+
+.tooltip-arrow {
+    border: none;
+  
+    transform-origin: center center;
+    scale: 1;
+    width: 0px;
+    height: 0px;
+    margin: 0;
+    pointer-events: none;
+
+    &::before {
+        content:"";
+        display: block;
+        width: 1.4rem;
+        height: 1.4rem;
+        border-radius: .3rem 0;
+        background-color: var(--theme-tooltip-surface);
+        transform-origin: center center;
+        margin: 0;
+        border: none;
+        box-shadow: var(--shadow-s);
+        clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
+    }
+    
+    .bs-tooltip-top & {
+        left: 50% !important;
+        top: 100% !important;
+        transform: translate(-50%, 0) !important;
+    
+        &::before {
+            transform: translate(-50%, -50%) rotate(45deg) scale(-1) ;
+        }
+    }
+
+    .bs-tooltip-bottom & {
+        left: 50% !important;
+        top: 0 !important;
+        transform: translate(-50%, 0) !important;
+    
+        &::before {
+            transform: translate(-50%, 50%) rotate(45deg) ;
+        }
+    }
+
+    .bs-tooltip-end & {
+        left: 0% !important;
+        top: 50% !important;
+        transform: translate(0, -50%) !important;
+    
+        &::before {
+            transform: translate(50%, -50%) rotate(-45deg) ;
+        }
+    }
+
+    .bs-tooltip-start & {
+        left: 100% !important;
+        top: 50% !important;
+        transform: translate(0, -50%) !important;
+    
+        &::before {
+            transform: translate(-50%, -50%) rotate(135deg) ;
+        }
+    }
+}

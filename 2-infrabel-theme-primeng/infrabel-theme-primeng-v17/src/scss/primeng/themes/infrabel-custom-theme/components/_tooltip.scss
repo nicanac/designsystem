@@ -1,6 +1,6 @@
 .p-tooltip {
     --tooltip-offset: var(--spacing-m);
-
+   
     max-width: 20rem;
     padding: 0;
     pointer-events: auto !important;
@@ -11,7 +11,6 @@
 
     &-right {
         margin-left: var(--tooltip-offset);
-
     }
 
     &-top {
@@ -93,6 +92,8 @@
 
 .p-tooltip-text {
     @include text-small;
+
+    font-family: var(--font-family-main);
 
      &:has( > * ) {
         display: flex;
