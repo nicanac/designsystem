@@ -1,5 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule, JsonPipe } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
 import {
   FormBuilder,
   FormControl,
@@ -11,13 +11,13 @@ import {
   Validators,
 } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import {
   CalendarComponent,
   DatesBetweenDirective,
   DatesRangeDirective,
   DatesValidatorService,
 } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
 @Component({
   selector: 'demo-date-picker',
@@ -138,6 +138,38 @@ export class DateTimePickerComponent implements OnInit {
     }
   }
 
+  onSetDatesValue() {
+    this.infCal20Values = this.getDatesValue();
+  }
+
+  onReactiveFormSetDatesValue(c: FormControl) {
+    c.setValue(this.getDatesValue());
+  }
+
+  onSetDateValue() {
+    this.infCal10Value = this.getDateValue();
+  }
+
+  onReactiveFormSetDateValue(c: FormControl) {
+    c.setValue(this.getDateValue());
+  }
+
+  onSetDateTimeValue() {
+    this.infCal40Value = this.getDateTimeValue();
+  }
+
+  onReactiveFormSetDateTimeValue(c: FormControl) {
+    c.setValue(this.getDateTimeValue());
+  }
+
+  onSetTimeValue() {
+    this.infCal60Value = this.getTimeValue();
+  }
+
+  onReactiveFormSetTimeValue(c: FormControl) {
+    c.setValue(this.getTimeValue());
+  }
+
   private createDateFormGroup(date: Date): FormGroup {
     return this.formBuilder.group({
       date: [
@@ -180,5 +212,35 @@ export class DateTimePickerComponent implements OnInit {
     d.setDate(d.getDate() - 1);
     return d;
   }
-}
 
+  private getDatesValue(): Date[] {
+    const date1 = new Date();
+    date1.setDate(date1.getDate() - 2);
+    const date2 = new Date();
+    date2.setDate(date2.getDate() - 1);
+    return [date1, date2];
+  }
+
+  private getDateValue(): Date {
+    const now = new Date();
+    now.setDate(now.getDate() - 1);
+    return now;
+  }
+
+  private getDateTimeValue(): Date {
+    const now = new Date();
+    now.setDate(now.getDate() - 1);
+    now.setHours(now.getHours() - 1);
+    now.setMinutes(now.getMinutes() - 1);
+    now.setSeconds(now.getSeconds() - 1);
+    return now;
+  }
+
+  private getTimeValue(): Date {
+    const now = new Date();
+    now.setHours(now.getHours() - 1);
+    now.setMinutes(now.getMinutes() - 1);
+    now.setSeconds(now.getSeconds() - 1);
+    return now;
+  }
+}
