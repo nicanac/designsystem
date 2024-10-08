@@ -2,7 +2,7 @@
   <h2 class="section-title">Form elements</h2>
   <demo-page-title subtitle></demo-page-title>
   <div class="section-box">
-    <small>Single Date</small> <br>
+    <small>Single Date</small> <br />
     <inf-calendar
       name="infCal1"
       selectionMode="single"
@@ -11,7 +11,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Range Dates</small> <br>
+    <small>Range Dates</small> <br />
     <inf-calendar
       name="infCal2"
       selectionMode="range"
@@ -20,7 +20,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Date & Time</small> <br>
+    <small>Date & Time</small> <br />
     <inf-calendar
       name="infCal3"
       [showTime]="true"
@@ -29,7 +29,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Date & Time & Seconds</small> <br>
+    <small>Date & Time & Seconds</small> <br />
     <inf-calendar
       name="infCal4"
       [showTime]="true"
@@ -39,7 +39,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Time</small> <br>
+    <small>Time</small> <br />
     <inf-calendar
       name="infCal5"
       [timeOnly]="true"
@@ -49,7 +49,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Time & Seconds</small> <br>
+    <small>Time & Seconds</small> <br />
     <inf-calendar
       name="infCal6"
       [timeOnly]="true"
@@ -60,7 +60,7 @@
     </inf-calendar>
   </div>
   <div class="section-box --large">
-    <small>2 Months view</small> <br>
+    <small>2 Months view</small> <br />
     <inf-calendar
       name="infCal7"
       selectionMode="range"
@@ -69,10 +69,9 @@
     >
     </inf-calendar>
   </div>
-
   <h3 class="section-title --subtitle">Disabled</h3>
   <div class="section-box">
-    <small>Single</small> <br>
+    <small>Single</small> <br />
     <inf-calendar
       name="infcal10"
       selectionMode="single"
@@ -82,7 +81,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Range</small> <br>
+    <small>Range</small> <br />
     <inf-calendar
       name="infcal20"
       selectionMode="range"
@@ -92,7 +91,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Date & Time</small> <br>
+    <small>Date & Time</small> <br />
     <inf-calendar
       name="infcal30"
       [showTime]="true"
@@ -103,7 +102,7 @@
     </inf-calendar>
   </div>
   <div class="section-box">
-    <small>Time</small> <br>
+    <small>Time</small> <br />
     <inf-calendar
       name="infcal40"
       [timeOnly]="true"
@@ -114,11 +113,11 @@
     >
     </inf-calendar>
   </div>
-
   <h3 class="section-title --subtitle">Form control - Template Driven</h3>
   <div class="section-box">
-    <small>Single</small> <br>
-    <form style="width:100%"
+    <small>Single</small> <br />
+    <form
+      style="width: 100%"
       #infcal10form="ngForm"
       (ngSubmit)="onSubmit(infcal10form)"
       novalidate
@@ -129,31 +128,53 @@
         [(ngModel)]="infCal10Value"
         [model]="infCal10"
         required
-        [infDatesBetween]="[ minDate, maxDate ]"
+        [infDatesBetween]="[minDate, maxDate]"
         #infCal10="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onSetDateValue()"
+        >
+          Set a value
+        </button>
+      </div>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal10.invalid === true }">
-          Value: {{ infCal10Value | date : displayFormatDate }}
+          Value: {{ infCal10Value | date: displayFormatDate }}
         </p>
         <p [ngClass]="{ 'color-error': infCal10.invalid === true }">
           Valid: {{ infCal10.invalid === false }}
         </p>
-        @if(infCal10.touched && !!infCal10.errors?.['required']) {
+        @if (infCal10.touched && !!infCal10.errors?.['required']) {
           <p class="color-error">Error: Date required</p>
         }
-        @if(infCal10.touched && !!infCal10.errors?.['between']?.value) {
-          <p class="color-error">Error: {{ infCal10.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
+        @if (infCal10.touched && !!infCal10.errors?.['between']?.value) {
+          <p class="color-error">
+            Error:
+            {{ infCal10.errors?.['between']?.value | date: displayFormatDate }}
+            isn't between {{ minDate | date: displayFormatDate }} and
+            {{ maxDate | date: displayFormatDate }}
+          </p>
         }
       </div>
     </form>
   </div>
   <div class="section-box">
-    <small>Range</small> <br>
-    <form style="width:100%"
+    <small>Range</small> <br />
+    <form
+      style="width: 100%"
       #infcal20form="ngForm"
       (ngSubmit)="onSubmit(infcal20form)"
       novalidate
@@ -164,37 +185,61 @@
         [(ngModel)]="infCal20Values"
         [model]="infCal20"
         required
-        [infDatesBetween]="[ minDate, maxDate ]"
+        [infDatesBetween]="[minDate, maxDate]"
         infDatesRange
         #infCal20="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onSetDatesValue()"
+        >
+          Set a value
+        </button>
+      </div>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal20.invalid === true }">
-          Values: {{ infCal20Values?.[0] | date : displayFormatDate }} {{ infCal20Values?.[1] | date : displayFormatDate }}
+          Values: {{ infCal20Values?.[0] | date: displayFormatDate }}
+          {{ infCal20Values?.[1] | date: displayFormatDate }}
         </p>
         <p [ngClass]="{ 'color-error': infCal20.invalid === true }">
           Valid: {{ infCal20.invalid === false }}
         </p>
-        @if(infCal20.touched && !!infCal20.errors?.['required']) {
+        @if (infCal20.touched && !!infCal20.errors?.['required']) {
           <p class="color-error">Error: Dates required</p>
         }
-        @if(infCal20.touched && !!infCal20.errors?.['between']?.value) {
-          <p class="color-error">Error: {{ infCal20.errors?.['between']?.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
-        }
-        @if(infCal20.touched && infCal20.errors?.['range']) {
+        @if (infCal20.touched && !!infCal20.errors?.['between']?.value) {
           <p class="color-error">
-            Error: {{ infCal20Values?.[0] | date : displayFormatDate }} greater than {{ infCal20Values?.[1] | date : displayFormatDate }}
+            Error:
+            {{ infCal20.errors?.['between']?.value | date: displayFormatDate }}
+            isn't between {{ minDate | date: displayFormatDate }} and
+            {{ maxDate | date: displayFormatDate }}
+          </p>
+        }
+        @if (infCal20.touched && infCal20.errors?.['range']) {
+          <p class="color-error">
+            Error: {{ infCal20Values?.[0] | date: displayFormatDate }} greater
+            than {{ infCal20Values?.[1] | date: displayFormatDate }}
           </p>
         }
       </div>
     </form>
   </div>
   <div class="section-box">
-    <small>Date & Time</small> <br>
-    <form style="width:100%"
+    <small>Date & Time</small> <br />
+    <form
+      style="width: 100%"
       #infcal30form="ngForm"
       (ngSubmit)="onSubmit(infcal30form)"
       novalidate
@@ -207,31 +252,44 @@
         [(ngModel)]="infCal30Value"
         [model]="infCal30"
         required
-        [infDatesBetween]="[ minDate, maxDate ]"
+        [infDatesBetween]="[minDate, maxDate]"
         #infCal30="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <button
+        type="submit"
+        class="p-button p-button-link mt-l"
+      >
+        Submit
+      </button>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal30.invalid === true }">
-          Value: {{ infCal30Value | date : displayFormatDateTime }}
+          Value: {{ infCal30Value | date: displayFormatDateTime }}
         </p>
         <p [ngClass]="{ 'color-error': infCal30.invalid === true }">
           Valid: {{ infCal30.invalid === false }}
         </p>
-        @if(infCal30.touched && !!infCal30.errors?.['required']) {
+        @if (infCal30.touched && !!infCal30.errors?.['required']) {
           <p class="color-error">Error: Date required</p>
         }
-        @if(infCal30.touched && !!infCal30.errors?.['between']?.value) {
-          <p class="color-error">Error: {{ infCal30.errors?.['between']?.value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+        @if (infCal30.touched && !!infCal30.errors?.['between']?.value) {
+          <p class="color-error">
+            Error:
+            {{
+              infCal30.errors?.['between']?.value | date: displayFormatDateTime
+            }}
+            isn't between {{ minDate | date: displayFormatDateTime }} and
+            {{ maxDate | date: displayFormatDateTime }}
+          </p>
         }
       </div>
     </form>
   </div>
   <div class="section-box">
-    <small>Date & Time & Seconds</small> <br>
-    <form style="width:100%"
+    <small>Date & Time & Seconds</small> <br />
+    <form
+      style="width: 100%"
       #infcal40form="ngForm"
       (ngSubmit)="onSubmit(infcal40form)"
       novalidate
@@ -244,28 +302,52 @@
         [showSeconds]="true"
         [(ngModel)]="infCal40Value"
         [model]="infCal40"
-        [infDatesBetween]="[ minDate, maxDate ]"
+        [infDatesBetween]="[minDate, maxDate]"
         #infCal40="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onSetDateTimeValue()"
+        >
+          Set a value
+        </button>
+      </div>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal40.invalid === true }">
-          Value: {{ infCal40Value | date : displayFormatDateTime }}
+          Value: {{ infCal40Value | date: displayFormatDateTime }}
         </p>
         <p [ngClass]="{ 'color-error': infCal40.invalid === true }">
           Valid: {{ infCal40.invalid === false }}
         </p>
-        @if(infCal40.touched && !!infCal40.errors?.['between']?.value) {
-          <p class="color-error">Error: {{ infCal40.errors?.['between']?.value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+        @if (infCal40.touched && !!infCal40.errors?.['between']?.value) {
+          <p class="color-error">
+            Error:
+            {{
+              infCal40.errors?.['between']?.value | date: displayFormatDateTime
+            }}
+            isn't between {{ minDate | date: displayFormatDateTime }} and
+            {{ maxDate | date: displayFormatDateTime }}
+          </p>
         }
       </div>
     </form>
   </div>
   <div class="section-box">
-    <small>Time</small> <br>
-    <form style="width:100%"
+    <small>Time</small> <br />
+    <form
+      style="width: 100%"
       #infcal50form="ngForm"
       (ngSubmit)="onSubmit(infcal50form)"
       novalidate
@@ -280,24 +362,30 @@
         #infCal50="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <button
+        type="submit"
+        class="p-button p-button-link mt-l"
+      >
+        Submit
+      </button>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal50.invalid === true }">
-          Value: {{ infCal50Value | date : displayFormatTime }}
+          Value: {{ infCal50Value | date: displayFormatTime }}
         </p>
         <p [ngClass]="{ 'color-error': infCal50.invalid === true }">
           Valid: {{ infCal50.invalid === false }}
         </p>
-        @if(infCal40.touched && !!infCal50.errors?.['required']) {
+        @if (infCal40.touched && !!infCal50.errors?.['required']) {
           <p class="color-error">Error: Time required</p>
         }
       </div>
     </form>
   </div>
   <div class="section-box">
-    <small>Time & Seconds</small> <br>
-    <form style="width:100%"
+    <small>Time & Seconds</small> <br />
+    <form
+      style="width: 100%"
       #infcal60form="ngForm"
       (ngSubmit)="onSubmit(infcal60form)"
       novalidate
@@ -312,11 +400,27 @@
         #infCal60="ngModel"
       >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onSetTimeValue()"
+        >
+          Set a value
+        </button>
+      </div>
       <div>
-        <br/>
+        <br />
         <p [ngClass]="{ 'color-error': infCal60.invalid === true }">
-          Value: {{ infCal60Value | date : displayFormatTime }}
+          Value: {{ infCal60Value | date: displayFormatTime }}
         </p>
         <p [ngClass]="{ 'color-error': infCal60.invalid === true }">
           Valid: {{ infCal60.invalid === false }}
@@ -324,11 +428,11 @@
       </div>
     </form>
   </div>
-
   <h3 class="section-title --subtitle">Form control - Reactive Forms</h3>
   <div class="section-box">
-    <small>Single</small> <br>
-    <form style="width:100%"
+    <small>Single</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="dateFormGroup"
       (ngSubmit)="onReactiveFormSubmit(dateFormControl)"
       novalidate
@@ -338,25 +442,51 @@
         selectionMode="single"
         [minDate]="minDate"
         [maxDate]="maxDate"
-        [formControl]="dateFormControl">
+        [formControl]="dateFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onReactiveFormSetDateValue(dateFormControl)"
+        >
+          Set a value
+        </button>
+      </div>
     </form>
     <div>
-      <br/>
-      <p [ngClass]="{ 'color-error': dateFormControl.valid === false }">Value: {{ dateFormControl.value | date : displayFormatDate }}</p>
-      <p [ngClass]="{ 'color-error': dateFormControl.valid === false }">Valid: {{ dateFormControl.valid }}</p>
+      <br />
+      <p [ngClass]="{ 'color-error': dateFormControl.valid === false }">
+        Value: {{ dateFormControl.value | date: displayFormatDate }}
+      </p>
+      <p [ngClass]="{ 'color-error': dateFormControl.valid === false }">
+        Valid: {{ dateFormControl.valid }}
+      </p>
       @if (dateFormControl.hasError('required')) {
         <p class="color-error">Error: Date required</p>
       }
-      @if(dateFormControl.hasError('between')) {
-        <p class="color-error">Error: {{ dateFormControl.value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
+      @if (dateFormControl.hasError('between')) {
+        <p class="color-error">
+          Error: {{ dateFormControl.value | date: displayFormatDate }} isn't
+          between {{ minDate | date: displayFormatDate }} and
+          {{ maxDate | date: displayFormatDate }}
+        </p>
       }
     </div>
   </div>
   <div class="section-box">
-    <small>Range</small> <br>
-    <form style="width:100%"
+    <small>Range</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="datesFormGroup"
       (ngSubmit)="onReactiveFormSubmit(datesFormControl)"
       novalidate
@@ -367,30 +497,62 @@
         [numberOfMonths]="2"
         [minDate]="minDate"
         [maxDate]="maxDate"
-        [formControl]="datesFormControl">
+        [formControl]="datesFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onReactiveFormSetDatesValue(datesFormControl)"
+        >
+          Set a value
+        </button>
+      </div>
     </form>
     <div>
-      <br/>
+      <br />
       <p [ngClass]="{ 'color-error': datesFormControl.valid === false }">
-        Value: {{ datesFormControl.value?.[0] | date : displayFormatDate }} {{ datesFormControl.value?.[1] | date : displayFormatDate }}
+        Value: {{ datesFormControl.value?.[0] | date: displayFormatDate }}
+        {{ datesFormControl.value?.[1] | date: displayFormatDate }}
       </p>
-      <p [ngClass]="{ 'color-error': datesFormControl.valid === false }">Valid: {{ datesFormControl.valid }}</p>
-      @if(datesFormControl.hasError('required')) {
+      <p [ngClass]="{ 'color-error': datesFormControl.valid === false }">
+        Valid: {{ datesFormControl.valid }}
+      </p>
+      @if (datesFormControl.hasError('required')) {
         <p class="color-error">Error: Dates required</p>
       }
-      @if(datesFormControl.hasError('between')) {
-        <p class="color-error">Error: {{ datesFormControl.getError('between').value | date : displayFormatDate }} isn't between {{ minDate | date : displayFormatDate }} and {{ maxDate | date : displayFormatDate }}</p>
+      @if (datesFormControl.hasError('between')) {
+        <p class="color-error">
+          Error:
+          {{
+            datesFormControl.getError('between').value | date: displayFormatDate
+          }}
+          isn't between {{ minDate | date: displayFormatDate }} and
+          {{ maxDate | date: displayFormatDate }}
+        </p>
       }
-      @if(datesFormControl.hasError('range')) {
-        <p class="color-error">Error: {{ datesFormControl.value?.[0] | date : displayFormatDate }} greater than {{ datesFormControl.value?.[1] | date : displayFormatDate }}</p>
+      @if (datesFormControl.hasError('range')) {
+        <p class="color-error">
+          Error:
+          {{ datesFormControl.value?.[0] | date: displayFormatDate }} greater
+          than {{ datesFormControl.value?.[1] | date: displayFormatDate }}
+        </p>
       }
     </div>
   </div>
   <div class="section-box">
-    <small>Date & Time</small> <br>
-    <form style="width:100%"
+    <small>Date & Time</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="dateTimeFormGroup"
       (ngSubmit)="onReactiveFormSubmit(dateTimeFormControl)"
       novalidate
@@ -400,25 +562,41 @@
         [showTime]="true"
         [minDate]="minDate"
         [maxDate]="maxDate"
-        [formControl]="dateTimeFormControl">
+        [formControl]="dateTimeFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <button
+        type="submit"
+        class="p-button p-button-link mt-l"
+      >
+        Submit
+      </button>
     </form>
     <div>
-      <br/>
-      <p [ngClass]="{ 'color-error': dateTimeFormControl.valid === false }">Value: {{ dateTimeFormControl.value | date : displayFormatDateTime }}</p>
-      <p [ngClass]="{ 'color-error': dateTimeFormControl.valid === false }">Valid: {{ dateTimeFormControl.valid }}</p>
+      <br />
+      <p [ngClass]="{ 'color-error': dateTimeFormControl.valid === false }">
+        Value: {{ dateTimeFormControl.value | date: displayFormatDateTime }}
+      </p>
+      <p [ngClass]="{ 'color-error': dateTimeFormControl.valid === false }">
+        Valid: {{ dateTimeFormControl.valid }}
+      </p>
       @if (dateTimeFormControl.hasError('required')) {
         <p class="color-error">Error: Date required</p>
       }
-      @if(dateTimeFormControl.hasError('between')) {
-        <p class="color-error">Error: {{ dateTimeFormControl.value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+      @if (dateTimeFormControl.hasError('between')) {
+        <p class="color-error">
+          Error:
+          {{ dateTimeFormControl.value | date: displayFormatDateTime }} isn't
+          between {{ minDate | date: displayFormatDateTime }} and
+          {{ maxDate | date: displayFormatDateTime }}
+        </p>
       }
     </div>
   </div>
   <div class="section-box">
-    <small>Date & Time & Seconds</small> <br>
-    <form style="width:100%"
+    <small>Date & Time & Seconds</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="dateTimeSecondFormGroup"
       (ngSubmit)="onReactiveFormSubmit(dateTimeSecondFormControl)"
       novalidate
@@ -429,25 +607,57 @@
         [showSeconds]="true"
         [minDate]="minDate"
         [maxDate]="maxDate"
-        [formControl]="dateTimeSecondFormControl">
+        [formControl]="dateTimeSecondFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onReactiveFormSetDateTimeValue(dateTimeSecondFormControl)"
+        >
+          Set a value
+        </button>
+      </div>
     </form>
     <div>
-      <br/>
-      <p [ngClass]="{ 'color-error': dateTimeSecondFormControl.valid === false }">Value: {{ dateTimeSecondFormControl.value | date : displayFormatDateTime }}</p>
-      <p [ngClass]="{ 'color-error': dateTimeSecondFormControl.valid === false }">Valid: {{ dateTimeSecondFormControl.valid }}</p>
+      <br />
+      <p
+        [ngClass]="{ 'color-error': dateTimeSecondFormControl.valid === false }"
+      >
+        Value:
+        {{ dateTimeSecondFormControl.value | date: displayFormatDateTime }}
+      </p>
+      <p
+        [ngClass]="{ 'color-error': dateTimeSecondFormControl.valid === false }"
+      >
+        Valid: {{ dateTimeSecondFormControl.valid }}
+      </p>
       @if (dateTimeSecondFormControl.hasError('required')) {
         <p class="color-error">Error: Date required</p>
       }
-      @if(dateTimeSecondFormControl.hasError('between')) {
-        <p class="color-error">Error: {{ dateTimeSecondFormControl.value | date : displayFormatDateTime }} isn't between {{ minDate | date : displayFormatDateTime }} and {{ maxDate | date : displayFormatDateTime }}</p>
+      @if (dateTimeSecondFormControl.hasError('between')) {
+        <p class="color-error">
+          Error:
+          {{ dateTimeSecondFormControl.value | date: displayFormatDateTime }}
+          isn't between {{ minDate | date: displayFormatDateTime }} and
+          {{ maxDate | date: displayFormatDateTime }}
+        </p>
       }
     </div>
   </div>
-   <div class="section-box">
-    <small>Time</small> <br>
-    <form style="width:100%"
+  <div class="section-box">
+    <small>Time</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="timeFormGroup"
       (ngSubmit)="onReactiveFormSubmit(timeFormControl)"
       novalidate
@@ -456,22 +666,33 @@
         name="inftime"
         [timeOnly]="true"
         [showTime]="true"
-        [formControl]="timeFormControl">
+        [formControl]="timeFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <button
+        type="submit"
+        class="p-button p-button-link mt-l"
+      >
+        Submit
+      </button>
     </form>
     <div>
-      <br/>
-      <p [ngClass]="{ 'color-error': timeFormControl.valid === false }">Value: {{ timeFormControl.value | date : displayFormatTime }}</p>
-      <p [ngClass]="{ 'color-error': timeFormControl.valid === false }">Valid: {{ timeFormControl.valid }}</p>
+      <br />
+      <p [ngClass]="{ 'color-error': timeFormControl.valid === false }">
+        Value: {{ timeFormControl.value | date: displayFormatTime }}
+      </p>
+      <p [ngClass]="{ 'color-error': timeFormControl.valid === false }">
+        Valid: {{ timeFormControl.valid }}
+      </p>
       @if (timeFormControl.hasError('required')) {
         <p class="color-error">Error: Time required</p>
       }
     </div>
   </div>
   <div class="section-box">
-    <small>Time & Seconds</small> <br>
-    <form style="width:100%"
+    <small>Time & Seconds</small> <br />
+    <form
+      style="width: 100%"
       [formGroup]="timeSecondFormGroup"
       (ngSubmit)="onReactiveFormSubmit(timeSecondFormControl)"
       novalidate
@@ -481,14 +702,35 @@
         [timeOnly]="true"
         [showTime]="true"
         [showSeconds]="true"
-        [formControl]="timeSecondFormControl">
+        [formControl]="timeSecondFormControl"
+      >
       </inf-calendar>
-      <button type="submit" class="p-button p-button-link mt-l">Submit</button>
+      <div class="d-flex">
+        <button
+          type="submit"
+          class="p-button p-button-link mt-l"
+        >
+          Submit
+        </button>
+      </div>
+      <div class="d-flex">
+        <button
+          type="button"
+          class="p-button p-button-link mt-l"
+          (click)="onReactiveFormSetTimeValue(timeSecondFormControl)"
+        >
+          Set a value
+        </button>
+      </div>
     </form>
     <div>
-      <br/>
-      <p [ngClass]="{ 'color-error': timeSecondFormControl.valid === false }">Value: {{ timeSecondFormControl.value | date : displayFormatTime }}</p>
-      <p [ngClass]="{ 'color-error': timeSecondFormControl.valid === false }">Valid: {{ timeSecondFormControl.valid }}</p>
+      <br />
+      <p [ngClass]="{ 'color-error': timeSecondFormControl.valid === false }">
+        Value: {{ timeSecondFormControl.value | date: displayFormatTime }}
+      </p>
+      <p [ngClass]="{ 'color-error': timeSecondFormControl.valid === false }">
+        Valid: {{ timeSecondFormControl.valid }}
+      </p>
       @if (timeSecondFormControl.hasError('required')) {
         <p class="color-error">Error: Time required</p>
       }
