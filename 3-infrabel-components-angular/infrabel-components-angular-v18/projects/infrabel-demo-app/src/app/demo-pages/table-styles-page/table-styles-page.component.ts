@@ -75,7 +75,7 @@ export class TableStylesPageComponent {
       loc: 'Brussels',
       user: 'User 4',
       image: './assets/images/avatar-picture.png',
-      type: 'default',
+      type: 'success',
     },
     {
       prod: 'Johannesbourg',
@@ -83,7 +83,7 @@ export class TableStylesPageComponent {
       loc: 'Brussels',
       user: 'User 5',
       image: './assets/images/avatar-picture.png',
-      type: 'default',
+      type: 'warning',
     },
     {
       prod: 'Kinshasa',
@@ -155,5 +155,6 @@ export class TableStylesPageComponent {
       detail: event.data.name,
     });
   }
+
 }
 

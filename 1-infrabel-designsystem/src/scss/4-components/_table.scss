@@ -195,6 +195,22 @@
         }
     }
 
+    @else if ($properties == 'success') {
+        &::before {
+            background-color: var(--theme-functional-success-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-success);
+        }
+    }
+    @else if ($properties == 'warning') {
+        &::before {
+            background-color: var(--theme-functional-warning-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-warning);
+        }
+    }
     @else if ($properties == 'error') {
         &::before {
             background-color: var(--theme-functional-error-shade) !important;

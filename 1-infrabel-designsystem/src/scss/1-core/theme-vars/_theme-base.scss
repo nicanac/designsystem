@@ -119,9 +119,17 @@ $theme-colors: map-extend(
       "light": var(--color-green),
       "dark": var(--color-green-light)
     ),
+    "functional-success-shade": (
+      "light": var(--color-green-shade),
+      "dark": var(--color-green-shade-dark)
+    ),
     "functional-warning": (
       "light": var(--color-orange),
       "dark": var(--color-orange-light)
+    ),
+    "functional-warning-shade": (
+      "light": var(--color-orange-shade),
+      "dark": var(--color-orange-shade-dark)
     ),
     "functional-error": (
       "light": var(--color-red),
