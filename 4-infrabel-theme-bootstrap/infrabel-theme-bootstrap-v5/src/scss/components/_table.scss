@@ -62,7 +62,16 @@
 }
 
 .table {
-    // Error style.
+    tr.row--success td,
+    tr td.cell--success {
+        @include make-td('success');
+    }
+    
+    tr.row--warning td,
+    tr td.cell--warning {
+        @include make-td('warning');
+    }
+    
     tr.row--error td,
     tr td.cell--error {
         @include make-td('error');
@@ -106,6 +115,12 @@
         transform: translateY(var(--spacing-xs));
     }
     
+    td.cell--success {
+        color: var(--theme-functional-success);
+    }
+    td.cell--warning {
+        color: var(--theme-functional-warning);
+    }
     td.cell--error {
         color: var(--theme-functional-error);
     }

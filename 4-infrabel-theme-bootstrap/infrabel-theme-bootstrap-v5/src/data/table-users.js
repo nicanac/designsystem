@@ -29,7 +29,7 @@ const users = [
       loc: 'Brussels',
       user: 'User 4',
       image: 'dist/assets/images/avatar-picture.png',
-      type: 'default',
+      type: 'success',
     },
     {
       prod: 'Johannesbourg',
@@ -37,7 +37,7 @@ const users = [
       loc: 'Brussels',
       user: 'User 5',
       image: 'dist/assets/images/avatar-picture.png',
-      type: 'default',
+      type: 'warning',
     },
     {
       prod: 'Kinshasa',
