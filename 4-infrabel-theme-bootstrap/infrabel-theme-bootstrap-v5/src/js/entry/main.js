@@ -8,12 +8,10 @@ import { initSelects } from './select.js';
 import { initPopevers } from './popover.js';
 import { initBreadcrumb } from './breadcrumb.js';
 import { initTooltips } from './tooltip.js';
-
-// Create an example popover
-initPopevers(); // Initialize popover bootstrap
+import { initDropdowns } from './dropdown.js';
 
 
-// Document ready
+initPopevers();
 initTheme();
 
 document.addEventListener('DOMContentLoaded', (event) => {
@@ -22,5 +20,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initSelects();
     initBreadcrumb();
     initTooltips();
+    initDropdowns();
 
 });

@@ -83,7 +83,10 @@ p-inputnumber {
 
 .p-overlaypanel-nav .p-inputnumber {
     height: 4rem;
-
+    
+    input, button {
+        height: 100%;
+    }
     button {
         width: 4rem;
     }

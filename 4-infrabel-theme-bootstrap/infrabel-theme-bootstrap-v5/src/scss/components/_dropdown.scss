@@ -2,8 +2,20 @@
     @include dropdown-container;
     margin-top: var(--spacing-s) !important;
     top: 100% !important;
-    transform: none !important;
+    transform: none;
     
+    &:has(.dropdown-footer) {
+        padding-bottom: var(--spacing-m);
+    }
+    
+    @include media("max", "phone") {
+        width: 30rem;
+      }
+    
+    @include media("min", "phone") {
+    width: 35rem;
+    }
+
     .dropstart &,
     .dropend &{
         top: 0 !important;
@@ -22,7 +34,13 @@
   
         width: 30rem;
 
-        // Pin decoration
+        @include dropdown-pin; 
+      }
+
+    &--large{
+        --overlaypanel-padding-x: var(--spacing-xxl);
+        --overlaypanel-padding-y: var(--spacing-xxl);
+
         @include dropdown-pin; 
       }
 
@@ -122,9 +140,80 @@
 
     &.show{
         @include dropdown-menu-item('selected');
-    }  
+        font-weight: 400;
+    }     
+}
 
-   
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // margin-bottom: var(--spacing-m);
+    color: var(--theme-text);
+    padding: 0;
+    position: relative;
+    padding-right: calc(3.2rem + .4rem);
+}
+
+.dropdown-title {
+    @include title("h5");
+    margin-bottom: var(--spacing-m);
+}
+
+.dropdown-close {
+    @include btn-reset;
+    @include make-circle-icon(3.2rem);
+    position: absolute;
+    top: calc(#{ var(--overlaypanel-padding-y)} - 0.4rem);
+    right: calc(#{ var(--overlaypanel-padding-x)} - 0.4rem);
+    background-color: transparent;
+  
+    &:hover {
+      background-color: transparent;
+    }
+
+    i {
+        font-size: 1.65rem;
+    }
 }
 
 
+.dropdown-footer {
+    margin-top: var(--spacing-s);
+    border-top: solid 1px var(--theme-border-divider);  
+    padding-top: var(--spacing-s);
+}
+
+.dropdown-buttons {
+    display: flex;
+    justify-content: center;
+    position: relative;
+
+    &:has(.btn:nth-child(2)) {
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(0, -50%);
+            display: block;
+            height: 2.4rem;
+            width: 1px;
+            background-color: var(--theme-border-divider);
+        }
+    }
+  
+    
+    .btn {
+        width: 100%;
+        color: var(--theme-tag-text);
+        margin-left:  var(--overlaypanel-padding-x);
+        margin-right:  var(--overlaypanel-padding-x);
+        flex-basis: 50%;
+    }
+
+}
+
+.dropdown-body {
+    @include text-small;
+}

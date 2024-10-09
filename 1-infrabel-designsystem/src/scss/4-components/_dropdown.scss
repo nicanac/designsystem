@@ -6,7 +6,7 @@
     margin: 0;
     background: var(--theme-bg-page-lvl-100);
     color: var(--theme-text);
-    border-color: transparent;
+    border: none;
     border-radius: var(--radius-l);
     box-shadow: var(--shadow-l);
 }
@@ -75,7 +75,7 @@
             width: 0.4rem;
             border-radius: 0;
             background-color: transparent;
-            border-radius: 0;
+            pointer-events: none;
         }
 
         &:hover {
