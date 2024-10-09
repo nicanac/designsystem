@@ -55,17 +55,3 @@
     </div>
   
 </section> 
-  
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function(){
-    let menuItems = document.querySelectorAll('.dropdown-menu [data-bs-toggle="dropdown"], .dropdown-noclose');
-    
-    for (let item of menuItems) {
-        item.addEventListener('click', function(e) {
-            e.stopPropagation();
-        });
-    }
-});
-
-  </script>

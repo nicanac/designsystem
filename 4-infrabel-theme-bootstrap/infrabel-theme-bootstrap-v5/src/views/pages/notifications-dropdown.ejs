@@ -1,1 +1,108 @@
-<%- include('../partials/emptypage') %>
+
+<section class="demo-section">
+    <h1 class="section-title">
+        Overlays
+    </h1>
+    <h2 class="section-title --subtitle">
+        Notifications Dropdown
+    </h2>
+
+    <div class="section-box">
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show notifications" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-bell"></i></button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Notifications
+                    </h2>
+                    <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                </div>
+                <div class="dropdown-body"> 
+                    You have no new notifications 
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box">
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show notifications" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-bell"></i>
+                <div class="notification-badge">4</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Notifications
+                    </h2>
+                </div>
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 4; i++) { %>
+                            <a class="dropdown-item notification-link" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="fa fa-icons"></i>
+                                    <span>Now</span>
+                                </div>
+                                <div class="notification-link-desc">
+                                    <h3>Notification with RouterLink</h3>
+                                    <small>Some translated text with <strong>html tags</strong></small>
+                                </div>
+                            </a>
+                        <% }; %>
+                    </ul>
+                </div>
+           
+                <div class="dropdown-footer">
+                    <div class="dropdown-buttons">
+                        <a href="#" class="btn btn-text">See all</a>
+                        <button id="clearNotifications" class="btn btn-text dropdown-noclose">Clear all</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-box">
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show notifications" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-bell"></i>
+                <div class="notification-badge">8</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Notifications
+                    </h2>
+                </div>
+                <button class="dropdown-item dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 8; i++) { %>
+                            <a class="notification-link" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="fa fa-icons"></i>
+                                    <span>Now</span>
+                                </div>
+                                <div class="notification-link-desc">
+                                    <h3>Notification with RouterLink</h3>
+                                    <small>Some translated text with <strong>html tags</strong></small>
+                                </div>
+                            </a>
+                        <% }; %>
+                    </ul>
+                </div>
+           
+                <div class="dropdown-footer">
+                    <div class="dropdown-buttons">
+                        <a href="#" class="btn btn-text">See all</a>
+                        <button id="clearNotifications" class="btn btn-text dropdown-noclose">Clear all</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+  
