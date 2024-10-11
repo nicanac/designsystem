@@ -1,0 +1,103 @@
+@keyframes skeleton-animation {
+    0% {
+        transform: translate(-100%);
+    }
+
+    100% {
+        transform: translate(50%);
+    }
+}
+
+.placeholder {
+    --skeleton-height: 2rem;
+    
+    display: block;
+    background-color:var(--theme-bg-page-lvl-90);
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    opacity: 1;
+    cursor: default;
+    height: var(--skeleton-height);
+
+    .placeholder-group & + & {
+        margin-top: var(--spacing-m);
+    }
+
+    &:after {
+        content:'';
+        display: block;
+        width: 200%;
+        height: 100%;
+        right: auto;
+        background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
+        animation-duration: 2s;
+        animation: skeleton-animation 1.5s infinite;
+    }
+
+    &--small {
+        --skeleton-height: 1.4rem;
+    }
+    
+    &--h1 {
+        --skeleton-height: 4rem;
+    }
+    
+    &--h2 {
+        --skeleton-height: 3.2rem;
+    }
+    
+    &--h3 {
+        --skeleton-height: 2.8rem;
+    }
+    
+    &--h4 {
+        --skeleton-height: 2.4rem;
+    }
+    
+    &--h5 {
+        --skeleton-height: 2.2rem;
+    }
+    
+    &--h6 {
+        --skeleton-height: 2rem;
+    }
+
+    &--avatar {
+        --skeleton-height: 3.6rem;
+    }
+
+    &--avatar-small {
+        --skeleton-height: 3.2rem;
+    }
+
+    &--avatar-large {
+        --skeleton-height: 4.8rem;
+    }
+
+    &--card {
+            width: 100% !important;
+            aspect-ratio: 4/5;
+            height: auto !important;
+            border-radius: var(--radius-l);
+    }
+
+    &--image {
+        --skeleton-height: 20rem;
+        width: auto !important;
+        aspect-ratio: 16/9;
+    }
+    
+    &--circle {
+        width: auto !important;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+    }
+
+
+    &.placeholder--avatar,
+    &.placeholder--avatar-small,
+    &.placeholder--avatar-large {
+            width: var(--skeleton-height) !important;
+            border-radius: 50%;
+    }
+}
