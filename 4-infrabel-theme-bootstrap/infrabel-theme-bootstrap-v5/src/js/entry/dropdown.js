@@ -13,7 +13,7 @@ export function initDropdowns() {
             }
         });
 
-        let targetItems = dropdown.querySelectorAll('[data-bs-toggle], .dropdown-item-form, .dropdown-noclose');
+        let targetItems = dropdown.querySelectorAll('[data-bs-toggle], .dropdown-item-form, .dropdown-noclose, .form-counter, .dropdown-item-meta, .basket-dropdown-item');
        
         for (let item of targetItems) {
             item.addEventListener('click', function(e) {

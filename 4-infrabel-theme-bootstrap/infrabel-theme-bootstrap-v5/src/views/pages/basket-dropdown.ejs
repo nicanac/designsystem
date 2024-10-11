@@ -1,1 +1,167 @@
-<%- include('../partials/emptypage') %>
+
+<section class="demo-section">
+    <h1 class="section-title">
+        Overlays
+    </h1>
+    <h2 class="section-title --subtitle">
+        Basket Dropdown
+    </h2>
+
+    <div class="section-box">
+        <h4>Empty basket</h4>
+        
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show basket" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-cart-shopping "></i></button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Basket
+                    </h2>
+                </div>
+                <div class="dropdown-body"> 
+                    Your shopping basket is empty 
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section-box">
+        <h4>Unique items</h4>
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show basket" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-cart-shopping "></i>
+                <div class="notification-badge">3</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Basket
+                    </h2>
+                </div>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 3; i++) { %>
+                            <li class="dropdown-item basket-dropdown-item" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="fa fa-train"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <h3>Shopping basket item</h3>
+                                   
+                                    <small><% if ( i !== 1) { %>This is some description<% } %></small>
+                                    <small>Quantity: 1</small>
+                                </div>
+                                <div class="dropdown-item-meta">
+                                    <button aria-label="Remove item" class="btn-icon btn-icon-text"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </li>
+                        <% }; %>
+                    </ul>
+                </div>
+                
+                <div class="button-group button-group--right ">
+                    <a href="#" class="btn btn-primary">Go to checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section-box">
+        <h4>Multipliable items</h4>
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show basket" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-cart-shopping "></i>
+                <div class="notification-badge">3</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Basket
+                    </h2>
+                </div>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 3; i++) { %>
+                            <li class="dropdown-item basket-dropdown-item" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="fa fa-train"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <h3>Multipliable shopping basket item</h3>
+                                   
+                                    <small><% if ( i == 2) { %>Description is optional<% } %></small>
+                                    <div class="form-counter form-counter--small">
+                                        <button class="form-counter-button form-counter-button--down" aria-label="Decrease number" tabindex="-1">
+                                            <i class="fa fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="form-control form-counter-input" min="0" value="20">
+                                        <button class="form-counter-button form-counter-button--up" aria-label="Decrease number" tabindex="-1">
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="dropdown-item-meta">
+                                    <button aria-label="Remove item" class="btn-icon btn-icon-text"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </li>
+                        <% }; %>
+                    </ul>
+                </div>
+                
+                <div class="button-group button-group--right ">
+                    <a href="#" class="btn btn-primary">Go to checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+        
+    <div class="section-box">
+        <h4>Custom template</h4>
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show basket" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-cart-shopping "></i>
+                <div class="notification-badge">3</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Basket
+                    </h2>
+                </div>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 2; i++) { %>
+                            <li class="dropdown-item basket-dropdown-item" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="bg-white color-blue fa fa-train" style="border: solid var(--theme-borders) 1px;"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <h3 class="mb-xs">Antwerpen-Noord</h3>
+                                    <h3 class="mb-s"><span><i class="fa fa-arrow-right mr-xs"></i></span>Staatsspoorweg Stations</h3>
+                                    <small class="mb-xs">05/06/2042</small>
+                                    <small>10:42 to 16:42</small>
+                                </div>
+                                <div class="dropdown-item-meta">
+                                    <button aria-label="Remove item" class="btn-icon btn-icon-text"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </li>
+                        <% }; %>
+                    </ul>
+                </div>
+                
+                <div class="button-group button-group--right ">
+                    <a href="#" class="btn btn-primary">Go to checkout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </section>
+  
