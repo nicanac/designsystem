@@ -9,6 +9,7 @@ import { initPopevers } from './popover.js';
 import { initBreadcrumb } from './breadcrumb.js';
 import { initTooltips } from './tooltip.js';
 import { initDropdowns } from './dropdown.js';
+import { initCounters } from './counter.js';
 
 
 initPopevers();
@@ -21,5 +22,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initBreadcrumb();
     initTooltips();
     initDropdowns();
+    initCounters();
 
 });

@@ -1,0 +1,35 @@
+.form-counter {
+    @include counter-container;
+    
+    &--small {
+        @include counter-container('small');
+
+        .form-counter-input {
+            @include counter-input('small');
+        } 
+    }
+}
+
+.form-counter-input {
+    @include counter-input;
+
+    &:disabled {
+        @include counter-input('disabled');
+    }
+}
+   
+.form-counter-button {
+    @include counter-button;
+
+    &--up {
+        @include counter-button('up');
+    }
+
+    &--down {
+        @include counter-button('down');
+    }
+
+    &:disabled {
+        @include counter-button('disabled');
+    }
+}
