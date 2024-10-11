@@ -1,6 +1,6 @@
 p-skeleton {
-    --skeleton-height: 2rem;
     display: block;
+    max-width: 100%;
 
     .p-skeleton-group & + & {
         margin-top: var(--spacing-m);
@@ -8,29 +8,12 @@ p-skeleton {
 }
 
 .p-skeleton {
-    background-color:var(--theme-bg-page-lvl-90);
+    @include make-skeleton('base');
 
-    &:not(.p-skeleton.p-skeleton-circle) {
-        border-radius: var(--radius-s);
+    &.p-skeleton-circle {
+        border-radius: 50%;
     }
 
-    &:after {
-        width: 200%;
-        right: auto;
-        background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
-        animation-duration: 2s;
-        animation: skeleton-animation 1.5s infinite;
-    }
-}
-
-@keyframes skeleton-animation {
-    0% {
-        transform: translate(-100%);
-    }
-
-    100% {
-        transform: translate(50%);
-    }
 }
 
 
@@ -40,58 +23,50 @@ p-skeleton:not([height]) {
     }
 
     &.p-skeleton {
-        &--small {
-            --skeleton-height: 1.4rem;
+        &--small .p-skeleton {
+            @include make-skeleton('small');
         }
       
-        &--h1 {
-            --skeleton-height: 4rem;
+        &--h1 .p-skeleton {
+            @include make-skeleton('h1');
         }
       
-        &--h2 {
-            --skeleton-height: 3.2rem;
+        &--h2 .p-skeleton {
+            @include make-skeleton('h2');
         }
       
-        &--h3 {
-            --skeleton-height: 2.8rem;
+        &--h3 .p-skeleton {
+            @include make-skeleton('h3');
         }
       
-        &--h4 {
-            --skeleton-height: 2.4rem;
+        &--h4 .p-skeleton {
+            @include make-skeleton('h4');
         }
       
-        &--h5 {
-            --skeleton-height: 2.2rem;
+        &--h5 .p-skeleton {
+            @include make-skeleton('h5');
         }
       
-        &--h6 {
-            --skeleton-height: 2rem;
+        &--h6 .p-skeleton {
+            @include make-skeleton('h6');
         }
 
-        &--avatar {
-            --skeleton-height: 3.6rem;
+        &--avatar .p-skeleton {
+            @include make-skeleton('avatar');
         }
 
-        &--avatar-small {
-            --skeleton-height: 3.2rem;
+        &--avatar-small .p-skeleton {
+            @include make-skeleton('avatar-small');
         }
 
-        &--avatar-large {
-            --skeleton-height: 4.8rem;
+        &--avatar-large .p-skeleton {
+            @include make-skeleton('avatar-large');
         }
 
-        &--card {
-            .p-skeleton {
-                width: 100% !important;
-                aspect-ratio: 4/5;
-                height: auto !important;
-                border-radius: var(--radius-l);
-            }
+        &--card .p-skeleton {
+            @include make-skeleton('card');
         }
 
-        &--image {
-            --skeleton-height: 20rem;
-        }
     }
 
     &.p-skeleton--avatar,
@@ -105,9 +80,7 @@ p-skeleton:not([height]) {
 
 }
 
-p-skeleton.p-skeleton--image {
-    .p-skeleton {
-        width: auto !important;
-        aspect-ratio: 16/9;
-    }
+    
+p-skeleton.p-skeleton--image .p-skeleton {
+    @include make-skeleton('image');
 }

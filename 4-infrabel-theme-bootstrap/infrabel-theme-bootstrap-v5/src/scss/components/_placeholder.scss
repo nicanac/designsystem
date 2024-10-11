@@ -1,90 +1,56 @@
-@keyframes skeleton-animation {
-    0% {
-        transform: translate(-100%);
-    }
-
-    100% {
-        transform: translate(50%);
-    }
-}
-
 .placeholder {
-    --skeleton-height: 2rem;
-    
-    display: block;
-    background-color:var(--theme-bg-page-lvl-90);
-    border-radius: var(--radius-s);
-    overflow: hidden;
-    opacity: 1;
-    cursor: default;
-    height: var(--skeleton-height);
+    @include make-skeleton('base');
 
     .placeholder-group & + & {
         margin-top: var(--spacing-m);
     }
 
-    &:after {
-        content:'';
-        display: block;
-        width: 200%;
-        height: 100%;
-        right: auto;
-        background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
-        animation-duration: 2s;
-        animation: skeleton-animation 1.5s infinite;
-    }
-
     &--small {
-        --skeleton-height: 1.4rem;
+        @include make-skeleton('small');
     }
-    
+  
     &--h1 {
-        --skeleton-height: 4rem;
+        @include make-skeleton('h1');
     }
-    
+  
     &--h2 {
-        --skeleton-height: 3.2rem;
+        @include make-skeleton('h2');
     }
-    
+  
     &--h3 {
-        --skeleton-height: 2.8rem;
+        @include make-skeleton('h3');
     }
-    
+  
     &--h4 {
-        --skeleton-height: 2.4rem;
+        @include make-skeleton('h4');
     }
-    
+  
     &--h5 {
-        --skeleton-height: 2.2rem;
+        @include make-skeleton('h5');
     }
-    
+  
     &--h6 {
-        --skeleton-height: 2rem;
+        @include make-skeleton('h6');
     }
 
     &--avatar {
-        --skeleton-height: 3.6rem;
+        @include make-skeleton('avatar');
     }
 
     &--avatar-small {
-        --skeleton-height: 3.2rem;
+        @include make-skeleton('avatar-small');
     }
 
     &--avatar-large {
-        --skeleton-height: 4.8rem;
+        @include make-skeleton('avatar-large');
     }
 
     &--card {
-            width: 100% !important;
-            aspect-ratio: 4/5;
-            height: auto !important;
-            border-radius: var(--radius-l);
+        @include make-skeleton('card');
     }
 
     &--image {
-        --skeleton-height: 20rem;
-        width: auto !important;
-        aspect-ratio: 16/9;
+        @include make-skeleton('image');
     }
     
     &--circle {
