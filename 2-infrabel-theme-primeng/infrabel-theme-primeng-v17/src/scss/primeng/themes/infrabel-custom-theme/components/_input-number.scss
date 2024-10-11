@@ -1,77 +1,46 @@
 p-inputnumber {
-    &.p-inputwrapper {
+    width: 100%;
+
+    &:has(.p-inputnumber--small) {
         width: auto;
     }
 }
 
 .p-inputnumber {
-    display: flex;
-    width: 100%;
+    @include counter-container;
 
     .p-inputtext {
-        text-align: center;
-        min-width: auto;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
+        @include counter-input;
     }
 
     &--small {
-        width: auto;
+        @include counter-container('small');
 
         .p-inputtext {
-            width: 4.6rem;
-            flex-grow: 0;
-            padding-left: var(--spacing-xs);
-            padding-right: var(--spacing-xs);
+            @include counter-input('small');
         } 
     }
 
     
     .p-inputnumber-button {
-        display: flex;
-        place-items: center;
-        flex-grow: 0;
-        flex-shrink: 0;
-        padding: 0;
-        height: 100%;
-        width: 4.6rem;
-        border-radius: var(--radius-m);
-        background-color: var(--theme-button-primary-surface);
-        color: var(--theme-button-primary-text);
-
-        &:hover {
-            @include color-btn-primary('hover');
-        }
-        
-        &:active {
-            @include color-btn-primary('active');
-        }
+        @include counter-button;
 
         &-up {
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
+            @include counter-button('up');
         }
 
         &-down {
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
+            @include counter-button('down');
         }
 
         &:disabled {
-            pointer-events: none;
-            color: var(--theme-disabled-text);
-            background-color: var(--theme-disabled-surface);
-            border: solid currentColor 1px;
+            @include counter-button('disabled');
         }
     }
 
     &:has(input[disabled] ){
         & > * {
-            color: var(--theme-disabled-text);
-            background-color: var(--theme-disabled-surface);
-            border: solid currentColor 1px;
-            pointer-events: none;
+            @include counter-button('disabled');
         }
         .p-inputtext {
             border-left: none;

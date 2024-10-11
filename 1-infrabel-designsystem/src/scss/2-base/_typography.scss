@@ -31,7 +31,6 @@
   font-size: var(--fz-default);
 }
 
-
 @mixin text-xs {
   @include text-base();
   font-size: var(--fz-text-xs);
