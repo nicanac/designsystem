@@ -10,9 +10,19 @@
         }
     }
 
+    tr.row--success td,
+    tr td.cell--success {
+        @include make-td('success');
+    }
+
     tr.row--error td,
     tr td.cell--error {
         @include make-td('error');
+    }
+
+    tr.row--warning td,
+    tr td.cell--warning {
+        @include make-td('warning');
     }
 
     .cell--odd::before {
@@ -52,6 +62,12 @@
             transform: translateY(var(--spacing-xs));
         }
         
+        td.cell--success {
+            color: var(--theme-functional-success);
+        }
+        td.cell--warning {
+            color: var(--theme-functional-warning);
+        }
         td.cell--error {
             color: var(--theme-functional-error);
         }

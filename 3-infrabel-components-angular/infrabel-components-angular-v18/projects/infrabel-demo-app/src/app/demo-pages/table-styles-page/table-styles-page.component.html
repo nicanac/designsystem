@@ -34,30 +34,30 @@
           let-users
         >
           <tr>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <strong>{{ users.prod }}</strong> <br />
               <small>{{ users.loc }}</small>
             </td>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <p-chip
                 [label]="users.stat"
                 [styleClass]="'p-chip--' + getSeverity(users.stat)"
               >
               </p-chip>
             </td>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <i class="fa fa-map-location"></i>
                 {{ users.loc }}
               </div>
             </td>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <i class="fa fa-clock-rotate-left"></i>
                 11:27
               </div>
             </td>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <p-avatar
                   [image]="users.image"
@@ -66,7 +66,7 @@
                 {{ users.user }}
               </div>
             </td>
-            <td class="cell--shrink"  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td class="cell--shrink"  [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-l">
                 <p-button
                   label="Button"
@@ -125,30 +125,30 @@
           let-users
         >
           <tr>
-            <td  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td  [ngClass]="'cell--' + users.type">
               <strong>{{ users.prod }}</strong> <br />
               <small>{{ users.loc }}</small>
             </td>
-            <td [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td [ngClass]="'cell--' + users.type">
               <p-chip
                 [label]="users.stat"
                 [styleClass]="'p-chip--' + getSeverity(users.stat)"
               >
               </p-chip>
             </td>
-            <td [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <i class="fa fa-map-location"></i>
                 {{ users.loc }}
               </div>
             </td>
-            <td [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <i class="fa fa-clock-rotate-left"></i>
                 11:27
               </div>
             </td>
-            <td [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-s">
                 <p-avatar
                   [image]="users.image"
@@ -157,7 +157,7 @@
                 {{ users.user }}
               </div>
             </td>
-            <td class="cell--shrink"  [ngClass]="{'cell--error': (users.type === 'error')}">
+            <td class="cell--shrink"  [ngClass]="'cell--' + users.type">
               <div class="flex-align-center gap-l">
                 <p-button
                   label="Button"
@@ -223,12 +223,13 @@
         <ng-template
           pTemplate="body"
           let-users
+          let-i="index"
         >
           <tr>
             <td>
             <div class="flex-align-center gap-s">
                 <i class="fa fa-map-location"></i>
-                {{ users.loc }}
+                {{ users.loc }} 
               </div>
             </td>
             <td>
@@ -236,12 +237,13 @@
                 </p-chip>
             </td>
             <td class="cell--odd cell--shrink text-align-center" style="width:7.5rem">12:56</td>
-            <td class="cell--odd cell--shrink text-align-center" style="width:7.5rem">12:56</td>
+            <td class="cell--odd cell--success cell--shrink text-align-center" style="width:7.5rem">12:56</td>
 
             <td class="cell--even cell--shrink text-align-center" style="width:7.5rem">12:56</td>
-            <td class="cell--even cell--error cell--shrink text-align-center" style="width:7.5rem">12:56</td>
+            <td class="cell--even cell--warning cell--shrink text-align-center" style="width:7.5rem">12:56</td>
+            
             <td class="cell--odd cell--shrink text-align-center" style="width:7.5rem">12:56</td>
-            <td class="cell--odd cell--shrink text-align-center" style="width:7.5rem">12:56</td>
+            <td class="cell--odd cell--error cell--shrink text-align-center" style="width:7.5rem">12:56</td>
 
             <td class="cell--even cell--shrink text-align-center" style="width:7.5rem">12:56</td>
             <td class="cell--even cell--shrink text-align-center" style="width:7.5rem">12:56</td>

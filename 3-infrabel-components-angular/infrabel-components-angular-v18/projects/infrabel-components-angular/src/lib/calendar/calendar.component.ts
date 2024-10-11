@@ -1,9 +1,9 @@
 /* eslint-disable no-use-before-define */
+import { DatePipe, NgClass } from '@angular/common';
 import {
   Component,
   ElementRef,
   EventEmitter,
-  HostListener,
   Input,
   OnInit,
   Output,
@@ -12,21 +12,21 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { DatePipe, NgClass } from '@angular/common';
 import {
+  ControlValueAccessor,
   FormControl,
   FormsModule,
+  NG_VALUE_ACCESSOR,
   NgModel,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { InputMask, InputMaskModule } from 'primeng/inputmask';
-import { CalendarModule } from 'primeng/calendar';
-import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { Button } from 'primeng/button';
+import { CalendarModule } from 'primeng/calendar';
+import { InputMask, InputMaskModule } from 'primeng/inputmask';
+import { OverlayPanel, OverlayPanelModule } from 'primeng/overlaypanel';
 import { CalendarDirective } from '../calendar/calendar.directive';
 import { OverlayDirective } from '../overlay/overlay.directive';
-import { TranslocoDirective } from '@jsverse/transloco';
 
 /**
  * Represents a calendar component.
@@ -202,8 +202,8 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   // Private properties
   private _showTime = false;
   private _showSeconds = false;
-  private _rangeSeparator = ' > ';
   private _dateTimeSeparator = ' | ';
+  private _rangeSeparator = ' > ';
   private _dateMask = '99-99-9999';
   private _dateFormat = 'dd-MM-yyyy';
   private _hourFormat = '24';
@@ -214,7 +214,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private _currentFormat = this._dateFormat;
   private _strDateTo: string;
   private _strDateFrom: string;
-  private _lastSelectedValue?: Date | Date[] = undefined;
 
   /**
    * Creates a new instance of the CalendarComponent class.
@@ -345,29 +344,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   }
 
   /**
-   * Event handler for when there is a click outside of the input and the popup of calendar.
-   * @param event - The mouse event
-   */
-  @HostListener('document:click', ['$event'])
-  onOutsideClick(event: MouseEvent) {
-    if (
-      !this.timeOnly &&
-      this.overlayPanel &&
-      this.overlayPanel.container &&
-      this.inputMaskField &&
-      this.inputMaskField.el.nativeElement
-    ) {
-      const node = event.target as Node;
-      if (
-        !this.overlayPanel.container.contains(node) &&
-        !this.inputMaskField.el.nativeElement.contains(node)
-      ) {
-        this.selectedValue = this._lastSelectedValue;
-      }
-    }
-  }
-
-  /**
    * Writes a new value to the calendar component.
    * @param value - The new value.
    */
@@ -415,7 +391,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   onInputComplete(event: any) {
     this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     this.selectedInputValue = this.transform(this.selectedValue);
-    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
@@ -481,7 +456,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   cancel() {
     this.selectedValue = undefined;
     this.selectedInputValue = undefined;
-    this._lastSelectedValue = undefined;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -492,7 +466,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    */
   done() {
     this.selectedInputValue = this.transform(this.selectedValue);
-    this._lastSelectedValue = this.selectedValue;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -528,6 +501,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     if (!this.disabled) {
       this.overlayPanel.show(event);
       this.isDoneButtonDisabled = true;
+      this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     }
   }
 
@@ -588,7 +562,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   private parseFromInputField(text: string | undefined): Date | Date[] | null {
     if (!text?.trim()) return undefined;
     if (this.isSingleSelection()) return this.parseDate(text);
-    const tokens = text.split(this._rangeSeparator);
+    const tokens = text.split(/ > | - /);
     if (tokens?.length === 2) {
       const [date1, date2] = tokens.map((t) => this.parseDate(t.trim()));
       return date1 && date2 ? [date1, date2] : undefined;
@@ -653,4 +627,3 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     return date;
   }
 }
-
