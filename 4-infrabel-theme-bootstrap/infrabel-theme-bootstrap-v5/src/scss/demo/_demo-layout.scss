@@ -3,10 +3,6 @@ html {
     font-size: 62.5%;
 }
 
-// body {
-//   border: solid red !important;
-// }
-
 body {
     min-height: 100%;
     background-color: var(--theme-bg-page);
@@ -23,6 +19,7 @@ body {
 .demo-page-container {
   position: relative;
   display: flex;
+  padding-bottom: var(--spacing-section-l);
 
   &:has(.demo-menu) {
     padding-left: var(--demo-side-menu-width);

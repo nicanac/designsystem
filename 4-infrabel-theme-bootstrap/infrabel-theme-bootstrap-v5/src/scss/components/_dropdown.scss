@@ -8,6 +8,10 @@
         padding-bottom: var(--spacing-m);
     }
     
+    &:has(.button-group:last-child) {
+        padding-bottom: var(--spacing-l);
+    }
+    
     @include media("max", "phone") {
         width: 30rem;
       }
@@ -26,6 +30,12 @@
         top: auto !important;
         bottom: 100% !important;
         margin-bottom: var(--spacing-s) !important;
+
+        &::before {
+            top: 100%;
+            bottom: auto;
+            transform: translate(-50%, -50%) rotate(-135deg);
+        }
     }
 
     &--action{
@@ -161,26 +171,12 @@
 }
 
 .dropdown-close {
-    @include btn-reset;
-    @include make-circle-icon(3.2rem);
-    position: absolute;
-    top: calc(#{ var(--overlaypanel-padding-y)} - 0.4rem);
-    right: calc(#{ var(--overlaypanel-padding-x)} - 0.4rem);
-    background-color: transparent;
-  
-    &:hover {
-      background-color: transparent;
-    }
-
-    i {
-        font-size: 1.65rem;
-    }
+    @include dropdown-close-button;
 }
 
 
 .dropdown-footer {
-    margin-top: var(--spacing-s);
-    border-top: solid 1px var(--theme-border-divider);  
+    @include dropdown-footer;
     padding-top: var(--spacing-s);
 }
 
@@ -216,4 +212,12 @@
 
 .dropdown-body {
     @include text-small;
+}
+
+
+.dropdown-item-desc {
+
+
+    @include dropdown-navitem;
+
 }
