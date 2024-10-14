@@ -1,17 +1,5 @@
 .notification-link {
-    position: relative;
-    display: block;
-    width: 100%;
-    @include text-small;
-    color: inherit;
-    padding: var(--spacing-m) var(--spacing-xs);
-    padding-right: var(--spacing-xxl);
-    background-color: transparent;
-    text-align: left;
-    text-decoration: none;
-    align-items: flex-start;
-    border-radius: 0;
-    border-bottom: solid var(--theme-border-divider) 1px;
+    @include dropddown-notification-link;
     
     display: flex;
     align-items: center;
@@ -22,59 +10,14 @@
         margin-bottom: var(--spacing-s);
     }
 
-    &:focus-visible {
-        @include button-focus;
-    }
 
-    &:is(button),
-    &:is(a) {
-        border-radius: var(--radius-m);
-        border: none;
-
-        &:focus {
-        background-color: transparent;
-        }
-
-        &:hover {
-        background-color: var(--theme-bg-page-lvl-60);
-        }
-    }
-
-    &::after {
-        content: "\f054";
-        font-family: "Font Awesome 6 Pro";
-        position: absolute;
-        top: 50%;
-        right:  var(--spacing-s);
-        transform: translate(0, -50%);
-        color: var(--theme-tag-text);
-    }
 }
 
 
 
 .notification-link-icon {
-    align-self: start;
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    margin-right: var(--spacing-m);
-  
-    i {
-      @include make-circle-icon(3.2rem);
-      background-color: var(--color-cyan);
-      font-size: 1.5rem;
-  
-      &:not(:only-child) {
-        margin-bottom: var(--spacing-xs);
-      }
-    }
+    @include dropdown-navitem-icon;
 
-    span {
-        @include text-xs;
-        font-weight: 700;
-      }
 }
 
 
@@ -83,9 +26,6 @@
 
     &:has(.notification-link:nth-child(6)),
     &:has(.dropdown-item:nth-child(6)) {
-        max-height: 40.8rem;
-        @include make-custom-scrollbar;
-        margin-right: calc(#{var(--overlaypanel-padding-x)} * -1);
-        padding-right: 0rem;
+        @include dropddown-scrollable-list;
       }
 }
