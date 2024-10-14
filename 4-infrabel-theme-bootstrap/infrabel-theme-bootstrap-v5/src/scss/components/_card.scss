@@ -150,6 +150,10 @@
 
 .card-list {
     @include make-card-list;
+
+    &.--fluid {
+        @include make-card-list('fluid');
+    }
 }
 
 .card-footer {
