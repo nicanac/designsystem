@@ -96,3 +96,15 @@
         }
     }
 }
+
+.breadcrumb-item {
+    .dropdown {
+        .dropdown-item {
+            font-size: var(--fz-text-s);
+        }  
+    } 
+
+    .dropdown-menu {
+        transform: none !important;
+    }
+}

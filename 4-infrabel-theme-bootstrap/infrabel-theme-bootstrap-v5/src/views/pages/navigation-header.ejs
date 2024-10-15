@@ -18,17 +18,70 @@
 
     <header id="demoNavigation" class="header-navigation">
         <div class="header-navigation-bar">
-          <a class="" href="#">
+
+          <!-- Logo -->
+          <!-- //////////////////////////////////////////////////////////// -->
+          <div class="header-logo env-logo">
             <div class="header-logo">
-              <svg _ngcontent-ng-c4109839145="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon"><path _ngcontent-ng-c4109839145="" d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path></svg>
-              <span>
-                Design System V3
-      
-                <small>Vanilla + Bootstrap test</small>
-              </span>
+                <a class="" href="#">
+                  <div class="appname-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon">
+                        <path d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path>
+                    </svg>
+                    <span class="appname-logo-title appname-logo-title--long ng-star-inserted">
+                        Design System V3
+                    </span>
+                    <span class="appname-logo-title appname-logo-title--short">
+                        DS.V3
+                    </span>
+                  </div>
+                </a>
+
+              <!-- ENV Badge -->
+              <span class="badge badge--solid badge-primary">DEV</span>
+              </div>
+          </div>
+
+          <!-- Mode Select -->
+          <!-- //////////////////////////////////////////////////////////// -->
+          <div class="dropdown max-desktop:hidden">
+            
+            <button type="button"
+              class="btn btn-text flex-align-center gap-xs p-s no-border color-text" aria-label="Toggle submenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <div style="text-align: left;">
+                <small 
+                  class="color-text-light">Catalog</small><br/>
+                  <span
+                  class="flex gap-xs">IT BackOffice 
+                  <i class="fas fa-caret-down mb-xs ml-xs" style="align-self: flex-end;"></i>
+                </span>
+              </div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--small">
+                <div class="dropdown-list">
+                    <a class="dropdown-item" href="#">ICT</a>
+                    <a class="dropdown-item" href="#">Current link</a>
+                </div>
             </div>
-          </a>
-          <span class="badge badge--solid badge-primary">DEV</span>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           <div class="header-navigation-spacer"></div>
             
           <div class="theme-switch">

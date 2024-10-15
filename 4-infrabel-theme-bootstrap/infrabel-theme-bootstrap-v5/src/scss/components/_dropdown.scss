@@ -58,10 +58,6 @@
     &--small {
         min-width: 10rem;
         width: auto;
-        
-        .dropdown-item {
-            font-size: var(--fz-text-s);
-        }
     }
 
 
@@ -220,4 +216,9 @@
 
     @include dropdown-navitem;
 
+}
+
+
+.btn.show .fa-caret-down {
+    transform: scaleY(-1);
 }
