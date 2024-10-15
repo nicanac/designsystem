@@ -1,12 +1,34 @@
-// // Import our custom CSS
-// import '../scss/styles.scss';
+// Import our custom CSS
+import '../scss/styles.scss';
+import '../scss/demo.scss';
 
-// // Import only the Bootstrap components we need
-// import { Popover } from 'bootstrap';
-// console.log('test Main main');
+import { initTheme } from './entry/theme.js';
+import { initScrollDetect } from './entry/scrolldetect.js';
+import { initSelects } from './entry/select.js';
+import { initPopevers } from './entry/popover.js';
+import { initBreadcrumb } from './entry/breadcrumb.js';
+import { initTooltips } from './entry/tooltip.js';
+import { initDropdowns } from './entry/dropdown.js';
+import { initCounters } from './entry/counter.js';
 
-// // Create an example popover
-// document.querySelectorAll('[data-bs-toggle="popover"]')
-//   .forEach(popover => {
-//     new Popover(popover)
-//   })
+if (module.hot) {
+    module.hot.accept();
+}
+
+initPopevers();
+initTheme();
+
+document.addEventListener('DOMContentLoaded', (event) => {
+
+    initScrollDetect();
+    initSelects();
+    initBreadcrumb();
+    initTooltips();
+    initDropdowns();
+    initCounters();
+
+    console.log('is loaded');
+    
+});
+
+

@@ -1,0 +1,48 @@
+<section class="demo-section">
+    <h1 class="section-title">
+        Navigation
+    </h1>
+    <h2 class="section-title --subtitle">
+        Navigation Header
+    </h2>
+    <div class="section-box">
+      <div class="form-check form-switch">
+        <div class="form-switch-container">
+            <input class="form-check-input" checked type="checkbox" id="showNavigationToggle">
+        </div>
+        <label class="form-check-label" for="showNavigationToggle">Show demo navigation</label>
+    </div>
+    </div>
+
+
+
+    <header id="demoNavigation" class="header-navigation">
+        <div class="header-navigation-bar">
+          <a class="" href="#">
+            <div class="header-logo">
+              <svg _ngcontent-ng-c4109839145="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon"><path _ngcontent-ng-c4109839145="" d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path></svg>
+              <span>
+                Design System V3
+      
+                <small>Vanilla + Bootstrap test</small>
+              </span>
+            </div>
+          </a>
+          <span class="badge badge--solid badge-primary">DEV</span>
+          <div class="header-navigation-spacer"></div>
+            
+          <div class="theme-switch">
+              <input id="themeSwitch" type="checkbox" checked="" aria-label="Theme switch">
+          </div>
+      
+        </div>
+      </header>
+
+  </section>
+
+  <script>
+    document.getElementById('showNavigationToggle').addEventListener('change', function () {
+        const demoNav = document.getElementById('demoNavigation');
+        demoNav.style.display = this.checked ? 'block' : 'none';
+    });
+  </script>

@@ -3,34 +3,25 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
-const { main } = require('@popperjs/core');
+
+const isProd = process.env.NODE_ENV === 'production';
 
 module.exports = {
   entry: {
-    'main': ['./src/js/entry/main.js', 'webpack-hot-middleware/client']
+    'main': ['./src/js/main.js', 'webpack-hot-middleware/client?timeout=2000&reload=true'],
   },
   output: {
     filename: 'js/[name].js',
     path: path.resolve(__dirname, 'dist'),
-    publicPath: '/dist/'
+    publicPath: '/dist/',
   },
+  devtool: isProd ? 'source-map' : 'eval', // Mode source maps rapide en développement
   module: {
     rules: [
       {
-        test: /.scss$/,
-        use: [
-          {
-            loader: 'file-loader',
-            options: {
-              name: '[name].[ext]',
-            },
-          },
-        ],
-      },
-      {
         test: /\.(scss|css)$/,
         use: [
-          MiniCssExtractPlugin.loader,
+          isProd ? MiniCssExtractPlugin.loader : 'style-loader', // HMR pour CSS en développement
           {
             loader: 'css-loader',
             options: {
@@ -40,7 +31,7 @@ module.exports = {
           {
             loader: 'sass-loader',
             options: {
-              sourceMap: true, // <-- !!IMPORTANT!!
+              sourceMap: true,
             },
           },
         ],
@@ -51,27 +42,33 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env']
-          }
-        }
-      }
-    ]
+            presets: ['@babel/preset-env'],
+            cacheDirectory: true, // Active le cache pour accélérer Babel
+            cacheCompression: false,
+            compact: false,
+          },
+        },
+      },
+    ],
   },
   plugins: [
-    new CleanWebpackPlugin(),
+    ...(isProd ? [new CleanWebpackPlugin()] : []), // Clean uniquement en production
     new MiniCssExtractPlugin({
-      filename: 'css/[name].css'
+      filename: 'css/[name].css',
     }),
     new CopyWebpackPlugin({
       patterns: [
-        { from: 'src/assets', to: 'assets' }
-      ]
+        { from: 'src/assets', to: 'assets' },
+      ],
     }),
     new webpack.HotModuleReplacementPlugin(),
-    new webpack.NoEmitOnErrorsPlugin()
+    new webpack.NoEmitOnErrorsPlugin(),
   ],
-  mode: 'development',
+  mode: isProd ? 'production' : 'development',
   stats: {
-    errorDetails: true // Enable detailed error information
-  }
+    all: false, // Réduction des stats pour un affichage plus léger
+    errors: true,
+    warnings: true,
+    errorDetails: true, // Afficher les détails des erreurs
+  },
 };
