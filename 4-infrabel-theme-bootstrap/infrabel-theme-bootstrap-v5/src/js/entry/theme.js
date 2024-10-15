@@ -1,15 +1,16 @@
 // theme.js
 
 export function initTheme() {
+    
     const htmlElement = document.documentElement;
     const switchElement = document.getElementById('themeSwitch');
-
+    
     // Set the default theme to dark if no setting is found in local storage
     const currentTheme = localStorage.getItem('bsTheme') || 'dark';
     htmlElement.setAttribute('data-bs-theme', currentTheme);
     if (switchElement) {
         switchElement.checked = currentTheme === 'dark';
-
+        
         switchElement.addEventListener('change', function () {
             if (this.checked) {
                 htmlElement.setAttribute('data-bs-theme', 'dark');

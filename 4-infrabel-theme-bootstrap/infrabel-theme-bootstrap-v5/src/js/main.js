@@ -27,8 +27,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initDropdowns();
     initCounters();
 
-    console.log('is loaded');
-    
 });
 
 

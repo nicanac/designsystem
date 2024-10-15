@@ -91,7 +91,7 @@
             <a href="/language-switch" class="--submitted menu-link <%= currentPath === '/language-switch' ? '--active' : '' %>">Language Switch</a>
           </li>
           <li class="menu-item">
-            <a href="/navigation-header" class="menu-link <%= currentPath === '/navigation-header' ? '--active' : '' %>">Navigation Header</a>
+            <a href="/navigation-header" class="--in-progress menu-link <%= currentPath === '/navigation-header' ? '--active' : '' %>">Navigation Header</a>
           </li>
           <li class="menu-item">
             <a href="/navigation-side" class="menu-link <%= currentPath === '/navigation-side' ? '--active' : '' %>">Navigation Side</a>
@@ -218,8 +218,6 @@
 
     // Scroll to the position of the active item
     if (activeItem) {
-      menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
-
       let previousElement = activeItem.parentElement.previousElementSibling;
 
         while (previousElement) {
@@ -231,6 +229,8 @@
             previousElement = previousElement.previousElementSibling;
         }
 
-        menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+        setTimeout(() => {
+          menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+        }, 10);
     }
   </script>
