@@ -19,12 +19,12 @@
     <header id="demoNavigation" class="header-navigation">
         <div class="header-navigation-bar">
 
-          <!-- Logo -->
-          <!-- //////////////////////////////////////////////////////////// -->
-          <div class="header-logo env-logo">
+            <!-- Logo -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="header-logo env-logo">
             <div class="header-logo">
                 <a class="" href="#">
-                  <div class="appname-logo">
+                    <div class="appname-logo">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon">
                         <path d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path>
                     </svg>
@@ -34,59 +34,149 @@
                     <span class="appname-logo-title appname-logo-title--short">
                         DS.V3
                     </span>
-                  </div>
+                    </div>
                 </a>
 
-              <!-- ENV Badge -->
-              <span class="badge badge--solid badge-primary">DEV</span>
-              </div>
-          </div>
-
-          <!-- Mode Select -->
-          <!-- //////////////////////////////////////////////////////////// -->
-          <div class="dropdown max-desktop:hidden">
-            
-            <button type="button"
-              class="btn btn-text flex-align-center gap-xs p-s no-border color-text" aria-label="Toggle submenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              <div style="text-align: left;">
-                <small 
-                  class="color-text-light">Catalog</small><br/>
-                  <span
-                  class="flex gap-xs">IT BackOffice 
-                  <i class="fas fa-caret-down mb-xs ml-xs" style="align-self: flex-end;"></i>
-                </span>
-              </div>
-            </button>
-            <div class="dropdown-menu dropdown-menu--small">
-                <div class="dropdown-list">
-                    <a class="dropdown-item" href="#">ICT</a>
-                    <a class="dropdown-item" href="#">Current link</a>
+                <!-- ENV Badge -->
+                <span class="badge badge--solid badge-primary">DEV</span>
                 </div>
             </div>
-        </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-          <div class="header-navigation-spacer"></div>
+            <!-- Mode Select -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="dropdown max-desktop:hidden">
+            <button type="button"
+                class="btn btn-text flex-align-center gap-xs p-s no-border color-text" aria-label="Toggle submenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <div style="text-align: left;">
+                <small 
+                    class="color-text-light">Catalog</small><br/>
+                    <span
+                    class="flex gap-xs">IT BackOffice 
+                    <i class="fas fa-caret-down mb-xs ml-xs" style="align-self: flex-end;"></i>
+                </span>
+                </div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--small dropdown-menu--left">
+                <div class="dropdown-list">
+                <a class="dropdown-item" href="#">ICT</a>
+                <a class="dropdown-item" href="#">Current link</a>
+                </div>
+            </div>
+            </div>
             
-          <div class="theme-switch">
-              <input id="themeSwitch" type="checkbox" checked="" aria-label="Theme switch">
-          </div>
+
+            <!-- Header Spacer -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="header-navigation-spacer"></div>
+            
+            <!-- Search -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <button class="btn-icon btn-icon-secondary max-tablet:hidden" aria-label="Search"><i class="far fa-search"></i></button>
+            
+            <!-- Basket -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="dropdown max-tablet:hidden">
+            <button class="btn-icon btn-icon-secondary" aria-label="Show basket" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-cart-shopping "></i>
+                <div class="notification-badge">2</div>
+            </button>
+            <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                <div class="dropdown-header">
+                    <h2 class="dropdown-title">
+                        Basket
+                    </h2>
+                </div>
+                <div class="dropdown-body"> 
+                    <ul class="dropdown-list notification-list">
+                        <% for (var i=0; i < 2; i++) { %>
+                            <li class="dropdown-item basket-dropdown-item" href="#">
+                                <div class="notification-link-icon">
+                                    <i class="fa fa-train"></i>
+                                </div>
+                                <div class="dropdown-item-desc">
+                                    <h3>Shopping basket item</h3>
+                                    
+                                    <small><% if ( i !== 1) { %>This is some description<% } %></small>
+                                    <small>Quantity: 1</small>
+                                </div>
+                                <div class="dropdown-item-meta">
+                                    <button aria-label="Remove item" class="btn-icon btn-icon-text"><i class="fa fa-trash"></i></button>
+                                </div>
+                            </li>
+                        <% }; %>
+                    </ul>
+                </div>
+                
+                <div class="button-group button-group--right ">
+                    <a href="#" class="btn btn-primary">Go to checkout</a>
+                </div>
+            </div>
+            </div>
+
+            <!-- Notifications -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="dropdown max-tablet:hidden">
+                <button class="btn-icon btn-icon-secondary" aria-label="Show notifications" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-bell"></i>
+                    <div class="notification-badge">2</div>
+                </button>
+                <div class="dropdown-menu dropdown-menu--large dropdown-menu--center">
+                    <div class="dropdown-header">
+                        <h2 class="dropdown-title">
+                            Notifications
+                        </h2>
+                    </div>
+                    <button class="dropdown-close" aria-label="Close notifications"><i class="fa fa-close"></i></button>
+                    <div class="dropdown-body"> 
+                        <ul class="dropdown-list notification-list">
+                            <% for (var i=0; i < 2; i++) { %>
+                                <a class="dropdown-item notification-link" href="#">
+                                    <div class="notification-link-icon">
+                                        <i class="fa fa-icons"></i>
+                                        <span>Now</span>
+                                    </div>
+                                    <div class="dropdown-item-desc">
+                                        <h3>Notification with RouterLink</h3>
+                                        <small>Some translated text with <strong>html tags</strong></small>
+                                    </div>
+                                </a>
+                            <% }; %>
+                        </ul>
+                    </div>
+                
+                    <div class="dropdown-footer">
+                        <div class="dropdown-buttons">
+                            <a href="#" class="btn btn-text">See all</a>
+                            <button id="clearNotifications" class="btn btn-text dropdown-noclose">Clear all</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Button -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <a href="#" class="btn btn-secondary">Need help? <i class="fa fa-message-question"></i></a>
+
+            <!-- Separator -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <span class="header-navigation-separator max-phone:hidden"></span>
+            
+            <!-- Language switch -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="form-select-container form-select-container--small max-phone:hidden">
+                <select class="form-select  border-round-m form-select--small form-select--secondary ">
+                    <option value="EN" selected>EN</option>
+                    <option value="FR">FR</option>
+                    <option value="NL">NL</option>
+                </select>
+            </div>
+            
+            <!-- Theme switch -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="theme-switch max-desktop:hidden">
+                <input id="themeSwitch" type="checkbox" checked="" aria-label="Theme switch">
+            </div>
       
         </div>
       </header>

@@ -60,11 +60,14 @@ header {
   .p-button,
   .p-dropdown,
   .p-autocomplete,
-  .dropdown button {
+  .dropdown button,
+  .dropdown .form-select ,
+  .btn {
       height: 4rem;
       min-height: auto;
 
-      .p-inputtext {
+      .p-inputtext,
+      .form-control {
           padding-top: 1rem;
           padding-bottom: 1rem;
           height: 100%;
