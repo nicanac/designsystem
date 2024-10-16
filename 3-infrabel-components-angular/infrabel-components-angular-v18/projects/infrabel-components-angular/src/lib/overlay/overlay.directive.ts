@@ -9,13 +9,13 @@ import {
   effect,
   input,
 } from '@angular/core';
+import { Calendar } from 'primeng/calendar';
 import { Dropdown } from 'primeng/dropdown';
+import { Menu } from 'primeng/menu';
 import { MultiSelect } from 'primeng/multiselect';
+import { OverlayPanel } from 'primeng/overlaypanel';
 import { filter, fromEvent, take, takeUntil, tap } from 'rxjs';
 import { InfUtils } from '../inf-utils';
-import { Calendar } from 'primeng/calendar';
-import { Menu } from 'primeng/menu';
-import { OverlayPanel } from 'primeng/overlaypanel';
 export enum overlayCls {
   TOP = 'p-overlay--is-top',
   RIGHT = 'p-overlay--is-right',
@@ -118,8 +118,8 @@ export class OverlayDirective {
     if (this.host() instanceof Dropdown || this.host() instanceof MultiSelect) {
       const overlay = this.host().overlayViewChild?.el?.nativeElement;
       const filterInput = overlay?.querySelector('.p-dropdown-filter');
-      this.addFocusedClass(overlay?.querySelector('.p-focus'), filterInput);
-      if (filterInput)
+      if (filterInput) {        
+        this.addFocusedClass(overlay?.querySelector('.p-focus'), filterInput);
         fromEvent(filterInput, 'mousedown')
           .pipe(takeUntil(this.onHideEvent))
           .subscribe(() =>
@@ -128,6 +128,7 @@ export class OverlayDirective {
               filterInput,
             ),
           );
+      }
     }
   }
 
