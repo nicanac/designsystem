@@ -1,7 +1,7 @@
 {
   "name": "@infrabel/infrabel-theme-bootstrap",
   "description": "Infrabel html/js library of the design systeme that include Bootstrap's source Sass and individual JavaScript plugins with Webpack.",
-  "version": "5.3.3",
+  "version": "5.3.4-alpha.1",
   "scripts": {
     "start:dev": "webpack-dev-server --mode development --open",
     "start": "node ./src/app.js",
@@ -10,9 +10,11 @@
     "build": "webpack build --mode=production",
     "test": "npm run build",
     "clean": "rimraf dist",
-    "build:clean": "npm run clean && webpack --mode production"
+    "build:clean": "npm run clean && webpack --mode production",
+    "releaseAlpha": "npm version prerelease --preid=alpha && webpack --mode production"
   },
   "dependencies": {
+    "@infrabel/infrabel-theme-bootstrap": "^5.3.3",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.3",
     "ejs": "^3.1.10",
@@ -30,7 +32,7 @@
     "file-loader": "^6.2.0",
     "html-webpack-plugin": "^5.6.0",
     "livereload": "^0.9.3",
-    "mini-css-extract-plugin": "^2.9.0",
+    "mini-css-extract-plugin": "^2.9.1",
     "nodemon": "^3.1.4",
     "postcss": "^8.4.39",
     "postcss-loader": "^8.1.1",
