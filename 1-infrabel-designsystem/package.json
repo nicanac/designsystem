@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.14",
+  "version": "3.0.15",
   "description": "CSS package for the Infrabel Design System",
   "main": "index.js",
   "scripts": {
