@@ -1,4 +1,4 @@
-<div class="demo-menu">
+<div id="demoMenu" class="demo-menu">
     <div class="menu-scroller">
       <div class="menu-container">
         <ul class="menu-list">
@@ -24,7 +24,7 @@
             <a href="/action-button" class="--submitted menu-link <%= currentPath === '/action-button' ? '--active' : '' %>">Action Button</a>
           </li>
           <li class="menu-item">
-            <a href="/action-menu" class="menu-link <%= currentPath === '/action-menu' ? '--active' : '' %>">Action Menu</a>
+            <a href="/action-menu" class="--submitted menu-link <%= currentPath === '/action-menu' ? '--active' : '' %>">Action Menu</a>
           </li>
           <li class="menu-item">
             <a href="/buttons" class="--validated menu-link <%= currentPath === '/buttons' ? '--active' : '' %>">Button</a>
@@ -44,7 +44,7 @@
             <a href="/checkbox-3-states" class="menu-link <%= currentPath === '/checkbox-3-states' ? '--active' : '' %>">Checkbox (3 states)</a>
           </li>
           <li class="menu-item">
-            <a href="/counter" class="menu-link <%= currentPath === '/counter' ? '--active' : '' %>">Counter</a>
+            <a href="/counter" class="--submitted menu-link <%= currentPath === '/counter' ? '--active' : '' %>">Counter</a>
           </li>
           <li class="menu-item">
             <a href="/date-time-picker" class="menu-link <%= currentPath === '/date-time-picker' ? '--active' : '' %>">Date Time Picker</a>
@@ -68,7 +68,7 @@
             <a href="/search" class="menu-link <%= currentPath === '/search' ? '--active' : '' %>">Search</a>
           </li>
           <li class="menu-item">
-            <a href="/select-dropdown" class="menu-link <%= currentPath === '/select-dropdown' ? '--active' : '' %>">Select Dropdown</a>
+            <a href="/select-dropdown" class="--in-progress menu-link <%= currentPath === '/select-dropdown' ? '--active' : '' %>">Select Dropdown</a>
           </li>
           <li class="menu-item">
             <a href="/slider" class="menu-link <%= currentPath === '/slider' ? '--active' : '' %>">Slider</a>
@@ -82,13 +82,13 @@
           
           <li class="menu-label"><span>🧭 Navigation</span></li>
           <li class="menu-item">
-            <a href="/breadcrumb" class="menu-link <%= currentPath === '/breadcrumb' ? '--active' : '' %>">Breadcrumb</a>
+            <a href="/breadcrumb" class="--submitted menu-link <%= currentPath === '/breadcrumb' ? '--active' : '' %>">Breadcrumb</a>
           </li>
           <li class="menu-item">
             <a href="/footer" class="--submitted menu-link <%= currentPath === '/footer' ? '--active' : '' %>">Footer</a>
           </li>
           <li class="menu-item">
-            <a href="/language-switch" class="menu-link <%= currentPath === '/language-switch' ? '--active' : '' %>">Language Switch</a>
+            <a href="/language-switch" class="--submitted menu-link <%= currentPath === '/language-switch' ? '--active' : '' %>">Language Switch</a>
           </li>
           <li class="menu-item">
             <a href="/navigation-header" class="menu-link <%= currentPath === '/navigation-header' ? '--active' : '' %>">Navigation Header</a>
@@ -97,16 +97,16 @@
             <a href="/navigation-side" class="menu-link <%= currentPath === '/navigation-side' ? '--active' : '' %>">Navigation Side</a>
           </li>
           <li class="menu-item">
-            <a href="/pagination" class="--in-progress menu-link <%= currentPath === '/pagination' ? '--active' : '' %>">Pagination</a>
+            <a href="/pagination" class="--submitted menu-link <%= currentPath === '/pagination' ? '--active' : '' %>">Pagination</a>
           </li>
           <li class="menu-item">
-            <a href="/pagination-table" class="menu-link <%= currentPath === '/pagination-table' ? '--active' : '' %>">Pagination Table</a>
+            <a href="/pagination-table" class="--submitted menu-link <%= currentPath === '/pagination-table' ? '--active' : '' %>">Pagination Table</a>
           </li>
           <li class="menu-item">
-            <a href="/stepper" class="menu-link <%= currentPath === '/stepper' ? '--active' : '' %>">Stepper</a>
+            <a href="/stepper" class="--in-progress menu-link <%= currentPath === '/stepper' ? '--active' : '' %>">Stepper</a>
           </li>
           <li class="menu-item">
-            <a href="/tabs" class="--in-progress menu-link <%= currentPath === '/tabs' ? '--active' : '' %>">Tabs</a>
+            <a href="/tabs" class="--submitted menu-link <%= currentPath === '/tabs' ? '--active' : '' %>">Tabs</a>
           </li>
           <li class="menu-item">
             <a href="/theme-switch" class="--submitted menu-link <%= currentPath === '/theme-switch' ? '--active' : '' %>">Theme switch</a>
@@ -117,7 +117,7 @@
             <a href="/listbox" class="--submitted menu-link <%= currentPath === '/listbox' ? '--active' : '' %>">Listbox</a>
           </li>
           <li class="menu-item">
-            <a href="/table" class="menu-link <%= currentPath === '/table' ? '--active' : '' %>">Table</a>
+            <a href="/table" class="--submitted menu-link <%= currentPath === '/table' ? '--active' : '' %>">Table</a>
           </li>
           <li class="menu-item">
             <a href="/table-bulk-actions" class="menu-link <%= currentPath === '/table-bulk-actions' ? '--active' : '' %>">Table Bulk Actions</a>
@@ -128,13 +128,16 @@
           <li class="menu-item">
             <a href="/table-filters" class="menu-link <%= currentPath === '/table-filters' ? '--active' : '' %>">Table Filters</a>
           </li>
+          <li class="menu-item">
+            <a href="/table-styles" class="--submitted menu-link <%= currentPath === '/table-styles' ? '--active' : '' %>">Table Styles</a>
+          </li>
           
           <li class="menu-label"><span>📰 Content Blocks</span></li>
           <li class="menu-item">
-            <a href="/accordion" class="--in-progress menu-link <%= currentPath === '/accordion' ? '--active' : '' %>">Accordion</a>
+            <a href="/accordion" class="--submitted menu-link <%= currentPath === '/accordion' ? '--active' : '' %>">Accordion</a>
           </li>
           <li class="menu-item">
-            <a href="/accordion-faq" class="menu-link <%= currentPath === '/accordion-faq' ? '--active' : '' %>">Accordion FAQ</a>
+            <a href="/accordion-faq" class="--submitted menu-link <%= currentPath === '/accordion-faq' ? '--active' : '' %>">Accordion FAQ</a>
           </li>
           <li class="menu-item">
             <a href="/card" class="--submitted menu-link <%= currentPath === '/card' ? '--active' : '' %>">Card</a>
@@ -151,10 +154,10 @@
           
           <li class="menu-label"><span>🚡 Overlays</span></li>
           <li class="menu-item">
-            <a href="/basket-dropdown" class="menu-link <%= currentPath === '/basket-dropdown' ? '--active' : '' %>">Basket Dropdown</a>
+            <a href="/basket-dropdown" class="--submitted menu-link <%= currentPath === '/basket-dropdown' ? '--active' : '' %>">Basket Dropdown</a>
           </li>
           <li class="menu-item">
-            <a href="/notifications-dropdown" class="menu-link <%= currentPath === '/notifications-dropdown' ? '--active' : '' %>">Notifications Dropdown</a>
+            <a href="/notifications-dropdown" class="--submitted menu-link <%= currentPath === '/notifications-dropdown' ? '--active' : '' %>">Notifications Dropdown</a>
           </li>
           <li class="menu-item">
             <a href="/popup-dialog" class="--submitted menu-link <%= currentPath === '/popup-dialog' ? '--active' : '' %>">Popup dialog</a>
@@ -166,7 +169,7 @@
             <a href="/toaster" class="menu-link <%= currentPath === '/toaster' ? '--active' : '' %>">Toaster</a>
           </li>
           <li class="menu-item">
-            <a href="/tooltip" class="menu-link <%= currentPath === '/tooltip' ? '--active' : '' %>">Tooltip</a>
+            <a href="/tooltip" class="--submitted menu-link <%= currentPath === '/tooltip' ? '--active' : '' %>">Tooltip</a>
           </li>
           
           <li class="menu-label"><span>📌 Indicators</span></li>
@@ -180,22 +183,22 @@
             <a href="/divider" class="--submitted menu-link <%= currentPath === '/divider' ? '--active' : '' %>">Divider</a>
           </li>
           <li class="menu-item">
-            <a href="/loader" class="menu-link <%= currentPath === '/loader' ? '--active' : '' %>">Loader</a>
+            <a href="/loader" class="--submitted menu-link <%= currentPath === '/loader' ? '--active' : '' %>">Loader</a>
           </li>
           <li class="menu-item">
-            <a href="/progress-bar" class="menu-link <%= currentPath === '/progress-bar' ? '--active' : '' %>">Progress Bar</a>
+            <a href="/progress-bar" class="--submitted menu-link <%= currentPath === '/progress-bar' ? '--active' : '' %>">Progress Bar</a>
           </li>
           <li class="menu-item">
             <a href="/scrollbar" class="--submitted menu-link <%= currentPath === '/scrollbar' ? '--active' : '' %>">Scrollbar</a>
           </li>
           <li class="menu-item">
-            <a href="/skeleton-loading" class="menu-link <%= currentPath === '/skeleton-loading' ? '--active' : '' %>">Skeleton Loading</a>
+            <a href="/skeleton-loading" class="--submitted menu-link <%= currentPath === '/skeleton-loading' ? '--active' : '' %>">Skeleton Loading</a>
           </li>
           <li class="menu-item">
             <a href="/status-chip" class="--submitted menu-link <%= currentPath === '/status-chip' ? '--active' : '' %>">Status/Chip</a>
           </li>
           <li class="menu-item">
-            <a href="/tag" class="--in-progress menu-link <%= currentPath === '/tag' ? '--active' : '' %>">Tag</a>
+            <a href="/tag" class="--submitted menu-link <%= currentPath === '/tag' ? '--active' : '' %>">Tag</a>
           </li>
           
           <li class="menu-label"><span>🖥️ Layouts</span></li>
@@ -206,3 +209,28 @@
       </div>
     </div>
   </div>
+
+  <script>
+    const menu = document.getElementById('demoMenu');
+    const menuScroller = menu.querySelector('.menu-scroller');
+    let activeItem = menuScroller.querySelector('.menu-link.--active');
+
+
+    // Scroll to the position of the active item
+    if (activeItem) {
+      menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+
+      let previousElement = activeItem.parentElement.previousElementSibling;
+
+        while (previousElement) {
+            if (previousElement.classList.contains('menu-label')) {
+                activeItem = previousElement;
+
+                break; 
+            }
+            previousElement = previousElement.previousElementSibling;
+        }
+
+        menuScroller.scrollTop = activeItem.offsetTop - menuScroller.offsetTop - 4;
+    }
+  </script>

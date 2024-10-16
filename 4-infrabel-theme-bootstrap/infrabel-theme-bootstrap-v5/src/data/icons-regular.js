@@ -33,6 +33,7 @@ const iconsRegular = [
   'arrow-down-to-line',
   'arrow-to-bottom',
   'arrow-down-to-square',
+  'arrow-up-right-from-square',
   'arrow-down-wide-short',
   'sort-amount-asc',
   'sort-amount-down',

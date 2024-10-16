@@ -1,0 +1,223 @@
+.dropdown-menu {
+    @include dropdown-container;
+    margin-top: var(--spacing-s) !important;
+    top: 100% !important;
+    transform: none;
+    
+    &:has(.dropdown-footer) {
+        padding-bottom: var(--spacing-m);
+    }
+    
+    &:has(.button-group:last-child) {
+        padding-bottom: var(--spacing-l);
+    }
+    
+    @include media("max", "phone") {
+        width: 30rem;
+      }
+    
+    @include media("min", "phone") {
+    width: 35rem;
+    }
+
+    .dropstart &,
+    .dropend &{
+        top: 0 !important;
+        margin-top: calc(#{var(--spacing-s)} * -1) !important;
+    }
+    
+    &[data-popper-placement="top-start"] {
+        top: auto !important;
+        bottom: 100% !important;
+        margin-bottom: var(--spacing-s) !important;
+
+        &::before {
+            top: 100%;
+            bottom: auto;
+            transform: translate(-50%, -50%) rotate(-135deg);
+        }
+    }
+
+    &--action{
+        --overlaypanel-padding-x: var(--spacing-m);
+        --overlaypanel-padding-y: var(--spacing-s);
+  
+        width: 30rem;
+
+        @include dropdown-pin; 
+      }
+
+    &--large{
+        --overlaypanel-padding-x: var(--spacing-xxl);
+        --overlaypanel-padding-y: var(--spacing-xxl);
+
+        @include dropdown-pin; 
+      }
+
+
+    &--small {
+        min-width: 10rem;
+        width: auto;
+        
+        .dropdown-item {
+            font-size: var(--fz-text-s);
+        }
+    }
+
+
+
+    .dropdown-menu {
+        @include media("min", "tablet") {
+            --overlaypanel-padding-x: var(--spacing-s);
+            max-width: 23rem;
+        }
+
+        &::before {
+        display: none;
+        }
+    }
+}
+
+.dropdown-list {
+    @include dropdown-menu-list;     
+}
+
+.dropdown-item {
+    @include dropdown-menu-item;
+
+    .form-select--small + .dropdown-menu & {
+        font-size: var(--fz-text-s);
+    }
+
+    &:hover,
+    &.active {
+        @include dropdown-menu-item('hover');
+    }
+    
+    &:focus {
+        outline: none;
+    }
+    
+    &:focus-visible {
+        @include dropdown-menu-item('focus');
+    }
+    
+    &.disabled {
+        @include dropdown-menu-item('disabled');
+    }
+
+    &.selected{
+        @include dropdown-menu-item('selected');
+    }
+}
+
+
+.dropdown-item-form {
+    @include dropdown-menu-form-item;
+}
+
+.dropdown-menu--center {
+    right: auto !important;
+    left: 50% !important;
+    transform: translate(-50%, 0) !important;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--theme-border-divider);
+    border: none;
+    margin-top: calc(#{var(--spacing-xs)} / 2);
+    margin-bottom: calc(#{var(--spacing-xs)} / 2);
+
+    .dropdown-list & {
+        margin: 0;
+    }
+}
+
+.dropdown-item-meta {
+    display: inline-block;
+    text-align: right;
+    margin-left: auto;
+    color: var(--theme-disabled-text);
+    @include text-xs;
+
+}
+
+// Second level dropdown
+.dropdown-menu [data-bs-toggle="dropdown"] {
+
+    @include dropdown-menu-item-chevron();
+
+    &.show{
+        @include dropdown-menu-item('selected');
+        font-weight: 400;
+    }     
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // margin-bottom: var(--spacing-m);
+    color: var(--theme-text);
+    padding: 0;
+    position: relative;
+    padding-right: calc(3.2rem + .4rem);
+}
+
+.dropdown-title {
+    @include title("h5");
+    margin-bottom: var(--spacing-m);
+}
+
+.dropdown-close {
+    @include dropdown-close-button;
+}
+
+
+.dropdown-footer {
+    @include dropdown-footer;
+    padding-top: var(--spacing-s);
+}
+
+.dropdown-buttons {
+    display: flex;
+    justify-content: center;
+    position: relative;
+
+    &:has(.btn:nth-child(2)) {
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(0, -50%);
+            display: block;
+            height: 2.4rem;
+            width: 1px;
+            background-color: var(--theme-border-divider);
+        }
+    }
+  
+    
+    .btn {
+        width: 100%;
+        color: var(--theme-tag-text);
+        margin-left:  var(--overlaypanel-padding-x);
+        margin-right:  var(--overlaypanel-padding-x);
+        flex-basis: 50%;
+    }
+
+}
+
+.dropdown-body {
+    @include text-small;
+}
+
+
+.dropdown-item-desc {
+
+
+    @include dropdown-navitem;
+
+}

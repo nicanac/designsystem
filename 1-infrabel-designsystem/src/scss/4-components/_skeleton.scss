@@ -1,0 +1,89 @@
+@keyframes skeleton-animation {
+    0% {
+        transform: translate(-100%);
+    }
+
+    100% {
+        transform: translate(50%);
+    }
+}
+
+@mixin make-skeleton($properties: 'base') {
+    @if ($properties == 'base') {
+        --skeleton-height: 2rem;
+        
+        display: block;
+        background-color:var(--theme-bg-page-lvl-90);
+        border-radius: var(--radius-s);
+        overflow: hidden;
+        opacity: 1;
+        cursor: default;
+        height: var(--skeleton-height);
+        max-width: 100%;
+    
+        &:after {
+            content:'';
+            display: block;
+            width: 200%;
+            height: 100%;
+            right: auto;
+            background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
+            animation-duration: 2s;
+            animation: skeleton-animation 1.5s infinite;
+        }
+    }
+
+    @else if ($properties == 'small') {
+        --skeleton-height: 1.4rem;
+    }
+
+    @else if ($properties == 'h1') {
+        --skeleton-height: 4rem;
+    }
+
+    @else if ($properties == 'h2') {
+        --skeleton-height: 3.2rem;
+    }
+
+    @else if ($properties == 'h3') {
+        --skeleton-height: 2.8rem;
+    }
+
+    @else if ($properties == 'h4') {
+        --skeleton-height: 2.4rem;
+    }
+
+    @else if ($properties == 'h5') {
+        --skeleton-height: 2.2rem;
+    }
+
+    @else if ($properties == 'h6') {
+        --skeleton-height: 2rem;
+    }
+
+    @else if ($properties == 'avatar') {
+        --skeleton-height: 3.6rem;
+    }
+
+    @else if ($properties == 'avatar-small') {
+        --skeleton-height: 3.2rem;
+    }
+
+    @else if ($properties == 'avatar-large') {
+        --skeleton-height: 4.8rem;
+    }
+
+    @else if ($properties == 'card') {
+        width: 100% !important;
+        aspect-ratio: 4/5;
+        height: auto !important;
+        border-radius: var(--radius-l);
+    }
+    
+    @else if ($properties == 'image') {
+        --skeleton-height: 20rem;
+        width: auto !important;
+        max-width: 100%;
+        aspect-ratio: 16/9;
+    }
+}

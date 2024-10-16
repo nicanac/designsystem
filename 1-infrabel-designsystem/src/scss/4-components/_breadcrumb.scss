@@ -1,11 +1,18 @@
+@mixin active-breadcrumb-item {
+    font-weight: 700;
+    pointer-events: none;
+    color: var(--theme-text);
+}
+
 .breadcrumb {
     position: relative;
     display: flex; 
     align-items: center;
     justify-content: flex-start;
     height: 3.4rem; 
-    color: color('--theme-text');
+    width: 100%;
     @include text-xs;
+    margin-bottom: 0;
 }
 
 .breadcrumb-list {
@@ -19,6 +26,7 @@
     list-style: none;
     padding: 0;
     margin: 0;
+    gap: 0;
 }
 
 
@@ -26,6 +34,12 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
+    padding: 0;
+    color: var(--theme-text);
+    
+    &::before {
+        display: none;
+    }
 
     &:not(:last-child) {
         &::after{
@@ -33,6 +47,11 @@
             margin: 0 var(--spacing-s);
         }
     }
+
+    &.active {
+        @include active-breadcrumb-item;
+    }
+ 
 }
 
 .breadcrumb-link {
@@ -42,8 +61,7 @@
     border-radius: var(--radius-s);
 
     &--current {
-        font-weight: 700;
-        pointer-events: none;
+        @include active-breadcrumb-item;
     }
 
     &:focus-visible {
@@ -60,17 +78,20 @@
 
 }
 
-.breadcrumb-dropdown {
+.breadcrumb-dropdown,
+.breadcrumb .dropdown .btn {
     &,
     &:is(button).p-button {
         height: 1.8rem;
         width: 2.6rem;
+        min-height: auto;
         border-radius: var(--radius-s);
         border-color: var(--theme-disabled-border);
         padding: var(--spacing-s) var(--spacing-xs);
         font-size: var(--fz-text-xs);
 
-        .--expanded & {
+        .--expanded &,
+        &:has(+ .dropdown-menu.show) {
             border-color: currentColor;
         }
     }

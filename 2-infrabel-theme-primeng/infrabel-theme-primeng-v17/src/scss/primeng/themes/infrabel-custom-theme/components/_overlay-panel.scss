@@ -1,24 +1,34 @@
 .p-overlaypanel {
-  --overlaypanel-padding: var(--spacing-xxl);
   --trigger-size: 0px;
-
-  padding: var(--overlaypanel-padding);
-  margin: 0;
+  @include dropdown-container;
+  white-space: nowrap;
   left: var(--trigger-position-left) !important;
   transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
-  background-color: var(--theme-bg-page-lvl-100);
-  color: var(--theme-text);
-  border-color: transparent;
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-l);
+  
+  &--right {
+    left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
+    transform: translateX(-100%) !important;
+  }
+  
+  &--left {
+    transform: translateX(0) !important;
+  }
+
 
   &:has(.p-overlaypanel-footer) {
     padding-bottom: var(--spacing-m);
   }
+  
+  &:has(.button-group:last-child) {
+    padding-bottom: var(--spacing-l);
+  }
+
+  &.p-overlaypanel--large {
+    --overlaypanel-padding-x: var(--spacing-xxl);
+    --overlaypanel-padding-y: var(--spacing-xxl);
+  }
 
   &.p-overlaypanel--small {
-    --overlaypanel-padding: var(--spacing-s);
-    padding: var(--overlaypanel-padding) var(--spacing-m);
     width: auto;
 
     &::before {
@@ -29,19 +39,24 @@
   &.p-overlay--force-align-left {
     transform: none !important;
   }
+  @include media("max", "phone") {
+    width: 30rem;
+  }
 
   @include media("min", "phone") {
     
     width: 35rem;
 
     &:not(.p-overlaypanel--small):has(.action-menu__list) {
-      --overlaypanel-padding: var(--spacing-s);
+      --overlaypanel-padding-x: var(--spacing-m);
+      --overlaypanel-padding-y: var(--spacing-s);
 
       width: 30rem;
     }
 
     &:has(.p-calendar) {
-      --overlaypanel-padding: var(--spacing-xl);
+      --overlaypanel-padding-x: var(--spacing-xl);
+      --overlaypanel-padding-y: var(--spacing-xl);
       --p-calendar-width: 36rem;
       
       @include media("min", $datepickerBreakpoint) {
@@ -68,7 +83,8 @@
       @include media("min", $datepickerBreakpoint) {
         &:has(.p-yearpicker),
         &:has(.p-monthpicker) {
-          --overlaypanel-padding: var(--spacing-m);
+          --overlaypanel-padding-x: var(--spacing-m);
+          --overlaypanel-padding-y: var(--spacing-m);
           --p-calendar-width: 28rem;
           width: var(--p-calendar-width);
           padding-bottom: var(--spacing-xxl);
@@ -97,26 +113,24 @@
 
 .p-overlaypanel-content {
   padding: 0;
+  white-space: normal;
 }
 
 .p-overlaypanel-body {
   @include text-small;
 
   &:has(.p-overlaypanel-nav .p-overlaypanel-navitem:nth-child(6)) {
-    max-height: 40.8rem;
-    @include make-custom-scrollbar;
-    margin-right: -1.2rem;
-    padding-right: 1.2rem;
+    @include dropddown-scrollable-list;
   }
 }
 
 .p-overlaypanel-title {
   @include title("h5");
+  margin-bottom: var(--spacing-m);
 }
 
 .p-overlaypanel-footer {
-  margin-top: var(--spacing-s);
-  border-top: solid 1px var(--theme-border-divider);
+  @include dropdown-footer;
 }
 
 .p-overlaypanel-nav {
@@ -129,87 +143,16 @@
   &:not(:last-child) {
     margin-bottom: var(--spacing-s);
   }
+  @include dropdown-navitem;
 
-  & > * {
-    display: block;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @include text-small;
-    margin-bottom: var(--spacing-s);
-    font-weight: 600;
-    @include line-clamp(2);
-
-    &:has(+ small) {
-      margin-bottom: var(--spacing-xs);
-    }
-  }
-
-  small {
-    display: block;
-    @include line-clamp(1);
-    @include text-xs;
-    color: var(--theme-text-subdued);
-
-    &:not(:last-child) {
-      margin-bottom: var(--spacing-s);
-    }
-  }
 }
 
 .p-overlaypanel-navlink {
-  position: relative;
-  display: block;
-  width: 100%;
-  @include text-small;
-  color: inherit;
-  padding: var(--spacing-m) var(--spacing-xs);
-  padding-right: var(--spacing-xxl);
-  background-color: transparent;
-  text-align: left;
-  align-items: flex-start;
-  border-radius: 0;
-  border-bottom: solid var(--theme-border-divider) 1px;
+  @include dropddown-notification-link;
+
 
   &:has(.p-overlaypanel-navitem-remove) {
     padding-right: var(--spacing-xs);
-  }
-
-  &:focus-visible {
-    @include button-focus;
-  }
-
-  &:is(button),
-  &:is(a) {
-    border-radius: var(--radius-m);
-    border: none;
-
-    &:focus {
-      background-color: transparent;
-    }
-
-    &:hover {
-      background-color: var(--theme-bg-page-lvl-60);
-    }
-  }
-
-  &::after {
-    content: "\f054";
-    font-family: "Font Awesome 6 Pro";
-    position: absolute;
-    top: 50%;
-    right: var(--spacing-s);
-    transform: translate(0, -50%);
-    color: var(--theme-tag-text);
   }
 
   &:has(.p-overlaypanel-navitem-remove)::after {
@@ -239,8 +182,8 @@
     flex-basis: 100%;
     display: flex;
     align-items: center;
-    padding-left: var(--spacing-s);
-    padding-right: var(--spacing-s);
+    padding-left:  var(--overlaypanel-padding-x);
+    padding-right:  var(--overlaypanel-padding-x);
 
     &:not(:first-child) {
       &::before {
@@ -266,65 +209,16 @@
 }
 
 .p-overlaypanel-navlinkicon {
-  align-self: start;
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  margin-right: var(--spacing-m);
-
-  i {
-    @include make-circle-icon(3.2rem);
-    background-color: var(--color-cyan);
-    font-size: 1.5rem;
-
-    &:not(:only-child) {
-      margin-bottom: var(--spacing-xs);
-    }
-  }
-
-  span {
-    @include text-xs;
-    font-weight: 700;
-  }
+  @include dropdown-navitem-icon;
 }
 
 .p-overlaypanel-close {
-  @include make-circle-icon(3.2rem);
-  background-color: transparent;
-  top: calc(#{var(--overlaypanel-padding)} - 0.4rem);
-  right: calc(#{var(--overlaypanel-padding)} - 0.4rem);
-
-  &:hover {
-    background-color: transparent;
-  }
-
-  svg path {
-    fill: var(--theme-text);
-  }
-
-  &:focus-visible {
-    @include button-focus;
-  }
+  @include dropdown-close-button;
 }
 
 .p-overlaypanel {
   // Arrow
-  &::before {
-    content: "";
-    display: block;
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 0.3rem 0;
-    background-color: var(--theme-bg-page-lvl-100);
-    left: 50%;
-    transform: translate(-50%, 50%) rotate(45deg);
-    transform-origin: center center;
-    margin: 0;
-    border: none;
-    box-shadow: var(--shadow-s);
-    clip-path: polygon(-50% -50%, -50% 150%, 0% 100%, 150% -50%);
-  }
+  @include dropdown-pin; 
 
   // Overlaypanel used for Calendar
   ////////////////////////////
@@ -439,7 +333,7 @@
           display: flex;
           flex-direction: column;
           min-height: 100%;
-          padding-bottom: var(--overlaypanel-padding);
+          padding-bottom:  var(--overlaypanel-padding-y);
         }
       }
     }

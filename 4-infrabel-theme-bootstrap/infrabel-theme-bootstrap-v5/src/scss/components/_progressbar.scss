@@ -1,0 +1,91 @@
+@keyframes progressbar-infinite-anim {
+    0% {
+        left: -35%;
+        right: 100%;
+    }
+    60% {
+        left: 100%;
+        right: -90%;
+    }
+    
+    100% {
+        left: 100%;
+        right: -90%;
+    }
+}
+@keyframes progressbar-infinite-anim-short {
+    0% {
+        left: -200%;
+        right: 100%;
+    }
+    60% {
+        left: 107%;
+        right: -8%;
+    }
+    100% {
+        left: 107%;
+        right: -8%;
+    }
+}
+
+.progress-container {
+    width: 100%;
+    max-width: $progressbar_size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-m) var(--spacing-xs);
+
+    label {
+        @include loader-label();
+    }
+}
+
+.progress {
+    flex-grow: 1;
+    flex-shrink: 1;
+    @include progress-bar-bg();
+}
+
+.progress-bar {
+    @include progress-bar-front();
+
+    &--infinite {
+        height: 0;
+        
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            background-color: inherit;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            border-radius: 10rem;
+            will-change: left, right;
+            animation: progressbar-infinite-anim 2.1s cubic-bezier(.65,.815,.735,.395) infinite;
+        }
+    
+        &::after {
+            animation: progressbar-infinite-anim-short 2.1s cubic-bezier(.165,.84,.44,1) infinite;
+            animation-delay: 1.15s;
+        }
+    }
+
+}
+
+.progress-label {
+    width: 100%;
+    flex-grow: 1;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.progress-value {
+    flex-shrink: 1;
+    margin-top: 0;
+    min-width: 4rem;
+    text-align: right;
+    line-height: 0;
+}

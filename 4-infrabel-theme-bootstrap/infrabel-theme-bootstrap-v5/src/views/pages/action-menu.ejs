@@ -1,1 +1,57 @@
-<%- include('../partials/emptypage') %>
+
+<section class="demo-section">
+    <h1 class="section-title">
+        Actions
+    </h1>
+    <h2 class="section-title --subtitle">
+        Action Button
+    </h2>
+    <div class="section-box --large --row" style="gap: 2.4rem;">
+        <div class="dropdown">
+            <button class="btn-icon btn-icon-secondary" aria-label="Toggle menu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-vertical"></i></button>
+            <div class="dropdown-menu dropdown-menu--action dropdown-menu--center">
+                <div class="dropdown-list">
+                    <a class="dropdown-item" href="#">
+                        <i class="fa fa-arrow-down-to-bracket"></i>
+                        Download PDF
+                        <span class="dropdown-item-meta">pdf (10Mb)</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropend">
+                        <button class="dropdown-item" aria-label="Toggle menu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="fa fa-grid-2"></i>Action with submenu</button>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-list">
+                                <a class="dropdown-item" href="#"><i class="fa fa-objects-align-left"></i>Subaction 1</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="#"><i class="fa fa-objects-align-right"></i>Subaction 2</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item disabled" href="#"><i class="fa fa-objects-align-top"></i>Subaction disabled</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#"><i class="fa fa-pen"></i>Edit</a>
+                    <a class="dropdown-item" href="#"><i class="fa fa-paste"></i>Duplicate</a>
+                    <div class="dropdown-divider"></div>
+
+                    <div class="dropdown-item-form dropdown-noclose">
+                        <div class=" form-check form-switch dropdown-noclose">
+                            <div class="form-switch-container">
+                                <input class="form-check-input" type="checkbox" id="actionMenuSwitchOption">
+                            </div>
+                            <label class="form-check-label" for="actionMenuSwitchOption">Activate an option</label>
+                        </div>
+                    </div>
+
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#"><i class="fa fa-sparkles"></i>More actions</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item disabled" href="#">Disabled</a>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+</section> 

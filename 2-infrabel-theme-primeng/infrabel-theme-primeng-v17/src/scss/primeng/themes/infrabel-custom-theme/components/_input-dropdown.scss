@@ -8,9 +8,15 @@ p-dropdown  {
     background-color: transparent;
     border: none;
     border-radius: 0;
-
     .p-inputtext {
+        display: flex;
+        align-items: center;
         @extend .p-inputtext;
+
+        &.p-placeholder {
+            color: var(--theme-text-subdued);
+        }
+        
     }
 
     &.p-disabled:has(.p-dropdown-trigger) .p-inputtext {
@@ -69,23 +75,33 @@ chevrondownicon,
     overflow-y: auto;
     background-color: transparent;
     box-shadow: none;
-    padding: var(--spacing-s);
     
     @include make-custom-scrollbar;
 }
 
 .p-dropdown-panel {
-    padding-top: 0;
-    padding-bottom: 0;
+    padding: 0;
 }
 
 .p-dropdown-items-wrapper {
     overflow: visible;
+    padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
+
+    &:has(.p-dropdown-items) {
+        padding-bottom: 0;
+    }
+
 }
 
 .p-dropdown-items {
-    padding: 0;
-    // padding-right: var(--spacing-s);
+    padding-bottom:  var(--overlaypanel-padding-y);
+    padding-top: 0;
+}
+
+.p-dropdown-header {
+    padding-left: var(--overlaypanel-padding-y);
+    padding-right:  var(--overlaypanel-padding-y);
+    margin-bottom: 0;
 }
 
 p-dropdownitem {
@@ -193,6 +209,7 @@ p-dropdown.--language-header .p-dropdown {
         border-color: transparent;
         font-weight: 600;
         min-width: 6.4rem;
+        min-height: auto;
         border-radius: var(--radius-m);
 
         &:hover {
@@ -207,7 +224,7 @@ p-dropdown.--language-header .p-dropdown {
     }
 
     .p-dropdown-item {
-        @include text-small;
+        font-size: var(--fz-text-s);
     }
 }
 
@@ -215,7 +232,7 @@ p-dropdown.--language-header .p-dropdown,
 p-dropdown.--language-side-nav .p-dropdown {
     .p-overlay-content, .p-dropdown-items {
         padding-right: 0;
-        @include text-small;
+        font-size: var(--fz-text-s);
         text-transform: uppercase;
     }
 }

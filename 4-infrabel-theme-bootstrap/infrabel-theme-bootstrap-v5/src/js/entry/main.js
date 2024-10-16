@@ -2,11 +2,26 @@
 import '../../scss/styles.scss';
 import '../../scss/demo.scss';
 
-// Import only the Bootstrap components we need
-import { boostrap } from 'bootstrap';
+import { initTheme } from './theme.js';
+import { initScrollDetect } from './scrolldetect.js';
+import { initSelects } from './select.js';
+import { initPopevers } from './popover.js';
+import { initBreadcrumb } from './breadcrumb.js';
+import { initTooltips } from './tooltip.js';
+import { initDropdowns } from './dropdown.js';
+import { initCounters } from './counter.js';
 
-// Create an example popover
-document.querySelectorAll('[data-bs-toggle="popover"]')
-    .forEach(popover => {
-        new Popover(popover)
-    })
+
+initPopevers();
+initTheme();
+
+document.addEventListener('DOMContentLoaded', (event) => {
+
+    initScrollDetect();
+    initSelects();
+    initBreadcrumb();
+    initTooltips();
+    initDropdowns();
+    initCounters();
+
+});

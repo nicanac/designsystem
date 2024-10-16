@@ -1,102 +1,314 @@
-.table-header {
-    position: relative;
+// Mixins
+// ----------------------------------------------------------------
+@mixin make-table-wrapper($properties: 'base') {
+    @if ($properties == 'base') {
+        @include make-custom-scrollbar('x');
+        padding-bottom: var(--spacing-s);
+        width: 100%;
+    }
+}
+
+@mixin make-table($properties: 'base') {
+    --table-row-gap : var(--spacing-xs);
+    @include text-small;
     width: 100%;
-    border-bottom: solid var(--theme-border-divider) 1px;
-    margin-bottom: 1rem;
-    
-    &:has(.inline-filter-list) {
-        container-name: tableHeader;
-        container-type: inline-size;
-        z-index: 1;
-    //     flex-direction: column;
-    //     align-items: initial;
-    //     justify-content: flex-start;
-    //     padding-bottom: var(--spacing-xl);
-
-    //     @container tableHeader (min-width: 700px) {
-    //         .table-actions {
-    //             margin-top: var(--spacing-xl);
-    //         }
-    //     }
-    }
-
-    // .table-title {
-    //     margin-bottom: 0;
-    // }
+    vertical-align: middle;
+    margin-bottom: 0;
 }
 
-.table-header-content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--spacing-xl);
-    margin-bottom: var(--spacing-m);
-    min-height: 4.3rem;
+@mixin make-th($properties: 'base', $parentSelector:'false')  {
+    @if ($properties == 'base') {
+        position: relative;
+        vertical-align: bottom;
+        white-space: nowrap;
+        padding: 1rem 1rem;
+        @include text-small;
+        color: var(--theme-text-subdued);
 
-    // @container tableHeader (max-width: 699px) {
-    //     gap: 0;
-    // }
-
-    @container tableHeader (min-width: 700px) {
-        &:has(.inline-filter-list) {
-            align-items: flex-end;
-        }    
-
-            *:has(> .filterbreak\:hidden:only-child) {
-                display: none !important;
-            }
-    }
-
-
-    .table-title {
-        margin-bottom: 0;
-        flex-grow: 1;
-        
-        @container tableHeader (min-width: 700px) {
-            width: 100%;
+        &:first-child {
+            padding-left: var(--spacing-l);
         }
-    }
 
-    inf-table-filter {
-        &:has(p-sidebar) {
+        &:last-child {
+            padding-right: var(--spacing-l);
+        }
+
+        &[rowspan] {
+            vertical-align: middle;
+        }
+
+        &::before { 
+            content:'';
             position: absolute;
-            z-index: zindex('modal');
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background-color: transparent;
+            border-style: solid;
+            border: none;
+            border-radius: 0;
         }
     }
 
-    .table-actions {
-        margin-left: auto;
+    @else if ($properties == 'timetable') {
+        @if ($parentSelector) {
+            th {
+                // padding-top: var(--spacing-s);
+                // padding-bottom: var(--spacing-s);
+                min-height: 3.6rem;
+    
+                &::before {
+                    background: var(--theme-bg-page-lvl-100);
+                }
+    
+                &:first-child::before {
+                    border-top-left-radius: var(--radius-s);
+                    border-bottom-left-radius: var(--radius-s);
+                }
+                &:last-child::before {
+                    border-top-right-radius: var(--radius-s);
+                    border-bottom-right-radius: var(--radius-s);
+                }
+            }
+    
+            & + tr th::before  {
+                border-radius: 0 !important;
+            }
+    
+            &:has(+tr th) th:not([rowspan]) {
+                padding-bottom: var(--spacing-xs);
+            }
+        }
     }
+}
 
-    p-button:has(.table-action-button) {
-        margin-left: auto;
+@mixin make-td($properties: 'base',  $parentSelector:'false') {
+    @if ($properties == 'base') {
+        position: relative;
+        z-index: 0;
+        height: calc(#{var(--table-row-gap)} + 6rem);
+        padding: 1rem 1rem;
 
-        @container tableHeader (min-width: 700px) {
-            order: 200;
+        &:first-child {
+            padding-left: var(--spacing-l);
+        }
+
+        &:last-child {
+            padding-right: var(--spacing-l);
+        }
+
+        
+        &::before,
+        &::after { // Table Row box style
+            content:'';
+            position: absolute;
+            top: calc(#{var(--table-row-gap)} / 2);
+            left: 0;
+            right: 0;
+            bottom: calc(#{var(--table-row-gap)} / 2);
+            z-index: -1;
+            background-color: var(--theme-bg-page-lvl-100);
+            border-style: solid;
+            border-color: var(--theme-border-divider);
+            border-width: 0px;
+            border-top-width: 1px;
+            border-bottom-width: 1px;
+            border-radius: 0;
+        }
+
+        &::after {
+            background-color: var(--theme-table-row-hover);
+            opacity: 0;
+        }
+        
+        &:first-child::before,
+        &:first-child::after {
+            border-left-width: 1px;
+            border-top-left-radius: var(--radius-s);
+            border-bottom-left-radius: var(--radius-s);
+        }
+        
+        &:last-child::before,
+        &:last-child::after {
+            border-right-width: 1px;
+            border-top-right-radius: var(--radius-s);
+            border-bottom-right-radius: var(--radius-s);
         }
     }
 
-    p-overlaypanel,
-    inf-table-action {
-        position: absolute;
+    @else if ($properties == 'hover') {
+        &::after {
+            opacity: 1;
+        }
+    }
+ 
+    @else if ($properties == 'classic') {
+        @if ($parentSelector == 'false') {
+            height: 6rem;
+            padding-top: var(--spacing-xs);
+            padding-bottom: var(--spacing-xs);
+            
+            &::before,
+            &::after {
+                top: 0;
+                bottom: 0;
+                border-radius: 0;
+            }
+        }
+
+        @if ($parentSelector) {
+            &:not(:last-child) td::before,
+            &:not(:last-child) td::after {
+                    border-bottom: none;
+            }
+    
+            &:first-child td:first-child::before,
+            &:first-child td:first-child::after {
+                border-top-left-radius: var(--radius-s);
+            }
+            &:first-child td:last-child::before,
+            &:first-child td:last-child::after {
+                border-top-right-radius: var(--radius-s);
+            }
+    
+            &:last-child td:first-child::before,
+            &:last-child td:first-child::after {
+                border-bottom-left-radius: var(--radius-s);
+            }
+            &:last-child td:last-child::before,
+            &:last-child td:last-child::after {
+                border-bottom-right-radius: var(--radius-s);
+            }
+        }
+    }
+
+    @else if ($properties == 'striped') {
+        @if ($parentSelector) {
+            &:nth-child(odd) td::before {
+                background-color: var(--theme-bg-page-lvl-100);
+            }
+            &:nth-child(even) td::before {
+                background-color: var(--theme-bg-page-lvl-60);
+            }
+        }
+    }
+
+    @else if ($properties == 'success') {
+        &::before {
+            background-color: var(--theme-functional-success-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-success);
+        }
+    }
+    @else if ($properties == 'warning') {
+        &::before {
+            background-color: var(--theme-functional-warning-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-warning);
+        }
+    }
+    @else if ($properties == 'error') {
+        &::before {
+            background-color: var(--theme-functional-error-shade) !important;
+        }
+        &::after {
+            background-color: var(--theme-table-row-hover-error);
+        }
+    }
+
+    @else if ($properties == 'shrink') {
+        width: 1%;
+
+        .btn, .p-button {
+            white-space: nowrap;
+        }
+    }
+
+    @else if ($properties == 'sticky') {
+        z-index: 1;
+        position: sticky;
+
+        &:is(th) {
+            background-color: var(--theme-bg-page);
+        }
+        
+        &:first-child {
+            left: 0;
+        }
+
+        &:first-child:has(input[type='checkbox']) +  .cell--sticky {
+            left: 4.2rem;
+        }
+
+        &:last-child {
+            right: 0;
+        }
     }
 }
 
+@mixin make-td-sticky-onscroll {
+    &.--scrollable-x:not(.--scrolling-x) td {
+        // end of row
+        &.cell--sticky:last-child {
+            &::before {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
 
-.table-header-floating {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin-top: -.9rem;
+    &.--scrolling-x:not(.--scrolling-x-end) td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            &::before {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+        // end of row
+        &.cell--sticky:last-child {
+            &::before {
+                border-left: solid var(--theme-border-divider) 1px;        
+            }
+        }
+    }
+
+    &.--scrolling-x.--scrolling-x-end td {
+        // start of row
+        &.cell--sticky:has(+ td:not(.cell--sticky)) {
+            &::before {
+                border-right: solid var(--theme-border-divider) 1px;
+            }
+        }
+        
+    }
 }
 
-.table-actions {
-    display: flex;
-    align-items: center;
-}
+@mixin make-sort-icon($properties: 'default') {
+    &::after {
+        @if ($properties == 'default') {
+            content: "\f0dc";
+            font-weight: normal;
+        }
+        @else if ($properties == 'asc') {
+            content: "\f0dd";
+            transform: translateY(-0.2em);
+            font-weight: bold;
+        }
+        @else if ($properties == 'desc') {
+            content: "\f0de";
+            transform: translateY(0.3em);
+            font-weight: bold;
+        }
+        font-family: "Font Awesome 6 Pro";
+        display: inline-block;
+        margin-left: calc(var(--spacing-s) - 0.2rem);
+        padding-left: var(--spacing-xs);
+        color: currentColor;
 
-.table-action-button {
-    // margin-left: var(--spacing-xl);
+        @content;
+    }
 }

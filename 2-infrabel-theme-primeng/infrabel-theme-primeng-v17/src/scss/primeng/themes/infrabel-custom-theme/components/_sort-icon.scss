@@ -4,12 +4,9 @@ p-sorticon {
     break-before: auto;
     
     sortalticon {
-        &::after {
-            content:"\f0dc";
-            font-family: 'Font Awesome 6 Pro';
-            font-weight: normal;
-            display: inline-block;
-        }
+        @include make-sort-icon() {
+            margin-left: .2rem;
+        };
 
         svg {
             display: none;
@@ -17,28 +14,16 @@ p-sorticon {
     }
 
     sortamountupalticon {
-        &::after {
-            content:"\f0dd";
-            font-family: 'Font Awesome 6 Pro';
-            font-weight: normal;
-            display: inline-block;
-            transform: translateY(-.2em);
-            font-weight: bold;
-        }
+        @include make-sort-icon('asc');
+
         svg {
             display: none;
         }  
     }
     
     sortamountdownicon {
-        &::after {
-            content:"\f0de";
-            font-family: 'Font Awesome 6 Pro';
-            font-weight: normal;
-            display: inline-block;
-            transform: translateY(.3em);
-            font-weight: bold;
-        }
+        @include make-sort-icon('desc');
+
         svg {
             display: none;
         }   

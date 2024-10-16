@@ -12,6 +12,7 @@
     --scrollbar-size: 24px;    
     --side-menu-width: 34rem;
     --side-menu-collapsed-width: 6rem;
+    --input-height: 4.4rem;
     
     // If sidemeny, apply style only when Header is not Hidden anymore
     @each $break, $value in get-in-map($vars, 'breakpoints') {

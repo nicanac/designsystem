@@ -1,0 +1,114 @@
+@mixin stepper-separator-horizontal ($properties: 'base'){
+  @if ($properties == 'base') {
+    display: block;
+    flex-grow: 1;
+    height: 1px;
+    margin-left: var(--spacing-s);
+    margin-right: var(--spacing-s);
+    background-color: var(--theme-borders);
+  }
+  @else if($properties == 'active') {
+    background-color: var(--theme-primary);
+  }
+}
+
+@mixin stepper-header-title($properties: 'base') {
+    @if ($properties == 'base') {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+        @include text-default;
+        font-weight: 600;
+
+        small {
+            @include text-xs;
+            color: var(--theme-disabled-text);
+        }
+    }
+    
+    @else if($properties == 'mobile') {
+        text-align: center;
+        margin-top: var(--spacing-s);
+        margin-bottom: var(--spacing-xxl);
+        justify-content: center;
+        align-items: center;
+
+        @include media('min', 'tablet') {
+            display: none;
+        }
+    }
+}
+
+@mixin stepper-header-button($properties: 'base') {
+    @if ($properties == 'base') {
+    --stepper-index-size: 3.2rem;
+
+    @include stepper-header-title('base');
+    font-family: var(--font-family-main);
+
+    @include text-default;
+    padding: var(--spacing-s) 0;
+    color: var(--theme-disabled-text);
+    background-color: transparent;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+        
+    &:is(button) {
+        @include text-default;
+        @include btn-reset;
+        font-weight: 600;
+        text-align: left;
+        align-items: flex-start;
+    }
+    &:is(h1,h2,h3,h4,h5) {
+        @include text-default;
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+    &:focus-visible {
+        @include button-focus;
+     }
+
+    }
+    @if ($properties == 'active') {
+        color: var(--theme-text);
+
+        small {
+            color: var(--theme-disabled-text);
+         }
+    }
+}
+
+@mixin stepper-button-index ($properties: 'base') {
+    @if ($properties == 'base') {
+        &::before {
+            content: counter(steps_counter);
+            @include make-stepper-index;
+
+            @include media('min', 'tablet') {
+                position: absolute;
+                top: 50%;
+                left: 0;
+                transform: translate(0,-50%);
+            }
+        }
+    }
+
+    @if ($properties == 'active') {
+        &::before {
+            @include make-stepper-index-active;
+        }
+    }
+    @if ($properties == 'valid') {
+        &::before {
+            content:'\f00c';
+            font-family: 'Font Awesome 6 Pro';
+            background-color: var(--theme-functional-success);
+            color: var(--color-white);
+        }
+    }
+}

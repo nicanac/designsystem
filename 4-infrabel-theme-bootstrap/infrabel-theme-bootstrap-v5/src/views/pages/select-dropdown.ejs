@@ -1,1 +1,35 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">Form elements</h1>
+    <h2 class="section-title --subtitle">Select Dropdown</h2>
+
+    <div class="section-box">
+        <select class="form-select">
+            <option value="">Select a city</option>
+            <option value="new-york">New York</option>
+            <option value="rome">Rome</option>
+            <option value="london">London</option>
+            <option value="istanbul">Istanbul</option>
+            <option value="paris">Paris</option>
+        </select>
+    </div>
+
+    <div class="section-box">
+        <select class="form-select" disabled>
+            <option value="">Select a city</option>
+            <option value="new-york">New York</option>
+            <option value="rome" selected>Rome</option>
+            <option value="london">London</option>
+            <option value="istanbul">Istanbul</option>
+            <option value="paris">Paris</option>
+        </select>
+    </div>
+</section>
+
+<script>
+    // const allSelect = document.querySelectorAll('.form-select');
+
+    // allSelect.forEach(function (selectField) {
+    //     const select = new UseBootstrapSelect(selectField);
+    // });
+
+</script>

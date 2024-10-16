@@ -1,0 +1,135 @@
+.form-select {
+    @include input-base;
+    cursor: pointer;
+    transition: none;
+
+    &::after {
+        content: "\f0d7";
+        font-family: "Font Awesome 6 Pro";
+        font-weight: 900;
+        position: absolute;
+        top: calc(50% - 0.08em);
+        right: 1.2rem;
+        transform: translate(0, -50%);
+        color: var(--theme-text);
+        pointer-events: none;
+    }
+
+    &:hover,
+    .dropdown.use-bootstrap-select &:hover {
+        border-color: var(--theme-text);
+
+        &::after {
+            color: var(--theme-text);
+        }
+    }
+
+    &:has(+.dropdown-menu.show),
+    .dropdown.use-bootstrap-select &:has(+.dropdown-menu.show) {
+        border-color: var(--theme-text);
+
+        &::after {
+            color: var(--theme-text);
+            top: calc(50% + .08em);
+            transform: translate(0, -50%) scaleY(-1) ;
+        }
+    }
+
+    &--small {
+        min-width: auto;
+        @include text-small;
+        font-weight: 600;
+    }
+
+    &--secondary {
+        &:not(select) {
+            @include color-btn-transparent('default');
+            border-color: transparent;
+            
+            color: inherit;
+            
+            &:not(:disabled):hover {
+                @include color-btn-transparent('hover');
+                border-color: transparent;
+            }
+            
+            &.focus {
+                &, &:not(:hover) {
+                    border-color: transparent !important;
+                }
+            }
+            
+            &:has(+.dropdown-menu.show) {
+                @include color-btn-transparent('active');
+
+                &, &:not(:hover) {
+                    border-color: transparent;
+                }
+            }
+        }
+    }
+
+    .use-bootstrap-select & input[type=text] {
+        cursor: pointer;
+
+        &::placeholder {
+            color: var(--theme-input-disabled-placeholder);
+        }
+
+        &:disabled::placeholder {
+            color: var(--theme-disabled-text);
+            opacity: .7;
+        }
+    }
+    
+   .use-bootstrap-select  &.focus {
+        &, &:not(:hover) {
+           outline: none;
+           box-shadow: none;
+           border-color: var(--theme-borders);
+        }
+    }
+   .use-bootstrap-select &:hover{
+          border-color: var(--theme-borders);
+    }
+
+    .use-bootstrap-select  &.disabled {
+        @include input-disabled;
+
+        &::after {
+            color: var(--theme-disabled-text);
+        }
+    }
+
+}
+
+.use-bootstrap-select-wrapper:has( .form-select--small) {
+    width: 6.4rem !important;
+}
+
+.use-bootstrap-select .dropdown-menu {
+    overflow: hidden;
+    padding: 0;
+    
+    &::before {
+        display: none;
+    }
+
+    & > div {
+        max-height: 20rem !important;
+        padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
+        @include make-custom-scrollbar;
+    }
+    
+}
+
+.form-select-container {
+    &--small {
+        width: 6.4rem;
+
+        .form-select,
+        .dropdown-menu {
+            min-width: auto;
+        }
+    }
+}

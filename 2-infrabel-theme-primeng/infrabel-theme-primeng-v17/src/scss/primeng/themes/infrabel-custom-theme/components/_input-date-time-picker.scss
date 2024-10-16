@@ -30,6 +30,7 @@ p-calendar {
         @include make-btn('text', 'circle');
         height: 3rem;
         width: 3rem;
+        min-height: auto;
         padding: 0;
       }
     }

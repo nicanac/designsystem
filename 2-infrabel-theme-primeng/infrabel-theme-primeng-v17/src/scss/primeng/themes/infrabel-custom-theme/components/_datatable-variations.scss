@@ -10,21 +10,26 @@
         }
     }
 
+    tr.row--success td,
+    tr td.cell--success {
+        @include make-td('success');
+    }
+
     tr.row--error td,
     tr td.cell--error {
-        &::before {
-            background-color: var(--theme-functional-error-shade) !important;
-        }
-        &::after {
-            background-color: var(--theme-table-row-hover-error);
-        }
+        @include make-td('error');
+    }
+
+    tr.row--warning td,
+    tr td.cell--warning {
+        @include make-td('warning');
     }
 
     .cell--odd::before {
-            background-color: var(--theme-bg-items-hover-50);
+        background-color: var(--theme-bg-items-hover-50);
     }
     .cell--even::before {
-            background-color: var(--theme-table-column-even);
+        background-color: var(--theme-table-column-even);
     }
 }
 
@@ -33,92 +38,36 @@
     .p-datatable--timetable {
         tr {
             td {
-                height: 6rem;
-                padding-top: var(--spacing-xs);
-                padding-bottom: var(--spacing-xs);
-    
-                &::before,
-                &::after {
-                    top: 0;
-                    bottom: 0;
-                    border-radius: 0;
-                }
+                @include make-td('classic');
             }
     
-            &:not(:last-child) td::before,
-            &:not(:last-child) td::after {
-                    border-bottom: none;
-            }
-    
-            &:first-child td:first-child::before,
-            &:first-child td:first-child::after {
-                border-top-left-radius: var(--radius-s);
-            }
-            &:first-child td:last-child::before,
-            &:first-child td:last-child::after {
-                border-top-right-radius: var(--radius-s);
-            }
-    
-            &:last-child td:first-child::before,
-            &:last-child td:first-child::after {
-                border-bottom-left-radius: var(--radius-s);
-            }
-            &:last-child td:last-child::before,
-            &:last-child td:last-child::after {
-                border-bottom-right-radius: var(--radius-s);
-            }
+            @include make-td('classic', true);
         } 
     }
 
     .p-datatable--striped {
         tr {
-            &:nth-child(odd) td::before {
-                background-color: var(--theme-bg-page-lvl-100);
-            }
-            &:nth-child(even) td::before {
-                background-color: var(--theme-bg-page-lvl-60);
-            }
+            @include make-td('striped', 'true');
         }
     }
 
     .p-datatable--timetable {
         margin-bottom: var(--spacing-xs);
-
    
         tr {
-            th {
-                padding-top: var(--spacing-s);
-                padding-bottom: var(--spacing-s);
-                min-height: 3.6rem;
-    
-                &::before {
-                    background: var(--theme-bg-page-lvl-100);
-                }
-
-                &:first-child::before {
-                    border-top-left-radius: var(--radius-s);
-                    border-bottom-left-radius: var(--radius-s);
-                }
-                &:last-child::before {
-                    border-top-right-radius: var(--radius-s);
-                    border-bottom-right-radius: var(--radius-s);
-                }
-            }
-
-            & + tr th::before  {
-                border-radius: 0 !important;
-            }
-
-            &:has(+tr th) th:not([rowspan]) {
-                padding-bottom: 0;
-            }
-         
+            @include make-th('timetable', 'true');
         }
 
         &:has(thead) tbody {
             transform: translateY(var(--spacing-xs));
         }
         
+        td.cell--success {
+            color: var(--theme-functional-success);
+        }
+        td.cell--warning {
+            color: var(--theme-functional-warning);
+        }
         td.cell--error {
             color: var(--theme-functional-error);
         }

@@ -80,6 +80,10 @@
   .p-sidebar-close-icon {
     display: none;
   }
+
+  .p-sidebar-header & {
+    margin-left: auto;
+  }
 }
 [infSwipe] .p-sidebar-bottom .p-sidebar-header {
   @include media("max", "phone") {

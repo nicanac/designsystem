@@ -25,7 +25,8 @@
   line-height: normal;
   font-weight: 500;
   border: solid 1px transparent;
-  
+  min-height: var(--input-height);
+
   @if $shape == 'default' {
     gap: var(--spacing-s);
     padding: var(--spacing-m) var(--spacing-l);
@@ -81,6 +82,7 @@
     border-color: currentColor;
 
      &:hover,
+     &:is(a):hover,
      &.--active:hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
@@ -101,6 +103,7 @@
     @include color-btn-transparent('default', $textColor : var(--theme-primary));
 
      &:hover,
+     &:is(a):hover,
      &:focus-visible  {
       @include color-btn-transparent('hover');
     }
@@ -118,6 +121,7 @@
     @include color-btn-primary;
 
     &:hover,
+    &:is(a):hover,
     &.--active:hover,
     &:focus-visible {
       @include color-btn-primary('hover');
@@ -144,6 +148,7 @@
   padding: 0;
   height: 4rem;
   width: 4rem;
+  min-height: auto;
   gap: 0;
   border-radius: 50%;
 
@@ -219,6 +224,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-s);
+  min-height: auto;
   padding: 0;
   border-radius: 0;
   padding-bottom: 0.4rem;
@@ -246,6 +252,7 @@
 
 
   &:hover,
+  &:is(a):hover,
   &:focus-visible {
       background-color: transparent;
 

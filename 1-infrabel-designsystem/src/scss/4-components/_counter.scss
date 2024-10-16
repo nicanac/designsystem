@@ -1,0 +1,92 @@
+@mixin counter-container($properties:"default") {
+    @if($properties == 'default') {
+        display: inline-flex;
+        align-items: center;
+    
+        display: flex;
+        width: 100%;
+    }
+    @else if($properties == 'small') {
+        width: auto;
+    }
+}
+
+@mixin counter-input($properties:"default") {
+    @if($properties == 'default') {
+        text-align: center;
+        min-width: auto;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+
+        /* Pour Chrome, Safari, Edge, Opera */
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Pour Firefox */
+        & {
+            -moz-appearance: textfield;
+        }
+    }
+    @else if($properties == 'small') {
+        width: 4.6rem;
+        flex-grow: 0;
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+    }
+
+    @else if($properties == 'disabled') {
+        color: var(--theme-disabled-text);
+        border-color:  currentColor;
+        pointer-events: none;
+    }
+}
+
+
+@mixin counter-button($properties:"default") {
+    @if($properties == 'default') {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 0;
+        flex-shrink: 0;
+        padding: 0;
+        height: 100%;
+        width: 4.6rem;
+        border-radius: var(--radius-m);
+        background-color: var(--theme-button-primary-surface);
+        color: var(--theme-button-primary-text);
+        
+        border-color: transparent;
+        font-size: 1.4rem;
+        z-index: 1;
+    
+        &:hover {
+            @include color-btn-primary('hover');
+        }
+        
+        &:active {
+            @include color-btn-primary('active');
+        }
+        &:focus {
+            outline: none;
+        }
+    }
+    @else if($properties == 'up') {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+    @else if($properties == 'down') {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    @else if($properties == 'disabled') {
+        pointer-events: none;
+        color: var(--theme-disabled-text);
+        background-color: var(--theme-disabled-surface);
+        border: solid currentColor 1px;
+    }
+}

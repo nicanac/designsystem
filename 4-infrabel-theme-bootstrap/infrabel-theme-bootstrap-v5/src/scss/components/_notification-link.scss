@@ -1,0 +1,31 @@
+.notification-link {
+    @include dropddown-notification-link;
+    
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    
+    &:not(:last-child) {
+        margin-bottom: var(--spacing-s);
+    }
+
+
+}
+
+
+
+.notification-link-icon {
+    @include dropdown-navitem-icon;
+
+}
+
+
+.notification-list {
+    gap: 0;
+
+    &:has(.notification-link:nth-child(6)),
+    &:has(.dropdown-item:nth-child(6)) {
+        @include dropddown-scrollable-list;
+      }
+}

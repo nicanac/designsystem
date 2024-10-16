@@ -2,6 +2,7 @@
     @include make-btn('text');
     @include color-btn-transparent('hover');
     padding-left: var(--spacing-s);
+    min-height: auto;
     @include text-small;
     color: var(--theme-text);
     border: solid 1px;

@@ -11,6 +11,9 @@ const iconsRegular = require('./data/icons-regular');
 const iconsBrands = require('./data/icons-brands');
 const iconsSolid = require('./data/icons-solid');
 const iconsIllustrative = require('./data/icons-illustrative');
+const users = require('./data/table-users');
+const cars = require('./data/table-cars');
+const product_data = require('./data/product-data');
 
 const liveReloadServer = livereload.createServer();
 liveReloadServer.server.once("connection", () => {
@@ -64,7 +67,7 @@ const routes = [
     { route: '/image', title: 'Image', page: 'pages/image' },
     { route: '/infrabel-logo', title: 'Infrabel Logo', page: 'pages/infrabel-logo' },
     { route: '/action-button', title: 'Action Button', page: 'pages/action-button' },
-    { route: '/action-menu', title: 'Action Menu', page: 'pages/navigation' },
+    { route: '/action-menu', title: 'Action Menu', page: 'pages/action-menu' },
     { route: '/button', title: 'Button', page: 'pages/button' },
     { route: '/button-icon', title: 'Button Icon', page: 'pages/button-icon' },
     { route: '/button-link', title: 'Button Link', page: 'pages/button-link' },
@@ -89,14 +92,16 @@ const routes = [
     { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header' },
     { route: '/navigation-side', title: 'Navigation Side', page: 'pages/navigation-side' },
     { route: '/pagination', title: 'Pagination', page: 'pages/pagination' },
-    { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table' },
+    { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table', data: {cars}  },
+    { route: '/stepper', title: 'Stepper', page: 'pages/stepper' },
     { route: '/tabs', title: 'Tabs', page: 'pages/tabs' },
     { route: '/theme-switch', title: 'Theme Switch', page: 'pages/theme-switch' },
     { route: '/listbox', title: 'Listbox', page: 'pages/listbox' },
-    { route: '/table', title: 'Table', page: 'pages/table' },
+    { route: '/table', title: 'Table', page: 'pages/table', data: {users, product_data} },
     { route: '/table-bulk-actions', title: 'Table Bulk Actions', page: 'pages/table-bulk-actions' },
     { route: '/table-drag-drop', title: 'Table Drag Drop', page: 'pages/table-drag-drop' },
     { route: '/table-filters', title: 'Table Filters', page: 'pages/table-filters' },
+    { route: '/table-styles', title: 'Table Styles', page: 'pages/table-styles', data: {users} },
     { route: '/accordion', title: 'Accordion', page: 'pages/accordion' },
     { route: '/accordion-faq', title: 'Accordion Faq', page: 'pages/accordion-faq' },
     { route: '/card', title: 'Card', page: 'pages/card' },

@@ -4,9 +4,11 @@ $inf-theme-colors: (
   "info":       var(--theme-functional-info),
   "warning":    var(--theme-functional-warning),
   "danger":     var(--theme-functional-error),
+  "error":     var(--theme-functional-error),
 );
 
 :root {
+    --bs-body-font-size: var(--fz-default);
   --bs-border-width: 1px;
   --bs-border-color: var(--theme-borders);
   --bs-form-valid-color: var(--theme-functional-success);

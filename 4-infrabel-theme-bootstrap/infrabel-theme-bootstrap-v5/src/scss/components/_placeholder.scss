@@ -1,0 +1,69 @@
+.placeholder {
+    @include make-skeleton('base');
+
+    .placeholder-group & + & {
+        margin-top: var(--spacing-m);
+    }
+
+    &--small {
+        @include make-skeleton('small');
+    }
+  
+    &--h1 {
+        @include make-skeleton('h1');
+    }
+  
+    &--h2 {
+        @include make-skeleton('h2');
+    }
+  
+    &--h3 {
+        @include make-skeleton('h3');
+    }
+  
+    &--h4 {
+        @include make-skeleton('h4');
+    }
+  
+    &--h5 {
+        @include make-skeleton('h5');
+    }
+  
+    &--h6 {
+        @include make-skeleton('h6');
+    }
+
+    &--avatar {
+        @include make-skeleton('avatar');
+    }
+
+    &--avatar-small {
+        @include make-skeleton('avatar-small');
+    }
+
+    &--avatar-large {
+        @include make-skeleton('avatar-large');
+    }
+
+    &--card {
+        @include make-skeleton('card');
+    }
+
+    &--image {
+        @include make-skeleton('image');
+    }
+    
+    &--circle {
+        width: auto !important;
+        aspect-ratio: 1/1;
+        border-radius: 50%;
+    }
+
+
+    &.placeholder--avatar,
+    &.placeholder--avatar-small,
+    &.placeholder--avatar-large {
+            width: var(--skeleton-height) !important;
+            border-radius: 50%;
+    }
+}

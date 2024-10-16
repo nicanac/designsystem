@@ -3,9 +3,10 @@
 
 @mixin input-base {
     border-radius: var(--radius-s);
-    padding: var(--spacing-m);
+    padding: var(--spacing-s) var(--spacing-m);
     width: 100%;
     min-width: 11rem;
+    height: var(--input-height);
     font-size: 1.6rem;
     line-height: normal;
     color: var(--theme-text);
@@ -13,6 +14,7 @@
     border: 1px solid var(--theme-borders);
     box-shadow: none;
     appearance: none;
+    transition: none;
 
     &::placeholder {
         color: var(--theme-input-disabled-placeholder);
@@ -20,7 +22,7 @@
     }
 
     &:not(:disabled):hover {
-        border-color: currentColor;
+        border-color: var(--theme-text);
     }
 
     .input--icon-left & {

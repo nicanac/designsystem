@@ -16,6 +16,7 @@
         @include text-small;
         margin-bottom: var(--spacing-s);
         display: block;
+        pointer-events: none;
         
         &:has(+ .p-radiobutton-list),
         &:has(+ .p-checkbox-list)  {
