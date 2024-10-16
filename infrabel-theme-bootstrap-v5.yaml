@@ -33,14 +33,14 @@ steps:
   displayName: 'Restore the package (npm install)'
   inputs:
     command: 'install'
-    workingDir: '$(angularProject)'
+    workingDir: '$(projectFolder)'
  
 - task: Npm@1
   displayName: 'Build the library'
   inputs:
     command: 'custom'
     customCommand: run build
-    workingDir: $(angularProject)
+    workingDir: $(projectFolder)
  
 - task: PublishBuildArtifacts@1
   displayName: 'Publish artifact'
