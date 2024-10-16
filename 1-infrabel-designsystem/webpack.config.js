@@ -25,6 +25,7 @@ module.exports = {
         { from: 'src/styles.scss', to: 'styles.scss', force: true },
         'package.json',
         '.npmrc',
+        'CHANGELOG.md',
         {
           from: path.resolve(__dirname, './README.md'),
           to: 'README.md',

@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
-## [18.0.3] - 2024-09-09
+## [18.0.4] - 2024-09-09
 ### Features
 - **nav tabs**: JS + style sharing with mixins (0ebebd61)
 - **readme**: Readme and changelog files (1a3bbe5d)
