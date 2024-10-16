@@ -56,6 +56,7 @@
   
       &:focus-visible {
         background-color: transparent;
+        @include button-focus;
       }
   
       .fa-chevron-down {

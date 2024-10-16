@@ -6,12 +6,36 @@
         Navigation Header
     </h2>
     <div class="section-box">
-      <div class="form-check form-switch">
-        <div class="form-switch-container">
-            <input class="form-check-input" checked type="checkbox" id="showNavigationToggle">
+        <div class="form-check form-switch">
+            <div class="form-switch-container">
+                <input class="form-check-input" checked type="checkbox" id="showNavigationToggle">
+            </div>
+            <label class="form-check-label" for="showNavigationToggle">Show demo navigation</label>
         </div>
-        <label class="form-check-label" for="showNavigationToggle">Show demo navigation</label>
     </div>
+    <div class="section-box">
+        <div class="radiobutton-list">
+            <p class="checkbox-list-label"><strong>Sub Navigation:</strong></p>
+
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="headerSubnavigation" id="subnavigation-none" checked="">
+                <label class="form-check-label" for="subnavigation-none">
+                None
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="headerSubnavigation" id="subnavigation-simple">
+                <label class="form-check-label" for="subnavigation-simple">
+                Simple
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="headerSubnavigation" id="subnavigation-mega">
+                <label class="form-check-label" for="subnavigation-mega">
+                Mega menu
+                </label>
+            </div>
+        </div>
     </div>
 
 
@@ -208,12 +232,47 @@
             </button>
         </div>
 
-
+        <!-- Header Menu -->
+        <!-- //////////////////////////////////////////////////////////// -->
+        <div class="header-navigation-wrapper max-desktop:hidden">
+            <nav id="subnavigationSimple" class="header-menu">
+                <ul class="header-menu__list">
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0 --active">
+                            <i class="fa fa-home-blank"></i>
+                            Get started
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-bank"></i>
+                            Foundations
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-bullseye"></i>
+                            Components
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-book-open"></i>
+                            Library
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <nav id="subnavigationMega" class="header-menu">
+                MEGA NAVIGATION
+            </nav>
+        </div> 
+  
       </header>
 
     <!-- Mobile navigation -->
     <!-- //////////////////////////////////////////////////////////// -->
-    <nav id="mobileNavigation" class="mobile-navigation">
+    <nav id="mobileNavigation" class="mobile-navigation desktop:hidden">
         <ul>
             <li><a href="#">Home</a></li>
             <li><a href="#">About</a></li>
@@ -227,5 +286,32 @@
     document.getElementById('showNavigationToggle').addEventListener('change', function () {
         const demoNav = document.getElementById('demoNavigation');
         demoNav.style.display = this.checked ? 'block' : 'none';
+    });
+
+
+    // Handle radio buttons
+    const radios = document.querySelectorAll('input[name="headerSubnavigation"]');
+    const simpleNavigation = document.getElementById('subnavigationSimple');
+    const megaNavigation = document.getElementById('subnavigationMega');
+
+    // Masquer tous les contenus
+    simpleNavigation.hidden = true;
+    megaNavigation.hidden = true;
+
+    radios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+            // Afficher le contenu en fonction de la sélection
+            if (radio.id === 'subnavigation-none') {
+                simpleNavigation.hidden = true;
+                megaNavigation.hidden = true;
+            } else if (radio.id === 'subnavigation-simple') {
+                simpleNavigation.hidden = false;
+                megaNavigation.hidden = true;
+
+            } else if (radio.id === 'subnavigation-mega') {
+                simpleNavigation.hidden = true;
+                megaNavigation.hidden = false;
+            }
+        });
     });
   </script>
