@@ -1,3 +1,5 @@
+@layer inf-button {
+
 .btn {
     @include btn-base();
     background-image: none;
@@ -62,4 +64,6 @@
 .btn-link,
 .btn.btn-link {
     @include make-btn-link;
+}
+
 }
