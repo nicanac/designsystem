@@ -69,7 +69,10 @@ module.exports = {
         { from: 'src/assets', to: 'assets' },
         { from: 'README.md', to: 'README.md' },
         { from: 'CHANGELOG.md', to: 'CHANGELOG.md' },
-        { from: 'package.json', to: 'package.json' }
+        { from: 'package.json', to: 'package.json' },
+        { from: 'src/js', to: 'dist/js' },
+        { from: 'src/scss', to: 'dist/scss' },
+
       ]
     }),
     new webpack.HotModuleReplacementPlugin(),

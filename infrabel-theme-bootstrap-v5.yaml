@@ -39,7 +39,7 @@ steps:
   displayName: 'Build the library'
   inputs:
     command: 'custom'
-    customCommand: run build
+    customCommand: run releaseAlpha
     workingDir: $(projectFolder)
  
 - task: PublishBuildArtifacts@1
