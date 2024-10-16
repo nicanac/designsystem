@@ -29,9 +29,6 @@ variables:
 # Restore - Build #
 ###################
 steps:
-- task: npmAuthenticate@0
-  inputs:
-    workingFile: '$(angularProject)/.npmrc'
 - task: Npm@1
   displayName: 'Restore the package (npm install)'
   inputs:
