@@ -21,7 +21,7 @@ pool:
 
 variables:
   projectFolder: "./4-infrabel-theme-bootstrap/infrabel-theme-bootstrap-v5"
-  resultFolder: "./4-infrabel-theme-bootstrap/dist/"
+  resultFolder: "./4-infrabel-theme-bootstrap/infrabel-theme-bootstrap-v5/dist/"
   artifactName: 'infrabel-theme-bootstrap-v5'
 
 
