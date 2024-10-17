@@ -11,15 +11,25 @@ module.exports = {
   output: {
     filename: 'js/[name].js',
     path: path.resolve(__dirname, 'dist'),
-    publicPath: '/dist/',
+    publicPath: '/dist/'
   },
-  devtool: isProd ? 'source-map' : 'eval', // Mode source maps rapide en développement
   module: {
     rules: [
       {
+        test: /.scss$/,
+        use: [
+          {
+            loader: 'file-loader',
+            options: {
+              name: '[name].[ext]',
+            },
+          },
+        ],
+      },
+      {
         test: /\.(scss|css)$/,
         use: [
-          isProd ? MiniCssExtractPlugin.loader : 'style-loader', // HMR pour CSS en développement
+          MiniCssExtractPlugin.loader,
           {
             loader: 'css-loader',
             options: {
@@ -29,7 +39,7 @@ module.exports = {
           {
             loader: 'sass-loader',
             options: {
-              sourceMap: true,
+              sourceMap: true, // <-- !!IMPORTANT!!
             },
           },
         ],
@@ -40,19 +50,16 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env'],
-            cacheDirectory: true, // Active le cache pour accélérer Babel
-            cacheCompression: false,
-            compact: false,
-          },
-        },
-      },
-    ],
+            presets: ['@babel/preset-env']
+          }
+        }
+      }
+    ]
   },
   plugins: [
-    ...(isProd ? [new CleanWebpackPlugin()] : []), // Clean uniquement en production
+    new CleanWebpackPlugin(),
     new MiniCssExtractPlugin({
-      filename: 'css/[name].css',
+      filename: 'css/[name].css'
     }),
     new RtlCssPlugin({
       filename: 'css/[name].rtl.css' // Custom RTL CSS file name
@@ -69,13 +76,10 @@ module.exports = {
       ]
     }),
     new webpack.HotModuleReplacementPlugin(),
-    new webpack.NoEmitOnErrorsPlugin(),
+    new webpack.NoEmitOnErrorsPlugin()
   ],
-  mode: isProd ? 'production' : 'development',
+  mode: 'development',
   stats: {
-    all: false, // Réduction des stats pour un affichage plus léger
-    errors: true,
-    warnings: true,
-    errorDetails: true, // Afficher les détails des erreurs
-  },
+    errorDetails: true // Enable detailed error information
+  }
 };
