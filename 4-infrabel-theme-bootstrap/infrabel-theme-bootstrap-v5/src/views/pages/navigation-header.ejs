@@ -325,12 +325,124 @@
     <!-- Mobile navigation -->
     <!-- //////////////////////////////////////////////////////////// -->
     <nav id="mobileNavigation" class="mobile-navigation desktop:hidden">
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+        <div class="mobile-navigation-container">
+            <div class="mobile-navigation-header">
+                <div class="input input--icon-left">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="Search...">
+                </div>
+            </div>
+            <div class="mobile-navigation-content">
+                <div id="mobileSubnavigationSimple" class="mobile-menu-main mega-menu-mobile">
+                    <ul class="mega-menu-mobile__list mega-menu-mobile__list--level-0">
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0 --active">
+                                <i class="fa fa-home-blank"></i>
+                                Get started
+                            </a>
+                        </li> 
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-bank"></i>
+                                Foundations
+                            </a>
+                        </li>
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-bullseye"></i>
+                                Components
+                            </a>
+                        </li>
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-book-open"></i>
+                                Library
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="mobileSubnavigationMega" class="mobile-menu-main mega-menu-mobile">
+                    <ul class="mega-menu-mobile__list mega-menu-mobile__list--level-0">
+                        <% data.menuList.forEach(function(menuItem) { %>
+                            <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                                <button type="button" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                    <%= menuItem.label %>
+                                </button>
+                                <% if (menuItem.items) { %>
+                                    <div class="mega-menu-mobile__submenu-wrapper mega-menu-mobile__submenu-wrapper--level-0" hidden>
+                                        <div class="mega-menu-mobile__submenu-wrapper__content--level-0"
+                                        >
+                                            <ul class="mega-menu-mobile__list header-menu__list--level-1">
+                                                <% menuItem.items.forEach(function(item) { %>
+                                                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-1">
+                                                        <h2 class="mega-menu-mobile__title">
+                                                            <%= item.label %>
+                                                        </h2>
+                                                        <% if (item.items) { %>
+                                                            <div class="mega-menu-mobile__submenu-wrapper mega-menu-mobile__submenu-wrapper--level-1">
+                                                                <div class="mega-menu-mobile__submenu-wrapper__content--level-1">
+                                                                    <ul class="mega-menu-mobile__list mega-menu-mobile__list--level-2">
+                                                                        <% item.items.forEach(function(subitem) { %>
+                                                                            <li class="mega-menu-mobile__item mega-menu-mobile__item--level-2">
+                                                                                <a href="<%= subitem.url %>" 
+                                                                                    class="
+                                                                                    mega-menu-mobile__link 
+                                                                                    mega-menu-mobile__link--level-2 
+                                                                                    <%= (subitem.isLink) ? 'btn-link' : '' %>
+                                                                                    <%= (subitem.isActive) ? '--active' : '' %>
+                                                                                    ">
+                                                                                    <%= subitem.label %>
+                                                                                </a>
+                                                                            </li>
+                                                                        <% }); %>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        <% } %>
+                                                    </li>
+                                                <% }); %>
+                                            </ul>
+                                        </div>
+                                        
+                                    </div>
+                                        
+                                <% } %>
+                            </li>
+                        <% }); %>
+                    </ul>
+                </div>
+                <div class="mobile-menu-footer">
+                    <ul class="mega-menu-mobile__list mega-menu-mobile__list--footer">
+                        <li>
+                            <a href="#" class="mega-menu-mobile__link">
+                                <i class="fa fa-search"></i>
+                                Search...
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="mega-menu-mobile__link">
+                                <i class="fa fa-shopping-cart"></i>
+                                Basket
+                                <div class="notification-badge ml-auto">2</div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="mega-menu-mobile__link">
+                                <i class="fa fa-bell"></i>
+                                Notifications
+                                <div class="notification-badge ml-auto">2</div>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="flex-align-center justify-content-between py-s mb-m">
+                        <span class="text-small">Color Theme</span>
+                        <div class="theme-switch">
+                            <input id="themeSwitch" type="checkbox" checked aria-label="Theme switch">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </nav>
   </section>
 
@@ -345,10 +457,14 @@
     const radios = document.querySelectorAll('input[name="headerSubnavigation"]');
     const simpleNavigation = document.getElementById('subnavigationSimple');
     const megaNavigation = document.getElementById('subnavigationMega');
+    const mobile_simpleNavigation = document.getElementById('mobileSubnavigationSimple');
+    const mobile_megaNavigation = document.getElementById('mobileSubnavigationMega');
 
     // Masquer tous les contenus
     simpleNavigation.hidden = true;
     megaNavigation.hidden = true;
+    mobile_simpleNavigation.hidden = true;
+    mobile_megaNavigation.hidden = true;
 
     radios.forEach((radio) => {
         radio.addEventListener('change', () => {
@@ -356,13 +472,18 @@
             if (radio.id === 'subnavigation-none') {
                 simpleNavigation.hidden = true;
                 megaNavigation.hidden = true;
+                mobile_simpleNavigation.hidden = true;
+                mobile_megaNavigation.hidden = true;
             } else if (radio.id === 'subnavigation-simple') {
                 simpleNavigation.hidden = false;
                 megaNavigation.hidden = true;
-
+                mobile_simpleNavigation.hidden = false;
+                mobile_megaNavigation.hidden = true;
             } else if (radio.id === 'subnavigation-mega') {
                 simpleNavigation.hidden = true;
                 megaNavigation.hidden = false;
+                mobile_simpleNavigation.hidden = true;
+                mobile_megaNavigation.hidden = false;
             }
         });
     });

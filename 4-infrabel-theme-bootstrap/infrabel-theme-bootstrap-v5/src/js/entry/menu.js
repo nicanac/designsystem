@@ -60,4 +60,38 @@ export function initMegaMenu() {
     document.addEventListener('click', handleClickOutside);
 }
 
+export function initMobileMegaMenu() {
+    console.log("init mobile mega menu");
     
+    const buttons = document.querySelectorAll('.mobile-navigation  button.mega-menu-mobile__link--level-0');
+    const submenus = document.querySelectorAll('.mobile-navigation  .mega-menu-mobile__submenu-wrapper--level-0');
+    let submenuOpened = false;
+
+    function closeAllSubmenus() {
+        submenus.forEach((submenu) => {
+            submenu.setAttribute('hidden', '');
+        });
+        buttons.forEach((btn) => {
+            btn.classList.remove('--expanded');
+        });
+
+        submenuOpened = false;
+    }
+
+    buttons.forEach((btn, index) => {
+        btn.addEventListener('click', (event) => {
+            event.stopPropagation(); 
+            if (!btn.classList.contains('--expanded')) {
+                closeAllSubmenus();
+                btn.classList.add('--expanded');
+                btn.nextElementSibling.removeAttribute('hidden');
+                submenuOpened = true;
+            }
+            else {
+                closeAllSubmenus();
+            }
+        });
+    });
+
+}
+
