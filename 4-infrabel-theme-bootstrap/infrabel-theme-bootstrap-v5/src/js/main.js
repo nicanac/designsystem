@@ -10,7 +10,7 @@ import { initBreadcrumb } from './entry/breadcrumb.js';
 import { initTooltips } from './entry/tooltip.js';
 import { initDropdowns } from './entry/dropdown.js';
 import { initCounters } from './entry/counter.js';
-import { initMobilemenu } from './entry/headermobile.js';
+import { initMobilemenu, initMegaMenu } from './entry/headermobile.js';
 
 if (module.hot) {
     module.hot.accept();
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initDropdowns();
     initCounters();
     initMobilemenu();
-
+    initMegaMenu();
 });
 
 
