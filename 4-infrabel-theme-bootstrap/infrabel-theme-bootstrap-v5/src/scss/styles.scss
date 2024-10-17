@@ -1,4 +1,5 @@
 // Override Bootstrap's Sass default variables
+// Override Bootstrap's Sass default variables
 //
 // Nearly all variables in Bootstrap are written with the `!default` flag.
 // This allows you to override the default values of those variables before
@@ -13,74 +14,71 @@
 //
 // Bring in Bootstrap
 @layer bootstrap {
-    // Toggle global options
-    $enable-gradients: true;
-    $enable-shadows: true;
+  // Toggle global options
+  $enable-gradients: true;
+  $enable-shadows: true;
 
-    $offcanvas-box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
+  $offcanvas-box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
 
+  // Include functions first
+  @import '~bootstrap/scss/functions';
 
+  // Required
+  @import '~bootstrap/scss/variables';
+  @import '~bootstrap/scss/variables-dark';
+  @import '~bootstrap/scss/maps';
+  @import '~bootstrap/scss/mixins';
+  @import '~bootstrap/scss/utilities';
+  @import '~bootstrap/scss/root';
+  @import '~bootstrap/scss/reboot';
 
-    // Include functions first
-    @import "../../node_modules/bootstrap/scss/functions";
+  // NOT Required
+  @import '~bootstrap/scss/type';
+  @import '~bootstrap/scss/images';
+  @import '~bootstrap/scss/containers';
+  @import '~bootstrap/scss/grid';
+  @import '~bootstrap/scss/tables';
+  @import '~bootstrap/scss/forms';
+  @import '~bootstrap/scss/buttons';
+  @import '~bootstrap/scss/transitions';
+  @import '~bootstrap/scss/dropdown';
+  @import '~bootstrap/scss/button-group';
+  @import '~bootstrap/scss/nav';
+  @import '~bootstrap/scss/navbar';
+  @import '~bootstrap/scss/breadcrumb';
+  @import '~bootstrap/scss/accordion';
+  @import '~bootstrap/scss/pagination';
+  @import '~bootstrap/scss/badge';
+  @import '~bootstrap/scss/alert';
+  @import '~bootstrap/scss/progress';
+  @import '~bootstrap/scss/list-group';
+  @import '~bootstrap/scss/close';
+  @import '~bootstrap/scss/toasts';
+  @import '~bootstrap/scss/modal';
+  @import '~bootstrap/scss/tooltip';
+  @import '~bootstrap/scss/popover';
+  @import '~bootstrap/scss/carousel';
+  @import '~bootstrap/scss/spinners';
+  @import '~bootstrap/scss/offcanvas';
+  @import '~bootstrap/scss/placeholders';
 
-    // Required
-    @import "../../node_modules/bootstrap/scss/variables";
-    @import "../../node_modules/bootstrap/scss/variables-dark";
-    @import "../../node_modules/bootstrap/scss/maps";
-    @import "../../node_modules/bootstrap/scss/mixins";
-    @import "../../node_modules/bootstrap/scss/utilities";
-    @import "../../node_modules/bootstrap/scss/root";
-    @import "../../node_modules/bootstrap/scss/reboot";
+  // Helpers
+  @import '~bootstrap/scss/helpers';
 
-    // NOT Required
-    @import "../../node_modules/bootstrap/scss/type";
-    @import "../../node_modules/bootstrap/scss/images";
-    @import "../../node_modules/bootstrap/scss/containers";
-    @import "../../node_modules/bootstrap/scss/grid";
-    @import "../../node_modules/bootstrap/scss/tables";
-    @import "../../node_modules/bootstrap/scss/forms";
-    @import "../../node_modules/bootstrap/scss/buttons";
-    @import "../../node_modules/bootstrap/scss/transitions";
-    @import "../../node_modules/bootstrap/scss/dropdown";
-    @import "../../node_modules/bootstrap/scss/button-group";
-    @import "../../node_modules/bootstrap/scss/nav";
-    @import "../../node_modules/bootstrap/scss/navbar"; 
-    // @import "../../node_modules/bootstrap/scss/card"; //
-    @import "../../node_modules/bootstrap/scss/breadcrumb";
-    @import "../../node_modules/bootstrap/scss/accordion";
-    @import "../../node_modules/bootstrap/scss/pagination";
-    @import "../../node_modules/bootstrap/scss/badge";
-    @import "../../node_modules/bootstrap/scss/alert";
-    @import "../../node_modules/bootstrap/scss/progress";
-    @import "../../node_modules/bootstrap/scss/list-group";
-    @import "../../node_modules/bootstrap/scss/close";
-    @import "../../node_modules/bootstrap/scss/toasts";
-    @import "../../node_modules/bootstrap/scss/modal"; 
-    @import "../../node_modules/bootstrap/scss/tooltip";
-    @import "../../node_modules/bootstrap/scss/popover";
-    @import "../../node_modules/bootstrap/scss/carousel";
-    @import "../../node_modules/bootstrap/scss/spinners";
-    @import "../../node_modules/bootstrap/scss/offcanvas"; 
-    @import "../../node_modules/bootstrap/scss/placeholders";
-
-    // Helpers
-    @import "../../node_modules/bootstrap/scss/helpers";
-
-    // Utilities
-    @import "../../node_modules/bootstrap/scss/utilities/api";
-
+  // Utilities
+  @import '~bootstrap/scss/utilities/api';
 }
+
 // Infrabel core styles
-@import "../../../../1-infrabel-designsystem/src/styles.scss";
+@import '~@infrabel/infrabel-designsystem/styles';
 
 // Color Theme
-@import "theme/light";
-@import "theme/dark";
-@import "base/inf-bootstrap-variables";
+@import 'theme/light';
+@import 'theme/dark';
+@import 'base/inf-bootstrap-variables';
 
-// Infrabel theme base 
-@import "base/fonts";
+// Infrabel theme base
+@import 'base/fonts';
 
 // Custom styles
-@import "components/index";
+@import 'components/index';

@@ -3,11 +3,10 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const webpack = require('webpack');
-const { main } = require('@popperjs/core');
-
+const RtlCssPlugin = require('rtlcss-webpack-plugin');
 module.exports = {
   entry: {
-    'main': ['./src/js/entry/main.js', 'webpack-hot-middleware/client']
+    'infrabel-bootstrap': ['./src/js/entry/main.js', 'webpack-hot-middleware/client']
   },
   output: {
     filename: 'js/[name].js',
@@ -62,9 +61,18 @@ module.exports = {
     new MiniCssExtractPlugin({
       filename: 'css/[name].css'
     }),
+    new RtlCssPlugin({
+      filename: 'css/[name].rtl.css' // Custom RTL CSS file name
+    }),
     new CopyWebpackPlugin({
       patterns: [
-        { from: 'src/assets', to: 'assets' }
+        { from: 'src/assets', to: 'assets' },
+        { from: 'README.md', to: 'README.md' },
+        { from: 'CHANGELOG.md', to: 'CHANGELOG.md' },
+        { from: 'package.json', to: 'package.json' },
+        { from: 'src/js', to: 'dist/js' },
+        { from: 'src/scss', to: 'dist/scss' },
+
       ]
     }),
     new webpack.HotModuleReplacementPlugin(),
