@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-theme-primeng",
-  "version": "17.0.14",
+  "version": "17.0.16",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
