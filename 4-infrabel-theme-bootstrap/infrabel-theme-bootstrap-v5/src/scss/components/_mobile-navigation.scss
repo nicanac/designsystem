@@ -28,6 +28,11 @@
     padding-bottom: var(--spacing-m);
     padding-left: var(--main-grid-margin);
     padding-right: var(--main-grid-margin);
+    border-bottom: solid transparent 1px;
+    
+    .mobile-navigation:has(.--scrolling-y) & {
+        border-color: var(--theme-border-divider);
+    }
 
     & > *:has(input) {
       width: 100%;
