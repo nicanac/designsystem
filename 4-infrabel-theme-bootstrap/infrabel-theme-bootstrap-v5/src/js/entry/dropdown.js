@@ -16,7 +16,6 @@ export function initDropdowns() {
         for (let item of targetItems) {
             item.addEventListener('click', function(e) {
                     e.stopPropagation();
-
                     
                 });
             }

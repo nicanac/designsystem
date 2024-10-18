@@ -1,4 +1,4 @@
-// headerburger.js
+// menu.js
 
 export function initMobilemenu() {
     const burgerButton = document.getElementById('headerBurger');
