@@ -70,8 +70,8 @@
 }
 
 // Infrabel core styles
-@import '~@infrabel/infrabel-designsystem/styles';
-// @import "../../../../1-infrabel-designsystem/src/styles.scss"; // Needed for local developement
+// @import '~@infrabel/infrabel-designsystem/styles';
+@import "../../../../1-infrabel-designsystem/src/styles.scss"; // Needed for local developement
 
 // Color Theme
 @import 'theme/light';
