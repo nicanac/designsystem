@@ -20,18 +20,18 @@
         &:has(header.#{$break}\:hidden) {
             @include media('min', $break) {
 
-                &:has(.side-menu) {
+                &:has(.side-menu:not([hidden])) {
                     --main-grid-sided-padding-left: var(--side-menu-width);
                     --header-height : 0px !important;
 
                     @include media("max", "large") {
-                        &:has(.side-menu:not(.--collapsed)) {
+                        &:has(.side-menu:not([hidden]):not(.--collapsed)) {
                             --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
                         }
                     }
                 }
                 
-                &:has(.side-menu.--collapsed) {
+                &:has(.side-menu:not([hidden]).--collapsed) {
                     --side-menu-width: var(--side-menu-collapsed-width);
                     --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
                     

@@ -5,38 +5,55 @@ export function initSidemenu() {
     const toggler = document.getElementById('sideNavigationToggle');
     const logo = sideNavigation.querySelector('.appname-logo');
     const sideMenuMask = sideNavigation.querySelector('.side-menu__mask');
-
     const submenus = document.querySelectorAll('[data-js="submenuTrigger"]');
+    const inputButtons = document.querySelectorAll('.input .form-control');
 
-    // Appliquer l'état du menu à partir du localStorage
-    const isCollapsed = localStorage.getItem('sideNavigationCollapsed') === 'true';
+    const localstorageCollapsed = localStorage.getItem('sideNavigationCollapsed') === 'true';
 
-    if (isCollapsed) {
-        sideNavigation.classList.add('--collapsed');
-        logo.classList.add('appname-logo--acro');
+    const toggleNavigation = (collapse) => {
+        sideNavigation.classList.toggle('--collapsed', collapse);
+        logo.classList.toggle('appname-logo--acro', collapse);
+        localStorage.setItem('sideNavigationCollapsed', String(collapse));
+        toggler.setAttribute('aria-expanded', String(!collapse));
+
+        submenus.forEach(submenuTrigger => {
+            submenuTrigger.setAttribute('aria-expanded', 'false');
+            submenuTrigger.classList.remove('--expanded');
+            
+            const nextDropdown = submenuTrigger.nextElementSibling;
+            nextDropdown.hidden = true;
+        });
+    };
+
+    const collapseNavigation = () => toggleNavigation(true);
+    const extendNavigation = () => toggleNavigation(false);
+
+    if (localstorageCollapsed) {
+        collapseNavigation()
     } else {
-        sideNavigation.classList.remove('--collapsed');
-        logo.classList.remove('appname-logo--acro');
+        extendNavigation()
     }
 
     if (toggler) {
         toggler.addEventListener('click', () => {
-            sideNavigation.classList.toggle('--collapsed');
-
             if (sideNavigation.classList.contains('--collapsed')) {
-                logo.classList.add('appname-logo--acro');
-                localStorage.setItem('sideNavigationCollapsed', 'true');
+                extendNavigation();
             } else {
-                logo.classList.remove('appname-logo--acro');
-                localStorage.setItem('sideNavigationCollapsed', 'false');
+                collapseNavigation();
             }
         });
     }
 
     sideMenuMask.addEventListener('click', () => {
-        sideNavigation.classList.add('--collapsed');
-        logo.classList.add('appname-logo--acro');
-        localStorage.setItem('sideNavigationCollapsed', 'true');
+        collapseNavigation();
+    });
+
+    inputButtons.forEach(inputButton => {
+        inputButton.addEventListener('click', () => {
+            if (sideNavigation.classList.contains('--collapsed')) {
+                extendNavigation();
+            }
+        });
     });
 
 
@@ -49,7 +66,12 @@ export function initSidemenu() {
                 nextDropdown.hidden = !toggle;
 
                 submenuTrigger.setAttribute('aria-expanded', toggle);
-                submenuTrigger.classList.toggle('--expanded');
+                if(toggle) {
+                    submenuTrigger.classList.add('--expanded');
+                }
+                else {
+                    submenuTrigger.classList.remove('--expanded');
+                }
             }
 
         });

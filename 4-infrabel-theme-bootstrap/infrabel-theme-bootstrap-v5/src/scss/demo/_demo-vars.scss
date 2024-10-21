@@ -10,4 +10,23 @@
   &:has(.demo-menu.--collapsed) {
     --demo-side-menu-width: 5.6rem;
   }
+
+  &:has(.side-menu.--collapsed:not([hidden])) {
+    @media (min-width: 768px) {
+      --demo-side-menu-width: 5.6rem;
+    }
+  }
+
+  &:has(.side-menu:not([hidden])) {
+    --demo-side-menu-width: 0;
+  
+    @media (min-width: 768px) {
+      --demo-side-menu-width: 5.6rem;
+    }
+
+    @media (min-width: 1200px) {
+      --demo-side-menu-width: var(--side-menu-width);
+    }
+  }
+
 }
