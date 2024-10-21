@@ -4,6 +4,7 @@ export function initSidemenu() {
     const sideNavigation = document.getElementById('sideNavigation');
     const toggler = document.getElementById('sideNavigationToggle');
     const logo = sideNavigation.querySelector('.appname-logo');
+    const sideMenuMask = sideNavigation.querySelector('.side-menu__mask');
 
     const submenus = document.querySelectorAll('[data-js="submenuTrigger"]');
 
@@ -31,6 +32,13 @@ export function initSidemenu() {
             }
         });
     }
+
+    sideMenuMask.addEventListener('click', () => {
+        sideNavigation.classList.add('--collapsed');
+        logo.classList.add('appname-logo--acro');
+        localStorage.setItem('sideNavigationCollapsed', 'true');
+    });
+
 
     submenus.forEach(submenuTrigger => {
         submenuTrigger.addEventListener('click', () => {

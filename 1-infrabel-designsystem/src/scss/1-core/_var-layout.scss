@@ -15,9 +15,9 @@
     --input-height: 4.4rem;
     
 
-    // If sidemeny, apply style only when Header is not Hidden anymore
+    // If sidemenu, apply style only when Header is not Hidden anymore
     @each $break, $value in get-in-map($vars, 'breakpoints') {
-        &:has(header.#{$break}\:hidden:not([hidden])) {
+        &:has(header.#{$break}\:hidden) {
             @include media('min', $break) {
 
                 &:has(.side-menu) {

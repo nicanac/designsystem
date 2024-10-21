@@ -3,6 +3,7 @@
     margin-top: var(--spacing-s) !important;
     top: 100% !important;
     transform: none;
+
     
     &:has(.dropdown-footer) {
         padding-bottom: var(--spacing-m);
@@ -18,6 +19,13 @@
     
     @include media("min", "phone") {
     width: 35rem;
+    }
+
+    .dropup & {
+        margin-top:0 !important;
+        margin-bottom: var(--spacing-s) !important;
+        bottom: 100% !important;
+        top: auto !important;
     }
 
     .dropstart &,
