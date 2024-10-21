@@ -13,7 +13,8 @@
     }
 
     .--expanded &,
-    &.--expanded {
+    &.--expanded,
+    &.show {
         @include color-btn-transparent('active'); 
         border-color: currentColor;   
     }
@@ -38,7 +39,8 @@
     }
 
     @include media('max', 'tablet') {
-        &.p-button:is(button) {
+        &.p-button:is(button),
+        &.btn:is(button) {
             border-radius: 100rem;
             padding-left: var(--spacing-xs);
             padding-right: var(--spacing-xs);
@@ -53,7 +55,8 @@
         }
     }
 
-    .p-avatar {
+    .p-avatar,
+    .avatar {
         background-color: var(--theme-avatar-surface);
         color: var(--color-white);
     }

@@ -1,6 +1,5 @@
 export function initScrollDetect () {
         const elements = document.querySelectorAll('[data-js="scrolldetect"]');
-        console.log(elements);
       
         elements.forEach(element => {
           const scrollDirection = element.getAttribute('data-scroll-direction');
@@ -16,8 +15,6 @@ export function initScrollDetect () {
       
           // Ajouter ou retirer la classe "scrollable"
           function checkScrollable() {
-            console.log(element.scrollWidth, element.clientWidth, isScrollable());
-            
             if (isScrollable()) {
               if (scrollDirection === 'x') {
                 element.classList.add('--scrollable-x');

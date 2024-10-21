@@ -54,7 +54,6 @@
 
 .p-sidebar-content {
   padding: 0 var(--sidebar-padding);
-  // margin-right: calc(#{var(--sidebar-padding)} - var(--spacing-xl));
   padding-bottom: var(--spacing-xl);
   @include make-custom-scrollbar;
 }

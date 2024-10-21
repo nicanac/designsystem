@@ -14,6 +14,7 @@
     --side-menu-collapsed-width: 6rem;
     --input-height: 4.4rem;
     
+
     // If sidemeny, apply style only when Header is not Hidden anymore
     @each $break, $value in get-in-map($vars, 'breakpoints') {
         &:has(#{header}.#{$break}\:hidden) {
@@ -50,7 +51,7 @@
     }
 
     @include media ('min', 'desktop') {
-        &:has(header .header-menu) {
+        &:has(header .header-menu:not([hidden])) {
             --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
         }
     }

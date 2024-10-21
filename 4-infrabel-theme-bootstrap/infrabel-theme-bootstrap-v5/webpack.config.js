@@ -6,7 +6,7 @@ const webpack = require('webpack');
 const RtlCssPlugin = require('rtlcss-webpack-plugin');
 module.exports = {
   entry: {
-    'infrabel-bootstrap': ['./src/js/entry/main.js', 'webpack-hot-middleware/client']
+    'infrabel-bootstrap': ['./src/js/main.js', 'webpack-hot-middleware/client']
   },
   output: {
     filename: 'js/[name].js',

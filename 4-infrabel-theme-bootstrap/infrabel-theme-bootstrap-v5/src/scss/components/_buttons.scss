@@ -1,3 +1,5 @@
+@layer inf-button {
+
 .btn {
     @include btn-base();
     background-image: none;
@@ -22,8 +24,8 @@
     &:disabled {
         opacity: 1;
     }
+    
 } 
-
 
 .btn-icon {
     @include btn-base('circle');
@@ -62,4 +64,6 @@
 .btn-link,
 .btn.btn-link {
     @include make-btn-link;
+}
+
 }

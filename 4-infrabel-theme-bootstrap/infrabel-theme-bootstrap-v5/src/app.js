@@ -14,6 +14,7 @@ const iconsIllustrative = require('./data/icons-illustrative');
 const users = require('./data/table-users');
 const cars = require('./data/table-cars');
 const product_data = require('./data/product-data');
+const menuList = require('./data/menu-list');
 
 const liveReloadServer = livereload.createServer();
 liveReloadServer.server.once("connection", () => {
@@ -89,7 +90,7 @@ const routes = [
     { route: '/breadcrumb', title: 'Breadcrumb', page: 'pages/breadcrumb' },
     { route: '/footer', title: 'Footer', page: 'pages/footer' },
     { route: '/language-switch', title: 'Language Switch', page: 'pages/language-switch' },
-    { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header' },
+    { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header', data: {menuList} },
     { route: '/navigation-side', title: 'Navigation Side', page: 'pages/navigation-side' },
     { route: '/pagination', title: 'Pagination', page: 'pages/pagination' },
     { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table', data: {cars}  },
