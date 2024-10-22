@@ -11,6 +11,7 @@ import { initTooltips } from './entry/tooltip.js';
 import { initDropdowns } from './entry/dropdown.js';
 import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
+import { initSidemenu } from './entry/sidemenu.js';
 
 if (module.hot) {
     module.hot.accept();
@@ -30,6 +31,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMobilemenu();
     initMegaMenu();
     initMobileMegaMenu();
+    initSidemenu();
 });
 
 

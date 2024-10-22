@@ -70,6 +70,8 @@
   }
 
   &__link {
+    min-height: auto;
+    
     &:not(.p-button-link):not(.btn-link) {
       position: relative;
       display: flex;
@@ -290,7 +292,7 @@
   }
 
   &__item {
-        
+
     &:has(.--expanded) {
       border-bottom: solid var(--theme-border-divider) 1px;
       padding-bottom: var(--spacing-s);
@@ -395,7 +397,7 @@
       }
     }
 
-    .--collapsed & {
+    .--collapsed &--level-0:not(.p-button-link):not(.btn-link) {
       width: var(--menu-item-height);
       height: var(--menu-item-height);
       overflow: hidden;
@@ -433,12 +435,6 @@
         gap: var(--spacing-xs);
       }
 
-      // .side-menu__item::before {
-      //   transform: none;
-      //   left: calc(#{var(--spacing-s)} * -1);
-      //   display: block;
-      // }
-
       .side-menu__link {
         width: auto;
         display: flex;
@@ -447,10 +443,8 @@
         padding: var(--spacing-s);
         height: auto;
         min-height: auto;
+        white-space: nowrap;
 
-        // &:not(.--active):hover {
-        //   background-color: var(--theme-dropdown-menu-item-hover-surface);
-        // }
         &:has(:only-child)::after {
           display: none;
         }
@@ -458,12 +452,14 @@
     }
   }
 
-  .p-divider {
+  .p-divider,
+  .divider {
     margin-top: var(--spacing-xs);
     margin-bottom: var(--spacing-xs);
   }
 
-  &.--collapsed .p-divider { 
+  &.--collapsed .p-divider,
+  &.--collapsed .divider {
       margin: var(--spacing-xs) auto;
       height: 0px;
       width: var(--spacing-xxl);
@@ -472,7 +468,8 @@
       border-color: var(--theme-border-divider);
   }
 
-  &.--collapsed .p-inputtext {
+  &.--collapsed .p-inputtext,
+  &.--collapsed .form-control {
     width: var(--icon-button-size);
     height: var(--icon-button-size);
     border-color: transparent;
@@ -483,10 +480,12 @@
 
     &:hover {
       background-color: var(--theme-menu-item-hover-surface);
+      border-color: transparent;
     }
   }
   
-  &.--collapsed .p-inputgroup {
+  &.--collapsed .p-inputgroup,
+  &.--collapsed .input {
    .fa, .far, .fas {
     color: var(--theme-text);
    }

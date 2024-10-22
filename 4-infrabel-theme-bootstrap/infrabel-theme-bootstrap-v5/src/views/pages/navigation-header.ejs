@@ -39,7 +39,7 @@
     </div>
 
 
-    <header id="demoNavigation" class="header-navigation">
+    <header id="headerNavigation" class="header-navigation">
         <div class="header-navigation-wrapper">
             <div class="header-navigation-bar">
 
@@ -184,7 +184,7 @@
                         <span>
                             John Doe
                         </span>
-                        <i class="fas fa-caret-down" style="align-self: flex-end;"></i>
+                        <i class="fas fa-caret-down"></i>
                     </button>
                     <div class="dropdown-menu dropdown-menu--small dropdown-menu--left">
                         <div class="dropdown-list">
@@ -443,7 +443,7 @@
 
   <script>
     document.getElementById('showNavigationToggle').addEventListener('change', function () {
-        const demoNav = document.getElementById('demoNavigation');
+        const demoNav = document.getElementById('headerNavigation');
         demoNav.style.display = this.checked ? 'block' : 'none';
     });
 
@@ -455,7 +455,7 @@
     const mobile_simpleNavigation = document.getElementById('mobileSubnavigationSimple');
     const mobile_megaNavigation = document.getElementById('mobileSubnavigationMega');
 
-    // Masquer tous les contenus
+    // Hide all contents
     simpleNavigation.hidden = true;
     megaNavigation.hidden = true;
     mobile_simpleNavigation.hidden = true;
@@ -463,7 +463,6 @@
 
     radios.forEach((radio) => {
         radio.addEventListener('change', () => {
-            // Afficher le contenu en fonction de la sélection
             if (radio.id === 'subnavigation-none') {
                 simpleNavigation.hidden = true;
                 megaNavigation.hidden = true;

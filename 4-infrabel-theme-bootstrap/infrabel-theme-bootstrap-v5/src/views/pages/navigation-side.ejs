@@ -1,1 +1,384 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+        Navigation
+    </h1>
+    <h2 class="section-title --subtitle">
+        Navigation Side
+    </h2>
+    <div class="section-box">
+        <div class="form-check form-switch">
+            <div class="form-switch-container">
+                <input class="form-check-input" checked type="checkbox" id="showNavigationToggle">
+            </div>
+            <label class="form-check-label" for="showNavigationToggle">Show demo navigation</label>
+        </div>
+    </div>
+</section>
+
+
+<!-- Header -->
+<!-- //////////////////////////////////////////////////////////// -->
+<header id="headerNavigation" class="header-navigation tablet:hidden">
+    <div class="header-navigation-wrapper">
+        <div class="header-navigation-bar">
+
+            <!-- Logo -->
+            <div class="header-logo">
+                <a class="" href="#">
+                    <div class="appname-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon">
+                        <path d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path>
+                    </svg>
+                    <span class="appname-logo-title appname-logo-title--long ng-star-inserted">
+                        Design System V3
+                    </span>
+                    <span class="appname-logo-title appname-logo-title--short">
+                        DS.V3
+                    </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Header Spacer -->
+            <div class="header-navigation-spacer"></div>
+            
+            <!-- User Button -->
+            <div class="dropdown">
+                <button type="button"
+                    class="btn header-user-button" aria-label="Toggle submenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <div class="avatar">
+                        <i class="avatar-icon fa fa-user"></i>
+                    </div>
+                    <span>
+                        John Doe
+                    </span>
+                    <i class="fas fa-caret-down"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu--small dropdown-menu--left">
+                    <div class="dropdown-list">
+                        <a class="dropdown-item" href="#"><i class="fa fa-cog"></i>Preferences</a>
+                        <a class="dropdown-item" href="#"><i class="fa fa-sign-out"></i>Log out</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Button -->
+            <a href="#" class="btn btn-secondary max-large:hidden">Need help? <i class="fa fa-message-question"></i></a>
+
+            <!-- Separator -->
+            <span class="header-navigation-separator max-phone:hidden"></span>
+            
+            <!-- Language switch -->
+            <div class="form-select-container form-select-container--small max-phone:hidden">
+                <select class="form-select  border-round-m form-select--small form-select--secondary ">
+                    <option value="EN" selected>EN</option>
+                    <option value="FR">FR</option>
+                    <option value="NL">NL</option>
+                </select>
+            </div>
+            
+        
+            <!-- Burger button -->
+            <button id="headerBurger" class="header-burger desktop:hidden" aria-controls="mobileNavigation" aria-expanded="false" aria-label="Open menu">
+                <span class="header-burger-line"></span>
+                <span class="header-burger-line"></span>
+                <span class="header-burger-line"></span>
+            </button>
+        </div>  
+    </div>
+</header>
+
+
+<!-- Mobile navigation -->
+<!-- //////////////////////////////////////////////////////////// -->
+<nav id="mobileNavigation" class="mobile-navigation desktop:hidden">
+    <div class="mobile-navigation-container">
+        <div class="mobile-navigation-header">
+            <div class="input input--icon-left">
+                <i class="fa fa-search"></i>
+                <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="Search...">
+            </div>
+        </div>
+        <div class="mobile-navigation-content" data-js="scrolldetect">
+            <div id="mobileSubnavigationSimple" class="mobile-menu-main mega-menu-mobile">
+                <ul class="mega-menu-mobile__list mega-menu-mobile__list--level-0">
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0 --active">
+                            <i class="fa fa-home-blank"></i> Entry 1
+                        </a>
+                    </li> 
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <button type="button" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                            <i class="fa fa-tag"></i> Entry 2
+                        </button>
+                        
+                            <div class="mega-menu-mobile__submenu-wrapper mega-menu-mobile__submenu-wrapper--level-0" hidden>
+                                <div class="mega-menu-mobile__submenu-wrapper__content--level-0">
+                                    <ul class="mega-menu-mobile__list header-menu__list--level-1" >
+                                        
+                                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-1 active">
+                                            <a href="/" class="
+                                                mega-menu-mobile__link 
+                                                mega-menu-mobile__link--level-1 
+                                                ">
+                                                Sub entry 1
+                                            </a>
+                                        </li>
+                                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-1">
+                                            <a href="/" class="
+                                                mega-menu-mobile__link 
+                                                mega-menu-mobile__link--level-1 
+                                                ">
+                                                Sub entry 2
+                                            </a>
+                                        </li>
+                                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-1">
+                                            <a href="/" class="
+                                                mega-menu-mobile__link 
+                                                mega-menu-mobile__link--level-1 
+                                                ">
+                                                Sub entry 3
+                                            </a>
+                                        </li>
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                    </li>
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                            <i class="fa fa-person-walking-luggage"></i> Entry 3
+                        </a>
+                    </li>
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <h2 class="mega-menu-mobile__title">Section title</h2>
+                    </li>
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                            <i class="fa fa-gauge"></i> Entry 4
+                        </a>
+                    </li>
+                    <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                        <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                            <i class="fa fa-boxes-packing"></i> Entry 5
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="mobile-menu-footer">
+                <ul class="mega-menu-mobile__list mega-menu-mobile__list--footer">
+                    <li>
+                        <a href="#" class="mega-menu-mobile__link">
+                            <i class="fa fa-bell"></i>
+                            Notifications
+                            <div class="notification-badge ml-auto">2</div>
+                        </a>
+                    </li>
+                </ul>
+                <div class="flex-align-center justify-content-between py-s mb-m">
+                    <span class="text-small">Color Theme</span>
+                    <div class="theme-switch">
+                        <input id="themeSwitch" type="checkbox" checked aria-label="Theme switch">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</nav>
+
+<!-- Side Navigaiton -->
+<!-- //////////////////////////////////////////////////////////// -->
+<nav id="sideNavigation" class="side-menu max-tablet:hidden ">
+    <div class="side-menu__container">
+
+        <div class="side-menu__header">
+            <!-- Logo -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <div class="side-menu__logo">
+                <div class="appname-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon">
+                        <path d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path>
+                    </svg>
+                    <span class="appname-logo-title appname-logo-title--short">
+                        DS.V3
+                    </span>
+                    <span class="appname-logo-code">
+                        DS.3
+                    </span>
+                </div>
+            </div>
+
+            <!-- Toggle Button -->
+            <!-- //////////////////////////////////////////////////////////// -->
+            <button id="sideNavigationToggle" class="btn btn-secondary btn-icon-text side-menu__toggle" aria-label="Toggle menu"><i class="far fa-chevron-left "></i>
+            </button>
+        </div>
+
+        <div class="side-menu__main">
+
+            <!-- Searh Input -->
+            <div class="input mt-s input--icon-left">
+                <i class="fa fa-search"></i>
+                <input type="text" class="form-control" id="exampleFormControlInput2" placeholder="Search...">
+            </div>
+            
+            <!-- Notifications -->
+            <div class="side-menu__item">
+                <a href="#" class="side-menu__link side-menu__link--level-0 ">
+                    <i class="fa fa-bell"></i>
+                    <div class="flex gap-s">
+                        Notifications
+                        <div class="notification-badge ml-auto">2</div>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- Divider -->
+            <hr class="divider divider-horizontal">
+            
+            <!-- Menu links list -->
+            <ul class="side-menu__list side-menu__list--level-0">
+                <!-- Level 1 -->
+                <li class="side-menu__item side-menu__item--level-0">
+                    <a href="#" class="side-menu__link side-menu__link--level-0 --active">
+                        <i class="fa fa-home-blank"></i> Entry 1
+                    </a>
+                </li>
+                <li class="side-menu__item side-menu__item--level-0">
+                    
+                    <!-- Level 2 -->
+                    <!-- Submenu -->
+                    <button type="button" class="side-menu__link side-menu__link--level-0" aria-label="Toggle submenu" data-js="submenuTrigger" aria-expanded="false">
+                        <i class="fa fa-tag"></i> Entry 2
+                    </button>
+                   
+                    <div class="side-menu__submenu-wrapper side-menu__submenu-wrapper--level-0" data-js="submenu" hidden>
+                        <div class="side-menu__submenu-wrapper__content--level-0">
+                            <ul class="side-menu__list side-menu__list--level-1">
+                                <li class="side-menu__item side-menu__item--level-1">
+                                    <a class="side-menu__link side-menu__link--level-1 --active" href="#">
+                                        <span>Sub entry 1</span>
+                                    </a>
+                                </li>
+                                <li class="side-menu__item side-menu__item--level-1">
+                                    <a class="side-menu__link side-menu__link--level-1" href="#">
+                                        <span>Sub entry 2</span>
+                                    </a>
+                                </li>
+                                <li class="side-menu__item side-menu__item--level-1">
+                                    <a class="side-menu__link side-menu__link--level-1" href="#">
+                                        <span>Sub entry 3</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+                <!-- Level 1 -->
+                <li class="side-menu__item side-menu__item--level-0">
+                    <a href="#" class="side-menu__link side-menu__link--level-0">
+                        <i class="fa fa-person-walking-luggage"></i> Entry 3
+                    </a>
+                </li>
+                <li class="side-menu__item side-menu__item--level-0">
+                    <h2 class="side-menu__title">
+                        Section title
+                    </h2>
+                </li>
+                <li class="side-menu__item side-menu__item--level-0">
+                    <a href="#" class="side-menu__link side-menu__link--level-0">
+                        <i class="fa fa-gauge"></i> Entry 4
+                    </a>
+                </li>
+                <li class="side-menu__item side-menu__item--level-0">
+                    <a href="#" class="side-menu__link side-menu__link--level-0">
+                        <i class="fa fa-boxes-packing"></i> Entry 5
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+
+        <!-- Side Menu Footer -->
+        <!-- //////////////////////////////////////////////////////////// -->
+        <div class="side-menu__footer  flex flex-column gap-s ">
+
+            <!-- Theme switch -->
+            <div class="flex-align-center justify-content-between py-m collapsed-hidden">
+                <span class="text-small collapsed-hidden">Color theme</span>
+                <div class="theme-switch">
+                    <input id="themeSwitch" type="checkbox" checked aria-label="Theme switch">
+                </div>
+            </div>
+            
+            <div class="flex-align-center justify-content-between gap-s">
+                <!-- User menu -->
+                <div class="dropdown">
+                    <button type="button" class="btn header-user-button w-100" aria-label="Toggle submenu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <div class="avatar">
+                            <i class="avatar-icon fa fa-user"></i>
+                        </div>
+                        <span>
+                            John Doe
+                        </span>
+                        <i class="fas fa-caret-down"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu--small dropdown-menu--left">
+                        <div class="dropdown-list">
+                            <a class="dropdown-item" href="#"><i class="fa fa-cog"></i>Preferences</a>
+                            <a class="dropdown-item" href="#"><i class="fa fa-sign-out"></i>Log out</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lang switch -->
+                <div class="form-select-container form-select-container--small collapsed-hidden ">
+                    <select class="form-select border-round-m form-select--small form-select--secondary" data-position="up">
+                        <option value="EN" selected>EN</option>
+                        <option value="FR">FR</option>
+                        <option value="NL">NL</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Close Mask -->
+        <!-- //////////////////////////////////////////////////////////// -->
+        <div class="side-menu__mask"></div>
+    </div>
+</nav>
+
+
+<script>
+    const sideNav = document.getElementById('sideNavigation');
+    const headerNav = document.getElementById('sideNavigation');
+    const demoappMenu = document.getElementById('demoMenu');
+    const demoappHeader = document.querySelector('.header-navigation');
+    
+    const demoToggler = document.getElementById('showNavigationToggle');
+
+    function handleToggle(input) {
+        if(input.checked) {
+            
+            demoappHeader.setAttribute('hidden', '');
+            demoappMenu.setAttribute('hidden', '');
+            sideNav.removeAttribute('hidden');
+            headerNav.removeAttribute('hidden');
+        }
+        else {
+            demoappHeader.removeAttribute('hidden');
+            demoappMenu.removeAttribute('hidden');
+            sideNav.setAttribute('hidden', '');
+            headerNav.setAttribute('hidden', '');
+        }
+
+    }
+
+
+    handleToggle(demoToggler) ;
+   
+    demoToggler.addEventListener('change', function () {
+        handleToggle(this) ;
+    });
+  </script>

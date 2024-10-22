@@ -21,7 +21,8 @@ body {
   display: flex;
   padding-bottom: var(--spacing-section-l);
 
-  &:has(.demo-menu) {
+  &:has(.demo-menu),
+  &:has(.side-menu ) {
     padding-left: var(--demo-side-menu-width);
   }
 
