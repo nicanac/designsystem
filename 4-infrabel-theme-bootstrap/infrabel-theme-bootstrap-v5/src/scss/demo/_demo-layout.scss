@@ -15,6 +15,16 @@ body {
     }
 }
 
+.demo-body-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1000;
+  background-color: var(--theme-bg-page);
+  padding-top: var(--header-height);
+}
 
 .demo-page-container {
   position: relative;
