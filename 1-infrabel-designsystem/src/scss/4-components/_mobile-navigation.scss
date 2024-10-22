@@ -39,7 +39,7 @@
     display: flex;
     flex-direction: column;
     @include make-custom-scrollbar;
-    padding-top: 0;
+    padding-top: var(--spacing-m);
     padding-left: var(--main-grid-margin);
     padding-right: var(--main-grid-margin);
     padding-bottom: var(--spacing-xl);

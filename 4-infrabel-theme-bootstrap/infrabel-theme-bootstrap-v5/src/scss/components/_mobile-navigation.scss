@@ -25,6 +25,10 @@
 
 .mobile-navigation-content {
     @include mobile-navigation-content;
+
+    &:has(.mobile-navigation-header) {
+        padding-top: 0;
+    }
 }
 
 .mobile-menu-footer {
