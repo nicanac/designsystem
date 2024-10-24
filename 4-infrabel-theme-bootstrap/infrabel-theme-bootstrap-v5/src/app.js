@@ -60,6 +60,8 @@ const renderPage = (route, title, page, data) => {
 const routes = [
     { route: '/', title: 'Home', page: 'pages/home' },
     { route: '/accordion', title: 'Accordion', page: 'pages/accordion' },
+    { route: '/app-layout-centered', title: 'App centered layout', page: 'pages/app-layout-centered' },
+    { route: '/app-layout-sidebar', title: 'App sidebar layout', page: 'pages/app-layout-sidebar' },
     { route: '/buttons', title: 'Buttons', page: 'pages/buttons' },
     { route: '/nav', title: 'Nav', page: 'pages/navigation' },
     { route: '/app-name', title: 'App Name', page: 'pages/app-name'},
