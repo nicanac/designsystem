@@ -16,6 +16,12 @@
         }
     }
 
+    @if ($properties == 'small') {
+        @include media('min', 'phone') {
+            grid-template-columns: repeat(auto-fill, minmax(23rem, 1fr));
+        }
+    }
+    
     @else if($properties == 'fluid') {
         grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
     }
