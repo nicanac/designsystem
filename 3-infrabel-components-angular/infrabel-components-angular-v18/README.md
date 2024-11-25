@@ -517,6 +517,5 @@ export class CarouselComponent {
     return elements;
   }
 }
-
-
 ```
+For more examples of Infrabel usage and configurations, check out the [PrimeNG Infrabel Demo Page](https://tst-example.infrabel.be/designsystemng/).

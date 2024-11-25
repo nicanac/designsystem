@@ -622,7 +622,7 @@ export class AccordionComponent {
 
 ```
 For more examples and instructions, please visit [PrimeNG Installation](https://primeng.org/installation).  
-For Infrabel usage and configurations, check out the [PrimeNG Infrabel Demo Page](https://tst-example.infrabel.be/designsystemng/).
+For more examples of Infrabel usage and configurations, check out the [PrimeNG Infrabel Demo Page](https://tst-example.infrabel.be/designsystemng/).
 
 ## 6. Example `tsconfig.json` Configuration
 
