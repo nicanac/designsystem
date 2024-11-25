@@ -2,13 +2,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { InputSwitchModule } from 'primeng/inputswitch';
-import { InfTemplateDirective } from '../../../../../infrabel-components-angular/src/lib/inf-template/inf-template.directive';
-import {
-  ActionMenuComponent,
-  InfMenuItem,
-  LabelTextDirective,
-  OverlayDirective,
-} from '../../../../../infrabel-components-angular/src/public-api';
+import { InfMenuItem, InfTemplateDirective, LabelTextDirective, OverlayDirective, ActionMenuComponent } from '@infrabel/infrabel-components-angular/src/public-api';
+
 
 @Component({
   selector: 'demo-action-menu',
