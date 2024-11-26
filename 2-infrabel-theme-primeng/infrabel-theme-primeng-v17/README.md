@@ -7,11 +7,11 @@ The Custom PrimeNG Library allows for quicker, more efficient development, combi
       + [Windows:](#windows)
       + [Linux/Mac:](#linuxmac)
    * [3. Install the PrimeNG package](#3\.-install-the-primeng-package)
-   * [4. Configure `angular.json`](#4\.-configure-angularjson)
+   * [4. Configure `angular.json`](#4\.-configure-%60angular\.json%60)
       + [Add to "assets":](#add-to-assets)
       + [Add to "styles":](#add-to-styles)
-   * [5. Usage](#5\.-usage)
-   * [6. Example `tsconfig.json` Configuration](#6\.-example-tsconfigjson-configuration)
+   * [5. Usage](#5.-usage)
+   * [6. Example `tsconfig.json` Configuration](#6\.-example-%60tsconfig\.json%60-configuration)
 
 
 

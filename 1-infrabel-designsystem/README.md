@@ -8,9 +8,9 @@ The **Infrabel Design System** is an all-in-one style library that will make sur
    * [Linux/Mac:](#linuxmac)
 - [2. Install and Usage](#2\.-install-and-usage)
    * [1. NPM Install](#1\.-npm-install)
-   * [2. Angular Configuration (`angular.json`)](#2\.-angular-configuration-angularjson)
+   * [2. Angular Configuration (`angular.json`)](#2\.-angular-configuration-%60angular\.json%60)
    * [3. Usage in Plain HTML](#3\.-usage-in-plain-html)
-- [4. Documentation](#4\.-documentation)
+- [3. Documentation](#3\.-documentation)
 
 
 
@@ -646,7 +646,7 @@ To use the design system in plain HTML:
 > _Note:_ If using CSS, change `src/styles.scss` to `src/styles.min.css`.
 
 
-## 4. Documentation
+## 3. Documentation
 
 For detailed documentation, refer to the following resources:
 
