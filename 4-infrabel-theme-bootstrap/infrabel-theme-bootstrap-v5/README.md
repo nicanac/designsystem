@@ -155,7 +155,7 @@ To use the bootstrap in plain HTML:
    Install the Infrabel bootstrap using NPM:
 
    ```bash
-   npm i @infrabel/infrabel-bootstrap
+   npm i @infrabel/infrabel-theme-bootstrap
    ```
 
 2. **Include the CSS:**
@@ -165,7 +165,7 @@ To use the bootstrap in plain HTML:
    ```html
    <link
      rel="stylesheet"
-     href="node_modules/@infrabel/infrabel-bootstrap/dist/scss/styles.scss",
+     href="node_modules/@infrabel/infrabel-theme-bootstrap/dist/scss/styles.scss",
    />
     <script src="node_modules/@infrabel/infrabel-theme-bootstrap/dist/js/main.js" crossorigin="anonymous"></script>
    ```
@@ -181,7 +181,7 @@ To use the bootstrap in plain HTML:
     <title>Infrabel Bootstrap demo</title>
    <link
      rel="stylesheet"
-     href="node_modules/@infrabel/infrabel-bootstrap/dist/scss/styles.scss",
+     href="node_modules/@infrabel/infrabel-theme-bootstrap/dist/scss/styles.scss",
    />
   </head>
   <body>
