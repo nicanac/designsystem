@@ -192,8 +192,6 @@
 
     function checkScrollable() {
       const isScrollable = tabScroller.scrollWidth > tabScroller.clientWidth;
-      console.log(isScrollable, tabScroller.scrollWidth, tabScroller.clientWidth);
-      
 
       if (isScrollable) {
         prevButton.classList.remove('hidden');
@@ -210,7 +208,6 @@
 
     function updateButtons() {
       const maxScrollLeft = tabScroller.scrollWidth - tabScroller.clientWidth;
-        console.log('update button', tabScroller.scrollLeft);
         
       if (tabScroller.scrollLeft === 0) {
         prevButton.classList.add('hidden');

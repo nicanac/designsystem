@@ -22,7 +22,6 @@
 // Texts
 // ----------------------------------------------------------------
 @mixin text-base {
-  // font-family: var(--font-family-main);
   font-weight: 400;
 }
 
@@ -85,15 +84,28 @@ p {
 }
 
 
-strong, b, .bold {
+strong, b {
   font-weight: 600;
+}
+
+.bold {
+  font-weight: 600 !important;
 }
 
 .bolder,
 strong.bolder,
 b.bolder {
-  font-weight: 700;
+  font-weight: 700 !important;
 }
+
+.text-large {
+  @include text-large;
+}
+
+.text-default {
+  @include text-default;
+}
+
 .text-small {
   @include text-small;
 }

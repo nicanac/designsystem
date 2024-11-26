@@ -94,7 +94,8 @@
   }
 
   &__toggle {
-    &:is(button).p-button.p-button-icon-only {
+    &:is(button).p-button.p-button-icon-only,
+    &:is(button).btn.btn-icon-text {
       position: absolute;
       top: 0;
       left: 100%;
@@ -103,6 +104,13 @@
       height: 3.2rem;
       flex-grow: 0;
       padding: 0;
+      background-color: var(--theme-button-transparent-surface-hover);
+      border: solid 1px transparent;
+      font-size: var(--fz-text-m);
+
+      &:hover {
+        border-color: currentColor;
+      }
 
       .--collapsed & {
         transform: translate(#{var(--spacing-s)}, 0);

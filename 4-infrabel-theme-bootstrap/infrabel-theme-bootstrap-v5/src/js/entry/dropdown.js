@@ -3,8 +3,6 @@ export function initDropdowns() {
     for (let dropdown of dropdowns) {
 
         dropdown.addEventListener('click', function(e) {
-            console.log(e.target.classList);
-
             if(e.target.classList.contains('dropdown-menu') ||
             e.target.classList.contains('dropdown-footer') ||
             e.target.classList.contains('dropdown-header') ||
@@ -18,7 +16,6 @@ export function initDropdowns() {
         for (let item of targetItems) {
             item.addEventListener('click', function(e) {
                     e.stopPropagation();
-
                     
                 });
             }

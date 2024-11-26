@@ -1,52 +1,55 @@
 // variables
 // --------------------------
 
-$fa-css-prefix          : fa !default;
-$fa-style               : 900 !default;
-$fa-style-family        : "Font Awesome 6 Pro" !default;
+$fa-css-prefix            : fa !default;
+$fa-style                 : 900 !default;
+$fa-style-family          : "Font Awesome 6 Pro" !default;
 
-$fa-display             : inline-block !default;
+$fa-icon-property         : --fa;
+$fa-duotone-icon-property : --fa--fa;
 
-$fa-fw-width            : fa-divide(20em, 16) !default;
-$fa-inverse             : #fff !default;
+$fa-display               : inline-block !default;
 
-$fa-border-color        : #eee !default;
-$fa-border-padding      : .2em .25em .15em !default;
-$fa-border-radius       : .1em !default;
-$fa-border-style        : solid !default;
-$fa-border-width        : .08em !default;
+$fa-fw-width              : fa-divide(20em, 16) !default;
+$fa-inverse               : #fff !default;
 
-$fa-size-scale-2xs      : 10 !default;
-$fa-size-scale-xs       : 12 !default;
-$fa-size-scale-sm       : 14 !default;
-$fa-size-scale-base     : 16 !default;
-$fa-size-scale-lg       : 20 !default;
-$fa-size-scale-xl       : 24 !default;
-$fa-size-scale-2xl      : 32 !default;
+$fa-border-color          : #eee !default;
+$fa-border-padding        : .2em .25em .15em !default;
+$fa-border-radius         : .1em !default;
+$fa-border-style          : solid !default;
+$fa-border-width          : .08em !default;
+
+$fa-size-scale-2xs        : 10 !default;
+$fa-size-scale-xs         : 12 !default;
+$fa-size-scale-sm         : 14 !default;
+$fa-size-scale-base       : 16 !default;
+$fa-size-scale-lg         : 20 !default;
+$fa-size-scale-xl         : 24 !default;
+$fa-size-scale-2xl        : 32 !default;
 
 $fa-sizes: (
-  "2xs"                 : $fa-size-scale-2xs,
-  "xs"                  : $fa-size-scale-xs,
-  "sm"                  : $fa-size-scale-sm,
-  "lg"                  : $fa-size-scale-lg,
-  "xl"                  : $fa-size-scale-xl,
-  "2xl"                 : $fa-size-scale-2xl
+  "2xs"                   : $fa-size-scale-2xs,
+  "xs"                    : $fa-size-scale-xs,
+  "sm"                    : $fa-size-scale-sm,
+  "lg"                    : $fa-size-scale-lg,
+  "xl"                    : $fa-size-scale-xl,
+  "2xl"                   : $fa-size-scale-2xl
 ) !default;
 
-$fa-li-width            : 2em !default;
-$fa-li-margin           : $fa-li-width * fa-divide(5, 4) !default;
+$fa-li-width              : 2em !default;
+$fa-li-margin             : $fa-li-width * fa-divide(5, 4) !default;
 
-$fa-pull-margin         : .3em !default;
+$fa-pull-margin           : .3em !default;
 
-$fa-primary-opacity     : 1 !default;
-$fa-secondary-opacity   : .4 !default;
+$fa-primary-opacity       : 1 !default;
+$fa-secondary-opacity     : .4 !default;
 
-$fa-stack-vertical-align: middle !default;
-$fa-stack-width         : ($fa-fw-width * 2) !default;
-$fa-stack-z-index       : auto !default;
+$fa-stack-vertical-align  : middle !default;
+$fa-stack-width           : ($fa-fw-width * 2) !default;
+$fa-stack-z-index         : auto !default;
 
-$fa-font-display        : block !default;
-$fa-font-path           : "../webfonts" !default;
+$fa-font-display          : block !default;
+$fa-font-path             : "../webfonts" !default;
 
 $fa-var-address-book: \f2b9;
 $fa-var-contact-book: \f2b9;
@@ -202,6 +205,8 @@ $fa-var-book-open: \f518;
 $fa-var-bookmark: \f02e;
 $fa-var-bookmark-slash: \e0c2;
 $fa-var-books: \f5db;
+$fa-var-border-top-left: \f853;
+$fa-var-border-style: \f853;
 $fa-var-box-archive: \f187;
 $fa-var-archive: \f187;
 $fa-var-box-open: \f49e;
@@ -213,6 +218,7 @@ $fa-var-bridge-lock: \e4cc;
 $fa-var-bridge-suspension: \e4cd;
 $fa-var-brightness: \e0c9;
 $fa-var-brightness-low: \e0ca;
+$fa-var-browser: \f37e;
 $fa-var-building: \f1ad;
 $fa-var-building-columns: \f19c;
 $fa-var-bank: \f19c;
@@ -350,6 +356,7 @@ $fa-var-cloud-upload: \f0ee;
 $fa-var-cloud-upload-alt: \f0ee;
 $fa-var-cloud-rain: \f73d;
 $fa-var-cloud-slash: \e137;
+$fa-var-code: \f121;
 $fa-var-code-simple: \e13d;
 $fa-var-comment-dots: \f4ad;
 $fa-var-commenting: \f4ad;
@@ -371,6 +378,7 @@ $fa-var-desktop: \f390;
 $fa-var-desktop-alt: \f390;
 $fa-var-display: \e163;
 $fa-var-display-chart-up: \e5e3;
+$fa-var-distribute-spacing-vertical: \e366;
 $fa-var-dog: \f6d3;
 $fa-var-dolly: \f472;
 $fa-var-dolly-box: \f472;
@@ -400,6 +408,7 @@ $fa-var-ear-listen: \f2a2;
 $fa-var-assistive-listening-systems: \f2a2;
 $fa-var-earth-europe: \f7a2;
 $fa-var-globe-europe: \f7a2;
+$fa-var-eclipse: \f749;
 $fa-var-eject: \f052;
 $fa-var-elevator: \e16d;
 $fa-var-ellipsis-stroke: \f39b;
@@ -476,6 +485,7 @@ $fa-var-folder-open: \f07c;
 $fa-var-folder-plus: \f65e;
 $fa-var-folder-xmark: \f65f;
 $fa-var-folder-times: \f65f;
+$fa-var-font-case: \f866;
 $fa-var-forward: \f04e;
 $fa-var-forward-fast: \f050;
 $fa-var-fast-forward: \f050;
@@ -618,6 +628,7 @@ $fa-var-objects-align-top: \e3c0;
 $fa-var-objects-column: \e3c1;
 $fa-var-octagon-exclamation: \e204;
 $fa-var-oil-can: \f613;
+$fa-var-palette: \f53f;
 $fa-var-panel-fire: \e42f;
 $fa-var-paper-plane-top: \e20a;
 $fa-var-paper-plane-alt: \e20a;
@@ -630,6 +641,9 @@ $fa-var-pause: \f04c;
 $fa-var-paw-simple: \f701;
 $fa-var-paw-alt: \f701;
 $fa-var-pen: \f304;
+$fa-var-pen-nib: \f5ad;
+$fa-var-pen-paintbrush: \f618;
+$fa-var-pencil-paintbrush: \f618;
 $fa-var-pen-to-square: \f044;
 $fa-var-edit: \f044;
 $fa-var-percent: \25;
@@ -661,6 +675,7 @@ $fa-var-arrow-alt-from-left: \f347;
 $fa-var-right-to-line: \f34c;
 $fa-var-arrow-alt-to-right: \f34c;
 $fa-var-road-barrier: \e562;
+$fa-var-rocket: \f135;
 $fa-var-rotate: \f2f1;
 $fa-var-sync-alt: \f2f1;
 $fa-var-rotate-left: \f2ea;
@@ -677,6 +692,8 @@ $fa-var-ruler-horizontal: \f547;
 $fa-var-ruler-vertical: \f548;
 $fa-var-scanner-image: \f8f3;
 $fa-var-seat-airline: \e244;
+$fa-var-shield: \f132;
+$fa-var-shield-blank: \f132;
 $fa-var-shield-check: \f2f7;
 $fa-var-shredder: \f68a;
 $fa-var-shuffle: \f074;
@@ -742,6 +759,9 @@ $fa-var-medkit: \f0fa;
 $fa-var-sun: \f185;
 $fa-var-sun-bright: \e28f;
 $fa-var-sun-alt: \e28f;
+$fa-var-swatchbook: \f5c3;
+$fa-var-symbols: \f86e;
+$fa-var-icons-alt: \f86e;
 $fa-var-table: \f0ce;
 $fa-var-tablet: \f3fb;
 $fa-var-tablet-android: \f3fb;
@@ -1153,6 +1173,8 @@ $fa-icons: (
   "bookmark": $fa-var-bookmark,
   "bookmark-slash": $fa-var-bookmark-slash,
   "books": $fa-var-books,
+  "border-top-left": $fa-var-border-top-left,
+  "border-style": $fa-var-border-style,
   "box-archive": $fa-var-box-archive,
   "archive": $fa-var-archive,
   "box-open": $fa-var-box-open,
@@ -1164,6 +1186,7 @@ $fa-icons: (
   "bridge-suspension": $fa-var-bridge-suspension,
   "brightness": $fa-var-brightness,
   "brightness-low": $fa-var-brightness-low,
+  "browser": $fa-var-browser,
   "building": $fa-var-building,
   "building-columns": $fa-var-building-columns,
   "bank": $fa-var-bank,
@@ -1301,6 +1324,7 @@ $fa-icons: (
   "cloud-upload-alt": $fa-var-cloud-upload-alt,
   "cloud-rain": $fa-var-cloud-rain,
   "cloud-slash": $fa-var-cloud-slash,
+  "code": $fa-var-code,
   "code-simple": $fa-var-code-simple,
   "comment-dots": $fa-var-comment-dots,
   "commenting": $fa-var-commenting,
@@ -1322,6 +1346,7 @@ $fa-icons: (
   "desktop-alt": $fa-var-desktop-alt,
   "display": $fa-var-display,
   "display-chart-up": $fa-var-display-chart-up,
+  "distribute-spacing-vertical": $fa-var-distribute-spacing-vertical,
   "dog": $fa-var-dog,
   "dolly": $fa-var-dolly,
   "dolly-box": $fa-var-dolly-box,
@@ -1351,6 +1376,7 @@ $fa-icons: (
   "assistive-listening-systems": $fa-var-assistive-listening-systems,
   "earth-europe": $fa-var-earth-europe,
   "globe-europe": $fa-var-globe-europe,
+  "eclipse": $fa-var-eclipse,
   "eject": $fa-var-eject,
   "elevator": $fa-var-elevator,
   "ellipsis-stroke": $fa-var-ellipsis-stroke,
@@ -1427,6 +1453,7 @@ $fa-icons: (
   "folder-plus": $fa-var-folder-plus,
   "folder-xmark": $fa-var-folder-xmark,
   "folder-times": $fa-var-folder-times,
+  "font-case": $fa-var-font-case,
   "forward": $fa-var-forward,
   "forward-fast": $fa-var-forward-fast,
   "fast-forward": $fa-var-fast-forward,
@@ -1569,6 +1596,7 @@ $fa-icons: (
   "objects-column": $fa-var-objects-column,
   "octagon-exclamation": $fa-var-octagon-exclamation,
   "oil-can": $fa-var-oil-can,
+  "palette": $fa-var-palette,
   "panel-fire": $fa-var-panel-fire,
   "paper-plane-top": $fa-var-paper-plane-top,
   "paper-plane-alt": $fa-var-paper-plane-alt,
@@ -1581,6 +1609,9 @@ $fa-icons: (
   "paw-simple": $fa-var-paw-simple,
   "paw-alt": $fa-var-paw-alt,
   "pen": $fa-var-pen,
+  "pen-nib": $fa-var-pen-nib,
+  "pen-paintbrush": $fa-var-pen-paintbrush,
+  "pencil-paintbrush": $fa-var-pencil-paintbrush,
   "pen-to-square": $fa-var-pen-to-square,
   "edit": $fa-var-edit,
   "percent": $fa-var-percent,
@@ -1612,6 +1643,7 @@ $fa-icons: (
   "right-to-line": $fa-var-right-to-line,
   "arrow-alt-to-right": $fa-var-arrow-alt-to-right,
   "road-barrier": $fa-var-road-barrier,
+  "rocket": $fa-var-rocket,
   "rotate": $fa-var-rotate,
   "sync-alt": $fa-var-sync-alt,
   "rotate-left": $fa-var-rotate-left,
@@ -1628,6 +1660,8 @@ $fa-icons: (
   "ruler-vertical": $fa-var-ruler-vertical,
   "scanner-image": $fa-var-scanner-image,
   "seat-airline": $fa-var-seat-airline,
+  "shield": $fa-var-shield,
+  "shield-blank": $fa-var-shield-blank,
   "shield-check": $fa-var-shield-check,
   "shredder": $fa-var-shredder,
   "shuffle": $fa-var-shuffle,
@@ -1693,6 +1727,9 @@ $fa-icons: (
   "sun": $fa-var-sun,
   "sun-bright": $fa-var-sun-bright,
   "sun-alt": $fa-var-sun-alt,
+  "swatchbook": $fa-var-swatchbook,
+  "symbols": $fa-var-symbols,
+  "icons-alt": $fa-var-icons-alt,
   "table": $fa-var-table,
   "tablet": $fa-var-tablet,
   "tablet-android": $fa-var-tablet-android,

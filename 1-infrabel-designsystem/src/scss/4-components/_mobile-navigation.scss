@@ -1,0 +1,56 @@
+@mixin mobile-navigation-container {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    z-index: zindex('mobile-menu') !important;
+    max-width: 100%;
+    height: calc(100dvh - var(--header-height));
+    outline: none;
+    background-color: var(--theme-menu-surface);
+    box-shadow: none;
+    transition: all 0.4s ease;
+}
+
+
+@mixin mobile-navigation-header {
+    padding-top: var(--spacing-l);
+    padding-bottom: var(--spacing-m);
+    padding-left: var(--main-grid-margin);
+    padding-right: var(--main-grid-margin);
+
+    
+    & > *:has(input) {
+      width: 100%;
+    }
+
+    &:empty,
+    &:has(.p-sidebar-close:only-child) {
+      display: none;
+
+      & + * {
+        padding-top: var(--spacing-m);
+      }
+    }
+}
+
+
+@mixin mobile-navigation-content {
+    display: flex;
+    flex-direction: column;
+    @include make-custom-scrollbar;
+    padding-top: var(--spacing-m);
+    padding-left: var(--main-grid-margin);
+    padding-right: var(--main-grid-margin);
+    padding-bottom: var(--spacing-xl);
+
+    flex-grow: 1;
+
+    @include touch-device {
+        @include hide-scrollbar;
+    }
+
+    & > * {
+        width: 100%;
+    }
+}

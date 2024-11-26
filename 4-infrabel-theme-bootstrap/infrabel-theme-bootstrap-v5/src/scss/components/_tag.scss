@@ -22,10 +22,15 @@
     }
 
     &:not(:disabled) {
-        cursor: pointer;
+        &:has(input[type="checkbox"]),
+        &:is(a),
+        &:is(button) {
 
-        &:hover {
-            @include make-tag('hover');
+            cursor: pointer;
+            
+            &:hover {
+                @include make-tag('hover');
+            }
         }
     }
   

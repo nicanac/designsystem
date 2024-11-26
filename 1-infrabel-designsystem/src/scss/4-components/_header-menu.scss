@@ -21,7 +21,8 @@
     height: auto;
   }
 
-  &:has(.p-button-link):last-child {
+  &:has(.p-button-link):last-child,
+  &:has(.btn-link):last-child {
     margin-top: var(--spacing-xs);
   }
 }
@@ -56,6 +57,7 @@
   
       &:focus-visible {
         background-color: transparent;
+        @include button-focus;
       }
   
       .fa-chevron-down {
@@ -111,7 +113,7 @@
       }
   }
 
-  &--level-2:not(.p-button-link) {
+  &--level-2:not(.p-button-link):not(.btn-link) {
       text-decoration: none;
       color: inherit;
       @include text-small;
@@ -134,7 +136,8 @@
         @include button-focus;
       }
 
-      &.p-button.p-button-link {
+      &.p-button.p-button-link,
+      &.btn-link {
         margin-left: 0;
         margin-top: var(--spacing-xs);
         padding: 0;
@@ -165,6 +168,7 @@
     padding-bottom: var(--spacing-xxl);
     background-color: var(--theme-menu-surface);
     border-bottom: var(--theme-border-divider) solid 1px;
+    z-index: -1;
   }
 }  
 

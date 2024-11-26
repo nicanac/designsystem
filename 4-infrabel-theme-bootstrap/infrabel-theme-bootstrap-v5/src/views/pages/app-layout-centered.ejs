@@ -1,0 +1,188 @@
+<div class="demo-body-frame">
+    <!-- App layout -->
+    
+    <!-- Header -->
+    <!-- //////////////////////////////////////////////////////////// -->
+    <header id="headerNavigation" class="header-navigation">
+        <div class="header-navigation-wrapper">
+            <div class="header-navigation-bar">
+
+                <!-- Logo -->
+                <div class="header-logo">
+                    <a class="" href="#">
+                        <div class="appname-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" width="26" height="26" fill="none" class="appname-logo-icon">
+                            <path d="M14.005 0 5.683 26H0L8.354 0h5.65ZM25.887 0l-8.354 26h-5.65l8.353-26h5.65Z"></path>
+                        </svg>
+                        <span class="appname-logo-title appname-logo-title--long ng-star-inserted">
+                            My Application
+                        </span>
+                        <span class="appname-logo-title appname-logo-title--short">
+                            MyApp
+                        </span>
+                        </div>
+                    </a>
+                </div>
+    
+                <!-- Header Spacer -->
+                <div class="header-navigation-spacer"></div>
+                
+                <!-- Theme switch -->
+                <div class="theme-switch max-desktop:hidden">
+                    <input id="themeSwitch" type="checkbox" checked="" aria-label="Theme switch">
+                </div>
+          
+                <!-- Burger button -->
+                <button id="headerBurger" class="header-burger desktop:hidden" aria-controls="mobileNavigation" aria-expanded="false" aria-label="Open menu">
+                    <span class="header-burger-line"></span>
+                    <span class="header-burger-line"></span>
+                    <span class="header-burger-line"></span>
+                </button>
+            </div>  
+        </div>
+   
+
+        <div class="header-navigation-wrapper max-desktop:hidden">
+            <!-- Header Menu Simple -->
+            <nav id="subnavigationSimple" class="header-menu">
+                <ul class="header-menu__list">
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-home-blank"></i>
+                            Get started
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-bank"></i>
+                            Foundations
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-bullseye"></i>
+                            Components
+                        </a>
+                    </li>
+                    <li class="header-menu__item">
+                        <a href="#" class="btn header-menu__link--level-0">
+                            <i class="fa fa-book-open"></i>
+                            Library
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div> 
+    </header>
+
+    <!-- Mobile navigation -->
+    <!-- //////////////////////////////////////////////////////////// -->
+    <nav id="mobileNavigation" class="mobile-navigation desktop:hidden">
+        <div class="mobile-navigation-container">
+            <div class="mobile-navigation-content" data-js="scrolldetect">
+                <div id="mobileSubnavigationSimple" class="mobile-menu-main mega-menu-mobile">
+                    <ul class="mega-menu-mobile__list mega-menu-mobile__list--level-0">
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-home-blank"></i>
+                                Get started
+                            </a>
+                        </li> 
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-bank"></i>
+                                Foundations
+                            </a>
+                        </li>
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-bullseye"></i>
+                                Components
+                            </a>
+                        </li>
+                        <li class="mega-menu-mobile__item mega-menu-mobile__item--level-0">
+                            <a href="#" class="mega-menu-mobile__link mega-menu-mobile__link--level-0">
+                                <i class="fa fa-book-open"></i>
+                                Library
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="mobile-menu-footer">
+                    <div class="flex-align-center justify-content-between py-s mb-m">
+                        <span class="text-small">Color Theme</span>
+                        <div class="theme-switch">
+                            <input id="themeSwitch" type="checkbox" checked aria-label="Theme switch">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- View main container -> Main + Footer -->
+    <!-- //////////////////////////////////////////////////////////// -->
+    <div  class="main-container">
+        <!-- Main -->
+        <main  class="main">
+            <section  class="section">
+                <div  class="container">
+                    <h1  class="title-h2">Page title</h1>
+                    <p >Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis
+                        explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat
+                        cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+                    <p >Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis
+                        explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat
+                        cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+                    <p >Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolor debitis
+                        explicabo, quae incidunt deleniti neque temporibus odit, quia accusamus exercitationem repellat
+                        cupiditate! Adipisci libero dicta nisi quas, nihil consequuntur beatae.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-navigation">
+            <div class="footer-main">
+              <div class="footer-main-logo">
+                <img
+                  src="dist/assets/images/infrabel-logo-white.svg"
+                  alt="Infrabel Logo"
+                  style="height: 1.8rem"
+                />
+              </div>
+              <ul class="footer-menu">
+                  <li>
+                    <a href="/">Accessibility</a>
+                  </li>
+                  <li>
+                    <a href="/">Legal Notice</a>
+                  </li>
+                  <li>
+                    <a href="/">Privacy</a>
+                  </li>
+                  <li>
+                    <a href="/">Cookies</a>
+                  </li>
+                  <li>
+                    <a href="/">Help</a>
+                  </li>
+              </ul>
+            </div>
+            <ul class="footer-information">
+                <li>
+                    © Infrabel 2024
+                </li>
+                <li>
+                    <a href="/">Service catalog</a>
+                </li>
+                <li>
+                    20230525.1
+                </li>
+            </ul>
+        </footer>
+    </div>
+    <!-- End of App layout -->
+</div>

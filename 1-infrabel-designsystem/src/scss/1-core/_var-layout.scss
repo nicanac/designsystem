@@ -14,23 +14,24 @@
     --side-menu-collapsed-width: 6rem;
     --input-height: 4.4rem;
     
-    // If sidemeny, apply style only when Header is not Hidden anymore
+
+    // If sidemenu, apply style only when Header is not Hidden anymore
     @each $break, $value in get-in-map($vars, 'breakpoints') {
-        &:has(#{header}.#{$break}\:hidden) {
+        &:has(header.#{$break}\:hidden) {
             @include media('min', $break) {
 
-                &:has(.side-menu) {
+                &:has(.side-menu:not([hidden])) {
                     --main-grid-sided-padding-left: var(--side-menu-width);
                     --header-height : 0px !important;
 
                     @include media("max", "large") {
-                        &:has(.side-menu:not(.--collapsed)) {
+                        &:has(.side-menu:not([hidden]):not(.--collapsed)) {
                             --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
                         }
                     }
                 }
                 
-                &:has(.side-menu.--collapsed) {
+                &:has(.side-menu:not([hidden]).--collapsed) {
                     --side-menu-width: var(--side-menu-collapsed-width);
                     --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
                     
@@ -50,7 +51,7 @@
     }
 
     @include media ('min', 'desktop') {
-        &:has(header .header-menu) {
+        &:has(header:not([hidden]) .header-menu:not([hidden])) {
             --header-height: calc(#{var(--header-menu-height)} + #{var(--header-bar-height)} );
         }
     }

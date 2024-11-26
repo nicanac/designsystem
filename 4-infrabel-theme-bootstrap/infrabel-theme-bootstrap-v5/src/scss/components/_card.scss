@@ -4,7 +4,6 @@
 
     @include card;
 
-
     &--tile {
         @include card('tile');     
     }
@@ -15,14 +14,15 @@
 
 
     .tag {
-        @include make-tag('active')
+        @include make-tag('active');
+        pointer-events: none;
     }
 }
 
 
+
 .card-link {
     @include card-link;     
-
 
     &:hover {
         .card {
@@ -150,7 +150,9 @@
 
 .card-list {
     @include make-card-list;
-
+    &.--small {
+        @include make-card-list('small');
+    }
     &.--fluid {
         @include make-card-list('fluid');
     }
@@ -166,4 +168,6 @@
 
 .card-date {
     @include card-date;
+    margin-left: 0;
+    margin-right: 0;
 }

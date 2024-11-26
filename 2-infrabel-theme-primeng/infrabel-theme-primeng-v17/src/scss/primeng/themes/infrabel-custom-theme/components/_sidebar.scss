@@ -54,7 +54,6 @@
 
 .p-sidebar-content {
   padding: 0 var(--sidebar-padding);
-  // margin-right: calc(#{var(--sidebar-padding)} - var(--spacing-xl));
   padding-bottom: var(--spacing-xl);
   @include make-custom-scrollbar;
 }
@@ -108,36 +107,14 @@
 
 // Mobile Navigation
 .p-sidebar.mobile-navigation {
-  position: fixed;
-  top: var(--header-height);
-  z-index: zindex('mobile-menu') !important;
-  max-width: 100%;
-  height: calc(100dvh - #{var(--header-height)});
-  outline: none;
-  background-color: var(--theme-menu-surface);
-  box-shadow: none;
+  @include mobile-navigation-container;
 
   .p-sidebar-header {
-    padding-top: var(--spacing-l);
-    padding-bottom: var(--spacing-m);
-    padding-left: var(--main-grid-margin);
-    padding-right: var(--main-grid-margin);
+    @include mobile-navigation-header;
 
-    & > *:has(input) {
-      width: 100%;
-    }
 
     &:has(input) + .p-sidebar-content {
       padding-top: 0;
-    }
-    
-    &:empty,
-    &:has(.p-sidebar-close:only-child) {
-      display: none;
-
-      & + * {
-        padding-top: var(--spacing-m);
-      }
     }
   }
 
@@ -147,17 +124,7 @@
   }
 
   .p-sidebar-content {
-    display: flex;
-    flex-direction: column;
-    padding: var(--spacing-m) var(--main-grid-margin) var(--spacing-xl);
-
-    @include touch-device {
-      @include hide-scrollbar;
-    }
-
-    & > * {
-      width: 100%;
-    }
+    @include mobile-navigation-content;
   }
 
   .p-sidebar-content-main {

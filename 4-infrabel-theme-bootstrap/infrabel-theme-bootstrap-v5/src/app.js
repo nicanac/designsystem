@@ -14,6 +14,7 @@ const iconsIllustrative = require('./data/icons-illustrative');
 const users = require('./data/table-users');
 const cars = require('./data/table-cars');
 const product_data = require('./data/product-data');
+const menuList = require('./data/menu-list');
 
 const liveReloadServer = livereload.createServer();
 liveReloadServer.server.once("connection", () => {
@@ -59,6 +60,8 @@ const renderPage = (route, title, page, data) => {
 const routes = [
     { route: '/', title: 'Home', page: 'pages/home' },
     { route: '/accordion', title: 'Accordion', page: 'pages/accordion' },
+    { route: '/app-layout-centered', title: 'App centered layout', page: 'pages/app-layout-centered' },
+    { route: '/app-layout-sidebar', title: 'App sidebar layout', page: 'pages/app-layout-sidebar' },
     { route: '/buttons', title: 'Buttons', page: 'pages/buttons' },
     { route: '/nav', title: 'Nav', page: 'pages/navigation' },
     { route: '/app-name', title: 'App Name', page: 'pages/app-name'},
@@ -89,7 +92,7 @@ const routes = [
     { route: '/breadcrumb', title: 'Breadcrumb', page: 'pages/breadcrumb' },
     { route: '/footer', title: 'Footer', page: 'pages/footer' },
     { route: '/language-switch', title: 'Language Switch', page: 'pages/language-switch' },
-    { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header' },
+    { route: '/navigation-header', title: 'Navigation Header', page: 'pages/navigation-header', data: {menuList} },
     { route: '/navigation-side', title: 'Navigation Side', page: 'pages/navigation-side' },
     { route: '/pagination', title: 'Pagination', page: 'pages/pagination' },
     { route: '/pagination-table', title: 'Pagination Table', page: 'pages/pagination-table', data: {cars}  },

@@ -6,4 +6,15 @@
             color: $value;
         }
     }
+
+    &--solid {
+        color: var(--theme-binary-light);
+        border: none;
+
+        @each $key, $value in $inf-theme-colors {
+            &.badge-#{$key} {
+                background-color: $value;
+            }
+        } 
+    }
 }

@@ -128,3 +128,18 @@
         }
     }
 }
+
+
+
+// Styles
+.card-container {
+    @include card;
+
+    .card-link:hover & {
+        @include card('hover');     
+    }
+
+    .card-link:focus-visible & {
+            @include card('focus');     
+    }
+}

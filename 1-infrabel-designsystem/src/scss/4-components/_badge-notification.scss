@@ -1,0 +1,16 @@
+@mixin make-badge-notification {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.8rem;
+    padding: .1rem;
+    margin: 0;
+    @include text-xs;
+    line-height: 1;
+    font-weight: 600;
+    min-width: 1.8rem;
+    background-color: var(--theme-functional-error);
+    color: var(--color-white);
+    border-radius: 10rem;
+    background-image: none;
+}

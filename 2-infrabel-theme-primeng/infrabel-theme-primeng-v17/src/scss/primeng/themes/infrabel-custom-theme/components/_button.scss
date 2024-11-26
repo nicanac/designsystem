@@ -4,7 +4,8 @@ p-button {
 
 @layer inf-ngButton {
     .p-button {
-        
+        font-family: var(--font-family-main);
+
         & {
             @include make-btn;
         }
