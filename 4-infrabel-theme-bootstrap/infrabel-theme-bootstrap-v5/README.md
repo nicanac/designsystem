@@ -17,7 +17,7 @@ It has all that assures faster development, consistency in design, and a seamles
 
 ## 1. Set Up Infrabel Feed
 
-To access and install the Infrabel design system packages, you'll need to set up the Infrabel NPM feed. Follow the instructions for your operating system below:
+To access and install the Infrabel bootstrap packages, you'll need to set up the Infrabel NPM feed. Follow the instructions for your operating system below:
 
 
 ### Windows:
@@ -149,10 +149,10 @@ If using SCSS, the final configuration should look like this:
 
 ### 3. Usage in Plain HTML
 
-To use the design system in plain HTML:
+To use the bootstrap in plain HTML:
 1. **Install Infrabel Packages:**
 
-   Install the Infrabel design system using NPM:
+   Install the Infrabel bootstrap using NPM:
 
    ```bash
    npm i @infrabel/infrabel-bootstrap
