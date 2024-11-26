@@ -1,19 +1,22 @@
-- [Infrabel Angular Project Setup Guide](#infrabel-angular-project-setup-guide)
-  - [1. Install Angular CLI](#1-install-angular-cli)
-  - [2. Set Up Infrabel feed](#2-set-up-infrabel-feed)
+# Infrabel Angular Project Setup Guide
+The Infrabel Angular Component Library is a flexible set of reusable UI components with rich features for consistency and effective delivery in various Angular projects. Built on top of the PrimeNG suite, this library enhances and customizes most of the functionalities in PrimeNG to suit particular project needs by adding features and flexibility in configuration.
+
+This library is designed to work seamlessly, and needs integrations with PrimeNG, making it much easier to develop thanks to this robust ecosystem. Each component is crafted to simplify development, maintain design consistency, and accelerate project delivery. We'll walk through how to set up and use the library in your projects within this guide.
+
+  - [1. Install Angular CLI](#1\.-install-angular-cli)
+  - [2. Set Up Infrabel feed](#2\.-set-up-infrabel-feed)
     - [Windows](#windows)
     - [Linux/Mac](#linux/mac)
-  - [3. Install the PrimeNG and Infrabel Packages](#3-install-the-primeng-and-infrabel-packages)
-  - [4. Configure `angular.json`](#4-configure-angular.json)
+  - [3. Install the PrimeNG and Infrabel Packages](#3\.-install-the-primeng-and-infrabel-packages)
+  - [4. Configure `angular.json`](#4\.-configure-angular.json)
     - [Add to assets](#add-to-assets)
     - [Add to styles](#add-to-styles)
-  - [5. Additional Setup in `app.component.ts`](#5-additional-setup-in-appcomponentts)
-  - [6. Example `tsconfig.json` Configuration](#6-example-tsconfigjson-configuration)
-  - [7. Usage](#7-usage)
+  - [5. Additional Setup in `app.component.ts`](#5\.-additional-setup-in-appcomponentts)
+  - [6. Example `tsconfig.json` Configuration](#6\.-example-tsconfigjson-configuration)
+  - [7. Usage](#7\.-usage)
     - [Action Menu](#action-menu)
     - [Carousel](#carousel)
 
-# Infrabel Angular Project Setup Guide
 
 ## 1. Install Angular CLI
 

@@ -1,22 +1,18 @@
+# Infrabel Primeng Package Setup Guide
+The Custom PrimeNG Library is a special extension of the popular PrimeNG suite for Angular, targeting project-based library development to meet specific design and functionality requirements of Infrabel. It provides a strong collection of reusable, configurable, and optimized UI components that streamline application development, ensure design consistency, and align with the company's branding and standards.
+The Custom PrimeNG Library allows for quicker, more efficient development, combining advanced features with adherence to unique guidelines set forth by Infrabel, thus maintaining high-quality user experiences.
 
-
-- [Infrabel Primeng Package Setup Guide](#infrabel-primeng-package-setup-guide)
-   * [1. Install Angular CLI](#1-install-angular-cli)
-   * [2. Set Up Infrabel feed](#2-set-up-infrabel-feed)
+   * [1. Install Angular CLI](#1\.-install-angular-cli)
+   * [2. Set Up Infrabel feed](#2\.-set-up-infrabel-feed)
       + [Windows:](#windows)
       + [Linux/Mac:](#linuxmac)
-   * [3. Install the PrimeNG package](#3-install-the-primeng-package)
-   * [4. Configure `angular.json`](#4-configure-angularjson)
+   * [3. Install the PrimeNG package](#3\.-install-the-primeng-package)
+   * [4. Configure `angular.json`](#4\.-configure-angularjson)
       + [Add to "assets":](#add-to-assets)
       + [Add to "styles":](#add-to-styles)
-   * [5. Usage](#5-usage)
-   * [6. Example `tsconfig.json` Configuration](#6-example-tsconfigjson-configuration)
+   * [5. Usage](#5\.-usage)
+   * [6. Example `tsconfig.json` Configuration](#6\.-example-tsconfigjson-configuration)
 
-
-
-
-
-# Infrabel Primeng Package Setup Guide
 
 
 ## 1. Install Angular CLI

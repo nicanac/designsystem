@@ -1,28 +1,22 @@
-Infrabel Design System Setup Guide
+# Infrabel Design System Setup Guide
 
-The **Infrabel Design System** offers a comprehensive design and component library, ensuring consistency and quality across all Infrabel digital platforms. It includes a base package with fonts, colors, and spacing, which can be used directly in HTML or as the foundation for theming packages like PrimeNG or Bootstrap. Designed to work seamlessly with the PrimeNG and Infrabel-component libraries, it provides both a theme and customizable components. This guide will walk you through setting up the system for your projects.
+The **Infrabel Design System** is an all-in-one style library that will make sure quality and consistency are maintained throughout all Infrabel digital platforms. It provides a base package of styles, such as fonts, colors, and spacing, which can be applied directly in HTML or used as the basis for theming frameworks like PrimeNG or Bootstrap. While the library does not include components, it does offer a solid set of SCSS variables and utilities to make styling consistent throughout projects easier. This document will walk you through integrating the design system into your projects.
 
 
-
-- [1. Set Up Infrabel Feed](#1-set-up-infrabel-feed)
+- [1. Set Up Infrabel Feed](#1\.-set-up-infrabel-feed)
    * [Windows:](#windows)
    * [Linux/Mac:](#linuxmac)
-- [2. Install and Usage](#2-install-and-usage)
-   * [1. NPM Install](#1-npm-install)
-   * [2. Angular Configuration (`angular.json`)](#2-angular-configuration-angularjson)
-   * [3. Usage in Plain HTML](#3-usage-in-plain-html)
-- [4. Documentation](#4-documentation)
+- [2. Install and Usage](#2\.-install-and-usage)
+   * [1. NPM Install](#1\.-npm-install)
+   * [2. Angular Configuration (`angular.json`)](#2\.-angular-configuration-angularjson)
+   * [3. Usage in Plain HTML](#3\.-usage-in-plain-html)
+- [4. Documentation](#4\.-documentation)
 
-<!-- TOC end -->
-
-<a name="1-set-up-infrabel-feed"></a>
 
 
 ## 1. Set Up Infrabel Feed
 
 To access and install the Infrabel design system packages, you'll need to set up the Infrabel NPM feed. Follow the instructions for your operating system below:
-
-<a name="windows"></a>
 
 
 ### Windows:
@@ -57,8 +51,6 @@ To access and install the Infrabel design system packages, you'll need to set up
    vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc
    ```
 
-<a name="linuxmac"></a>
-
 
 ### Linux/Mac:
 
@@ -89,12 +81,8 @@ For Linux/Mac, `vsts-npm-auth` is not supported. Use the following steps:
    //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn't use the value
    ```
 
-<a name="2-install-and-usage"></a>
-
 
 ## 2. Install and Usage
-
-<a name="1-npm-install"></a>
 
 
 ### 1. NPM Install (Angular)
@@ -115,9 +103,6 @@ For Linux/Mac, `vsts-npm-auth` is not supported. Use the following steps:
    npm i @infrabel/infrabel-designsystem
    ```
 
-> _Note:_ You might need to change the base href in your project to `"./"`.
-
-<a name="2-angular-configuration-angularjson"></a>
 
 
 ### 2. Angular Configuration (`angular.json`)
@@ -158,8 +143,6 @@ If using SCSS, the final configuration should look like this:
 ]
 ```
 
-<a name="3-usage-in-plain-html"></a>
-
 ### 3. Usage in Plain HTML
 
 To use the design system in plain HTML:
@@ -171,7 +154,6 @@ To use the design system in plain HTML:
    npm i @infrabel/infrabel-designsystem
    ```
 
-> _Note:_ You might need to change the base href in your project to `"./"`.
 2. **Include the CSS:**
 
    Add the following to your HTML file:
@@ -662,8 +644,6 @@ To use the design system in plain HTML:
    Open the HTML file in your browser or serve it locally.
 
 > _Note:_ If using CSS, change `src/styles.scss` to `src/styles.min.css`.
-
-<a name="3-documentation"></a>
 
 
 ## 4. Documentation
