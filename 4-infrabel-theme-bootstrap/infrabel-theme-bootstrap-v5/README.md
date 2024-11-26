@@ -10,7 +10,7 @@ It has all that assures faster development, consistency in design, and a seamles
    * [Linux/Mac:](#linuxmac)
 - [2. Install and Usage](#2\.-install-and-usage)
    * [1. NPM Install](#1\.-npm-install)
-   * [2. Angular Configuration (`angular.json`)](#2\.-angular-configuration-%60angular\.json%60)
+   * [2. Angular Configuration (`angular.json`)](#2\.-angular-configuration-(%60angular\.json%60))
    * [3. Usage in Plain HTML](#3\.-usage-in-plain-html)
 
 ---
