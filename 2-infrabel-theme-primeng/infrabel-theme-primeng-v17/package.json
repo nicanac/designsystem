@@ -15,6 +15,10 @@
     "publishAlphaPackage": "cd ../dist/infrabel-theme-primeng-v17 && npm publish --tag alpha"
   },
   "private": false,
+  "dependencies": {
+    "@infrabel/infrabel-designsystem": "^3.0.17-alpha.0",
+    "primeng": "^17.18.5"
+  },
   "peerDependencies": {
     "@angular/animations": "^18.1.1",
     "@angular/cdk": "^18.1.1",
@@ -33,7 +37,6 @@
     "@angular-devkit/build-angular": "^18.1.1",
     "@angular/cli": "^18.1.1",
     "@angular/compiler-cli": "^18.1.1",
-    "@infrabel/infrabel-designsystem": "^3.0.17-alpha.0",
     "copy-webpack-plugin": "^12.0.2",
     "css-loader": "^7.1.2",
     "file-loader": "^6.2.0",
@@ -41,7 +44,6 @@
     "ng-packagr": "^18.1.0",
     "node-sass": "^9.0.0",
     "path": "^0.12.7",
-    "primeng": "^17.18.5",
     "remove-files-webpack-plugin": "^1.5.0",
     "replace-in-file-webpack-plugin": "^1.0.6",
     "resolve-url-loader": "^5.0.0",
