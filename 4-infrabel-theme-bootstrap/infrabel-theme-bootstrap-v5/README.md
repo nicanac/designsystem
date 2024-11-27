@@ -136,7 +136,6 @@ If using SCSS, the final configuration should look like this:
   }
 ],
 "styles": [
-  "@infrabel/infrabel-designsystem/styles.min.css",
   "@infrabel/infrabel-theme-bootstrap/dist/scss/styles.scss",
   "src/styles.scss"
 ]
