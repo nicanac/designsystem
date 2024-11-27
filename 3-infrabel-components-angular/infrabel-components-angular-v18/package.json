@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "18.0.6",
+  "version": "18.0.14",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
@@ -26,10 +26,6 @@
     "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
   },
   "private": false,
-  "peerDependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.11-alpha.6",
-    "@infrabel/infrabel-theme-primeng": "^17.0.12-alpha.9"
-  },
   "dependencies": {
     "@angular/animations": "^18.1.1",
     "@angular/cdk": "^18.1.1",
