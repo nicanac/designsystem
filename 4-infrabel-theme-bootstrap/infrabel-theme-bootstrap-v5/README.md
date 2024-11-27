@@ -97,7 +97,7 @@ For Linux/Mac, `vsts-npm-auth` is not supported. Use the following steps:
    Install the Infrabel Bootstrap using NPM:
 
    ```bash
-   npm i @infrabel/infrabel-designsystem
+   npm i @infrabel/infrabel-theme-bootstrap
    ```
 
 
