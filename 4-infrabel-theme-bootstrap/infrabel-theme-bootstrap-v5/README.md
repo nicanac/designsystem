@@ -119,7 +119,6 @@ Add the following configurations to your `angular.json`:
 - In the "styles" array, before `"src/styles.scss"`:
 
   ```json
-  "@infrabel/infrabel-designsystem/styles.min.css",
   "@infrabel/infrabel-theme-bootstrap/dist/scss/styles.scss",
 
   ```
