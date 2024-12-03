@@ -113,6 +113,7 @@
 			}
 		},
 		"required": "Field {{fieldName}} is required",
+		"valid": "Field {{fieldName}} is valid",
 		"and": "and",
 		"password": {
 			"fieldName": "password",

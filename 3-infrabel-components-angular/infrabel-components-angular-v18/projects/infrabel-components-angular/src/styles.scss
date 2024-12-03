@@ -1,5 +1,5 @@
 /* This is the SCSS used to build the styles.min.css in the package */
-@import "../../../../../1-infrabel-designsystem/src/scss/scss-utils.scss";
+@import "~@infrabel/infrabel-designsystem/scss/scss-utils.scss";
 // Theme Specific Variables
-@import "../../../../../2-infrabel-theme-primeng/infrabel-theme-primeng-v17/src/scss/primeng/themes/infrabel-custom-theme/variables";
+@import "~@infrabel/infrabel-theme-primeng/scss/primeng/themes/infrabel-custom-theme/variables";
 @import "./scss/index";

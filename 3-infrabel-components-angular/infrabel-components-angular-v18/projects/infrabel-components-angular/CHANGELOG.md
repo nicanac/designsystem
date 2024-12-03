@@ -403,6 +403,29 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [18.0.4] - 2024-09-09
+### Features
+- **nav tabs**: JS + style sharing with mixins (0ebebd61)
+- **readme**: Readme and changelog files (1a3bbe5d)
+- **icons**: Add few icons for Icarus & TrafficInfo (7f994835)
+- **modal**: Vanilla + modal ng updates (221e4ff4)
+- **error pages**: Change button to link (accessibility) #119261 (3336a928)
+- **input wrapper**: Make it work with radio & checkbox (9da731b2)
+- **toaster**: Breaking change: Add possibility to remove messages one by one or all #118704 (77a5c989)
+- **input wrapper**: Make it work with calendar and dropdown #117942 (7bbaf4af)
+- **label text**: Prevent label duplication #118310 (7bbaf4af)
+
+### Fixes
+- **language switch**: Selected language undefined #119260 (98bc111a)
+
+### CI
+- Divider (2b916d4e)
+- Scrollbar demo-page (1ddbe79f)
+- Illustrative icons, icons, appname (79d6216a)
+
+### Styles
+- Clear all buttons style (459e6392)
+- Table new variations (87b3ffeb)
 
 ## [18.0.2] - 2024-08-13
 ### Features
