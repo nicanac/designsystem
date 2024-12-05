@@ -1,0 +1,23 @@
+{
+  "name": "TestInputWrapperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "wrapper",
+      "type": "InputWrapperComponent",
+      "modifiers": [
+        "@ViewChild('wrapper')"
+      ]
+    },
+    {
+      "name": "optional",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

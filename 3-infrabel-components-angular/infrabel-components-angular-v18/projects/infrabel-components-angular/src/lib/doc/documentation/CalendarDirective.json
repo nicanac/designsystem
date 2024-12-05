@@ -1,0 +1,72 @@
+{
+  "name": "CalendarDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "hourSpanUnit",
+      "type": "HTMLSpanElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "minuteSpanUnit",
+      "type": "HTMLSpanElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "secondSpanUnit",
+      "type": "HTMLSpanElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has fully initialized the directive's view. Adds hour, minute and second units on the time part of the calendar."
+    },
+    {
+      "name": "createSpanUnit",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "insertUnits",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "addSpanUnit",
+      "parameters": [
+        {
+          "name": "selector",
+          "type": "string"
+        },
+        {
+          "name": "spanUnit",
+          "type": "HTMLSpanElement"
+        }
+      ],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Custom directive for the calendar component. This directive adds additional functionality to the calendar component, such as displaying time units."
+}

@@ -1,0 +1,535 @@
+{
+  "name": "UploadComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "fileUpload",
+      "type": "FileUpload",
+      "description": "Reference to the primeng file upload component.",
+      "modifiers": [
+        "@ViewChild('fileupload')"
+      ]
+    },
+    {
+      "name": "auto",
+      "type": "any",
+      "description": "As auto is true, upload begins automatically after selection is completed."
+    },
+    {
+      "name": "count",
+      "type": "any",
+      "description": "Counter incremented with each file upload."
+    },
+    {
+      "name": "total",
+      "type": "any",
+      "description": "Files uploaded + files in error."
+    },
+    {
+      "name": "uploadedFiles",
+      "type": "UploadFile[]",
+      "description": "Files uploaded array."
+    },
+    {
+      "name": "inProgressFiles",
+      "type": "InProgressFile[]",
+      "description": "Files currently being uploaded array."
+    },
+    {
+      "name": "uploadForm",
+      "type": "FormGroup",
+      "description": "Reactive form group of the upload component."
+    },
+    {
+      "name": "renameFileOption",
+      "type": "any",
+      "description": "Enable/disable rename file option (false)."
+    },
+    {
+      "name": "uploadDocumentErrorMessage",
+      "type": "any",
+      "description": "Upload document error message if it's an upload file from a URL document."
+    },
+    {
+      "name": "defaultPatternRegex",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "urlDocumentPatternRegex",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has initialized all data-bound properties of the directive to create upload reactive form."
+    },
+    {
+      "name": "choose",
+      "parameters": [],
+      "returnType": "void",
+      "description": "choose is triggered when click on choose button."
+    },
+    {
+      "name": "onFocus",
+      "parameters": [],
+      "returnType": "void",
+      "description": "onFocus is triggered when the upload component gains focus."
+    },
+    {
+      "name": "onBlur",
+      "parameters": [],
+      "returnType": "void",
+      "description": "onBlur is triggered when the upload component loses focus."
+    },
+    {
+      "name": "onFileUploadSelect",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "FileSelectEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Callback to invoke when files are selected."
+    },
+    {
+      "name": "uploadHandler",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "FileUploadHandlerEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Callback to invoke in custom upload mode to upload the files manually."
+    },
+    {
+      "name": "uploadFile",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Upload a file based on its name."
+    },
+    {
+      "name": "deleteFile",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Delete a file in progress based on its index in progress files array."
+    },
+    {
+      "name": "clear",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Clears the files list of upload component."
+    },
+    {
+      "name": "removeMessage",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Remove a error message based on its index in messages array."
+    },
+    {
+      "name": "getFailedFileName",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get failed file name based on its index in error messages array."
+    },
+    {
+      "name": "getInvalidFileHttpResponseDetail",
+      "parameters": [
+        {
+          "name": "status",
+          "type": "number"
+        },
+        {
+          "name": "url",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get the invalid Http error detail."
+    },
+    {
+      "name": "getInvalidFileErrorEventDetail",
+      "parameters": [
+        {
+          "name": "source",
+          "type": "string"
+        },
+        {
+          "name": "line",
+          "type": "number"
+        },
+        {
+          "name": "column",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get the invalid error detail."
+    },
+    {
+      "name": "getErrorMessage",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get error message based on its index in messages array."
+    },
+    {
+      "name": "getNameControl",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get the name reactive form control based on its index."
+    },
+    {
+      "name": "hasNameInErrors",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Has the name reactive form control in error based on its index. True if error, false otherwise."
+    },
+    {
+      "name": "hasNameRequired",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Has the name reactive form control in error on required. True if error, false otherwise."
+    },
+    {
+      "name": "hasInvalidName",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Has the name reactive form control in error on pattern. True if error, false otherwise."
+    },
+    {
+      "name": "getNameError",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Get error message based on its form control index."
+    },
+    {
+      "name": "deleteUploadedFile",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Delete the file uploaded based on its index in files upload array."
+    },
+    {
+      "name": "editUploadedFile",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Edit the file uploaded based on its index in files upload array for rename the name file."
+    },
+    {
+      "name": "checkUploadedFile",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        },
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Check the file uploaded based on its index in files upload array for check the new name file."
+    },
+    {
+      "name": "uploadDocument",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Upload the document from URL Document."
+    },
+    {
+      "name": "formatSize",
+      "parameters": [
+        {
+          "name": "bytes",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Format size."
+    },
+    {
+      "name": "determineProgress",
+      "parameters": [
+        {
+          "name": "file",
+          "type": "InProgressFile"
+        },
+        {
+          "name": "bytesUploaded",
+          "type": "number"
+        },
+        {
+          "name": "totalBytes",
+          "type": "number"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "addFormControl",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "downloadUrlDocument",
+      "parameters": [
+        {
+          "name": "url",
+          "type": "string"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "onFileSelectEvent",
+      "parameters": [
+        {
+          "name": "file",
+          "type": "File"
+        }
+      ],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "name",
+      "type": "string | undefined",
+      "description": "Name of the request parameter to identify the files at backend.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "url",
+      "type": "string | undefined",
+      "description": "Remote url to upload the files.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "method",
+      "type": "'post' | 'put' | undefined",
+      "description": "HTTP method to send the files to the url such as \"post\" and \"put\".",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "accept",
+      "type": "string | undefined",
+      "description": "Comma-separated list of pattern to restrict the allowed file types. Can be any combination of either the MIME types (such as \"image/*\") or the file extensions (such as \".jpg\").",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "filesSupportedText",
+      "type": "string | undefined",
+      "description": "Comma-separated list of file types for the upload. It will be displayed in the error message if there is an attempt to upload a file with bad type.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean | undefined",
+      "description": "Disables the upload functionality.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "withCredentials",
+      "type": "boolean | undefined",
+      "description": "Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "maxFileSize",
+      "type": "number | undefined",
+      "description": "Maximum file size allowed in bytes.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "headers",
+      "type": "HttpHeaders | undefined",
+      "description": "HttpHeaders class represents the header configuration options for an HTTP request.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "fileLimit",
+      "type": "number | undefined",
+      "description": "Maximum number of files that can be uploaded.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onSelect",
+      "type": "EventEmitter<FileSelectEvent>",
+      "description": "Callback to invoke when files are selected.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onBeforeUpload",
+      "type": "EventEmitter<FileBeforeUploadEvent>",
+      "description": "Callback to invoke before file upload is initialized.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onSend",
+      "type": "EventEmitter<FileSendEvent>",
+      "description": "An event indicating that the request was sent to the server. Useful when a request may be retried multiple times, to distinguish between retries on the final event stream.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onProgress",
+      "type": "EventEmitter<FileProgressEvent>",
+      "description": "Callback to invoke when files are being uploaded.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onUpload",
+      "type": "EventEmitter<FileUploadEvent>",
+      "description": "Callback to invoke when file upload is complete.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onError",
+      "type": "EventEmitter<FileUploadErrorEvent>",
+      "description": "Callback to invoke if file upload fails.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onRemove",
+      "type": "EventEmitter<FileRemoveEvent>",
+      "description": "Callback to invoke when a file is removed without uploading using clear button of a file.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onRename",
+      "type": "EventEmitter<FileRenameEvent>",
+      "description": "Callback to invoke when a file is renamed with edit button on input file name uploaded.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onClear",
+      "type": "EventEmitter<Event>",
+      "description": "Callback to invoke when files in queue are removed without uploading using clear all button.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "TestCounterComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "input",
+      "type": "InputNumber",
+      "modifiers": [
+        "@ViewChild('input')"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

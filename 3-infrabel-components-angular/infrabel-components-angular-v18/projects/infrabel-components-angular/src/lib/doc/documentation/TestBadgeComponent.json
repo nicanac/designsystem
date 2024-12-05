@@ -1,0 +1,23 @@
+{
+  "name": "TestBadgeComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "btn",
+      "type": "Button",
+      "modifiers": [
+        "@ViewChild('btn')"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

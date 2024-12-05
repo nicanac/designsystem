@@ -1,0 +1,73 @@
+{
+  "name": "UserMenuComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "showIcon",
+      "type": "any",
+      "description": "Determines whether to show the user icon."
+    },
+    {
+      "name": "alignMenu",
+      "type": "any",
+      "description": "Specifies the alignment of the user menu."
+    },
+    {
+      "name": "appendTo",
+      "type": "any",
+      "description": "The element to which the user menu will be appended. This can be a DOM element or a CSS selector. If not specified, the user menu will be appended to the document body."
+    },
+    {
+      "name": "user",
+      "type": "any",
+      "description": "Represents the user object."
+    },
+    {
+      "name": "onShow",
+      "type": "any",
+      "description": "Event emitter for when the user menu is displayed."
+    },
+    {
+      "name": "onHide",
+      "type": "any",
+      "description": "Event emitter for when the user menu is hidden."
+    },
+    {
+      "name": "initials",
+      "type": "any"
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggleOverlay",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "MouseEvent"
+        },
+        {
+          "name": "trigger",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the overlay visibility and emits events based on the overlay state."
+    },
+    {
+      "name": "hideItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "HideMenuEvent"
+        }
+      ],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a user menu component."
+}

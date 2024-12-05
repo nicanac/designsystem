@@ -1,0 +1,20 @@
+{
+  "name": "StepperDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for the stepper component. This directive is used to manage the focus on the active step in the stepper. It should be used on the `<p-stepper>` component."
+}

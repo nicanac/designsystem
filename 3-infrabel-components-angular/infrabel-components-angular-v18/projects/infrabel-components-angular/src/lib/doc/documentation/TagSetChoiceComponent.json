@@ -1,0 +1,59 @@
+{
+  "name": "TagSetChoiceComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "onKeyDown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "KeyboardEvent"
+        },
+        {
+          "name": "tag",
+          "type": "TagChoice"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the keydown event for a tag choice."
+    },
+    {
+      "name": "onClickTag",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "TagChoice"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the click event for a tag choice."
+    },
+    {
+      "name": "toggleTag",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "TagChoice"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the selection state of a tag choice."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "tags",
+      "type": "TagChoice[]",
+      "description": "The array of tag choices to be displayed.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a component for displaying a set of tag choices. <example-url>https://tst-example.infrabel.be/designsystemng/tag</example-url>"
+}

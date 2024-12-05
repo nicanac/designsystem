@@ -1,0 +1,28 @@
+{
+  "name": "UserWrapperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "user",
+      "type": "User"
+    },
+    {
+      "name": "showIcon",
+      "type": "any"
+    },
+    {
+      "name": "userMenu",
+      "type": "any"
+    },
+    {
+      "name": "model",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

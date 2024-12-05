@@ -1,0 +1,46 @@
+{
+  "name": "ChangeData",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "rawNumber",
+      "type": "string",
+      "description": "Raw phone number"
+    },
+    {
+      "name": "internationalNumber",
+      "type": "string",
+      "description": "International number (with dial code)"
+    },
+    {
+      "name": "nationalNumber",
+      "type": "string",
+      "description": "National number (without dial code)"
+    },
+    {
+      "name": "e164Number",
+      "type": "string",
+      "description": "Number formatted in e164"
+    },
+    {
+      "name": "countryCode",
+      "type": "string | undefined",
+      "description": "Code of the country, usually 2 letters in lowercase."
+    },
+    {
+      "name": "dialCode",
+      "type": "string",
+      "description": "Dial code, usually 2 or 3 digits."
+    },
+    {
+      "name": "numberWithoutDial",
+      "type": "string",
+      "description": "Number without dial code"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [],
+  "description": "Represents the data for a phone number change."
+}

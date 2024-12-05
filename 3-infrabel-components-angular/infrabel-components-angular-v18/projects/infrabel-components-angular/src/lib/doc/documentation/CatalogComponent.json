@@ -1,0 +1,65 @@
+{
+  "name": "CatalogComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "btnLabel",
+      "type": "any",
+      "description": "The label for the button (required)."
+    },
+    {
+      "name": "btnSmallLabel",
+      "type": "any",
+      "description": "The small label for the button."
+    },
+    {
+      "name": "appendTo",
+      "type": "any",
+      "description": "The element to which the overlay should be appended."
+    },
+    {
+      "name": "onShow",
+      "type": "any",
+      "description": "Event emitted when the overlay is shown."
+    },
+    {
+      "name": "onHide",
+      "type": "any",
+      "description": "Event emitted when the overlay is hidden."
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggleOverlay",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "MouseEvent"
+        },
+        {
+          "name": "trigger",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the overlay visibility."
+    },
+    {
+      "name": "hideItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "HideMenuEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Hides the menu item and the overlay."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the CatalogComponent class. This component is responsible for displaying a catalog of items."
+}

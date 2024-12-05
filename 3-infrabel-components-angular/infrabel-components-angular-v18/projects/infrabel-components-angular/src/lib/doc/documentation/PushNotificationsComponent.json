@@ -1,0 +1,94 @@
+{
+  "name": "PushNotificationsComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "unreadNumber",
+      "type": "any",
+      "description": "The number of unread notifications."
+    },
+    {
+      "name": "append",
+      "type": "any"
+    },
+    {
+      "name": "_notifications",
+      "type": "Notification[]",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        },
+        {
+          "name": "target",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Overrides the show method from the base class."
+    },
+    {
+      "name": "toggle",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        },
+        {
+          "name": "target",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Overrides the toggle method from the base class and sets the unread number to 0."
+    },
+    {
+      "name": "clickNotification",
+      "parameters": [
+        {
+          "name": "notification",
+          "type": "Notification"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the click event on a notification."
+    },
+    {
+      "name": "clear",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Clears the notifications."
+    }
+  ],
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "onClickNotification",
+      "type": "EventEmitter<Notification>",
+      "description": "Event emitter for when a notification is clicked.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onClear",
+      "type": "EventEmitter<any>",
+      "description": "Event emitter for when the notifications are cleared.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a component for push notifications. This component extends the BaseOverlayPanelWrapperComponent class."
+}

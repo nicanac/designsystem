@@ -1,0 +1,35 @@
+{
+  "name": "TestMenuComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "testToggleExpanded",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "InfMenuItem[]"
+        },
+        {
+          "name": "itemId",
+          "type": "string"
+        },
+        {
+          "name": "shouldHide",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "InfMenuItem[]"
+    },
+    {
+      "name": "testActiveItem",
+      "parameters": [],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

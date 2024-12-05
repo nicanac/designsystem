@@ -1,0 +1,46 @@
+{
+  "name": "AddTabDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "listenFunc",
+      "type": "Function",
+      "description": "The function used for event listening."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Call function addButtonToNav"
+    },
+    {
+      "name": "addButtonToNav",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Adds a button to the tab navigation and listen to click event."
+    },
+    {
+      "name": "ngOnDestroy",
+      "parameters": [],
+      "returnType": "void",
+      "description": "remove event listeners"
+    }
+  ],
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "newTabEvent",
+      "type": "any",
+      "description": "Event emitter for adding a new tab.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive adding an add icon to the tab list to dynamically add a new tab to `p-tabView` component."
+}

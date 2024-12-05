@@ -1,0 +1,27 @@
+{
+  "name": "TestFBImgComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "im",
+      "type": "ElementRef",
+      "modifiers": [
+        "@ViewChild('im')"
+      ]
+    },
+    {
+      "name": "default",
+      "type": "any"
+    },
+    {
+      "name": "size",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

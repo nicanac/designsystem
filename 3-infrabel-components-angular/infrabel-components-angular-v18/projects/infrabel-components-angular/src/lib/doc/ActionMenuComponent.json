@@ -1,0 +1,78 @@
+{
+  "name": "ActionMenuComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "infTemplates",
+      "type": "any",
+      "description": "Represents the collection of InfTemplateDirective instances. Used to add an itemSwitch template if necessary"
+    },
+    {
+      "name": "onShow",
+      "type": "any",
+      "description": "Triggered when the menu is opened."
+    },
+    {
+      "name": "onHide",
+      "type": "any",
+      "description": "Triggered when the menu is hidden."
+    },
+    {
+      "name": "popup",
+      "type": "any",
+      "description": "If true, the menu will be a popup floating menu which can be opened and closed.\r\nTo toggle the open/close state of the menu, use toggleOverlay($event) method.\r\nDefault mode is false"
+    },
+    {
+      "name": "itemSwitchTemplate",
+      "type": "any",
+      "description": "The computed property that returns the template for the item switch."
+    },
+    {
+      "name": "window",
+      "type": "Window",
+      "modifiers": ["private"]
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggleOverlay",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "MouseEvent"
+        },
+        {
+          "name": "trigger",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Method used to toggle the menu open/close state.\r\nThe method will trigger onShow/onHide after changing the menu state."
+    },
+    {
+      "name": "hideItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "HideMenuEvent"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "toggleMenuItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "ToggleItemEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the menu item and applies additional styling to its submenu if present."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": ["Component"],
+  "description": "Represents the Action Menu component.\r\nThis component is responsible for displaying a menu with various actions.\r\nIt can be used as a standalone component or as a popup floating menu."
+}

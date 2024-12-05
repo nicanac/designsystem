@@ -1,0 +1,514 @@
+{
+  "name": "CalendarComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "spanElement",
+      "type": "ElementRef",
+      "description": "Reference to the span element.",
+      "modifiers": [
+        "@ViewChild('refspanelement')"
+      ]
+    },
+    {
+      "name": "inputMaskField",
+      "type": "InputMask",
+      "description": "Reference to the input field.",
+      "modifiers": [
+        "@ViewChild('refinputfield')"
+      ]
+    },
+    {
+      "name": "overlayPanel",
+      "type": "OverlayPanel",
+      "description": "Reference to the overlay panel.",
+      "modifiers": [
+        "@ViewChild('refoverlaypanel')"
+      ]
+    },
+    {
+      "name": "inputId",
+      "type": "any",
+      "description": ".* The id of the input"
+    },
+    {
+      "name": "focus",
+      "type": "boolean | null",
+      "description": "Indicates whether the calendar component has focus."
+    },
+    {
+      "name": "selectedValue",
+      "type": "Date | Date[]",
+      "description": "The selected value of the calendar component."
+    },
+    {
+      "name": "selectedInputValue",
+      "type": "string",
+      "description": "The selected input value of the calendar component."
+    },
+    {
+      "name": "isDoneButtonDisabled",
+      "type": "any",
+      "description": "The disabled done button switch of the calendar component."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: Date | Date[] | undefined) => void",
+      "description": "Callback function that is called when the value changes."
+    },
+    {
+      "name": "onTouched",
+      "type": "(value: Date | Date[] | undefined) => void",
+      "description": "Callback function that is called when the value is touched."
+    },
+    {
+      "name": "el",
+      "type": "any",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "_showTime",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_showSeconds",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_dateTimeSeparator",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_rangeSeparator",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_dateMask",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_dateFormat",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_hourFormat",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_selectionMode",
+      "type": "'single' | 'range'",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_pattern",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_mask",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_currentFormat",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_strDateTo",
+      "type": "string",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_strDateFrom",
+      "type": "string",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "writeValue",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Date | Date[] | undefined"
+        }
+      ],
+      "returnType": "void",
+      "description": "Writes a new value to the calendar component."
+    },
+    {
+      "name": "registerOnChange",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "(value: Date | Date[] | undefined) => void"
+        }
+      ],
+      "returnType": "void",
+      "description": "Registers a callback function to be called when the value changes."
+    },
+    {
+      "name": "registerOnTouched",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "(value: Date | Date[] | undefined) => void"
+        }
+      ],
+      "returnType": "void",
+      "description": "Registers a callback function to be called when the control is touched."
+    },
+    {
+      "name": "setDisabledState",
+      "parameters": [
+        {
+          "name": "isDisabled",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the disabled state of the calendar component."
+    },
+    {
+      "name": "onHide",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for when the overlay panel is hidden."
+    },
+    {
+      "name": "onInputComplete",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for when the input is completed."
+    },
+    {
+      "name": "onInputBlur",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for when the input loses focus."
+    },
+    {
+      "name": "onInputFocus",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for when the input gains focus."
+    },
+    {
+      "name": "onInputKeydown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for keydown events on the input."
+    },
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the calendar component."
+    },
+    {
+      "name": "cancel",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Cancels the selection in the calendar component."
+    },
+    {
+      "name": "done",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Completes the selection in the calendar component."
+    },
+    {
+      "name": "onDateSelectInCalendar",
+      "parameters": [
+        {
+          "name": "date",
+          "type": "Date"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for when a date is selected in the calendar."
+    },
+    {
+      "name": "showPanel",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Shows the overlay panel of the calendar component."
+    },
+    {
+      "name": "isSingleSelection",
+      "parameters": [],
+      "returnType": "boolean",
+      "description": "Checks if the selection mode is 'single'."
+    },
+    {
+      "name": "isRangeSelection",
+      "parameters": [],
+      "returnType": "boolean",
+      "description": "Checks if the selection mode is 'range'."
+    },
+    {
+      "name": "determineSpanInputStyleClass",
+      "parameters": [],
+      "returnType": "string",
+      "description": "Determines the CSS class for the span and input elements."
+    },
+    {
+      "name": "formatAndMask",
+      "parameters": [
+        {
+          "name": "formatValue",
+          "type": "string"
+        },
+        {
+          "name": "maskValue",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Formats the value and updates the mask."
+    },
+    {
+      "name": "parseFromInputField",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string | undefined"
+        }
+      ],
+      "returnType": "Date | Date[] | null",
+      "description": "Parses the value from the input field."
+    },
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "Date | Date[] | undefined"
+        }
+      ],
+      "returnType": "string | undefined",
+      "description": "Transforms the value to a string representation."
+    },
+    {
+      "name": "parseDate",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returnType": "Date | undefined",
+      "description": "Parses a date from a string."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "The name of the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": "The placeholder text for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "minDate",
+      "type": "Date",
+      "description": "The minimum selectable date for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "maxDate",
+      "type": "Date",
+      "description": "The maximum selectable date for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "numberOfMonths",
+      "type": "any",
+      "description": "The number of months to display in the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "disabledDates",
+      "type": "Date[]",
+      "description": "The disabled dates for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "disabledDays",
+      "type": "number[]",
+      "description": "The disabled days of the week for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "defaultDate",
+      "type": "Date",
+      "description": "The default date for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": "Indicates whether the calendar component is disabled.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "timeOnly",
+      "type": "any",
+      "description": "Indicates whether the calendar component should display time only.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "inputStyleClass",
+      "type": "string",
+      "description": "The CSS class for the input field of the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "formControl",
+      "type": "FormControl",
+      "description": "The form control for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "model",
+      "type": "NgModel",
+      "description": "The model for the calendar component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onBlur",
+      "type": "EventEmitter<Event>",
+      "description": "Event emitted when the calendar component loses focus.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onFocus",
+      "type": "EventEmitter<Event>",
+      "description": "Event emitted when the calendar component gains focus.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onClose",
+      "type": "EventEmitter<Event>",
+      "description": "Event emitted when the calendar component is closed.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onComplete",
+      "type": "EventEmitter<any>",
+      "description": "Event emitted when the calendar component is completed.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a calendar component."
+}

@@ -1,0 +1,60 @@
+{
+  "name": "TabViewDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "updateScrollBar",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Updates the scroll bar to bring the specified tab header into view."
+    },
+    {
+      "name": "updateButtonState",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Updates the state of the buttons in the tab view based on the current scroll position."
+    },
+    {
+      "name": "navForward",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Navigates forward in the tab view content."
+    },
+    {
+      "name": "onTabKeyDown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "KeyboardEvent"
+        },
+        {
+          "name": "tab",
+          "type": "TabPanel"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the keydown event for the tab view."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "scrollable",
+      "type": "any",
+      "description": "Specifies whether the tab view is scrollable or not.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive used on `<p-tabView>` providing support for moving in the tabs using the keyboard and scroll through tabs when there is a long list of elements."
+}

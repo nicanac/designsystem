@@ -1,0 +1,11 @@
+{
+  "name": "TestHostComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

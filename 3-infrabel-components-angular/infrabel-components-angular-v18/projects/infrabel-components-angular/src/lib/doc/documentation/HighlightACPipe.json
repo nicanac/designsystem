@@ -1,0 +1,37 @@
+{
+  "name": "HighlightACPipe",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "specialCharsRegex",
+      "type": "any",
+      "modifiers": [
+        "private",
+        "readonly"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "search",
+          "type": "string"
+        }
+      ],
+      "returnType": "string",
+      "description": "Transforms the input text by highlighting the search text."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Pipe"
+  ],
+  "description": "Custom pipe to highlight search text in a given string."
+}

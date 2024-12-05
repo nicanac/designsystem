@@ -1,0 +1,33 @@
+{
+  "name": "DatesBetweenDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "validate",
+      "parameters": [
+        {
+          "name": "control",
+          "type": "AbstractControl"
+        }
+      ],
+      "returnType": "{ [key: string]: any } | null",
+      "description": "Validates if the control's value falls between the specified range of dates."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "range",
+      "type": "Date[]",
+      "description": "The range of dates to validate against.",
+      "modifiers": [
+        "@Input('infDatesBetween')"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive that validates if a date falls between a given range. It can be used with Angular forms to validate date inputs."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "ErrorInterceptor",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "intercept",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest<unknown>"
+        },
+        {
+          "name": "next",
+          "type": "HttpHandler"
+        }
+      ],
+      "returnType": "Observable<HttpEvent<unknown>>",
+      "description": "Intercepts HTTP requests and handles errors."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "An HTTP interceptor for handling errors in Angular applications."
+}

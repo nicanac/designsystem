@@ -1,0 +1,74 @@
+{
+  "name": "LanguageService",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "window",
+      "type": "Window",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "defaultConfig",
+      "type": "AppLanguages",
+      "description": "Represents the default configuration for the language service.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "setLanguage",
+      "parameters": [
+        {
+          "name": "language",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the selected language in the local storage."
+    },
+    {
+      "name": "getDefaultConfig",
+      "parameters": [],
+      "returnType": "AppLanguages",
+      "description": "Returns the default configuration for the language service."
+    },
+    {
+      "name": "setDefaultLanguage",
+      "parameters": [
+        {
+          "name": "defaultLanguage",
+          "type": "Language"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the default language for the language service."
+    },
+    {
+      "name": "setDefaultLanguages",
+      "parameters": [
+        {
+          "name": "defaultLanguages",
+          "type": "LanguageOption[]"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the default languages for the language service."
+    },
+    {
+      "name": "getLanguage",
+      "parameters": [],
+      "returnType": "string",
+      "description": "Returns the currently selected language from localStorage. If no language is selected, returns the default language."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "Service for managing language settings and operations."
+}

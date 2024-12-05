@@ -1,0 +1,19 @@
+{
+  "name": "TestLinkComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "wrappedLink",
+      "type": "LinkComponent",
+      "modifiers": [
+        "@ViewChild('link')"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

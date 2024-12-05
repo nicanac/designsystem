@@ -1,0 +1,129 @@
+{
+  "name": "BaseOverlayPanelWrapperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "customTemplate",
+      "type": "TemplateRef<any>",
+      "description": "The custom template for the overlay panel.",
+      "modifiers": [
+        "@ContentChild('customTemplate')"
+      ]
+    },
+    {
+      "name": "overlay",
+      "type": "OverlayPanel",
+      "description": "The overlay panel view child.",
+      "modifiers": [
+        "@ViewChild('overlay')"
+      ]
+    },
+    {
+      "name": "btn",
+      "type": "Button",
+      "description": "The button view child.",
+      "modifiers": [
+        "@ViewChild('btn')"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Lifecycle hook that is called after the view has been initialized."
+    },
+    {
+      "name": "show",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        },
+        {
+          "name": "target",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Overrides the show method of the overlay panel."
+    },
+    {
+      "name": "hide",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Overrides the hide method of the overlay panel."
+    },
+    {
+      "name": "toggle",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        },
+        {
+          "name": "target",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Overrides the toggle method of the overlay panel."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "url",
+      "type": "string",
+      "description": "The URL for the overlay panel.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "The type of the overlay panel.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "description": "The icon for the overlay panel.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "isOnMobileNav",
+      "type": "any",
+      "description": "Indicates whether the overlay panel is on the mobile navigation.",
+      "modifiers": [
+        "@Input({ transform: booleanAttribute })"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onClickToggleBtn",
+      "type": "EventEmitter<MouseEvent>",
+      "description": "Event emitter for the click event on the toggle button.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a base overlay panel wrapper component."
+}

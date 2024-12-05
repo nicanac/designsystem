@@ -1,0 +1,95 @@
+{
+  "name": "PaginatorDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "desktopPageLinksSize",
+      "type": "any",
+      "description": "Number of page links to display on desktop."
+    },
+    {
+      "name": "tabletMobilePageLinksSize",
+      "type": "any",
+      "description": "Number of page links to display on tablet."
+    },
+    {
+      "name": "resize$",
+      "type": "any",
+      "description": "Subject on window resizing."
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "window",
+      "type": "Window",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_table",
+      "type": "Table",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "translocoService",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "onResize",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Decorator listens for the resize event on the window object."
+    },
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has initialized all data-bound properties of the directive. Adds infrabel attributes, adapts table on page change and determines the page link size."
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has fully initialized the directive's view. Add a p-paginator-element-list element."
+    },
+    {
+      "name": "determinePageLinkSize",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "addTablePaginatorAttributes",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "adaptTableOnPageChange",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "addInfrabelAttributes",
+      "parameters": [],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Custom directive for the table pagination and paginator primeng component. This directive adds features to pagination such as styling, the number of page links based on screen size, and scrolling of a paginated table according to page changes. For the table pagination : - Enable \"paginator\" property of \"dt\" table : [paginator]=\"true\". - The implicit table paginator isn't shown. - So a paginator with the paginator directive have to be added. - Link these paginator with the \"dt\" table : [table]=\"dt\"."
+}

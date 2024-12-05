@@ -1,0 +1,27 @@
+{
+  "name": "TestEnvComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "header",
+      "type": "ElementRef",
+      "modifiers": [
+        "@ViewChild('header')"
+      ]
+    },
+    {
+      "name": "envGroup",
+      "type": "any"
+    },
+    {
+      "name": "envLabel",
+      "type": "string"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

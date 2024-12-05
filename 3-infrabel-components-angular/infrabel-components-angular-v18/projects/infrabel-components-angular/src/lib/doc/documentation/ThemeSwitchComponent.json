@@ -1,0 +1,69 @@
+{
+  "name": "ThemeSwitchComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "isDarkTheme",
+      "type": "any",
+      "description": "Represents the current theme mode of the component."
+    },
+    {
+      "name": "isAnimationFrozen",
+      "type": "any",
+      "description": "Indicates whether the animation is frozen or not.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the component: set stylesheet and subscribe to theme changes."
+    },
+    {
+      "name": "switchTheme",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Switches the theme."
+    },
+    {
+      "name": "setTheme",
+      "parameters": [
+        {
+          "name": "theme",
+          "type": "Theme"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the theme."
+    },
+    {
+      "name": "freezeAnimations",
+      "parameters": [
+        {
+          "name": "init",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Freezes the animations. because the animations are not working properly when the theme is switched."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a theme switch component. If no theme has been previously selected and if OS has no selected mode, default theme is light. Uses ThemeSwitchService to get the current theme from LocalStorage and switch between light and dark mode."
+}

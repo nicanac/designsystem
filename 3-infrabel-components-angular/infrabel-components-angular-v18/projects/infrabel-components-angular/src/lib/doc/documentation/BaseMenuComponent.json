@@ -1,0 +1,139 @@
+{
+  "name": "BaseMenuComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "styleClass",
+      "type": "any",
+      "description": "The CSS class(es) to be applied to the menu component."
+    },
+    {
+      "name": "model",
+      "type": "ModelSignal<InfMenuItem[]>",
+      "description": "Array of menu items for the inherited menucomponents."
+    },
+    {
+      "name": "processedModel",
+      "type": "any",
+      "description": "The processed model of the menu. It is computed based on the menu state and the current model."
+    },
+    {
+      "name": "onClickItem",
+      "type": "any",
+      "description": "Event emitter for the toggle item event."
+    },
+    {
+      "name": "onShowItem",
+      "type": "any",
+      "description": "Event emitter for showing a menu item."
+    },
+    {
+      "name": "onHideItem",
+      "type": "any",
+      "description": "Event emitter for hiding the menu item."
+    },
+    {
+      "name": "isInputSearch",
+      "type": "any",
+      "description": "Indicates whether there is a current search from the navigation filter or not."
+    },
+    {
+      "name": "menuState",
+      "type": "any",
+      "description": "Represents the state of the menu.",
+      "modifiers": [
+        "readonly"
+      ]
+    },
+    {
+      "name": "activeItem",
+      "type": "any",
+      "description": "Represents the currently active item in the menu.",
+      "modifiers": [
+        "protected"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggleMenuItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "ToggleItemEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the visibility of a menu item."
+    },
+    {
+      "name": "showItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "ShowMenuEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "When item is shown, emits the onShowItem output"
+    },
+    {
+      "name": "hideItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "HideMenuEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "When item is hidden, emits the onHideItem output"
+    },
+    {
+      "name": "clickItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "ToggleItemEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the click event of a menu item."
+    },
+    {
+      "name": "keydown",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "KeydownEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the keydown event for the menu item."
+    },
+    {
+      "name": "toggleExpanded",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "InfMenuItem[]"
+        },
+        {
+          "name": "itemId",
+          "type": "string"
+        },
+        {
+          "name": "shouldHide",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the expanded state of menu items recursively."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Common base (by inheritance) for SideMenuComponent, MegaMenuMobileComponent, BaseMenuOverlayComponent. It should never be used directly in a project."
+}

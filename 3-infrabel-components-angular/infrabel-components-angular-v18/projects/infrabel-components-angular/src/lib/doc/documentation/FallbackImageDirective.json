@@ -1,0 +1,67 @@
+{
+  "name": "FallbackImageDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "hasError",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "onError",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Event listener for the 'error' event of the image element. Sets the default image as the source if the current source image fails to load."
+    },
+    {
+      "name": "changeImg",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Changes the image source based on the error status and other properties."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "src",
+      "type": "string",
+      "description": "The source URL of the image.",
+      "modifiers": [
+        "@HostBinding('src')",
+        "@Input()",
+        "public"
+      ]
+    },
+    {
+      "name": "default",
+      "type": "string",
+      "description": "The default fallback image URL (required).",
+      "modifiers": [
+        "@Input({ required: true })"
+      ]
+    },
+    {
+      "name": "size",
+      "type": "any",
+      "description": "The size of the image. Defaults to 'L'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for displaying a fallback image when the source image fails to load."
+}

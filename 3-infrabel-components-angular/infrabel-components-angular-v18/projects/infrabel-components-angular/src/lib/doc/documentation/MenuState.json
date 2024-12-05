@@ -1,0 +1,106 @@
+{
+  "name": "MenuState",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "toggle$",
+      "type": "any",
+      "description": "Represents the toggle behavior of the menu state."
+    },
+    {
+      "name": "outsideClickListener",
+      "type": "Subscription",
+      "description": "Subscription for the outside click listener.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "resizeListener",
+      "type": "Subscription",
+      "description": "Subscription for the resize event listener.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "processItems",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "InfMenuItem[]"
+        },
+        {
+          "name": "level",
+          "type": "any"
+        },
+        {
+          "name": "parent",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Processes the menu items recursively and adds necessary properties."
+    },
+    {
+      "name": "bindOutsideClickListener",
+      "parameters": [
+        {
+          "name": "el",
+          "type": "ElementRef"
+        },
+        {
+          "name": "trigger",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Binds an outside click listener to the specified element."
+    },
+    {
+      "name": "unbindOutsideClickListener",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Unbinds the outside click listener."
+    },
+    {
+      "name": "bindResizeListener",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Binds a resize listener to the window."
+    },
+    {
+      "name": "unbindResizeListener",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Unbinds the resize listener."
+    },
+    {
+      "name": "getClickedIsNotInContainer",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "PointerEvent"
+        },
+        {
+          "name": "el",
+          "type": "ElementRef"
+        },
+        {
+          "name": "trigger",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Checks if the clicked element is not within the container element."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "Represents the state of the menu."
+}

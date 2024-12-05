@@ -1,0 +1,11 @@
+{
+  "name": "TestLabelTextComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "name": "SideMenuComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "sideMenuClass",
+      "type": "any",
+      "description": "Sets 'side-menu' class to the component.",
+      "modifiers": [
+        "@HostBinding('class.side-menu')"
+      ]
+    },
+    {
+      "name": "logoTitle",
+      "type": "any",
+      "description": "The title for the logo"
+    },
+    {
+      "name": "logoAcroTitle",
+      "type": "any",
+      "description": "The acronym for the logo"
+    },
+    {
+      "name": "logoUrl",
+      "type": "any",
+      "description": "The url for the logo"
+    },
+    {
+      "name": "notificationsUrl",
+      "type": "any",
+      "description": "The URL for the notifications page."
+    },
+    {
+      "name": "user",
+      "type": "any",
+      "description": "User object for the user menu."
+    },
+    {
+      "name": "userMenuItems",
+      "type": "any",
+      "description": "User menu items for the user menu displayed in side menu component."
+    },
+    {
+      "name": "showSearchNav",
+      "type": "any",
+      "description": "Determines whether the search navigation is shown or hidden."
+    },
+    {
+      "name": "showLang",
+      "type": "any",
+      "description": "Determines whether the language should be shown."
+    },
+    {
+      "name": "showNotifications",
+      "type": "any",
+      "description": "Determines whether notifications should be shown."
+    },
+    {
+      "name": "showUserIcon",
+      "type": "any",
+      "description": "Determines whether user icon should be shown."
+    },
+    {
+      "name": "notifications",
+      "type": "any",
+      "description": "An array of Notifications items. In order to be displayed, should be used with showNotifications"
+    },
+    {
+      "name": "unreadNumber",
+      "type": "any",
+      "description": "The number of unread items."
+    },
+    {
+      "name": "nav",
+      "type": "any"
+    },
+    {
+      "name": "visible",
+      "type": "any",
+      "description": "Visibility of the side menu component (2 way binding)"
+    },
+    {
+      "name": "onShow",
+      "type": "any",
+      "description": "Event emitter when Side menu is displayed"
+    },
+    {
+      "name": "onHide",
+      "type": "any",
+      "description": "Event emitter when Side menu is hidden"
+    },
+    {
+      "name": "onClickNotifications",
+      "type": "any",
+      "description": "Event emitter when notifications are clicked"
+    },
+    {
+      "name": "searchTerm",
+      "type": "any",
+      "description": "The search term used for filtering the side menu items."
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "protected"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Adds class 'left-bar--transition' to the element of the side menu"
+    },
+    {
+      "name": "clickNotification",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles the click event for the notification button. Sets the unreadNumber to '0' and emits the onClickNotifications event."
+    },
+    {
+      "name": "toggleMenu",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles the visibility of the menu and updates the menu state accordingly. If an active item is set, it binds an outside click listener to the navigation element."
+    },
+    {
+      "name": "clickItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "ToggleItemEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the click event on a menu item. Overrides the base class's clickItem method and performs additional logic."
+    },
+    {
+      "name": "ngOnDestroy",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Unsubscriptions"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a side menu component that extends BaseMenuComponent."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "CarouselDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "inFooter",
+      "type": "any",
+      "description": "Flag to indicate if the carousel navigation buttons are in the footer section."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Lifecycle hook that is called after the view has been initialized. Calls the `moveButtons` method."
+    },
+    {
+      "name": "moveButtons",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Method to move the carousel navigation buttons to the appropriate position. If `inFooter` is true, appends the buttons to the footer section of the carousel. Otherwise, appends them to the header section."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive to manage the carousel navigation buttons in an Angular application."
+}

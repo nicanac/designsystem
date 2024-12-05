@@ -1,0 +1,74 @@
+{
+  "name": "TagSetEditComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "tagSet",
+      "type": "TagSet",
+      "description": "Represents a tag set."
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the component by creating a new `TagSet` instance and populating it with tags if any are provided. It also ensures the `removable` property is set to false if not explicitly specified."
+    },
+    {
+      "name": "addTag",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "Tag"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Adds a tag to the tag set."
+    },
+    {
+      "name": "onRemoveTag",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "Tag"
+        }
+      ],
+      "returnType": "void",
+      "description": "remove a tag to the tag set."
+    },
+    {
+      "name": "removeTag",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "Tag"
+        }
+      ],
+      "returnType": "void",
+      "description": "Removes a tag from the tag set."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "tags",
+      "type": "Tag[]",
+      "description": "The array of tags to be displayed and edited.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "removable",
+      "type": "boolean",
+      "description": "Indicates whether the tag is removable or not.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "NavComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "classPrefix",
+      "type": "any",
+      "description": "The prefix for CSS classes applied to the component."
+    },
+    {
+      "name": "styleClass",
+      "type": "any",
+      "description": "The CSS class(es) to be applied to the component."
+    },
+    {
+      "name": "itemSwitchTemplate",
+      "type": "any",
+      "description": "The template for the item switch in action menu (if needed)."
+    },
+    {
+      "name": "model",
+      "type": "any",
+      "description": "The model representing the menu items."
+    },
+    {
+      "name": "onClickItem",
+      "type": "any",
+      "description": "Event emitted when an item is clicked."
+    },
+    {
+      "name": "onKeydown",
+      "type": "any",
+      "description": "Event emitted when a key is pressed."
+    },
+    {
+      "name": "btn",
+      "type": "any",
+      "description": "Reference to the button element."
+    },
+    {
+      "name": "isHeader",
+      "type": "any",
+      "description": "Indicates whether the component is in a top navigation."
+    }
+  ],
+  "methods": [
+    {
+      "name": "clickItem",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "any"
+        },
+        {
+          "name": "item",
+          "type": "InfMenuItem"
+        },
+        {
+          "name": "subMenu",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the click event on an item."
+    },
+    {
+      "name": "keydown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "KeyboardEvent"
+        },
+        {
+          "name": "btn",
+          "type": "HTMLButtonElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the keydown event."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the navigation component used in Action menu, Catalog, Mega menu, Mega menu mobile, Side menu and User menu. Normally, should not be used directly in a project."
+}

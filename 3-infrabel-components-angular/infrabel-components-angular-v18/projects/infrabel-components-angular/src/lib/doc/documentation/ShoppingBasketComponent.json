@@ -1,0 +1,114 @@
+{
+  "name": "ShoppingBasketComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "sbNumber",
+      "type": "WritableSignal<string>",
+      "description": "The number of items in the shopping basket."
+    },
+    {
+      "name": "_items",
+      "type": "ShoppingBasketItem[]",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "changeNumberOfItems",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Change the number of items for a specific item in the shopping basket through the number input."
+    },
+    {
+      "name": "dropItem",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Drop item occurrence(s) from the shopping basket by clicking on the trash button."
+    },
+    {
+      "name": "addItem",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "val",
+          "type": "number"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "removeItem",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "val",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Removes an item from the shopping basket."
+    }
+  ],
+  "inputs": [],
+  "outputs": [
+    {
+      "name": "itemsChange",
+      "type": "EventEmitter<ShoppingBasketItem[]>",
+      "description": "Event emitted when anything on items has changed (added, deleted, removed).",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onAddItem",
+      "type": "EventEmitter<string>",
+      "description": "Event emitted when an item is added to the shopping basket.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onRemoveItem",
+      "type": "EventEmitter<string>",
+      "description": "Event emitted when an item is removed from the shopping basket.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onDropItem",
+      "type": "EventEmitter<string>",
+      "description": "Event emitted when an item is dropped from the shopping basket by clicking on the trash button.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Component for displaying a shopping basket."
+}

@@ -1,0 +1,28 @@
+{
+  "name": "PluralTranslatePipe",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string"
+        },
+        {
+          "name": "args",
+          "type": "any"
+        }
+      ],
+      "returnType": "string",
+      "description": "Transforms the query string based on the minNumber argument."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Pipe"
+  ],
+  "description": "Transforms a query string based on the minNumber argument and returns the translated result, singular or plural."
+}

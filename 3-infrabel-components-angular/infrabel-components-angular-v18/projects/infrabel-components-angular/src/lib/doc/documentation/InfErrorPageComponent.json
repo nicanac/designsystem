@@ -1,0 +1,62 @@
+{
+  "name": "InfErrorPageComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "templates",
+      "type": "QueryList<InfTemplateDirective>",
+      "description": "Represents a collection of template directives.",
+      "modifiers": [
+        "@ViewChildren(InfTemplateDirective)"
+      ]
+    },
+    {
+      "name": "error",
+      "type": "HttpErrorResponse",
+      "description": "The HTTP error response object."
+    },
+    {
+      "name": "data",
+      "type": "ErrorDataModel",
+      "description": "Custom error data model."
+    },
+    {
+      "name": "errorTemplate",
+      "type": "any",
+      "description": "A signal that holds the template reference for the error page."
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "It sets the appropriate error template based on the HTTP error status code."
+    },
+    {
+      "name": "getTemplate",
+      "parameters": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "returnType": "TemplateRef<any> | null",
+      "description": "Retrieves the appropriate template based on the HTTP error status code."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "A component for displaying error pages based on HTTP error status codes."
+}

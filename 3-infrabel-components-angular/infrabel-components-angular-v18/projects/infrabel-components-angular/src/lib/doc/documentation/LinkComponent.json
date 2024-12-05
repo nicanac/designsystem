@@ -1,0 +1,114 @@
+{
+  "name": "LinkComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "customTemplate",
+      "type": "TemplateRef<any>",
+      "description": "The optional custom template for the link component.",
+      "modifiers": [
+        "@ContentChild('customTemplate')"
+      ]
+    },
+    {
+      "name": "routerLink",
+      "type": "string",
+      "description": "The router link for the link component (automatically computed from the url param)."
+    },
+    {
+      "name": "window",
+      "type": "Window",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_url",
+      "type": "string",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": "The ARIA label for the link component (if no label is provided).",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "linkLabel",
+      "type": "string",
+      "description": "The label for the link component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "description": "The icon for the link component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonText",
+      "type": "boolean",
+      "description": "Specifies whether the link component should be displayed as a button.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "outlined",
+      "type": "boolean",
+      "description": "Specifies whether the link component should be outlined.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "styleClass",
+      "type": "string",
+      "description": "The CSS class for the link component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "iconPos",
+      "type": "'left' | 'right'",
+      "description": "The position of the icon in the link component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "displayAsButton",
+      "type": "boolean",
+      "description": "Specifies whether the link component should be displayed as a button.",
+      "modifiers": [
+        "@Input({ transform: booleanAttribute })"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onClick",
+      "type": "EventEmitter<MouseEvent>",
+      "description": "The event emitted when the link component is clicked.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a link component."
+}

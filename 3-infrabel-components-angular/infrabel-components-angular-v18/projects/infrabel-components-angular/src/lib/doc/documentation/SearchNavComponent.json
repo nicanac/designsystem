@@ -1,0 +1,35 @@
+{
+  "name": "SearchNavComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "term",
+      "type": "any",
+      "description": "The search term used in the search navigation component."
+    },
+    {
+      "name": "termModel",
+      "type": "any",
+      "description": "Represents the search term model."
+    }
+  ],
+  "methods": [
+    {
+      "name": "onInput",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles the input event on the search input field."
+    },
+    {
+      "name": "reset",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Resets the search input field."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

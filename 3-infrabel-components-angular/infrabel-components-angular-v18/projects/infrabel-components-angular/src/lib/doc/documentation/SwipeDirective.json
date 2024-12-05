@@ -1,0 +1,178 @@
+{
+  "name": "SwipeDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "resize$",
+      "type": "any",
+      "description": "A subject that emits a void value whenever a resize event occurs."
+    },
+    {
+      "name": "window",
+      "type": "Window",
+      "description": "Reference to the global `Window` object.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "touching",
+      "type": "any",
+      "description": "Indicates whether the element is currently being touched.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "max",
+      "type": "any",
+      "description": "The maximum value for the swipe directive.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "startPos",
+      "type": "any",
+      "description": "The starting position for the swipe gesture.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "endPos",
+      "type": "any",
+      "description": "The ending position of the swipe gesture.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_position",
+      "type": "'left' | 'right' | 'top' | 'bottom'",
+      "description": "The position of the swipe directive. Possible values are 'left', 'right', 'top', or 'bottom'.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "initialPos",
+      "type": "any",
+      "description": "The initial position of the swipe directive.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isVertical",
+      "type": "any",
+      "description": "Indicates whether the swipe direction is vertical or horizontal.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "onTouchMoveListener",
+      "type": "Subscription",
+      "description": "Subscription for the touch move event listener.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "onTouchEndListener",
+      "type": "Subscription",
+      "description": "Subscription for the touch end event listener.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_transitionOptions",
+      "type": "any",
+      "description": "The transition options for the swipe directive.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "onResize",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles the resize event."
+    },
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Check if we are on a mobile device (window.matchMedia('(hover: none)').matches). If mobile device, subscribe to the visibleChange observable of the sidebar. If sidebar is visible, add the 'is-infSwipe-open' class to the sidebar and subscribe to touch events. Otherwise, remove the 'is-infSwipe-open' class, resets the transition options of the host to its original ones and unsubscribe from the touch events."
+    },
+    {
+      "name": "onTouchStart",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "TouchEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the touch start event."
+    },
+    {
+      "name": "onTouchMove",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the touch move event."
+    },
+    {
+      "name": "onTouchEnd",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles the touch end event."
+    },
+    {
+      "name": "resize",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Resizes the element based on certain conditions. If the initial position is 'right', it checks if the host element has a style class of 'mobile-navigation', and if the window width is less than or equal to 479 pixels and the device has no hover capability. If the conditions are met, it sets the position to 'bottom' and enables vertical scrolling. Otherwise, it sets the position to the initial position. If the host element has a style class of 'mobile-navigation', it hides the close icon and hides the host element if the window width is greater than 479 pixels."
+    },
+    {
+      "name": "animate",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Animates the swipe movement based on the touch position. If the touch is released, it determines whether to snap the swipe to the maximum or minimum position. If the touch is still active, it adjusts the end position based on the swipe direction and position. Finally, it applies the transform style to the host container element. If the swipe reaches the maximum position, it triggers the close event after a delay."
+    },
+    {
+      "name": "getMax",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Returns the maximum value based on the current position."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive that enables swipe functionality for the `<p-sidebar />` component. It allows the sidebar to be closed by touch gestures on small devices."
+}

@@ -1,0 +1,27 @@
+{
+  "name": "TestInfTemplateComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "infDirective",
+      "type": "InfTemplateDirective",
+      "modifiers": [
+        "@ViewChild(InfTemplateDirective)"
+      ]
+    },
+    {
+      "name": "infTemplate",
+      "type": "string"
+    },
+    {
+      "name": "type",
+      "type": "string"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

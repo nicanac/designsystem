@@ -1,0 +1,36 @@
+{
+  "name": "InfBadgeDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "ngOnChanges",
+      "parameters": [
+        {
+          "name": "changes",
+          "type": "SimpleChanges"
+        }
+      ],
+      "returnType": "void",
+      "description": "Overrides the `ngOnChanges` method from the `OnChanges` interface."
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Overrides the `ngAfterViewInit` method from the `AfterViewInit` interface."
+    },
+    {
+      "name": "showOrHideBadge",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Shows or hides the badge based on the value and element type. This method is called asynchronously using `setTimeout`."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "`InfBadgeDirective` is a directive that extends `BadgeDirective` and implements `AfterViewInit` and `OnChanges` interfaces. It is used to modify the display of badge elements, specifically to handle cases where the badge value exceeds 99. The directive is marked with a selector `[infBadge]` and is designed to be standalone, meaning it doesn't need to be declared in any NgModule. Usage: Apply this directive to any element that should display a badge. The directive listens for changes to its input properties, specifically the `value` property, and updates the badge's display accordingly. Example: `<span infBadge [value]=\"yourValue\"></span>` When the `value` input property changes, the `ngOnChanges` method is triggered. If the new value is greater than 99, it sets the badge's value to '99+'. This is to prevent excessively large numbers from breaking the layout of the badge. The directive queries the DOM for an element with the class `.p-badge` within its host element and updates this element's text content. If no such element is found, the method exits early."
+}

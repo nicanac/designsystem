@@ -1,0 +1,94 @@
+{
+  "name": "InfTableActionComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "actionButtonTemplate",
+      "type": "any",
+      "description": "Reference to the template of the action buttons.",
+      "modifiers": [
+        "@ViewChild('actionButtons')"
+      ]
+    },
+    {
+      "name": "toaster",
+      "type": "any",
+      "description": "The toast container reference in which the notification messages will be displayed"
+    },
+    {
+      "name": "overlayPanel",
+      "type": "any",
+      "description": "The overlay panel used for displaying additional content or actions."
+    },
+    {
+      "name": "table",
+      "type": "any",
+      "description": "Mandatory input, specifying the table on which the actions will operate"
+    },
+    {
+      "name": "actions",
+      "type": "any",
+      "description": "Executable action items specified by the user"
+    },
+    {
+      "name": "selectedItems",
+      "type": "any",
+      "description": "The rows that are currently selected in the table"
+    },
+    {
+      "name": "buttonViewRef",
+      "type": "EmbeddedViewRef<any> | undefined",
+      "description": "A reference to the embedded view containing hte action buttons"
+    },
+    {
+      "name": "singleAction",
+      "type": "Signal<InfTableActionItem | undefined>",
+      "description": "The first available action item computed form the array of available actions"
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "sub",
+      "type": "Subscription",
+      "description": "Represents a subscription to an observable.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates a new embedded view containing the action buttons and assigns it to the buttonViewRef"
+    },
+    {
+      "name": "executeCallback",
+      "parameters": [
+        {
+          "name": "$event",
+          "type": "any"
+        },
+        {
+          "name": "callback",
+          "type": "(selectedItems: any[]) => Observable<(() => void) | undefined>"
+        }
+      ],
+      "returnType": "void",
+      "description": "When the user clicks on an action menu entry in the table, this method executes the callback associated with the given action. It also subscribes to the returned observable and provides a toast notification when the action execution completed or failed"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Responsible for creating the controls of the table bulk actions as well as for handling the execution/notification logic of the actions. This component should not be used directly, the uses it to create bulk action menus and buttons based on the list of provided as input by the user"
+}

@@ -1,0 +1,51 @@
+{
+  "name": "OverlayMenuState",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "subscribeToOverlay",
+      "parameters": [
+        {
+          "name": "overlay",
+          "type": "OverlayPanel"
+        }
+      ],
+      "returnType": "void",
+      "description": "Subscribes to the overlay's onShow event and focuses the first focusable element when the overlay is shown."
+    },
+    {
+      "name": "toggleOverlay",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "MouseEvent"
+        },
+        {
+          "name": "trigger",
+          "type": "any"
+        },
+        {
+          "name": "overlay",
+          "type": "OverlayPanel"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the overlay panel."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "Represents the state of an overlay menu."
+}

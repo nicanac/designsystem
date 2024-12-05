@@ -1,0 +1,80 @@
+{
+  "name": "LanguageSwitchComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "_langs",
+      "type": "Array<LanguageOption>",
+      "description": "Array of language options.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the component and primeng translation."
+    },
+    {
+      "name": "changeLang",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Changes the selected language and updates the component."
+    },
+    {
+      "name": "initTranslateService",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the translation service with the available languages."
+    },
+    {
+      "name": "setHTMLAttribute",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Sets the 'lang' attribute of the HTML element to the selected language."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "isFull",
+      "type": "boolean",
+      "description": "Determines whether the component is displayed in full mode.",
+      "modifiers": [
+        "@Input({ transform: booleanAttribute })"
+      ]
+    },
+    {
+      "name": "context",
+      "type": "string",
+      "description": "The context of the component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onChangeLanguage",
+      "type": "EventEmitter<string>",
+      "description": "Event emitted when the selected language is changed.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a language switch component. Uses LanguageService to get the available languages and display them in a dropdown. Default available languages can be changed, as well as default selected language."
+}

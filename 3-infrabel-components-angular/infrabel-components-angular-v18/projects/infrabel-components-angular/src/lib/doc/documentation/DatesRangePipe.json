@@ -1,0 +1,29 @@
+{
+  "name": "DatesRangePipe",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "dateFormat",
+      "type": "any"
+    }
+  ],
+  "methods": [
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "datesRange",
+          "type": "Date[] | null"
+        }
+      ],
+      "returnType": "string",
+      "description": "Transforms an array of two dates into a formatted date range string."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Pipe"
+  ],
+  "description": "Custom pipe that transforms an array of two dates into a formatted date range string `${startDate} - ${endDate}`."
+}

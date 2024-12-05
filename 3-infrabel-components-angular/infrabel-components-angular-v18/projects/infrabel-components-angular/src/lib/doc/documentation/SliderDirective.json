@@ -1,0 +1,414 @@
+{
+  "name": "SliderDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "sliderClass",
+      "type": "any",
+      "description": "Indicates whether the slider should have the 'w-full' class.",
+      "modifiers": [
+        "@HostBinding('class.w-full')"
+      ]
+    },
+    {
+      "name": "displayStepLabels",
+      "type": "any",
+      "description": "Determines whether to display step labels on the slider"
+    },
+    {
+      "name": "hideInput",
+      "type": "any",
+      "description": "Determines whether the input element associated with the slider should be hidden."
+    },
+    {
+      "name": "showTooltip",
+      "type": "any",
+      "description": "Determines whether the tooltip(s) should be shown or not."
+    },
+    {
+      "name": "_value",
+      "type": "number | number[]",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_disabled",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "tooltips",
+      "type": "HTMLDivElement[]",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "HTMLInputElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isInitialized",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "regexp",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "cursorElements",
+      "type": "HTMLSpanElement[]",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "prevInputValue",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "prevValue",
+      "type": "number | number[]",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "prevSteppedValue",
+      "type": "number | number[]",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "createTooltips",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates tooltips for the slider handles."
+    },
+    {
+      "name": "setSteps",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Sets the steps for the slider. If a step value is provided, it calculates the number of steps based on the maximum value and the step value. It creates the necessary HTML elements for the steps and appends them to the slider element."
+    },
+    {
+      "name": "attachEvents",
+      "parameters": [
+        {
+          "name": "cursorElement",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Attaches events to the cursor element."
+    },
+    {
+      "name": "attachSingleEvent",
+      "parameters": [
+        {
+          "name": "cursorElement",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "startEvent",
+          "type": "string"
+        },
+        {
+          "name": "endEvent",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Attaches a single event to the cursor element."
+    },
+    {
+      "name": "createTooltipForCursor",
+      "parameters": [
+        {
+          "name": "span",
+          "type": "Element"
+        }
+      ],
+      "returnType": "void",
+      "description": "Creates a tooltip for the cursor."
+    },
+    {
+      "name": "updateTooltipsValues",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Updates the values of the tooltips based on the current slider state. If the slider is in range mode and the first cursor is positioned after the second cursor, the order of the cursor elements and tooltips will be reversed."
+    },
+    {
+      "name": "updateInputValue",
+      "parameters": [
+        {
+          "name": "keepMinus",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Updates the input value based on the current value and unit."
+    },
+    {
+      "name": "getSingleValueAsString",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "keepMinus",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Converts a single value to a string representation."
+    },
+    {
+      "name": "createInput",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates the input element for the slider directive."
+    },
+    {
+      "name": "setInputNumber",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Sets the input number attributes for the slider directive."
+    },
+    {
+      "name": "attachInputEvents",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Attaches events to the input of the slider directive. This method listens for keyboard events such as keydown, keyup, and blur, and performs the necessary actions based on the event type."
+    },
+    {
+      "name": "getValueFromInput",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Retrieves the value from the input element. If the slider is a range slider, it returns an array of values. If the slider is a single value slider, it returns a single value."
+    },
+    {
+      "name": "handleWrongCharacters",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles wrong characters in the input value. This method checks if the input value contains any wrong characters based on a regular expression. If the input value contains wrong characters, it reverts the value to the previous input value and emits the `onWrongCharacters` event."
+    },
+    {
+      "name": "handleZeroValues",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles zero values in the slider."
+    },
+    {
+      "name": "updateValues",
+      "parameters": [
+        {
+          "name": "keepMinus",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Updates the values of the slider."
+    },
+    {
+      "name": "handleInputValueChange",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Handles the change of the input value. If there are wrong characters, it returns early. Updates the value and updates the values if it's not a range slider."
+    },
+    {
+      "name": "getNewValue",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Retrieves the new value for the slider."
+    },
+    {
+      "name": "handleOutOfRange",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number | number[]"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles out-of-range values for the slider. If the value is below the minimum, it sets the value to the minimum and emits an event. If the value is above the maximum, it sets the value to the maximum and emits an event. If the slider is a range slider, it adjusts the value to fit within the gap."
+    },
+    {
+      "name": "getGap",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Calculates the gap value for the slider. The gap value is determined by the step size or the width of the slider handle element."
+    },
+    {
+      "name": "getRawNumberValue",
+      "parameters": [
+        {
+          "name": "val",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Removes the unit from the given value and returns the parsed number value. If the value is empty or \"-\", it returns 0."
+    },
+    {
+      "name": "getSteppedValue",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Returns the stepped value based on the given value and step size."
+    },
+    {
+      "name": "getGappedValue",
+      "parameters": [
+        {
+          "name": "val",
+          "type": "number[]"
+        }
+      ],
+      "returnType": "void",
+      "description": "Calculates the gapped value based on the given input value. If the gap between the two values is less than the defined gap, it adjusts the values accordingly and returns the new value. If the gap is greater than or equal to the defined gap, it returns the original value."
+    },
+    {
+      "name": "getCursorX",
+      "parameters": [
+        {
+          "name": "i",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Returns the X position of the cursor element at the specified index."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "unit",
+      "type": "any",
+      "description": "The unit to be displayed alongside the slider value.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "description": "The step value for the slider.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "description": "The minimum value for the slider.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": "The maximum value for the slider.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "range",
+      "type": "boolean",
+      "description": "Indicates whether the slider is a range slider or not. If set to `true`, the slider will allow selecting a range of values. If set to `false` (default), the slider will allow selecting a single value.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "inputId",
+      "type": "string",
+      "description": "The unique identifier for the HTML input element associated with the slider.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "The label for the HTML input element associated with the slider.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onInverseNumbers",
+      "type": "EventEmitter<any>",
+      "description": "Event emitter for inverse numbers.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onNumberTooSmall",
+      "type": "EventEmitter<any>",
+      "description": "Event emitter that is triggered when the number is too small.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onNumberTooHigh",
+      "type": "EventEmitter<any>",
+      "description": "Event emitter for when the number is too high.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onWrongCharacters",
+      "type": "EventEmitter<any>",
+      "description": "Event emitter for handling wrong characters in the slider.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Represents a directive for a slider component. This directive is used to enhance the behavior and appearance of the `<p-slider />`."
+}

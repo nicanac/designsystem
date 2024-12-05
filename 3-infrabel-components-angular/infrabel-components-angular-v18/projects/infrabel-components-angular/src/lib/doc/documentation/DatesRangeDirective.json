@@ -1,0 +1,24 @@
+{
+  "name": "DatesRangeDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "validate",
+      "parameters": [
+        {
+          "name": "control",
+          "type": "AbstractControl"
+        }
+      ],
+      "returnType": "{ [key: string]: any } | null",
+      "description": "Validates if the control's value represents a valid date range."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive that validates if control's value is a valid dates range. It can be used with Angular forms to validate dates range inputs."
+}

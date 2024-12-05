@@ -1,0 +1,35 @@
+{
+  "name": "TestRangeSliderComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "slider",
+      "type": "Slider",
+      "modifiers": [
+        "@ViewChild('slider')"
+      ]
+    },
+    {
+      "name": "unit",
+      "type": "any"
+    },
+    {
+      "name": "min",
+      "type": "any"
+    },
+    {
+      "name": "max",
+      "type": "any"
+    },
+    {
+      "name": "value",
+      "type": "number[]"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

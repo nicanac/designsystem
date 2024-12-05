@@ -1,0 +1,165 @@
+{
+  "name": "TableFilterComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "inlineFilterClass",
+      "type": "any",
+      "description": "Determines whether the inline filter class is applied to the component.",
+      "modifiers": [
+        "@HostBinding('class.inline-filter')"
+      ]
+    },
+    {
+      "name": "buttonTemplate",
+      "type": "any",
+      "description": "The template reference variable for the filter buttons.",
+      "modifiers": [
+        "@ViewChild('filterButtons')"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "any",
+      "description": "Mandatory input that is a reference to the table that we are filtering on."
+    },
+    {
+      "name": "nrOfActiveFilters",
+      "type": "any",
+      "description": "The number of active filters."
+    },
+    {
+      "name": "filterDirectives",
+      "type": "any",
+      "description": "The list of filter directives for the table filter component."
+    },
+    {
+      "name": "maxInlineFilters",
+      "type": "any",
+      "description": "The maximum number of inline filters allowed."
+    },
+    {
+      "name": "sidebarVisible",
+      "type": "any",
+      "description": "Indicates whether the sidebar is visible or not."
+    },
+    {
+      "name": "filtersSubmitted",
+      "type": "any",
+      "description": "Indicates whether the filters have been submitted."
+    },
+    {
+      "name": "mobileInlineFiltersVisible",
+      "type": "any",
+      "description": "Controls the visibility of mobile inline filters."
+    },
+    {
+      "name": "sidebarDisplay",
+      "type": "any",
+      "description": "Determines whether the sidebar should be displayed based on the number of filter directives. The sidebar will be displayed if there are more filter directives than the maximum number of inline filters."
+    },
+    {
+      "name": "nrOfNonemptyFilterFields",
+      "type": "any",
+      "description": "The number of non-empty filter fields."
+    },
+    {
+      "name": "filters",
+      "type": "{ [s: string]: FilterMetadata }",
+      "description": "Represents the filters for the table.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "ref",
+      "type": "EmbeddedViewRef<any> | undefined",
+      "description": "Reference to the embedded view of the component.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "toggleMobileInlineFilters",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles the visibility of mobile inline filters."
+    },
+    {
+      "name": "toggleSheet",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles the visibility of the sheet."
+    },
+    {
+      "name": "clearFilters",
+      "parameters": [
+        {
+          "name": "isInSidebar",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Resets the filter fields to their initial value"
+    },
+    {
+      "name": "submitFilters",
+      "parameters": [
+        {
+          "name": "isInSidebar",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Submits the filter values to the table and optionally closes the sidebar."
+    },
+    {
+      "name": "submitGlobalFilter",
+      "parameters": [],
+      "returnType": "void",
+      "description": "The function `submitGlobalFilter` iterates through filter directives, sets global filter fields, and filters the table globally based on the filter values and match mode."
+    },
+    {
+      "name": "openSidebar",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Opens the sidebar view of hte table filters. It also resets the filter fields displayed in the sidebar to the current value of the table filters"
+    },
+    {
+      "name": "generateLabel",
+      "parameters": [
+        {
+          "name": "selection",
+          "type": "any[]"
+        }
+      ],
+      "returnType": "string",
+      "description": "Creates the correct label based on the selected filter values"
+    },
+    {
+      "name": "createToolbar",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates the toolbar for the table filter component. The toolbar displays the sidebar and the number of active filters."
+    },
+    {
+      "name": "updateInlineFilterClass",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Updates the inline filter class based on the sidebar display. If the sidebar is displayed, the inline filter class will be set to false. If the sidebar is not displayed, the inline filter class will be set to true."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Component for creating embedded filter fields in a table. This should not be used directly. Instead use the"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TestComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "infCal1Value",
+      "type": "Date"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

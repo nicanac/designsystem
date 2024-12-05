@@ -1,0 +1,62 @@
+{
+  "name": "AppnameLogoComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "className",
+      "type": "any",
+      "description": "The CSS class name for the component.",
+      "modifiers": [
+        "@HostBinding('class')"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": "The title of the logo.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "shortTitle",
+      "type": "string",
+      "description": "The short title of the logo.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "acroTitle",
+      "type": "string",
+      "description": "The acronym title of the logo.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "showLogoAcro",
+      "type": "any",
+      "description": "Determines whether to show the logo acronym.",
+      "modifiers": [
+        "@Input({ transform: booleanAttribute })"
+      ]
+    },
+    {
+      "name": "logoColor",
+      "type": "string",
+      "description": "The color of the logo.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the Appname Logo component. <example-url>https://tst-example.infrabel.be/designsystemng/app-name</example-url>"
+}

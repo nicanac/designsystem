@@ -1,0 +1,215 @@
+{
+  "name": "InputWrapperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "className",
+      "type": "any",
+      "description": "The CSS class name applied to the input wrapper component.",
+      "modifiers": [
+        "@HostBinding('class')"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any"
+    },
+    {
+      "name": "cal",
+      "type": "any"
+    },
+    {
+      "name": "radio",
+      "type": "any"
+    },
+    {
+      "name": "checkbox",
+      "type": "any"
+    },
+    {
+      "name": "dd",
+      "type": "any"
+    },
+    {
+      "name": "isCustomValid",
+      "type": "any",
+      "description": "Should be used when you want to define a custom \"valid\" param which is different from the one of the wrapped input, for example when there is no form. Other Examples in radiobutton page, checkbox 3 state page, checkbox page or no form demo component"
+    },
+    {
+      "name": "isCustomDirty",
+      "type": "any",
+      "description": "Should be used when you want to define a custom \"valid\" param which is different from the one of the wrapped input, for example when there is no form. Other Examples in radiobutton page, checkbox 3 state page, checkbox page or no form demo component"
+    },
+    {
+      "name": "labelFor",
+      "type": "any",
+      "description": "The if of the input element, needed in order to link it with the label."
+    },
+    {
+      "name": "labelText",
+      "type": "any",
+      "description": "The text for the input label"
+    },
+    {
+      "name": "tooltipText",
+      "type": "any",
+      "description": "The text to be displayed as a tooltip for the input."
+    },
+    {
+      "name": "tooltipPosition",
+      "type": "any",
+      "description": "The position of the tooltip."
+    },
+    {
+      "name": "descriptionText",
+      "type": "any",
+      "description": "A simple description text that will be wrapped into a <p> tag."
+    },
+    {
+      "name": "descriptionContent",
+      "type": "any",
+      "description": "The content child representing the description template."
+    },
+    {
+      "name": "successText",
+      "type": "any",
+      "description": "A simple success text that will be wrapped into a <p> tag and set after a green icon."
+    },
+    {
+      "name": "successContent",
+      "type": "any",
+      "description": "A template for a more complex success content that will be displayed directly after a green icon."
+    },
+    {
+      "name": "errorText",
+      "type": "any",
+      "description": "A simple error text that will be wrapped into a <p> tag and set after a red icon."
+    },
+    {
+      "name": "errorContent",
+      "type": "any",
+      "description": "A template for a more complex error content that will be displayed directly after a red icon."
+    },
+    {
+      "name": "descriptionRight",
+      "type": "any",
+      "description": "The descriptionRight is a boolean that determines if the description is on the right (default = false). Just set \"descriptionRight\" as an attribute when needed, no need to add =\"true\""
+    },
+    {
+      "name": "optional",
+      "type": "any",
+      "description": "The optional is a boolean that determines if the field is optional (default = false). Just set \"optional\" as an attribute when needed, no need to add =\"true\""
+    },
+    {
+      "name": "inputReactive",
+      "type": "any",
+      "description": "Represents the reactive form control associated with the input wrapper component."
+    },
+    {
+      "name": "inputModel",
+      "type": "any",
+      "description": "Represents the template driven form control associated with the input wrapper component."
+    },
+    {
+      "name": "ariaDescribedby",
+      "type": "any",
+      "description": "The ARIA describedby attribute for the input wrapper component. It is a computed property that returns the value of `${this.labelFor()}-described-by`."
+    },
+    {
+      "name": "showDescribedBy",
+      "type": "any",
+      "description": "Determines whether the describedBy section should be shown or not. The describedBy section is shown if any of the following conditions are met: - There is a description content - There is a description text - There is an error text - There is an error content - There is a success text - There is a success content"
+    },
+    {
+      "name": "isInputValid",
+      "type": "any",
+      "description": "default 'valid', when there is no 'isCustomValid' input. Determined by the wrapped input contentChild"
+    },
+    {
+      "name": "isInputDirty",
+      "type": "any",
+      "description": "default 'dirty', when there is no 'isCustomValid' input. Determined by the wrapped input contentChild"
+    },
+    {
+      "name": "el",
+      "type": "any",
+      "description": "The element ref.",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "renderer",
+      "type": "any",
+      "description": "The renderer used for manipulating the DOM.",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "doc",
+      "type": "any",
+      "description": "Reference to the Document object.",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "inputEls",
+      "type": "HTMLElement[]",
+      "description": "The reference to the input element.",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "subscription",
+      "type": "Subscription",
+      "description": "Represents a subscription to an observable.",
+      "modifiers": [
+        "protected"
+      ]
+    },
+    {
+      "name": "isAriaSet",
+      "type": "any",
+      "description": "Indicates whether the ARIA attributes have been set.",
+      "modifiers": [
+        "protected"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "setAriaDescribedby",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Sets the aria-describedby attribute for the input element. This method is responsible for setting the aria-describedby attribute on the input element based on the provided conditions. If the showDescribedBy method returns false or if the aria-describedby attribute is already set, this method will return early. Otherwise, it will set the aria-describedby attribute on the input element and subscribe to the blur event to update the isInputDirty flag."
+    },
+    {
+      "name": "switchInputClasses",
+      "parameters": [
+        {
+          "name": "predicate",
+          "type": "boolean"
+        },
+        {
+          "name": "toAdd",
+          "type": "string"
+        },
+        {
+          "name": "toRemove",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Switches the input classes based on the provided predicate. Adds the `toAdd` class and removes the `toRemove` class if the predicate is true, otherwise adds the `toRemove` class and removes the `toAdd` class."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the InputWrapperComponent class. This component is responsible for wrapping input elements and providing additional functionality such as validation, tooltips, and error/success messages."
+}

@@ -1,0 +1,119 @@
+{
+  "name": "FileUploadDragDropDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "noDisplayClass",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "defaultElement",
+      "type": "HTMLElement | undefined",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "draggedElement",
+      "type": "HTMLElement | undefined",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "injector",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "dragOver",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "dragOver$",
+      "type": "Observable<boolean>",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has initialized all data-bound properties of the directive to create an observable on drag over signal (boolean) and subscribes to it."
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Called after Angular has fully initialized the directive's view. Adds event listeners on drag over, drag leave and drop events of file upload componant. Initializes drag over signal to false. Drag over is true if there is a drag over event, false otherwise."
+    },
+    {
+      "name": "isMouseInDropZone",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "DragEvent"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Check if the drag event is inside the content element of the upload file component."
+    },
+    {
+      "name": "showDraggedElement",
+      "parameters": [
+        {
+          "name": "dragOver",
+          "type": "boolean | undefined"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "handleDragOver",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "DragEvent"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "handleDragLeave",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "DragEvent"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "handleDrop",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "DragEvent"
+        }
+      ],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Custom directive for the upload component. This directive adds drag & drop functionality for the primeng file upload component. Hides default element and shows dragged element if there is a drag over event. Shows default element and hides dragged element otherwise."
+}

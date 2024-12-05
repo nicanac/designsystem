@@ -1,0 +1,118 @@
+{
+  "name": "DefaultErrorPageComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "defaultValues",
+      "type": "ErrorDataModel",
+      "description": "Define default values for error data properties."
+    },
+    {
+      "name": "_data",
+      "type": "Partial<ErrorDataModel>",
+      "description": "Represents partial error data model.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "getDefaultValue",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        }
+      ],
+      "returnType": "any",
+      "description": "Private method to get the default value for a specific property."
+    },
+    {
+      "name": "setValueIfNullOrUndefined",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "any",
+      "description": "Private method to set the value for a specific property, using the default value if the provided value is null or undefined."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "title",
+      "type": "any",
+      "description": "Input property for the error title.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "image",
+      "type": "any",
+      "description": "Input property for the error image.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "imageClass",
+      "type": "any",
+      "description": "Input property for the error image class.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "subTitle",
+      "type": "any",
+      "description": "Input property for the error subtitle.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "text",
+      "type": "any",
+      "description": "Input property for the error text.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "showButton",
+      "type": "any",
+      "description": "Input property for showing the error button.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonText",
+      "type": "any",
+      "description": "Input property for the error button text.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonLink",
+      "type": "any",
+      "description": "Input property for the error button link.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the Default Error Page Component."
+}

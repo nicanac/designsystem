@@ -1,0 +1,76 @@
+{
+  "name": "InfUtils",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "destroy",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Destroys the component and completes the subject when the component is destroyed. Allows to automatically unsubscribe from observables when component is destroyed"
+    },
+    {
+      "name": "getViewport",
+      "parameters": [
+        {
+          "name": "window",
+          "type": "Window"
+        }
+      ],
+      "returnType": "any",
+      "description": "Retrieves the dimensions of the viewport."
+    },
+    {
+      "name": "isDate",
+      "parameters": [
+        {
+          "name": "input",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Checks if the input is a valid Date object."
+    },
+    {
+      "name": "isEmpty",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Checks if a value is empty."
+    },
+    {
+      "name": "isNotEmpty",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Checks if a value is not empty."
+    },
+    {
+      "name": "handleInputFocus",
+      "parameters": [
+        {
+          "name": "document",
+          "type": "Document"
+        },
+        {
+          "name": "renderer",
+          "type": "Renderer2"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the focus event on input elements. Adds the 'is-focused' class to the focused element and removes it on blur, to apply some styles. Should be used in app.component.ts (required)"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [],
+  "description": "Utility class for common operations."
+}

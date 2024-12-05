@@ -1,0 +1,118 @@
+{
+  "name": "Error401PageComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "defaultValues",
+      "type": "ErrorDataModel",
+      "description": "Default values for the error page properties."
+    },
+    {
+      "name": "_data",
+      "type": "Partial<ErrorDataModel>",
+      "description": "Represents partial error data model.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "getDefaultValue",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        }
+      ],
+      "returnType": "any",
+      "description": "Retrieves the default value for a specific property in the ErrorDataModel."
+    },
+    {
+      "name": "setValueIfNullOrUndefined",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "any",
+      "description": "Sets a new value for a specific property, or uses the default value if the new value is null or undefined."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "title",
+      "type": "any",
+      "description": "The title of the error page.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "image",
+      "type": "any",
+      "description": "The image to be displayed on the error 401 page. It should be a path to the image file.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "imageClass",
+      "type": "any",
+      "description": "The CSS class to be applied to the image element in the error 401 page component.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "subTitle",
+      "type": "any",
+      "description": "The subtitle for the error 401 page.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "text",
+      "type": "any",
+      "description": "The text for the error 401 page.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "showButton",
+      "type": "any",
+      "description": "Indicates whether the button should be shown or not.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonText",
+      "type": "any",
+      "description": "The text button for the error 401 page.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonLink",
+      "type": "any",
+      "description": "The link of the button for the error 401 page.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "A component for displaying a custom 401 error page."
+}

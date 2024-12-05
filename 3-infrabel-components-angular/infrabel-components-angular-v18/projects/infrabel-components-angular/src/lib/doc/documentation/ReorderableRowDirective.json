@@ -1,0 +1,19 @@
+{
+  "name": "ReorderableRowDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "onMouseUp",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Event handler for the 'mouseup' event. Disables the draggable property of the element."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive to enhance reorderable row style."
+}

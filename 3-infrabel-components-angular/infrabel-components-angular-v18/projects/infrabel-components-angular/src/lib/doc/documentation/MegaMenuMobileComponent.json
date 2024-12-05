@@ -1,0 +1,61 @@
+{
+  "name": "MegaMenuMobileComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "searchTerm",
+      "type": "any",
+      "description": "The search term used for filtering menu items."
+    },
+    {
+      "name": "visible",
+      "type": "any",
+      "description": "Indicates whether the mega menu is visible or not (2 way binding)."
+    },
+    {
+      "name": "visible$",
+      "type": "any"
+    },
+    {
+      "name": "trigger",
+      "type": "any",
+      "description": "The trigger for displaying the mega menu."
+    },
+    {
+      "name": "megamenu",
+      "type": "any"
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "protected"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "hideItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "HideMenuEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Hides the menu item and updates the visibility state."
+    },
+    {
+      "name": "ngOnDestroy",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Lifecycle hook that is called when the component is destroyed. It is used to clean up any resources or subscriptions that the component has created."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a mobile mega menu component. This component is responsible for displaying a menu or a mega menu on mobile devices. It should be used with a side menu or a header menu for the desktops."
+}

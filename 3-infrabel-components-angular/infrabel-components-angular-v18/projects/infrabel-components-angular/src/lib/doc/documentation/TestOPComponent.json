@@ -1,0 +1,20 @@
+{
+  "name": "TestOPComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "op",
+      "type": "any"
+    },
+    {
+      "name": "btn",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

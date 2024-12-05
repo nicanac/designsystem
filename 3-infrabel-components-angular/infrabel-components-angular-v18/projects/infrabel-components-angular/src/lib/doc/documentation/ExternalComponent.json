@@ -1,0 +1,23 @@
+{
+  "name": "ExternalComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "itemTemplate",
+      "type": "TemplateRef<any>",
+      "modifiers": [
+        "@ViewChild('itemTemplate')"
+      ]
+    },
+    {
+      "name": "acValue",
+      "type": "string"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "TableHeaderComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "toastComponent",
+      "type": "ToastComponent | undefined",
+      "description": "A toast container created dynamically, in order to facilitate the display of notifications following bulk actions executed on the table",
+      "modifiers": [
+        "public"
+      ]
+    },
+    {
+      "name": "filterDirectives",
+      "type": "any",
+      "description": "Collects all specified table filters, based on the templates th at use in the content of the header"
+    },
+    {
+      "name": "outputDirectives",
+      "type": "any",
+      "description": "The computed property that returns the filtered directives."
+    },
+    {
+      "name": "actions",
+      "type": "any",
+      "description": "Allows the specification of bluk action items that can be executed on the selected rows of hte table. For the detailed description of the action items see"
+    },
+    {
+      "name": "title",
+      "type": "any",
+      "description": "The table title"
+    },
+    {
+      "name": "table",
+      "type": "any",
+      "description": "A required reference to the table to which the header belongs"
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterContentInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates a ToastComponent instance"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Creates the header section of a table, containing all specified table filters and bulk action menu entries. The table header uses the for creating the filters and for creating the bulk action buttons/menu"
+}

@@ -1,0 +1,76 @@
+{
+  "name": "CounterDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "minusBtn",
+      "type": "HTMLButtonElement",
+      "description": "The minus button element.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "plusBtn",
+      "type": "HTMLButtonElement",
+      "description": "The plus button element.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Get the minus and plus buttons"
+    },
+    {
+      "name": "onDownButtonMouseDown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "MouseEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for the mouse down event on the decrement button."
+    },
+    {
+      "name": "onUpButtonMouseDown",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "MouseEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Event handler for the mouse down event on the increment button."
+    },
+    {
+      "name": "handleBtns",
+      "parameters": [
+        {
+          "name": "currentValue",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the button states based on the current value. Disables the minus button if the current value is less than or equal to the minimum value. Disables the plus button if the current value is greater than or equal to the maximum value."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for a counter component. This directive enhances the functionality of the `<p-inputNumber>` element to behave as a counter. It provides buttons to increment and decrement the value of the input."
+}

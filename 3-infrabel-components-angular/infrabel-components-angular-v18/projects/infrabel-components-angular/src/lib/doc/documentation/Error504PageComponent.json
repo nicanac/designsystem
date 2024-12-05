@@ -1,0 +1,118 @@
+{
+  "name": "Error504PageComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "defaultValues",
+      "type": "ErrorDataModel",
+      "description": "Sets the input data for the error page. If a property in the input data is null or undefined, it will be replaced with the default value."
+    },
+    {
+      "name": "_data",
+      "type": "Partial<ErrorDataModel>",
+      "description": "Represents partial error data model.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "getDefaultValue",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        }
+      ],
+      "returnType": "any",
+      "description": "Gets the default value for a specific property."
+    },
+    {
+      "name": "setValueIfNullOrUndefined",
+      "parameters": [
+        {
+          "name": "property",
+          "type": "keyof ErrorDataModel"
+        },
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "any",
+      "description": "Sets a value for a specific property, replacing it with the default value if it is null or undefined."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "title",
+      "type": "any",
+      "description": "Input property for the error page title. Defaults to 'infrabel.error.504.title'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "image",
+      "type": "any",
+      "description": "Input property for the error page image. Defaults to 'assets/images/error-images/504.svg'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "imageClass",
+      "type": "any",
+      "description": "Input property for the error page image class. Defaults to 'maintenance'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "subTitle",
+      "type": "any",
+      "description": "Input property for the error page subtitle. Defaults to 'infrabel.error.504.subTitle'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "text",
+      "type": "any",
+      "description": "Input property for the error page text. Defaults to 'infrabel.error.504.text'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "showButton",
+      "type": "any",
+      "description": "Input property for whether to show the error page button. Defaults to true.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonText",
+      "type": "any",
+      "description": "Input property for the error page button text. Defaults to 'infrabel.error.504.buttonText'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "buttonLink",
+      "type": "any",
+      "description": "Input property for the error page button link. Defaults to '/'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "A component for displaying a custom 504 error page."
+}

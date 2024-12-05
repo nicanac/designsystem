@@ -1,0 +1,16 @@
+{
+  "name": "TestDDComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "dd",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "LoaderComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [],
+  "inputs": [
+    {
+      "name": "type",
+      "type": "'spinner' | 'spinner-small' | 'horizontal' | 'vertical'",
+      "description": "The type of loader. Possible values are 'spinner', 'spinner-small', 'horizontal', or 'vertical'.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": "The text to display while loading.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a loader component. <example-url>https://tst-example.infrabel.be/designsystemng/loader</example-url>"
+}

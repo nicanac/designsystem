@@ -1,0 +1,92 @@
+{
+  "name": "LabelTextDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "el",
+      "type": "any"
+    },
+    {
+      "name": "infLabelText",
+      "type": "any",
+      "description": "The text to be displayed by the label."
+    },
+    {
+      "name": "infHasLabelRight",
+      "type": "any",
+      "description": "Specifies whether the label should be positioned to the right of the input element. If set to `true`, the label will be positioned to the right. If set to `false` or an empty string, the label will not be positioned to the right."
+    },
+    {
+      "name": "optional",
+      "type": "any",
+      "description": "The optional is a boolean that determines if the field is optional (default = false). Just set \"optional\" as an attribute when needed, no need to add =\"true\""
+    },
+    {
+      "name": "inputId",
+      "type": "any",
+      "description": "The ID of the input switch element associated with the label."
+    },
+    {
+      "name": "labelTag",
+      "type": "any",
+      "description": "Represents a signal property that returns an HTMLLabelElement."
+    },
+    {
+      "name": "renderer",
+      "type": "any",
+      "description": "The renderer used for manipulating the DOM.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "translocoService",
+      "type": "any",
+      "description": "The TranslocoService instance used for translation.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "elementRef",
+      "type": "any",
+      "description": "Reference to the host element.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "createWrapper",
+      "parameters": [
+        {
+          "name": "reverse",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Creates a wrapper element for the label-text directive."
+    },
+    {
+      "name": "getTotalLabel",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Creates the inner text of the <label> tag"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Represents a directive that adds label functionality to an element."
+}

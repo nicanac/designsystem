@@ -1,0 +1,19 @@
+{
+  "name": "TestFUComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "fileupload",
+      "type": "FileUpload",
+      "modifiers": [
+        "@ViewChild('fileupload')"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

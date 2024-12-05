@@ -1,0 +1,25 @@
+{
+  "name": "BurgerComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "isMobileNavVisible",
+      "type": "any",
+      "description": "Represents the visibility of the mobile navigation menu."
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggleMobile",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles the visibility of the mobile navigation menu."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the BurgerComponent class. This component is responsible for managing the visibility of the mobile navigation menu."
+}

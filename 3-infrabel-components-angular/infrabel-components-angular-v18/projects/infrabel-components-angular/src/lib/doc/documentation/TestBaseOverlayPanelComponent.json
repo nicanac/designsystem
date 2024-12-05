@@ -1,0 +1,11 @@
+{
+  "name": "TestBaseOverlayPanelComponent",
+  "kind": "class",
+  "properties": [],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

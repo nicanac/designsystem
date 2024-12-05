@@ -1,0 +1,72 @@
+{
+  "name": "FilterDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "infFilterField",
+      "type": "any",
+      "description": "The name of the data field that based on which the filter will operate. This has to match exactly the name of the corresponding table data property"
+    },
+    {
+      "name": "globalValueChanged",
+      "type": "any",
+      "description": "Event emitter for the global value change."
+    },
+    {
+      "name": "matchMode",
+      "type": "any",
+      "description": "Determines how the value introduced in the filter will be matched against the data in the table column You can use the predefined filter matchmodes from the primeng filterservice ://primeng.org/filterservice| filterService. You can also define custom matchers as seen on the demo page or under ://primeng.org/filterservice | custom constraints"
+    },
+    {
+      "name": "filterLabel",
+      "type": "any",
+      "description": "The descriptive text that is displayed above each filter in the sidebar mode"
+    },
+    {
+      "name": "value",
+      "type": "any",
+      "description": "Allows the tracking and setting of the filter value through the directive reference"
+    },
+    {
+      "name": "filterValueChanged",
+      "type": "any",
+      "description": "Callback function that is triggered when the filter value changes.",
+      "modifiers": [
+        "public"
+      ]
+    },
+    {
+      "name": "globalFilterValueChanged",
+      "type": "any",
+      "description": "Sets the value of the global filter and emits the `globalValueChanged` event.",
+      "modifiers": [
+        "public"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "setValue",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Directly modify the filter value if needed"
+    },
+    {
+      "name": "reset",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Reset the filter to its initial value"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive used for specifying and collecting filter fields in a table."
+}

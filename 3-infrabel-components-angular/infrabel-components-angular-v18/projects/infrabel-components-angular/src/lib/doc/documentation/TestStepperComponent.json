@@ -1,0 +1,24 @@
+{
+  "name": "TestStepperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "activeIndex",
+      "type": "any"
+    },
+    {
+      "name": "steps",
+      "type": "any"
+    },
+    {
+      "name": "stepper",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

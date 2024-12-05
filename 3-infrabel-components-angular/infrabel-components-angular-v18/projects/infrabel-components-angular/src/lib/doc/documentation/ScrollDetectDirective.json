@@ -1,0 +1,194 @@
+{
+  "name": "ScrollDetectDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "_host",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "element",
+      "type": "HTMLElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollingClassY",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollingEndClassY",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollableClassY",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollingClassX",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollingEndClassX",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "scrollableClassX",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollableX",
+      "type": "any",
+      "description": "Checks if the element is scrollable horizontally.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollableY",
+      "type": "any",
+      "description": "Checks if the element is scrollable vertically.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollingX",
+      "type": "any",
+      "description": "Checks if the element is scrolled horizontally.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollingY",
+      "type": "any",
+      "description": "Checks if the element is scrolled vertically.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollXEnded",
+      "type": "any",
+      "description": "Checks if the element is scrolled to the end horizontally.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isScrollYEnded",
+      "type": "any",
+      "description": "Checks if the element is scrolled to the end vertically.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "handleSelector",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "onResize",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Triggers the toggleScrollable method when the window is resized."
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Executes necessary actions after the view has been initialized."
+    },
+    {
+      "name": "toggleScrollable",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles scrollability based on X and Y directions."
+    },
+    {
+      "name": "toggleScrolling",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Toggles scrolling based on the scrollability and scrolling in X and Y directions."
+    },
+    {
+      "name": "toggleScrollEnded",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Executes the necessary actions when scrolling ends vertically and horizontally."
+    },
+    {
+      "name": "observeScroll",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Observes the scroll events and handles the subscription chain to toggle scrolling and scroll end."
+    },
+    {
+      "name": "handleHost",
+      "parameters": [
+        {
+          "name": "host",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the host element based on its type, either Sidebar or other."
+    },
+    {
+      "name": "toggleOn",
+      "parameters": [
+        {
+          "name": "add",
+          "type": "boolean"
+        },
+        {
+          "name": "classToAdd",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the specified class on the element based on the add parameter."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for detecting scroll events."
+}

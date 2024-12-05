@@ -1,0 +1,36 @@
+{
+  "name": "InfTemplateDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "getType",
+      "parameters": [],
+      "returnType": "string",
+      "description": "Returns the name of the template."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "type",
+      "type": "string | undefined",
+      "description": "The error status code for which the template should be used.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "infTemplate",
+      "type": "string",
+      "description": "The template reference for the custom error page content.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for handling custom templates in the error page component. It allows developers to define different templates for different error status codes."
+}

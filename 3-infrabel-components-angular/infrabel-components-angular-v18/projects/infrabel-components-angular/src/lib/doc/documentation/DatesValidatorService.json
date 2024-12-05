@@ -1,0 +1,45 @@
+{
+  "name": "DatesValidatorService",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "between",
+      "parameters": [
+        {
+          "name": "min",
+          "type": "Date"
+        },
+        {
+          "name": "max",
+          "type": "Date"
+        }
+      ],
+      "returnType": "ValidatorFn",
+      "description": "Validates if the value of a control is between the specified minimum and maximum dates."
+    },
+    {
+      "name": "range",
+      "parameters": [],
+      "returnType": "ValidatorFn",
+      "description": "Validates if the value of a control represents a valid dates range."
+    },
+    {
+      "name": "isArrayofDates",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "any"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks if a value is an array of dates."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "A validator service which can be used in a reactive form to validate a date or a dates range."
+}

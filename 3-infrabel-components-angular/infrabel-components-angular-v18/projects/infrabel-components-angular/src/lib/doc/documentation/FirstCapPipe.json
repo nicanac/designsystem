@@ -1,0 +1,23 @@
+{
+  "name": "FirstCapPipe",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "string"
+        }
+      ],
+      "returnType": "string"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Pipe"
+  ],
+  "description": "Capitalizes the first letter of a string."
+}

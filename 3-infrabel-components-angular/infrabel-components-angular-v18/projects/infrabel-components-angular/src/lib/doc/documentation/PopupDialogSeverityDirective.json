@@ -1,0 +1,12 @@
+{
+  "name": "PopupDialogSeverityDirective",
+  "kind": "class",
+  "properties": [],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for applying severity class to a popup dialog element."
+}

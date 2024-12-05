@@ -1,0 +1,16 @@
+{
+  "name": "TestCalendarComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "calendar",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

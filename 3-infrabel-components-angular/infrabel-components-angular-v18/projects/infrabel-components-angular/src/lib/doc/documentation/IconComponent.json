@@ -1,0 +1,30 @@
+{
+  "name": "IconComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "href",
+      "type": "string",
+      "description": "The href of the icon."
+    },
+    {
+      "name": "iconClass",
+      "type": "string",
+      "description": "The CSS class of the icon."
+    },
+    {
+      "name": "_icon",
+      "type": "string",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents the illustrative icon component (duotone). Those icons are symbols from an svg sprite. Color is automatically set based on the current theme."
+}

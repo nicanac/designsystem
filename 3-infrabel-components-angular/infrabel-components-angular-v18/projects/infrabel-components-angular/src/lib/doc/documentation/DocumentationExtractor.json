@@ -1,0 +1,84 @@
+{
+  "name": "DocumentationExtractor",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "extract",
+      "parameters": [
+        {
+          "name": "sourceFile",
+          "type": "ts.SourceFile"
+        }
+      ],
+      "returnType": "DocItem[]"
+    },
+    {
+      "name": "extractClass",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.ClassDeclaration"
+        }
+      ],
+      "returnType": "DocItem"
+    },
+    {
+      "name": "extractMethod",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.MethodDeclaration"
+        }
+      ],
+      "returnType": "DocMethod"
+    },
+    {
+      "name": "extractProperty",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.PropertyDeclaration"
+        }
+      ],
+      "returnType": "DocProperty"
+    },
+    {
+      "name": "extractDecorators",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.Node"
+        }
+      ],
+      "returnType": "string[]"
+    },
+    {
+      "name": "extractJSDoc",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.Node"
+        }
+      ],
+      "returnType": "string | undefined"
+    },
+    {
+      "name": "hasDecorator",
+      "parameters": [
+        {
+          "name": "node",
+          "type": "ts.Node"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returnType": "boolean"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": []
+}

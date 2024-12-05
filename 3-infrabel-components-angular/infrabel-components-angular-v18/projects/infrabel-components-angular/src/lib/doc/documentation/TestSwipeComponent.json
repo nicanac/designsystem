@@ -1,0 +1,16 @@
+{
+  "name": "TestSwipeComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "visible",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

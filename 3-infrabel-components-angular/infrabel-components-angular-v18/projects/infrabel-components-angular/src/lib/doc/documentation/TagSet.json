@@ -1,0 +1,75 @@
+{
+  "name": "TagSet",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "tags",
+      "type": "Tag[]",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "add",
+      "parameters": [
+        {
+          "name": "tag",
+          "type": "Tag"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Adds a tag to the tag set."
+    },
+    {
+      "name": "has",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Checks if the tag set has a specific label."
+    },
+    {
+      "name": "remove",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "returnType": "boolean",
+      "description": "Removes a tag from the tag set."
+    },
+    {
+      "name": "values",
+      "parameters": [],
+      "returnType": "Tag[]",
+      "description": "Returns an array of Tag objects representing the values in the TagSet."
+    },
+    {
+      "name": "findIndex",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string"
+        }
+      ],
+      "returnType": "number",
+      "description": "Finds the index of a tag with the specified label."
+    },
+    {
+      "name": "[Symbol.iterator]",
+      "parameters": [],
+      "returnType": "any",
+      "description": "Represents an iterator for the TagSet class."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [],
+  "description": "Represents a set of tags."
+}

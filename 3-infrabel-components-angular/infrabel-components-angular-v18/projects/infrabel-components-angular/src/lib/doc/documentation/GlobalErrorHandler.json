@@ -1,0 +1,24 @@
+{
+  "name": "GlobalErrorHandler",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "handleError",
+      "parameters": [
+        {
+          "name": "error",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the error by navigating to the error route and logging the error to the console."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "A global error handler service for Angular applications. It navigates to a specific route when an error occurs and logs the error to the console."
+}

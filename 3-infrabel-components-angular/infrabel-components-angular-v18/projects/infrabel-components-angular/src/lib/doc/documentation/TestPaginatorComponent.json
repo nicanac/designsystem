@@ -1,0 +1,26 @@
+{
+  "name": "TestPaginatorComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "paginator",
+      "type": "Paginator",
+      "modifiers": [
+        "@ViewChild('paginator')"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "Table",
+      "modifiers": [
+        "@ViewChild('dt')"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

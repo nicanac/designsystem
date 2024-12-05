@@ -1,0 +1,62 @@
+{
+  "name": "FilterNavPipe",
+  "kind": "class",
+  "properties": [],
+  "methods": [
+    {
+      "name": "transform",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "InfMenuItem[]"
+        },
+        {
+          "name": "filterBy",
+          "type": "string"
+        },
+        {
+          "name": "isInputSearch",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "any[]",
+      "description": "Transforms the input array of navigation items based on the provided filter."
+    },
+    {
+      "name": "checkSubItems",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "InfMenuItem[]"
+        },
+        {
+          "name": "filterBy",
+          "type": "string"
+        },
+        {
+          "name": "isInputSearch",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Recursively checks and filters the sub-items of a navigation item."
+    },
+    {
+      "name": "hideAll",
+      "parameters": [
+        {
+          "name": "items",
+          "type": "InfMenuItem[]"
+        }
+      ],
+      "returnType": "void",
+      "description": "Recursively hides all sub-items of a navigation item."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Pipe"
+  ],
+  "description": "Custom pipe for filtering navigation items, used on navigation blocks such as inf-nav"
+}

@@ -1,0 +1,184 @@
+{
+  "name": "OverlayDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "host",
+      "type": "any",
+      "description": "The required infOverlay input for the directive contains the host."
+    },
+    {
+      "name": "infOverlayTrigger",
+      "type": "any",
+      "description": "The infOverlayTrigger input contains the element (such as a button) that triggers the opening of the overlay."
+    },
+    {
+      "name": "infOverlayAlign",
+      "type": "any",
+      "description": "The optional infOverlayAlign input Forces the horizontal alignment of the overlay and is very rarely used."
+    },
+    {
+      "name": "triggerEl",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "el",
+      "type": "HTMLElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "overlay",
+      "type": "Element",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "onShowEvent",
+      "type": "EventEmitter<any>",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "onHideEvent",
+      "type": "EventEmitter<any>",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "checkTrigger",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "handleDefaultOverlay",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "handleFocus",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "addFocusedClass",
+      "parameters": [
+        {
+          "name": "focusedEl",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "filterInput",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "removeFocusedClass",
+      "parameters": [
+        {
+          "name": "focusedEl",
+          "type": "HTMLElement"
+        },
+        {
+          "name": "filterInput",
+          "type": "HTMLElement"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "handleMenu",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "handleOverlayPanel",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "handleTieredMenu",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "handleCalendar",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "subscribeToShowEvent",
+      "parameters": [
+        {
+          "name": "callBackFn",
+          "type": "() => void"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "getPositionAndAddClass",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "getPositionRelativeToTrigger",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "getPositionDefault",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "getVerticalClass",
+      "parameters": [
+        {
+          "name": "isAbove",
+          "type": "any"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "getHorizontalClass",
+      "parameters": [
+        {
+          "name": "isLeft",
+          "type": "any"
+        }
+      ],
+      "returnType": "void"
+    },
+    {
+      "name": "centerOverlay",
+      "parameters": [],
+      "returnType": "void"
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "Directive for handling overlays in the application. This directive is responsible for positioning and aligning overlays based on the host element. It supports various types of overlays such as menus, dropdowns, calendars, etc."
+}

@@ -1,0 +1,48 @@
+{
+  "name": "CircleStepperComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "radius",
+      "type": "any",
+      "description": "Radius of the circle."
+    },
+    {
+      "name": "circumference",
+      "type": "number",
+      "description": "Circumference of the circle."
+    }
+  ],
+  "methods": [],
+  "inputs": [
+    {
+      "name": "stepsTitles",
+      "type": "{ title: string; subtitle?: string }[]",
+      "description": "Array of step titles and optional subtitles.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "activeStepIndex",
+      "type": "number",
+      "description": "Index of the active step.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "totalSteps",
+      "type": "number",
+      "description": "Total number of steps.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Component for displaying a circle stepper."
+}

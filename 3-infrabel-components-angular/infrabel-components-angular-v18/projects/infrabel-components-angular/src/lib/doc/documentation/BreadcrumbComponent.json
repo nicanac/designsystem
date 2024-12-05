@@ -1,0 +1,87 @@
+{
+  "name": "BreadcrumbComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "breadcrumb",
+      "type": "ElementRef",
+      "description": "The breadcrumb element reference.",
+      "modifiers": [
+        "@ViewChild('breadcrumb')"
+      ]
+    },
+    {
+      "name": "breadcrumbDesktop",
+      "type": "ElementRef",
+      "description": "Reference to the breadcrumb element for desktop.",
+      "modifiers": [
+        "@ViewChild('breadcrumbDesktop')"
+      ]
+    },
+    {
+      "name": "breadcrumbMenuItems",
+      "type": "MenuItem[]",
+      "description": "Represents the menu items for the breadcrumb component."
+    },
+    {
+      "name": "breadcrumbMenuItemsMidSection",
+      "type": "MenuItem[]",
+      "description": "Represents the mid section of the breadcrumb menu items."
+    },
+    {
+      "name": "breadcrumbDesktopWidth",
+      "type": "any",
+      "description": "The width of the breadcrumb component on desktop devices."
+    },
+    {
+      "name": "fits",
+      "type": "any",
+      "description": "Indicates whether the content fits within the container."
+    },
+    {
+      "name": "SWITCH_THRESHOLD",
+      "type": "any",
+      "description": "The threshold value for switching behavior.",
+      "modifiers": [
+        "private",
+        "readonly"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "onResize",
+      "parameters": [
+        {
+          "name": "_width",
+          "type": "number"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the window resize event and triggers the resize method."
+    },
+    {
+      "name": "ngAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Lifecycle hook that is called after the view has been initialized. Sets the initial breadcrumbDesktopWidth and triggers the resize method."
+    },
+    {
+      "name": "resizeAfterViewInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "This method prevents an ExpressionChangedAfterItHasBeenCheckedError by calling resize() in ngAfterViewInit lifecycle hook."
+    },
+    {
+      "name": "resize",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Resizes the breadcrumb component based on the available width."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

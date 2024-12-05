@@ -1,0 +1,175 @@
+{
+  "name": "SearchBarComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "customTemplate",
+      "type": "TemplateRef<any>",
+      "description": "The custom template for the search bar.",
+      "modifiers": [
+        "@ContentChild('customTemplate')"
+      ]
+    },
+    {
+      "name": "ac",
+      "type": "AutoComplete",
+      "description": "The autocomplete component.",
+      "modifiers": [
+        "@ViewChild('ac')"
+      ]
+    },
+    {
+      "name": "btn",
+      "type": "Button",
+      "description": "The button component.",
+      "modifiers": [
+        "@ViewChild('btn')"
+      ]
+    },
+    {
+      "name": "isSearchVisible",
+      "type": "any",
+      "description": "Indicates whether the search bar is visible."
+    },
+    {
+      "name": "value",
+      "type": "any",
+      "description": "The value of the search bar."
+    },
+    {
+      "name": "documentClickListener",
+      "type": "VoidListener",
+      "description": "The document click listener.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "ngAfterContentInit",
+      "parameters": [],
+      "returnType": "void"
+    },
+    {
+      "name": "toggle",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Toggles the search bar."
+    },
+    {
+      "name": "selectItem",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Selects an item."
+    },
+    {
+      "name": "keyUp",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles key up event."
+    },
+    {
+      "name": "handleSelect",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the selection of an item."
+    },
+    {
+      "name": "bindDocumentClickListener",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Binds the document click listener."
+    },
+    {
+      "name": "unbindDocumentClickListener",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Unbinds the document click listener."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "routerLink",
+      "type": "string",
+      "description": "The router link for the search bar.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "description": "The URL for the search bar.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "type",
+      "type": "string",
+      "description": "The type of the search bar.",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "dataToFilter",
+      "type": "string[]",
+      "description": "The data to filter for the search bar when type is default (autocomplete).",
+      "modifiers": [
+        "@Input()"
+      ]
+    },
+    {
+      "name": "isOnMobileNav",
+      "type": "any",
+      "description": "Indicates whether the search bar is on the mobile navigation.",
+      "modifiers": [
+        "@Input({ transform: booleanAttribute })"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "onSelect",
+      "type": "EventEmitter<any>",
+      "description": "Event emitted when an item is selected.",
+      "modifiers": [
+        "@Output()"
+      ]
+    },
+    {
+      "name": "onClickToggleBtn",
+      "type": "EventEmitter<MouseEvent>",
+      "description": "Event emitted when the toggle button is clicked.",
+      "modifiers": [
+        "@Output()"
+      ]
+    }
+  ],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a search bar component."
+}

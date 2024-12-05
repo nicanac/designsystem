@@ -1,0 +1,198 @@
+{
+  "name": "ToastComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "toast",
+      "type": "Toast",
+      "description": "The Toast instance.",
+      "modifiers": [
+        "@ViewChild(Toast)"
+      ]
+    },
+    {
+      "name": "messageLife",
+      "type": "any",
+      "description": "The life duration of each toast message in milliseconds."
+    },
+    {
+      "name": "elapsedTimesByMessage",
+      "type": "WritableSignal<Map<string, number>>",
+      "description": "The elapsed times for each toast message."
+    },
+    {
+      "name": "progressCircleRadius",
+      "type": "any",
+      "description": "The radius of the progress circle in pixels.",
+      "modifiers": [
+        "readonly"
+      ]
+    },
+    {
+      "name": "progressCircleCircumference",
+      "type": "any",
+      "description": "The circumference of the progress circle in pixels.",
+      "modifiers": [
+        "readonly"
+      ]
+    },
+    {
+      "name": "defaultTouch",
+      "type": "any",
+      "description": "The default touch coordinates and timestamp.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "touchedMessage",
+      "type": "Message | undefined",
+      "description": "The currently touched message.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "isToastPaused",
+      "type": "any",
+      "description": "Indicates whether the toast is paused or not.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "updateElapsedTimeInterval",
+      "type": "any",
+      "description": "The interval for updating elapsed times.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "The destroy signal for cleaning up subscriptions.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "handleTouch",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "TouchEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles touch events on the toast component."
+    },
+    {
+      "name": "touchstart",
+      "parameters": [
+        {
+          "name": "msg",
+          "type": "Message"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the currently touched message."
+    },
+    {
+      "name": "add",
+      "parameters": [
+        {
+          "name": "severity",
+          "type": "ToastSeverity"
+        },
+        {
+          "name": "summary",
+          "type": "string"
+        },
+        {
+          "name": "detail",
+          "type": "string"
+        },
+        {
+          "name": "icon",
+          "type": "string"
+        },
+        {
+          "name": "link",
+          "type": "string"
+        },
+        {
+          "name": "linkLabel",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "() => void"
+        },
+        {
+          "name": "sticky",
+          "type": "boolean"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Shows a toast message."
+    },
+    {
+      "name": "delay",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "Message"
+        }
+      ],
+      "returnType": "void",
+      "description": "Pauses the toast and highlights other toast messages."
+    },
+    {
+      "name": "delete",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "Message"
+        }
+      ],
+      "returnType": "void",
+      "description": "Closes a toast message."
+    },
+    {
+      "name": "deleteAll",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Hides all messages."
+    },
+    {
+      "name": "resume",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "Message"
+        }
+      ],
+      "returnType": "void",
+      "description": "Resumes the toast and removes the highlight from other toast messages."
+    },
+    {
+      "name": "_startIncrement",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Starts the interval for updating elapsed times."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a Toast Component."
+}

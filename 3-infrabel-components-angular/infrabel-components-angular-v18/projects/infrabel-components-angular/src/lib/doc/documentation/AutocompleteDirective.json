@@ -1,0 +1,64 @@
+{
+  "name": "AutocompleteDirective",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "externalComponent",
+      "type": "ComponentRef<ExternalComponent>",
+      "description": "Reference to an external component containing a template to be injected in the dropdown.",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "description": "Allows automatic unsubscriptions when the component is destroyed.",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "search",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "AutoCompleteCompleteEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Filters the data based on the user input and updates the autocomplete suggestions."
+    },
+    {
+      "name": "ngAfterContentInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Injects the external itemTemplate into the dropdown."
+    }
+  ],
+  "inputs": [
+    {
+      "name": "dataToFilter",
+      "type": "string[]",
+      "description": "The data to filter for autocomplete suggestions.",
+      "modifiers": [
+        "@Input('infAutocomplete')"
+      ]
+    },
+    {
+      "name": "suggestions",
+      "type": "any",
+      "description": "Suggestions to display in the autocomplete dropdown.",
+      "modifiers": [
+        "@Input()"
+      ]
+    }
+  ],
+  "outputs": [],
+  "decorators": [
+    "Directive"
+  ],
+  "description": "AutocompleteDirective is a directive that provides autocomplete functionality to an input element. It filters a list of suggestions based on user input and displays them in a dropdown."
+}

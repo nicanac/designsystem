@@ -1,0 +1,82 @@
+{
+  "name": "ThemeSwitchService",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "theme$",
+      "type": "BehaviorSubject<Theme>",
+      "description": "Represents the current theme as an observable stream."
+    },
+    {
+      "name": "destroy$",
+      "type": "any",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "window",
+      "type": "Window",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "stylesheet",
+      "type": "HTMLLinkElement",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "renderer",
+      "type": "Renderer2",
+      "modifiers": [
+        "private"
+      ]
+    },
+    {
+      "name": "_prevTheme",
+      "type": "Theme",
+      "modifiers": [
+        "private"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "setTheme",
+      "parameters": [
+        {
+          "name": "theme",
+          "type": "Theme"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the theme for the application and updates the stylesheet accordingly."
+    },
+    {
+      "name": "setStylesheet",
+      "parameters": [
+        {
+          "name": "stylesheet",
+          "type": "HTMLLinkElement"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the stylesheet for the theme switch service. If the provided stylesheet is already set for the current theme, no action is taken."
+    },
+    {
+      "name": "updateStylesheet",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Updates the stylesheet by creating a new link element and appending it to the document head. If a previous stylesheet exists, it is removed after the new stylesheet is loaded."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Injectable"
+  ],
+  "description": "Service responsible for managing the theme switching functionality. It observes changes from the OS switch mode, stores and provides the desired theme in localStorage, and updates the stylesheets accordingly."
+}

@@ -1,0 +1,35 @@
+{
+  "name": "TestSingleSliderComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "slider",
+      "type": "Slider",
+      "modifiers": [
+        "@ViewChild('slider')"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "any"
+    },
+    {
+      "name": "unit",
+      "type": "any"
+    },
+    {
+      "name": "min",
+      "type": "any"
+    },
+    {
+      "name": "max",
+      "type": "any"
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ]
+}

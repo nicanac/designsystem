@@ -1,0 +1,21 @@
+{
+  "name": "MegaMenuComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "headerMenuClass",
+      "type": "any",
+      "description": "Represents the HostBinding decorator that adds the 'header-menu' class to the component.",
+      "modifiers": [
+        "@HostBinding('class.header-menu')"
+      ]
+    }
+  ],
+  "methods": [],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a mega menu component."
+}

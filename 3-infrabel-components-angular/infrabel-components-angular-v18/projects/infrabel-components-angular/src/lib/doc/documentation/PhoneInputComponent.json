@@ -1,0 +1,335 @@
+{
+  "name": "PhoneInputComponent",
+  "kind": "class",
+  "properties": [
+    {
+      "name": "onlyCountries",
+      "type": "any",
+      "description": "Array of preferred countries to be displayed in the phone input component dropdown."
+    },
+    {
+      "name": "inputId",
+      "type": "any",
+      "description": "The ID of the input element."
+    },
+    {
+      "name": "required",
+      "type": "any",
+      "description": "Indicates whether the input is required or not."
+    },
+    {
+      "name": "mergeDialCode",
+      "type": "any",
+      "description": "Determines whether the dial code should be merged."
+    },
+    {
+      "name": "disablePlaceHolder",
+      "type": "any",
+      "description": "Determines whether the placeholder should be disabled or not."
+    },
+    {
+      "name": "customFieldName",
+      "type": "any",
+      "description": "Field name in descriptions."
+    },
+    {
+      "name": "phoneType",
+      "type": "any",
+      "description": "The type of phone number for the phone input component. Can be either `PhoneNumberType.FIXED_LINE_OR_MOBILE`, `PhoneNumberType.MOBILE` or `PhoneNumberType.FIXED_LINE`."
+    },
+    {
+      "name": "numberFormat",
+      "type": "any",
+      "description": "The format of the phone number. Can be either `PhoneNumberFormat.INTERNATIONAL` or `PhoneNumberFormat.NATIONAL`."
+    },
+    {
+      "name": "selectedCountryCode",
+      "type": "any",
+      "description": "The selected country code for the phone input component. It represents the country code of the selected country."
+    },
+    {
+      "name": "countryChange",
+      "type": "any",
+      "description": "Represents the output event emitted when the selected country changes."
+    },
+    {
+      "name": "onFocus",
+      "type": "any",
+      "description": "Event emitter for the focus event."
+    },
+    {
+      "name": "onBlur",
+      "type": "any",
+      "description": "Event emitted when the input loses focus."
+    },
+    {
+      "name": "onChangeData",
+      "type": "any",
+      "description": "Represents the event emitter for the change data event."
+    },
+    {
+      "name": "isTouched",
+      "type": "any",
+      "description": "Indicates whether the phone input has been touched or not."
+    },
+    {
+      "name": "isBlurred",
+      "type": "any",
+      "description": "Indicates whether the phone input has been blurred."
+    },
+    {
+      "name": "focused",
+      "type": "any",
+      "description": "Indicates whether the phone input is currently focused or not."
+    },
+    {
+      "name": "disabled",
+      "type": "any",
+      "description": "Indicates whether the phone input is disabled."
+    },
+    {
+      "name": "inputField",
+      "type": "any",
+      "description": "The input field element for the phone input component."
+    },
+    {
+      "name": "ariaDescribedby",
+      "type": "any",
+      "description": "The ID of the element(s) that describe the phone input component. This is used for accessibility purposes."
+    },
+    {
+      "name": "validations",
+      "type": "any",
+      "description": "Represents the validations for the phone input component."
+    },
+    {
+      "name": "allCountries",
+      "type": "Array<Country>",
+      "description": "Array of all countries."
+    },
+    {
+      "name": "phoneUtil",
+      "type": "any",
+      "description": "Utility class for phone number handling."
+    },
+    {
+      "name": "countrySearchText",
+      "type": "any",
+      "description": "The search text used for filtering the list of countries in the phone input component."
+    },
+    {
+      "name": "value",
+      "type": "Nullable<string>",
+      "description": "The value of the phone input component."
+    },
+    {
+      "name": "placeholder",
+      "type": "any",
+      "description": "The placeholder number for the phone input component."
+    },
+    {
+      "name": "fieldName",
+      "type": "any",
+      "description": "The computed field name based on the phone type."
+    },
+    {
+      "name": "helpTextPhone1",
+      "type": "any",
+      "description": "The computed property that returns the help text for the phone input component. It resolves the help text based on the phone number type."
+    },
+    {
+      "name": "helpTextPhone2",
+      "type": "any",
+      "description": "The computed property that returns the help text for the phone input component. It resolves the help text based on the phone number type (in this case, mobile)."
+    },
+    {
+      "name": "selectedCountry",
+      "type": "any",
+      "description": "The selected country for the phone input component."
+    },
+    {
+      "name": "onChange",
+      "type": "Function",
+      "description": "A callback function that is called when the value of the phone input changes."
+    },
+    {
+      "name": "onTouched",
+      "type": "Function",
+      "description": "A function that is called when the input is touched."
+    }
+  ],
+  "methods": [
+    {
+      "name": "writeValue",
+      "parameters": [
+        {
+          "name": "val",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Writes a new value to the phone input component."
+    },
+    {
+      "name": "registerOnChange",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "Function"
+        }
+      ],
+      "returnType": "void",
+      "description": "Registers a callback function to be invoked when the value of the phone input changes."
+    },
+    {
+      "name": "registerOnTouched",
+      "parameters": [
+        {
+          "name": "fn",
+          "type": "Function"
+        }
+      ],
+      "returnType": "void",
+      "description": "Registers a callback function that should be called when the control receives a \"blur\" event. This is used by Angular forms to update the control's \"touched\" state."
+    },
+    {
+      "name": "ngOnInit",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Initializes the component. - Fetches country data. - Filters the list of all countries based on the `onlyCountries` property."
+    },
+    {
+      "name": "selectCountryFromDropdown",
+      "parameters": [
+        {
+          "name": "e",
+          "type": "any"
+        },
+        {
+          "name": "el",
+          "type": "{ focus: () => void }"
+        }
+      ],
+      "returnType": "void",
+      "description": "Updates the selected country code and triggers a phone number change when a country is selected from the dropdown."
+    },
+    {
+      "name": "changePhoneNumber",
+      "parameters": [
+        {
+          "name": "val",
+          "type": "string"
+        }
+      ],
+      "returnType": "void",
+      "description": "Updates the phone number value and triggers the necessary change events."
+    },
+    {
+      "name": "onInputFocus",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the focus event when the input field is focused."
+    },
+    {
+      "name": "onInputBlur",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "Event"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the blur event when the input loses focus. Sets the focused state to false, marks the input as blurred, and emits the blur event."
+    },
+    {
+      "name": "inputKeyPress",
+      "parameters": [
+        {
+          "name": "event",
+          "type": "KeyboardEvent"
+        }
+      ],
+      "returnType": "void",
+      "description": "Handles the key press event for the input field. Only allows certain characters and key combinations."
+    },
+    {
+      "name": "setDisabledState",
+      "parameters": [
+        {
+          "name": "isDisabled",
+          "type": "boolean"
+        }
+      ],
+      "returnType": "void",
+      "description": "Sets the disabled state of the phone input component."
+    },
+    {
+      "name": "validate",
+      "parameters": [
+        {
+          "name": "control",
+          "type": "FormControl"
+        }
+      ],
+      "returnType": "void",
+      "description": "Validates the phone input control."
+    },
+    {
+      "name": "fetchCountryData",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Clearing the list to avoid duplicates (https://github.com/webcat12345/ngx-intl-tel-input/issues/248)"
+    },
+    {
+      "name": "resolvePlaceholder",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Resolves the placeholder text for the phone input component. If the phone type is not provided or is not a number, an error is logged. If the placeholder is disabled or the selected country does not have a placeholder, an empty string is returned. Otherwise, the placeholder text is obtained based on the phone type and returned."
+    },
+    {
+      "name": "resolveHelpTextPhone",
+      "parameters": [
+        {
+          "name": "phoneType",
+          "type": "lpn.PhoneNumberType"
+        }
+      ],
+      "returnType": "void",
+      "description": "Resolves the help text for the phone input based on the phone type."
+    },
+    {
+      "name": "getPhoneTextByCountry",
+      "parameters": [
+        {
+          "name": "phoneType",
+          "type": "lpn.PhoneNumberType"
+        }
+      ],
+      "returnType": "void",
+      "description": "Returns the phone text based on the provided phone type."
+    },
+    {
+      "name": "resolveSelectedCountry",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Resolves the selected country based on the selected country code."
+    },
+    {
+      "name": "markAsTouched",
+      "parameters": [],
+      "returnType": "void",
+      "description": "Marks the phone input as touched. This method invokes the `onTouched` callback and sets the `isTouched` flag to true."
+    }
+  ],
+  "inputs": [],
+  "outputs": [],
+  "decorators": [
+    "Component"
+  ],
+  "description": "Represents a phone input component. Example url: https://tst-example.infrabel.be/designsystemng/phone-input"
+}
