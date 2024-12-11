@@ -1,0 +1,144 @@
+<section class="demo-section">
+  <h1 class="section-title">Overlays</h1>
+  <h2 class="section-title --subtitle">Sheets</h2>
+  <!-- Radio Button -->
+  <div class="section-box --large">
+    <p-sidebar
+      #sidebar
+      infSwipe
+      [(visible)]="sidebarVisible"
+      [infScrollDetect]="sidebar"
+      [modal]="true"
+      [dismissible]="true"
+    >
+      <ng-template pTemplate="header">
+        <span class="far fa-icons mr-s"></span>
+        <h2>Filters</h2>
+      </ng-template>
+      <ng-template pTemplate="content">
+        <p-fieldset legend="Optional Label">
+          <div>
+            <inf-input-wrapper
+              labelFor="text1"
+              labelText="Field required"
+              errorText="The field is required."
+              successText="The field is valid."
+            >
+              <input
+                required
+                #inputText1="ngModel"
+                [(ngModel)]="textInput1"
+                id="text1"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
+          </div>
+          <div>
+            <inf-input-wrapper
+              labelFor="text2"
+              labelText="Field"
+              optional
+              descriptionText="This input is not required."
+            >
+              <input
+                [(ngModel)]="textInput2"
+                id="text2"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
+          </div>
+          <div>
+            <inf-input-wrapper
+              labelFor="text3"
+              labelText="Field with a tooltip"
+              tooltipPosition="left"
+              tooltipText="This field is an example with a tooltip."
+              optional
+            >
+              <input
+                [(ngModel)]="textInput3"
+                id="text3"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
+          </div>
+          <div>
+            <inf-input-wrapper
+              labelFor="text4"
+              labelText="Simple field"
+              optional
+            >
+              <input
+                [(ngModel)]="textInput4"
+                id="text4"
+                pInputText
+                placeholder="PlaceHolder"
+              />
+            </inf-input-wrapper>
+          </div>
+        </p-fieldset>
+        <p-fieldset legend="Optional Label">
+          <div class="p-checkbox-list">
+            <legend>Filter</legend>
+            <p-checkbox
+              [(ngModel)]="checkbox1"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox2"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox3"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox4"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox5"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox6"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox7"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+            <p-checkbox
+              [(ngModel)]="checkbox8"
+              [binary]="true"
+              label="Item uncheked"
+            ></p-checkbox>
+          </div>
+        </p-fieldset>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <p-button label="Filter"></p-button>
+        <p-button
+          label="Cancel"
+          [text]="true"
+        ></p-button>
+      </ng-template>
+    </p-sidebar>
+    <p-button
+      type="button"
+      (click)="toggleSheet()"
+      icon="far fa-plus"
+    ></p-button>
+  </div>
+</section>
+

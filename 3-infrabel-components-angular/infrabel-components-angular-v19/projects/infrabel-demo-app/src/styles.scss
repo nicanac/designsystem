@@ -1,0 +1,217 @@
+/* This SCSS is only used in the demo app. All changes should be made in infrabel-components-angular/scss */
+@import "@infrabel/infrabel-theme-primeng/infrabel-common";
+:root {
+  --demo-side-menu-width: 28rem;
+  --demo-content-width: calc(100vw - #{var(--demo-side-menu-width)});
+
+  @include media("min", 1120) {
+    --demo-content-width: 840px;
+  }
+
+  &:has(demo-menu.--collapsed) {
+    --demo-side-menu-width: 5.6rem;
+  }
+
+  &:has(inf-side-menu) {
+    &,
+    &:has(demo-menu.--collapsed) {
+      --demo-side-menu-width: 0;
+
+      @include media("min", "tablet") {
+        --demo-side-menu-width: 5.6rem;
+      }
+
+      @include media("min", "large") {
+        --demo-side-menu-width: var(--side-menu-width);
+      }
+    }
+  }
+}
+
+body:has(inf-side-menu) {
+  app-root > header,
+  demo-menu {
+    display: none !important;
+  }
+}
+
+.demo-page-container {
+  position: relative;
+  display: flex;
+
+  &:has(demo-menu) {
+    padding-left: var(--demo-side-menu-width);
+  }
+}
+
+.demo-page-content {
+  flex-grow: 1;
+}
+
+demo-menu .menu-header {
+  input {
+    height: 4.4rem;
+    font-size: 1.4rem;
+  }
+}
+
+.demo-main {
+  max-width: var(--demo-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-bottom: 100px;
+  padding-left: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
+  padding-right: calc(#{var(--main-grid-margin)} + #{var(--spacing-xs)});
+
+  @include media("min", "tablet") {
+    body:has(.side-menu) & {
+      padding-left: calc(2.8rem + #{var(--main-grid-margin)});
+    }
+  }
+
+  &:has(.demo-section.--full:only-child) {
+    padding-bottom: 0;
+  }
+}
+
+.demo-section {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @include media("min", 480) {
+    grid-template-columns: repeat(auto-fill, minmax(36rem, 1fr));
+  }
+
+  &:has(p-table) {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+
+  grid-gap: 1rem;
+
+  &.--full {
+    display: flex;
+    min-height: calc(100dvh - #{var(--header-height)});
+
+    &.--center {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    &.--left {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+  }
+
+  &.--icons {
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+
+  .section-title,
+  demo-page-title {
+    grid-column: 1 / -1;
+  }
+
+  .section-title {
+    @include title("h2");
+    margin-top: 3rem;
+    margin-bottom: 0;
+
+    &.--subtitle {
+      @include title("h4");
+    }
+  }
+
+  .section-box + .section-title,
+  .section-box + demo-page-title {
+    margin-top: 3rem;
+  }
+
+  .section-box {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    min-height: 200px;
+    height: 100%;
+    border-radius: var(--radius-l);
+    background-color: var(--theme-bg-page-lvl-100);
+    border: solid var(--theme-border-divider) 1px;
+    // overflow: auto;
+
+    &.--transparent {
+      background-color: transparent;
+    }
+
+    &.--large {
+      grid-column: 1 / -1;
+      min-height: 300px;
+    }
+
+    &.--extended {
+      grid-column: 1 / -1;
+      min-height: 300px;
+
+      --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
+
+      @include media("min", 912) {
+        margin-left: var(--extended-box-offset);
+        margin-right: var(--extended-box-offset);
+      }
+    }
+
+    &.--full,
+    &.--extended.--full {
+      min-height: calc(100dvh - #{var(--header-height)} - (#{var(--spacing-l)} * 2));
+    }
+
+    &.--row {
+      flex-direction: row;
+    }
+
+    &.--icon {
+      padding: 2rem;
+      min-height: 12rem;
+      gap: var(--spacing-m);
+    }
+  }
+}
+
+p-button.menu-trigger button.p-button {
+  background-color: var(--theme-bg-page-lvl-100);
+  border-color: var(--theme-border-divider);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background-color: var(--theme-bg-page-lvl-100);
+    z-index: -1;
+  }
+
+  &:hover {
+    background-color: var(--theme-bg-items-hover);
+  }
+}
+
+.using-mouse:focus {
+  outline: none !important;
+}
+
+.demo-body {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 1000;
+}

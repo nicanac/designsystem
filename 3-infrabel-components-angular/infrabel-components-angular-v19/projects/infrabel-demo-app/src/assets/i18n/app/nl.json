@@ -1,0 +1,27 @@
+{
+  "app": {
+    "actions": "Acties",
+    "catalog": "Catalog",
+    "faq": "Vraag ",
+    "faqText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "formElements": "Vormelementen",
+    "itBackOffice": "IT BackOffice",
+    "logout": "Log out",
+    "navigation": "Navigatie",
+    "notification": "Notificatie ",
+    "notificationText": "Vertaalde tekst met <strong>html-tags</strong>",
+    "preferences": "Preferences",
+    "products": "Producten",
+    "showFaq": "Hulp nodig?",
+    "test": "Test NL",
+    "visuals": "Visueel & Media",
+    "viewAll": "Alles zien",
+    "showAll": "Alles tonen",
+    "entry1": "Entry 1",
+    "traction": "Traction",
+    "length": "Length",
+    "weight": "Weight",
+    "speed": "Speed",
+    "trainClass": "Train class"
+  }
+}
