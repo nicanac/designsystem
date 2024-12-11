@@ -1,0 +1,9 @@
+<inf-nav
+  #megaMenu
+  classPrefix="mega-menu-mobile"
+  [model]="processedModel() | filterNav: searchTerm() : isInputSearch"
+  class="mega-menu-mobile"
+  [styleClass]="styleClass()"
+  (onClickItem)="clickItem($event)"
+  (onKeydown)="keydown($event)"
+/>

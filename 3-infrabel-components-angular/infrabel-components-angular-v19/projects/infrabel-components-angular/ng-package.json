@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../dist/infrabel-components-angular-v18",
+  "assets": [
+    {
+      "glob": "**/*",
+      "input": "./src/assets",
+      "output": "/assets/"
+    },
+    {
+      "glob": "styles.min.css",
+      "input": "./src",
+      "output": "/"
+    }
+  ],
+  "lib": {
+    "entryFile": "src/public-api.ts"
+  },
+  "allowedNonPeerDependencies": [
+    "@infrabel/infrabel-theme-primeng",
+    "@angular/cli",
+    "tslib"
+  ]
+}

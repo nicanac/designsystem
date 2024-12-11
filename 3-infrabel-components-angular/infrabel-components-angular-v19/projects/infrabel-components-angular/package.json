@@ -1,0 +1,18 @@
+{
+  "name": "@infrabel/infrabel-components-angular",
+  "version": "19.0.0",
+  "exports": {
+    "./styles.min.css": {
+      "default": "./styles.min.css"
+    }
+  },
+  "peerDependencies": {
+    "@angular/common": "^19.0.0",
+    "@angular/core": "^19.0.0"
+  },
+  "dependencies": {
+    "@infrabel/infrabel-theme-primeng": "^17.0.17-alpha.0",
+    "tslib": "^2.6.3"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,45 @@
+<ng-template #actionButtons let-actions="actions" >
+@if (actions?.length > 0 && selectedItems()?.length > 0) {
+  @if (actions.length === 1) {
+    <p-button 
+    (click)="executeCallback($event, singleAction().action)"
+    styleClass="table-action-button"
+    >
+      <i class="{{ singleAction().icon }}"></i>
+      {{ singleAction().name | transloco }}
+    </p-button>
+  } @else {
+    <p-overlayPanel
+  #tableActionsOverlay
+  [infOverlay]="tableActionsOverlay"
+  [infOverlayTrigger]="bttrigger"
+  [showCloseIcon]="false"
+  styleClass="p-overlaypanel--small p-overlaypanel--right js-overlay"
+>
+  <ul class="action-menu__list">
+    @for (action of actions; track action) {
+      <li class="action-menu__item">
+        <p-button
+          (onClick)="executeCallback($event, action.action)"
+          [attr.aria-label]="action.name| transloco"
+          [disabled]="action.disabled"
+          styleClass="action-menu__link action-menu__link--level-0"
+        >
+          <i class="{{ action.icon }}"></i>
+          <span class="action-item"> {{action.name | transloco }} </span>
+        </p-button>
+      </li>
+    }
+  </ul>
+</p-overlayPanel>
+    <p-button
+      #bttrigger
+      (click)="tableActionsOverlay.toggle($event)"
+      styleClass="table-action-button"
+    >
+      {{'infrabel.tableAction' | transloco  }}
+      <i class="fas fa-caret-down"></i>
+    </p-button>
+  }
+}
+</ng-template>

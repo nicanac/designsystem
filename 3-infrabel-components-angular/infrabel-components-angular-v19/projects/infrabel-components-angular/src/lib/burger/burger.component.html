@@ -1,0 +1,9 @@
+<button
+  class="header-burger desktop:hidden"
+  [ngClass]="{ '--active': isMobileNavVisible() }"
+  (click)="toggleMobile()"
+>
+  <span class="header-burger-line"></span>
+  <span class="header-burger-line"></span>
+  <span class="header-burger-line"></span>
+</button>

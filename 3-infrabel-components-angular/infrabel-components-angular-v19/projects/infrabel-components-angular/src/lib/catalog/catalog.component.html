@@ -1,0 +1,33 @@
+<button
+  #trigger
+  type="button"
+  class="p-button p-button-text flex-align-center gap-xs p-s no-border color-text"
+  (click)="overlay.toggle($event)"
+>
+  <div style="text-align: left">
+    <small class="color-text-light">{{ btnSmallLabel() }}</small
+    ><br />
+    <span class="flex gap-xs"
+      >{{ btnLabel() }}
+      <i
+        class="fas fa-caret-down mb-xs ml-xs"
+        style="align-self: flex-end"
+      ></i
+    ></span>
+  </div>
+</button>
+<p-overlayPanel
+  #overlay
+  [appendTo]="appendTo()"
+  [infOverlay]="overlay"
+  [infOverlayTrigger]="trigger"
+  [dismissable]="true"
+  styleClass="p-overlaypanel--small js-overlay"
+>
+  <inf-nav
+    classPrefix="action-menu"
+    [model]="model()"
+    (onClickItem)="clickItem($event)"
+    (onKeydown)="keydown($event)"
+  />
+</p-overlayPanel>

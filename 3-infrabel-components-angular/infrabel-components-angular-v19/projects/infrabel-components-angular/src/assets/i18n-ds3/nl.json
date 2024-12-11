@@ -1,0 +1,243 @@
+{
+	"infrabel": {
+		"add": "Toevoegen",
+		"applyFilters": "Filters toepassen",
+		"calendar.cancel": "Annuleren",
+		"calendar.done": "Klaar",
+		"cancel": "Annuleren",
+		"delete": "Verwijderen",
+		"colorTheme": "Kleurthema",
+		"done": "Klaar",
+		"faq": "FAQ",
+		"goToCheckout": "Naar afrekenen",
+		"loading": "Bezig met laden...",
+		"loadingInProgress": "Laden is bezig",
+		"markAsRead": "Markeer als gelezen",
+		"noFaq": "Er is geen FAQ",
+		"noNotifications": "U heeft geen nieuwe meldingen",
+		"noResultFound": "Geen overeenkomende resultaten gevonden",
+		"notifications": "Meldingen",
+		"now": "Nu",
+		"optional": "Optioneel",
+		"openNav": "Open navigatiemenu",
+		"closeNav": "Sluit navigatiemenu",
+		"pageReport": "Toont {first} tot {last} van {totalRecords} items",
+		"phone": {
+			"mobile": "Mobiele telefoon",
+			"fixed": "Vaste telefoon",
+			"fixedOrMobile": "Telefoonnummer",
+			"formatFalidation": "Formaat moet zijn",
+			"or": "of"
+		},
+		"quantity": "Hoeveelheid",
+		"remove": "Verwijderen",
+		"search": "Zoeken..",
+		"seeAll": "Alles zien",
+		"clearAll": "Alles wissen",
+		"selectAll": "Alles selecteren",
+		"unselectAll": "Alles deselecteren",
+		"filterN": "Filter",
+		"filterV": "Filter",
+		"filters": "Filters",
+		"tableAction": "Actie",
+		"seeMoreFaq": "Meer FAQ's zien",
+		"selectNewFilters": "Probeer andere filters te selecteren",
+		"shoppingBasket": "Winkelwagen",
+		"shoppingBasket.empty": "Uw winkelwagen is leeg",
+		"showBasket": "Winkelwagen weergeven",
+		"showNotifications": "Meldingen weergeven",
+		"to": "tot",
+		"units": {
+			"hour": {
+				"long": "uur",
+				"short": "u"
+			}
+		},
+		"upload": {
+			"invalidFileSizeMessageSummary": "{0}: Ongeldige bestandsgrootte, ",
+			"invalidFileSizeMessageDetail": "maximale uploadgrootte is {0}.",
+			"invalidFileTypeMessageSummary": "{0}: Ongeldig bestandstype, ",
+			"invalidFileTypeMessageDetail": "toegestane bestandstypes: {0}.",
+			"invalidFileLimitMessageDetail": "limiet is maximaal {0}.",
+			"invalidFileLimitMessageSummary": "Maximum aantal bestanden overschreden, ",
+			"invalidFileHttpResponse": "code: {{status}} - url: {{url}} - type: {{type}}",
+			"invalidFileErrorEvent": "{{source}} - regel: {{line}} - kolom: {{column}}",
+			"invalidFileNamePattern": "bestandsnaam (of extensie) is ongeldig",
+			"invalidFileNameRequired": "bestandsnaam is vereist",
+			"invalidUrlDocumentPattern": "url-document is ongeldig",
+			"invalidUploadUrlDocument": "Fout: document downloaden ({{url}}) mislukt.",
+			"defaultLabel": "Sleep één of meer bestanden om te uploaden",
+			"draggedLabel1": "Laat uw bestanden hier vallen",
+			"draggedLabel2": "En uw bestanden worden toegevoegd aan de uploadlijst",
+			"supportedFiles": "Ondersteunde bestanden: ",
+			"uploading": "Uploaden",
+			"uploaded": "Geüpload",
+			"files": "bestanden",
+			"remaining": "overgebleven",
+			"stopped": "Gestopt",
+			"urlDocument": "URL Document",
+			"addNewUrlDocument": "Voeg een nieuw URL-document toe",
+			"or": "of",
+			"browse": "bladeren"
+		},
+		"error": {
+			"401": {
+				"title": "Anonieme gebruiker",
+				"subTitle": "Fout 401",
+				"text": "We weten niet wie u bent! We moeten een nieuwe verificatie uitvoeren. Probeer opnieuw in te loggen.",
+				"buttonText": "Probeer opnieuw in te loggen"
+			},
+			"404": {
+				"title": "Oeps, we kunnen uw bestemming niet vinden",
+				"subTitle": "Fout 404",
+				"text": "Deze pagina kan niet worden gevonden. Maar geen paniek, we zullen een betere plek voor u vinden.",
+				"buttonText": "Ga naar homepage"
+			},
+			"500": {
+				"title": "Sorry, er is iets misgegaan",
+				"subTitle": "Fout 500",
+				"text": "",
+				"buttonText": "Ga naar homepage"
+			},
+			"504": {
+				"title": "Server reageert niet",
+				"subTitle": "Fout 504",
+				"text": "We ervaren een intern serverprobleem.<br> Probeer het later opnieuw.",
+				"buttonText": "Ga naar homepage"
+			},
+			"default": {
+				"title": "Sorry, er is iets misgegaan",
+				"subTitle": "Fout",
+				"text": "",
+				"buttonText": "Ga naar homepage"
+			}
+		},
+		"required": "Veld {{fieldName}} is verplicht",
+		"valid": "Veld {{fieldName}} is geldig",
+		"and": "en",
+		"password": {
+			"fieldName": "wachtwoord",
+			"show": "Toon wachtwoord",
+			"hide": "Verberg wachtwoord",
+			"clear": "Wis wachtwoord",
+			"intro": "Uw wachtwoord moet ten minste bevatten:",
+			"minChars": {
+				"none": "",
+				"singular": "{{number}} letter",
+				"plural": "{{number}} letters"
+			},
+			"minCaps": {
+				"none": "",
+				"singular": "{{number}} hoofdletter",
+				"plural": "{{number}} hoofdletters"
+			},
+			"minNumbers": {
+				"none": "",
+				"singular": "{{number}} cijfer",
+				"plural": "{{number}} cijfers"
+			},
+			"minSpecChars": {
+				"none": "",
+				"singular": "{{number}} speciaal teken",
+				"plural": "{{number}} speciale tekens"
+			}
+		}
+	},
+	"primeng": {
+		"startsWith": "Begint met",
+		"contains": "bevat",
+		"notContains": "Bevat niet",
+		"endsWith": "Eindigt met",
+		"equals": "gelijk",
+		"notEquals": "Niet gelijk",
+		"noFilter": "Geen filter",
+		"lt": "Minder dan",
+		"lte": "Minder dan of gelijk aan",
+		"gt": "Groter dan",
+		"gte": "Groter dan of gelijk aan",
+		"is": "is",
+		"isNot": "Is niet",
+		"before": "Voor",
+		"after": "Na",
+		"dateIs": "Datum is",
+		"dateIsNot": "Datum is niet",
+		"dateBefore": "Datum voor",
+		"dateAfter": "Datum na",
+		"clear": "Verwijderen",
+		"apply": "Toepassen",
+		"matchAll": "Alle",
+		"matchAny": "Elke",
+		"addRule": "Regel toevoegen",
+		"removeRule": "Regel verwijderen",
+		"accept": "Ja",
+		"reject": "Nee",
+		"choose": "Kies",
+		"upload": "Verzenden",
+		"cancel": "Annuleren",
+		"dayNames": [
+			"Zondag",
+			"Maandag",
+			"Dinsdag",
+			"Woensdag",
+			"Donderdag",
+			"Vrijdag",
+			"Zaterdag"
+		],
+		"dayNamesShort": [
+			"zon",
+			"ma",
+			"dins",
+			"woe",
+			"do",
+			"vr",
+			"za"
+		],
+		"dayNamesMin": [
+			"Zo",
+			"Ma",
+			"Di",
+			"We",
+			"Do",
+			"Vr",
+			"Za"
+		],
+		"monthNames": [
+			"Januari",
+			"Februari",
+			"Maart",
+			"April",
+			"Mei",
+			"Juni",
+			"Juli",
+			"Augustus",
+			"September",
+			"Oktober",
+			"november",
+			"December"
+		],
+		"monthNamesShort": [
+			"Jan",
+			"Feb",
+			"Maart",
+			"Apr",
+			"Mei",
+			"Juni",
+			"Juli",
+			"Aug",
+			"Sept",
+			"Okt",
+			"Nov",
+			"Dec"
+		],
+		"dateFormat": "dd/mm/yy",
+		"firstDayOfWeek": 1,
+		"today": "Vandaag",
+		"weekHeader": "Week",
+		"weak": "Zwak",
+		"medium": "gemiddeld",
+		"strong": "Sterk",
+		"passwordPrompt": "Voer een wachtwoord in",
+		"emptyMessage": "Geen resultaten gevonden",
+		"emptyFilterMessage": "Geen resultaten gevonden"
+	}
+}

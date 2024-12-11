@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Flex Classes</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 18px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="flex-classes">Flex Classes</h1>
+<p>Assign Flex classes to the closest parent of an elements list. Below classes are shortcuts to quickly assign flex display and center elements.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex</td>
+<td>Assign display flex</td>
+</tr>
+<tr>
+<td>.flex-center</td>
+<td>Assign display flex and center children elements</td>
+</tr>
+<tr>
+<td>.flex-align-center</td>
+<td>Assign display flex and center vertically</td>
+</tr>
+<tr>
+<td>.flex-justify-center</td>
+<td>Assign display flex and center horizontally</td>
+</tr>
+</tbody>
+</table>
+<h1 id="flex-directions">Flex directions</h1>
+<p>Add direction classes to the same element to control the layout and order of the list.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex-row</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-row-reverse</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-column</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-column-reverse</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example">Usage Example</h3>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-row-reverse&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item1<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item2<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>/</p>
+<h1 id="align-items">Align Items</h1>
+<p>Add align classes to the same element to control alignment of the children of the list.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.align-items-stretch</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-start</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-center</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-end</td>
+<td></td>
+</tr>
+<tr>
+<td>.align-items-baseline</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example-1">Usage Example</h3>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex align-items-end&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item1<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item2<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>/</p>
+<h1 id="justify-content">Justify Content</h1>
+<p>Add justify classes to the same element to control justify display of the children of the list.</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.justify-content-start</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-end</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-center</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-between</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-around</td>
+<td></td>
+</tr>
+<tr>
+<td>.justify-content-evenly</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example-2">Usage Example</h3>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex justify-content-end&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item1<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item2<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>/</p>
+<h1 id="gap">Gap</h1>
+<p>Gap classes add spacings between elements of the list.
+Some exemples: .gap-s, .gap-m, .gap-l ...</p>
+<p>More details about spacing with gap classes in <a href="https://dev.azure.com/INFRABEL/i-ict-213/_wiki/wikis/i-ict-213.wiki/4844/Spacings"> Spacing utility classes </a></p>
+<p>/</p>
+<h1 id="force-sizing">Force sizing</h1>
+<p>Force your element shrink or grow (inside flex parent).</p>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.flex-grow</td>
+<td></td>
+</tr>
+<tr>
+<td>.flex-shrink</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example-3">Usage Example</h3>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex-grow&quot;</span>&gt;</span>Item1<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item2<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>/</p>
+<h1 id="media-query-prefixes">Media query prefixes</h1>
+<p>Use breakpoints classes prefix to apply flex variations from X pixels or until X pixels screenwidth.
+Flex classes are mobile first, you can't use .max-... prefixes using max-width media queries.
+See the examples below.</p>
+<table>
+<thead>
+<tr>
+<th>Class exemples</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.phone:flex-row</td>
+<td>Align horizontally from  480px screen width (min-width)</td>
+</tr>
+<tr>
+<td>.desktop:align-items-end</td>
+<td>Align to bottom from  992px screen width (min-width)</td>
+</tr>
+<tr>
+<td>.large:justify-content-center</td>
+<td>Center horizontally from 1200px screen width (min-width)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="usage-example-4">Usage Example</h3>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex flex-column align-items-center tablet:flex-row tablet:justify-content-between&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item1<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Item2<span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+</code></pre>
+<p>More about <a href="https://dev.azure.com/INFRABEL/i-ict-213/_wiki/wikis/i-ict-213.wiki/4848/Media-Query-Prefixes">Class Prefixes for media queries </a></p>
+
+            
+            
+        </body>
+        </html>

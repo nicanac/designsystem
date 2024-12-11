@@ -1,0 +1,90 @@
+<ng-container *transloco="let t">
+  <div class="input-group input-group--phone">
+    @if (!mergeDialCode()) {
+      <p-dropdown
+        #dd
+        [ariaLabel]="t('infrabel.countryPhoneCode')"
+        [options]="allCountries"
+        [infOverlay]="dd"
+        [filter]="true"
+        filterBy="name,iso2,dialCode"
+        [disabled]="disabled()"
+        [ngModel]="selectedCountry()"
+        [ngModelOptions]="{ standalone: true }"
+        (onChange)="selectCountryFromDropdown($event, inputField)"
+        (onHide)="dd.resetFilter()"
+        class="--input-small"
+      >
+        <ng-template
+          pTemplate="selectedItem"
+          let-country
+        >
+          <div class="flex align-items-center gap-2">
+            <span [class]="'mr-s flag flag-' + country.iso2"></span>
+            +{{ country.dialCode }}
+          </div>
+        </ng-template>
+
+        <ng-template
+          let-country
+          pTemplate="item"
+        >
+          <div class="flex align-items-center gap-2">
+            <span [class]="'mr-s flag flag-' + country.iso2"></span>
+            +{{ country.dialCode }}
+          </div>
+        </ng-template>
+      </p-dropdown>
+    }
+    <input
+      #inputField
+      pInputText
+      type="tel"
+      [attr.id]="inputId()"
+      [placeholder]="placeholder()"
+      [disabled]="disabled()"
+      [(ngModel)]="value"
+      (ngModelChange)="changePhoneNumber($event)"
+      (keypress)="inputKeyPress($event)"
+      (focus)="onInputFocus($event)"
+      (blur)="onInputBlur($event)"
+    />
+  </div>
+
+  @if (isTouched() && validations()?.required) {
+    <div
+      [id]="ariaDescribedby()"
+      class="input-helper"
+    >
+      <i class="fa-regular fa-exclamation --error"></i>
+      <p>
+        {{ t('infrabel.required', { fieldName: t(fieldName()) | lowercase }) }}
+      </p>
+    </div>
+  } @else if (
+    isTouched() &&
+    isBlurred() &&
+    value &&
+    helpTextPhone1 &&
+    validations()?.invalidFormat
+  ) {
+    <div
+      [id]="ariaDescribedby()"
+      class="input-helper"
+    >
+      <i
+        class="far"
+        [ngClass]="
+          !!validations() ? 'fa-exclamation --error' : 'fa-check --success'
+        "
+      ></i>
+      <p>
+        {{ t('infrabel.phone.formatFalidation') }}
+        {{ helpTextPhone1() }}
+        @if (helpTextPhone2()) {
+          {{ t('infrabel.phone.or') }} {{ helpTextPhone2() }}
+        }
+      </p>
+    </div>
+  }
+</ng-container>

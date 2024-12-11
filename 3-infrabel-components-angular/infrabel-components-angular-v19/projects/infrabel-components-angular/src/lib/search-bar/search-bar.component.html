@@ -1,0 +1,34 @@
+<ng-container *transloco="let t">
+  @if (type === 'link' && !!url && url !== '') {
+    <inf-link
+      displayAsButton
+      icon="far fa-search"
+      [outlined]="true"
+      ariaLabel="infrabel.showBasket"
+      [url]="url"
+    ></inf-link>
+  } @else {
+    @if (type === 'custom' && !!customTemplate) {
+      <ng-content></ng-content>
+    } @else {
+      <p-autoComplete
+        #ac
+        [ngClass]="{ 'd-none': !isSearchVisible }"
+        [infAutocomplete]="dataToFilter"
+        [infOverlay]="ac"
+        [(ngModel)]="value"
+        [ngModelOptions]="{ standalone: true }"
+        [placeholder]="t('infrabel.search')"
+        (onSelect)="selectItem($event)"
+        (onKeyUp)="keyUp($event)"
+      ></p-autoComplete>
+    }
+    <p-button
+      #btn
+      (click)="toggle($event)"
+      [outlined]="true"
+      icon="far fa-search"
+      [attr.aria-label]="t('infrabel.showBasket')"
+    ></p-button>
+  }
+</ng-container>

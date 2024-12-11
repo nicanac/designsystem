@@ -1,0 +1,52 @@
+<ng-container *transloco="let t">
+  @if (routerLink && routerLink !== '') {
+    <a
+      [routerLink]="routerLink"
+      routerLinkActive="--active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      [ngClass]="{
+        'p-button': displayAsButton,
+        'p-button-icon-only': !linkLabel && displayAsButton,
+        'p-button-text': buttonText && displayAsButton,
+        'p-button-outlined': outlined && displayAsButton
+      }"
+      [class]="styleClass"
+      [attr.aria-label]="t(ariaLabel)"
+      (click)="onClick.emit($event)"
+    >
+      <ng-container *ngTemplateOutlet="linkContent"></ng-container>
+    </a>
+  } @else {
+    <a
+      target="_blank"
+      rel="noopener"
+      [attr.href]="url"
+      [ngClass]="{
+        'p-button': displayAsButton,
+        'p-button-icon-only': !linkLabel && displayAsButton,
+        'p-button-text': buttonText && displayAsButton,
+        'p-button-outlined': outlined && displayAsButton
+      }"
+      [class]="styleClass"
+      (click)="onClick.emit()"
+    >
+      <ng-container *ngTemplateOutlet="linkContent"></ng-container>
+    </a>
+  }
+  <ng-template #linkContent>
+    @if (customTemplate) {
+      <ng-content></ng-content>
+    } @else {
+      @if (icon && iconPos !== 'right') {
+        <i [class]="icon"></i>
+      }
+      <span
+        class="inf-link-label"
+        [innerHTML]="t(linkLabel)"
+      ></span>
+      @if (icon && iconPos === 'right') {
+        <i [class]="icon"></i>
+      }
+    }
+  </ng-template>
+</ng-container>
