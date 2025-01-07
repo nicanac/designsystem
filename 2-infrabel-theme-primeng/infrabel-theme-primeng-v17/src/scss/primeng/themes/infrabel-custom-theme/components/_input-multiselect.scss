@@ -23,11 +23,11 @@ p-multiselect {
         }
         
         .p-overlay-content {
-            padding: 0;
+            padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
         }
 
         .p-multiselect-items {
-            padding: var(--spacing-s);
+            padding: 0;
         }
 
         .p-multiselect-items-wrapper {

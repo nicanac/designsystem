@@ -13,7 +13,7 @@ $area: var(--scrollbar-size);
   }
 }
 
-@mixin make-custom-scrollbar($direction: 'y') {
+@mixin make-custom-scrollbar($direction: 'y', $bgColor : var(--theme-bg-page-lvl-100)) {
   overflow-#{$direction}: auto;
 
   @include no-touch-device {
@@ -29,19 +29,19 @@ $area: var(--scrollbar-size);
       &::-webkit-scrollbar-track {
         background-color: var(--theme-border-divider);
         border-radius: 100px;
-        border: solid var(--theme-bg-page-lvl-100) 2px ;
+        border: solid $bgColor 2px ;
       }
   
       &::-webkit-scrollbar-track:hover {
         background-color: var(--theme-border-divider);
-        border: solid var(--theme-bg-page-lvl-100) 2px ;
+        border: solid $bgColor 2px ;
       }
   
       /* Handle */
       &::-webkit-scrollbar-thumb {
         background-color: var(--theme-primary);
         border-radius: 100px;
-        border: solid var(--theme-bg-page-lvl-100) 2px ;
+        border: solid $bgColor 2px ;
       }
   
       &::-webkit-scrollbar-thumb:hover {

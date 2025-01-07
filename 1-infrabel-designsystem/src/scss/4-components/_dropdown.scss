@@ -252,8 +252,8 @@
 @mixin dropddown-scrollable-list {
     max-height: 40.8rem;
     @include make-custom-scrollbar;
-    margin-right: calc(#{var(--overlaypanel-padding-x)} * -1);
-    padding-right: 0rem;
+    margin-right: calc(#{var(--spacing-l)} * -1);
+    padding-right: var(--spacing-s);
 }
 
 
