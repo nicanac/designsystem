@@ -107,7 +107,8 @@ chevrondownicon,
 
 .p-dropdown-header {
     padding-left: var(--overlaypanel-padding-y);
-    padding-right:  var(--overlaypanel-padding-y);
+    padding-right: 0;
+    margin-top: var(--spacing-s);
 }
 
 p-dropdownitem {
