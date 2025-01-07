@@ -39,7 +39,7 @@ module.exports = {
       patterns: [
         { from: 'src/scss', to: 'scss' },
         {
-          from: 'node_modules/@infrabel/infrabel-designsystem/assets',
+          from: '../../1-infrabel-designsystem/src/assets',
           to: 'assets',
         },
         {
@@ -63,7 +63,6 @@ module.exports = {
         },
         'package.json',
         '.npmrc',
-        'CHANGELOG.md',
         {
           from: path.resolve(__dirname, './README.md'),
           to: 'README.md',

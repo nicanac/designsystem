@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-components-angular",
-  "version": "18.0.6",
+  "version": "18.0.5",
   "exports": {
     "./styles.min.css": {
       "default": "./styles.min.css"
@@ -11,7 +11,6 @@
     "@angular/core": "^18.1.1"
   },
   "dependencies": {
-    "@infrabel/infrabel-theme-primeng": "^17.0.17-alpha.0",
     "tslib": "^2.6.3"
   },
   "sideEffects": false

@@ -3,7 +3,7 @@ p-avatar {
 }
 
 .p-avatar {
-    @import "@infrabel/infrabel-designsystem/scss/4-components/_avatar";
+    @include avatar;
     
     .p-avatar-icon {
         line-height: 1;

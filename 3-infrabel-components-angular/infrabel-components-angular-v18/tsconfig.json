@@ -26,9 +26,7 @@
     "strictNullChecks": false,
     "strictFunctionTypes": false,
     "paths": {
-      "primeng/*": ["./node_modules/primeng/*"],
-      "@infrabel/*": ["./node_modules/@infrabel/*"]
-
+      "primeng/*": ["./node_modules/primeng/*"]
     },
     "resolveJsonModule": true
   },
@@ -38,8 +36,7 @@
     "strictInputAccessModifiers": true,
     "strictTemplates": true,
     "paths": {
-      "primeng/*": ["./node_modules/primeng/*"],
-      "@infrabel/*": ["./node_modules/@infrabel/*"]
+      "primeng/*": ["./node_modules/primeng/*"]
     },
     "preserveSymlinks": true
   }

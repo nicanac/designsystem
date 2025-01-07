@@ -32,7 +32,7 @@
             ],
             "styles": [
               "primeng/resources/primeng.min.css",
-              "@infrabel/infrabel-designsystem/styles.scss",
+              "../../1-infrabel-designsystem/dist/styles.scss",
               "src/infrabel-common.scss",
               {
                 "input": "src/infrabel-dark-mode.scss",
@@ -48,7 +48,7 @@
             "stylePreprocessorOptions": {
               "includePaths": [
                 "src/scss",
-                "@infrabel/infrabel-designsystem/"
+                "../../1-infrabel-designsystem/dist/scss"
               ]
             },
             "scripts": []
