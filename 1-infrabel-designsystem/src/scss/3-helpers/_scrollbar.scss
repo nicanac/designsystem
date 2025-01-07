@@ -21,8 +21,6 @@ $area: var(--scrollbar-size);
     &::-webkit-scrollbar {
       height: $area;
       width: $area;
-      height: 8px;
-      width: 8px;
     }
 
       /* Track */
