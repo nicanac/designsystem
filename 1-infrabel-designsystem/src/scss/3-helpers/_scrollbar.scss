@@ -1,7 +1,6 @@
 // Mixins
 // ----------------------------------------------------------------
-$area: var(--scrollbar-size); // 24px
-$size: 8px;
+$area: var(--scrollbar-size);
 
 
 @mixin hide-scrollbar {
@@ -14,26 +13,6 @@ $size: 8px;
   }
 }
 
-@mixin make-scrollbar-gradient($direction: 'y', $color:var(--theme-border-divider)) {
-  background: $color;
-
-  @if($direction == 'x') {
-    background: linear-gradient(
-      to bottom,
-      transparent calc(($area - $size) / 2),
-      $color calc(($area - $size) / 2) calc($area - (($area - $size) / 2)),
-      transparent calc(($area - $size) / 2)
-    );
-  }
-    @else {
-      background: linear-gradient(
-        to right,
-        transparent calc(($area - $size)),
-        $color calc(($area - $size)),
-      );
-  }
-}
-
 @mixin make-custom-scrollbar($direction: 'y') {
   overflow-#{$direction}: auto;
 
@@ -42,30 +21,33 @@ $size: 8px;
     &::-webkit-scrollbar {
       height: $area;
       width: $area;
+      height: 8px;
+      width: 8px;
     }
 
-    /* Track */
-    &::-webkit-scrollbar-track {
-      @include  make-scrollbar-gradient;
-    }
-
-    /* Handle */
-    &::-webkit-scrollbar-thumb,
-    &::-webkit-scrollbar-thumb:hover {
-      @include  make-scrollbar-gradient($direction, var(--theme-primary));
-    }
-
-
-    /* Track horizontal */
-    &::-webkit-scrollbar-track:horizontal {
-      @include  make-scrollbar-gradient($direction);
-    }
-    
-        /* Handle horizontal */
-    &::-webkit-scrollbar-thumb:horizontal,
-    &::-webkit-scrollbar-thumb:horizontal:hover {
-      @include  make-scrollbar-gradient($direction, var(--theme-primary));
-    }
+      /* Track */
+      &::-webkit-scrollbar-track {
+        background-color: var(--theme-border-divider);
+        border-radius: 100px;
+        border: solid var(--theme-bg-page-lvl-100) 2px ;
+      }
+  
+      &::-webkit-scrollbar-track:hover {
+        background-color: var(--theme-border-divider);
+        border: solid var(--theme-bg-page-lvl-100) 2px ;
+      }
+  
+      /* Handle */
+      &::-webkit-scrollbar-thumb {
+        background-color: var(--theme-primary);
+        border-radius: 100px;
+        border: solid var(--theme-bg-page-lvl-100) 2px ;
+      }
+  
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--theme-primary);
+        border: solid var(--theme-primary) 2px;
+      }
 
     &::-webkit-scrollbar-corner  {
       background-color: transparent !important;
