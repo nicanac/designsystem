@@ -17,7 +17,6 @@
     "entryFile": "src/public-api.ts"
   },
   "allowedNonPeerDependencies": [
-    "@infrabel/infrabel-theme-primeng",
     "@angular/cli",
     "tslib"
   ]

@@ -8,7 +8,7 @@ p-card {
 }
 
 .p-card {
-    @import "@infrabel/infrabel-designsystem/scss/4-components/_card";
+    @include card;
 
     img {
         @include card-image;
