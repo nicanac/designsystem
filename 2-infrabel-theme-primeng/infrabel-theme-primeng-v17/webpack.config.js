@@ -1,3 +1,6 @@
+/*
+Must be improved
+*/
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const ReplaceInFileWebpackPlugin = require('replace-in-file-webpack-plugin');
