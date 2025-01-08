@@ -52,6 +52,24 @@
     &-text {
         @include make-btn('text', 'circle');
     }
+
+    &.--squared {
+        border-radius: var(--radius-m);
+        height: var(--input-height);
+        width: var(--input-height);
+
+        &.btn-icon-text {
+          color: var(--theme-primary);
+        }
+      
+        &.btn-icon-secondary {
+          border-color: currentColor;
+      
+          &:not(:hover) {
+            background-color: transparent;
+          }
+        }
+      }
 } 
 
 .--floating {

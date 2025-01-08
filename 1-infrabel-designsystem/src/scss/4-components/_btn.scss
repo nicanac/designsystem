@@ -167,11 +167,6 @@
     }
   }
 
-  &.p-disabled,
-  &:disabled {
-    background-color: transparent;
-  }
-
   &.--large {
     font-size: 2rem;
     width: 5.6rem;
@@ -186,8 +181,7 @@
     &:disabled {
       box-shadow: none;
       @include color-btn-primary('disabled');
-      background-color: var(--theme-button-floating-surface-disabled);
-  }
+    }
   }
 }
 
