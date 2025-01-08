@@ -161,7 +161,10 @@
 
   &:focus-visible {
     outline-color: var(--theme-text);
-    outline-offset: -0.14rem;
+
+    &:not(.--squared) {
+      outline-offset: -0.14rem;
+    }
   }
 
   &.p-disabled,
