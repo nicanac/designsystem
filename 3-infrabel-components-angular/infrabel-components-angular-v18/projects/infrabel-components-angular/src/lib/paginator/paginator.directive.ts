@@ -131,6 +131,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.resize$
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() => this.determinePageLinkSize());
+
+    // Check if paginator must be hidden
+    this.hidePaginatorIfSinglePage();
   }
 
   /**
@@ -156,6 +159,17 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     }
   }
 
+  
+  private hidePaginatorIfSinglePage(): void {
+    const paginatorElement = this.elementRef.nativeElement;
+  
+    if (this.paginator.totalRecords <= this.paginator.rows) {
+      this.renderer.setStyle(paginatorElement, 'display', 'none');
+    } else {
+      this.renderer.removeStyle(paginatorElement, 'display');
+    }
+  }
+
   private determinePageLinkSize(): void {
     const screenWidth = window.innerWidth;
     if (screenWidth >= 1024) {
@@ -173,6 +187,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.paginator.rows = this.table.rows;
     this.paginator.totalRecords = this.table.totalRecords;
     this.paginator.rowsPerPageOptions = this.table.rowsPerPageOptions;
+
+    // Check if paginator must be hidden
+    this.hidePaginatorIfSinglePage();
   }
 
   private adaptTableOnPageChange() {
