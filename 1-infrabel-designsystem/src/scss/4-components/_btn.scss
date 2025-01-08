@@ -161,12 +161,10 @@
 
   &:focus-visible {
     outline-color: var(--theme-text);
-    outline-offset: -0.14rem;
-  }
 
-  &.p-disabled,
-  &:disabled {
-    background-color: transparent;
+    &:not(.--squared) {
+      outline-offset: -0.14rem;
+    }
   }
 
   &.--large {
@@ -183,8 +181,7 @@
     &:disabled {
       box-shadow: none;
       @include color-btn-primary('disabled');
-      background-color: var(--theme-button-floating-surface-disabled);
-  }
+    }
   }
 }
 
