@@ -13,12 +13,17 @@ p-divider {
         &-vertical {
             @include make-divider('vertical');
         }
+
+        &::before {
+            display: none;
+        }
     }
 
     &:has(.p-divider-vertical) {
         display: inline-block;
         width: auto;
-        height: 100%;
+        height: auto;
+        min-height: 4rem;
         margin-top: 0;
         margin-bottom: 0;
     }
