@@ -83,6 +83,16 @@ p {
   }
 }
 
+.hyperlink {
+  color: var(--theme-primary);
+
+  &:is(a),
+  &:is(button) {
+      &:hover {
+          color: var(--theme-primary-hover);
+      }
+  }
+}
 
 strong, b {
   font-weight: 600;

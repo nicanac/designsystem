@@ -10,5 +10,13 @@ body.freeze-animation {
 }
 
 .nowrap {
-    white-space: nowrap;
+    white-space: nowrap !important;
+}
+
+.no-overflow,
+.overflow-hidden {
+    overflow: hidden !important;
+}
+.overflow-visible {
+    overflow: visible !important;
 }
