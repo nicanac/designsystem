@@ -195,6 +195,12 @@
         }
     }
 
+    @else if ($properties == 'small') {
+        height: 3.6rem;
+        padding-bottom: var(--spacing-xs);
+        padding-top: var(--spacing-xs);
+    }
+
     @else if ($properties == 'success') {
         &::before {
             background-color: var(--theme-functional-success-shade) !important;
