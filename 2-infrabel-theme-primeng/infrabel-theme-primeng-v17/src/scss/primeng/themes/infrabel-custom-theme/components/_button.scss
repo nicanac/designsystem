@@ -98,29 +98,6 @@ p-button {
     }
 
     .p-button-danger {
-        background-color: transparent !important;
-        z-index: 0;
-        
-        &::before {
-            content:'';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: var(--theme-functional-error);
-            opacity: 0;
-            border-radius: var(--radius-m);
-            z-index: -1;
-        }
-
-        &:hover::before,
-        &:focus-visible::before {
-            opacity: .16;
-        }
-
-        &:active::before {
-            opacity: .24;
-        }
+        @include make-btn-severity('error');
     }
 }
