@@ -88,6 +88,7 @@ export class ThemeSwitchService {
     this.window.localStorage.setItem(StorageKey.THEME, theme);
     this.theme$.next(theme);
     this.updateStylesheet();
+    this.updateBodyClass(theme);
   }
 
   /**
@@ -98,6 +99,22 @@ export class ThemeSwitchService {
   setStylesheet(stylesheet: HTMLLinkElement) {
     if (stylesheet?.href.includes(this.theme)) return;
     this.stylesheet = stylesheet;
+  }
+  
+  /**
+ * Updates the class on the body element to reflect the current theme.
+ * @param theme - The theme to be applied.
+ */
+  private updateBodyClass(theme: Theme): void {
+    const body = this.document.body;
+    const currentThemeClass = `inftheme-${theme}`;
+    const oppositeThemeClass = theme === 'light' ? 'inftheme-dark' : 'inftheme-light';
+  
+    // Remove the opposite theme class
+    this.renderer.removeClass(body, oppositeThemeClass);
+  
+    // Add the current theme class
+    this.renderer.addClass(body, currentThemeClass);
   }
 
   /**
