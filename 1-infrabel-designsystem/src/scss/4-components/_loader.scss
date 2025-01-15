@@ -31,6 +31,77 @@ $spinner_size_xs : 2.2rem;
   }
 }
 
+@mixin loader-spinner {
+  --progress-spinner-bg-offset: .8rem;
+  
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+  width: $spinner_size;
+  height: $spinner_size;
+  
+  &::before {
+      content:'\f00c';
+      font-family: 'Font Awesome 6 Pro';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      color: var(--color-cyan);
+      padding: 0;
+      display: none;
+  }
+
+  &::after {
+    content:'';
+    position: absolute;
+    top: var(--progress-spinner-bg-offset);
+    left: var(--progress-spinner-bg-offset);
+    right: var(--progress-spinner-bg-offset);
+    bottom: var(--progress-spinner-bg-offset);
+    display: block;
+    border: solid 4px var(--theme-disabled-surface);
+    border-radius: 50%;
+  }
+
+  &--small {
+    width: $spinner_size_small;
+    height: $spinner_size_small;
+
+    &::before {
+        font-size: 2rem;
+    }
+
+    &::after {
+        --progress-spinner-bg-offset: .4rem;
+        border-width: 2px;
+    }
+
+    
+    svg circle {
+      stroke-width: 2px;
+    }
+  }
+
+  &--xs {
+    width: $spinner_size_xs;
+    height: $spinner_size_xs;
+    stroke-width: 4px;
+    &::after {
+        --progress-spinner-bg-offset: 0.1rem;
+        border-width: 2px;
+    }
+
+    svg circle {
+        stroke-width: 4px;
+    }
+  }
+}
+
+
+// Styles
+// ----------------------------------------------------------------
 
 inf-loader,
 .loader {
