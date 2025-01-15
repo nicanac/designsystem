@@ -4,10 +4,35 @@ p-progressspinner {
     & + label {
         margin-top: 0;
     }
+
+    &.loaded {
+        svg {
+            display: none !important;
+        }
+
+        .p-progress-spinner {
+            &::before {
+                display: block;
+            }
+        }
+    }
 }
 
 .p-progress-spinner {
     --progress-spinner-bg-offset: .8rem;
+
+    &::before {
+        content:'\f00c';
+        font-family: 'Font Awesome 6 Pro';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1.2rem;
+        color: var(--color-cyan);
+        padding: 0;
+        display: none;
+    }
 
     &::after {
         content:'';
@@ -26,9 +51,31 @@ p-progressspinner {
         width: $spinner_size_small;
         height: $spinner_size_small;
 
+        &::before {
+            font-size: 2rem;
+        }
+
         &::after {
             --progress-spinner-bg-offset: .4rem;
             border-width: 2px;
+        }
+
+        svg circle {
+            stroke-width: 2px;
+        }
+    }
+
+    &--xs {
+        width: $spinner_size_xs;
+        height: $spinner_size_xs;
+        stroke-width: 4px;
+        &::after {
+            --progress-spinner-bg-offset: 0.1rem;
+            border-width: 2px;
+        }
+
+        svg circle {
+            stroke-width: 4px;
         }
     }
 }
