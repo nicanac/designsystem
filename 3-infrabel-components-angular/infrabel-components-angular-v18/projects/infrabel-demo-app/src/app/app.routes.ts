@@ -45,6 +45,7 @@ import {
   SheetDialogComponent,
   StatusComponent,
   StepperComponent,
+  SymbolsPageComponent,
   TableComponent,
   TableDragComponent,
   TablePaginatorComponent,
@@ -106,6 +107,12 @@ export const visualsMediaRoutes: Routes = [
     component: LogoPageComponent,
     title: 'Infrabel Logo',
     data: { statusClass: StatusClass.VALIDATED },
+  },
+  {
+    path: 'symbols',
+    component: SymbolsPageComponent,
+    title: 'Symbols',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
@@ -383,7 +390,6 @@ export const overlaysRoutes: Routes = [
     title: 'Basket Dropdown',
     data: { statusClass: StatusClass.VALIDATED },
   },
-
   {
     path: 'notifications',
     component: NotificationsPageComponent,
