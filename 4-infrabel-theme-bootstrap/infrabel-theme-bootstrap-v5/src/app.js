@@ -125,6 +125,7 @@ const routes = [
     { route: '/scrollbar', title: 'Scrollbar', page: 'pages/scrollbar' },
     { route: '/skeleton-loading', title: 'Skeleton Loading', page: 'pages/skeleton-loading' },
     { route: '/status-chip', title: 'Status Chip', page: 'pages/status-chip' },
+    { route: '/symbols', title: 'Symbols', page: 'pages/symbols' },
     { route: '/tag', title: 'Tag', page: 'pages/tag' },
     { route: '/error-page-layout', title: 'Error Page Layout', page: 'pages/error-page-layout' },
 ];
