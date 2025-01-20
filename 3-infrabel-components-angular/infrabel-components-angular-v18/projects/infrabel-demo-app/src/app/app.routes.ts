@@ -112,7 +112,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'symbols',
     component: SymbolsPageComponent,
     title: 'Symbols',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
 ];
 
@@ -133,13 +133,13 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Button Icon',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'link-button',
@@ -445,7 +445,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'progress-bar',
