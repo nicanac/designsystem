@@ -51,6 +51,14 @@
         }
     }
 
+    .p-datatable--small {
+        tr {
+            td {
+                @include make-td('small');
+            }
+        }
+    }
+
     .p-datatable--timetable {
         margin-bottom: var(--spacing-xs);
    

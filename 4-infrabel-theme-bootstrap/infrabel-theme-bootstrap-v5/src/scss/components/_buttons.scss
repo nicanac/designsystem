@@ -84,4 +84,7 @@
     @include make-btn-link;
 }
 
+.btn-error {
+  @include make-btn-severity('error');
+}
 }

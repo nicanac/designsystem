@@ -180,6 +180,97 @@
       </p-table>
     </div>
 
+    
+    <h3 class="section-title --subtitle">Small</h3>
+    <div class="section-box --large --extended --transparent">
+      <p-table
+        infScrollDetect=".p-datatable-wrapper"
+        [value]="users"
+        styleClass="p-datatable--classic p-datatable--striped p-datatable--small"
+        [tableStyle]="{ 'min-width': '50rem' }"
+      >
+        <ng-template pTemplate="header">
+            <tr>
+                <th pSortableColumn="stat">
+                    Status&nbsp;<p-sortIcon field="stat"></p-sortIcon>
+                </th>
+                <th pSortableColumn="loc">
+                    Station&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+                </th>
+                <th pSortableColumn="loc">
+                    Station&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+                </th>
+                <th pSortableColumn="time">
+                    Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+                </th>
+                <th pSortableColumn="time">
+                    Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+                </th>
+                <th>
+                </th>
+                <th>
+                </th>
+              </tr>
+        </ng-template>
+        <ng-template
+          pTemplate="body"
+          let-users
+        >
+          <tr>
+            <td [ngClass]="'cell--shrink cell--' + users.type">
+              <p-chip
+                [label]="users.stat"
+                icon = "fa fa-icons"
+                [styleClass]="'p-chip--' + getSeverity(users.stat)"
+              >
+              </p-chip>
+            </td>
+            <td [ngClass]="'cell--' + users.type">
+              <div class="flex-align-center gap-s">
+                <i class="fa fa-map-location"></i>
+                {{ users.loc }}
+              </div>
+            </td>
+            <td [ngClass]="'cell--' + users.type">
+              <div class="flex-align-center gap-s">
+                <i class="fa fa-map-location"></i>
+                {{ users.loc }}
+              </div>
+            </td>
+            <td [ngClass]="'cell--' + users.type">
+              <div class="flex-align-center gap-s">
+                <i class="fa fa-clock-rotate-left"></i>
+                11:27
+              </div>
+            </td>
+            <td [ngClass]="'cell--' + users.type">
+              <div class="flex-align-center gap-s">
+                <i class="fa fa-clock-rotate-left"></i>
+                11:27
+              </div>
+            </td>
+            <td class="cell--shrink"  [ngClass]="'cell--' + users.type">
+              <p-badge
+                infBadge
+                value="2"
+              ></p-badge>
+            </td>
+           
+            <td class="cell--shrink"  [ngClass]="'cell--' + users.type">
+                <button
+                  pButton
+                  class="tooltip-icon"
+                  pTooltip="Plain Tooltip Text"
+                  tooltipPosition="top"
+                  label="?"
+                  tooltipEvent="focus"
+                ></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
     <h3 class="section-title --subtitle">Timetable</h3>
     <div class="section-box --large --extended --transparent">
       <p-table

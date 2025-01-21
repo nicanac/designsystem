@@ -96,4 +96,8 @@ p-button {
             transform: scaleY(-1);
         }
     }
+
+    .p-button-danger {
+        @include make-btn-severity('error');
+    }
 }

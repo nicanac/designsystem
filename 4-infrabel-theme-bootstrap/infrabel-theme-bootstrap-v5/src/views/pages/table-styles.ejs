@@ -58,56 +58,125 @@
 
     <h2 class="section-title --subtitle">
         Classic
-      </h2>
-         
-      <div class="section-box --extended --transparent">
-        <div class="table-wrapper">
-            <table class="table table--classic table--striped"  
-            >
-                <thead>
-                    <tr>
-                    <th>Product</th>
-                    <th>Status</th>
-                    <th>Location</th>
-                    <th>Time</th>
-                    <th>Participants</th>
-                    <th>Action</th>
+    </h2>
+        
+    <div class="section-box --extended --transparent">
+    <div class="table-wrapper">
+        <table class="table table--classic table--striped"  
+        >
+            <thead>
+                <tr>
+                <th>Product</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Time</th>
+                <th>Participants</th>
+                <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% data.users.forEach(function(user) { %>
+                <tr>
+                    <td class="cell--<%= user.type %>">
+                        <strong><%= user.prod %></strong> <br>
+                        <small><%= user.loc %></small>
+                    </td>
+                    <td class="cell--<%= user.type %>"><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                    <td class="cell--<%= user.type %>"><%= user.loc %></td>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>11:27
+                        </div>
+                    </td>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <div class="avatar avatar--l">
+                                <img src="<%= user.image %>" alt="">
+                            </div>
+                            <%= user.user %>
+                        </div>
+                    </td>
+                    <td class="cell--shrink cell--<%= user.type %>">
+                        <div class="flex-align-center gap-l">
+                            <button class="btn btn-secondary">Button</button>
+                            <button class="btn btn-primary">Button</button>
+                        </div>
+                    </td>
                     </tr>
-                </thead>
-                <tbody>
-                    <% data.users.forEach(function(user) { %>
-                    <tr>
-                        <td class="cell--<%= user.type %>">
-                            <strong><%= user.prod %></strong> <br>
-                            <small><%= user.loc %></small>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+    </div>
+
+
+    <h2 class="section-title --subtitle">
+        Small
+    </h2>
+        
+    <div class="section-box --extended --transparent">
+    <div class="table-wrapper">
+        <table class="table table--classic  table--small table--striped"  
+        >
+            <thead>
+                <tr>
+                <th>Status</th>
+                <th>Station</th>
+                <th>Station</th>
+                <th>Time</th>
+                <th>Time</th>
+                <th></th>
+                <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% data.users.forEach(function(user) { %>
+                <tr>
+                    <td class="cell--shrink cell--<%= user.type %>">
+                        <span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>">
+                            <i class="fa fa-icons"></i>
+                            <%= user.stat %>
+                        </span>
+                    </td>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-map-location"></i><%= user.loc %>
+                        </div>
                         </td>
-                        <td class="cell--<%= user.type %>"><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
-                        <td class="cell--<%= user.type %>"><%= user.loc %></td>
-                        <td class="cell--<%= user.type %>">
-                            <div class="flex-align-center gap-s">
-                                <i class="fa fa-clock-rotate-left"></i>11:27
-                            </div>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-map-location"></i><%= user.loc %>
+                        </div>
                         </td>
-                        <td class="cell--<%= user.type %>">
-                            <div class="flex-align-center gap-s">
-                                <div class="avatar avatar--l">
-                                    <img src="<%= user.image %>" alt="">
-                                </div>
-                                <%= user.user %>
-                            </div>
-                        </td>
-                        <td class="cell--shrink cell--<%= user.type %>">
-                            <div class="flex-align-center gap-l">
-                                <button class="btn btn-secondary">Button</button>
-                                <button class="btn btn-primary">Button</button>
-                            </div>
-                        </td>
-                        </tr>
-                    <% }); %>
-                </tbody>
-            </table>
-        </div>
-      </div>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>11:27
+                        </div>
+                    </td>
+                    <td class="cell--<%= user.type %>">
+                        <div class="flex-align-center gap-s">
+                            <i class="fa fa-clock-rotate-left"></i>11:27
+                        </div>
+                    </td>
+                 
+                    <td class="cell--shrink cell--<%= user.type %>">
+                        <div class="notification-badge">2</div>
+                    </td>
+                    <td class="cell--shrink cell--<%= user.type %>">
+                        <button 
+                            type="button" 
+                            class="tooltip-icon" 
+                            title="Plain Tooltip Text"
+                            >
+                            ?
+                        </button>
+                    </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    </div>
+    </div>
 
       <h2 class="section-title --subtitle">
         Timetable

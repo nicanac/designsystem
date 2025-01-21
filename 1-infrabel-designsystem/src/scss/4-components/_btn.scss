@@ -279,6 +279,38 @@
   }
 }
 
+@mixin make-btn-severity($severity : 'default') {
+  background-color: transparent !important;
+  z-index: 0;
+
+  &::before {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    border-radius: var(--radius-m);
+    z-index: -1;
+
+    @if $severity == 'error' {  
+      background-color: var(--theme-functional-error);
+    }
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+      opacity: .16;
+  }
+
+  &:active::before {
+      opacity: .24;
+  }
+}
+
+
+
 // Styles
 // ----------------------------------------------------------------
 
@@ -295,7 +327,6 @@
     justify-content: center;
   }
 }
-
 
 .inf-button {
   @include make-btn;
