@@ -45,6 +45,7 @@ import {
   SheetDialogComponent,
   StatusComponent,
   StepperComponent,
+  SymbolsPageComponent,
   TableComponent,
   TableDragComponent,
   TablePaginatorComponent,
@@ -107,6 +108,12 @@ export const visualsMediaRoutes: Routes = [
     title: 'Infrabel Logo',
     data: { statusClass: StatusClass.VALIDATED },
   },
+  {
+    path: 'symbols',
+    component: SymbolsPageComponent,
+    title: 'Symbols',
+    data: { statusClass: StatusClass.TO_VALIDATE },
+  },
 ];
 
 export const actionRoutes: Routes = [
@@ -126,13 +133,13 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Button Icon',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'link-button',
@@ -383,7 +390,6 @@ export const overlaysRoutes: Routes = [
     title: 'Basket Dropdown',
     data: { statusClass: StatusClass.VALIDATED },
   },
-
   {
     path: 'notifications',
     component: NotificationsPageComponent,
@@ -439,7 +445,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.TO_VALIDATE },
   },
   {
     path: 'progress-bar',

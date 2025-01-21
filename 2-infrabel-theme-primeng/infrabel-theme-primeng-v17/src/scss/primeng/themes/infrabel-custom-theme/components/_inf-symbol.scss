@@ -1,0 +1,23 @@
+inf-symbol {
+    @extend .inf-symbol;
+} 
+
+.inf-symbol-s {
+    @extend .inf-symbol--s;
+}
+
+.inf-symbol-m {
+    @extend .inf-symbol--m;
+}
+
+.inf-symbol-l {
+    @extend .inf-symbol--l;
+}
+
+.inf-symbol-xl {
+    @extend .inf-symbol--xl;
+}
+
+.inf-symbol-xxl {
+    @extend .inf-symbol--xxl;
+}

@@ -1,0 +1,32 @@
+.inf-symbol {
+    display: inline-block;
+    line-height: 0;
+    font-size: 1.6rem;
+    
+    svg {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      stroke-width: 0;
+    }
+  
+    &--s {
+        font-size: 1.6rem;
+    }
+    
+    &--m {
+        font-size: 2rem;
+    }
+    
+    &--l {
+        font-size: 2.4rem;
+    }
+    
+    &--xl {
+        font-size: 3.2rem;
+    }
+
+    &--xxl {
+        font-size: 4rem;
+    }
+  }
