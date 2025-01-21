@@ -1,9 +1,13 @@
-@for $i from 0 through 10 {
-    $percentage: $i * 10;
+@for $i from 0 through 20 {
+    $percentage: $i * 5;
     .w-#{$percentage} {
       width: $percentage * 1%;
     }
   }
+
+.w-auto {
+  width: auto !important;
+}
 
 .block {
   display: block !important;

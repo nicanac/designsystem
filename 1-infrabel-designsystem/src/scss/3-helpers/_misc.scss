@@ -8,3 +8,15 @@ body.freeze-animation {
 .pointer-events-none {
     pointer-events: none !important;
 }
+
+.nowrap {
+    white-space: nowrap !important;
+}
+
+.no-overflow,
+.overflow-hidden {
+    overflow: hidden !important;
+}
+.overflow-visible {
+    overflow: visible !important;
+}
