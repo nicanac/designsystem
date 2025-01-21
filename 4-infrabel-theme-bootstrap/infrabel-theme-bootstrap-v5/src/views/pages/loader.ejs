@@ -1,7 +1,7 @@
 <section class="demo-section">
     <h1 class="section-title">Indicators</h1>
     <h2 class="section-title --subtitle">Loader Spinner</h2>
-    <div class="section-box">
+    <div class="section-box --large">
         <div class="loader-container">
             <div class="loader-spinner">
                 <svg viewBox="25 25 50 50">
@@ -14,10 +14,24 @@
         </div>
     </div>
     <div class="section-box">
-        <div class="loader-spinner loader-spinner--small">
-            <svg viewBox="25 25 50 50">
-                <circle cx="50" cy="50" r="20" stroke-miterlimit="10" stroke-width="2"></circle>
-            </svg>
+        <div class="loader-container demo-js-loader">
+            <div class="loader-spinner loader-spinner--small">
+                <svg viewBox="25 25 50 50">
+                    <circle cx="50" cy="50" r="20" stroke-miterlimit="10" stroke-width="2"></circle>
+                </svg>
+            </div>
+        </div>
+     </div>
+    <div class="section-box">
+        <div class="loader-container flex-row gap-m demo-js-loader">
+            <label class="loader-label">
+                Saving
+            </label>
+            <div class="loader-spinner loader-spinner--xs">
+                <svg viewBox="25 25 50 50">
+                    <circle cx="50" cy="50" r="20" stroke-miterlimit="10" stroke-width="2"></circle>
+                </svg>
+            </div>
         </div>
      </div>
 
@@ -63,3 +77,20 @@
         </div>
      </div>
 </section>
+
+<script>
+    var loaders = document.querySelectorAll('.demo-js-loader');
+    console.log('loaders', loaders);
+    
+    loaders.forEach(function(loader) {
+        var isLoaded = false;
+        
+        setTimeout(function() {
+            isLoaded = true;
+            loader.classList.add('loaded');
+            if(loader.querySelector('.loader-label')) {
+                loader.querySelector('.loader-label').textContent = 'Saved';
+            }
+        }, 5000);
+    });
+</script>

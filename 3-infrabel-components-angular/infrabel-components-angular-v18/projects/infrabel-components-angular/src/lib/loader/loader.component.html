@@ -33,8 +33,17 @@
   @case ('spinner-small') {
     <p-progressSpinner
       styleClass="p-progress-spinner--small"
+      [class.loaded]="isLoaded"
+      [attr.aria-label]="isLoaded ? 'Loaded' : 'Loading'"
       aria-label="Loading"
     />
+  }
+  @case ('spinner-xs') {
+   <p-progressSpinner
+      styleClass="p-progress-spinner--xs"
+      [class.loaded]="isLoaded"
+      [attr.aria-label]="isLoaded ? 'Loaded' : 'Loading'"
+      />
   }
   @default {
     <div class="p-progressBar-wrapper">
@@ -51,6 +60,6 @@
 }
 
 @if (loadingText && type) {
-  <label>{{ loadingText }}</label>
+  <label>{{ isLoaded ? loadedText : loadingText }}</label>
 }
 

@@ -4,33 +4,22 @@ p-progressspinner {
     & + label {
         margin-top: 0;
     }
+
+    &.loaded {
+        svg {
+            display: none !important;
+        }
+
+        .p-progress-spinner {
+            &::before {
+                display: block;
+            }
+        }
+    }
 }
 
 .p-progress-spinner {
-    --progress-spinner-bg-offset: .8rem;
-
-    &::after {
-        content:'';
-        position: absolute;
-        top: var(--progress-spinner-bg-offset);
-        left: var(--progress-spinner-bg-offset);
-        right: var(--progress-spinner-bg-offset);
-        bottom: var(--progress-spinner-bg-offset);
-        display: block;
-        border: solid 4px var(--theme-disabled-surface);
-        border-radius: 50%;
-    }
-
-    
-    &--small {
-        width: $spinner_size_small;
-        height: $spinner_size_small;
-
-        &::after {
-            --progress-spinner-bg-offset: .4rem;
-            border-width: 2px;
-        }
-    }
+    @include loader-spinner;
 }
 .p-progress-spinner-svg  {
     z-index: 1;

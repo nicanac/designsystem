@@ -29,5 +29,12 @@ import { TranslocoDirective } from '@jsverse/transloco';
   templateUrl: './loader-spinner.component.html',
   styleUrl: './loader-spinner.component.scss',
 })
-export class LoaderSpinnerComponent {}
+export class LoaderSpinnerComponent {
+  isLoadedDemo = false;
 
+  constructor() {
+    setTimeout(() => {
+      this.isLoadedDemo = true;
+    }, 5000);
+  }
+}
