@@ -48,6 +48,7 @@ import {
   SymbolsPageComponent,
   TableComponent,
   TableDragComponent,
+  TableFixedScrollbarPageComponent,
   TablePaginatorComponent,
   TableStylesPageComponent,
   TabsComponent,
@@ -341,6 +342,12 @@ export const listTablesRoutes: Routes = [
     component: TableStylesPageComponent,
     title: 'Table Styles',
     data: { statusClass: StatusClass.TO_VALIDATE },
+  },
+  {
+    path: 'table-fixed-scrollbar',
+    component: TableFixedScrollbarPageComponent,
+    title: 'Table Fixed Scrollbar',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS },
   },
 ];
 
