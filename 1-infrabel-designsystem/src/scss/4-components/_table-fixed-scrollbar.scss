@@ -12,8 +12,7 @@
     
     transform: translateY(100%);
     pointer-events: none;
-    box-shadow: 0 0 20px var(--fixed-scrollbar-surface);
-    // transition: transform .4s ease-out;
+    box-shadow: 0 -7px 11px -12px rgba(0, 0, 0, 1);
 
     .visible-fixed-scrollbar & {
         transform: translateY(0);

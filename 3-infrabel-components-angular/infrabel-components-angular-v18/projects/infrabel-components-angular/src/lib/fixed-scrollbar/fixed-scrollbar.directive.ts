@@ -8,46 +8,78 @@ import {
 } from '@angular/core';
 
 /**
- * Directive for adding a fixed scrollbar and dynamically synchronizing its scroll position with a target element.
+ * A directive that adds a fixed scrollbar beneath tables when they are visible on screen.
+ * This creates a persistent horizontal scrollbar that stays visible at the bottom of the viewport
+ * when the table is in view, improving UX for wide, scrollable tables.
+ *
+ * @remarks
+ * The directive creates two main elements:
+ * 1. A fixed scrollbar div that mirrors the table's scroll position
+ * 2. A placeholder div that matches the table's full width
+ *
+ * The scrollbar remains synchronized with the table's scroll position through
+ * bidirectional scroll event listeners.
  *
  * @usageNotes
- * Add `[infFixedScrollbar]` to a `<p-table>` or compatible element to append a div with class `table-fixed-scrollbar`.
- *
- * @publicApi
+ * Add `[infFixedScrollbar]` to a `<p-table>` component:
+ * ```html
+ * <p-table [infFixedScrollbar]>
+ *   <!-- table content -->
+ * </p-table>
+ * ```
  */
 @Directive({
   selector: '[infFixedScrollbar]',
   standalone: true,
 })
 export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
+  // Track DOM elements used by the directive
   private scrollBarDiv!: HTMLElement;
   private scrollBarPlaceholder!: HTMLElement;
   private tableWrapper!: HTMLElement;
   private table!: HTMLElement;
+  
+  // Observers for tracking changes
   private observer!: MutationObserver;
+  private resizeObserver!: ResizeObserver;
+  
+  // Flag to prevent infinite scroll sync loops
   private isSyncingScroll = false;
+  
+  // Debounce timeout for width updates
+  private updateWidthsTimeout: number | null = null;
   
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
-    /**
-   * Host listener to trigger visibility check on scroll events.
-   */
-    @HostListener('window:scroll')
-    onWindowScroll(): void {
-      this.checkElementVisibility(this.el.nativeElement);
-    }
-  
   /**
-   * Host listener to handle window resize and recalculate widths.
+   * Handles window scroll events to show/hide the fixed scrollbar
+   * based on table visibility in viewport
    */
-  @HostListener('window:resize')
-  onWindowResize(): void {
-    console.log('resize window');
-    this.updateWidths();
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.checkElementVisibility(this.el.nativeElement);
   }
   
   /**
-   * Adds a fixed scrollbar div after the target element and synchronizes scroll positions.
+   * Handles window resize events
+   * @remarks This might be redundant with ResizeObserver and could be removed
+   * since ResizeObserver will catch container size changes anyway
+   */
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    if (this.updateWidthsTimeout) {
+      window.clearTimeout(this.updateWidthsTimeout);
+    }
+    this.updateWidthsTimeout = window.setTimeout(() => {
+      this.updateWidths();
+    }, 150); // Debounce resize events
+  }
+  
+  /**
+   * Initializes the directive by:
+   * 1. Creating the fixed scrollbar elements
+   * 2. Setting up scroll synchronization
+   * 3. Initializing observers for size and content changes
    */
   ngAfterViewInit(): void {
     const element: HTMLElement = this.el.nativeElement;
@@ -60,44 +92,45 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
 
     this.table = this.tableWrapper.querySelector('table') as HTMLElement;
 
-    // Création du conteneur de scrollbar
+    // Create scrollbar container with proper styling
     this.scrollBarDiv = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarDiv, 'table-fixed-scrollbar');
 
-    // Création du placeholder de scrollbar
+    // Create placeholder that matches table width
     this.scrollBarPlaceholder = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarPlaceholder, 'table-fixed-scrollbar-placeholder');
 
-    // Update width of the scrollbar and its placeholder
     this.updateWidths();
 
-    // Ajout des éléments au DOM
+    // Add elements to DOM
     this.renderer.appendChild(this.scrollBarDiv, this.scrollBarPlaceholder);
     this.renderer.appendChild(element, this.scrollBarDiv);
 
-    // Synchronisation des scrolls
     this.addScrollSync(this.tableWrapper, this.scrollBarDiv);
-
-    // Observer les changements dans le tableau
     this.observeTableChanges(this.table, this.scrollBarPlaceholder);
+    this.observeTableResize();
   }
 
-    /**
-   * Cleans up the MutationObserver when the directive is destroyed.
+  /**
+   * Cleanup all observers and timeouts when directive is destroyed
    */
-    ngOnDestroy(): void {
-      if (this.observer) {
-        this.observer.disconnect();
-      }
+  ngOnDestroy(): void {
+    if (this.observer) {
+      this.observer.disconnect();
     }
+    if (this.resizeObserver) {
+      this.resizeObserver.disconnect();
+    }
+    if (this.updateWidthsTimeout) {
+      window.clearTimeout(this.updateWidthsTimeout);
+    }
+  }
 
   /**
-   * Synchronizes the scroll position of the target and scrollbar elements.
-   * @param tableWrapper - The scrollable table content container
-   * @param scrollBarDiv - The custom scrollbar container
+   * Sets up bidirectional scroll synchronization between the table and fixed scrollbar
+   * Uses a flag to prevent infinite loops when syncing scroll positions
    */
   private addScrollSync(tableWrapper: HTMLElement, scrollBarDiv: HTMLElement): void {
-    // Sync tableWrapper -> scrollBarDiv
     tableWrapper.addEventListener('scroll', () => {
       if (!this.isSyncingScroll) {
         this.isSyncingScroll = true;
@@ -106,7 +139,6 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
       }
     });
 
-    // Sync scrollBarDiv -> tableWrapper
     scrollBarDiv.addEventListener('scroll', () => {
       if (!this.isSyncingScroll) {
         this.isSyncingScroll = true;
@@ -117,12 +149,12 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Observes changes in the table and updates the scrollbar width dynamically.
-   * @param table - The table element inside the table wrapper
-   * @param scrollBarPlaceholder - The scrollbar placeholder div
+   * Observes changes in table content and updates scrollbar width accordingly
+   * Uses debouncing to prevent excessive updates
    */
   private observeTableChanges(table: HTMLElement, scrollBarPlaceholder: HTMLElement): void {
     let timeoutId: number | null = null;
+    
     this.observer = new MutationObserver(() => {
       if (timeoutId) {
         clearTimeout(timeoutId);
@@ -130,49 +162,65 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
       timeoutId = window.setTimeout(() => {
         const newScrollWidth = table.scrollWidth;
         this.renderer.setStyle(scrollBarPlaceholder, 'width', `${newScrollWidth}px`);
-        console.log('Table content changed. Updated scrollbar width:', newScrollWidth);
       }, 500);
     });
 
-    // Observe changes to the child elements and subtree of the table
     this.observer.observe(table, {
-      childList: true, // Watch for changes to the children
-      subtree: true,   // Watch for changes in all descendants
+      childList: true,
+      subtree: true,
       attributes: false,
     });
   }
 
-
   /**
-   * Checks if the table element is visible within the viewport.
+   * Checks if target element is visible within the viewport
+   * Includes offset corrections for header and footer areas
    */
   private isElementInViewport(element: HTMLElement): boolean {
     const rect = element.getBoundingClientRect();
-    const offsetStartCorrection = 128;
-    const offsetEndCorrection = 10;
+    const headerOffset = 128; // Adjust based on your layout
+    const footerOffset = 10;  // Adjust based on your layout
+    
     return (
-      (rect.top + offsetStartCorrection) <= (window.innerHeight || document.documentElement.clientHeight) &&
-      (rect.top + rect.height + offsetEndCorrection) >= (window.innerHeight || document.documentElement.clientHeight)
+      (rect.top + headerOffset) <= (window.innerHeight || document.documentElement.clientHeight) &&
+      (rect.top + rect.height + footerOffset) >= (window.innerHeight || document.documentElement.clientHeight)
     );
   }
 
   /**
-   * Updates the widths of the scrollbar and its placeholder.
+   * Updates widths of scrollbar elements to match table dimensions
    */
-    private updateWidths(): void {
-      if (this.scrollBarDiv && this.scrollBarPlaceholder && this.tableWrapper && this.table) {
-        const tableWrapperWidth = this.tableWrapper.clientWidth;
-        const tableScrollWidth = this.table.scrollWidth;
-  
-        this.renderer.setStyle(this.scrollBarDiv, 'width', `${tableWrapperWidth}px`);
-        this.renderer.setStyle(this.scrollBarPlaceholder, 'width', `${tableScrollWidth}px`);
-  
-        console.log('Updated widths - ScrollBarDiv:', tableWrapperWidth, 'Placeholder:', tableScrollWidth);
-      }
+  private updateWidths(): void {
+    if (this.scrollBarDiv && this.scrollBarPlaceholder && this.tableWrapper && this.table) {
+      const tableWrapperWidth = this.tableWrapper.clientWidth;
+      const tableScrollWidth = this.table.scrollWidth;
+
+      this.renderer.setStyle(this.scrollBarDiv, 'width', `${tableWrapperWidth}px`);
+      this.renderer.setStyle(this.scrollBarPlaceholder, 'width', `${tableScrollWidth}px`);
     }
+  }
 
   /**
-   * Checks the visibility of the table on scroll.
+   * Sets up ResizeObserver to track table size changes
+   * @remarks This is more reliable than window resize events for tracking actual table size changes
+   */
+  private observeTableResize(): void {
+    if (!this.tableWrapper) return;
+  
+    this.resizeObserver = new ResizeObserver(() => {
+      if (this.updateWidthsTimeout) {
+        window.clearTimeout(this.updateWidthsTimeout);
+      }
+      this.updateWidthsTimeout = window.setTimeout(() => {
+        this.updateWidths();
+      }, 150); // Debounce resize observer callbacks
+    });
+  
+    this.resizeObserver.observe(this.tableWrapper);
+  }
+
+  /**
+   * Updates visibility class based on table position in viewport
    */
   private checkElementVisibility(element: HTMLElement): void {
     const isVisible = this.isElementInViewport(element);
