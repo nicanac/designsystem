@@ -5,6 +5,7 @@ import {
   Renderer2,
   OnDestroy,
   HostListener,
+  Input
 } from '@angular/core';
 
 /**
@@ -33,6 +34,7 @@ import {
   standalone: true,
 })
 export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
+  @Input('infFixedScrollbar') scrollbarBackground = 'var(--theme-bg-page)';
   // Track DOM elements used by the directive
   private scrollBarDiv!: HTMLElement;
   private scrollBarPlaceholder!: HTMLElement;
@@ -87,11 +89,15 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     // Create scrollbar container with proper styling
     this.scrollBarDiv = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarDiv, 'table-fixed-scrollbar');
-
+    
+    if(this.scrollbarBackground) {
+      this.scrollBarDiv.style.setProperty('--fixed-scrollbar-surface', this.scrollbarBackground);
+    }
+    
     // Create placeholder that matches table width
     this.scrollBarPlaceholder = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarPlaceholder, 'table-fixed-scrollbar-placeholder');
-   
+
     this.updateWidths();
     this.checkElementVisibility(element);
 
@@ -145,7 +151,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    */
   private isElementInViewport(element: HTMLElement): boolean {
     const rect = element.getBoundingClientRect();
-    const headerOffset = 128; // Adjust based on your layout
+    const headerOffset = 80; // Adjust based on your layout
     const footerOffset = 10;  // Adjust based on your layout
     
     return (
@@ -183,6 +189,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
       timeoutId = window.setTimeout(() => {
         const newScrollWidth = table.scrollWidth;
         this.renderer.setStyle(scrollBarPlaceholder, 'width', `${newScrollWidth}px`);
+        this.checkElementVisibility(this.el.nativeElement);
       }, 500);
     });
 
@@ -202,6 +209,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   
     this.resizeObserver = new ResizeObserver(() => {
         this.updateWidths();
+        this.checkElementVisibility(this.el.nativeElement);
     });
   
     this.resizeObserver.observe(this.tableWrapper);
