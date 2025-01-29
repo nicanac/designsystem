@@ -46,9 +46,6 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   // Flag to prevent infinite scroll sync loops
   private isSyncingScroll = false;
   
-  // Debounce timeout for width updates
-  private updateWidthsTimeout: number | null = null;
-  
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   /**
@@ -60,21 +57,16 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     this.checkElementVisibility(this.el.nativeElement);
   }
   
-  /**
+   /**
    * Handles window resize events
    * @remarks This might be redundant with ResizeObserver and could be removed
    * since ResizeObserver will catch container size changes anyway
    */
-  @HostListener('window:resize')
-  onWindowResize(): void {
-    if (this.updateWidthsTimeout) {
-      window.clearTimeout(this.updateWidthsTimeout);
-    }
-    this.updateWidthsTimeout = window.setTimeout(() => {
-      this.updateWidths();
-    }, 150); // Debounce resize events
-  }
-  
+   @HostListener('window:resize')
+   onWindowResize(): void {
+        this.checkElementVisibility(this.el.nativeElement);
+   }
+
   /**
    * Initializes the directive by:
    * 1. Creating the fixed scrollbar elements
@@ -99,8 +91,9 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     // Create placeholder that matches table width
     this.scrollBarPlaceholder = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarPlaceholder, 'table-fixed-scrollbar-placeholder');
-
+   
     this.updateWidths();
+    this.checkElementVisibility(element);
 
     // Add elements to DOM
     this.renderer.appendChild(this.scrollBarDiv, this.scrollBarPlaceholder);
@@ -121,11 +114,9 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
-    if (this.updateWidthsTimeout) {
-      window.clearTimeout(this.updateWidthsTimeout);
-    }
   }
 
+  
   /**
    * Sets up bidirectional scroll synchronization between the table and fixed scrollbar
    * Uses a flag to prevent infinite loops when syncing scroll positions
@@ -145,30 +136,6 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
         tableWrapper.scrollLeft = scrollBarDiv.scrollLeft;
         this.isSyncingScroll = false;
       }
-    });
-  }
-
-  /**
-   * Observes changes in table content and updates scrollbar width accordingly
-   * Uses debouncing to prevent excessive updates
-   */
-  private observeTableChanges(table: HTMLElement, scrollBarPlaceholder: HTMLElement): void {
-    let timeoutId: number | null = null;
-    
-    this.observer = new MutationObserver(() => {
-      if (timeoutId) {
-        clearTimeout(timeoutId);
-      }
-      timeoutId = window.setTimeout(() => {
-        const newScrollWidth = table.scrollWidth;
-        this.renderer.setStyle(scrollBarPlaceholder, 'width', `${newScrollWidth}px`);
-      }, 500);
-    });
-
-    this.observer.observe(table, {
-      childList: true,
-      subtree: true,
-      attributes: false,
     });
   }
 
@@ -194,10 +161,36 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     if (this.scrollBarDiv && this.scrollBarPlaceholder && this.tableWrapper && this.table) {
       const tableWrapperWidth = this.tableWrapper.clientWidth;
       const tableScrollWidth = this.table.scrollWidth;
-
+      this.renderer.setStyle(this.scrollBarDiv, 'display', tableScrollWidth > tableWrapperWidth ? 'block' : 'none');
+      
       this.renderer.setStyle(this.scrollBarDiv, 'width', `${tableWrapperWidth}px`);
       this.renderer.setStyle(this.scrollBarPlaceholder, 'width', `${tableScrollWidth}px`);
     }
+  }
+
+  
+  /**
+   * Observes changes in table content and updates scrollbar width accordingly
+   * Uses debouncing to prevent excessive updates
+   */
+  private observeTableChanges(table: HTMLElement, scrollBarPlaceholder: HTMLElement): void {
+    let timeoutId: number | null = null;
+    
+    this.observer = new MutationObserver(() => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+      timeoutId = window.setTimeout(() => {
+        const newScrollWidth = table.scrollWidth;
+        this.renderer.setStyle(scrollBarPlaceholder, 'width', `${newScrollWidth}px`);
+      }, 500);
+    });
+
+    this.observer.observe(table, {
+      childList: true,
+      subtree: true,
+      attributes: false,
+    });
   }
 
   /**
@@ -208,12 +201,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     if (!this.tableWrapper) return;
   
     this.resizeObserver = new ResizeObserver(() => {
-      if (this.updateWidthsTimeout) {
-        window.clearTimeout(this.updateWidthsTimeout);
-      }
-      this.updateWidthsTimeout = window.setTimeout(() => {
         this.updateWidths();
-      }, 150); // Debounce resize observer callbacks
     });
   
     this.resizeObserver.observe(this.tableWrapper);
@@ -222,7 +210,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   /**
    * Updates visibility class based on table position in viewport
    */
-  private checkElementVisibility(element: HTMLElement): void {
+  private checkElementVisibility(element: HTMLElement): void {    
     const isVisible = this.isElementInViewport(element);
     if (isVisible) {
       this.renderer.addClass(element, 'visible-fixed-scrollbar');
