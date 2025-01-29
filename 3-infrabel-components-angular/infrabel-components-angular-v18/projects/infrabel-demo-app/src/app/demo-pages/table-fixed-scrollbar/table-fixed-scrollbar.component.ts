@@ -12,6 +12,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import {
   ScrollDetectDirective,
   TableTristateCheckboxComponent,
+  FixedScrollbarDirective
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -50,6 +51,7 @@ enum Severity {
     ChipModule,
     TooltipModule,
     ScrollDetectDirective,
+    FixedScrollbarDirective,
   ],
   providers: [MessageService],
   templateUrl: './table-fixed-scrollbar.component.html',
@@ -59,6 +61,62 @@ export class TableFixedScrollbarPageComponent {
   loading: boolean;
 
   users = [
+    {
+      prod: 'Brussels',
+      stat: 'New',
+      loc: 'Brussels',
+      user: 'User 1',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Brussels',
+      stat: 'Error',
+      loc: 'Brussels',
+      user: 'User 2',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Brussels',
+      stat: 'Warning',
+      loc: 'Brussels',
+      user: 'User 3',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Johannesbourg',
+      stat: 'Success',
+      loc: 'Brussels',
+      user: 'User 4',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Johannesbourg',
+      stat: 'Pending',
+      loc: 'Brussels',
+      user: 'User 5',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Kinshasa',
+      stat: 'Success',
+      loc: 'Brussels',
+      user: 'User 6',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Kinshasa',
+      stat: 'New',
+      loc: 'Brussels',
+      user: 'User 7',
+      image: './assets/images/avatar-picture.png',
+    },
+    {
+      prod: 'Montreal',
+      stat: 'Error',
+      loc: 'Brussels',
+      user: 'User 8',
+      image: './assets/images/avatar-picture.png',
+    },
     {
       prod: 'Brussels',
       stat: 'New',
