@@ -5,9 +5,9 @@ import {
   Renderer2,
   OnDestroy,
   input,
-  inject,
-  
+  inject
 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { InfUtils } from '../inf-utils';
 import { fromEvent, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
@@ -58,7 +58,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   // Timeout - Debounce
   private scrollDebounceTime = 16;
   private scrollSubscription: Subscription;
-  private resizeDebounceTime = 300;
+  private resizeDebounceTime = 150;
   private resizeSubscription: Subscription;
 
   // Allows automatic unsubscriptions when the component is destroyed.
@@ -67,6 +67,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   // Inject dependencies
   private el = inject(ElementRef);
   private renderer = inject(Renderer2);
+  private doc = inject(DOCUMENT);
 
 
 
@@ -75,7 +76,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    * Handles window scroll events to show/hide the fixed scrollbar
    * based on table visibility in viewport
    */
-    this.scrollSubscription = fromEvent(window, 'scroll')
+    this.scrollSubscription = fromEvent(this.doc.defaultView, 'scroll')
       .pipe(debounceTime(this.scrollDebounceTime))
       .subscribe(() => {
         this.checkElementVisibility(this.el.nativeElement);
@@ -84,7 +85,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     /**
      * Handles window resize events
      */
-    this.resizeSubscription = fromEvent(window, 'resize')
+    this.resizeSubscription = fromEvent(this.doc.defaultView, 'resize')
       .pipe(debounceTime(this.resizeDebounceTime))
       .subscribe(() => {
         this.checkElementVisibility(this.el.nativeElement);
@@ -187,8 +188,8 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     const footerOffset = 10;  // Adjust based on your layout
     
     return (
-      (rect.top + headerOffset) <= (window.innerHeight || document.documentElement.clientHeight) &&
-      (rect.top + rect.height + footerOffset) >= (window.innerHeight || document.documentElement.clientHeight)
+      (rect.top + headerOffset) <= (this.doc.defaultView.innerHeight ||  this.doc.documentElement.clientHeight) &&
+      (rect.top + rect.height + footerOffset) >= (this.doc.defaultView.innerHeight ||  this.doc.documentElement.clientHeight)
     );
   }
 
@@ -218,7 +219,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
-      timeoutId = window.setTimeout(() => {
+      timeoutId = this.doc.defaultView.setTimeout(() => {
         this.updateWidths();
         this.checkElementVisibility(this.el.nativeElement);
       }, 300);
@@ -250,7 +251,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    * Updates visibility class based on table position in viewport
    */
   private checkElementVisibility(element: HTMLElement): void {
-    window.requestAnimationFrame(() => {
+    this.doc.defaultView.requestAnimationFrame(() => {
       const isVisible = this.isElementInViewport(element);
       if (isVisible) {
         this.renderer.addClass(element, 'visible-fixed-scrollbar');
