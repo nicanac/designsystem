@@ -50,7 +50,13 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   
   // Flag to prevent infinite scroll sync loops
   private isSyncingScroll = false;
-  
+
+  // Timeout Debounce
+  private scrollDebounceTime = 16; // Approximately 60fps
+  private scrollTimeout: number | null = null;
+  private resizeDebounceTime = 150; // Can be lower than scroll
+  private resizeTimeout: number | null = null;  
+
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   /**
@@ -59,7 +65,13 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    */
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.checkElementVisibility(this.el.nativeElement);
+    if (this.scrollTimeout) {
+      window.clearTimeout(this.scrollTimeout);
+    }
+    
+    this.scrollTimeout = window.setTimeout(() => {
+      this.checkElementVisibility(this.el.nativeElement);
+    }, this.scrollDebounceTime);
   }
   
    /**
@@ -69,9 +81,14 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    */
    @HostListener('window:resize')
    onWindowResize(): void {
-        this.checkElementVisibility(this.el.nativeElement);
+     if (this.resizeTimeout) {
+       window.clearTimeout(this.resizeTimeout);
+     }
+     
+     this.resizeTimeout = window.setTimeout(() => {
+       this.checkElementVisibility(this.el.nativeElement);
+     }, this.resizeDebounceTime);
    }
-
   /**
    * Initializes the directive by:
    * 1. Creating the fixed scrollbar elements
@@ -123,8 +140,13 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
+    if (this.scrollTimeout) {
+      window.clearTimeout(this.scrollTimeout);
+    }
+    if (this.resizeTimeout) {
+      window.clearTimeout(this.resizeTimeout);
+    }
   }
-
   
   /**
    * Sets up bidirectional scroll synchronization between the table and fixed scrollbar
