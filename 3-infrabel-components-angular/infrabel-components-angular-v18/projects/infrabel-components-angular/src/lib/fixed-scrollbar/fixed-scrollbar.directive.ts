@@ -5,7 +5,8 @@ import {
   Renderer2,
   OnDestroy,
   HostListener,
-  input
+  input,
+  inject
 } from '@angular/core';
 import { InfUtils } from '../inf-utils';
 import { fromEvent } from 'rxjs';
@@ -62,8 +63,10 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   // Allows automatic unsubscriptions when the component is destroyed.
    private destroy$ = InfUtils.destroy();
 
+  // Inject dependencies
+  private el = inject(ElementRef);
+  private renderer = inject(Renderer2);
 
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   /**
    * Handles window scroll events to show/hide the fixed scrollbar
