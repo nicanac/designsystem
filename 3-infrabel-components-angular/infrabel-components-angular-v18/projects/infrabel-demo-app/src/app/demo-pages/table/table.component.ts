@@ -12,6 +12,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import {
   ScrollDetectDirective,
   TableTristateCheckboxComponent,
+  FixedScrollbarDirective
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 
@@ -50,6 +51,7 @@ enum Severity {
     ChipModule,
     TooltipModule,
     ScrollDetectDirective,
+    FixedScrollbarDirective
   ],
   providers: [MessageService],
   templateUrl: './table.component.html',

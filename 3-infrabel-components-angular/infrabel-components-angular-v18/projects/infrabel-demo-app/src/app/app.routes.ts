@@ -341,7 +341,7 @@ export const listTablesRoutes: Routes = [
     component: TableStylesPageComponent,
     title: 'Table Styles',
     data: { statusClass: StatusClass.TO_VALIDATE },
-  },
+  }
 ];
 
 export const contentBlocksRoutes: Routes = [

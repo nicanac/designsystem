@@ -1,0 +1,25 @@
+.table-fixed-scrollbar {
+    --fixed-scrollbar-surface: var(--theme-bg-page);
+
+    display: block;
+    overflow-x: auto;
+    width: 100%;
+    @include make-custom-scrollbar('x', var(--fixed-scrollbar-surface));
+    position: fixed;
+    bottom: 0;
+    background-color: var(--fixed-scrollbar-surface);
+    border-bottom: calc(#{var(--scrollbar-size)} + 2px) solid var(--fixed-scrollbar-surface);
+    
+    transform: translateY(100%);
+    pointer-events: none;
+    box-shadow: 0 -7px 11px -12px rgba(0, 0, 0, 1);
+
+    .visible-fixed-scrollbar & {
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+.table-fixed-scrollbar-placeholder {
+    height:  calc(#{var(--scrollbar-size)} + 2px);
+}
