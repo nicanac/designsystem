@@ -5,7 +5,7 @@ import {
   Renderer2,
   OnDestroy,
   HostListener,
-  Input
+  input
 } from '@angular/core';
 
 /**
@@ -34,7 +34,10 @@ import {
   standalone: true,
 })
 export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
-  @Input('infFixedScrollbar') scrollbarBackground = 'var(--theme-bg-page)';
+  scrollbarBackground = input('var(--theme-bg-page)', {
+    alias: 'infFixedScrollbar'
+  });
+
   // Track DOM elements used by the directive
   private scrollBarDiv!: HTMLElement;
   private scrollBarPlaceholder!: HTMLElement;
@@ -90,8 +93,8 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     this.scrollBarDiv = this.renderer.createElement('div');
     this.renderer.addClass(this.scrollBarDiv, 'table-fixed-scrollbar');
     
-    if(this.scrollbarBackground) {
-      this.scrollBarDiv.style.setProperty('--fixed-scrollbar-surface', this.scrollbarBackground);
+    if(this.scrollbarBackground()) {
+      this.scrollBarDiv.style.setProperty('--fixed-scrollbar-surface', this.scrollbarBackground());
     }
     
     // Create placeholder that matches table width
