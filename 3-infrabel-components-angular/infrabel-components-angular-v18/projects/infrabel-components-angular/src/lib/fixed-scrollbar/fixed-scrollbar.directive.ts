@@ -4,12 +4,13 @@ import {
   ElementRef,
   Renderer2,
   OnDestroy,
-  HostListener,
   input,
-  inject
+  inject,
+  
 } from '@angular/core';
 import { InfUtils } from '../inf-utils';
-import { fromEvent } from 'rxjs';
+import { fromEvent, Subscription } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 
 /**
  * A directive that adds a fixed scrollbar beneath tables when they are visible on screen.
@@ -54,50 +55,42 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   // Flag to prevent infinite scroll sync loops
   private isSyncingScroll = false;
 
-  // Timeout Debounce
-  private scrollDebounceTime = 16; // Approximately 60fps
-  private scrollTimeout: number | null = null;
-  private resizeDebounceTime = 150; // Can be lower than scroll
-  private resizeTimeout: number | null = null;  
+  // Timeout - Debounce
+  private scrollDebounceTime = 16;
+  private scrollSubscription: Subscription;
+  private resizeDebounceTime = 300;
+  private resizeSubscription: Subscription;
 
   // Allows automatic unsubscriptions when the component is destroyed.
-   private destroy$ = InfUtils.destroy();
+  private destroy$ = InfUtils.destroy();
 
   // Inject dependencies
   private el = inject(ElementRef);
   private renderer = inject(Renderer2);
 
 
-  /**
+
+  constructor() {
+    /**
    * Handles window scroll events to show/hide the fixed scrollbar
    * based on table visibility in viewport
    */
-  @HostListener('window:scroll')
-  onWindowScroll(): void {
-    if (this.scrollTimeout) {
-      window.clearTimeout(this.scrollTimeout);
-    }
-    
-    this.scrollTimeout = window.setTimeout(() => {
-      this.checkElementVisibility(this.el.nativeElement);
-    }, this.scrollDebounceTime);
+    this.scrollSubscription = fromEvent(window, 'scroll')
+      .pipe(debounceTime(this.scrollDebounceTime))
+      .subscribe(() => {
+        this.checkElementVisibility(this.el.nativeElement);
+      });
+
+    /**
+     * Handles window resize events
+     */
+    this.resizeSubscription = fromEvent(window, 'resize')
+      .pipe(debounceTime(this.resizeDebounceTime))
+      .subscribe(() => {
+        this.checkElementVisibility(this.el.nativeElement);
+      });
   }
-  
-   /**
-   * Handles window resize events
-   * @remarks This might be redundant with ResizeObserver and could be removed
-   * since ResizeObserver will catch container size changes anyway
-   */
-   @HostListener('window:resize')
-   onWindowResize(): void {
-     if (this.resizeTimeout) {
-       window.clearTimeout(this.resizeTimeout);
-     }
-     
-     this.resizeTimeout = window.setTimeout(() => {
-       this.checkElementVisibility(this.el.nativeElement);
-     }, this.resizeDebounceTime);
-   }
+
 
   /**
    * Initializes the directive by:
@@ -136,7 +129,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     this.renderer.appendChild(element, this.scrollBarDiv);
 
     this.addScrollSync(this.tableWrapper, this.scrollBarDiv);
-    this.observeTableChanges(this.table, this.scrollBarPlaceholder);
+    this.observeTableChanges(this.table);
     this.observeTableResize();
   }
 
@@ -150,11 +143,11 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
     }
-    if (this.scrollTimeout) {
-      window.clearTimeout(this.scrollTimeout);
+    if (this.scrollSubscription) {
+      this.scrollSubscription.unsubscribe();
     }
-    if (this.resizeTimeout) {
-      window.clearTimeout(this.resizeTimeout);
+    if (this.resizeSubscription) {
+      this.resizeSubscription.unsubscribe();
     }
   }
   
@@ -218,7 +211,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    * Observes changes in table content and updates scrollbar width accordingly
    * Uses debouncing to prevent excessive updates
    */
-  private observeTableChanges(table: HTMLElement, scrollBarPlaceholder: HTMLElement): void {
+  private observeTableChanges(table: HTMLElement): void {
     let timeoutId: number | null = null;
     
     this.observer = new MutationObserver(() => {
@@ -226,10 +219,9 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
         clearTimeout(timeoutId);
       }
       timeoutId = window.setTimeout(() => {
-        const newScrollWidth = table.scrollWidth;
-        this.renderer.setStyle(scrollBarPlaceholder, 'width', `${newScrollWidth}px`);
+        this.updateWidths();
         this.checkElementVisibility(this.el.nativeElement);
-      }, 500);
+      }, 300);
     });
 
     this.observer.observe(table, {
@@ -257,12 +249,14 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   /**
    * Updates visibility class based on table position in viewport
    */
-  private checkElementVisibility(element: HTMLElement): void {    
-    const isVisible = this.isElementInViewport(element);
-    if (isVisible) {
-      this.renderer.addClass(element, 'visible-fixed-scrollbar');
-    } else {
-      this.renderer.removeClass(element, 'visible-fixed-scrollbar');
-    }
+  private checkElementVisibility(element: HTMLElement): void {
+    window.requestAnimationFrame(() => {
+      const isVisible = this.isElementInViewport(element);
+      if (isVisible) {
+        this.renderer.addClass(element, 'visible-fixed-scrollbar');
+      } else {
+        this.renderer.removeClass(element, 'visible-fixed-scrollbar');
+      }
+    });
   }
 }
