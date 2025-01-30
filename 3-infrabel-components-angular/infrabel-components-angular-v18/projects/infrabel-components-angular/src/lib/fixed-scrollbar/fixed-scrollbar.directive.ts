@@ -7,6 +7,8 @@ import {
   HostListener,
   input
 } from '@angular/core';
+import { InfUtils } from '../inf-utils';
+import { fromEvent } from 'rxjs';
 
 /**
  * A directive that adds a fixed scrollbar beneath tables when they are visible on screen.
@@ -57,6 +59,10 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
   private resizeDebounceTime = 150; // Can be lower than scroll
   private resizeTimeout: number | null = null;  
 
+  // Allows automatic unsubscriptions when the component is destroyed.
+   private destroy$ = InfUtils.destroy();
+
+
   constructor(private el: ElementRef, private renderer: Renderer2) {}
 
   /**
@@ -89,6 +95,7 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
        this.checkElementVisibility(this.el.nativeElement);
      }, this.resizeDebounceTime);
    }
+
   /**
    * Initializes the directive by:
    * 1. Creating the fixed scrollbar elements
@@ -153,15 +160,19 @@ export class FixedScrollbarDirective implements AfterViewInit, OnDestroy {
    * Uses a flag to prevent infinite loops when syncing scroll positions
    */
   private addScrollSync(tableWrapper: HTMLElement, scrollBarDiv: HTMLElement): void {
-    tableWrapper.addEventListener('scroll', () => {
-      if (!this.isSyncingScroll) {
-        this.isSyncingScroll = true;
-        scrollBarDiv.scrollLeft = tableWrapper.scrollLeft;
-        this.isSyncingScroll = false;
-      }
-    });
+      fromEvent(tableWrapper, 'scroll')
+        .pipe(this.destroy$())
+        .subscribe(() => {
+          if (!this.isSyncingScroll) {
+            this.isSyncingScroll = true;
+            scrollBarDiv.scrollLeft = tableWrapper.scrollLeft;
+            this.isSyncingScroll = false;
+          }
+        });
 
-    scrollBarDiv.addEventListener('scroll', () => {
+    fromEvent(scrollBarDiv, 'scroll')
+      .pipe(this.destroy$())
+      .subscribe(() => {
       if (!this.isSyncingScroll) {
         this.isSyncingScroll = true;
         tableWrapper.scrollLeft = scrollBarDiv.scrollLeft;
