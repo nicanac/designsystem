@@ -1,14 +1,14 @@
 {
   "scripts": {
-    "start": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run start",
-    "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 &&  ng lint",
-    "test": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run test:lib",
-    "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run test:lib:coverage",
+    "start": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 && npm run start",
+    "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 &&  ng lint",
+    "test": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 && npm run test:lib",
+    "test:coverage": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 && npm run test:lib:coverage",
     "setup": "npm install && npx husky install && npx husky add .husky/commit-msg 'npx --no -- commitlint --edit \"$1\"'",
     "prepare": "husky install",
     "commitmsg": "commitlint --edit \"$1\"",
-    "compodoc": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run compodoc",
-    "compodoc:serve": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run compodoc:serve"
+    "compodoc": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 && npm run compodoc",
+    "compodoc:serve": "cd ./3-infrabel-components-angular/infrabel-components-angular-v19 && npm run compodoc:serve"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
