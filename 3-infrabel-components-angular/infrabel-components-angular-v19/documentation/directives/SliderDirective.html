@@ -1,0 +1,1951 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content directive">
+                   <div class="content-data">
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Directives</li>
+  <li class="breadcrumb-item" >SliderDirective</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>projects/infrabel-components-angular/src/lib/slider/slider.directive.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Represents a directive for a slider component.
+This directive is used to enhance the behavior and appearance of the <code>&lt;p-slider /&gt;</code>.</p>
+
+            </p>
+
+
+            <p class="comment">
+                <h3>Implements</h3>
+            </p>
+            <p class="comment">
+                        <code>AfterViewInit</code>
+            </p>
+
+
+        <section data-compodoc="block-metadata">
+            <h3>Metadata</h3>
+            <table class="table table-sm table-hover metadata">
+                <tbody>
+
+                    <tr>
+                        <td class="col-md-3">Selector</td>
+                        <td class="col-md-9"><code>[infSlider]</code></td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-3">Standalone</td>
+                        <td class="col-md-9"><code>true</code></td>
+                    </tr>
+
+
+
+                </tbody>
+            </table>
+        </section>
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayStepLabels" >displayStepLabels</a>
+                            </li>
+                            <li>
+                                <a href="#hideInput" >hideInput</a>
+                            </li>
+                            <li>
+                                <a href="#showTooltip" >showTooltip</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#sliderClass" >sliderClass</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngAfterViewInit" >ngAfterViewInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#disabled" >disabled</a>
+                            </li>
+                            <li>
+                                <a href="#infSlider" >infSlider</a>
+                            </li>
+                            <li>
+                                <a href="#inputId" >inputId</a>
+                            </li>
+                            <li>
+                                <a href="#label" >label</a>
+                            </li>
+                            <li>
+                                <a href="#max" >max</a>
+                            </li>
+                            <li>
+                                <a href="#min" >min</a>
+                            </li>
+                            <li>
+                                <a href="#range" >range</a>
+                            </li>
+                            <li>
+                                <a href="#step" >step</a>
+                            </li>
+                            <li>
+                                <a href="#unit" >unit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#onInverseNumbers" >onInverseNumbers</a>
+                            </li>
+                            <li>
+                                <a href="#onNumberTooHigh" >onNumberTooHigh</a>
+                            </li>
+                            <li>
+                                <a href="#onNumberTooSmall" >onNumberTooSmall</a>
+                            </li>
+                            <li>
+                                <a href="#onWrongCharacters" >onWrongCharacters</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostBindings</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#class.w-full" >class.w-full</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#value" >value</a>
+                                </li>
+                                <li>
+                                    <a href="#disabled" >disabled</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(slider: Slider, renderer: Renderer2, document: Document)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="149" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:149</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>slider</td>
+                                                  
+                                                        <td>
+                                                                    <code>Slider</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>renderer</td>
+                                                  
+                                                        <td>
+                                                                    <code>Renderer2</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>document</td>
+                                                  
+                                                        <td>
+                                                                    <code>Document</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabled"></a>
+                        <b>disabled</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="186" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:186</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets the slider as disabled.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="infSlider"></a>
+                        <b>infSlider</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | []</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:176</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets the value of the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="inputId"></a>
+                        <b>inputId</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:51</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The unique identifier for the HTML input element associated with the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="label"></a>
+                        <b>label</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:55</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The label for the HTML input element associated with the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="max"></a>
+                        <b>max</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:41</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The maximum value for the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="min"></a>
+                        <b>min</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:37</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The minimum value for the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="range"></a>
+                        <b>range</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:47</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Indicates whether the slider is a range slider or not.
+If set to <code>true</code>, the slider will allow selecting a range of values.
+If set to <code>false</code> (default), the slider will allow selecting a single value.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="step"></a>
+                        <b>step</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:33</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The step value for the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="unit"></a>
+                        <b>unit</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:29</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The unit to be displayed alongside the slider value.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+            <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onInverseNumbers"></a>
+                        <b>onInverseNumbers</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:64</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitter for inverse numbers.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onNumberTooHigh"></a>
+                        <b>onNumberTooHigh</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:77</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitter for when the number is too high.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onNumberTooSmall"></a>
+                        <b>onNumberTooSmall</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:70</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitter that is triggered when the number is too small.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onWrongCharacters"></a>
+                        <b>onWrongCharacters</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:81</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitter for handling wrong characters in the slider.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+            <section data-compodoc="block-properties">
+    <h3>HostBindings</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="class.w-full"></a>
+                    <span class="name">
+                        <span ><b>class.w-full</b></span>
+                        <a href="#class.w-full"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the slider should have the &#39;w-full&#39; class.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngAfterViewInit"></a>
+                    <span class="name">
+                        <span ><b>ngAfterViewInit</b></span>
+                        <a href="#ngAfterViewInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngAfterViewInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayStepLabels"></a>
+                    <span class="name">
+                        <span ><b>displayStepLabels</b></span>
+                        <a href="#displayStepLabels"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:95</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Determines whether to display step labels on the slider
+If true, no param is needed</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html"></code></pre></div><p>&lt;p-slider
+ [infSlider]=&quot;value0&quot;
+ displayStepLabels
+/&gt;</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none"></code></pre></div></div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hideInput"></a>
+                    <span class="name">
+                        <span ><b>hideInput</b></span>
+                        <a href="#hideInput"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="114" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:114</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Determines whether the input element associated with the slider should be hidden.
+The <code>hideInput</code> property is used in the slider directive to control the visibility of the input element.</p>
+<p>If true, no param is needed</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html"></code></pre></div><p>&lt;p-slider
+ [infSlider]=&quot;value0&quot;
+ hideInput
+/&gt;</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none"></code></pre></div></div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showTooltip"></a>
+                    <span class="name">
+                        <span ><b>showTooltip</b></span>
+                        <a href="#showTooltip"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  })</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:131</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Determines whether the tooltip(s) should be shown or not.</p>
+<p>If true, no param is needed</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-html"></code></pre></div><p>&lt;p-slider
+ [infSlider]=&quot;value0&quot;
+ showTooltip
+/&gt;</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none"></code></pre></div></div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sliderClass"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>sliderClass</b></span>
+                        <a href="#sliderClass"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @HostBinding(&#x27;class.w-full&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the slider should have the &#39;w-full&#39; class.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="value"></a>
+                        <span class="name"><b>value</b><a href="#value"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>value()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="161" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:161</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the current value of the slider.</p>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>value(val: number | number[])</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="176" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:176</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets the value of the slider.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>val</td>
+                                                    
+                                                            <td>
+                                                                        <code>number | number[]</code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabled"></a>
+                        <span class="name"><b>disabled</b><a href="#disabled"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>disabled()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="169" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:169</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the disabled state of the slider.</p>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>disabled(val: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="186" class="link-to-prism">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts:186</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets the slider as disabled.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>val</td>
+                                                    
+                                                            <td>
+                                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  AfterViewInit,
+  Directive,
+  EventEmitter,
+  HostBinding,
+  Inject,
+  Input,
+  Output,
+  Renderer2,
+  input,
+} from &#x27;@angular/core&#x27;;
+import { Slider } from &#x27;primeng/slider&#x27;;
+import { InfUtils } from &#x27;../inf-utils&#x27;;
+import { filter, fromEvent, take } from &#x27;rxjs&#x27;;
+import { DOCUMENT } from &#x27;@angular/common&#x27;;
+
+/**
+ * Represents a directive for a slider component.
+ * This directive is used to enhance the behavior and appearance of the &#x60;&lt;p-slider /&gt;&#x60;.
+ */
+@Directive({
+  selector: &#x27;[infSlider]&#x27;,
+  standalone: true,
+})
+export class SliderDirective implements AfterViewInit {
+  /**
+   * The unit to be displayed alongside the slider value.
+   */
+  @Input() unit &#x3D; &#x27;&#x27;;
+  /**
+   * The step value for the slider.
+   */
+  @Input() step: number;
+  /**
+   * The minimum value for the slider.
+   */
+  @Input() min: number;
+  /**
+   * The maximum value for the slider.
+   */
+  @Input() max: number;
+  /**
+   * Indicates whether the slider is a range slider or not.
+   * If set to &#x60;true&#x60;, the slider will allow selecting a range of values.
+   * If set to &#x60;false&#x60; (default), the slider will allow selecting a single value.
+   */
+  @Input() range: boolean;
+  /**
+   * The unique identifier for the HTML input element associated with the slider.
+   */
+  @Input() inputId: string;
+  /**
+   * The label for the HTML input element associated with the slider.
+   */
+  @Input() label: string;
+
+  /**
+   * Indicates whether the slider should have the &#x27;w-full&#x27; class.
+   */
+  @HostBinding(&#x27;class.w-full&#x27;) sliderClass &#x3D; true;
+  /**
+   * Event emitter for inverse numbers.
+   */
+  @Output() onInverseNumbers: EventEmitter&lt;any&gt; &#x3D; new EventEmitter();
+  /**
+   * Event emitter that is triggered when the number is too small.
+   * @event onNumberTooSmall
+   * @type {EventEmitter&lt;any&gt;}
+   */
+  @Output() onNumberTooSmall: EventEmitter&lt;any&gt; &#x3D; new EventEmitter();
+  /**
+   * Event emitter for when the number is too high.
+   *
+   * @event onNumberTooHigh
+   * @type {EventEmitter&lt;any&gt;}
+   */
+  @Output() onNumberTooHigh: EventEmitter&lt;any&gt; &#x3D; new EventEmitter();
+  /**
+   * Event emitter for handling wrong characters in the slider.
+   */
+  @Output() onWrongCharacters: EventEmitter&lt;any&gt; &#x3D; new EventEmitter();
+
+  /**
+   * Determines whether to display step labels on the slider
+   * @defaultValue &#x60;false&#x60;
+   * If true, no param is needed
+   * @example
+   * &#x60;&#x60;&#x60;
+   * &lt;p-slider
+   *  [infSlider]&#x3D;&quot;value0&quot;
+   *  displayStepLabels
+   * /&gt;
+   * &#x60;&#x60;&#x60;
+   */
+  displayStepLabels &#x3D; input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  });
+  /**
+   * Determines whether the input element associated with the slider should be hidden.
+   * @remarks
+   * The &#x60;hideInput&#x60; property is used in the slider directive to control the visibility of the input element.
+   *
+   * @defaultValue &#x60;false&#x60;
+   * If true, no param is needed
+   * @example
+   * &#x60;&#x60;&#x60;
+   * &lt;p-slider
+   *  [infSlider]&#x3D;&quot;value0&quot;
+   *  hideInput
+   * /&gt;
+   * &#x60;&#x60;&#x60;
+   */
+  hideInput &#x3D; input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  });
+  /**
+   * Determines whether the tooltip(s) should be shown or not.
+   *
+   * @defaultValue &#x60;false&#x60;
+   * If true, no param is needed
+   * @example
+   * &#x60;&#x60;&#x60;
+   * &lt;p-slider
+   *  [infSlider]&#x3D;&quot;value0&quot;
+   *  showTooltip
+   * /&gt;
+   * &#x60;&#x60;&#x60;
+   */
+  showTooltip &#x3D; input(false, {
+    transform: (value: boolean | string) &#x3D;&gt;
+      typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
+  });
+
+  private _value: number | number[];
+  private _disabled &#x3D; false;
+  private tooltips: HTMLDivElement[] &#x3D; [];
+  private input: HTMLInputElement;
+  private destroy$ &#x3D; InfUtils.destroy();
+  private isInitialized &#x3D; false;
+  private regexp &#x3D;
+    this.unit &#x3D;&#x3D;&#x3D; &#x27;€&#x27;
+      ? new RegExp(&#x60;^${this.unit}? ?-?\\d+$&#x60;)
+      : new RegExp(&#x60;^-?\\d+${this.unit}?$&#x60;);
+  private cursorElements: HTMLSpanElement[];
+  private prevInputValue &#x3D; &#x27;&#x27;;
+  private prevValue: number | number[];
+  private prevSteppedValue: number | number[];
+
+  constructor(
+    private slider: Slider,
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document,
+  ) {}
+
+  /**
+   * Gets the current value of the slider.
+   * @returns The current value of the slider.
+   */
+  get value() {
+    return this._value;
+  }
+
+  /**
+   * Gets the disabled state of the slider.
+   * @returns {boolean} The disabled state of the slider.
+   */
+  get disabled() {
+    return this._disabled;
+  }
+
+  /**
+   * Sets the value of the slider.
+   */
+  @Input(&#x27;infSlider&#x27;) set value(val: number | number[]) {
+    this._value &#x3D; this.range ? this.getGappedValue(this.slider.values) : val;
+    if (this.isInitialized) {
+      this.updateInputValue();
+    }
+    this.updateTooltipsValues();
+  }
+  /**
+   * Sets the slider as disabled.
+   */
+  @Input() set disabled(val: boolean) {
+    this._disabled &#x3D; val;
+    if (!this.input) return;
+    if (this._disabled)
+      this.renderer.setAttribute(this.input, &#x27;disabled&#x27;, &#x27;true&#x27;);
+    else this.renderer.removeAttribute(this.input, &#x27;disabled&#x27;);
+  }
+
+  ngAfterViewInit(): void {
+    this.isInitialized &#x3D; true;
+    if (typeof this._value &#x3D;&#x3D;&#x3D; &#x27;undefined&#x27;) {
+      this.value &#x3D; this.range ? [this.slider.min, this.slider.max] : 0;
+    }
+    let regexp &#x3D; this.range
+      ? &#x60;^-?\\d+ ?- ?-?\\d+${this.unit}?$&#x60;
+      : &#x60;^-?\\d+${this.unit}?$&#x60;;
+
+    if (this.unit.includes(&#x27;€&#x27;)) this.unit &#x3D; this.unit.replace(&#x27; &#x27;, &#x27;&#x27;);
+    if (this.unit &#x3D;&#x3D;&#x3D; &#x27;€&#x27;) {
+      regexp &#x3D; regexp
+        .replace(&#x60;${this.unit}?&#x60;, &#x27;&#x27;)
+        .replace(&#x27;^&#x27;, &#x60;^${this.unit}? ?&#x60;);
+    }
+
+    this.regexp &#x3D; new RegExp(regexp);
+    if (!this.hideInput()) {
+      this.createInput();
+    }
+    this.setSteps();
+    this.updateInputValue();
+    this.createTooltips();
+  }
+
+  /**
+   * Creates tooltips for the slider handles.
+   *
+   * @private
+   * @returns {void}
+   */
+  private createTooltips(): void {
+    const valueArray &#x3D; this.range ? [this.slider.min, this.slider.max] : [0];
+
+    const cursorElements &#x3D; Array.from(
+      this.slider.el.nativeElement.querySelectorAll(&#x27;.p-slider-handle&#x27;),
+    ) as HTMLSpanElement[];
+
+    if (cursorElements.length !&#x3D;&#x3D; valueArray.length) {
+      console.warn(
+        &#x60;Number of cursor elements (${cursorElements.length}) does not match the number of values (${valueArray.length}) in slider&#x60;,
+      );
+      return;
+    }
+
+    this.cursorElements &#x3D; cursorElements;
+
+    for (let i &#x3D; 0; i &lt; valueArray.length; i++) {
+      const cursorElement &#x3D; this.cursorElements[i];
+
+      if (!cursorElement) {
+        console.warn(&#x60;Cursor element for value ${valueArray[i]} not found&#x60;);
+        continue;
+      }
+      this.attachEvents(cursorElement);
+
+      if (this.showTooltip()) {
+        this.createTooltipForCursor(cursorElement);
+      }
+    }
+  }
+
+  /**
+   * Sets the steps for the slider.
+   * If a step value is provided, it calculates the number of steps based on the maximum value and the step value.
+   * It creates the necessary HTML elements for the steps and appends them to the slider element.
+   */
+  private setSteps(): void {
+    let val &#x3D; 2;
+
+    if (typeof this.step &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      val &#x3D; this.step ? this.max / this.step + 1 : 2;
+    }
+
+    const steps &#x3D; this.renderer.createElement(&#x27;div&#x27;);
+    this.renderer.addClass(steps, &#x27;p-slider-steps&#x27;);
+
+    for (let i &#x3D; 0; i &lt; val; i++) {
+      const step &#x3D; this.renderer.createElement(&#x27;span&#x27;);
+      this.renderer.addClass(step, &#x27;step&#x27;);
+
+      if (i &#x3D;&#x3D;&#x3D; 0 || i &#x3D;&#x3D;&#x3D; val - 1 || this.displayStepLabels()) {
+        const stepText &#x3D; this.renderer.createElement(&#x27;span&#x27;);
+        stepText.innerText &#x3D; (i * (this.slider.max / (val - 1))).toString();
+        this.renderer.appendChild(step, stepText);
+      }
+
+      this.renderer.appendChild(steps, step);
+    }
+    this.renderer.appendChild(this.slider.el.nativeElement, steps);
+  }
+
+  /**
+   * Attaches events to the cursor element.
+   *
+   * @param cursorElement - The HTML element representing the cursor.
+   */
+  private attachEvents(cursorElement: HTMLElement) {
+    // fix primeNG impossible blur
+    fromEvent(cursorElement, &#x27;keydown&#x27;)
+      .pipe(this.destroy$())
+      .subscribe((e: KeyboardEvent) &#x3D;&gt; {
+        if (e.key &#x3D;&#x3D;&#x3D; &#x27;Tab&#x27; || e.key &#x3D;&#x3D;&#x3D; &#x27;Escape&#x27;) cursorElement.blur();
+      });
+    this.attachSingleEvent(cursorElement, &#x27;mousedown&#x27;, &#x27;mouseup&#x27;);
+    this.attachSingleEvent(cursorElement, &#x27;touchstart&#x27;, &#x27;touchend&#x27;);
+  }
+
+  /**
+   * Attaches a single event to the cursor element.
+   *
+   * @param cursorElement - The HTML element representing the cursor.
+   * @param startEvent - The event to listen for when the dragging starts.
+   * @param endEvent - The event to listen for when the dragging ends.
+   */
+  private attachSingleEvent(
+    cursorElement: HTMLElement,
+    startEvent: string,
+    endEvent: string,
+  ) {
+    fromEvent(cursorElement, startEvent)
+      .pipe(take(1), this.destroy$())
+      .subscribe(() &#x3D;&gt; {
+        this.renderer.addClass(cursorElement, &#x27;--dragging&#x27;);
+        fromEvent(this.document.defaultView, endEvent)
+          .pipe(take(1), this.destroy$())
+          .subscribe(() &#x3D;&gt; {
+            this.renderer.removeClass(cursorElement, &#x27;--dragging&#x27;);
+            this.attachEvents(cursorElement);
+          });
+      });
+  }
+
+  /**
+   * Creates a tooltip for the cursor.
+   *
+   * @param span - The element to which the tooltip will be appended.
+   */
+  private createTooltipForCursor(span: Element): void {
+    const tooltipsDiv &#x3D; this.renderer.createElement(&#x27;div&#x27;);
+    this.renderer.addClass(tooltipsDiv, &#x27;tooltip-slider&#x27;);
+    this.renderer.addClass(tooltipsDiv, &#x27;hidden&#x27;);
+    this.renderer.setAttribute(tooltipsDiv, &#x27;role&#x27;, &#x27;tooltips&#x27;);
+    this.renderer.appendChild(span, tooltipsDiv);
+    this.tooltips.push(tooltipsDiv);
+  }
+
+  /**
+   * Updates the values of the tooltips based on the current slider state.
+   * If the slider is in range mode and the first cursor is positioned after the second cursor,
+   * the order of the cursor elements and tooltips will be reversed.
+   */
+  private updateTooltipsValues(): void {
+    if (this.range &amp;&amp; this.getCursorX(0) &gt; this.getCursorX(1)) {
+      this.cursorElements.reverse();
+      this.tooltips.reverse();
+    }
+
+    const value &#x3D; typeof this._value &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? [this._value] : this._value;
+
+    for (let i &#x3D; 0; i &lt; this.tooltips.length; i++) {
+      const tooltip &#x3D; this.tooltips[i];
+      if (tooltip.classList.contains(&#x27;hidden&#x27;)) {
+        this.renderer.removeClass(tooltip, &#x27;hidden&#x27;);
+      }
+      let textTooltip &#x3D; &#x60;${value[i]}${this.unit ? this.unit : &#x27;&#x27;}&#x60;;
+      if (this.unit &#x3D;&#x3D;&#x3D; &#x27;€&#x27;) textTooltip &#x3D; &#x60;${this.unit} ${value[i]}&#x60;;
+      this.renderer.setAttribute(tooltip, &#x27;aria-label&#x27;, textTooltip);
+      tooltip.innerText &#x3D; textTooltip;
+    }
+  }
+
+  /**
+   * Updates the input value based on the current value and unit.
+   * @param keepMinus - Whether to keep the minus sign for negative values. Default is false.
+   */
+  private updateInputValue(keepMinus &#x3D; false) {
+    if (!this.input) return;
+    let value;
+    if (typeof this._value &#x3D;&#x3D;&#x3D; &#x27;undefined&#x27;) {
+      value &#x3D; &#x60;0${this.unit}&#x60;;
+    }
+    if (typeof this._value &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      value &#x3D; &#x60;${this.getSingleValueAsString(this._value, keepMinus)}${
+        this.unit
+      }&#x60;;
+    } else {
+      value &#x3D;
+        this._value
+          .map((x) &#x3D;&gt; this.getSingleValueAsString(x, keepMinus))
+          .join(&#x27; - &#x27;) + this.unit;
+    }
+    if (this.unit &#x3D;&#x3D;&#x3D; &#x27;€&#x27;) {
+      value &#x3D; &#x60;${this.unit} ${value.replace(this.unit, &#x27;&#x27;)}&#x60;;
+    }
+    this.input.value &#x3D; value;
+  }
+
+  /**
+   * Converts a single value to a string representation.
+   *
+   * @param value - The value to convert.
+   * @param keepMinus - Whether to keep the minus sign for negative zero values. Default is false.
+   * @returns The string representation of the value.
+   */
+  private getSingleValueAsString(value: number, keepMinus &#x3D; false) {
+    let stringValue &#x3D; &#x27;&#x27;;
+    if (keepMinus &amp;&amp; Object.is(value, -0)) {
+      stringValue &#x3D; &#x60;-${value.toString()}&#x60;;
+    } else {
+      stringValue &#x3D; &#x60;${value.toString()}&#x60;;
+    }
+    return stringValue;
+  }
+
+  /**
+   * Creates the input element for the slider directive.
+   * @private
+   */
+  private createInput() {
+    const div &#x3D; &lt;HTMLLabelElement&gt;this.renderer.createElement(&#x27;div&#x27;);
+    this.renderer.addClass(div, &#x27;flex-align-center&#x27;);
+    this.renderer.addClass(div, &#x27;gap-l&#x27;);
+    const label &#x3D; &lt;HTMLLabelElement&gt;this.renderer.createElement(&#x27;label&#x27;);
+    label.innerText &#x3D; this.label;
+    label.style.flexGrow &#x3D; &#x27;1&#x27;;
+    this.renderer.setAttribute(label, &#x27;for&#x27;, this.inputId);
+
+    this.input &#x3D; this.renderer.createElement(&#x27;input&#x27;);
+    this.input.style.width &#x3D; &#x27;15rem&#x27;;
+    if (this._disabled)
+      this.renderer.setAttribute(this.input, &#x27;disabled&#x27;, &#x27;true&#x27;);
+    this.renderer.setAttribute(this.input, &#x27;type&#x27;, &#x27;text&#x27;);
+    this.renderer.setAttribute(this.input, &#x27;id&#x27;, this.inputId);
+    this.renderer.addClass(this.input, &#x27;p-inputtext&#x27;);
+    this.attachInputEvents();
+    this.renderer.appendChild(div, label);
+    this.renderer.appendChild(div, this.input);
+    this.renderer.insertBefore(
+      this.slider.el.nativeElement,
+      div,
+      this.slider.el.nativeElement.querySelector(&#x27;.p-slider&#x27;),
+    );
+
+    if (!this.range) {
+      this.setInputNumber();
+    }
+  }
+
+  /**
+   * Sets the input number attributes for the slider directive.
+   */
+  private setInputNumber() {
+    this.renderer.setAttribute(this.input, &#x27;inputmode&#x27;, &#x27;decimal&#x27;);
+    this.renderer.addClass(this.input, &#x27;p-inputnumber-input&#x27;);
+  }
+
+  /**
+   * Attaches events to the input of the slider directive.
+   * This method listens for keyboard events such as keydown, keyup, and blur,
+   * and performs the necessary actions based on the event type.
+   */
+  private attachInputEvents() {
+    fromEvent(this.input, &#x27;keydown&#x27;)
+      .pipe(
+        filter((e: KeyboardEvent) &#x3D;&gt;
+          this.regexp.test((&lt;HTMLInputElement&gt;e.target).value),
+        ),
+        this.destroy$(),
+      )
+      .subscribe((e: KeyboardEvent) &#x3D;&gt; {
+        this.prevInputValue &#x3D; (&lt;HTMLInputElement&gt;e.target).value;
+        this.prevValue &#x3D; this.getValueFromInput();
+
+        if (this.step)
+          this.prevSteppedValue &#x3D;
+            typeof this.prevValue &#x3D;&#x3D;&#x3D; &#x27;number&#x27;
+              ? this.getSteppedValue(this.prevValue)
+              : this.prevValue.map((v) &#x3D;&gt; this.getSteppedValue(v));
+      });
+
+    // Events can be different for single non stepped sliders
+    fromEvent(this.input, &#x27;keyup&#x27;)
+      .pipe(this.destroy$())
+      .subscribe(() &#x3D;&gt;
+        !this.step &amp;&amp; !this.range
+          ? this.handleInputValueChange()
+          : this.handleWrongCharacters(),
+      );
+    fromEvent(this.input, &#x27;blur&#x27;)
+      .pipe(this.destroy$())
+      .subscribe(() &#x3D;&gt;
+        !this.step &amp;&amp; !this.range
+          ? this.updateValues()
+          : this.handleInputValueChange(),
+      );
+  }
+
+  /**
+   * Retrieves the value from the input element.
+   * If the slider is a range slider, it returns an array of values.
+   * If the slider is a single value slider, it returns a single value.
+   * @returns The value(s) from the input element.
+   */
+  private getValueFromInput() {
+    return this.range
+      ? this.input.value.split(&#x27; - &#x27;).map((val) &#x3D;&gt; this.getRawNumberValue(val))
+      : this.getRawNumberValue(this.input.value);
+  }
+
+  /**
+   * Handles wrong characters in the input value.
+   * This method checks if the input value contains any wrong characters based on a regular expression.
+   * If the input value contains wrong characters, it reverts the value to the previous input value and emits the &#x60;onWrongCharacters&#x60; event.
+   * @returns {boolean} Returns &#x60;true&#x60; if the input value contains wrong characters, otherwise &#x60;false&#x60;.
+   */
+  private handleWrongCharacters() {
+    this.handleZeroValues();
+    if (!this.regexp.test(this.input.value)) {
+      this.input.value &#x3D; this.prevInputValue;
+      this.onWrongCharacters.emit();
+      return true;
+    }
+    return false;
+  }
+  /**
+   * Handles zero values in the slider.
+   */
+  private handleZeroValues() {
+    const rawValue &#x3D; this.getValueFromInput();
+    let formatToZero &#x3D; false;
+
+    if (Object.is(rawValue, 0)) {
+      this._value &#x3D; rawValue;
+      formatToZero &#x3D; true;
+    }
+    if (typeof rawValue !&#x3D;&#x3D; &#x27;number&#x27; &amp;&amp; rawValue.some((x) &#x3D;&gt; Object.is(x, 0))) {
+      if (rawValue.length &lt; 2) rawValue.push(this.max);
+      if (rawValue[1] &lt;&#x3D; rawValue[0]) rawValue[1] &#x3D; this.max;
+      this._value &#x3D; rawValue;
+      formatToZero &#x3D; true;
+    }
+    if (formatToZero) {
+      this.updateValues(!this.range);
+    }
+  }
+
+  /**
+   * Updates the values of the slider.
+   *
+   * @param keepMinus - A boolean indicating whether to keep the minus sign in the input value.
+   */
+  private updateValues(keepMinus &#x3D; false) {
+    this.updateInputValue(keepMinus);
+    this.prevInputValue &#x3D; this.input.value;
+    this.prevValue &#x3D; this._value;
+    this.slider.writeValue(this._value);
+    this.updateTooltipsValues();
+  }
+
+  /**
+   * Handles the change of the input value.
+   * If there are wrong characters, it returns early.
+   * Updates the value and updates the values if it&#x27;s not a range slider.
+   */
+  private handleInputValueChange() {
+    if (this.handleWrongCharacters()) return;
+    this._value &#x3D; this.getNewValue();
+    this.updateValues(!this.range);
+  }
+
+  /**
+   * Retrieves the new value for the slider.
+   * @returns The new value for the slider.
+   */
+  private getNewValue() {
+    let value &#x3D; this.getValueFromInput();
+    value &#x3D; this.handleOutOfRange(value);
+
+    if (typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      if (this.step) value &#x3D; this.getSteppedValue(value);
+    } else {
+      value &#x3D; &lt;Array&lt;number&gt;&gt;value;
+      if (value[0] &gt; value[1]) {
+        this.input.value &#x3D; this.prevInputValue;
+        this.onInverseNumbers.emit();
+        return this.step ? this.prevSteppedValue : this.prevValue;
+      }
+      if (this.step) {
+        value &#x3D; value.map((v) &#x3D;&gt; this.getSteppedValue(v));
+        // Keep gap if both values are min or max
+        if (value[0] &#x3D;&#x3D;&#x3D; this.max) value[0] &#x3D; this.max - this.step;
+        if (value[1] &#x3D;&#x3D;&#x3D; this.min) value[1] &#x3D; this.step;
+      }
+    }
+
+    return value;
+  }
+
+  /**
+   * Handles out-of-range values for the slider.
+   * If the value is below the minimum, it sets the value to the minimum and emits an event.
+   * If the value is above the maximum, it sets the value to the maximum and emits an event.
+   * If the slider is a range slider, it adjusts the value to fit within the gap.
+   * @param value - The value or values to be checked and adjusted.
+   * @returns The adjusted value or values.
+   */
+  private handleOutOfRange(value: number | number[]) {
+    const lowValue &#x3D; typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? value : value[0];
+    const highValue &#x3D; typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? value : value[1];
+
+    if (lowValue &lt; this.min) {
+      value &#x3D; typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? this.min : [this.min, value[1]];
+      this.onNumberTooSmall.emit();
+    }
+    if (highValue &gt; this.max) {
+      value &#x3D; typeof value &#x3D;&#x3D;&#x3D; &#x27;number&#x27; ? this.max : [value[0], this.max];
+      this.onNumberTooHigh.emit();
+    }
+    if (this.range) {
+      value &#x3D; this.getGappedValue(&lt;number[]&gt;value);
+    }
+    return value;
+  }
+
+  /**
+   * Calculates the gap value for the slider.
+   * The gap value is determined by the step size or the width of the slider handle element.
+   * @returns The calculated gap value.
+   */
+  private getGap() {
+    const handleElement &#x3D; this.slider.el.nativeElement.querySelector(
+      &#x27;.p-slider-handle&#x27;,
+    ) as HTMLDivElement;
+    return this.step || handleElement.offsetWidth * 1.5;
+  }
+
+  /**
+   * Removes the unit from the given value and returns the parsed number value.
+   * If the value is empty or &quot;-&quot;, it returns 0.
+   * @param val The value from which to remove the unit.
+   * @returns The parsed number value.
+   */
+  private getRawNumberValue(val: string) {
+    val &#x3D; val.replace(new RegExp(&#x60;[ +]?${this.unit}[ +]?&#x60;), &#x27;&#x27;);
+    if (!val || val &#x3D;&#x3D;&#x3D; &#x27;-&#x27;) val &#x3D; &#x27;0&#x27;;
+    return parseFloat(val);
+  }
+
+  /**
+   * Returns the stepped value based on the given value and step size.
+   * @param value - The value to be stepped.
+   * @returns The stepped value.
+   */
+  private getSteppedValue(value: number) {
+    const modulo &#x3D; value % this.step;
+    const ratio &#x3D; modulo / this.step;
+    value &#x3D; value - modulo;
+    if (ratio &gt;&#x3D; 0.5) {
+      value &#x3D; value + this.step;
+    }
+    return value;
+  }
+
+  /**
+   * Calculates the gapped value based on the given input value.
+   * If the gap between the two values is less than the defined gap,
+   * it adjusts the values accordingly and returns the new value.
+   * If the gap is greater than or equal to the defined gap, it returns the original value.
+   *
+   * @param val - The input value as an array of numbers.
+   * @returns The gapped value as an array of numbers.
+   */
+  private getGappedValue(val: number[]) {
+    const gap &#x3D; this.getGap();
+    if (val[1] - val[0] &lt; gap) {
+      let minVal &#x3D; val[0];
+      let maxVal &#x3D; val[1];
+
+      if (this.slider.handleIndex &#x3D;&#x3D;&#x3D; 0) {
+        maxVal &#x3D; val[1];
+        minVal &#x3D; Math.max(maxVal - gap, this.slider.min);
+      }
+
+      if (this.slider.handleIndex &#x3D;&#x3D;&#x3D; 1) {
+        minVal &#x3D; val[0];
+        maxVal &#x3D; Math.min(minVal + gap, this.slider.max);
+      }
+
+      const newVal &#x3D; [minVal, maxVal];
+
+      this.slider.writeValue(newVal);
+      return newVal;
+    }
+    return val;
+  }
+
+  /**
+   * Returns the X position of the cursor element at the specified index.
+   *
+   * @param i - The index of the cursor element.
+   * @returns The X position of the cursor element.
+   */
+  private getCursorX(i: number) {
+    return parseFloat(this.cursorElements?.[i].style.left.replace(&#x27;%&#x27;, &#x27;&#x27;));
+  }
+}
+
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'directive';
+            var COMPODOC_CURRENT_PAGE_URL = 'SliderDirective.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

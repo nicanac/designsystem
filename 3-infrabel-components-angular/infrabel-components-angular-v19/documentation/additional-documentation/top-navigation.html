@@ -1,0 +1,383 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>Top navigation</h1>
+<p>The top navigation is not an Angular component, but is componed of a <code>&lt;header&gt;</code> element with custom components.
+It should be coupled with a sidebar containing a mobile menu.
+You also can add a sub navigation in the <code>&lt;header&gt;</code> tag using the <code>inf-mega-menu</code> component.</p>
+<p>@example</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;header
+    class=&quot;header-navigation&quot;
+    #header
+    infEnv
+    [envGroup]=&quot;envGroup&quot;
+    [envLabel]=&quot;envNameInput&quot;
+  &gt;
+    &lt;div class=&quot;header-navigation-wrapper&quot;&gt;
+      &lt;div class=&quot;header-navigation-bar&quot;&gt;
+        &lt;div class=&quot;header-logo env-logo&quot;&gt;
+          &lt;a href=&quot;&quot;&gt;
+            &lt;inf-appname-logo
+              title=&quot;Design System V3&quot;
+              shortTitle=&quot;DS.V3&quot;
+            &gt;&lt;/inf-appname-logo&gt;
+          &lt;/a&gt;
+        &lt;/div&gt;
+        &lt;!-- Catalog --&gt;
+        &lt;inf-catalog
+          #catalog
+          [appendTo]=&quot;header&quot;
+          [btnLabel]=&quot;t(&#39;app.itBackOffice&#39;)&quot;
+          [btnSmallLabel]=&quot;t(&#39;app.catalog&#39;)&quot;
+          [model]=&quot;catalogItems&quot;
+          class=&quot;max-desktop:hidden&quot;
+        /&gt;
+        &lt;span class=&quot;header-navigation-spacer&quot;&gt;&lt;/span&gt;
+
+        &lt;!-- Search --&gt;
+        &lt;inf-search-bar
+          #searchBarComponent
+          [type]=&quot;searchType&quot;
+          url=&quot;https://infrabel.be&quot;
+          [dataToFilter]=&quot;searchDataToFilter&quot;
+          (onSelect)=&quot;selectSearch($event)&quot;
+          (onClickToggleBtn)=&quot;
+            searchType === &#39;custom&#39; &amp;&amp; customTemplate.overlay.toggle($event)
+          &quot;
+          class=&quot;max-tablet:hidden flex gap-s&quot;
+        &gt;
+          &lt;search-template
+            #customTemplate
+            #searchCustomTemplate
+            [appendTo]=&quot;header&quot;
+            [searchComponent]=&quot;searchBarComponent&quot;
+          &gt;&lt;/search-template&gt;
+        &lt;/inf-search-bar&gt;
+
+        &lt;!-- Shopping basket --&gt;
+        &lt;inf-shopping-basket
+          #shoppingBasketComponent
+          url=&quot;https://infrabel.be&quot;
+          [appendTo]=&quot;header&quot;
+          [type]=&quot;shoppingBasketType&quot;
+          [(items)]=&quot;shoppingBasketItems&quot;
+          (itemsChange)=&quot;changeSBItems()&quot;
+          (onAddItem)=&quot;addItemToBasket($event)&quot;
+          (onDropItem)=&quot;dropItemFromBasket($event)&quot;
+          (onRemoveItem)=&quot;removeItemFromBasket($event)&quot;
+          (onShow)=&quot;showBasket()&quot;
+          (onHide)=&quot;hideBasket()&quot;
+          class=&quot;max-tablet:hidden&quot;
+        &gt;
+          &lt;sb-template
+            #customTemplate
+            #sbCustomTemplate
+            [items]=&quot;shoppingBasketItems&quot;
+            [sb]=&quot;shoppingBasketComponent&quot;
+          /&gt;
+        &lt;/inf-shopping-basket&gt;
+
+        &lt;!-- Notifications --&gt;
+        &lt;inf-push-notifications
+          #notificationsComponent
+          [type]=&quot;notificationsType&quot;
+          [appendTo]=&quot;header&quot;
+          [notifications]=&quot;notifications&quot;
+          url=&quot;https://infrabel.be&quot;
+          (onClickNotification)=&quot;clickNotification($event)&quot;
+          (onClear)=&quot;clearNotifications()&quot;
+          (onShow)=&quot;showNotifications()&quot;
+          (onHide)=&quot;hideNotifications()&quot;
+          class=&quot;max-tablet:hidden&quot;
+        &gt;
+          &lt;notifications-template
+            #customTemplate
+            #notificationsCustomTemplate
+            [notificationsComponent]=&quot;notificationsComponent&quot;
+            [notifications]=&quot;notifications&quot;
+          /&gt;
+        &lt;/inf-push-notifications&gt;
+
+        &lt;!-- User menu --&gt;
+        &lt;inf-user-menu
+          [user]=&quot;user&quot;
+          [appendTo]=&quot;header&quot;
+          [showIcon]=&quot;showIcon&quot;
+          [model]=&quot;userMenuItems&quot;
+        /&gt;
+
+        &lt;!-- Help --&gt;
+        &lt;inf-link
+          displayAsButton
+          [outlined]=&quot;true&quot;
+          linkLabel=&quot;Need help?&quot;
+          icon=&quot;fa fa-message-question&quot;
+          iconPos=&quot;right&quot;
+          url=&quot;/&quot;
+          class=&quot;max-large:hidden&quot;
+        /&gt;
+
+        &lt;!-- Separator --&gt;
+        &lt;span class=&quot;header-navigation-separator max-phone:hidden&quot;&gt;&lt;/span&gt;
+        &lt;!-- Language switch --&gt;
+        &lt;inf-language-switch
+          context=&quot;header&quot;
+          class=&quot;max-phone:hidden text-small&quot;
+        /&gt;
+
+        &lt;!-- Theme switch --&gt;
+        &lt;inf-theme-switch class=&quot;max-desktop:hidden&quot; /&gt;
+
+        &lt;!-- Burger icon --&gt;
+        &lt;inf-burger
+          #burger
+          [(isMobileNavVisible)]=&quot;isMobileNavVisible&quot;
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;!-- mobile --&gt;
+
+  &lt;p-sidebar
+    #sidebar
+    [infScrollDetect]=&quot;sidebar&quot;
+    [(visible)]=&quot;isMobileNavVisible&quot;
+    infSwipe
+    styleClass=&quot;mobile-navigation&quot;
+  &gt;
+    &lt;ng-template pTemplate=&quot;header&quot;&gt;
+      &lt;inf-search-nav [(term)]=&quot;searchTerm&quot;&gt;&lt;/inf-search-nav&gt;
+    &lt;/ng-template&gt;
+    &lt;inf-mega-menu-mobile
+      showSearchNav
+      [trigger]=&quot;burger&quot;
+      [model]=&quot;navigationType === &#39;simple&#39; ? simpleNavItems : complexNavItems&quot;
+      [(visible)]=&quot;isMobileNavVisible&quot;
+      [searchTerm]=&quot;searchTerm&quot;
+      class=&quot;p-sidebar-content-main mega-menu-mobile&quot;
+    /&gt;
+    &lt;div class=&quot;p-sidebar-content-footer&quot;&gt;
+      &lt;ul class=&quot;mega-menu-mobile__list mega-menu-mobile__list--footer&quot;&gt;
+        &lt;li&gt;
+          &lt;a
+            routerLink=&quot;/header-navigation&quot;
+            class=&quot;mega-menu-mobile__link p-button&quot;
+          &gt;
+            &lt;i class=&quot;fa fa-search&quot;&gt;&lt;/i&gt;
+            {{ t(&#39;infrabel.search&#39;) }}
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a
+            routerLink=&quot;/header-navigation&quot;
+            class=&quot;mega-menu-mobile__link p-button&quot;
+          &gt;
+            &lt;i class=&quot;fa fa-shopping-cart&quot;&gt;&lt;/i&gt;
+            {{ t(&#39;infrabel.shoppingBasket&#39;) }}
+            &lt;p-badge
+              infBadge
+              class=&quot;ml-auto&quot;
+              [value]=&quot;shoppingBasketItemsNumber&quot;
+            &gt;&lt;/p-badge&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;a
+            routerLink=&quot;/header-navigation&quot;
+            class=&quot;mega-menu-mobile__link p-button&quot;
+          &gt;
+            &lt;i class=&quot;fa fa-bell&quot;&gt;&lt;/i&gt;
+            {{ t(&#39;infrabel.notifications&#39;) }}
+
+            &lt;p-badge
+              infBadge
+              class=&quot;ml-auto&quot;
+              [value]=&quot;notificationsNumber&quot;
+            &gt;&lt;/p-badge&gt;
+          &lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div
+        class=&quot;flex-align-center justify-content-between py-s mb-m&quot;
+        style=&quot;height: var(--menu-item-height)&quot;
+      &gt;
+        &lt;span class=&quot;text-small&quot;&gt;Color Theme&lt;/span&gt;
+        &lt;inf-theme-switch /&gt;
+      &lt;/div&gt;
+
+      &lt;inf-language-switch class=&quot;phone:hidden&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/p-sidebar&gt;</code></pre></div>
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'top-navigation.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

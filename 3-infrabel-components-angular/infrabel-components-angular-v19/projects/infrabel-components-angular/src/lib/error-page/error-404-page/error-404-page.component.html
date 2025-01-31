@@ -1,0 +1,46 @@
+<ng-container *transloco="let t"
+  ><div
+    class="flex flex-column align-items-center text-align-center gap-m mb-big"
+    style="max-width: 42.8rem"
+  >
+    <h1 class="mb-0">
+      <span class="title-h3 block mb-s">
+        {{ t(subTitle) }}
+      </span>
+      {{ t(title) }}
+    </h1>
+    @if (t(text)) {
+      <p
+        class="mb-0"
+        [innerHTML]="t(text)"
+      ></p>
+    }
+    <a
+      class="mt-xl p-button"
+      [routerLink]="[buttonLink]"
+    >
+      {{ t(buttonText) }}
+    </a>
+  </div>
+
+  <div class="error-page-image-container --background --{{ imageTopClass }}">
+    <img
+      class="error-page-image --{{ imageTopClass }}"
+      infFallbackImage
+      [default]="imageTop"
+      [src]="imageTop"
+      alt="Error 404"
+    />
+  </div>
+
+  <div class="error-page-image-container --background --{{ imageBottomClass }}">
+    <img
+      class="error-page-image --{{ imageBottomClass }}"
+      infFallbackImage
+      [default]="imageBottom"
+      [src]="imageBottom"
+      alt="Error 404"
+    />
+  </div>
+</ng-container>
+

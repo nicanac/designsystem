@@ -1,0 +1,562 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content additional-page">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h1>PrimeNG components</h1>
+<p>Our Angular design system is mostly based on PrimNG components, sometimes enhanced with directives.</p>
+<p>You can refer to the PrimeNG documentation for these components:</p>
+<h2><a href="https://primeng.org/avatar">Avatar</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">    &lt;p-avatar label=&quot;AR&quot; shape=&quot;circle&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">    &lt;p-avatar icon=&quot;fa fa-user&quot; size=&quot;large&quot; shape=&quot;circle&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">    &lt;p-avatar image=&quot;assets/images/avatar-picture.png&quot; size=&quot;xlarge&quot; shape=&quot;circle /&gt;</code></pre></div><h2><a href="https://primeng.org/button">Primary button</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  label=&quot;Submit&quot;
+  icon=&quot;far fa-trash&quot;
+  iconPos=&quot;right&quot;
+/&gt;
+</code></pre></div><h2><a href="https://primeng.org/button#outlined">Secondary button</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  label=&quot;Submit&quot;
+  icon=&quot;far fa-trash&quot;
+  iconPos=&quot;right&quot;
+  [outlined]=&quot;true&quot;
+/&gt;</code></pre></div><h2><a href="https://primeng.org/button#text">Text button</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  label=&quot;Submit&quot;
+  [text]=&quot;true&quot;
+/&gt;</code></pre></div><h2><a href="https://primeng.org/button#icononly">Icon button</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  icon=&quot;far fa-check&quot;
+  [text]=&quot;true&quot;
+/&gt;
+</code></pre></div><h2><a href="https://primeng.org/button#link">Button link</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  label=&quot;Read more&quot;
+  icon=&quot;far fa-arrow-right&quot;
+  iconPos=&quot;right&quot;
+  [link]=&quot;true&quot;
+/&gt;
+</code></pre></div><h2><a href="https://primeng.org/button">Floating action button</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  icon=&quot;far fa-check&quot;
+  styleClass=&quot;--floating --large&quot;
+/&gt;
+</code></pre></div><h2><a href="https://primeng.org/radiobutton">Radio button</a></h2>
+<p>If tips or validations are needed, to be preferably used with <code>&lt;inf-input-wrapper&gt;</code></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-radiobutton-list --row&quot;&gt;
+  &lt;p-radioButton
+    value=&quot;Volkswagen&quot;
+    [(ngModel)]=&quot;car&quot;
+    label=&quot;Volkswagen&quot;
+  /&gt;
+  &lt;p-radioButton
+    value=&quot;Porsche&quot;
+    [(ngModel)]=&quot;car&quot;
+    label=&quot;Porsche&quot;
+  /&gt;
+&lt;/div&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-radiobutton-list&quot;&gt;
+  &lt;p-radioButton
+    value=&quot;Apple&quot;
+    [(ngModel)]=&quot;fruit&quot;
+    label=&quot;Apple&quot;
+  /&gt;
+  &lt;p-radioButton
+    value=&quot;Banana&quot;
+    [(ngModel)]=&quot;fruit&quot;
+    label=&quot;Banana&quot;
+  /&gt;
+&lt;/div&gt;
+</code></pre></div><h2><a href="https://primeng.org/inputtextarea">Text area</a></h2>
+<p>If tips or validations are needed, to be preferably used with <code>&lt;inf-input-wrapper&gt;</code></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;textarea
+  pInputTextarea
+  placeholder=&quot;Your message&quot;
+&gt;&lt;/textarea&gt;
+</code></pre></div><h2><a href="https://primeng.org/accordion">Accordion, FAQ</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-accordion
+  [multiple]=&quot;true&quot;
+  [activeIndex]=&quot;[0]&quot;
+  styleClass=&quot;p-accordion--faq&quot;
+&gt;
+  &lt;p-accordionTab /&gt;
+  &lt;p-accordionTab /&gt;
+&lt;/p-accordion&gt;
+</code></pre></div><h2><a href="https://primeng.org/tooltip">Tooltip</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;button
+  pButton
+  class=&quot;tooltip-icon&quot;
+  pTooltip=&quot;Plain Tooltip Text&quot;
+  tooltipPosition=&quot;right&quot;
+  label=&quot;?&quot;
+  tooltipEvent=&quot;focus&quot;
+&gt;&lt;/button&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;button
+  pButton
+  class=&quot;tooltip-icon&quot;
+  pTooltip=&quot;&lt;h5 class=&#39;p-tooltip-title&#39;&gt;Title tooltip&lt;/h5&gt;
+    &lt;p&gt;This is a big tooltip, here you can add a title, a description and a link&lt;/p&gt;
+    &lt;a class=&#39;p-button p-button-link&#39; href=&#39;https://google.com&#39; target=&#39;_blank&#39; rel=&#39;noopener&#39;&gt;Link&lt;/a&gt;&quot;
+  tooltipEvent=&quot;focus&quot;
+  [hideDelay]=&quot;150&quot;
+  [escape]=&quot;false&quot;
+  label=&quot;?&quot;
+&gt;&lt;/button&gt;
+</code></pre></div><p>Note: hideDelay is mandatory when the tooltip has an html template such as in the 2nd example</p>
+<h2><a href="https://primeng.org/checkbox">Checkbox</a></h2>
+<p>If tips or validations are needed, to be preferably used with <code>&lt;inf-input-wrapper&gt;</code></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-checkbox-list&quot;&gt;
+  &lt;p-checkbox
+    [(ngModel)]=&quot;soccerChecked&quot;
+    [binary]=&quot;true&quot;
+    label=&quot;Soccer&quot;
+  /&gt;
+  &lt;p-checkbox
+    [(ngModel)]=&quot;golfChecked&quot;
+    [binary]=&quot;true&quot;
+    label=&quot;Golf&quot;
+  /&gt;
+&lt;/div&gt;
+</code></pre></div><h2><a href="https://primeng.org/chips">Search (input fields)</a></h2>
+<p>Can be a simple autocomplete. Should be used with infAutocomplete &amp;
+infOverlay directives.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-autoComplete
+  #ac1
+  [infAutocomplete]=&quot;dataToFilter&quot;
+  [infOverlay]=&quot;ac1&quot;
+  [(ngModel)]=&quot;selectedItem1&quot;
+  [ngModelOptions]=&quot;{ standalone: true }&quot;
+  (onSelect)=&quot;select($event)&quot;
+  placeholder=&quot;Country&quot;
+/&gt;</code></pre></div><h2><a href="https://primeng.org/stepper">Horizontal Stepper</a></h2>
+<p>Horizontal stepper should be used with infStepper directive to manage the focus on the active step in the stepper.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-stepper
+  infStepper
+  [(activeStep)]=&quot;activeHorizontalIndex&quot;
+&gt;
+  &lt;p-stepperPanel&gt;
+    &lt;ng-template
+      pTemplate=&quot;header&quot;
+      let-index=&quot;index&quot;
+      let-onClick=&quot;onClick&quot;
+    &gt;
+      &lt;button
+        type=&quot;button&quot;
+        class=&quot;p-stepper-header-title&quot;
+        [ngClass]=&quot;{ &#39;p-valid&#39;: horizontalStepValidations[index] }&quot;
+        (click)=&quot;clickOnHorizontalStepNumber(onClick, index)&quot;
+      &gt;
+        &lt;span&gt;Step 1&lt;/span&gt;
+        &lt;small&gt;Subtitle 1&lt;/small&gt;
+      &lt;/button&gt;
+    &lt;/ng-template&gt;
+    &lt;ng-template
+      pTemplate=&quot;content&quot;
+      let-nextCallback=&quot;nextCallback&quot;
+    &gt;
+      &lt;div class=&quot;p-stepper-header-title-mobile&quot;&gt;
+        &lt;span&gt;Step 1&lt;/span&gt;
+        &lt;small&gt;Subtitle 1&lt;/small&gt;
+      &lt;/div&gt;
+      .....
+      &lt;div class=&quot;button-group&quot;&gt;
+        &lt;p-button
+          (click)=&quot;moveToNextHorizontalStep(nextCallback)&quot;
+          label=&quot;Next&quot;
+        /&gt;
+      &lt;/div&gt;
+    &lt;/ng-template&gt;
+  &lt;/p-stepperPanel&gt;
+&lt;/p-stepper&gt;</code></pre></div><h2><a href="https://primeng.org/chips">Status/Chips</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-chip label=&quot;New&quot; class=&quot;default&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-chip label=&quot;Error&quot; icon=&quot;fa-regular fa-warning&quot; styleClass=&quot;p-chip--error&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-chip label=&quot;Success&quot; icon=&quot;fa-regular fa-check&quot; styleClass=&quot;p-chip--success&quot; /&gt;
+</code></pre></div><h2><a href="https://primeng.org/skeleton">Skeleton</a></h2>
+<p><strong>Examples</strong></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-skeleton /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--small&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-skeleton class=&quot;p-skeleton--h1&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--h2&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--h3&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--h4&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--h5&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--h6&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-skeleton-group&quot;&gt;
+  &lt;p-skeleton /&gt;
+  &lt;p-skeleton /&gt;
+  &lt;p-skeleton /&gt;
+  &lt;p-skeleton width=&quot;80%&quot; /&gt;
+&lt;/div&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-skeleton class=&quot;p-skeleton--avatar-small&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--avatar&quot; /&gt;
+&lt;p-skeleton class=&quot;p-skeleton--avatar-large&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-skeleton height=&quot;100px&quot; class=&quot;p-skeleton--image&quot; /&gt;
+&lt;p-skeleton height=&quot;200px&quot; class=&quot;p-skeleton--image&quot; /&gt;
+&lt;p-skeleton height=&quot;300px&quot; class=&quot;p-skeleton--image&quot; /&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-card-list --fluid&quot;&gt;
+  &lt;p-skeleton class=&quot;p-skeleton--card&quot; /&gt;
+  &lt;p-skeleton class=&quot;p-skeleton--card&quot; /&gt;
+&lt;/div&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div style=&quot;width: 100%;&quot;&gt;
+  &lt;!-- Styling wrapper div --&gt;
+  &lt;p-skeleton  height=&quot;200px&quot; width=&quot;200px&quot; shape=&quot;circle&quot; /&gt;
+&lt;/div&gt;
+</code></pre></div><h2><a href="https://primeng.org/table">Table</a></h2>
+<p>Should be used with the infScrollDetect directive.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-table
+  infScrollDetect=&quot;.p-datatable-wrapper&quot;
+  dataKey=&quot;user&quot;
+&gt;
+&lt;/p-table&gt;
+</code></pre></div><h2><a href="https://primeng.org/table#expand">Table (expand / collapse)</a></h2>
+<p>Should be used with the infScrollDetect directive.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-table
+  infScrollDetect=&quot;.p-datatable-wrapper&quot;
+  dataKey=&quot;user&quot;
+&gt;
+  &lt;ng-template
+    pTemplate=&quot;body&quot;
+    let-expanded=&quot;expanded&quot;
+  &gt;
+  &lt;/ng-template&gt;
+  &lt;ng-template
+    pTemplate=&quot;rowexpansion&quot;
+  &gt;
+  &lt;/ng-template&gt;
+&lt;/p-table&gt;
+</code></pre></div><h2><a href="https://primeng.org/table#reorder">Table (draggable / reorderable rows)</a></h2>
+<p>Should be used with the infScrollDetect directive on the table <code>&lt;table&gt;</code> AND the infReorderableRow directive on the row <code>&lt;tr&gt;</code> .</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-table
+    infScrollDetect=&quot;.p-datatable-wrapper&quot;
+  [value]=&quot;users&quot;
+  [reorderableColumns]=&quot;true&quot;
+&gt;
+&lt;ng-template
+  pTemplate=&quot;header&quot;
+&gt;
+  &lt;tr&gt;
+    &lt;th class=&quot; cell--sticky&quot;&gt;
+      &lt;span class=&quot;p-datatable-reorderableheader&quot;&gt;&lt;/span&gt;
+    &lt;/th&gt;
+    &lt;th class=&quot;cell--sticky&quot;&gt;
+    &lt;/th&gt;
+  &lt;/tr&gt;
+&lt;/ng-template&gt;
+&lt;ng-template
+  pTemplate=&quot;body&quot;
+  let-index=&quot;rowIndex&quot;
+&gt;
+  &lt;tr infReorderableRow [pReorderableRow]=&quot;index&quot;&gt;
+    &lt;td&gt;
+      &lt;button
+      class=&quot;fas fa-grip-vertical&quot;
+      pReorderableRowHandle
+    &gt;&lt;/button&gt;
+    &lt;/td&gt;
+    &lt;td&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/ng-template&gt;
+&lt;/p-table&gt;</code></pre></div><h2><a href="https://primeng.org/inputswitch">Toggle / Switch</a></h2>
+<p>Can be used with the LabelText Directive</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-inputSwitch
+  inputId=&quot;input2&quot;
+  infLabelText=&quot;This is a right label&quot;
+  infHasLabelRight
+  [(ngModel)]=&quot;valueExemple2&quot;
+/&gt;
+</code></pre></div><h2><a href="https://primeng.org/dialog">Popup / Dialog</a></h2>
+<p>Can be used with the infPopupDialogSeverity directive to change styles</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-button
+  (click)=&quot;visible = !visible&quot;
+  icon=&quot;far fa-icons&quot;
+  label=&quot;With close icon&quot;
+  infPopupDialogSeverity=&quot;warning&quot;
+&gt;&lt;/p-button&gt;
+&lt;p-dialog
+  [(visible)]=&quot;visible&quot;
+  [draggable]=&quot;false&quot;
+  [resizable]=&quot;false&quot;
+  [dismissableMask]=&quot;true&quot;
+  [modal]=&quot;true&quot;
+&gt;
+  &lt;ng-template pTemplate=&quot;footer&quot;&gt;
+    &lt;p-button
+      (click)=&quot;visible = false&quot;
+      label=&quot;Button&quot;
+      [outlined]=&quot;true&quot;
+    &gt;&lt;/p-button&gt;
+    &lt;p-button
+      (click)=&quot;visible = false&quot;
+      label=&quot;Button&quot;
+      pAutoFocus
+      [autofocus]=&quot;true&quot;
+    &gt;&lt;/p-button&gt;
+  &lt;/ng-template&gt;
+&lt;/p-dialog&gt;
+</code></pre></div><h2>List</h2>
+<p>This is pure html.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;ul class=&quot;listbox&quot;&gt;
+  &#64;for (item of items; track item) {
+    &lt;li class=&quot;listbox-item&quot;&gt;
+      &lt;span class=&quot;listbox-item-content&quot;&gt;
+        {{ item.label }} {{ item.value }}
+      &lt;/span&gt;
+    &lt;/li&gt;
+  }
+&lt;/ul&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;ul class=&quot;listbox&quot;&gt;
+  &#64;for (item of items; track item) {
+    &lt;li class=&quot;listbox-item&quot;&gt;
+      &lt;i class=&quot;fa fa-face-laugh&quot;&gt;&lt;/i&gt;
+      &lt;span class=&quot;listbox-item-content&quot;&gt;
+        {{ item.label }} {{ item.value }}
+      &lt;/span&gt;
+    &lt;/li&gt;
+  }
+&lt;/ul&gt;
+</code></pre></div><h2><a href="https://primeng.org/progressbar">Progress Bar</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-progressBar-wrapper&quot;&gt;
+  &lt;p-progressBar
+    [showValue]=&quot;false&quot;
+    [value]=&quot;50&quot;
+  /&gt;
+  &lt;label&gt;Loading...&lt;/label&gt;
+&lt;/div&gt;</code></pre></div><b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-progressBar-wrapper&quot;&gt;
+  &lt;p-progressBar
+    mode=&quot;indeterminate&quot;
+    [value]=&quot;50&quot;
+  /&gt;
+  &lt;label&gt;Loading...&lt;/label&gt;
+&lt;/div&gt;</code></pre></div><p>OR</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;div class=&quot;p-progressBar-wrapper&quot;&gt;
+  &lt;inf-loader loadingText=&quot;Loading...&quot; /&gt;
+&lt;/div&gt;
+</code></pre></div><h2><a href="https://primeng.org/sidebar">Sheet / Sidebar</a></h2>
+<p>Should be used with infSwipe directive AND infScrollDetect directive</p>
+<p><strong>Right sheet Example (bottom on mobile)</strong></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-sidebar
+  #sidebar
+  infSwipe
+  [(visible)]=&quot;sidebarVisible&quot;
+  [infScrollDetect]=&quot;sidebar&quot;
+  [modal]=&quot;true&quot;
+  [dismissible]=&quot;true&quot;
+&gt;
+&lt;/p-sidebar&gt;
+</code></pre></div><p><strong>Mobile navigation Example (right on mobile)</strong></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-sidebar
+  #sidebar
+  [infScrollDetect]=&quot;sidebar&quot;
+  [(visible)]=&quot;isMobileNavVisible&quot;
+  infSwipe
+  styleClass=&quot;mobile-navigation&quot;
+&gt;
+  &lt;inf-mega-menu-mobile /&gt;
+  ...
+&lt;/p-sidebar&gt;
+</code></pre></div><h2><a href="https://primeng.org/card">Tile (card)</a></h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none">&lt;p-card
+  header=&quot;Title section&quot;
+  subheader=&quot;Secondary text&quot;
+&gt;
+  &lt;ng-template pTemplate=&quot;header&quot;&gt;
+    &#64;if(isNew) {
+    &lt;p-chip
+      label=&quot;New&quot;
+    &gt;&lt;/p-chip&gt;
+    }
+    &lt;img
+      alt=&quot;Card&quot;
+      class=&quot;p-card-img&quot;
+      src=&quot;assets/images/infrabel-worker.jpg&quot;
+    /&gt;
+    &lt;div class=&quot;p-card-date&quot;&gt;{{ date | date : &#39;dd-MM-YYYY&#39; }}&lt;/div&gt;
+    &#64;if(tags) {
+      &lt;div class=&quot;p-tag-container&quot;&gt;
+        &lt;div class=&quot;p-tag-list&quot;&gt;
+          &#64;for(tag of tags; track tag) {
+            &lt;p-tag [value]=&quot;tag.label&quot; class=&quot;p-highlight&quot;&gt;
+              &#64;if (tag.icon) {
+                &lt;i [class]=&quot;tag.icon&quot;&gt;&lt;/i&gt;
+              }
+            &lt;/p-tag&gt;
+          }
+        &lt;/div&gt;
+      &lt;/div&gt;
+    }
+  &lt;/ng-template&gt;
+
+  &lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.&lt;/p&gt;
+
+  &lt;ng-template pTemplate=&quot;footer&quot;&gt;
+    &lt;p-button
+      label=&quot;Action 2&quot;
+      [outlined]=&quot;true&quot;
+      (click)=&quot;clickBtn()&quot;
+    &gt;&lt;/p-button&gt;
+    &lt;p-button
+      label=&quot;Action 1&quot;
+      (click)=&quot;clickBtn()&quot;
+    &gt;&lt;/p-button&gt;
+  &lt;/ng-template&gt;
+&lt;/p-card&gt;
+</code></pre></div>
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'additional-page';
+            var COMPODOC_CURRENT_PAGE_URL = 'primeng-components.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

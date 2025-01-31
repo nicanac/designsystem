@@ -1,0 +1,110 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Check Box -->
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p-checkbox
+        [(ngModel)]="soccerChecked"
+        [binary]="true"
+        label="Soccer"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="golfChecked"
+        [binary]="true"
+        label="Golf"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="rugbyChecked"
+        [binary]="true"
+        label="Rugby"
+      ></p-checkbox>
+    </div>
+  </div>
+  <div class="section-box">
+    <p-checkbox
+      [(ngModel)]="firstSimpleCheckboxChecked"
+      [binary]="true"
+    ></p-checkbox>
+  </div>
+
+  <div class="section-box">
+    <div class="p-checkbox-list">
+      <p-checkbox
+        [(ngModel)]="thirdSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled checked"
+        [disabled]="true"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="fourthSimpleCheckboxChecked"
+        [binary]="true"
+        label="Disabled unchecked"
+        [disabled]="true"
+      ></p-checkbox>
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p class="p-checkbox-list-label">Select some fruits</p>
+      <p-checkbox
+        [(ngModel)]="appleChecked"
+        [binary]="true"
+        label="Apple"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="bananaChecked"
+        [binary]="true"
+        label="Banana"
+      ></p-checkbox>
+      <p-checkbox
+        [(ngModel)]="cherryChecked"
+        [binary]="true"
+        label="Cherry"
+      ></p-checkbox>
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmitFlowers()"
+    >
+      <inf-input-wrapper
+        labelText="Select some flowers"
+        labelFor="flowerSelector"
+        errorText="Uhoh! You should select something"
+        [isCustomDirty]="form.controls['flowers'].dirty"
+        [isCustomValid]="form.controls['selectedFlowers'].valid"
+      >
+        <div
+          class="p-checkbox-list"
+          formArray="'flowers'"
+        >
+          <div
+            *ngFor="let control of getControls()"
+            [formGroup]="control"
+          >
+            <p-checkbox
+              formControlName="checkbox"
+              [label]="control.controls['text'].value"
+              [binary]="true"
+            ></p-checkbox>
+          </div>
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!form.valid"
+        >
+          Submit
+        </p-button>
+      </div>
+      <span>Submitted flowers: {{ submittedFlowers }}</span>
+    </form>
+  </div>
+</section>
+

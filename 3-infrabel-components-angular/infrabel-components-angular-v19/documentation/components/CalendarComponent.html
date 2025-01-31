@@ -1,0 +1,4127 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CalendarComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Represents a calendar component.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+                <code>ControlValueAccessor</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                            <code>DatePipe</code>
+                                <code><a href="../components/CalendarComponent.html" target="_self" >{
+    provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() &#x3D;&gt; CalendarComponent), multi: true,
+}</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>inf-calendar</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>Button</code>
+                                <code><a href="../directives/CalendarDirective.html" target="_self" >CalendarDirective</a></code>
+                            <code>CalendarModule</code>
+                            <code>DatePipe</code>
+                            <code>FormsModule</code>
+                            <code>InputMaskModule</code>
+                            <code>NgClass</code>
+                            <code>OverlayPanelModule</code>
+                                <code><a href="../directives/OverlayDirective.html" target="_self" >OverlayDirective</a></code>
+                            <code>ReactiveFormsModule</code>
+                            <code>TranslocoDirective</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./calendar.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./calendar.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Protected</span>
+                                <a href="#el" >el</a>
+                            </li>
+                            <li>
+                                <a href="#focus" >focus</a>
+                            </li>
+                            <li>
+                                <a href="#inputId" >inputId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#inputMaskField" >inputMaskField</a>
+                            </li>
+                            <li>
+                                <a href="#isDoneButtonDisabled" >isDoneButtonDisabled</a>
+                            </li>
+                            <li>
+                                <a href="#onChange" >onChange</a>
+                            </li>
+                            <li>
+                                <a href="#onTouched" >onTouched</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#overlayPanel" >overlayPanel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#selectedInputValue" >selectedInputValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Optional</span>
+                                <a href="#selectedValue" >selectedValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#spanElement" >spanElement</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cancel" >cancel</a>
+                            </li>
+                            <li>
+                                <a href="#determineSpanInputStyleClass" >determineSpanInputStyleClass</a>
+                            </li>
+                            <li>
+                                <a href="#done" >done</a>
+                            </li>
+                            <li>
+                                <a href="#isRangeSelection" >isRangeSelection</a>
+                            </li>
+                            <li>
+                                <a href="#isSingleSelection" >isSingleSelection</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onDateSelectInCalendar" >onDateSelectInCalendar</a>
+                            </li>
+                            <li>
+                                <a href="#onHide" >onHide</a>
+                            </li>
+                            <li>
+                                <a href="#onInputBlur" >onInputBlur</a>
+                            </li>
+                            <li>
+                                <a href="#onInputComplete" >onInputComplete</a>
+                            </li>
+                            <li>
+                                <a href="#onInputFocus" >onInputFocus</a>
+                            </li>
+                            <li>
+                                <a href="#onInputKeydown" >onInputKeydown</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#onOutsideClick" >onOutsideClick</a>
+                            </li>
+                            <li>
+                                <a href="#registerOnChange" >registerOnChange</a>
+                            </li>
+                            <li>
+                                <a href="#registerOnTouched" >registerOnTouched</a>
+                            </li>
+                            <li>
+                                <a href="#setDisabledState" >setDisabledState</a>
+                            </li>
+                            <li>
+                                <a href="#showPanel" >showPanel</a>
+                            </li>
+                            <li>
+                                <a href="#writeValue" >writeValue</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#defaultDate" >defaultDate</a>
+                            </li>
+                            <li>
+                                <a href="#disabled" >disabled</a>
+                            </li>
+                            <li>
+                                <a href="#disabledDates" >disabledDates</a>
+                            </li>
+                            <li>
+                                <a href="#disabledDays" >disabledDays</a>
+                            </li>
+                            <li>
+                                <a href="#formControl" >formControl</a>
+                            </li>
+                            <li>
+                                <a href="#inputStyleClass" >inputStyleClass</a>
+                            </li>
+                            <li>
+                                <a href="#maxDate" >maxDate</a>
+                            </li>
+                            <li>
+                                <a href="#minDate" >minDate</a>
+                            </li>
+                            <li>
+                                <a href="#model" >model</a>
+                            </li>
+                            <li>
+                                <a href="#name" >name</a>
+                            </li>
+                            <li>
+                                <a href="#numberOfMonths" >numberOfMonths</a>
+                            </li>
+                            <li>
+                                <a href="#placeholder" >placeholder</a>
+                            </li>
+                            <li>
+                                <a href="#selectionMode" >selectionMode</a>
+                            </li>
+                            <li>
+                                <a href="#showSeconds" >showSeconds</a>
+                            </li>
+                            <li>
+                                <a href="#showTime" >showTime</a>
+                            </li>
+                            <li>
+                                <a href="#timeOnly" >timeOnly</a>
+                            </li>
+                            <li>
+                                <a href="#inputId" >inputId</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#onBlur" >onBlur</a>
+                            </li>
+                            <li>
+                                <a href="#onClose" >onClose</a>
+                            </li>
+                            <li>
+                                <a href="#onComplete" >onComplete</a>
+                            </li>
+                            <li>
+                                <a href="#onFocus" >onFocus</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#document:click" >document:click</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#showTime" >showTime</a>
+                                </li>
+                                <li>
+                                    <a href="#showSeconds" >showSeconds</a>
+                                </li>
+                                <li>
+                                    <a href="#dateFormat" >dateFormat</a>
+                                </li>
+                                <li>
+                                    <a href="#hourFormat" >hourFormat</a>
+                                </li>
+                                <li>
+                                    <a href="#selectionMode" >selectionMode</a>
+                                </li>
+                                <li>
+                                    <a href="#mask" >mask</a>
+                                </li>
+                                <li>
+                                    <a href="#valid" >valid</a>
+                                </li>
+                                <li>
+                                    <a href="#dateTimePlaceholder" >dateTimePlaceholder</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(datePipe: DatePipe)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="217" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:217</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Creates a new instance of the CalendarComponent class.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>datePipe</td>
+                                                  
+                                                        <td>
+                                                                    <code>DatePipe</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>The DatePipe service.</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="defaultDate"></a>
+                        <b>defaultDate</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="115" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:115</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The default date for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabled"></a>
+                        <b>disabled</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="120" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:120</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Indicates whether the calendar component is disabled.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabledDates"></a>
+                        <b>disabledDates</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Date[]</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="105" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:105</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The disabled dates for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabledDays"></a>
+                        <b>disabledDays</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[]</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:110</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The disabled days of the week for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="formControl"></a>
+                        <b>formControl</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormControl</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="135" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:135</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The form control for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="inputStyleClass"></a>
+                        <b>inputStyleClass</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="130" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:130</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The CSS class for the input field of the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="maxDate"></a>
+                        <b>maxDate</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="95" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:95</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The maximum selectable date for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="minDate"></a>
+                        <b>minDate</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="90" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:90</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The minimum selectable date for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="model"></a>
+                        <b>model</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>NgModel</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="140" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:140</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The model for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="name"></a>
+                        <b>name</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:80</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The name of the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="numberOfMonths"></a>
+                        <b>numberOfMonths</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:100</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The number of months to display in the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="placeholder"></a>
+                        <b>placeholder</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:85</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>The placeholder text for the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="selectionMode"></a>
+                        <b>selectionMode</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;single&quot; | &quot;range&quot; | undefined</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="314" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:314</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets the selection mode of the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showSeconds"></a>
+                        <b>showSeconds</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="339" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:339</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets whether the seconds are shown in the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showTime"></a>
+                        <b>showTime</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="328" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:328</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets whether the time is shown in the calendar component.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="timeOnly"></a>
+                        <b>timeOnly</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="125" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:125</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Indicates whether the calendar component should display time only.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="inputId"></a>
+                        <b>inputId</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>undefined</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="164" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:164</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>.* The id of the input</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onBlur"></a>
+                        <b>onBlur</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;Event&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="145" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:145</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitted when the calendar component loses focus.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onClose"></a>
+                        <b>onClose</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;Event&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="155" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:155</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitted when the calendar component is closed.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onComplete"></a>
+                        <b>onComplete</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;any&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="160" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:160</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitted when the calendar component is completed.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onFocus"></a>
+                        <b>onFocus</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;Event&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:150</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Event emitted when the calendar component gains focus.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="document:click"></a>
+                    <span class="name">
+                        <span ><b>document:click</b></span>
+                        <a href="#document:click"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>document:click(event: MouseEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="352"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:352</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when there is a click outside of the input and the popup of calendar.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The mouse event</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancel"></a>
+                    <span class="name">
+                        <span ><b>cancel</b></span>
+                        <a href="#cancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="481"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:481</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cancels the selection in the calendar component.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="determineSpanInputStyleClass"></a>
+                    <span class="name">
+                        <span ><b>determineSpanInputStyleClass</b></span>
+                        <a href="#determineSpanInputStyleClass"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>determineSpanInputStyleClass()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="554"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:554</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Determines the CSS class for the span and input elements.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>The CSS class.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="done"></a>
+                    <span class="name">
+                        <span ><b>done</b></span>
+                        <a href="#done"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>done()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="493"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:493</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Completes the selection in the calendar component.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isRangeSelection"></a>
+                    <span class="name">
+                        <span ><b>isRangeSelection</b></span>
+                        <a href="#isRangeSelection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isRangeSelection()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="546"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:546</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the selection mode is &#39;range&#39;.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the selection mode is &#39;range&#39;, false otherwise.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSingleSelection"></a>
+                    <span class="name">
+                        <span ><b>isSingleSelection</b></span>
+                        <a href="#isSingleSelection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isSingleSelection()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="538"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:538</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Checks if the selection mode is &#39;single&#39;.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True if the selection mode is &#39;single&#39;, false otherwise.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="472"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:472</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initializes the calendar component.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onDateSelectInCalendar"></a>
+                    <span class="name">
+                        <span ><b>onDateSelectInCalendar</b></span>
+                        <a href="#onDateSelectInCalendar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onDateSelectInCalendar(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="505"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:505</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when a date is selected in the calendar.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The selected date.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onHide"></a>
+                    <span class="name">
+                        <span ><b>onHide</b></span>
+                        <a href="#onHide"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onHide(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="407"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:407</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when the overlay panel is hidden.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onInputBlur"></a>
+                    <span class="name">
+                        <span ><b>onInputBlur</b></span>
+                        <a href="#onInputBlur"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onInputBlur(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="428"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:428</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when the input loses focus.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onInputComplete"></a>
+                    <span class="name">
+                        <span ><b>onInputComplete</b></span>
+                        <a href="#onInputComplete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onInputComplete(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="415"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:415</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when the input is completed.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onInputFocus"></a>
+                    <span class="name">
+                        <span ><b>onInputFocus</b></span>
+                        <a href="#onInputFocus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onInputFocus(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="437"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:437</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when the input gains focus.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onInputKeydown"></a>
+                    <span class="name">
+                        <span ><b>onInputKeydown</b></span>
+                        <a href="#onInputKeydown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onInputKeydown(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="446"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:446</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for keydown events on the input.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onOutsideClick"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>onOutsideClick</b></span>
+                        <a href="#onOutsideClick"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onOutsideClick(event: MouseEvent)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="352"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:352</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Event handler for when there is a click outside of the input and the popup of calendar.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>MouseEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The mouse event</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registerOnChange"></a>
+                    <span class="name">
+                        <span ><b>registerOnChange</b></span>
+                        <a href="#registerOnChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>registerOnChange(fn: (value: Date | Date[] | undefined) => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="383"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:383</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Registers a callback function to be called when the value changes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fn</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The callback function.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="registerOnTouched"></a>
+                    <span class="name">
+                        <span ><b>registerOnTouched</b></span>
+                        <a href="#registerOnTouched"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>registerOnTouched(fn: (value: Date | Date[] | undefined) => void)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="391"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:391</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Registers a callback function to be called when the control is touched.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fn</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The callback function.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setDisabledState"></a>
+                    <span class="name">
+                        <span ><b>setDisabledState</b></span>
+                        <a href="#setDisabledState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setDisabledState(isDisabled: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="399"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:399</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sets the disabled state of the calendar component.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>isDisabled</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>True to disable the component, false otherwise.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showPanel"></a>
+                    <span class="name">
+                        <span ><b>showPanel</b></span>
+                        <a href="#showPanel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>showPanel(event: Event)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="527"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:527</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Shows the overlay panel of the calendar component.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event object.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="writeValue"></a>
+                    <span class="name">
+                        <span ><b>writeValue</b></span>
+                        <a href="#writeValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>writeValue(value: Date | Date[] | undefined)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="374"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:374</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Writes a new value to the calendar component.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>Date | Date[] | undefined</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The new value.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="el"></a>
+                    <span class="name">
+                            <span class="modifier">Protected</span>
+                        <span ><b>el</b></span>
+                        <a href="#el"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ElementRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="200" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:200</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="focus"></a>
+                    <span class="name">
+                        <span ><b>focus</b></span>
+                        <a href="#focus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>boolean | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="169" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:169</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the calendar component has focus.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="inputId"></a>
+                    <span class="name">
+                        <span ><b>inputId</b></span>
+                        <a href="#inputId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>undefined</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="164" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:164</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>.* The id of the input</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="inputMaskField"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>inputMaskField</b></span>
+                        <a href="#inputMaskField"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>InputMask</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;refinputfield&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:70</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reference to the input field.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDoneButtonDisabled"></a>
+                    <span class="name">
+                        <span ><b>isDoneButtonDisabled</b></span>
+                        <a href="#isDoneButtonDisabled"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="184" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:184</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The disabled done button switch of the calendar component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onChange"></a>
+                    <span class="name">
+                        <span ><b>onChange</b></span>
+                        <a href="#onChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="191" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:191</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Callback function that is called when the value changes.</p>
+</div>
+                </td>
+            </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description">
+                                <b>Parameters :</b>
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                    <td>value</td>
+                                                    <td>
+                                                            <code><ul>
+<li>The new value, which can be a single Date, an array of Date, or undefined.</li>
+</ul>
+</code>
+                                                    </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </td>
+                </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onTouched"></a>
+                    <span class="name">
+                        <span ><b>onTouched</b></span>
+                        <a href="#onTouched"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/function" target="_blank" >function</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="198" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:198</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Callback function that is called when the value is touched.</p>
+</div>
+                </td>
+            </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description">
+                                <b>Parameters :</b>
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                    <td>value</td>
+                                                    <td>
+                                                            <code><ul>
+<li>The touched value, which can be a single Date, an array of Date, or undefined.</li>
+</ul>
+</code>
+                                                    </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                        </div>
+                    </td>
+                </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="overlayPanel"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>overlayPanel</b></span>
+                        <a href="#overlayPanel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>OverlayPanel</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;refoverlaypanel&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reference to the overlay panel.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedInputValue"></a>
+                    <span class="name">
+                            <span class="modifier">Optional</span>
+                        <span ><b>selectedInputValue</b></span>
+                        <a href="#selectedInputValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="179" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:179</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The selected input value of the calendar component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedValue"></a>
+                    <span class="name">
+                            <span class="modifier">Optional</span>
+                        <span ><b>selectedValue</b></span>
+                        <a href="#selectedValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Date | Date[]</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="174" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:174</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The selected value of the calendar component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spanElement"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>spanElement</b></span>
+                        <a href="#spanElement"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;refspanelement&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:65</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reference to the span element.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showTime"></a>
+                        <span class="name"><b>showTime</b><a href="#showTime"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>showTime()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="238" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:238</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets whether the time is shown in the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>showTime(showTime: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="328" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:328</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets whether the time is shown in the calendar component.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                        <td>Description</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>showTime</td>
+                                                    
+                                                            <td>
+                                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                            <td>
+                                                                    <ul>
+<li>True to show the time, false otherwise.</li>
+</ul>
+
+                                                            </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="showSeconds"></a>
+                        <span class="name"><b>showSeconds</b><a href="#showSeconds"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>showSeconds()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="246" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:246</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets whether the seconds are shown in the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>showSeconds(showSeconds: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="339" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:339</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets whether the seconds are shown in the calendar component.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                        <td>Description</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>showSeconds</td>
+                                                    
+                                                            <td>
+                                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                            <td>
+                                                                    <ul>
+<li>True to show the seconds, false otherwise.</li>
+</ul>
+
+                                                            </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="dateFormat"></a>
+                        <span class="name"><b>dateFormat</b><a href="#dateFormat"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>dateFormat()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="254" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:254</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the date format of the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="hourFormat"></a>
+                        <span class="name"><b>hourFormat</b><a href="#hourFormat"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>hourFormat()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="262" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:262</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the hour format of the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="selectionMode"></a>
+                        <span class="name"><b>selectionMode</b><a href="#selectionMode"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>selectionMode()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="270" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:270</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the selection mode of the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>&quot;single&quot; | &quot;range&quot;</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>selectionMode(value: "single" | "range" | undefined)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="314" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:314</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets the selection mode of the calendar component.</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                        <td>Description</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>value</td>
+                                                    
+                                                            <td>
+                                                                        <code>&quot;single&quot; | &quot;range&quot; | undefined</code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                            <td>
+                                                                    <ul>
+<li>The selection mode.</li>
+</ul>
+
+                                                            </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="mask"></a>
+                        <span class="name"><b>mask</b><a href="#mask"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>mask()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="278" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:278</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the mask for the calendar component.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="valid"></a>
+                        <span class="name"><b>valid</b><a href="#valid"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>valid()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="286" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:286</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets whether the form control is valid.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="dateTimePlaceholder"></a>
+                        <span class="name"><b>dateTimePlaceholder</b><a href="#dateTimePlaceholder"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>dateTimePlaceholder()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="294" class="link-to-prism">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts:294</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Gets the placeholder text for the date and time input.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+  forwardRef,
+  inject,
+  input,
+} from &#x27;@angular/core&#x27;;
+import { DatePipe, NgClass } from &#x27;@angular/common&#x27;;
+import {
+  FormControl,
+  FormsModule,
+  NgModel,
+  ReactiveFormsModule,
+} from &#x27;@angular/forms&#x27;;
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from &#x27;@angular/forms&#x27;;
+import { InputMask, InputMaskModule } from &#x27;primeng/inputmask&#x27;;
+import { CalendarModule } from &#x27;primeng/calendar&#x27;;
+import { OverlayPanel, OverlayPanelModule } from &#x27;primeng/overlaypanel&#x27;;
+import { Button } from &#x27;primeng/button&#x27;;
+import { CalendarDirective } from &#x27;../calendar/calendar.directive&#x27;;
+import { OverlayDirective } from &#x27;../overlay/overlay.directive&#x27;;
+import { TranslocoDirective } from &#x27;@jsverse/transloco&#x27;;
+
+/**
+ * Represents a calendar component.
+ */
+@Component({
+  selector: &#x27;inf-calendar&#x27;,
+  standalone: true,
+  imports: [
+    Button,
+    CalendarDirective,
+    CalendarModule,
+    DatePipe,
+    FormsModule,
+    InputMaskModule,
+    NgClass,
+    OverlayPanelModule,
+    OverlayDirective,
+    ReactiveFormsModule,
+    TranslocoDirective,
+  ],
+  providers: [
+    DatePipe,
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() &#x3D;&gt; CalendarComponent),
+      multi: true,
+    },
+  ],
+  templateUrl: &#x27;./calendar.component.html&#x27;,
+  styleUrl: &#x27;./calendar.component.scss&#x27;,
+})
+export class CalendarComponent implements OnInit, ControlValueAccessor {
+  /**
+   * Reference to the span element.
+   */
+  @ViewChild(&#x27;refspanelement&#x27;) spanElement!: ElementRef;
+
+  /**
+   * Reference to the input field.
+   */
+  @ViewChild(&#x27;refinputfield&#x27;) inputMaskField!: InputMask;
+
+  /**
+   * Reference to the overlay panel.
+   */
+  @ViewChild(&#x27;refoverlaypanel&#x27;) overlayPanel!: OverlayPanel;
+
+  /**
+   * The name of the calendar component.
+   */
+  @Input() name?: string;
+
+  /**
+   * The placeholder text for the calendar component.
+   */
+  @Input() placeholder?: string;
+
+  /**
+   * The minimum selectable date for the calendar component.
+   */
+  @Input() minDate: Date;
+
+  /**
+   * The maximum selectable date for the calendar component.
+   */
+  @Input() maxDate: Date;
+
+  /**
+   * The number of months to display in the calendar component.
+   */
+  @Input() numberOfMonths &#x3D; 1;
+
+  /**
+   * The disabled dates for the calendar component.
+   */
+  @Input() disabledDates: Date[];
+
+  /**
+   * The disabled days of the week for the calendar component.
+   */
+  @Input() disabledDays: number[];
+
+  /**
+   * The default date for the calendar component.
+   */
+  @Input() defaultDate: Date;
+
+  /**
+   * Indicates whether the calendar component is disabled.
+   */
+  @Input() disabled: boolean;
+
+  /**
+   * Indicates whether the calendar component should display time only.
+   */
+  @Input() timeOnly &#x3D; false;
+
+  /**
+   * The CSS class for the input field of the calendar component.
+   */
+  @Input() inputStyleClass?: string;
+
+  /**
+   * The form control for the calendar component.
+   */
+  @Input() formControl?: FormControl;
+
+  /**
+   * The model for the calendar component.
+   */
+  @Input() model?: NgModel;
+
+  /**
+   * Event emitted when the calendar component loses focus.
+   */
+  @Output() onBlur: EventEmitter&lt;Event&gt; &#x3D; new EventEmitter&lt;Event&gt;();
+
+  /**
+   * Event emitted when the calendar component gains focus.
+   */
+  @Output() onFocus: EventEmitter&lt;Event&gt; &#x3D; new EventEmitter&lt;Event&gt;();
+
+  /**
+   * Event emitted when the calendar component is closed.
+   */
+  @Output() onClose: EventEmitter&lt;Event&gt; &#x3D; new EventEmitter&lt;Event&gt;();
+
+  /**
+   * Event emitted when the calendar component is completed.
+   */
+  @Output() onComplete: EventEmitter&lt;any&gt; &#x3D; new EventEmitter&lt;any&gt;();
+  /**
+   .* The id of the input
+   */
+  inputId &#x3D; input&lt;string&gt;(undefined);
+
+  /**
+   * Indicates whether the calendar component has focus.
+   */
+  focus: boolean | null &#x3D; null;
+
+  /**
+   * The selected value of the calendar component.
+   */
+  selectedValue?: Date | Date[];
+
+  /**
+   * The selected input value of the calendar component.
+   */
+  selectedInputValue?: string;
+
+  /**
+   * The disabled done button switch of the calendar component.
+   */
+  isDoneButtonDisabled &#x3D; true;
+
+  /**
+   * Callback function that is called when the value changes.
+   *
+   * @param {(Date | Date[] | undefined)} value - The new value, which can be a single Date, an array of Date, or undefined.
+   */
+  onChange: (value: Date | Date[] | undefined) &#x3D;&gt; void;
+
+  /**
+   * Callback function that is called when the value is touched.
+   *
+   * @param {(Date | Date[] | undefined)} value - The touched value, which can be a single Date, an array of Date, or undefined.
+   */
+  onTouched: (value: Date | Date[] | undefined) &#x3D;&gt; void;
+
+  protected el &#x3D; inject(ElementRef);
+
+  // Private properties
+  private _showTime &#x3D; false;
+  private _showSeconds &#x3D; false;
+  private _rangeSeparator &#x3D; &#x27; &gt; &#x27;;
+  private _dateTimeSeparator &#x3D; &#x27; | &#x27;;
+  private _dateMask &#x3D; &#x27;99-99-9999&#x27;;
+  private _dateFormat &#x3D; &#x27;dd-MM-yyyy&#x27;;
+  private _hourFormat &#x3D; &#x27;24&#x27;;
+  private _selectionMode: &#x27;single&#x27; | &#x27;range&#x27; &#x3D; &#x27;single&#x27;;
+  private _pattern &#x3D;
+    &#x27;^(?:(\\d{2})\\-(\\d{2})\\-(\\d{4}))?(?:\\s+\\|\\s+)?(?:(\\d{2}):(\\d{2})(?::(\\d{2}))?)?$&#x27;;
+  private _mask &#x3D; this._dateMask;
+  private _currentFormat &#x3D; this._dateFormat;
+  private _strDateTo: string;
+  private _strDateFrom: string;
+  private _lastSelectedValue?: Date | Date[] &#x3D; undefined;
+
+  /**
+   * Creates a new instance of the CalendarComponent class.
+   * @param datePipe - The DatePipe service.
+   */
+  constructor(private datePipe: DatePipe) {
+    this._strDateFrom &#x3D; this.datePipe.transform(
+      new Date(2004, 9, 29),
+      this._dateFormat,
+    );
+    this._strDateTo &#x3D; this.datePipe.transform(
+      new Date(2022, 2, 1),
+      this._dateFormat,
+    );
+  }
+
+  /**
+   * Gets whether the time is shown in the calendar component.
+   * @returns True if the time is shown, false otherwise.
+   */
+  get showTime(): boolean {
+    return this._showTime;
+  }
+
+  /**
+   * Gets whether the seconds are shown in the calendar component.
+   * @returns True if the seconds are shown, false otherwise.
+   */
+  get showSeconds(): boolean {
+    return this._showSeconds;
+  }
+
+  /**
+   * Gets the date format of the calendar component.
+   * @returns The date format.
+   */
+  get dateFormat(): string {
+    return this._dateFormat;
+  }
+
+  /**
+   * Gets the hour format of the calendar component.
+   * @returns The hour format.
+   */
+  get hourFormat(): string {
+    return this._hourFormat;
+  }
+
+  /**
+   * Gets the selection mode of the calendar component.
+   * @returns The selection mode.
+   */
+  get selectionMode(): &#x27;single&#x27; | &#x27;range&#x27; {
+    return this._selectionMode;
+  }
+
+  /**
+   * Gets the mask for the calendar component.
+   * @returns The mask.
+   */
+  get mask(): string {
+    return this._mask;
+  }
+
+  /**
+   * Gets whether the form control is valid.
+   * @returns True if the form control is valid, false otherwise.
+   */
+  get valid(): boolean {
+    return this.formControl?.valid ?? this.model?.valid ?? true;
+  }
+
+  /**
+   * Gets the placeholder text for the date and time input.
+   * @returns The placeholder text.
+   */
+  get dateTimePlaceholder(): string {
+    if (!!this.placeholder) {
+      return this.placeholder;
+    }
+    if (this.isRangeSelection()) {
+      return &#x60;${this._strDateFrom}${this._rangeSeparator}${this._strDateTo}&#x60;;
+    }
+    if (this._showTime) {
+      const strTime &#x3D; this._showSeconds ? &#x27;12:00:00&#x27; : &#x27;12:00&#x27;;
+      return this.timeOnly
+        ? strTime
+        : &#x60;${this._strDateTo}${this._dateTimeSeparator}${strTime}&#x60;;
+    }
+    return this._strDateTo;
+  }
+
+  /**
+   * Sets the selection mode of the calendar component.
+   * @param value - The selection mode.
+   */
+  @Input() set selectionMode(value: &#x27;single&#x27; | &#x27;range&#x27; | undefined) {
+    if (!!value) {
+      this._selectionMode &#x3D; value;
+      this._currentFormat &#x3D; this.dateFormat;
+      this._mask &#x3D; this.isRangeSelection()
+        ? &#x60;${this._dateMask}${this._rangeSeparator}${this._dateMask}&#x60;
+        : this._dateMask;
+    }
+  }
+
+  /**
+   * Sets whether the time is shown in the calendar component.
+   * @param showTime - True to show the time, false otherwise.
+   */
+  @Input() set showTime(showTime: boolean) {
+    this._showTime &#x3D; showTime;
+    if (showTime) {
+      this.formatAndMask(&#x27;HH:mm&#x27;, &#x27;99:99&#x27;);
+    }
+  }
+
+  /**
+   * Sets whether the seconds are shown in the calendar component.
+   * @param showSeconds - True to show the seconds, false otherwise.
+   */
+  @Input() set showSeconds(showSeconds: boolean) {
+    this._showSeconds &#x3D; showSeconds;
+    if (showSeconds) {
+      this._showTime &#x3D; true;
+      this.formatAndMask(&#x27;HH:mm:ss&#x27;, &#x27;99:99:99&#x27;);
+    }
+  }
+
+  /**
+   * Event handler for when there is a click outside of the input and the popup of calendar.
+   * @param event - The mouse event
+   */
+  @HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])
+  onOutsideClick(event: MouseEvent) {
+    if (
+      !this.timeOnly &amp;&amp;
+      this.overlayPanel &amp;&amp;
+      this.overlayPanel.container &amp;&amp;
+      this.inputMaskField &amp;&amp;
+      this.inputMaskField.el.nativeElement
+    ) {
+      const node &#x3D; event.target as Node;
+      if (
+        !this.overlayPanel.container.contains(node) &amp;&amp;
+        !this.inputMaskField.el.nativeElement.contains(node)
+      ) {
+        this.selectedValue &#x3D; this._lastSelectedValue;
+      }
+    }
+  }
+
+  /**
+   * Writes a new value to the calendar component.
+   * @param value - The new value.
+   */
+  writeValue(value: Date | Date[] | undefined): void {
+    this.selectedValue &#x3D; value;
+    this.selectedInputValue &#x3D; this.transform(value);
+  }
+
+  /**
+   * Registers a callback function to be called when the value changes.
+   * @param fn - The callback function.
+   */
+  registerOnChange(fn: (value: Date | Date[] | undefined) &#x3D;&gt; void): void {
+    this.onChange &#x3D; fn;
+  }
+
+  /**
+   * Registers a callback function to be called when the control is touched.
+   * @param fn - The callback function.
+   */
+  registerOnTouched(fn: (value: Date | Date[] | undefined) &#x3D;&gt; void): void {
+    this.onTouched &#x3D; fn;
+  }
+
+  /**
+   * Sets the disabled state of the calendar component.
+   * @param isDisabled - True to disable the component, false otherwise.
+   */
+  setDisabledState(isDisabled: boolean): void {
+    this.disabled &#x3D; isDisabled;
+  }
+
+  /**
+   * Event handler for when the overlay panel is hidden.
+   * @param event - The event object.
+   */
+  onHide(event: Event) {
+    this.onClose.emit(event);
+  }
+
+  /**
+   * Event handler for when the input is completed.
+   * @param event - The event object.
+   */
+  onInputComplete(event: any) {
+    this.selectedValue &#x3D; this.parseFromInputField(this.selectedInputValue);
+    this.selectedInputValue &#x3D; this.transform(this.selectedValue);
+    this._lastSelectedValue &#x3D; this.selectedValue;
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
+    this.onComplete.emit(event);
+  }
+
+  /**
+   * Event handler for when the input loses focus.
+   * @param event - The event object.
+   */
+  onInputBlur(event: Event) {
+    this.focus &#x3D; false;
+    this.onBlur.emit(event);
+  }
+
+  /**
+   * Event handler for when the input gains focus.
+   * @param event - The event object.
+   */
+  onInputFocus(event: Event) {
+    this.focus &#x3D; true;
+    this.onFocus.emit(event);
+  }
+
+  /**
+   * Event handler for keydown events on the input.
+   * @param event - The event object.
+   */
+  onInputKeydown(event: any) {
+    if (this.overlayPanel.overlayVisible) {
+      if (event.keyCode &#x3D;&#x3D;&#x3D; 27) {
+        // ESC
+        this.inputMaskField.focus();
+        this.overlayPanel.overlayVisible &#x3D; false;
+        event.preventDefault();
+        return;
+      }
+      if (event.keyCode &#x3D;&#x3D;&#x3D; 13) {
+        // ENTER
+        this.overlayPanel.overlayVisible &#x3D; false;
+        event.preventDefault();
+        return;
+      }
+      if (event.keyCode &#x3D;&#x3D;&#x3D; 9) {
+        // TAB
+        this.overlayPanel.overlayVisible &#x3D; false;
+        return;
+      }
+    }
+  }
+
+  /**
+   * Initializes the calendar component.
+   */
+  ngOnInit() {
+    if (!!this.formControl) {
+      this.selectedValue &#x3D; this.formControl.value;
+    }
+  }
+
+  /**
+   * Cancels the selection in the calendar component.
+   */
+  cancel() {
+    this.selectedValue &#x3D; undefined;
+    this.selectedInputValue &#x3D; undefined;
+    this._lastSelectedValue &#x3D; undefined;
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
+    this.overlayPanel.hide();
+  }
+
+  /**
+   * Completes the selection in the calendar component.
+   */
+  done() {
+    this.selectedInputValue &#x3D; this.transform(this.selectedValue);
+    this._lastSelectedValue &#x3D; this.selectedValue;
+    this.onChange(this.selectedValue);
+    this.onTouched(this.selectedValue);
+    this.overlayPanel.hide();
+  }
+
+  /**
+   * Event handler for when a date is selected in the calendar.
+   * @param date - The selected date.
+   */
+  onDateSelectInCalendar(date: Date) {
+    if (this.timeOnly) {
+      this.selectedValue &#x3D; date;
+      this.selectedInputValue &#x3D; this.transform(date);
+      this.onChange(this.selectedValue);
+      this.onTouched(this.selectedValue);
+      return;
+    }
+    if (this.isRangeSelection()) {
+      const datesRange &#x3D; this.selectedValue as Date[];
+      if (!!datesRange?.[1]) {
+        this.isDoneButtonDisabled &#x3D; false;
+      }
+      return;
+    }
+    this.isDoneButtonDisabled &#x3D; false;
+  }
+
+  /**
+   * Shows the overlay panel of the calendar component.
+   * @param event - The event object.
+   */
+  showPanel(event: Event) {
+    if (!this.disabled) {
+      this.overlayPanel.show(event);
+      this.isDoneButtonDisabled &#x3D; true;
+    }
+  }
+
+  /**
+   * Checks if the selection mode is &#x27;single&#x27;.
+   * @returns True if the selection mode is &#x27;single&#x27;, false otherwise.
+   */
+  isSingleSelection(): boolean {
+    return this.selectionMode &#x3D;&#x3D;&#x3D; &#x27;single&#x27;;
+  }
+
+  /**
+   * Checks if the selection mode is &#x27;range&#x27;.
+   * @returns True if the selection mode is &#x27;range&#x27;, false otherwise.
+   */
+  isRangeSelection(): boolean {
+    return this.selectionMode &#x3D;&#x3D;&#x3D; &#x27;range&#x27;;
+  }
+
+  /**
+   * Determines the CSS class for the span and input elements.
+   * @returns The CSS class.
+   */
+  determineSpanInputStyleClass(): string {
+    if (!!this.inputStyleClass) {
+      return !this.valid
+        ? &#x60;${this.inputStyleClass} ng-invalid&#x60;
+        : this.inputStyleClass;
+    }
+    return !this.valid ? &#x27;ng-invalid&#x27; : &#x27;&#x27;;
+  }
+
+  /**
+   * Formats the value and updates the mask.
+   * @param formatValue - The format value.
+   * @param maskValue - The mask value.
+   */
+  private formatAndMask(formatValue: string, maskValue: string) {
+    if (this.timeOnly) {
+      this._currentFormat &#x3D; formatValue;
+      this._mask &#x3D; this.isRangeSelection()
+        ? &#x60;${maskValue}${this._rangeSeparator}${maskValue}&#x60;
+        : maskValue;
+      return;
+    }
+    this._currentFormat &#x3D; &#x60;${this.dateFormat}${this._dateTimeSeparator}${formatValue}&#x60;;
+    const dateTimeMask &#x3D; &#x60;${this._dateMask}${this._dateTimeSeparator}${maskValue}&#x60;;
+    this._mask &#x3D; this.isRangeSelection()
+      ? &#x60;${dateTimeMask}${this._rangeSeparator}${dateTimeMask}&#x60;
+      : dateTimeMask;
+  }
+
+  /**
+   * Parses the value from the input field.
+   * @param text - The input field value.
+   * @returns The parsed value.
+   */
+  private parseFromInputField(text: string | undefined): Date | Date[] | null {
+    if (!text?.trim()) return undefined;
+    if (this.isSingleSelection()) return this.parseDate(text);
+    const tokens &#x3D; text.split(this._rangeSeparator);
+    if (tokens?.length &#x3D;&#x3D;&#x3D; 2) {
+      const [date1, date2] &#x3D; tokens.map((t) &#x3D;&gt; this.parseDate(t.trim()));
+      return date1 &amp;&amp; date2 ? [date1, date2] : undefined;
+    }
+    return undefined;
+  }
+
+  /**
+   * Transforms the value to a string representation.
+   * @param value - The value to transform.
+   * @returns The string representation of the value.
+   */
+  private transform(value: Date | Date[] | undefined): string | undefined {
+    if (this.isSingleSelection()) {
+      const date &#x3D; value as Date;
+      return date ? this.datePipe.transform(date, this._currentFormat) : &#x27;&#x27;;
+    }
+    if (this.isRangeSelection()) {
+      const datesRange &#x3D; value as Date[];
+      if (datesRange?.length &#x3D;&#x3D;&#x3D; 2) {
+        const [startDate, endDate] &#x3D; datesRange.map((date) &#x3D;&gt;
+          this.datePipe.transform(date, this._currentFormat),
+        );
+        return &#x60;${startDate} - ${endDate}&#x60;;
+      }
+    }
+    return undefined;
+  }
+
+  /**
+   * Parses a date from a string.
+   * @param text - The string representation of the date.
+   * @returns The parsed date.
+   */
+  private parseDate(text: string): Date | undefined {
+    const regex &#x3D; new RegExp(this._pattern);
+    const match &#x3D; text.match(regex);
+    if (!match) return undefined;
+
+    const [, strDay, strMonth, strYear, strHours, strMinutes, strSeconds] &#x3D;
+      match;
+
+    const now &#x3D; new Date();
+    const day &#x3D; this.timeOnly ? now.getDay() : parseInt(strDay);
+    const month &#x3D; this.timeOnly ? now.getMonth() : parseInt(strMonth) - 1;
+    const year &#x3D; this.timeOnly ? now.getFullYear() : parseInt(strYear);
+    const hours &#x3D; parseInt(strHours || &#x27;0&#x27;);
+    const minutes &#x3D; parseInt(strMinutes || &#x27;0&#x27;);
+    const seconds &#x3D; parseInt(strSeconds || &#x27;0&#x27;);
+    const date &#x3D; new Date(year, month, day, hours, minutes, seconds);
+
+    if (
+      date.getFullYear() !&#x3D;&#x3D; year ||
+      date.getMonth() !&#x3D;&#x3D; month ||
+      date.getDate() !&#x3D;&#x3D; day ||
+      date.getHours() !&#x3D;&#x3D; hours ||
+      date.getMinutes() !&#x3D;&#x3D; minutes ||
+      date.getSeconds() !&#x3D;&#x3D; seconds
+    ) {
+      return undefined;
+    }
+    return date;
+  }
+}
+
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;ng-container *transloco&#x3D;&quot;let t&quot;&gt;
+  &lt;span
+    #refspanelement
+    class&#x3D;&quot;p-input-icon-right&quot;
+    [ngClass]&#x3D;&quot;determineSpanInputStyleClass()&quot;
+  &gt;
+    &lt;i
+      [ngClass]&#x3D;&quot;{
+        &#x27;fa fa-calendar&#x27;: timeOnly &#x3D;&#x3D;&#x3D; false,
+        &#x27;far fa-timer&#x27;: timeOnly &#x3D;&#x3D;&#x3D; true,
+      }&quot;
+      (click)&#x3D;&quot;showPanel($event)&quot;
+    &gt;&lt;/i&gt;
+    &lt;p-inputMask
+      type&#x3D;&quot;text&quot;
+      #refinputfield
+      [inputId]&#x3D;&quot;inputId()&quot;
+      [mask]&#x3D;&quot;mask&quot;
+      [(ngModel)]&#x3D;&quot;selectedInputValue&quot;
+      [disabled]&#x3D;&quot;disabled&quot;
+      [placeholder]&#x3D;&quot;dateTimePlaceholder&quot;
+      (click)&#x3D;&quot;showPanel($event)&quot;
+      (onFocus)&#x3D;&quot;onInputFocus($event)&quot;
+      (onKeydown)&#x3D;&quot;onInputKeydown($event)&quot;
+      (onComplete)&#x3D;&quot;onInputComplete($event)&quot;
+      (onBlur)&#x3D;&quot;onInputBlur($event)&quot;
+    /&gt;
+  &lt;/span&gt;
+  &lt;p-overlayPanel
+    #refoverlaypanel
+    appendTo&#x3D;&quot;body&quot;
+    [infOverlay]&#x3D;&quot;refoverlaypanel&quot;
+    [infOverlayTrigger]&#x3D;&quot;refinputfield&quot;
+    [dismissable]&#x3D;&quot;true&quot;
+    (onHide)&#x3D;&quot;onHide($event)&quot;
+    styleClass&#x3D;&quot;p-overlaypanel--calendar&quot;
+  &gt;
+    &lt;ng-template pTemplate&#x3D;&quot;content&quot;&gt;
+      &lt;p-calendar
+        #refcalendar
+        infCalendar
+        [selectionMode]&#x3D;&quot;selectionMode&quot;
+        [timeOnly]&#x3D;&quot;timeOnly&quot;
+        [showTime]&#x3D;&quot;showTime&quot;
+        [showSeconds]&#x3D;&quot;showSeconds&quot;
+        [hourFormat]&#x3D;&quot;hourFormat&quot;
+        [dateFormat]&#x3D;&quot;dateFormat&quot;
+        [(ngModel)]&#x3D;&quot;selectedValue&quot;
+        #model&#x3D;&quot;ngModel&quot;
+        [readonlyInput]&#x3D;&quot;true&quot;
+        [disabled]&#x3D;&quot;disabled&quot;
+        [styleClass]&#x3D;&quot;inputStyleClass&quot;
+        [inline]&#x3D;&quot;true&quot;
+        [minDate]&#x3D;&quot;minDate&quot;
+        [maxDate]&#x3D;&quot;maxDate&quot;
+        [name]&#x3D;&quot;name&quot;
+        [numberOfMonths]&#x3D;&quot;numberOfMonths&quot;
+        [disabledDates]&#x3D;&quot;disabledDates&quot;
+        [disabledDays]&#x3D;&quot;disabledDays&quot;
+        [defaultDate]&#x3D;&quot;defaultDate&quot;
+        (onSelect)&#x3D;&quot;onDateSelectInCalendar($event)&quot;
+      &gt;
+      &lt;/p-calendar&gt;
+      @if (timeOnly &#x3D;&#x3D;&#x3D; false) {
+        &lt;p-footer&gt;
+          &lt;p-button
+            (click)&#x3D;&quot;cancel()&quot;
+            [label]&#x3D;&quot;t(&#x27;infrabel.calendar.cancel&#x27;)&quot;
+            [outlined]&#x3D;&quot;true&quot;
+          &gt;&lt;/p-button&gt;
+          &lt;p-button
+            (click)&#x3D;&quot;done()&quot;
+            [disabled]&#x3D;&quot;isDoneButtonDisabled&quot;
+            [label]&#x3D;&quot;t(&#x27;infrabel.calendar.done&#x27;)&quot;
+            pAutoFocus
+          &gt;&lt;/p-button&gt;
+        &lt;/p-footer&gt;
+      }
+    &lt;/ng-template&gt;
+  &lt;/p-overlayPanel&gt;
+&lt;/ng-container&gt;
+
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><ng-container *transloco="let t">  <span    #refspanelement    class="p-input-icon-right"    [ngClass]="determineSpanInputStyleClass()"  >    <i      [ngClass]="{        \'fa fa-calendar\': timeOnly === false,        \'far fa-timer\': timeOnly === true,      }"      (click)="showPanel($event)"    ></i>    <p-inputMask      type="text"      #refinputfield      [inputId]="inputId()"      [mask]="mask"      [(ngModel)]="selectedInputValue"      [disabled]="disabled"      [placeholder]="dateTimePlaceholder"      (click)="showPanel($event)"      (onFocus)="onInputFocus($event)"      (onKeydown)="onInputKeydown($event)"      (onComplete)="onInputComplete($event)"      (onBlur)="onInputBlur($event)"    />  </span>  <p-overlayPanel    #refoverlaypanel    appendTo="body"    [infOverlay]="refoverlaypanel"    [infOverlayTrigger]="refinputfield"    [dismissable]="true"    (onHide)="onHide($event)"    styleClass="p-overlaypanel--calendar"  >    <ng-template pTemplate="content">      <p-calendar        #refcalendar        infCalendar        [selectionMode]="selectionMode"        [timeOnly]="timeOnly"        [showTime]="showTime"        [showSeconds]="showSeconds"        [hourFormat]="hourFormat"        [dateFormat]="dateFormat"        [(ngModel)]="selectedValue"        #model="ngModel"        [readonlyInput]="true"        [disabled]="disabled"        [styleClass]="inputStyleClass"        [inline]="true"        [minDate]="minDate"        [maxDate]="maxDate"        [name]="name"        [numberOfMonths]="numberOfMonths"        [disabledDates]="disabledDates"        [disabledDays]="disabledDays"        [defaultDate]="defaultDate"        (onSelect)="onDateSelectInCalendar($event)"      >      </p-calendar>      @if (timeOnly === false) {        <p-footer>          <p-button            (click)="cancel()"            [label]="t(\'infrabel.calendar.cancel\')"            [outlined]="true"          ></p-button>          <p-button            (click)="done()"            [disabled]="isDoneButtonDisabled"            [label]="t(\'infrabel.calendar.done\')"            pAutoFocus          ></p-button>        </p-footer>      }    </ng-template>  </p-overlayPanel></ng-container></div>'
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+    var ACTUAL_COMPONENT = {'name': 'CalendarComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CalendarComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

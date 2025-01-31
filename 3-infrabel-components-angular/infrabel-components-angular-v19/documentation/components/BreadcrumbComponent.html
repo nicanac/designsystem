@@ -1,0 +1,1279 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  BreadcrumbComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+        <li class="nav-item">
+            <a href="#example" class="nav-link"
+                role="tab" id="example-tab" data-bs-toggle="tab" data-link="example">Examples</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p><example-url><a href="https://tst-example.infrabel.be/designsystemng/breadcrumb">https://tst-example.infrabel.be/designsystemng/breadcrumb</a></example-url></p>
+<p>Breadcrumb provides contextual information about page hierarchy.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>AfterViewInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>inf-breadcrumb</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>NgIf</code>
+                            <code>NgClass</code>
+                            <code>TieredMenuModule</code>
+                                <code><a href="../directives/OverlayDirective.html" target="_self" >OverlayDirective</a></code>
+                            <code>Button</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./breadcrumb.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./breadcrumb.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#breadcrumb" >breadcrumb</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#breadcrumbDesktop" >breadcrumbDesktop</a>
+                            </li>
+                            <li>
+                                <a href="#breadcrumbDesktopWidth" >breadcrumbDesktopWidth</a>
+                            </li>
+                            <li>
+                                <a href="#breadcrumbMenuItems" >breadcrumbMenuItems</a>
+                            </li>
+                            <li>
+                                <a href="#breadcrumbMenuItemsMidSection" >breadcrumbMenuItemsMidSection</a>
+                            </li>
+                            <li>
+                                <a href="#fits" >fits</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngAfterViewInit" >ngAfterViewInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#onResize" >onResize</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#breadcrumbs" >breadcrumbs</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#window:resize" >window:resize</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#breadcrumbs" >breadcrumbs</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(cd: ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:84</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Represents the BreadcrumbComponent class.
+This component is responsible for displaying breadcrumb navigation.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>cd</td>
+                                                  
+                                                        <td>
+                                                                    <code>ChangeDetectorRef</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="breadcrumbs"></a>
+                        <b>breadcrumbs</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Breadcrumb.html" target="_self" >Breadcrumb[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Required : </i>&nbsp;<b>true</b>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:97</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Sets the breadcrumbs for the breadcrumb component (required).</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:resize"></a>
+                    <span class="name">
+                        <span ><b>window:resize</b></span>
+                        <a href="#window:resize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event.target.innerWidth' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>window:resize(_width: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the window resize event and triggers the resize method.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>_width</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The inner width of the window.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngAfterViewInit"></a>
+                    <span class="name">
+                        <span ><b>ngAfterViewInit</b></span>
+                        <a href="#ngAfterViewInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngAfterViewInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="133"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:133</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lifecycle hook that is called after the view has been initialized.
+Sets the initial breadcrumbDesktopWidth and triggers the resize method.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onResize"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>onResize</b></span>
+                        <a href="#onResize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onResize(_width: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:resize&#x27;, [&#x27;$event.target.innerWidth&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles the window resize event and triggers the resize method.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>_width</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The inner width of the window.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumb"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>breadcrumb</b></span>
+                        <a href="#breadcrumb"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;breadcrumb&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The breadcrumb element reference.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumbDesktop"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>breadcrumbDesktop</b></span>
+                        <a href="#breadcrumbDesktop"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ElementRef</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;breadcrumbDesktop&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reference to the breadcrumb element for desktop.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumbDesktopWidth"></a>
+                    <span class="name">
+                        <span ><b>breadcrumbDesktopWidth</b></span>
+                        <a href="#breadcrumbDesktopWidth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>The width of the breadcrumb component on desktop devices.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumbMenuItems"></a>
+                    <span class="name">
+                        <span ><b>breadcrumbMenuItems</b></span>
+                        <a href="#breadcrumbMenuItems"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MenuItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Represents the menu items for the breadcrumb component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="breadcrumbMenuItemsMidSection"></a>
+                    <span class="name">
+                        <span ><b>breadcrumbMenuItemsMidSection</b></span>
+                        <a href="#breadcrumbMenuItemsMidSection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MenuItem[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:71</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Represents the mid section of the breadcrumb menu items.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fits"></a>
+                    <span class="name">
+                        <span ><b>fits</b></span>
+                        <a href="#fits"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicates whether the content fits within the container.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="breadcrumbs"></a>
+                        <span class="name"><b>breadcrumbs</b><a href="#breadcrumbs"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>set</b><code>breadcrumbs(newBreadcrumbs: <a href="../interfaces/Breadcrumb.html" target="_self">Breadcrumb[]</a>)</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="97" class="link-to-prism">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts:97</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Sets the breadcrumbs for the breadcrumb component (required).</p>
+</div>
+
+                                <div class="io-description">
+                                        <b>Parameters :</b>
+                                        <table class="params">
+                                            <thead>
+                                                <tr>
+                                                    <td>Name</td>
+                                                        <td>Type</td>
+                                                    <td>Optional</td>
+                                                        <td>Description</td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                    <tr>
+                                                            <td>newBreadcrumbs</td>
+                                                    
+                                                            <td>
+                                                                            <code><a href="../interfaces/Breadcrumb.html" target="_self" >Breadcrumb[]</a></code>
+                                                            </td>
+                                                    
+                                                        <td>
+                                                                No
+                                                        </td>
+                                                        
+                                                            <td>
+                                                                    <ul>
+<li>The new breadcrumbs to be set.</li>
+</ul>
+
+                                                            </td>
+                                                    </tr>
+                                            </tbody>
+                                        </table>
+                                </div>
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { NgClass, NgIf } from &#x27;@angular/common&#x27;;
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  Input,
+  ViewChild,
+} from &#x27;@angular/core&#x27;;
+import { MenuItem } from &#x27;primeng/api&#x27;;
+import { Button } from &#x27;primeng/button&#x27;;
+import { TieredMenuModule } from &#x27;primeng/tieredmenu&#x27;;
+import { Breadcrumb } from &#x27;./breadcrumb&#x27;;
+import { OverlayDirective } from &#x27;../overlay/overlay.directive&#x27;;
+
+/**
+ * @component
+ * @selector inf-breadcrumb
+ * @standalone
+ * @imports NgIf, NgClass, TieredMenuModule, OverlayDirective, Button
+ * @templateUrl ./breadcrumb.component.html
+ * @styleUrl ./breadcrumb.component.scss
+ *
+ * &lt;example-url&gt;https://tst-example.infrabel.be/designsystemng/breadcrumb&lt;/example-url&gt;
+ *
+ * Breadcrumb provides contextual information about page hierarchy.
+ *
+ * @property {ElementRef} breadcrumb - Reference to the ViewChild.
+ * @property {ElementRef} breadcrumbDesktop - Reference to the ViewChild.
+ * @property {MenuItem[]} breadcrumbMenuItems - The list of all breadcrumbs.
+ * @property {MenuItem[]} breadcrumbMenuItemsMidSection - The list of breadcrumbs without the first and last breadcrumb.
+ * @property {number} breadcrumbDesktopWidth - The width necessary to display all breadcrumbs in one line.
+ * @property {boolean} fits - Indicates whether the width of the container is enough to to display all breadcrumbs in one line.
+ */
+@Component({
+  selector: &#x27;inf-breadcrumb&#x27;,
+  standalone: true,
+  imports: [NgIf, NgClass, TieredMenuModule, OverlayDirective, Button],
+  templateUrl: &#x27;./breadcrumb.component.html&#x27;,
+  styleUrl: &#x27;./breadcrumb.component.scss&#x27;,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class BreadcrumbComponent implements AfterViewInit {
+  /**
+   * The breadcrumb element reference.
+   */
+  @ViewChild(&#x27;breadcrumb&#x27;)
+  breadcrumb: ElementRef;
+
+  /**
+   * Reference to the breadcrumb element for desktop.
+   */
+  @ViewChild(&#x27;breadcrumbDesktop&#x27;)
+  breadcrumbDesktop: ElementRef;
+
+  /**
+   * Represents the menu items for the breadcrumb component.
+   */
+  breadcrumbMenuItems: MenuItem[] &#x3D; [];
+  /**
+   * Represents the mid section of the breadcrumb menu items.
+   */
+  breadcrumbMenuItemsMidSection: MenuItem[] &#x3D; [];
+  /**
+   * The width of the breadcrumb component on desktop devices.
+   */
+  breadcrumbDesktopWidth &#x3D; 0;
+  /**
+   * Indicates whether the content fits within the container.
+   */
+  fits &#x3D; true;
+
+  /**
+   * The threshold value for switching behavior.
+   */
+  private readonly SWITCH_THRESHOLD &#x3D; 50;
+
+  /**
+   * Represents the BreadcrumbComponent class.
+   * This component is responsible for displaying breadcrumb navigation.
+   */
+  constructor(private cd: ChangeDetectorRef) {}
+
+  /**
+   * Sets the breadcrumbs for the breadcrumb component (required).
+   * @param newBreadcrumbs - The new breadcrumbs to be set.
+   */
+  @Input({ required: true })
+  set breadcrumbs(newBreadcrumbs: Breadcrumb[]) {
+    if (!newBreadcrumbs?.length) {
+      newBreadcrumbs &#x3D; [
+        {
+          label: &#x27;Home&#x27;,
+          routerLink: &#x27;/&#x27;,
+        },
+      ];
+    }
+
+    newBreadcrumbs.forEach((breadcrumb) &#x3D;&gt;
+      this.breadcrumbMenuItems.push({
+        label: breadcrumb.label,
+        routerLink: breadcrumb.routerLink,
+      } as MenuItem),
+    );
+
+    this.breadcrumbMenuItemsMidSection &#x3D; this.breadcrumbMenuItems.slice(
+      1,
+      this.breadcrumbMenuItems.length - 1,
+    );
+  }
+
+  /**
+   * Handles the window resize event and triggers the resize method.
+   * @param _width - The inner width of the window.
+   */
+  @HostListener(&#x27;window:resize&#x27;, [&#x27;$event.target.innerWidth&#x27;])
+  onResize(_width: number) {
+    this.resize();
+  }
+
+  /**
+   * Lifecycle hook that is called after the view has been initialized.
+   * Sets the initial breadcrumbDesktopWidth and triggers the resize method.
+   */
+  ngAfterViewInit(): void {
+    this.breadcrumbDesktopWidth &#x3D;
+      this.breadcrumbDesktop.nativeElement.offsetWidth;
+
+    // Check if we need to start with the mobile variant.
+    this.resizeAfterViewInit();
+  }
+
+  /**
+   * This method prevents an ExpressionChangedAfterItHasBeenCheckedError by calling resize() in ngAfterViewInit lifecycle hook.
+   * @see [NG0100 - angular.io](https://angular.io/errors/NG0100)
+   */
+  private resizeAfterViewInit() {
+    this.resize();
+    this.cd.detectChanges();
+  }
+
+  /**
+   * Resizes the breadcrumb component based on the available width.
+   */
+  private resize() {
+    this.fits &#x3D;
+      this.breadcrumb.nativeElement.offsetWidth &gt;&#x3D;
+      this.breadcrumbDesktopWidth + this.SWITCH_THRESHOLD;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div
+  class&#x3D;&quot;breadcrumb&quot;
+  #breadcrumb
+&gt;
+  &lt;!-- Desktop variant --&gt;
+  &lt;ol
+    class&#x3D;&quot;breadcrumb-list&quot;
+    #breadcrumbDesktop
+    [class.hidden]&#x3D;&quot;!fits&quot;
+  &gt;
+    @for (
+      item of breadcrumbMenuItems;
+      track item;
+      let index &#x3D; $index, length &#x3D; $count
+    ) {
+      &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+        @if (index &#x3D;&#x3D;&#x3D; length - 1) {
+          &lt;span class&#x3D;&quot;breadcrumb-link breadcrumb-link--current&quot;&gt;{{
+            item.label
+          }}&lt;/span&gt;
+        } @else {
+          &lt;a
+            class&#x3D;&quot;breadcrumb-link&quot;
+            [routerLink]&#x3D;&quot;item.routerLink&quot;
+            &gt;{{ item.label }}&lt;/a
+          &gt;
+        }
+      &lt;/li&gt;
+    } @empty {
+      &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+        &lt;span&gt;Home&lt;/span&gt;
+      &lt;/li&gt;
+    }
+  &lt;/ol&gt;
+
+  &lt;!-- Mobile variant --&gt;
+  &lt;ol
+    class&#x3D;&quot;breadcrumb-list&quot;
+    #breadcrumbMobile
+    [class.hidden]&#x3D;&quot;fits&quot;
+  &gt;
+    &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+      &lt;a
+        class&#x3D;&quot;breadcrumb-link&quot;
+        [href]&#x3D;&quot;breadcrumbMenuItems[0]?.url&quot;
+        &gt;{{ breadcrumbMenuItems[0]?.label }}&lt;/a
+      &gt;
+    &lt;/li&gt;
+
+    @if (breadcrumbMenuItems.length &gt; 1) {
+      &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+        &lt;p-button
+          #breadcrumbMobileButton
+          label&#x3D;&quot;...&quot;
+          [outlined]&#x3D;&quot;true&quot;
+          styleClass&#x3D;&quot;breadcrumb-dropdown&quot;
+          (click)&#x3D;&quot;menu.toggle($event)&quot;
+        &gt;&lt;/p-button&gt;
+
+        &lt;!-- Mobile Submenu --&gt;
+        &lt;p-tieredMenu
+          #menu
+          [model]&#x3D;&quot;breadcrumbMenuItemsMidSection&quot;
+          [popup]&#x3D;&quot;true&quot;
+          appendTo&#x3D;&quot;body&quot;
+          [infOverlay]&#x3D;&quot;menu&quot;
+          [infOverlayTrigger]&#x3D;&quot;breadcrumbMobileButton&quot;
+        /&gt;
+      &lt;/li&gt;
+
+      &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;
+        &lt;span class&#x3D;&quot;breadcrumb-link breadcrumb-link--current&quot;&gt;
+          {{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}
+        &lt;/span&gt;
+      &lt;/li&gt;
+    }
+  &lt;/ol&gt;
+&lt;/div&gt;
+
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade " id="example">
+            <iframe class="exampleContainer" src="https://tst-example.infrabel.be/designsystemng/breadcrumb">
+                <p>no-iframes</p>
+            </iframe>
+    </div>
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div  class="breadcrumb"  #breadcrumb>  <!-- Desktop variant -->  <ol    class="breadcrumb-list"    #breadcrumbDesktop    [class.hidden]="!fits"  >    @for (      item of breadcrumbMenuItems;      track item;      let index = $index, length = $count    ) {      <li class="breadcrumb-item">        @if (index === length - 1) {          <span class="breadcrumb-link breadcrumb-link--current">{{            item.label          }}</span>        } @else {          <a            class="breadcrumb-link"            [routerLink]="item.routerLink"            >{{ item.label }}</a          >        }      </li>    } @empty {      <li class="breadcrumb-item">        <span>Home</span>      </li>    }  </ol>  <!-- Mobile variant -->  <ol    class="breadcrumb-list"    #breadcrumbMobile    [class.hidden]="fits"  >    <li class="breadcrumb-item">      <a        class="breadcrumb-link"        [href]="breadcrumbMenuItems[0]?.url"        >{{ breadcrumbMenuItems[0]?.label }}</a      >    </li>    @if (breadcrumbMenuItems.length > 1) {      <li class="breadcrumb-item">        <p-button          #breadcrumbMobileButton          label="..."          [outlined]="true"          styleClass="breadcrumb-dropdown"          (click)="menu.toggle($event)"        ></p-button>        <!-- Mobile Submenu -->        <p-tieredMenu          #menu          [model]="breadcrumbMenuItemsMidSection"          [popup]="true"          appendTo="body"          [infOverlay]="menu"          [infOverlayTrigger]="breadcrumbMobileButton"        />      </li>      <li class="breadcrumb-item">        <span class="breadcrumb-link breadcrumb-link--current">          {{ breadcrumbMenuItems[breadcrumbMenuItems.length - 1].label }}        </span>      </li>    }  </ol></div></div>'
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+    var ACTUAL_COMPONENT = {'name': 'BreadcrumbComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BreadcrumbComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

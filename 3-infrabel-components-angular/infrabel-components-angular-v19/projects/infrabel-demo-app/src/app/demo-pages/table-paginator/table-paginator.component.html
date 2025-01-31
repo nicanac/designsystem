@@ -1,0 +1,48 @@
+<section class="demo-section">
+  <h2 class="section-title">Navigation</h2>
+  <demo-page-title subtitle></demo-page-title>
+
+  <div class="section-box --large">
+    <p-table
+      #dt
+      [columns]="cols"
+      [value]="cars"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      [paginator]="true"
+      [rows]="5"
+      [style]="{ 
+        opacity: '0.4',  
+    }"
+    >
+      <ng-template
+        pTemplate="header"
+        let-columns
+      >
+        <tr>
+          @for(col of columns; track col) {
+          <th>{{ col.header }}</th>
+          }
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-car
+        let-columns="columns"
+      >
+        <tr>
+          @for(col of columns; track col) {
+          <td>{{ car[col.field] }}</td>
+          }
+        </tr>
+      </ng-template>
+    </p-table>
+    <p-paginator
+      [showFirstLastIcon]="true"
+      [showCurrentPageReport]="true"
+      infPaginator
+      [table]="dt"
+    >
+    </p-paginator>
+  </div>
+</section>
+

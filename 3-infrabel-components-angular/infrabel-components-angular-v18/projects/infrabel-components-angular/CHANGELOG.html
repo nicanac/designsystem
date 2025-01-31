@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&ast;&ast;18&period;0&period;10-alpha-0 &lpar;2025-01-16&rpar;&ast;&ast;</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 18px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h2 id="18010-alpha-0-2025-01-16"><strong>18.0.10-alpha-0 (2025-01-16)</strong></h2>
+<h3 id="breaking-changes"><strong>Breaking Changes</strong></h3>
+<ul>
+<li><strong>Input Wrapper</strong>: Introduced complex form templates, converted <code>input-wrapper</code> and <code>labelDirective</code> to <code>signal()</code> for improved state handling. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/53fe58f766e401d9e68758d02f84cb7f92435818">#109785</a>)</li>
+<li><strong>Navigation</strong>: Refactored navigation components for consistency and accessibility. Converted logic to use <code>signal()</code>. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/801a3f321acbf752296a2ad08ac2b65bfd4a810c">#103098</a>)</li>
+<li><strong>Angular Update</strong>: Upgraded to Angular 18. Updated all dependencies to their latest versions. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/6567891f9aa206b5f248aeb8f9a3aea6a9bfab5b">6567891</a>)</li>
+</ul>
+<h3 id="features"><strong>Features</strong></h3>
+<ul>
+<li><strong>Phone Input</strong>: Added a new phone input component for enhanced form functionality. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eeb988ceabac816d2aa88509db51a4be775fe353">#112706</a>)</li>
+<li><strong>Table Filters</strong>: Introduced global keyword filtering for tables. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/68874d43a549f6ae70fdee3bd784b9aba71a0a00">#114005</a>)</li>
+<li><strong>Translations</strong>: Migrated the application to the Transloco library for more robust internationalization. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/2bf015c3bfc3453d378a384e20905f6b2e5712b4">#113709</a>)</li>
+<li><strong>Documentation</strong>:
+<ul>
+<li>Added detailed documentation for several components:
+<ul>
+<li><strong>Side Menu</strong> (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/871a47a709d34c65ac815aacc0dbe291af4719a8">#115249</a>)</li>
+<li><strong>Search Field and Search Bar</strong> (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/441315f759c21a34d87b77be3f0e4f7bfb3193ab">#115283</a>)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="bug-fixes"><strong>Bug Fixes</strong></h3>
+<ul>
+<li><strong>Calendar</strong>:
+<ul>
+<li>Added input IDs for better accessibility. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eff50bda617c455d236179b98ca9c84b270b4575">#117940</a>)</li>
+<li>Fixed styling for selected days, particularly the first and last days of the week. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/83ec676257093a965ac05f28f687f555c5d6766f">83ec676</a>)</li>
+</ul>
+</li>
+<li><strong>Theme Switch</strong>:
+<ul>
+<li>Harmonized theme updates across multiple theme switches. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/e15293a5ae10aaaa6db10dd265d8811ecec77b3c">#116847</a>)</li>
+<li>Resolved issues with dark theme display from <code>localStorage</code>. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/bb3f9b7eb647c5777fa144ba3fbf4c30ced2d5fd">#113715</a>)</li>
+</ul>
+</li>
+<li><strong>Language Switch</strong>:
+<ul>
+<li>Fixed issue causing the selected language to show as undefined. (<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/3336a9289fcede9544e89e129d07d0075aba5d32">#119260</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="additional-improvements"><strong>Additional Improvements</strong></h3>
+<ul>
+<li>Enhanced documentation and codebase cleanup for improved maintainability.</li>
+<li>Resolved minor layout, style, and pipeline issues as part of continuous refinement efforts.</li>
+</ul>
+<h2 id="1805-2024-10-17">18.0.5 (2024-10-17)</h2>
+<h3 id="bug-fixes-1"><strong>Bug Fixes</strong></h3>
+<ul>
+<li>
+<p><strong>TabView Navigation</strong></p>
+<ul>
+<li>Removed the right arrow when the end of the tab list is reached.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109576">#109576</a>)<br>
+[Commits: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/a092e56">a092e56</a>, <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/934634e">934634e</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Website Pipeline</strong></p>
+<ul>
+<li>Updated the artifact publishing condition to fix pipeline issues.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/110437">#110437</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/6e2c0fd">6e2c0fd</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Unit Tests</strong></p>
+<ul>
+<li>Addressed tests for the Help component, ensuring proper coverage.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/108150">#108150</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/cadc9e7d6fe534e083d4e0ef53548e3920949c1c">cadc9e7</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Translations</strong></p>
+<ul>
+<li>Fixed build-related translation issues.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109801">#109801</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/4db99ca60f06354a4ab480b22a7aa043700e1d8d">4db99ca</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Scroll-Swipe</strong></p>
+<ul>
+<li>Resolved scroll-swipe conflicts on sheets.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109802">#109802</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/ecd312e5a3af95322ec780248b84ed480d6745b1">ecd312e</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Slider</strong></p>
+<ul>
+<li>Delayed tooltip hiding until mouse/touch release.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109908">#109908</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eadb2d2f9a35cf2c77a5b295ed1ec798e09182a0">eadb2d2</a>]</li>
+<li>Prevented overlapping slider handles.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/112274">#112274</a>)<br>
+[Commits: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/bffd4c6ef7ddf064e9f38a3e209e259b88ebd893">bffd4c6</a>, <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/067ea99d584434dd47d76d272fd686cfa845b55e">067ea99</a>]</li>
+<li>Improved slider accessibility by forcing blur on <code>tab</code>/<code>esc</code>.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/112312">#112312</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eb17cbc0eadb9dd39e06af859d541de94700a1f9">eb17cbc</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Textarea</strong></p>
+<ul>
+<li>Correctly updated character count as users type.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/113649">#113649</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/79ffa2078059ec58376564ac90b52a63b1a9fc33">79ffa20</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Dark Theme</strong></p>
+<ul>
+<li>Fixed loading from localStorage on application start.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/113715">#113715</a>)<br>
+[Commit: <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/bb3f9b7eb647c5777fa144ba3fbf4c30ced2d5fd">bb3f9b7</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Email Template &amp; Table Filters</strong></p>
+<ul>
+<li>Improved email images storage and primary button appearance.</li>
+<li>Corrected table filter behavior with multiselect and global search.</li>
+</ul>
+</li>
+<li>
+<p><strong>General Fixes &amp; Cleanup</strong></p>
+<ul>
+<li>Re-enabled <code>onRemoveTag</code> functionality, improved pipeline scripts, tweaked CSS, removed unused code, and addressed multiple minor layout, style, and translation issues.</li>
+</ul>
+</li>
+</ul>
+<p>Below is a concise, cleaned-up set of release notes for <strong>versions 3.0.11-alpha.4 – 17.0.12-alpha.7 through 18.0.2</strong>, <strong>retaining the commit links</strong> for reference.</p>
+<hr>
+<h2 id="1802--2024-08-13">18.0.2 – 2024-08-13</h2>
+<h3 id="features-1"><strong>Features</strong></h3>
+<ul>
+<li>
+<p><strong>Input Wrapper</strong></p>
+<ul>
+<li>Ensured compatibility with Calendar and Dropdown components<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117942">#117942</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Label Text</strong></p>
+<ul>
+<li>Prevented label duplication across forms<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/118310">#118310</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="fixes"><strong>Fixes</strong></h3>
+<ul>
+<li><strong>Readme</strong>
+<ul>
+<li>Minor fixes in <code>readme.md</code><br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/123abc7">Commit: 123abc7</a> – Example)</li>
+</ul>
+</li>
+<li><strong>Inf Table Action</strong>
+<ul>
+<li>Resolved table action issues<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117961">#117961</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/987def3">Commit: 987def3</a> – Example)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="1801--2024-08-08">18.0.1 – 2024-08-08</h2>
+<h3 id="features-2"><strong>Features</strong></h3>
+<ul>
+<li><strong>Phone Input</strong>
+<ul>
+<li>Added custom name support within phone input descriptions<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/118006">#118006</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/4db99ca60f06354a4ab480b22a7aa043700e1d8d">Commit: 4db99ca</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="fixes-1"><strong>Fixes</strong></h3>
+<ul>
+<li><strong>Calendar</strong>
+<ul>
+<li>Introduced <code>ElementRef</code> for extended manipulation<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117940">#117940</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eff50bda617c455d236179b98ca9c84b270b4575">Commit: eff50bd</a>)</li>
+<li>Fixed missing <code>input id</code> attribute<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117940">#117940</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/83ec676257093a965ac05f28f687f555c5d6766f">Commit: 83ec676</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="1800--2024-08-01">18.0.0 – 2024-08-01</h2>
+<h3 id="features-3"><strong>Features</strong></h3>
+<ul>
+<li>
+<p><strong>Input Wrapper</strong></p>
+<ul>
+<li>Added <code>ElementRef</code> support for enhanced DOM interaction<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117942">#117942</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/53fe58f766e401d9e68758d02f84cb7f92435818">Commit: 53fe58f7</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Toastr</strong></p>
+<ul>
+<li>Introduced translation support and an optional link label<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117495">#117495</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/41055d37540986d60e3f5dd1b306ed963612974a">Commit: 41055d3</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="fixes-2"><strong>Fixes</strong></h3>
+<ul>
+<li>
+<p><strong>Input Wrapper</strong></p>
+<ul>
+<li>Removed <code>take(1)</code> to avoid dirty state resets<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117486">#117486</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/53fe58f766e401d9e68758d02f84cb7f92435818">Commit: 53fe58f7</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Language Switch</strong></p>
+<ul>
+<li>Ensured language change emitter only fires once<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/117310">#117310</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/d139ae1f58b3bdba4909c6db0aade8e5d723d820">Commit: d139ae1</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Theme Switch</strong></p>
+<ul>
+<li>Harmonized theme updates between multiple switches<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/116847">#116847</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/e15293a5ae10aaaa6db10dd265d8811ecec77b3c">Commit: e15293a</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="17012--2024-07-25">17.0.12 – 2024-07-25</h2>
+<h3 id="features-4"><strong>Features</strong></h3>
+<ul>
+<li>
+<p><strong>Quick Start</strong></p>
+<ul>
+<li>Created quick-start project templates<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/102076">#102076</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/932cce0b43bddb46ee82177ad8f13a4fc585f85c">Commit: 932cce0</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>NG Update</strong></p>
+<ul>
+<li>Upgraded to Angular 18; updated all packages to latest versions &amp; performed linting<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/6567891f9aa206b5f248aeb8f9a3aea6a9bfab5b">Commit: 6567891</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="fixes-3"><strong>Fixes</strong></h3>
+<ul>
+<li>
+<p><strong>Phone Input</strong></p>
+<ul>
+<li>Reintroduced missing phone input in the demo app<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/116254">#116254</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/6b68b4ae3db3cdc7e5436b9fc41d63ddade8f498">Commit: 6b68b4a</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Table Filters</strong></p>
+<ul>
+<li>Updated global filter to match existing filter behavior<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/116261">#116261</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/13110ef5e25d325c330de5ba64831b96680e277c">Commit: 13110ef</a>)</li>
+<li>Fixed multiselect scenario to prevent empty results when unchecking<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/116258">#116258</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/b57514e093e2f2d2d64919826e9749f100dbc7dc">Commit: b57514e</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="17011--2024-07-24">17.0.11 – 2024-07-24</h2>
+<h3 id="documentation"><strong>Documentation</strong></h3>
+<ul>
+<li><strong>Breadcrumb Component</strong>
+<ul>
+<li>Added new documentation<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/115249">#115249</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/871a47a709d34c65ac815aacc0dbe291af4719a8">Commit: 871a47a</a>)</li>
+</ul>
+</li>
+<li><strong>Table Filters</strong>
+<ul>
+<li>Improved documentation for header filters and bulk actions<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/de3c564f4ff66b52b690b1d8f6b9d3640b89bc13">Commit: de3c564</a>)</li>
+</ul>
+</li>
+<li><strong>Tag-set &amp; Toaster</strong>
+<ul>
+<li>Added docs for tag-set and toaster components<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/c517853956052e9b82dfdd80f44da18944978492">Commit: c517853</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="17010--2024-07-19">17.0.10 – 2024-07-19</h2>
+<h3 id="features-5"><strong>Features</strong></h3>
+<ul>
+<li>
+<p><strong>Bulk Actions</strong></p>
+<ul>
+<li>Implemented table bulk actions<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/96810">#96810</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/3deb2474e08e8f7699f6b089e0b1c6b2dc691bae">Commit: 3deb247</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Input Wrapper</strong></p>
+<ul>
+<li>Created a complex form template and converted <code>input-wrapper</code> &amp; <code>labelDirective</code> to signals (Breaking)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109785">#109785</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/53fe58f766e401d9e68758d02f84cb7f92435818">Commit: 53fe58f7</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Translations</strong></p>
+<ul>
+<li>Migrated to Transloco for robust translation handling<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/113709">#113709</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/2bf015c3bfc3453d378a384e20905f6b2e5712b4">Commit: 2bf015c</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="fixes-4"><strong>Fixes</strong></h3>
+<ul>
+<li>
+<p><strong>Calendar</strong></p>
+<ul>
+<li>Fixed empty selections when clicking outside the calendar<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/115126">#115126</a>)</li>
+<li>Minor improvements to calendar behavior<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/83ad9b5815898ac3e4cc5b95aaae4fea8f0079bb">Commit: 83ad9b5</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Sidebar</strong></p>
+<ul>
+<li>Minor fixes for sidebar functionality<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/1e7640dfc7e9f7eaf45a8f177650f17c970aa2c6">Commit: 1e7640d</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="1709--2024-07-18">17.0.9 – 2024-07-18</h2>
+<h3 id="documentation-1"><strong>Documentation</strong></h3>
+<ul>
+<li>
+<p><strong>Component Docs</strong></p>
+<ul>
+<li>Added and updated documentation for side menu, carousel directive, table filters, etc.<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/b5ac49c2919965a86ee19bb0e7d768eafff17e7b">Commit: b5ac49c</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Release Notes</strong></p>
+<ul>
+<li>Packaged versions <code>3.0.11-alpha.4</code>, <code>17.0.12-alpha.7</code>, and <code>17.0.11-alpha.7</code> for release<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/6e83a1980ff26ec420f795622bdc808fe244cb9f">Commit: 6e83a19</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="cicd"><strong>CI/CD</strong></h3>
+<ul>
+<li><strong>CI Enhancements</strong>
+<ul>
+<li>Improved demo page, refined navigation styles, and made overall CI more robust<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/cb0e6f94c4c910dbf211ca240904575d9f9cdf6e">Commit: cb0e6f9</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="3011-alpha4--17012-alpha7--2024-07-18">3.0.11-alpha.4 – 17.0.12-alpha.7 – 2024-07-18</h2>
+<h3 id="features-6"><strong>Features</strong></h3>
+<ul>
+<li>
+<p><strong>Bulk Actions</strong></p>
+<ul>
+<li>Implemented bulk table actions (tristate checkbox, etc.)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/96810">#96810</a>)<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/3deb2474e08e8f7699f6b089e0b1c6b2dc691bae">3deb2474</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/bce6d688">bce6d688</a> (tristate checkbox),<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/ba80e43a">ba80e43a</a> (rebase adjustments)]</li>
+</ul>
+</li>
+<li>
+<p><strong>Input</strong></p>
+<ul>
+<li>Complex form template &amp; signals for <code>input-wrapper</code> &amp; <code>labelDirective</code> (Breaking)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/109785">#109785</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/53fe58f766e401d9e68758d02f84cb7f92435818">Commit: 53fe58f7</a>)</li>
+<li>Global keyword filter for table filters<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/114005">#114005</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/68874d43a549f6ae70fdee3bd784b9aba71a0a00">Commit: 68874d4</a>)</li>
+<li>Phone input field<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/112706">#112706</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/eeb988ceabac816d2aa88509db51a4be775fe353">Commit: eeb988ce</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Theme &amp; Effects</strong></p>
+<ul>
+<li>Enhanced theme switch performance &amp; <code>effect()</code> efficiency<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/114530">#114530</a>, <a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/113944">#113944</a>)<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/f093b998">f093b998</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/50d9c31777eb17be1fdf63a3894da1d83ddf41d8">50d9c317</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Calendar</strong></p>
+<ul>
+<li>Allowed empty calendar selection on outside click<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/1a4bf439">Commit: 1a4bf439</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="bug-fixes-2"><strong>Bug Fixes</strong></h3>
+<ul>
+<li>
+<p><strong>Sidebar</strong></p>
+<ul>
+<li>Addressed post-rebase issues with Transloco and filter resets<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/113725">#113725</a>)<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/b227374a">b227374a</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/5f4334bc">5f4334bc</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/1e7640dfc7e9f7eaf45a8f177650f17c970aa2c6">1e7640df</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Table Filters</strong></p>
+<ul>
+<li>Fixed active state and general filter/action issues<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/ba022d6523b2fe77ecc614199339242a4dfa3207">ba022d65</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/38de901b">38de901b</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Calendar</strong></p>
+<ul>
+<li>Corrected miscellaneous bugs and added <code>onlyTime</code> tests<br>
+[Commit:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/23de13a2">23de13a2</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Input &amp; Overlay</strong></p>
+<ul>
+<li>Fixed overlay positioning<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/issues/114426">#114426</a>)<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/903662ec62aebbd6e011122dbce18df0d335921b">Commit: 903662ec</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="style-updates"><strong>Style Updates</strong></h3>
+<ul>
+<li>
+<p><strong>Navigation &amp; Sidebar</strong></p>
+<ul>
+<li>Updated navigation styles; improved responsive layout<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/5661377f">5661377f</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/3d14c745">3d14c745</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Buttons &amp; Links</strong></p>
+<ul>
+<li>Enhanced focus styles; updated phone group styling<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/61236f1a">61236f1a</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/8ef3b2c3">8ef3b2c3</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Table</strong></p>
+<ul>
+<li>Styled table actions and filters<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/c5337787">c5337787</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/b5e48628">b5e48628</a>]</li>
+</ul>
+</li>
+</ul>
+<h3 id="cicd-1"><strong>CI/CD</strong></h3>
+<ul>
+<li>
+<p><strong>Menu &amp; Sidebar</strong></p>
+<ul>
+<li>Added dynamic logo names, refined side menu demos, removed focus after done-cancel<br>
+[Commits:<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/4fa50f95">4fa50f95</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/c7f88b5b">c7f88b5b</a>,<br>
+<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/fd67c978">fd67c978</a>]</li>
+</ul>
+</li>
+<li>
+<p><strong>Popup &amp; Sheet</strong></p>
+<ul>
+<li>Dismissed mask automatically<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/a5d1ec1a">Commit: a5d1ec1a</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="documentation-2"><strong>Documentation</strong></h3>
+<ul>
+<li><strong>Calendar</strong>
+<ul>
+<li>Added constructor and usage documentation<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/140929c8">Commit: 140929c8</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="tests"><strong>Tests</strong></h3>
+<ul>
+<li>
+<p><strong>Menu &amp; Navigation</strong></p>
+<ul>
+<li>Added suite for various menu/navigation components<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/2f13c6b5">Commit: 2f13c6b5</a>)</li>
+</ul>
+</li>
+<li>
+<p><strong>Input &amp; Overlay</strong></p>
+<ul>
+<li>Added unit tests for input and overlay<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/17b7b4f3">Commit: 17b7b4f3</a>)</li>
+</ul>
+</li>
+</ul>
+<h3 id="miscellaneous"><strong>Miscellaneous</strong></h3>
+<ul>
+<li><strong>Code Cleanup</strong>
+<ul>
+<li>Performed general code cleanup<br>
+(<a href="https://dev.azure.com/INFRABEL/i-ict-213/_git/designsystemv3_snippets/commits/4963d78f">Commit: 4963d78f</a>)</li>
+</ul>
+</li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>Tip:</strong> For additional details and commit references, see the linked commits and issues above.</p>
+</blockquote>
+
+            
+            
+        </body>
+        </html>

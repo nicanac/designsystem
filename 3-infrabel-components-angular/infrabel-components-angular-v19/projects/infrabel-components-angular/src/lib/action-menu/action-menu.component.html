@@ -1,0 +1,27 @@
+@if (popup()) {
+  <p-overlayPanel
+    #overlay
+    [infOverlay]="overlay"
+    [infOverlayTrigger]="trigger"
+    [dismissable]="true"
+    styleClass="action-menu__list js-overlay"
+  >
+    <inf-nav
+      classPrefix="action-menu"
+      [model]="processedModel()"
+      [styleClass]="styleClass()"
+      [itemSwitchTemplate]="itemSwitchTemplate()"
+      (onClickItem)="clickItem($event)"
+      (onKeydown)="keydown($event)"
+    />
+  </p-overlayPanel>
+} @else {
+  <inf-nav
+    classPrefix="action-menu"
+    [model]="processedModel()"
+    [styleClass]="styleClass()"
+    [itemSwitchTemplate]="itemSwitchTemplate()"
+    (onClickItem)="clickItem($event)"
+    (onKeydown)="keydown($event)"
+  />
+}

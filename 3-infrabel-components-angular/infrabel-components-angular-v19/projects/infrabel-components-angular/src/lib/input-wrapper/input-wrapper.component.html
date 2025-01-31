@@ -1,0 +1,52 @@
+<ng-container *transloco="let t">
+  @if (labelText()) {
+    <label [attr.for]="labelFor()"
+      >{{ t(labelText()) | firstCap }}
+      @if (optional()) {
+        <span class="wrapper-label-optional"
+          >({{ t('infrabel.optional') }})</span
+        >
+      }
+    </label>
+  }
+  @if (tooltipText()) {
+    <button
+      pButton
+      class="tooltip-icon"
+      [pTooltip]="tooltipText()"
+      [tooltipPosition]="tooltipPosition()"
+      label="?"
+      tooltipEvent="focus"
+    ></button>
+  }
+
+  <ng-content></ng-content>
+  @if (showDescribedBy()) {
+    <div
+      [id]="ariaDescribedby()"
+      class="input-helper"
+      [ngClass]="{ '--right': descriptionRight() }"
+    >
+      @if (isCustomDirty() || isInputDirty()) {
+        @if (errorContent() && !isCustomValid() && !isInputValid()) {
+          <i class="fa-regular fa-exclamation --error"></i
+          ><ng-container [ngTemplateOutlet]="errorContent()"></ng-container>
+        } @else if (errorText() && !isCustomValid() && !isInputValid()) {
+          <i class="fa-regular fa-exclamation --error"></i>
+          <p>{{ errorText() }}</p>
+        } @else if (successContent() && (isCustomValid() || isInputValid())) {
+          <i class="fa-regular fa-check --success"></i
+          ><ng-container [ngTemplateOutlet]="successContent()"></ng-container>
+        } @else if (successText() && (isCustomValid() || isInputValid())) {
+          <i class="fa-regular fa-check --success"></i>
+          <p>{{ successText() }}</p>
+        }
+      } @else if (descriptionContent()) {
+        <ng-container [ngTemplateOutlet]="descriptionContent()"></ng-container>
+      } @else if (descriptionText()) {
+        <p>{{ descriptionText() }}</p>
+      }
+    </div>
+  }
+</ng-container>
+

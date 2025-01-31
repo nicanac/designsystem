@@ -1,0 +1,1401 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content coverage">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+    <li class="breadcrumb-item">Documentation coverage</li>
+</ol>
+
+<div>
+    <img src="./images/coverage-badge-documentation.svg">
+</div>
+
+<table class="table table-bordered coverage" id="coverage-table">
+    <thead class="coverage-header">
+        <tr>
+            <th>File</th>
+            <th>Type</th>
+            <th>Identifier</th>
+            <th style="text-align:right" class="statements" data-sort-default>Statements</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/ActionMenuComponent.html">projects/infrabel-components-angular/src/lib/action-menu/action-menu.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>ActionMenuComponent</td>
+            <td align="right" data-sort="90">
+                <span class="coverage-percent">90 %</span>
+                <span class="coverage-count">(30/33)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/AppnameLogoComponent.html">projects/infrabel-components-angular/src/lib/appname-logo/appname-logo.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>AppnameLogoComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(9/9)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/AutocompleteDirective.html">projects/infrabel-components-angular/src/lib/autocomplete/autocomplete.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>AutocompleteDirective</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./pipes/HighlightACPipe.html">projects/infrabel-components-angular/src/lib/autocomplete/highlight-ac.pipe.ts</a>
+            </td>
+            <td>pipe</td>
+            <td>HighlightACPipe</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/InfBadgeDirective.html">projects/infrabel-components-angular/src/lib/badge/badge.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>InfBadgeDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/BaseOverlayPanelWrapperComponent.html">projects/infrabel-components-angular/src/lib/base-overlay-panel-wrapper/base-overlay-panel-wrapper.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>BaseOverlayPanelWrapperComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(13/13)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/BreadcrumbComponent.html">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>BreadcrumbComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(12/12)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/Breadcrumb.html">projects/infrabel-components-angular/src/lib/breadcrumb/breadcrumb.ts</a>
+            </td>
+            <td>interface</td>
+            <td>Breadcrumb</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/BurgerComponent.html">projects/infrabel-components-angular/src/lib/burger/burger.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>BurgerComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(6/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/CalendarComponent.html">projects/infrabel-components-angular/src/lib/calendar/calendar.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>CalendarComponent</td>
+            <td align="right" data-sort="98">
+                <span class="coverage-percent">98 %</span>
+                <span class="coverage-count">(52/53)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/CalendarDirective.html">projects/infrabel-components-angular/src/lib/calendar/calendar.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>CalendarDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/DatesBetweenDirective.html">projects/infrabel-components-angular/src/lib/calendar/dates-between.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>DatesBetweenDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/DatesRangeDirective.html">projects/infrabel-components-angular/src/lib/calendar/dates-range.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>DatesRangeDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/DatesValidatorService.html">projects/infrabel-components-angular/src/lib/calendar/dates-validator.service.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>DatesValidatorService</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/CarouselDirective.html">projects/infrabel-components-angular/src/lib/carousel/carousel.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>CarouselDirective</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/CatalogComponent.html">projects/infrabel-components-angular/src/lib/catalog/catalog.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>CatalogComponent</td>
+            <td align="right" data-sort="97">
+                <span class="coverage-percent">97 %</span>
+                <span class="coverage-count">(35/36)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/CircleStepperComponent.html">projects/infrabel-components-angular/src/lib/circle-stepper/circle-stepper.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>CircleStepperComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(6/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/CounterDirective.html">projects/infrabel-components-angular/src/lib/counter/counter.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>CounterDirective</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/EnvDirective.html">projects/infrabel-components-angular/src/lib/env/env.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>EnvDirective</td>
+            <td align="right" data-sort="88">
+                <span class="coverage-percent">88 %</span>
+                <span class="coverage-count">(8/9)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/CssEnvVar.html">projects/infrabel-components-angular/src/lib/env/env.directive.ts</a>
+            </td>
+            <td>interface</td>
+            <td>CssEnvVar</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/DefaultErrorPageComponent.html">projects/infrabel-components-angular/src/lib/error-page/default-error/default-error-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>DefaultErrorPageComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(11/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/Error401PageComponent.html">projects/infrabel-components-angular/src/lib/error-page/error-401-page/error-401-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>Error401PageComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(11/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/Error404PageComponent.html">projects/infrabel-components-angular/src/lib/error-page/error-404-page/error-404-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>Error404PageComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(13/13)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/Error500PageComponent.html">projects/infrabel-components-angular/src/lib/error-page/error-500-page/error-500-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>Error500PageComponent</td>
+            <td align="right" data-sort="90">
+                <span class="coverage-percent">90 %</span>
+                <span class="coverage-count">(10/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/Error504PageComponent.html">projects/infrabel-components-angular/src/lib/error-page/error-504-page/error-504-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>Error504PageComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(11/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/GlobalErrorHandler.html">projects/infrabel-components-angular/src/lib/error-page/handlers/global-error-handler.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>GlobalErrorHandler</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/InfErrorPageComponent.html">projects/infrabel-components-angular/src/lib/error-page/inf-error-page.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>InfErrorPageComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(8/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interceptors/ErrorInterceptor.html">projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts</a>
+            </td>
+            <td>interceptor</td>
+            <td>ErrorInterceptor</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(2/2)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./miscellaneous/variables.html#errorInterceptorFn">projects/infrabel-components-angular/src/lib/error-page/interceptors/http-loading.interceptor.ts</a>
+            </td>
+            <td>variable</td>
+            <td>errorInterceptorFn</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/ErrorDataModel.html">projects/infrabel-components-angular/src/lib/error-page/model/error-data.model.ts</a>
+            </td>
+            <td>interface</td>
+            <td>ErrorDataModel</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(10/10)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/FallbackImageDirective.html">projects/infrabel-components-angular/src/lib/fallback-image/fallback-image.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>FallbackImageDirective</td>
+            <td align="right" data-sort="85">
+                <span class="coverage-percent">85 %</span>
+                <span class="coverage-count">(6/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/FileUploadDragDropDirective.html">projects/infrabel-components-angular/src/lib/file-upload-drag-drop/file-upload-drag-drop.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>FileUploadDragDropDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/IconComponent.html">projects/infrabel-components-angular/src/lib/icon/icon.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>IconComponent</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/InfTemplateDirective.html">projects/infrabel-components-angular/src/lib/inf-template/inf-template.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>InfTemplateDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(6/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./classes/InfUtils.html">projects/infrabel-components-angular/src/lib/inf-utils.ts</a>
+            </td>
+            <td>class</td>
+            <td>InfUtils</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(7/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/InputWrapperComponent.html">projects/infrabel-components-angular/src/lib/input-wrapper/input-wrapper.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>InputWrapperComponent</td>
+            <td align="right" data-sort="97">
+                <span class="coverage-percent">97 %</span>
+                <span class="coverage-count">(39/40)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/LabelTextDirective.html">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>LabelTextDirective</td>
+            <td align="right" data-sort="87">
+                <span class="coverage-percent">87 %</span>
+                <span class="coverage-count">(7/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/LanguageSwitchComponent.html">projects/infrabel-components-angular/src/lib/language-switch/language-switch.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>LanguageSwitchComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(10/10)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/LanguageService.html">projects/infrabel-components-angular/src/lib/language-switch/language.service.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>LanguageService</td>
+            <td align="right" data-sort="85">
+                <span class="coverage-percent">85 %</span>
+                <span class="coverage-count">(6/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/AppLanguages.html">projects/infrabel-components-angular/src/lib/language-switch/language.service.ts</a>
+            </td>
+            <td>interface</td>
+            <td>AppLanguages</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/LanguageOption.html">projects/infrabel-components-angular/src/lib/language-switch/language.service.ts</a>
+            </td>
+            <td>interface</td>
+            <td>LanguageOption</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/LinkComponent.html">projects/infrabel-components-angular/src/lib/link/link.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>LinkComponent</td>
+            <td align="right" data-sort="92">
+                <span class="coverage-percent">92 %</span>
+                <span class="coverage-count">(13/14)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/LoaderComponent.html">projects/infrabel-components-angular/src/lib/loader/loader.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>LoaderComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/MegaMenuMobileComponent.html">projects/infrabel-components-angular/src/lib/mega-menu-mobile/mega-menu-mobile.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>MegaMenuMobileComponent</td>
+            <td align="right" data-sort="87">
+                <span class="coverage-percent">87 %</span>
+                <span class="coverage-count">(27/31)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/MegaMenuComponent.html">projects/infrabel-components-angular/src/lib/mega-menu/mega-menu.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>MegaMenuComponent</td>
+            <td align="right" data-sort="96">
+                <span class="coverage-percent">96 %</span>
+                <span class="coverage-count">(25/26)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/BaseMenuOverlayComponent.html">projects/infrabel-components-angular/src/lib/menu-resources/base-menu-overlay.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>BaseMenuOverlayComponent</td>
+            <td align="right" data-sort="96">
+                <span class="coverage-percent">96 %</span>
+                <span class="coverage-count">(24/25)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/BaseMenuComponent.html">projects/infrabel-components-angular/src/lib/menu-resources/base-menu.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>BaseMenuComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(20/20)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/MenuState.html">projects/infrabel-components-angular/src/lib/menu-resources/menu-state.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>MenuState</td>
+            <td align="right" data-sort="87">
+                <span class="coverage-percent">87 %</span>
+                <span class="coverage-count">(7/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/InfMenuItem.html">projects/infrabel-components-angular/src/lib/menu-resources/models.ts</a>
+            </td>
+            <td>interface</td>
+            <td>InfMenuItem</td>
+            <td align="right" data-sort="88">
+                <span class="coverage-percent">88 %</span>
+                <span class="coverage-count">(15/17)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/OverlayMenuState.html">projects/infrabel-components-angular/src/lib/menu-resources/overlay-menu-state.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>OverlayMenuState</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(9/9)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/NavComponent.html">projects/infrabel-components-angular/src/lib/nav/nav.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>NavComponent</td>
+            <td align="right" data-sort="86">
+                <span class="coverage-percent">86 %</span>
+                <span class="coverage-count">(13/15)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/OverlayDirective.html">projects/infrabel-components-angular/src/lib/overlay/overlay.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>OverlayDirective</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/PaginatorDirective.html">projects/infrabel-components-angular/src/lib/paginator/paginator.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>PaginatorDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(10/10)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/PasswordComponent.html">projects/infrabel-components-angular/src/lib/password/password.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>PasswordComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(47/47)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./miscellaneous/variables.html#allCountries">projects/infrabel-components-angular/src/lib/phone-input/all-countries.ts</a>
+            </td>
+            <td>variable</td>
+            <td>allCountries</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./classes/ChangeData.html">projects/infrabel-components-angular/src/lib/phone-input/change-data.model.ts</a>
+            </td>
+            <td>class</td>
+            <td>ChangeData</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(9/9)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./classes/LocalPhoneUtils.html">projects/infrabel-components-angular/src/lib/phone-input/local-phone-utils.ts</a>
+            </td>
+            <td>class</td>
+            <td>LocalPhoneUtils</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/PhoneInputComponent.html">projects/infrabel-components-angular/src/lib/phone-input/phone-input.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>PhoneInputComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(48/48)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/Country.html">projects/infrabel-components-angular/src/lib/phone-input/phone-input.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>Country</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./pipes/DatesRangePipe.html">projects/infrabel-components-angular/src/lib/pipes/dates-range.pipe.ts</a>
+            </td>
+            <td>pipe</td>
+            <td>DatesRangePipe</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./pipes/FilterNavPipe.html">projects/infrabel-components-angular/src/lib/pipes/filter-nav.pipe.ts</a>
+            </td>
+            <td>pipe</td>
+            <td>FilterNavPipe</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./pipes/FirstCapPipe.html">projects/infrabel-components-angular/src/lib/pipes/first-cap.pipe.ts</a>
+            </td>
+            <td>pipe</td>
+            <td>FirstCapPipe</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./pipes/PluralTranslatePipe.html">projects/infrabel-components-angular/src/lib/pipes/plural-translate.pipe.ts</a>
+            </td>
+            <td>pipe</td>
+            <td>PluralTranslatePipe</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(1/1)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/PopupDialogSeverityDirective.html">projects/infrabel-components-angular/src/lib/popup-dialog-severity/popup-dialog-severity.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>PopupDialogSeverityDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/PushNotificationsComponent.html">projects/infrabel-components-angular/src/lib/push-notifications/push-notifications.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>PushNotificationsComponent</td>
+            <td align="right" data-sort="95">
+                <span class="coverage-percent">95 %</span>
+                <span class="coverage-count">(19/20)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/Notification.html">projects/infrabel-components-angular/src/lib/push-notifications/push-notifications.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>Notification</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(7/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/ReorderableRowDirective.html">projects/infrabel-components-angular/src/lib/reorderable-row/reorderable-row.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>ReorderableRowDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/ScrollDetectDirective.html">projects/infrabel-components-angular/src/lib/scroll-detect/scroll-detect.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>ScrollDetectDirective</td>
+            <td align="right" data-sort="83">
+                <span class="coverage-percent">83 %</span>
+                <span class="coverage-count">(5/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/SearchBarComponent.html">projects/infrabel-components-angular/src/lib/search-bar/search-bar.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>SearchBarComponent</td>
+            <td align="right" data-sort="89">
+                <span class="coverage-percent">89 %</span>
+                <span class="coverage-count">(17/19)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/SearchNavComponent.html">projects/infrabel-components-angular/src/lib/search-nav/search-nav.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>SearchNavComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/ShoppingBasketComponent.html">projects/infrabel-components-angular/src/lib/shopping-basket/shopping-basket.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>ShoppingBasketComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(21/21)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/ShoppingBasketItem.html">projects/infrabel-components-angular/src/lib/shopping-basket/shopping-basket.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>ShoppingBasketItem</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(7/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/SideMenuComponent.html">projects/infrabel-components-angular/src/lib/side-menu/side-menu.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>SideMenuComponent</td>
+            <td align="right" data-sort="98">
+                <span class="coverage-percent">98 %</span>
+                <span class="coverage-count">(51/52)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/SliderDirective.html">projects/infrabel-components-angular/src/lib/slider/slider.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>SliderDirective</td>
+            <td align="right" data-sort="90">
+                <span class="coverage-percent">90 %</span>
+                <span class="coverage-count">(19/21)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/StepperDirective.html">projects/infrabel-components-angular/src/lib/stepper/stepper.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>StepperDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(2/2)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/SwipeDirective.html">projects/infrabel-components-angular/src/lib/swipe/swipe.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>SwipeDirective</td>
+            <td align="right" data-sort="90">
+                <span class="coverage-percent">90 %</span>
+                <span class="coverage-count">(10/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/InfTableActionComponent.html">projects/infrabel-components-angular/src/lib/table-action/inf-table-action.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>InfTableActionComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(13/13)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/InfTableActionItem.html">projects/infrabel-components-angular/src/lib/table-action/inf-table-action.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>InfTableActionItem</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/FilterDirective.html">projects/infrabel-components-angular/src/lib/table-filter/filter.directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>FilterDirective</td>
+            <td align="right" data-sort="86">
+                <span class="coverage-percent">86 %</span>
+                <span class="coverage-count">(13/15)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/TableFilterComponent.html">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>TableFilterComponent</td>
+            <td align="right" data-sort="91">
+                <span class="coverage-percent">91 %</span>
+                <span class="coverage-count">(21/23)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/FilterConfig.html">projects/infrabel-components-angular/src/lib/table-filter/table-filter.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>FilterConfig</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/TableHeaderComponent.html">projects/infrabel-components-angular/src/lib/table-header/table-header.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>TableHeaderComponent</td>
+            <td align="right" data-sort="90">
+                <span class="coverage-percent">90 %</span>
+                <span class="coverage-count">(10/11)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/TableTristateCheckboxComponent.html">projects/infrabel-components-angular/src/lib/table-tristate-checkbox/table-tristate-checkbox.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>TableTristateCheckboxComponent</td>
+            <td align="right" data-sort="85">
+                <span class="coverage-percent">85 %</span>
+                <span class="coverage-count">(17/20)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/AddTabDirective.html">projects/infrabel-components-angular/src/lib/tabs/add-tab-directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>AddTabDirective</td>
+            <td align="right" data-sort="87">
+                <span class="coverage-percent">87 %</span>
+                <span class="coverage-count">(7/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./directives/TabViewDirective.html">projects/infrabel-components-angular/src/lib/tabs/tab-view-directive.ts</a>
+            </td>
+            <td>directive</td>
+            <td>TabViewDirective</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(8/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/TagChoice.html">projects/infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-choice.ts</a>
+            </td>
+            <td>interface</td>
+            <td>TagChoice</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(2/2)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/TagSetChoiceComponent.html">projects/infrabel-components-angular/src/lib/tag-set/tag-set-choice/tag-set-choice.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>TagSetChoiceComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/TagSetEditComponent.html">projects/infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set-edit.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>TagSetEditComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(8/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./classes/TagSet.html">projects/infrabel-components-angular/src/lib/tag-set/tag-set-edit/tag-set.ts</a>
+            </td>
+            <td>class</td>
+            <td>TagSet</td>
+            <td align="right" data-sort="87">
+                <span class="coverage-percent">87 %</span>
+                <span class="coverage-count">(7/8)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/Tag.html">projects/infrabel-components-angular/src/lib/tag-set/tag.ts</a>
+            </td>
+            <td>interface</td>
+            <td>Tag</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(6/6)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/ThemeSwitchComponent.html">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>ThemeSwitchComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./injectables/ThemeSwitchService.html">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.service.ts</a>
+            </td>
+            <td>injectable</td>
+            <td>ThemeSwitchService</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(5/5)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/ToastComponent.html">projects/infrabel-components-angular/src/lib/toast/toast.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>ToastComponent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(16/16)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/LinkData.html">projects/infrabel-components-angular/src/lib/toast/toast.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>LinkData</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/UploadComponent.html">projects/infrabel-components-angular/src/lib/upload/upload.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>UploadComponent</td>
+            <td align="right" data-sort="98">
+                <span class="coverage-percent">98 %</span>
+                <span class="coverage-count">(53/54)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/FileRenameEvent.html">projects/infrabel-components-angular/src/lib/upload/upload.interface.ts</a>
+            </td>
+            <td>interface</td>
+            <td>FileRenameEvent</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/InProgressFile.html">projects/infrabel-components-angular/src/lib/upload/upload.interface.ts</a>
+            </td>
+            <td>interface</td>
+            <td>InProgressFile</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(7/7)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/UploadFile.html">projects/infrabel-components-angular/src/lib/upload/upload.interface.ts</a>
+            </td>
+            <td>interface</td>
+            <td>UploadFile</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(4/4)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./components/UserMenuComponent.html">projects/infrabel-components-angular/src/lib/user-menu/user-menu.component.ts</a>
+            </td>
+            <td>component</td>
+            <td>UserMenuComponent</td>
+            <td align="right" data-sort="89">
+                <span class="coverage-percent">89 %</span>
+                <span class="coverage-count">(34/38)</span>
+            </td>
+        </tr>
+        <tr class="very-good">
+            <td>
+                <!-- miscellaneous -->
+                <a href="./interfaces/User.html">projects/infrabel-components-angular/src/lib/user-menu/user-menu.component.ts</a>
+            </td>
+            <td>interface</td>
+            <td>User</td>
+            <td align="right" data-sort="100">
+                <span class="coverage-percent">100 %</span>
+                <span class="coverage-count">(3/3)</span>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<script src="js/libs/tablesort.min.js"></script>
+<script src="js/libs/tablesort.number.min.js"></script>
+<script>
+    new Tablesort(document.getElementById('coverage-table'));
+</script>
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'coverage';
+            var COMPODOC_CURRENT_PAGE_URL = 'coverage.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+       <script src="./js/libs/zepto.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

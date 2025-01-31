@@ -1,0 +1,9 @@
+::ng-deep {
+  .p-accordion-header-link {
+    display: flex;
+    justify-content: space-between;
+  }
+  .p-accordion-toggle-icon {
+    order: 1;
+  }
+}

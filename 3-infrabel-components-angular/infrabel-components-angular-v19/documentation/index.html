@@ -1,0 +1,356 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content getting-started">
+                   <div class="content-data">
+
+<h1>Infrabel Angular Project Setup Guide</h1>
+<h2>1. Install Angular CLI</h2>
+<p>Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install -g &#64;angular/cli</code></pre></div><h2>2. Set Up Infrabel feed</h2>
+<h3>Windows:</h3>
+<ol>
+<li><p><strong>Install <code>vsts-npm-auth</code>:</strong></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm i -g vsts-npm-auth</code></pre></div></li>
+<li><p><strong>Create a <code>.npmrc</code> File:</strong></p>
+<p>In your project root, create a <code>.npmrc</code> file and add the following lines:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ini">&#64;infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL%40Release/npm/registry/
+registry=https://registry.npmjs.org/
+&#64;infrabel:always-auth=true</code></pre></div></li>
+<li><p><strong>Generate Authentication Token:</strong></p>
+<p>Run the following command to configure <code>vsts-npm-auth</code>:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">vsts-npm-auth -config .npmrc</code></pre></div><p>If you want to set up global authentication, specify the target config:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc</code></pre></div></li>
+</ol>
+<h3>Linux/Mac:</h3>
+<p><code>vsts-npm-auth</code> is not supported. Instead, generate a Personal Access Token (PAT) with appropriate scopes. Use the following steps to encode it and set up your <code>.npmrc</code>:</p>
+<ol>
+<li><p><strong>Create a <code>.npmrc</code> File:</strong></p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ini">&#64;infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL%40Release/npm/registry/
+always-auth=true</code></pre></div></li>
+<li><p><strong>Base64 Encode the PAT:</strong></p>
+<p>Use the following Node.js script to encode your PAT:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">node -e &quot;require(&#39;readline&#39;).createInterface({input:process.stdin,output:process.stdout,historySize:0}).question(&#39;PAT&gt; &#39;,p =&gt; { b64=Buffer.from(p.trim()).toString(&#39;base64&#39;);console.log(b64);process.exit(); })&quot;</code></pre></div><p>Insert the encoded token in the <code>.npmrc</code> file:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ini">//pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:username=INFRABEL
+//pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:_password=[BASE64_ENCODED_PERSONAL_ACCESS_TOKEN]
+//pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn&#39;t use the value</code></pre></div></li>
+</ol>
+<h2>3. Install the PrimeNG and Infrabel Packages</h2>
+<p>Once authentication is configured, you can proceed with installing the necessary packages. Make sure to install PrimeNg, as it is a dependency for the infrabel-component.</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install &#64;infrabel/infrabel-theme-primeng &#64;infrabel/infrabel-components-angular</code></pre></div><h2>4. Configure <code>angular.json</code></h2>
+<h3>Add to &quot;assets&quot;:</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-json">&quot;assets&quot;: [
+  &quot;src/favicon.ico&quot;,
+  &quot;src/assets&quot;,
+  {
+    &quot;glob&quot;: &quot;**/*&quot;,
+    &quot;input&quot;: &quot;node_modules/&#64;infrabel/infrabel-designsystem/assets/images&quot;,
+    &quot;output&quot;: &quot;assets/images&quot;
+  },
+  {
+    &quot;glob&quot;: &quot;**/*&quot;,
+    &quot;input&quot;: &quot;node_modules/&#64;infrabel/infrabel-components-angular/assets/&quot;,
+    &quot;output&quot;: &quot;assets/&quot;
+  },
+  {
+    &quot;glob&quot;: &quot;**/*.css&quot;,
+    &quot;input&quot;: &quot;node_modules/&#64;infrabel/infrabel-theme-primeng/&quot;,
+    &quot;output&quot;: &quot;css/&quot;
+  }
+]</code></pre></div><h3>Add to &quot;styles&quot;:</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-json">&quot;styles&quot;: [
+  &quot;&#64;infrabel/infrabel-theme-primeng/infrabel-common.min.css&quot;,
+  &quot;&#64;infrabel/infrabel-components-angular/styles.min.css&quot;,
+  &quot;src/styles.scss&quot;
+]</code></pre></div><p>(If you use CSS instead of SCSS, replace <code>src/styles.scss</code> with <code>src/styles.css</code>.)</p>
+<h2>5. Translation Management</h2>
+<h3>In <code>app.config.ts</code>, add:</h3>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { HttpClient, provideHttpClient } from &#39;&#64;angular/common/http&#39;;
+import { ApplicationConfig, inject, Injectable, isDevMode } from &#39;&#64;angular/core&#39;;
+import { provideAnimations } from &#39;&#64;angular/platform-browser/animations&#39;;
+import { provideRouter } from &#39;&#64;angular/router&#39;;
+import { provideTransloco, Translation, TranslocoLoader } from &#39;&#64;jsverse/transloco&#39;;
+import { forkJoin, map, Observable } from &#39;rxjs&#39;;
+import { routes } from &#39;./app.routes&#39;;
+
+declare const VERSION: string;
+
+&#64;Injectable({ providedIn: &#39;root&#39; })
+export class TranslocoHttpLoader implements TranslocoLoader {
+  private http = inject(HttpClient);
+
+  getTranslation(lang: string) {
+    const path = &#39;./assets/i18n&#39;;
+
+    const suffix = typeof VERSION !== &#39;undefined&#39; ? `.json?v=${VERSION}` : &#39;.json&#39;;
+    const translations = [
+      `./assets/i18n-ds3/${lang}${suffix}`,
+      `${path}/app/${lang}${suffix}`,
+    ];
+    const httpArray: Observable&lt;Translation&gt;[] = [];
+    translations.forEach((t) =&gt; {
+      httpArray.push(this.http.get&lt;Translation&gt;(t));
+    });
+    let combined = {};
+
+    return forkJoin(httpArray).pipe(
+      map((translation) =&gt; {
+        translation.forEach((t) =&gt; {
+          combined = { ...combined, ...t };
+        });
+        return combined;
+      }),
+    );
+  }
+}
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideAnimations(),
+    provideHttpClient(),
+    provideTransloco({
+      config: {
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+        missingHandler: {
+          allowEmpty: true,
+          logMissingKey: false,
+        },
+      },
+      loader: TranslocoHttpLoader,
+    }),
+  ],
+};</code></pre></div><h2>6. Additional Setup in <code>app.component.ts</code></h2>
+<p>In order to have the correct styles on focused inputs, add the following into app.component.ts (implemented in a separate project quickstart): <a href="https://dev.azure.com/INFRABEL/8baee5ce-88c1-4401-9529-f74b6c396c1b/_apis/git/repositories/54284148-b13f-4911-88c0-0b0a5a8127d5/Items?path=/.attachments/v18-631f9d71-0dde-413c-b73f-a50b30cf5a03.zip&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&includeContentMetadata=true&versionDescriptor.version=wikiMaster">QuickStart</a><br>To ensure the correct styles for focused inputs, add the following in <code>app.component.ts</code>:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-typescript">import { Component, Inject, Renderer2 } from &#39;&#64;angular/core&#39;;
+import { InfUtils } from &#39;&#64;infrabel/infrabel-components-angular&#39;;
+import { DOCUMENT } from &#39;&#64;angular/common&#39;;
+
+&#64;Component({
+  selector: &#39;app-root&#39;,
+  standalone: true,
+  templateUrl: &#39;./app.component.html&#39;,
+  styleUrl: &#39;./app.component.scss&#39;,
+})
+export class AppComponent {
+  constructor(
+    &#64;Inject(DOCUMENT) private document: Document,
+    private renderer: Renderer2
+  ) {
+    InfUtils.handleInputFocus(this.document, this.renderer);
+  }
+}</code></pre></div><h2>7. Example <code>tsconfig.json</code> Configuration</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-json">{
+  &quot;compileOnSave&quot;: false,
+  &quot;preserveWhitespaces&quot;: false,
+  &quot;compilerOptions&quot;: {
+    &quot;rootDir&quot;: &quot;./src&quot;,
+    &quot;baseUrl&quot;: &quot;./&quot;,
+    &quot;outDir&quot;: &quot;./dist/out-tsc&quot;,
+    &quot;forceConsistentCasingInFileNames&quot;: true,
+    &quot;strict&quot;: true,
+    &quot;noImplicitOverride&quot;: true,
+    &quot;noPropertyAccessFromIndexSignature&quot;: true,
+    &quot;noImplicitReturns&quot;: true,
+    &quot;noFallthroughCasesInSwitch&quot;: true,
+    &quot;skipLibCheck&quot;: true,
+    &quot;esModuleInterop&quot;: true,
+    &quot;sourceMap&quot;: true,
+    &quot;declaration&quot;: false,
+    &quot;experimentalDecorators&quot;: true,
+    &quot;moduleResolution&quot;: &quot;node&quot;,
+    &quot;importHelpers&quot;: true,
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;module&quot;: &quot;ES2022&quot;,
+    &quot;useDefineForClassFields&quot;: false,
+    &quot;lib&quot;: [&quot;ES2022&quot;, &quot;dom&quot;],
+    &quot;strictPropertyInitialization&quot;: false,
+    &quot;strictNullChecks&quot;: false,
+    &quot;strictFunctionTypes&quot;: false,
+    &quot;paths&quot;: {
+      &quot;primeng/*&quot;: [&quot;./node_modules/primeng/*&quot;]
+    },
+    &quot;resolveJsonModule&quot;: true
+  },
+  &quot;angularCompilerOptions&quot;: {
+    &quot;enableI18nLegacyMessageIdFormat&quot;: false,
+    &quot;strictInjectionParameters&quot;: true,
+    &quot;strictInputAccessModifiers&quot;: true,
+    &quot;strictTemplates&quot;: true,
+    &quot;paths&quot;: {
+      &quot;primeng/*&quot;: [&quot;./node_modules/primeng/*&quot;]
+    },
+    &quot;preserveSymlinks&quot;: true
+  }
+}</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'getting-started';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+       <script src="./js/libs/zepto.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Centered layout</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 18px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="centered-layout">Centered layout</h1>
+<p>Centered layout is the default layout for Infrabel Applications.
+The navigation is in the header, and all the content is horizontally centered.
+If the window is smaller than Tablet size, the header hides its inline navigation, and shows a burger icon to reveal the mobile navigation.</p>
+<p><img src="file:///c:\Users\EXU968\Documents\code\designsystemv3_snippets\3-infrabel-components-angular\infrabel-components-angular-v17\projects\infrabel-components-angular\screenshots\images\Items4.png" alt="infrabel-layout-centered.png"></p>
+<h1 id="html-structure-details">HTML Structure Details</h1>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Header Nav --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;header-navigation&quot;</span> &gt;</span>
+      ...
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- Mobile Nav --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p-sidebar</span> <span class="hljs-attr">...</span> <span class="hljs-attr">styleClass</span>=<span class="hljs-string">&quot;mobile-navigation&quot;</span> &gt;</span>
+      ...
+    <span class="hljs-tag">&lt;/<span class="hljs-name">p-sidebar</span>&gt;</span>
+
+    <span class="hljs-comment">&lt;!-- View main container -&gt; Main + Footer --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;main-container&quot;</span>&gt;</span>
+
+      <span class="hljs-comment">&lt;!-- Main --&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;main&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section&quot;</span>&gt;</span>
+          <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+            ...
+          <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+      <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+      
+      <span class="hljs-comment">&lt;!-- Footer --&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;footer-navigation&quot;</span>&gt;</span>
+        ...
+      <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+</code></pre>
+<h1 id="pay-attention-to">Pay attention to...</h1>
+<ul>
+<li>add a styleClass property &quot;.<strong>mobile-navigation</strong>&quot; to <em>p-sidebar</em> element.</li>
+<li><em>inf-side-menu</em> has a class &quot;.<strong>max-tablet-hidden</strong>&quot; (hide when screen is smaller than tablet size)</li>
+<li>Wrap <em>Main</em> and <em>Footer</em> together with <strong>div.main-container</strong> element</li>
+</ul>
+<h1 id="router-outlet">Router Outlet</h1>
+<p>Place the <em><router-outler/></em> <strong>into the Main element</strong></p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Navigation Part --&gt;</span>
+    ...
+    
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;main-container&quot;</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;main&quot;</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">router-outlet</span> /&gt;</span>
+
+      <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+      
+      <span class="hljs-comment">&lt;!-- Footer Part--&gt;</span>
+      ...
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+</code></pre>
+<hr>
+<h1 id="section-and-container">Section and Container</h1>
+<p>Make sur each page's content is wrapped into &quot;.<strong>section</strong>&quot; and &quot;.<strong>container</strong>&quot; elements.
+The role of .<strong>section</strong> element is for managing height and vertical spacing between content.
+The role of .<strong>container</strong> element is for managing width and horizontal placement of content.</p>
+<p>If your content is not too big, you'll see your content and the footer on same screen. When content grows up, the footer will be pushed outside the screen, and you'll need to scroll to reveal it.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">my-component-page</span>&gt;</span>
+
+   <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section&quot;</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+
+         <span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;title-h2&quot;</span>&gt;</span>My Page title<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+         <span class="hljs-comment">&lt;!-- Place page content here --&gt;</span>
+
+       <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">my-component-page</span>&gt;</span>
+</code></pre>
+<h3 id="fullscreen-section">Fullscreen section</h3>
+<p>Make a fullscreen section by adding class &quot;.<strong>section--full</strong>&quot; to <em>section</em> element.
+You can also vertically center its content by adding &quot;.<strong>flex-center</strong>&quot;.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">my-component-page</span>&gt;</span>
+
+   <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section section--full flex-center&quot;</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+
+         <span class="hljs-comment">&lt;!-- Place page content here --&gt;</span>
+
+       <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">my-component-page</span>&gt;</span>
+</code></pre>
+<h3 id="multiple-sections">Multiple sections</h3>
+<p>You can add multiple &quot;.<strong>section</strong>&quot; into <em>Main</em> element. Just make sure it correspond the design needs.</p>
+<pre><code class="language-html"><span class="hljs-tag">&lt;<span class="hljs-name">my-component-page</span>&gt;</span>
+
+  &lt;my-content_#1&gt;
+   <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section&quot;</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+        ...
+       <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  &lt;/my-content_#1&gt;
+
+  &lt;my-content_#2&gt;
+   <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section&quot;</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+        ...
+       <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  &lt;/my-content_#2&gt;
+
+  &lt;my-content_#3&gt;
+   <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;section&quot;</span>&gt;</span>
+       <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+        ...
+       <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+   <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+  &lt;/my-content_#3&gt;
+  ...
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">my-component-page</span>&gt;</span>
+</code></pre>
+
+            
+            
+        </body>
+        </html>

@@ -1,0 +1,68 @@
+<div class="menu-scroller">
+  <div class="menu-container">
+    <div class="menu-header">
+      <inf-search-nav
+        [(term)]="searchTerm"
+        class="collapsed-hidden"
+      />
+
+      <p-button
+        icon="far fa-chevron-left"
+        [text]="true"
+        (click)="toggleMenu()"
+        class="menu-trigger"
+      ></p-button>
+    </div>
+    <p-menu
+      #menu
+      [model]="items | filterNav: searchTerm"
+    >
+      <ng-template
+        pTemplate="item"
+        let-item
+      >
+        @if (item?.routerLink || item?.routerLink === '') {
+          <a
+            class="p-menuitem-link p-3"
+            [id]="'menu-' + item.routerLink"
+            [routerLink]="item.routerLink"
+            routerLinkActive="--active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            <ng-container
+              *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+            ></ng-container>
+          </a>
+        }
+        @if (item?.url) {
+          <a
+            class="p-menuitem-link"
+            [attr.href]="item.url"
+            target="_blank"
+            rel="noopener"
+          >
+            <ng-container
+              *ngTemplateOutlet="linkContent; context: { $implicit: item }"
+            ></ng-container>
+          </a>
+        }
+      </ng-template>
+    </p-menu>
+  </div>
+</div>
+<ng-template
+  #linkContent
+  let-item
+>
+  <span [ngClass]="{ '--subdued': item?.statusClass === 0 }">{{
+    item.label
+  }}</span>
+
+  @if (item?.statusClass >= 2) {
+    <i
+      class="circlebadge"
+      [ngClass]="{ '--success': item?.statusClass === 3 }"
+    ></i>
+  }
+</ng-template>
+

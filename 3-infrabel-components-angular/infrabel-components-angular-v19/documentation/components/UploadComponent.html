@@ -1,0 +1,4325 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>infrabel-components-angular documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">infrabel-components-angular documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  UploadComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>projects/infrabel-components-angular/src/lib/upload/upload.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>inf-upload</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                            <code>CommonModule</code>
+                            <code>HttpClientModule</code>
+                            <code>InputTextModule</code>
+                            <code>FileUploadModule</code>
+                            <code>ReactiveFormsModule</code>
+                            <code>ProgressBarModule</code>
+                            <code>AvatarModule</code>
+                            <code>TranslocoDirective</code>
+                                <code><a href="../directives/FileUploadDragDropDirective.html" target="_self" >FileUploadDragDropDirective</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./upload.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./upload.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#auto" >auto</a>
+                            </li>
+                            <li>
+                                <a href="#count" >count</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#fileUpload" >fileUpload</a>
+                            </li>
+                            <li>
+                                <a href="#inProgressFiles" >inProgressFiles</a>
+                            </li>
+                            <li>
+                                <a href="#renameFileOption" >renameFileOption</a>
+                            </li>
+                            <li>
+                                <a href="#total" >total</a>
+                            </li>
+                            <li>
+                                <a href="#uploadDocumentErrorMessage" >uploadDocumentErrorMessage</a>
+                            </li>
+                            <li>
+                                <a href="#uploadedFiles" >uploadedFiles</a>
+                            </li>
+                            <li>
+                                <a href="#uploadForm" >uploadForm</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#checkUploadedFile" >checkUploadedFile</a>
+                            </li>
+                            <li>
+                                <a href="#choose" >choose</a>
+                            </li>
+                            <li>
+                                <a href="#clear" >clear</a>
+                            </li>
+                            <li>
+                                <a href="#deleteFile" >deleteFile</a>
+                            </li>
+                            <li>
+                                <a href="#deleteUploadedFile" >deleteUploadedFile</a>
+                            </li>
+                            <li>
+                                <a href="#editUploadedFile" >editUploadedFile</a>
+                            </li>
+                            <li>
+                                <a href="#formatSize" >formatSize</a>
+                            </li>
+                            <li>
+                                <a href="#getErrorMessage" >getErrorMessage</a>
+                            </li>
+                            <li>
+                                <a href="#getFailedFileName" >getFailedFileName</a>
+                            </li>
+                            <li>
+                                <a href="#getInvalidFileErrorEventDetail" >getInvalidFileErrorEventDetail</a>
+                            </li>
+                            <li>
+                                <a href="#getInvalidFileHttpResponseDetail" >getInvalidFileHttpResponseDetail</a>
+                            </li>
+                            <li>
+                                <a href="#getNameControl" >getNameControl</a>
+                            </li>
+                            <li>
+                                <a href="#getNameError" >getNameError</a>
+                            </li>
+                            <li>
+                                <a href="#hasInvalidName" >hasInvalidName</a>
+                            </li>
+                            <li>
+                                <a href="#hasNameInErrors" >hasNameInErrors</a>
+                            </li>
+                            <li>
+                                <a href="#hasNameRequired" >hasNameRequired</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onBlur" >onBlur</a>
+                            </li>
+                            <li>
+                                <a href="#onFileUploadSelect" >onFileUploadSelect</a>
+                            </li>
+                            <li>
+                                <a href="#onFocus" >onFocus</a>
+                            </li>
+                            <li>
+                                <a href="#removeMessage" >removeMessage</a>
+                            </li>
+                            <li>
+                                <a href="#uploadDocument" >uploadDocument</a>
+                            </li>
+                            <li>
+                                <a href="#uploadFile" >uploadFile</a>
+                            </li>
+                            <li>
+                                <a href="#uploadHandler" >uploadHandler</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#accept" >accept</a>
+                            </li>
+                            <li>
+                                <a href="#disabled" >disabled</a>
+                            </li>
+                            <li>
+                                <a href="#fileLimit" >fileLimit</a>
+                            </li>
+                            <li>
+                                <a href="#filesSupportedText" >filesSupportedText</a>
+                            </li>
+                            <li>
+                                <a href="#headers" >headers</a>
+                            </li>
+                            <li>
+                                <a href="#maxFileSize" >maxFileSize</a>
+                            </li>
+                            <li>
+                                <a href="#method" >method</a>
+                            </li>
+                            <li>
+                                <a href="#name" >name</a>
+                            </li>
+                            <li>
+                                <a href="#url" >url</a>
+                            </li>
+                            <li>
+                                <a href="#withCredentials" >withCredentials</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#onBeforeUpload" >onBeforeUpload</a>
+                            </li>
+                            <li>
+                                <a href="#onClear" >onClear</a>
+                            </li>
+                            <li>
+                                <a href="#onError" >onError</a>
+                            </li>
+                            <li>
+                                <a href="#onProgress" >onProgress</a>
+                            </li>
+                            <li>
+                                <a href="#onRemove" >onRemove</a>
+                            </li>
+                            <li>
+                                <a href="#onRename" >onRename</a>
+                            </li>
+                            <li>
+                                <a href="#onSelect" >onSelect</a>
+                            </li>
+                            <li>
+                                <a href="#onSend" >onSend</a>
+                            </li>
+                            <li>
+                                <a href="#onUpload" >onUpload</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#messages" >messages</a>
+                                </li>
+                                <li>
+                                    <a href="#namesFormArray" >namesFormArray</a>
+                                </li>
+                                <li>
+                                    <a href="#urlDocumentFormControl" >urlDocumentFormControl</a>
+                                </li>
+                                <li>
+                                    <a href="#hasUrlDocumentInError" >hasUrlDocumentInError</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(httpClient: HttpClient, formBuilder: FormBuilder)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="229" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:229</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Creates a new instance of the UploadComponent class.</p>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>httpClient</td>
+                                                  
+                                                        <td>
+                                                                    <code>HttpClient</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>the Http client.</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>formBuilder</td>
+                                                  
+                                                        <td>
+                                                                    <code>FormBuilder</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <ul>
+<li>the form builder.</li>
+</ul>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="accept"></a>
+                        <b>accept</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;image/*,application/pdf&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:92</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Comma-separated list of pattern to restrict the allowed file types. Can be any combination of either the MIME types (such as &quot;image/*&quot;) or the file extensions (such as &quot;.jpg&quot;).</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="disabled"></a>
+                        <b>disabled</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>boolean | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="103" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:103</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Disables the upload functionality.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="fileLimit"></a>
+                        <b>fileLimit</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>undefined</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:123</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Maximum number of files that can be uploaded.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filesSupportedText"></a>
+                        <b>filesSupportedText</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;PDF, SVG, ...&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:98</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Comma-separated list of file types for the upload.
+It will be displayed in the error message if there is an attempt to upload a file with bad type.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="headers"></a>
+                        <b>headers</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>HttpHeaders | undefined</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="118" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:118</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>HttpHeaders class represents the header configuration options for an HTTP request.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="maxFileSize"></a>
+                        <b>maxFileSize</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1048576</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="113" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:113</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Maximum file size allowed in bytes.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="method"></a>
+                        <b>method</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;post&quot; | &quot;put&quot; | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;post&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:87</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>HTTP method to send the files to the url such as &quot;post&quot; and &quot;put&quot;.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="name"></a>
+                        <b>name</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | undefined</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:76</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Name of the request parameter to identify the files at backend.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="url"></a>
+                        <b>url</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | undefined</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://www.primefaces.org/cdn/api/upload.php&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:81</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Remote url to upload the files.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="withCredentials"></a>
+                        <b>withCredentials</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>boolean | undefined</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="108" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:108</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onBeforeUpload"></a>
+                        <b>onBeforeUpload</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileBeforeUploadEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="136" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:136</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke before file upload is initialized.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onClear"></a>
+                        <b>onClear</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;Event&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="185" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:185</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when files in queue are removed without uploading using clear all button.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onError"></a>
+                        <b>onError</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileUploadErrorEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="164" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:164</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke if file upload fails.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onProgress"></a>
+                        <b>onProgress</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileProgressEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="150" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:150</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when files are being uploaded.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onRemove"></a>
+                        <b>onRemove</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileRemoveEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="171" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:171</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when a file is removed without uploading using clear button of a file.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onRename"></a>
+                        <b>onRename</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/FileRenameEvent.html" target="_self" >EventEmitter&lt;FileRenameEvent&gt;</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="178" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:178</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when a file is renamed with edit button on input file name uploaded.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onSelect"></a>
+                        <b>onSelect</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileSelectEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="129" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:129</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when files are selected.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onSend"></a>
+                        <b>onSend</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileSendEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="143" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:143</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>An event indicating that the request was sent to the server. Useful when a request may be retried multiple times, to distinguish between retries on the final event stream.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="onUpload"></a>
+                        <b>onUpload</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>EventEmitter&lt;FileUploadEvent&gt;</code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="157" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:157</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when file upload is complete.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkUploadedFile"></a>
+                    <span class="name">
+                        <span ><b>checkUploadedFile</b></span>
+                        <a href="#checkUploadedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkUploadedFile(event: Event, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="611"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:611</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Check the file uploaded based on its index in files upload array for check the new name file.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The file upload index to check.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="choose"></a>
+                    <span class="name">
+                        <span ><b>choose</b></span>
+                        <a href="#choose"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>choose()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="285"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:285</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>choose is triggered when click on choose button.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clear"></a>
+                    <span class="name">
+                        <span ><b>clear</b></span>
+                        <a href="#clear"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clear()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="475"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:475</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Clears the files list of upload component.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteFile"></a>
+                    <span class="name">
+                        <span ><b>deleteFile</b></span>
+                        <a href="#deleteFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteFile(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="468"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:468</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete a file in progress based on its index in progress files array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The file index to delete</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteUploadedFile"></a>
+                    <span class="name">
+                        <span ><b>deleteUploadedFile</b></span>
+                        <a href="#deleteUploadedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteUploadedFile(event: Event, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="589"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:589</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Delete the file uploaded based on its index in files upload array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>Event</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The file uploaded index to delete.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editUploadedFile"></a>
+                    <span class="name">
+                        <span ><b>editUploadedFile</b></span>
+                        <a href="#editUploadedFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editUploadedFile(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="602"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:602</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Edit the file uploaded based on its index in files upload array for rename the name file.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The file upload index to edit.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatSize"></a>
+                    <span class="name">
+                        <span ><b>formatSize</b></span>
+                        <a href="#formatSize"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>formatSize(bytes: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="642"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:642</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Format size.
+/</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>bytes</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>Number of bytes to format.
+/</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getErrorMessage"></a>
+                    <span class="name">
+                        <span ><b>getErrorMessage</b></span>
+                        <a href="#getErrorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getErrorMessage(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="528"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:528</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get error message based on its index in messages array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The error message index.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getFailedFileName"></a>
+                    <span class="name">
+                        <span ><b>getFailedFileName</b></span>
+                        <a href="#getFailedFileName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getFailedFileName(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="491"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:491</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get failed file name based on its index in error messages array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The error message index.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getInvalidFileErrorEventDetail"></a>
+                    <span class="name">
+                        <span ><b>getInvalidFileErrorEventDetail</b></span>
+                        <a href="#getInvalidFileErrorEventDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getInvalidFileErrorEventDetail(source: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, line: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, column: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="516"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:516</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get the invalid error detail.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>source</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The code source.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>line</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The line number in error.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>column</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The column number in error.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getInvalidFileHttpResponseDetail"></a>
+                    <span class="name">
+                        <span ><b>getInvalidFileHttpResponseDetail</b></span>
+                        <a href="#getInvalidFileHttpResponseDetail"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getInvalidFileHttpResponseDetail(status: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, url: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="502"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:502</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get the invalid Http error detail.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>status</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The Http status.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>url</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The url in error.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The error type.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getNameControl"></a>
+                    <span class="name">
+                        <span ><b>getNameControl</b></span>
+                        <a href="#getNameControl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getNameControl(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="541"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:541</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get the name reactive form control based on its index.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The form control index in names form array.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>FormControl</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getNameError"></a>
+                    <span class="name">
+                        <span ><b>getNameError</b></span>
+                        <a href="#getNameError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getNameError(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="578"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:578</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Get error message based on its form control index.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The form control index in names form array.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>&quot;infrabel.upload.invalidFileNameRequired&quot; | &quot;infrabel.upload.invalidFileNamePattern&quot;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasInvalidName"></a>
+                    <span class="name">
+                        <span ><b>hasInvalidName</b></span>
+                        <a href="#hasInvalidName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasInvalidName(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="570"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:570</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Has the name reactive form control in error on pattern.
+True if error, false otherwise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The form control index in names form array.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasNameInErrors"></a>
+                    <span class="name">
+                        <span ><b>hasNameInErrors</b></span>
+                        <a href="#hasNameInErrors"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasNameInErrors(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="550"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:550</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Has the name reactive form control in error based on its index.
+True if error, false otherwise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The form control index in names form array.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasNameRequired"></a>
+                    <span class="name">
+                        <span ><b>hasNameRequired</b></span>
+                        <a href="#hasNameRequired"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>hasNameRequired(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="561"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:561</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Has the name reactive form control in error on required.
+True if error, false otherwise.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The form control index in names form array.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Called after Angular has initialized all data-bound properties of the directive to create upload reactive form.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onBlur"></a>
+                    <span class="name">
+                        <span ><b>onBlur</b></span>
+                        <a href="#onBlur"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onBlur()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="299"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:299</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>onBlur is triggered when the upload component loses focus.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFileUploadSelect"></a>
+                    <span class="name">
+                        <span ><b>onFileUploadSelect</b></span>
+                        <a href="#onFileUploadSelect"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFileUploadSelect(event: FileSelectEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="307"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:307</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke when files are selected.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>FileSelectEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>File Select Event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onFocus"></a>
+                    <span class="name">
+                        <span ><b>onFocus</b></span>
+                        <a href="#onFocus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onFocus()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="292"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:292</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>onFocus is triggered when the upload component gains focus.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeMessage"></a>
+                    <span class="name">
+                        <span ><b>removeMessage</b></span>
+                        <a href="#removeMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeMessage(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="483"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:483</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Remove a error message based on its index in messages array.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>error message index.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadDocument"></a>
+                    <span class="name">
+                        <span ><b>uploadDocument</b></span>
+                        <a href="#uploadDocument"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadDocument()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="629"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:629</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Upload the document from URL Document.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadFile"></a>
+                    <span class="name">
+                        <span ><b>uploadFile</b></span>
+                        <a href="#uploadFile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadFile(name: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="344"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:344</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Upload a file based on its name.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>name</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>File name.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadHandler"></a>
+                    <span class="name">
+                        <span ><b>uploadHandler</b></span>
+                        <a href="#uploadHandler"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>uploadHandler(event: FileUploadHandlerEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="319"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:319</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Callback to invoke in custom upload mode to upload the files manually.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>FileUploadHandlerEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>File Upload Handler Event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="auto"></a>
+                    <span class="name">
+                        <span ><b>auto</b></span>
+                        <a href="#auto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="190" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:190</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>As auto is true, upload begins automatically after selection is completed.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="count"></a>
+                    <span class="name">
+                        <span ><b>count</b></span>
+                        <a href="#count"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="195" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:195</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Counter incremented with each file upload.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fileUpload"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>fileUpload</b></span>
+                        <a href="#fileUpload"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FileUpload</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @ViewChild(&#x27;fileupload&#x27;)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:71</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reference to the primeng file upload component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="inProgressFiles"></a>
+                    <span class="name">
+                        <span ><b>inProgressFiles</b></span>
+                        <a href="#inProgressFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/InProgressFile.html" target="_self" >InProgressFile[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="210" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:210</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Files currently being uploaded array.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="renameFileOption"></a>
+                    <span class="name">
+                        <span ><b>renameFileOption</b></span>
+                        <a href="#renameFileOption"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="220" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:220</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Enable/disable rename file option (false).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="total"></a>
+                    <span class="name">
+                        <span ><b>total</b></span>
+                        <a href="#total"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="200" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:200</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Files uploaded + files in error.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadDocumentErrorMessage"></a>
+                    <span class="name">
+                        <span ><b>uploadDocumentErrorMessage</b></span>
+                        <a href="#uploadDocumentErrorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="225" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:225</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Upload document error message if it&#39;s an upload file from a URL document.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadedFiles"></a>
+                    <span class="name">
+                        <span ><b>uploadedFiles</b></span>
+                        <a href="#uploadedFiles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/UploadFile.html" target="_self" >UploadFile[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="205" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:205</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Files uploaded array.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="uploadForm"></a>
+                    <span class="name">
+                        <span ><b>uploadForm</b></span>
+                        <a href="#uploadForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>FormGroup</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="215" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:215</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Reactive form group of the upload component.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="messages"></a>
+                        <span class="name"><b>messages</b><a href="#messages"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>messages()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="244" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:244</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Error messages array.</p>
+</div>
+
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>Message[]</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="namesFormArray"></a>
+                        <span class="name"><b>namesFormArray</b><a href="#namesFormArray"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>namesFormArray()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="251" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:251</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Names form array when the file(s) name(s) uploaded is/are renamed.</p>
+</div>
+
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="urlDocumentFormControl"></a>
+                        <span class="name"><b>urlDocumentFormControl</b><a href="#urlDocumentFormControl"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>urlDocumentFormControl()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="258" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:258</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>URL document form control when the file is uploaded from URL document.</p>
+</div>
+
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="hasUrlDocumentInError"></a>
+                        <span class="name"><b>hasUrlDocumentInError</b><a href="#hasUrlDocumentInError"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>hasUrlDocumentInError()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="266" class="link-to-prism">projects/infrabel-components-angular/src/lib/upload/upload.component.ts:266</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Has file upload from URL document in error.
+True if error, false otherwise.</p>
+</div>
+
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import {
+  HttpClient,
+  HttpClientModule,
+  HttpErrorResponse,
+  HttpEvent,
+  HttpEventType,
+  HttpHeaders,
+} from &#x27;@angular/common/http&#x27;;
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ViewChild,
+} from &#x27;@angular/core&#x27;;
+import {
+  FormArray,
+  FormBuilder,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from &#x27;@angular/forms&#x27;;
+import {
+  FileBeforeUploadEvent,
+  FileProgressEvent,
+  FileRemoveEvent,
+  FileSelectEvent,
+  FileSendEvent,
+  FileUpload,
+  FileUploadErrorEvent,
+  FileUploadEvent,
+  FileUploadHandlerEvent,
+  FileUploadModule,
+} from &#x27;primeng/fileupload&#x27;;
+import { ProgressBarModule } from &#x27;primeng/progressbar&#x27;;
+import { AvatarModule } from &#x27;primeng/avatar&#x27;;
+import { Message } from &#x27;primeng/api&#x27;;
+import { InputTextModule } from &#x27;primeng/inputtext&#x27;;
+import { FileUploadDragDropDirective } from &#x27;../file-upload-drag-drop/file-upload-drag-drop.directive&#x27;;
+import {
+  FileRenameEvent,
+  InProgressFile,
+  UploadFile,
+} from &#x27;./upload.interface&#x27;;
+import { TranslocoDirective, translate } from &#x27;@jsverse/transloco&#x27;;
+
+@Component({
+  selector: &#x27;inf-upload&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    HttpClientModule,
+    InputTextModule,
+    FileUploadModule,
+    ReactiveFormsModule,
+    ProgressBarModule,
+    AvatarModule,
+    TranslocoDirective,
+    FileUploadDragDropDirective,
+  ],
+  templateUrl: &#x27;./upload.component.html&#x27;,
+  styleUrl: &#x27;./upload.component.scss&#x27;,
+})
+export class UploadComponent implements OnInit {
+  /**
+   * Reference to the primeng file upload component.
+   */
+  @ViewChild(&#x27;fileupload&#x27;) fileUpload: FileUpload;
+
+  /**
+   * Name of the request parameter to identify the files at backend.
+   */
+  @Input() name: string | undefined;
+
+  /**
+   * Remote url to upload the files.
+   */
+  @Input() url: string | undefined &#x3D;
+    &#x27;https://www.primefaces.org/cdn/api/upload.php&#x27;;
+
+  /**
+   * HTTP method to send the files to the url such as &quot;post&quot; and &quot;put&quot;.
+   */
+  @Input() method: &#x27;post&#x27; | &#x27;put&#x27; | undefined &#x3D; &#x27;post&#x27;;
+
+  /**
+   * Comma-separated list of pattern to restrict the allowed file types. Can be any combination of either the MIME types (such as &quot;image/*&quot;) or the file extensions (such as &quot;.jpg&quot;).
+   */
+  @Input() accept: string | undefined &#x3D; &#x27;image/*,application/pdf&#x27;;
+
+  /**
+   * Comma-separated list of file types for the upload.
+   * It will be displayed in the error message if there is an attempt to upload a file with bad type.
+   */
+  @Input() filesSupportedText: string | undefined &#x3D; &#x27;PDF, SVG, ...&#x27;;
+
+  /**
+   * Disables the upload functionality.
+   */
+  @Input() disabled: boolean | undefined &#x3D; false;
+
+  /**
+   * Cross-site Access-Control requests should be made using credentials such as cookies, authorization headers or TLS client certificates.
+   */
+  @Input() withCredentials: boolean | undefined;
+
+  /**
+   * Maximum file size allowed in bytes.
+   */
+  @Input() maxFileSize: number | undefined &#x3D; 1048576;
+
+  /**
+   * HttpHeaders class represents the header configuration options for an HTTP request.
+   */
+  @Input() headers: HttpHeaders | undefined;
+
+  /**
+   * Maximum number of files that can be uploaded.
+   */
+  @Input() fileLimit: number | undefined &#x3D; undefined;
+
+  /**
+   * Callback to invoke when files are selected.
+   * @param {FileSelectEvent} event - Select event.
+   */
+  @Output() onSelect: EventEmitter&lt;FileSelectEvent&gt; &#x3D;
+    new EventEmitter&lt;FileSelectEvent&gt;();
+
+  /**
+   * Callback to invoke before file upload is initialized.
+   * @param {FileBeforeUploadEvent} event - Custom upload event.
+   */
+  @Output() onBeforeUpload: EventEmitter&lt;FileBeforeUploadEvent&gt; &#x3D;
+    new EventEmitter&lt;FileBeforeUploadEvent&gt;();
+
+  /**
+   * An event indicating that the request was sent to the server. Useful when a request may be retried multiple times, to distinguish between retries on the final event stream.
+   * @param {FileSendEvent} event - Custom send event.
+   */
+  @Output() onSend: EventEmitter&lt;FileSendEvent&gt; &#x3D;
+    new EventEmitter&lt;FileSendEvent&gt;();
+
+  /**
+   * Callback to invoke when files are being uploaded.
+   * @param {FileProgressEvent} event - Progress event.
+   */
+  @Output() onProgress: EventEmitter&lt;FileProgressEvent&gt; &#x3D;
+    new EventEmitter&lt;FileProgressEvent&gt;();
+
+  /**
+   * Callback to invoke when file upload is complete.
+   * @param {FileUploadEvent} event - Custom upload event.
+   */
+  @Output() onUpload: EventEmitter&lt;FileUploadEvent&gt; &#x3D;
+    new EventEmitter&lt;FileUploadEvent&gt;();
+
+  /**
+   * Callback to invoke if file upload fails.
+   * @param {FileUploadErrorEvent} event - Custom error event.
+   */
+  @Output() onError: EventEmitter&lt;FileUploadErrorEvent&gt; &#x3D;
+    new EventEmitter&lt;FileUploadErrorEvent&gt;();
+
+  /**
+   * Callback to invoke when a file is removed without uploading using clear button of a file.
+   * @param {FileRemoveEvent} event - Remove event.
+   */
+  @Output() onRemove: EventEmitter&lt;FileRemoveEvent&gt; &#x3D;
+    new EventEmitter&lt;FileRemoveEvent&gt;();
+
+  /**
+   * Callback to invoke when a file is renamed with edit button on input file name uploaded.
+   * @param {FileRenameEvent} event - Remove event.
+   */
+  @Output() onRename: EventEmitter&lt;FileRenameEvent&gt; &#x3D;
+    new EventEmitter&lt;FileRenameEvent&gt;();
+
+  /**
+   * Callback to invoke when files in queue are removed without uploading using clear all button.
+   * @param {Event} event - Browser event.
+   */
+  @Output() onClear: EventEmitter&lt;Event&gt; &#x3D; new EventEmitter&lt;Event&gt;();
+
+  /**
+   * As auto is true, upload begins automatically after selection is completed.
+   */
+  auto &#x3D; true;
+
+  /**
+   * Counter incremented with each file upload.
+   */
+  count &#x3D; 0;
+
+  /**
+   * Files uploaded + files in error.
+   */
+  total &#x3D; 0;
+
+  /**
+   * Files uploaded array.
+   */
+  uploadedFiles: UploadFile[] &#x3D; [];
+
+  /**
+   * Files currently being uploaded array.
+   */
+  inProgressFiles: InProgressFile[] &#x3D; [];
+
+  /**
+   * Reactive form group of the upload component.
+   */
+  uploadForm: FormGroup;
+
+  /**
+   * Enable/disable rename file option (false).
+   */
+  renameFileOption &#x3D; false;
+
+  /**
+   * Upload document error message if it&#x27;s an upload file from a URL document.
+   */
+  uploadDocumentErrorMessage &#x3D; &#x27;&#x27;;
+
+  private defaultPatternRegex &#x3D; &#x27;[a-zA-Z0-9\\s_-]*&#x27;;
+  private urlDocumentPatternRegex &#x3D;
+    &#x27;(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?&#x27;;
+
+  /**
+   * Creates a new instance of the UploadComponent class.
+   * @param httpClient - the Http client.
+   * @param formBuilder - the form builder.
+   */
+  constructor(
+    private httpClient: HttpClient,
+    private formBuilder: FormBuilder,
+  ) {}
+
+  /**
+   * Error messages array.
+   */
+  get messages(): Message[] {
+    return this.fileUpload?.msgs ?? [];
+  }
+
+  /**
+   * Names form array when the file(s) name(s) uploaded is/are renamed.
+   */
+  get namesFormArray() {
+    return this.uploadForm.get(&#x27;namesArray&#x27;) as FormArray;
+  }
+
+  /**
+   * URL document form control when the file is uploaded from URL document.
+   */
+  get urlDocumentFormControl() {
+    return this.uploadForm.get(&#x27;urlDocument&#x27;) as FormControl;
+  }
+
+  /**
+   * Has file upload from URL document in error.
+   * True if error, false otherwise.
+   */
+  get hasUrlDocumentInError() {
+    return (
+      this.urlDocumentFormControl.errors &amp;&amp; this.urlDocumentFormControl.touched
+    );
+  }
+
+  /**
+   * Called after Angular has initialized all data-bound properties of the directive to create upload reactive form.
+   */
+  ngOnInit() {
+    this.uploadForm &#x3D; this.formBuilder.group({
+      namesArray: this.formBuilder.array([]),
+      urlDocument: [&#x27;&#x27;, Validators.pattern(this.urlDocumentPatternRegex)],
+    });
+  }
+
+  /**
+   * choose is triggered when click on choose button.
+   */
+  choose() {
+    this.fileUpload.choose();
+  }
+
+  /**
+   * onFocus is triggered when the upload component gains focus.
+   */
+  onFocus() {
+    this.fileUpload.onFocus();
+  }
+
+  /**
+   * onBlur is triggered when the upload component loses focus.
+   */
+  onBlur() {
+    this.fileUpload.onBlur();
+  }
+
+  /**
+   * Callback to invoke when files are selected.
+   * @param event - File Select Event.
+   */
+  onFileUploadSelect(event: FileSelectEvent) {
+    this.onSelect.emit(event);
+
+    if (this.fileUpload.customUpload) {
+      this.fileUpload.upload();
+    }
+  }
+
+  /**
+   * Callback to invoke in custom upload mode to upload the files manually.
+   * @param event - File Upload Handler Event.
+   */
+  uploadHandler(event: FileUploadHandlerEvent) {
+    this.inProgressFiles &#x3D; event.files.map((file) &#x3D;&gt; ({
+      name: file.name,
+      size: file.size,
+      progress: 0,
+      previousTime: Date.now(),
+      estimatedTimeRemaining: &#x27;&#x27;,
+      start: this.auto,
+    }));
+
+    this.count &#x3D; 0;
+    this.total &#x3D; event.files.length + this.messages.length;
+    this.uploadDocumentErrorMessage &#x3D; &#x27;&#x27;;
+
+    if (this.auto) {
+      event.files.forEach((file) &#x3D;&gt; {
+        this.uploadFile(file.name);
+      });
+    }
+  }
+
+  /**
+   * Upload a file based on its name.
+   * @param name - File name.
+   */
+  uploadFile(name: string) {
+    const formData: FormData &#x3D; new FormData();
+
+    this.onBeforeUpload.emit({ formData: formData });
+
+    const file &#x3D; this.fileUpload.files.filter((f) &#x3D;&gt; f.name &#x3D;&#x3D;&#x3D; name)?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    formData.append(this.name, file, file.name);
+
+    const inProgressFile &#x3D; this.inProgressFiles.filter(
+      (p) &#x3D;&gt; p.name &#x3D;&#x3D;&#x3D; file.name,
+    )?.[0];
+
+    if (!inProgressFile) {
+      return;
+    }
+
+    this.count++;
+    inProgressFile.start &#x3D; true;
+
+    const request &#x3D; this.httpClient.request(
+      &lt;string&gt;this.method,
+      this.url as string,
+      {
+        body: formData,
+        headers: this.headers,
+        reportProgress: true,
+        observe: &#x27;events&#x27;,
+        withCredentials: this.withCredentials,
+      },
+    );
+
+    request.subscribe({
+      next: (event: HttpEvent&lt;any&gt;) &#x3D;&gt; {
+        switch (event.type) {
+          case HttpEventType.Sent: {
+            this.onSend.emit({ originalEvent: event, formData: formData });
+            break;
+          }
+          case HttpEventType.UploadProgress: {
+            if (event.loaded) {
+              this.determineProgress(inProgressFile, event.loaded, event.total);
+            }
+            this.onProgress.emit({
+              originalEvent: event,
+              progress: inProgressFile.progress,
+            });
+            break;
+          }
+          case HttpEventType.Response: {
+            inProgressFile.progress &#x3D; 100;
+            inProgressFile.estimatedTimeRemaining &#x3D; &#x27;0s&#x27;;
+            if (event.status &gt;&#x3D; 200 &amp;&amp; event.status &lt; 300) {
+              this.uploadedFiles.push({
+                name: file.name,
+                fileUploaded: file,
+                inputReadonly: true,
+              });
+              this.addFormControl(file.name);
+              this.onUpload.emit({ originalEvent: event, files: [file] });
+            } else {
+              this.fileUpload.msgs.push({
+                severity: &#x27;error&#x27;,
+                summary: &#x60;${file.name}: ${event.statusText}&#x60;,
+                detail: this.getInvalidFileHttpResponseDetail(
+                  event.status,
+                  event.url,
+                  event.type.toString(),
+                ),
+              });
+              this.onError.emit({ files: [file] });
+            }
+            this.inProgressFiles &#x3D; this.inProgressFiles.filter(
+              (f) &#x3D;&gt; f.name !&#x3D;&#x3D; file.name,
+            );
+            break;
+          }
+        }
+      },
+      error: (error) &#x3D;&gt; {
+        if (error instanceof HttpErrorResponse) {
+          const e &#x3D; error as HttpErrorResponse;
+          this.fileUpload.msgs.push({
+            severity: &#x27;error&#x27;,
+            summary: &#x60;${file.name}: ${e.message}&#x60;,
+            detail: this.getInvalidFileHttpResponseDetail(
+              e.status,
+              e.url,
+              e.type.toString(),
+            ),
+          });
+          this.onError.emit({ files: [file] });
+        } else if (error instanceof ErrorEvent) {
+          const e &#x3D; error as ErrorEvent;
+          this.fileUpload.msgs.push({
+            severity: &#x27;error&#x27;,
+            summary: &#x60;${file.name}: ${e.message}&#x60;,
+            detail: this.getInvalidFileErrorEventDetail(
+              e.filename,
+              e.lineno,
+              e.colno,
+            ),
+          });
+          this.onError.emit({ files: [file], error: e });
+        }
+        this.inProgressFiles &#x3D; this.inProgressFiles.filter(
+          (f) &#x3D;&gt; f.name !&#x3D;&#x3D; file.name,
+        );
+      },
+    });
+
+    if (this.count &#x3D;&#x3D;&#x3D; this.fileUpload.files.length) {
+      this.fileUpload.clear();
+    }
+  }
+
+  /**
+   * Delete a file in progress based on its index in progress files array.
+   * @param index - The file index to delete
+   */
+  deleteFile(index: number) {
+    this.inProgressFiles.splice(index, 1);
+  }
+
+  /**
+   * Clears the files list of upload component.
+   */
+  clear() {
+    this.onClear.emit();
+  }
+
+  /**
+   * Remove a error message based on its index in messages array.
+   * @param index - error message index.
+   */
+  removeMessage(index: number) {
+    this.fileUpload.msgs.splice(index, 1);
+  }
+
+  /**
+   * Get failed file name based on its index in error messages array.
+   * @param index - The error message index.
+   */
+  getFailedFileName(index: number) {
+    const s &#x3D; this.fileUpload.msgs[index].summary?.split(&#x27;:&#x27;) ?? [];
+    return s.length &gt; 1 ? s[0] : &#x27;&#x27;;
+  }
+
+  /**
+   * Get the invalid Http error detail.
+   * @param status - The Http status.
+   * @param url - The url in error.
+   * @param type - The error type.
+   */
+  getInvalidFileHttpResponseDetail(status: number, url: string, type: string) {
+    return translate(&#x27;infrabel.upload.invalidFileHttpResponse&#x27;, {
+      status,
+      url,
+      type,
+    });
+  }
+
+  /**
+   * Get the invalid error detail.
+   * @param source - The code source.
+   * @param line - The line number in error.
+   * @param column - The column number in error.
+   */
+  getInvalidFileErrorEventDetail(source: string, line: number, column: number) {
+    return translate(&#x27;infrabel.upload.invalidFileErrorEvent&#x27;, {
+      source,
+      line,
+      column,
+    });
+  }
+
+  /**
+   * Get error message based on its index in messages array.
+   * @param index - The error message index.
+   */
+  getErrorMessage(index: number) {
+    const s &#x3D; this.fileUpload.msgs[index].summary?.split(&#x27;:&#x27;) ?? [];
+    const m &#x3D;
+      s.length &gt; 1
+        ? &#x60;${s[1] ?? &#x27;&#x27;} ${this.fileUpload?.msgs?.[index]?.detail ?? &#x27;&#x27;}&#x60;
+        : &#x60;${s?.[0] ?? &#x27;&#x27;} ${this.fileUpload?.msgs?.[index]?.detail ?? &#x27;&#x27;}&#x60;;
+    return m.trim();
+  }
+
+  /**
+   * Get the name reactive form control based on its index.
+   * @param index - The form control index in names form array.
+   */
+  getNameControl(index: number) {
+    return this.namesFormArray.at(index) as FormControl;
+  }
+
+  /**
+   * Has the name reactive form control in error based on its index.
+   * True if error, false otherwise.
+   * @param index - The form control index in names form array.
+   */
+  hasNameInErrors(index: number) {
+    return (
+      this.getNameControl(index).errors &amp;&amp; this.getNameControl(index).touched
+    );
+  }
+
+  /**
+   * Has the name reactive form control in error on required.
+   * True if error, false otherwise.
+   * @param index - The form control index in names form array.
+   */
+  hasNameRequired(index: number) {
+    return this.getNameControl(index).hasError(&#x27;required&#x27;);
+  }
+
+  /**
+   * Has the name reactive form control in error on pattern.
+   * True if error, false otherwise.
+   * @param index - The form control index in names form array.
+   */
+  hasInvalidName(index: number) {
+    return this.getNameControl(index).hasError(&#x27;pattern&#x27;);
+  }
+
+  /**
+   * Get error message based on its form control index.
+   * @param index - The form control index in names form array.
+   */
+  getNameError(index: number) {
+    return this.hasNameRequired(index)
+      ? &#x27;infrabel.upload.invalidFileNameRequired&#x27;
+      : &#x27;infrabel.upload.invalidFileNamePattern&#x27;;
+  }
+
+  /**
+   * Delete the file uploaded based on its index in files upload array.
+   * @param event - The event.
+   * @param index - The file uploaded index to delete.
+   */
+  deleteUploadedFile(event: Event, index: number) {
+    this.onRemove.emit({
+      originalEvent: event,
+      file: this.uploadedFiles[index].fileUploaded,
+    });
+    this.uploadedFiles.splice(index, 1);
+    this.namesFormArray.removeAt(index);
+  }
+
+  /**
+   * Edit the file uploaded based on its index in files upload array for rename the name file.
+   * @param index - The file upload index to edit.
+   */
+  editUploadedFile(index: number) {
+    this.uploadedFiles[index].inputReadonly &#x3D; false;
+  }
+
+  /**
+   * Check the file uploaded based on its index in files upload array for check the new name file.
+   * @param event - The event.
+   * @param index - The file upload index to check.
+   */
+  checkUploadedFile(event: Event, index: number) {
+    const control &#x3D; this.getNameControl(index);
+    if (control.invalid) {
+      control.markAsTouched();
+    } else {
+      this.uploadedFiles[index].name &#x3D; control.value;
+      this.onRename.emit({
+        newFileName: this.uploadedFiles[index].name,
+        originalEvent: event,
+        file: this.uploadedFiles[index].fileUploaded,
+      });
+      this.uploadedFiles[index].inputReadonly &#x3D; true;
+    }
+  }
+
+  /**
+   * Upload the document from URL Document.
+   */
+  uploadDocument() {
+    const control &#x3D; this.urlDocumentFormControl;
+    if (!!control.value &amp;&amp; control.valid) {
+      this.downloadUrlDocument(control.value);
+    } else {
+      control.markAsTouched();
+    }
+  }
+
+  /**
+   * Format size.
+   * @param bytes - Number of bytes to format.
+   /*/
+  formatSize(bytes: number) {
+    return this.fileUpload ? this.fileUpload.formatSize(bytes) : &#x27;&#x27;;
+  }
+
+  private determineProgress(
+    file: InProgressFile,
+    bytesUploaded: number,
+    totalBytes: number,
+  ) {
+    file.progress &#x3D; Math.round((100 * bytesUploaded) / totalBytes);
+    const currentTime &#x3D; Date.now();
+    const elapsedTimeInSeconds &#x3D; (currentTime - file.previousTime) / 1000;
+    file.previousTime &#x3D; currentTime;
+    const uploadSpeed &#x3D; bytesUploaded / elapsedTimeInSeconds;
+    const totalBytesRemaining &#x3D; totalBytes - bytesUploaded;
+    file.estimatedTimeRemaining &#x3D; &#x60;${Math.round(
+      totalBytesRemaining / uploadSpeed,
+    )}s&#x60;;
+  }
+
+  private addFormControl(name: string) {
+    let patternRegex &#x3D; &#x27;&#x27;;
+    const extension &#x3D; name.split(&#x27;.&#x27;)?.[1];
+    if (!!extension) {
+      patternRegex &#x3D; &#x60;${this.defaultPatternRegex}\\.${extension}&#x60;;
+    } else {
+      patternRegex &#x3D; this.defaultPatternRegex;
+    }
+    const control &#x3D; this.formBuilder.control(name, [
+      Validators.required,
+      Validators.pattern(patternRegex),
+    ]);
+    this.namesFormArray.push(control);
+  }
+
+  private downloadUrlDocument(url: string) {
+    const request &#x3D; this.httpClient.get(url, { responseType: &#x27;blob&#x27; });
+    request.subscribe({
+      next: (response: Blob) &#x3D;&gt; {
+        const filename &#x3D; url.substring(url.lastIndexOf(&#x27;/&#x27;) + 1);
+        const file &#x3D; new File([response], filename, { type: response.type });
+        this.onFileSelectEvent(file);
+      },
+      error: () &#x3D;&gt; {
+        this.uploadDocumentErrorMessage &#x3D; translate(
+          &#x27;infrabel.upload.invalidUploadUrlDocument&#x27;,
+          { url },
+        );
+      },
+    });
+  }
+
+  private onFileSelectEvent(file: File) {
+    const dataTransfer &#x3D; new DataTransfer();
+    dataTransfer.items.add(file);
+    const fileInput &#x3D; this.fileUpload?.advancedFileInput?.nativeElement;
+    if (fileInput) {
+      fileInput.files &#x3D; dataTransfer.files;
+      fileInput.dispatchEvent(new Event(&#x27;change&#x27;));
+      this.urlDocumentFormControl.setValue(&#x27;&#x27;);
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;ng-container *transloco&#x3D;&quot;let t&quot;&gt;
+  &lt;p-fileUpload
+    #fileupload
+    [name]&#x3D;&quot;name&quot;
+    mode&#x3D;&quot;advanced&quot;
+    [auto]&#x3D;&quot;false&quot;
+    [url]&#x3D;&quot;url&quot;
+    [method]&#x3D;&quot;method&quot;
+    [multiple]&#x3D;&quot;true&quot;
+    [accept]&#x3D;&quot;accept&quot;
+    [maxFileSize]&#x3D;&quot;maxFileSize&quot;
+    [disabled]&#x3D;&quot;disabled&quot;
+    [fileLimit]&#x3D;&quot;fileLimit&quot;
+    [customUpload]&#x3D;&quot;true&quot;
+    [invalidFileLimitMessageDetail]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileSizeMessageDetail&#x27;)
+    &quot;
+    [invalidFileLimitMessageSummary]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileLimitMessageSummary&#x27;)
+    &quot;
+    [invalidFileSizeMessageDetail]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileSizeMessageDetail&#x27;)
+    &quot;
+    [invalidFileSizeMessageSummary]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileSizeMessageSummary&#x27;)
+    &quot;
+    [invalidFileTypeMessageDetail]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileTypeMessageDetail&#x27;)
+    &quot;
+    [invalidFileTypeMessageSummary]&#x3D;&quot;
+      t(&#x27;infrabel.upload.invalidFileTypeMessageSummary&#x27;)
+    &quot;
+    (onSelect)&#x3D;&quot;onFileUploadSelect($event)&quot;
+    (uploadHandler)&#x3D;&quot;uploadHandler($event)&quot;
+    (onClear)&#x3D;&quot;clear()&quot;
+    infFileUploadDragDrop
+  &gt;
+    &lt;ng-template pTemplate&#x3D;&quot;content&quot;&gt;
+      &lt;div class&#x3D;&quot;file-upload-container default-container&quot;&gt;
+        &lt;i class&#x3D;&quot;file-upload-icon fa fa-cloud-upload&quot;&gt;&lt;/i&gt;
+        &lt;p&gt;
+          {{ t(&#x27;infrabel.upload.defaultLabel&#x27;) }} &lt;br /&gt;
+          {{ t(&#x27;infrabel.upload.or&#x27;) }}
+          &lt;p-button
+            [disabled]&#x3D;&quot;disabled&quot;
+            [link]&#x3D;&quot;true&quot;
+            pRipple
+            (focus)&#x3D;&quot;onFocus()&quot;
+            (blur)&#x3D;&quot;onBlur()&quot;
+            (click)&#x3D;&quot;choose()&quot;
+            (keydown.enter)&#x3D;&quot;choose()&quot;
+          &gt;
+            {{ t(&#x27;infrabel.upload.browse&#x27;) }}
+          &lt;/p-button&gt;
+        &lt;/p&gt;
+        &lt;small [ngClass]&#x3D;&quot;{ &#x27;color-text-light&#x27;: disabled &#x3D;&#x3D;&#x3D; false }&quot;&gt;
+          {{ t(&#x27;infrabel.upload.supportedFiles&#x27;) }}{{ filesSupportedText }}
+        &lt;/small&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;file-upload-container --dragged dragged-container hidden&quot;&gt;
+        &lt;p class&#x3D;&quot;mb-0&quot;&gt;{{ t(&#x27;infrabel.upload.draggedLabel1&#x27;) }}&lt;/p&gt;
+        &lt;small&gt;{{ t(&#x27;infrabel.upload.draggedLabel2&#x27;) }}&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/ng-template&gt;
+  &lt;/p-fileUpload&gt;
+  &lt;form
+    [formGroup]&#x3D;&quot;uploadForm&quot;
+    [ngClass]&#x3D;&quot;{ &#x27;mt-l&#x27;: disabled &#x3D;&#x3D;&#x3D; false }&quot;
+  &gt;
+    &lt;div
+      class&#x3D;&quot;input-wrapper&quot;
+      [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: disabled &#x3D;&#x3D;&#x3D; true }&quot;
+    &gt;
+      &lt;label for&#x3D;&quot;&quot;&gt;URL Document&lt;/label&gt;
+      &lt;div class&#x3D;&quot;flex-align-center gap-s&quot;&gt;
+        &lt;div class&#x3D;&quot;p-input-icon-right&quot;&gt;
+          &lt;i class&#x3D;&quot;far fa-arrow-up-from-bracket&quot;&gt;&lt;/i&gt;
+          &lt;input
+            pInputText
+            class&#x3D;&quot;input-url-document&quot;
+            type&#x3D;&quot;text&quot;
+            [formControl]&#x3D;&quot;urlDocumentFormControl&quot;
+          /&gt;
+        &lt;/div&gt;
+
+        &lt;p-button
+          [disabled]&#x3D;&quot;
+            !this.urlDocumentFormControl.value || hasUrlDocumentInError
+          &quot;
+          pRipple
+          (click)&#x3D;&quot;uploadDocument()&quot;
+          label&#x3D;&quot;Submit&quot;
+          pAutoFocus
+          styleClass&#x3D;&quot;mt-0&quot;
+        &gt;&lt;/p-button&gt;
+      &lt;/div&gt;
+
+      @if (hasUrlDocumentInError) {
+        &lt;div class&#x3D;&quot;input-helper&quot;&gt;
+          &lt;i class&#x3D;&quot;fa-regular fa-exclamation --error&quot;&gt;&lt;/i&gt;
+          &lt;p&gt;{{ t(&#x27;infrabel.upload.invalidUrlDocumentPattern&#x27;) }}&lt;/p&gt;
+        &lt;/div&gt;
+      }
+      @if (!!uploadDocumentErrorMessage) {
+        &lt;div class&#x3D;&quot;input-helper&quot;&gt;
+          &lt;i class&#x3D;&quot;fa-regular fa-exclamation --error&quot;&gt;&lt;/i&gt;
+          &lt;p&gt;{{ uploadDocumentErrorMessage }}&lt;/p&gt;
+        &lt;/div&gt;
+      }
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;file-upload-summary&quot;&gt;
+      @if (inProgressFiles?.length &gt; 0 || fileUpload?.msgs?.length &gt; 0) {
+        &lt;h3 class&#x3D;&quot;file-upload-list-title&quot;&gt;
+          {{ t(&#x27;infrabel.upload.uploading&#x27;) }} - {{ uploadedFiles.length }}/{{
+            total
+          }}
+          {{ t(&#x27;infrabel.upload.files&#x27;) }}
+        &lt;/h3&gt;
+        @if (inProgressFiles?.length &gt; 0) {
+          &lt;ul class&#x3D;&quot;file-upload-list inprogress-files listbox mb-xxl&quot;&gt;
+            @for (file of inProgressFiles; track file; let i1 &#x3D; $index) {
+              &lt;li class&#x3D;&quot;inprogress-row listbox-item --file&quot;&gt;
+                &lt;span class&#x3D;&quot;listbox-item-content&quot;&gt;
+                  {{ file.name }}
+                  &lt;small
+                    [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: file.start &#x3D;&#x3D;&#x3D; false }&quot;
+                    class&#x3D;&quot;listbox-item-description&quot;
+                  &gt;
+                    {{ file.progress }}% ({{ file.estimatedTimeRemaining }}
+                    {{ t(&#x27;infrabel.upload.remaining&#x27;) }})
+                    &lt;p-progressBar
+                      [value]&#x3D;&quot;file.progress&quot;
+                      [showValue]&#x3D;&quot;false&quot;
+                    &gt;&lt;/p-progressBar&gt;
+                  &lt;/small&gt;
+                &lt;/span&gt;
+                &lt;span class&#x3D;&quot;p-buttonset listbox-item-remove&quot;&gt;
+                  &lt;!--&lt;i class&#x3D;&quot;fa-solid fa-upload&quot;&gt;&lt;/i&gt;--&gt;
+                  &lt;p-button
+                    pRipple
+                    icon&#x3D;&quot;fa fa-check&quot;
+                    [text]&#x3D;&quot;true&quot;
+                    [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: auto &#x3D;&#x3D;&#x3D; true }&quot;
+                    (click)&#x3D;&quot;uploadFile(file.name)&quot;
+                    class&#x3D;&quot;p-button-icon-only&quot;
+                  &gt;
+                  &lt;/p-button&gt;
+                  &lt;p-button
+                    pRipple
+                    icon&#x3D;&quot;fa fa-trash&quot;
+                    [text]&#x3D;&quot;true&quot;
+                    (click)&#x3D;&quot;deleteFile(i1)&quot;
+                    class&#x3D;&quot;p-button-icon-only&quot;
+                  &gt;
+                  &lt;/p-button&gt;
+                &lt;/span&gt;
+              &lt;/li&gt;
+            }
+          &lt;/ul&gt;
+        }
+      }
+      @if (fileUpload?.msgs?.length &gt; 0) {
+        &lt;ul class&#x3D;&quot;file-upload-list uploaded-failed-files listbox mb-xxl&quot;&gt;
+          @for (message of messages; track message; let i2 &#x3D; $index) {
+            &lt;li class&#x3D;&quot;listbox-item --file border-error&quot;&gt;
+              &lt;span class&#x3D;&quot;listbox-item-content&quot;&gt;
+                {{ getFailedFileName(i2) }}
+                &lt;small class&#x3D;&quot;listbox-item-description&quot;&gt;{{
+                  t(&#x27;infrabel.upload.stopped&#x27;)
+                }}&lt;/small&gt;
+              &lt;/span&gt;
+              &lt;p-button
+                pRipple
+                icon&#x3D;&quot;fa fa-remove&quot;
+                [text]&#x3D;&quot;true&quot;
+                (click)&#x3D;&quot;removeMessage(i2)&quot;
+                class&#x3D;&quot;p-button-icon-only listbox-item-remove&quot;
+              &gt;
+              &lt;/p-button&gt;
+            &lt;/li&gt;
+            &lt;div class&#x3D;&quot;input-helper&quot;&gt;
+              &lt;i class&#x3D;&quot;fa-regular fa-exclamation --error&quot;&gt;&lt;/i&gt;
+              &lt;p&gt;{{ t(getErrorMessage(i2)) }}&lt;/p&gt;
+            &lt;/div&gt;
+          }
+        &lt;/ul&gt;
+      }
+      @if (uploadedFiles.length &gt; 0) {
+        &lt;h3 class&#x3D;&quot;file-upload-list-title&quot;&gt;
+          {{ t(&#x27;infrabel.upload.uploaded&#x27;) }}
+        &lt;/h3&gt;
+        &lt;ul class&#x3D;&quot;file-upload-list uploaded-success-files listbox mb-xxl&quot;&gt;
+          @for (file of uploadedFiles; track file; let i3 &#x3D; $index) {
+            &lt;li
+              class&#x3D;&quot;uploaded-success-row listbox-item --file border-success&quot;
+              [ngClass]&#x3D;&quot;{ &#x27;ng-invalid&#x27;: hasNameInErrors(i3) }&quot;
+            &gt;
+              &lt;i class&#x3D;&quot;fas fa-circle-check color-success&quot;&gt;&lt;/i&gt;
+              &lt;span class&#x3D;&quot;listbox-item-content&quot;&gt;
+                {{ file.name }}
+
+                &lt;small class&#x3D;&quot;listbox-item-description&quot;&gt;
+                  {{ formatSize(file.fileUploaded.size) }}
+                &lt;/small&gt;
+              &lt;/span&gt;
+              &lt;div class&#x3D;&quot;listbox-item-meta&quot;&gt;
+                @if (renameFileOption &#x3D;&#x3D;&#x3D; true) {
+                  .
+                  &lt;p-button
+                    icon&#x3D;&quot;far fa-pen&quot;
+                    [text]&#x3D;&quot;true&quot;
+                    [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: file.inputReadonly &#x3D;&#x3D;&#x3D; false }&quot;
+                    (click)&#x3D;&quot;editUploadedFile(i3)&quot;
+                  &gt;
+                  &lt;/p-button&gt;
+                }
+                &lt;p-button
+                  icon&#x3D;&quot;fa fa-trash&quot;
+                  [text]&#x3D;&quot;true&quot;
+                  [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: file.inputReadonly &#x3D;&#x3D;&#x3D; false }&quot;
+                  (click)&#x3D;&quot;deleteUploadedFile($event, i3)&quot;
+                &gt;
+                &lt;/p-button&gt;
+                @if (renameFileOption &#x3D;&#x3D;&#x3D; true) {
+                  &lt;p-button
+                    icon&#x3D;&quot;fa fa-check&quot;
+                    [text]&#x3D;&quot;true&quot;
+                    [ngClass]&#x3D;&quot;{ &#x27;hidden&#x27;: file.inputReadonly &#x3D;&#x3D;&#x3D; true }&quot;
+                    (click)&#x3D;&quot;checkUploadedFile($event, i3)&quot;
+                  &gt;
+                  &lt;/p-button&gt;
+                }
+              &lt;/div&gt;
+            &lt;/li&gt;
+            @if (renameFileOption &#x3D;&#x3D;&#x3D; true &amp;&amp; hasNameInErrors(i3)) {
+              &lt;div class&#x3D;&quot;input-helper&quot;&gt;
+                &lt;i class&#x3D;&quot;fa-regular fa-exclamation --error&quot;&gt;&lt;/i&gt;
+                &lt;p&gt;{{ t(getErrorMessage(i3)) }}&lt;/p&gt;
+              &lt;/div&gt;
+            }
+          }
+        &lt;/ul&gt;
+      }
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/ng-container&gt;
+
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><ng-container *transloco="let t">  <p-fileUpload    #fileupload    [name]="name"    mode="advanced"    [auto]="false"    [url]="url"    [method]="method"    [multiple]="true"    [accept]="accept"    [maxFileSize]="maxFileSize"    [disabled]="disabled"    [fileLimit]="fileLimit"    [customUpload]="true"    [invalidFileLimitMessageDetail]="      t(\'infrabel.upload.invalidFileSizeMessageDetail\')    "    [invalidFileLimitMessageSummary]="      t(\'infrabel.upload.invalidFileLimitMessageSummary\')    "    [invalidFileSizeMessageDetail]="      t(\'infrabel.upload.invalidFileSizeMessageDetail\')    "    [invalidFileSizeMessageSummary]="      t(\'infrabel.upload.invalidFileSizeMessageSummary\')    "    [invalidFileTypeMessageDetail]="      t(\'infrabel.upload.invalidFileTypeMessageDetail\')    "    [invalidFileTypeMessageSummary]="      t(\'infrabel.upload.invalidFileTypeMessageSummary\')    "    (onSelect)="onFileUploadSelect($event)"    (uploadHandler)="uploadHandler($event)"    (onClear)="clear()"    infFileUploadDragDrop  >    <ng-template pTemplate="content">      <div class="file-upload-container default-container">        <i class="file-upload-icon fa fa-cloud-upload"></i>        <p>          {{ t(\'infrabel.upload.defaultLabel\') }} <br />          {{ t(\'infrabel.upload.or\') }}          <p-button            [disabled]="disabled"            [link]="true"            pRipple            (focus)="onFocus()"            (blur)="onBlur()"            (click)="choose()"            (keydown.enter)="choose()"          >            {{ t(\'infrabel.upload.browse\') }}          </p-button>        </p>        <small [ngClass]="{ \'color-text-light\': disabled === false }">          {{ t(\'infrabel.upload.supportedFiles\') }}{{ filesSupportedText }}        </small>      </div>      <div class="file-upload-container --dragged dragged-container hidden">        <p class="mb-0">{{ t(\'infrabel.upload.draggedLabel1\') }}</p>        <small>{{ t(\'infrabel.upload.draggedLabel2\') }}</small>      </div>    </ng-template>  </p-fileUpload>  <form    [formGroup]="uploadForm"    [ngClass]="{ \'mt-l\': disabled === false }"  >    <div      class="input-wrapper"      [ngClass]="{ \'hidden\': disabled === true }"    >      <label for="">URL Document</label>      <div class="flex-align-center gap-s">        <div class="p-input-icon-right">          <i class="far fa-arrow-up-from-bracket"></i>          <input            pInputText            class="input-url-document"            type="text"            [formControl]="urlDocumentFormControl"          />        </div>        <p-button          [disabled]="            !this.urlDocumentFormControl.value || hasUrlDocumentInError          "          pRipple          (click)="uploadDocument()"          label="Submit"          pAutoFocus          styleClass="mt-0"        ></p-button>      </div>      @if (hasUrlDocumentInError) {        <div class="input-helper">          <i class="fa-regular fa-exclamation --error"></i>          <p>{{ t(\'infrabel.upload.invalidUrlDocumentPattern\') }}</p>        </div>      }      @if (!!uploadDocumentErrorMessage) {        <div class="input-helper">          <i class="fa-regular fa-exclamation --error"></i>          <p>{{ uploadDocumentErrorMessage }}</p>        </div>      }    </div>    <div class="file-upload-summary">      @if (inProgressFiles?.length > 0 || fileUpload?.msgs?.length > 0) {        <h3 class="file-upload-list-title">          {{ t(\'infrabel.upload.uploading\') }} - {{ uploadedFiles.length }}/{{            total          }}          {{ t(\'infrabel.upload.files\') }}        </h3>        @if (inProgressFiles?.length > 0) {          <ul class="file-upload-list inprogress-files listbox mb-xxl">            @for (file of inProgressFiles; track file; let i1 = $index) {              <li class="inprogress-row listbox-item --file">                <span class="listbox-item-content">                  {{ file.name }}                  <small                    [ngClass]="{ \'hidden\': file.start === false }"                    class="listbox-item-description"                  >                    {{ file.progress }}% ({{ file.estimatedTimeRemaining }}                    {{ t(\'infrabel.upload.remaining\') }})                    <p-progressBar                      [value]="file.progress"                      [showValue]="false"                    ></p-progressBar>                  </small>                </span>                <span class="p-buttonset listbox-item-remove">                  <!--<i class="fa-solid fa-upload"></i>-->                  <p-button                    pRipple                    icon="fa fa-check"                    [text]="true"                    [ngClass]="{ \'hidden\': auto === true }"                    (click)="uploadFile(file.name)"                    class="p-button-icon-only"                  >                  </p-button>                  <p-button                    pRipple                    icon="fa fa-trash"                    [text]="true"                    (click)="deleteFile(i1)"                    class="p-button-icon-only"                  >                  </p-button>                </span>              </li>            }          </ul>        }      }      @if (fileUpload?.msgs?.length > 0) {        <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">          @for (message of messages; track message; let i2 = $index) {            <li class="listbox-item --file border-error">              <span class="listbox-item-content">                {{ getFailedFileName(i2) }}                <small class="listbox-item-description">{{                  t(\'infrabel.upload.stopped\')                }}</small>              </span>              <p-button                pRipple                icon="fa fa-remove"                [text]="true"                (click)="removeMessage(i2)"                class="p-button-icon-only listbox-item-remove"              >              </p-button>            </li>            <div class="input-helper">              <i class="fa-regular fa-exclamation --error"></i>              <p>{{ t(getErrorMessage(i2)) }}</p>            </div>          }        </ul>      }      @if (uploadedFiles.length > 0) {        <h3 class="file-upload-list-title">          {{ t(\'infrabel.upload.uploaded\') }}        </h3>        <ul class="file-upload-list uploaded-success-files listbox mb-xxl">          @for (file of uploadedFiles; track file; let i3 = $index) {            <li              class="uploaded-success-row listbox-item --file border-success"              [ngClass]="{ \'ng-invalid\': hasNameInErrors(i3) }"            >              <i class="fas fa-circle-check color-success"></i>              <span class="listbox-item-content">                {{ file.name }}                <small class="listbox-item-description">                  {{ formatSize(file.fileUploaded.size) }}                </small>              </span>              <div class="listbox-item-meta">                @if (renameFileOption === true) {                  .                  <p-button                    icon="far fa-pen"                    [text]="true"                    [ngClass]="{ \'hidden\': file.inputReadonly === false }"                    (click)="editUploadedFile(i3)"                  >                  </p-button>                }                <p-button                  icon="fa fa-trash"                  [text]="true"                  [ngClass]="{ \'hidden\': file.inputReadonly === false }"                  (click)="deleteUploadedFile($event, i3)"                >                </p-button>                @if (renameFileOption === true) {                  <p-button                    icon="fa fa-check"                    [text]="true"                    [ngClass]="{ \'hidden\': file.inputReadonly === true }"                    (click)="checkUploadedFile($event, i3)"                  >                  </p-button>                }              </div>            </li>            @if (renameFileOption === true && hasNameInErrors(i3)) {              <div class="input-helper">                <i class="fa-regular fa-exclamation --error"></i>                <p>{{ t(getErrorMessage(i3)) }}</p>              </div>            }          }        </ul>      }    </div>  </form></ng-container></div>'
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+    var ACTUAL_COMPONENT = {'name': 'UploadComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'UploadComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+       <script src="../js/libs/zepto.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
