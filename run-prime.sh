@@ -19,4 +19,4 @@ new_tab "Design system" "cd $BASE_DIR/1-infrabel-designsystem; chmod +x run.sh; 
 new_tab "PrimeNG custom theme" "cd $BASE_DIR/2-infrabel-theme-primeng/infrabel-theme-primeng-v17; chmod +x run.sh; ./run.sh"
 
 # Demo app
-new_tab "Demo app" "cd $BASE_DIR/3-infrabel-components-angular/infrabel-components-angular-v18; chmod +x run.sh; ./run.sh"
+new_tab "Demo app" "cd $BASE_DIR/3-infrabel-components-angular/infrabel-components-angular-v19; chmod +x run.sh; ./run.sh"

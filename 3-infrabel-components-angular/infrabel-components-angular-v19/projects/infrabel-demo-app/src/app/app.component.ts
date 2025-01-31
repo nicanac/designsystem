@@ -1,4 +1,4 @@
-import { Component, Inject, Renderer2 } from '@angular/core';
+import { Component, Inject, Renderer2, VERSION } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { primeNGModules } from '../primeng-modules';
 import { ScrollDetectDirective } from '../../../infrabel-components-angular/src/public-api';
@@ -42,6 +42,7 @@ export class AppComponent {
   title = 'Infrabel Library demo app';
   envGroup: lib.EnvironmentGroup;
   envName: Environment;
+  angularVersion = VERSION.full;
 
   constructor(
     @Inject(DOCUMENT) private document: Document,
@@ -53,4 +54,3 @@ export class AppComponent {
     this.envGroup = envMapper[this.envName];
   }
 }
-
