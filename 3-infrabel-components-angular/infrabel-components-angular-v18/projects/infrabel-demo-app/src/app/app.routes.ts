@@ -112,7 +112,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'symbols',
     component: SymbolsPageComponent,
     title: 'Symbols',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -133,13 +133,13 @@ export const actionRoutes: Routes = [
     path: 'buttons',
     component: ButtonComponent,
     title: 'Button',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'icon-button',
     component: IconButtonComponent,
     title: 'Button Icon',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'link-button',
@@ -340,8 +340,8 @@ export const listTablesRoutes: Routes = [
     path: 'table-styles',
     component: TableStylesPageComponent,
     title: 'Table Styles',
-    data: { statusClass: StatusClass.TO_VALIDATE },
-  }
+    data: { statusClass: StatusClass.VALIDATED },
+  },
 ];
 
 export const contentBlocksRoutes: Routes = [
@@ -445,7 +445,7 @@ export const indicatorsRoutes: Routes = [
     path: 'loader',
     component: LoaderSpinnerComponent,
     title: 'Loader',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'progress-bar',
@@ -483,13 +483,13 @@ export const layoutsRoutes: Routes = [
     path: 'app-layout-centered',
     component: AppLayoutCenteredPageComponent,
     title: 'App centered layout',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'app-layout-sidebar',
     component: AppLayoutSidebarPageComponent,
     title: 'App sidebar layout',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
   {
     path: 'error-page',
@@ -501,7 +501,7 @@ export const layoutsRoutes: Routes = [
     path: 'email-template',
     component: EmailTemplateComponent,
     title: 'Email template',
-    data: { statusClass: StatusClass.TO_VALIDATE },
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
