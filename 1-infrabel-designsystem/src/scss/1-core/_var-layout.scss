@@ -27,6 +27,7 @@
                     @include media("max", "large") {
                         &:has(.side-menu:not([hidden]):not(.--collapsed)) {
                             --main-grid-sided-padding-left: var(--side-menu-collapsed-width);
+                            --main-grid-margin-left: calc(#{var(--main-grid-margin)} + 2.8rem);
                         }
                     }
                 }
