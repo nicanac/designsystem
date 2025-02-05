@@ -1,22 +1,13 @@
 .fieldset {
+    width: 100%;
 
+    &:not(:first-child) {
+        margin-top: var(--spacing-xxl);
+    }
 }
 
 .fieldset-legend {
-    display: flex;
-    justify-content: flex-start;
-    padding-bottom: var(--spacing-s);
-    margin-bottom: var(--spacing-l);
-    width: 100%;
-    text-align: left;
-    color:  var(--theme-text-subdued);
-    border: none;
-    border-bottom: solid 1px currentColor;
-    border-radius: 0;
-    background-color: transparent;
-    @include text-default;
-
-    line-height: 1;
+  @include make-fieldset-legend
 }
 
 .fieldset-content {

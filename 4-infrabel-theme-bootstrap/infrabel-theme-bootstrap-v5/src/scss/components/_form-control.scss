@@ -12,21 +12,17 @@
         @include input-disabled;
     }
 
-    .was-validated & {
-        &:invalid,
-        &.is-invalid {
+    .needs-validation.was-validated &:invalid,
+    :not(.needs-validation) &.is-invalid {
             &, &:hover {
                 border-color: var(--theme-functional-error);
             }
-        }
     }
-    .was-validated & {
-        &:valid,
-        &.is-valide {
+    .needs-validation.was-validated &:valid,
+    :not(.needs-validation) &.is-valid {
             &, &:hover {
                 border-color: var(--theme-functional-success);
             }
-        }
     }
 }
 

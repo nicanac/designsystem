@@ -80,12 +80,12 @@
     <div class="section-box --large">
         <form action="" class="form-group needs-validation" novalidate style="max-width: 40rem;">
             <fieldset class="fieldset">
-              <legend class="fieldset-legend">Field validation</legend>
+              <legend class="fieldset-legend">Field validation - Bootstrap</legend>
           
               <div class="fieldset-content">
                 <div class="input-wrapper">
                   <label class="form-label" for="input1">
-                    Required field with error text display
+                    Required field with feedback text display
                   </label>
                   <input
                     type="text"
@@ -98,6 +98,55 @@
                     <p>This field is invalid.</p>
                   </div>
                   <div class="valid-feedback">
+                    <p>This field is valid.</p>
+                  </div>
+                </div>
+  
+              </div>
+            </fieldset>
+          
+            <div class="button-group">
+              <button class="btn btn-primary" type="submit">Submit</button>
+              <button class="btn btn-secondary" type="reset">Reset</button>
+            </div>
+          </form>
+          
+    </div>
+            
+    <div class="section-box --large">
+        <form action="" class="form-group" novalidate style="max-width: 40rem;">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Field validation</legend>
+          
+              <div class="fieldset-content">
+                <div class="input-wrapper">
+                  <label class="form-label" for="input1">
+                    Required field with error text display
+                  </label>
+                  <input
+                    type="text"
+                    id="input1"
+                    class="form-control is-invalid"
+                    required
+                    placeholder="Placeholder"
+                  />
+                  <div class="input-helper --error">
+                    <p>This field is invalid.</p>
+                  </div>
+                </div>
+  
+                <div class="input-wrapper">
+                  <label class="form-label" for="input1">
+                    Required field with success text display
+                  </label>
+                  <input
+                    type="text"
+                    id="input1"
+                    class="form-control is-valid"
+                    required
+                    placeholder="Placeholder"
+                  />
+                  <div class="input-helper --success">
                     <p>This field is valid.</p>
                   </div>
                 </div>
