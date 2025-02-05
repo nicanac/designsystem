@@ -5,7 +5,10 @@
     &:focus-visible {
         box-shadow: none;
 
-        @include button-focus;
+        &:not(.is-focused) {
+            @include button-focus;
+        }
+
     }
     
     &:disabled {

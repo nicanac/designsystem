@@ -20,3 +20,21 @@ export function initFormValidation() {
         });
       })
 }
+
+
+export function initInputFocusWithin() {
+  const inputs = document.querySelectorAll('input, textarea');
+  inputs?.forEach(input => {
+    input.addEventListener('mousedown', () => {
+      input.classList.add('is-focused');
+    });
+  
+    input.addEventListener('touchstart', () => {
+      input.classList.add('is-focused');
+    });
+  
+    input.addEventListener('blur', () => {
+      input.classList.remove('is-focused');
+    });
+  });
+}
