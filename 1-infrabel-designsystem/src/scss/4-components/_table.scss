@@ -24,6 +24,7 @@
         padding: 1rem 1rem;
         @include text-small;
         color: var(--theme-text-subdued);
+        background-color: transparent;
 
         &:first-child {
             padding-left: var(--spacing-l);

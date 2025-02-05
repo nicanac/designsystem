@@ -28,14 +28,12 @@
         }
 
         &.p-highlight {
-            background-color: transparent;
             color: var(--theme-text);
         }
 
 
         &.p-sortable-column {
             &:hover {
-                background-color: transparent;
                 color: var(--theme-text);
             }
             &:focus-visible {
