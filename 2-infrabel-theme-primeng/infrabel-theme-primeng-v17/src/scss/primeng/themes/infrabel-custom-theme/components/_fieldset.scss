@@ -17,6 +17,7 @@ p-fieldset {
     display: flex;
     justify-content: flex-start;
     padding-bottom: var(--spacing-s);
+    margin-bottom: var(--spacing-l);
     width: 100%;
     text-align: left;
     color:  var(--theme-text-subdued);
@@ -29,6 +30,5 @@ p-fieldset {
 
 .p-fieldset-content {
     padding: 0 ;
-    padding-top: var(--spacing-l);
     @include make-form-list;
 }

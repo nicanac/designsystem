@@ -1,13 +1,117 @@
 <section class="demo-section">
     <h1 class="section-title">
-        Navigation
+        Form elements
     </h1>
     <h2 class="section-title --subtitle">
-        Language switch
+        Input Wrapper
     </h2>
     <div class="section-box --large">
-        <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="Placeholder">
-    </div>
+        <form action="" class="form-group" novalidate style="max-width: 40rem;">
+            <fieldset class="fieldset">
+                <legend class="fieldset-legend">Field labels</legend>
 
+                <div class="fieldset-content">
+                    <div class="input-wrapper">
+                        <label for="">Required field</label>
+                        <input type="text" class="form-control" required placeholder="Placeholder">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="">Optional field (Optional)</label>
+                        <input type="text" class="form-control" placeholder="Placeholder">
+                    </div>
+                    <div class="input-wrapper">
+                        <label for="">Field with tooltip text</label>
+                        <button 
+                            type="button" 
+                            class="tooltip-icon" 
+                            data-bs-toggle="tooltip" 
+                            aria-label="Informations" 
+                            data-bs-placement="right" 
+                            data-bs-html="true" 
+                            title="This is a tooltip of the input"
+                            >
+                                ?
+                            </button>
+                        <input type="text" class="form-control" placeholder="Placeholder">
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+                <legend class="fieldset-legend">Field description</legend>
+
+                <div class="fieldset-content">
+                    <div class="input-wrapper">
+                        <label for="">Field with description</label>
+                        <input type="text" class="form-control" required placeholder="Placeholder">
+                        <div class="input-helper">
+                            <p>This is a description of the input</p>
+                        </div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="">Field with custom description</label>
+                        <input type="text" class="form-control" required placeholder="Placeholder">
+                        <div class="input-helper">
+                            <p>Description with <strong>strong content</strong> or <span class="color-success">coloured description</span>. </p>
+                        </div>
+                    </div>
+                 
+                    <div class="input-wrapper">
+                        <label for="">Field with description right aligned</label>
+                        <input type="text" class="form-control" required placeholder="Placeholder">
+                        <div class="input-helper --right">
+                            <p>Description aligned right</p>
+                        </div>
+                    </div>
+
+                    <div class="input-wrapper">
+                        <label for="">Characters limit as description</label>
+                        <textarea class="form-control" placeholder="Your message"></textarea>
+                        <div class="input-helper --right">
+                            <p>12/255</p>
+                        </div>
+                    </div>
+                </div>
+            </fieldset> 
+        </form>
+    </div>
+    
+    <div class="section-box --large">
+        <form action="" class="form-group needs-validation" novalidate style="max-width: 40rem;">
+            <fieldset class="fieldset">
+              <legend class="fieldset-legend">Field validation</legend>
+          
+              <div class="fieldset-content">
+                <div class="input-wrapper">
+                  <label class="form-label" for="input1">
+                    Required field with error text display
+                  </label>
+                  <input
+                    type="text"
+                    id="input1"
+                    class="form-control"
+                    required
+                    placeholder="Placeholder"
+                  />
+                  <div class="invalid-feedback">
+                    <p>This field is invalid.</p>
+                  </div>
+                  <div class="valid-feedback">
+                    <p>This field is valid.</p>
+                  </div>
+                </div>
+  
+              </div>
+            </fieldset>
+          
+            <div class="button-group">
+              <button class="btn btn-primary" type="submit">Submit</button>
+              <button class="btn btn-secondary" type="reset">Reset</button>
+            </div>
+          </form>
+          
+    </div>
+            
       
   </section>

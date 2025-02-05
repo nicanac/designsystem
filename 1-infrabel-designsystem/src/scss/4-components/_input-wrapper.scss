@@ -75,6 +75,35 @@
         justify-content: flex-end;
     }
 
+    &.--success,
+    &.--warning,
+    &.--error {
+        &::before {
+            content:'';
+            font-family: "Font Awesome 6 Pro";
+            @include make-circle-icon(1.2rem);
+            margin-right: var(--spacing-xs);
+            margin-top: .3rem;
+            align-self: flex-start;
+            flex-shrink: 0;
+            flex-grow: 0;
+            font-size: .9rem;
+        }
+    }
+
+    &.--success::before {
+        content: '\f00c';
+        background-color: var(--theme-functional-success);
+    }
+    &.--warning::before {
+        content: '\f12a';
+        background-color: var(--theme-functional-warning);
+    }
+    &.--error::before {
+        content: '\f12a';
+        background-color: var(--theme-functional-error);
+    }
+
     i {
         @include make-circle-icon(1.2rem);
         margin-right: var(--spacing-xs);
@@ -106,3 +135,28 @@
 
 }
 
+.valid-feedback {
+    @extend .input-helper;
+    @extend .--success;
+}
+
+.invalid-feedback {
+    @extend .input-helper;
+    @extend .--error;
+}
+
+form.needs-validation {
+    .invalid-feedback,
+    .valid-feedback {
+        display: none;
+    }
+}
+
+form.was-validated {
+    :invalid ~ .invalid-feedback {
+        display: flex;
+    }
+    :valid ~ .valid-feedback {
+        display: flex;
+    }
+}

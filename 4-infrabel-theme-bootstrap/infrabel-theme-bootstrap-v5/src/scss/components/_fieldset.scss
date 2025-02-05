@@ -1,0 +1,25 @@
+.fieldset {
+
+}
+
+.fieldset-legend {
+    display: flex;
+    justify-content: flex-start;
+    padding-bottom: var(--spacing-s);
+    margin-bottom: var(--spacing-l);
+    width: 100%;
+    text-align: left;
+    color:  var(--theme-text-subdued);
+    border: none;
+    border-bottom: solid 1px currentColor;
+    border-radius: 0;
+    background-color: transparent;
+    @include text-default;
+
+    line-height: 1;
+}
+
+.fieldset-content {
+    padding: 0;
+    @include make-form-list;
+}

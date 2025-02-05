@@ -12,13 +12,22 @@
         @include input-disabled;
     }
 
-    &:invalid,
-    &.is-invalid {
-        &, &:hover {
-            border-color: var(--theme-functional-error);
+    .was-validated & {
+        &:invalid,
+        &.is-invalid {
+            &, &:hover {
+                border-color: var(--theme-functional-error);
+            }
         }
     }
-    
+    .was-validated & {
+        &:valid,
+        &.is-valide {
+            &, &:hover {
+                border-color: var(--theme-functional-success);
+            }
+        }
+    }
 }
 
 textarea.form-control {

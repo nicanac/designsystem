@@ -14,10 +14,9 @@
         margin-bottom: 0;
     }
 
-    p-fieldset:not(:first-child) {
-        .p-fieldset {
-            margin-top: var(--spacing-s);
-        }
+    p-fieldset:not(:first-child) .p-fieldset,
+    .fieldset:not(:first-child) {
+        margin-top: var(--spacing-s);
     }
     
     .button-group {
