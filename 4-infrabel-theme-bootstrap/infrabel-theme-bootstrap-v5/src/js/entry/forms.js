@@ -1,11 +1,8 @@
 export function initFormValidation() {
-    var forms = document.querySelectorAll('.needs-validation')
-    console.log('forms', forms);
+    const forms = document.querySelectorAll('.needs-validation')
     
-    Array.prototype.slice.call(forms)
-      .forEach(function (form) {
+    forms.forEach(function (form) {
         form.addEventListener('submit', function (event) {
-            console.log('submit');
             
           if (!form.checkValidity()) {
             event.preventDefault()
