@@ -1,0 +1,9 @@
+.form-autocomplete-item {
+    gap: 0;
+    @include make-autocomplete-highlight;
+}
+
+.form-autocomplete-list {
+    max-height: 20rem;
+    @include make-custom-scrollbar;
+}
