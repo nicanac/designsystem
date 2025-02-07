@@ -16,6 +16,7 @@ class Autocomplete {
 
         if (!this.dropdown || !this.list || !this.data.length) return;
         
+        this.handleClickOutside = this.handleClickOutside.bind(this);
         this.initEventListeners();
     }
 
@@ -26,6 +27,7 @@ class Autocomplete {
             item.addEventListener('focus', () => this.state.focusedItemIndex = index);
         });
         document.addEventListener('keydown', this.handleKeydown.bind(this));
+        document.addEventListener('click', this.handleClickOutside);
     }
 
     handleInput() {
@@ -76,13 +78,16 @@ class Autocomplete {
         this.closeDropdown();
     }
 
-    closeDropdown() {
+    closeDropdown(resetFocus = true) {
         this.dropdown.classList.remove('show');
         this.input.setAttribute('aria-expanded', false);
-        this.input.focus();
-        this.input.classList.add('is-focused');
         this.state.isVisible = false;
         this.state.focusedItemIndex = -1;
+
+        if(resetFocus) {
+            this.input.focus();
+            this.input.classList.add('is-focused');
+        }
     }
 
     handleKeydown(event) {
@@ -138,6 +143,19 @@ class Autocomplete {
         if (this.items.includes(document.activeElement)) {
             this.selectItem(this.state.focusedItemIndex);
         }
+    }
+
+    handleClickOutside(event) {
+        if (this.state.isVisible && 
+            !this.dropdown.contains(event.target) && 
+            !this.input.contains(event.target)) {
+            this.closeDropdown(false);
+        }
+    }
+
+    destroy() {
+        document.removeEventListener('click', this.handleClickOutside);
+        document.removeEventListener('keydown', this.handleKeydown.bind(this));
     }
 }
 

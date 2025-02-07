@@ -54,13 +54,29 @@
     <div class="section-box ">
         <div class="input input--icon-left">
             <i class="fa fa-search"></i>
-            <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="Country">
+            <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput3" placeholder="Country" aria-haspopup="true" aria-expanded="false">
+                    
+            <div class="form-autocomplete-dropdown">
+                <ul class="form-autocomplete-list">
+                    <% data.countries.forEach(function(country) { %>
+                        <li class="form-autocomplete-item"><%= country %></li>
+                    <% }); %>
+                </ul>
+            </div>
         </div>
     </div>
     <div class="section-box ">
         <div class="input input--icon-left">
             <i class="fa fa-search"></i>
-            <input type="text" disabled class="form-control" id="exampleFormControlInput1" placeholder="Country">
+            <input type="text" class="form-control form-autocomplete" disabled id="exampleFormControlInput4" placeholder="Country" aria-haspopup="true" aria-expanded="false">
+                    
+            <div class="form-autocomplete-dropdown">
+                <ul class="form-autocomplete-list">
+                    <% data.countries.forEach(function(country) { %>
+                        <li class="form-autocomplete-item"><%= country %></li>
+                    <% }); %>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
