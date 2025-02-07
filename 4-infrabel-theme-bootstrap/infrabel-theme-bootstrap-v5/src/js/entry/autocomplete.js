@@ -7,12 +7,6 @@ class Autocomplete {
         this.items = Array.from(this.dropdown?.querySelectorAll('.form-autocomplete-item') || []);
         this.data = this.items.map(item => item.textContent);
         
-        this.options = {
-            debounceTime: options.debounceTime || 300,
-            ...options
-        };
-
-        
         this.state = {
             inputValue: '',
             matchingIndexes: [],
@@ -21,25 +15,10 @@ class Autocomplete {
         };
 
         if (!this.dropdown || !this.list || !this.data.length) return;
-       
-        this.debouncedHandleInput = this.debounce(this.handleInput.bind(this), this.options.debounceTime);
+        
         this.initEventListeners();
     }
 
-
-    debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-
-    
     initEventListeners() {
         this.input.addEventListener('input', this.handleInput.bind(this));
         this.items.forEach((item, index) => {
