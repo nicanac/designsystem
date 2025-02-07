@@ -1,6 +1,7 @@
 .input-group {
         display: flex;
         align-items: stretch;
+        position: relative;
 
         &.--large {
             height: 5.2rem;
@@ -26,6 +27,7 @@
     .input {
         width: auto;
         flex-grow: 1;
+        position: unset;
 
         .form-control {
             width: 100%;

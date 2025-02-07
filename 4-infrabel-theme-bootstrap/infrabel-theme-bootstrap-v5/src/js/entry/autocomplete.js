@@ -1,55 +1,167 @@
- function initAutocomplete(input) {
-    const dropdown = input.parentElement.querySelector('.form-autocomplete-dropdown');
-    if(!dropdown) return;
-    
-    const list = dropdown.querySelector('.form-autocomplete-list');
-    if(!list) return;
+class Autocomplete {
 
-    const items = dropdown.querySelectorAll('.form-autocomplete-item');
-    const data = Array.from(items).map(item => item.textContent);
-    if(!data) return;
-    
-    let inputValue = '';
-
-    input.addEventListener('input', () => {
+    constructor(input) {
+        this.input = input;
+        this.dropdown = input.parentElement?.querySelector('.form-autocomplete-dropdown');
+        this.list = this.dropdown?.querySelector('.form-autocomplete-list');
+        this.items = Array.from(this.dropdown?.querySelectorAll('.form-autocomplete-item') || []);
+        this.data = this.items.map(item => item.textContent);
         
-        // Find matchings
-        inputValue = input.value.toLowerCase();
-        const matchingIndexes = data
-            .map((item, index) => item.toLowerCase().includes(inputValue) ? index : -1)
+        this.options = {
+            debounceTime: options.debounceTime || 300,
+            ...options
+        };
+
+        
+        this.state = {
+            inputValue: '',
+            matchingIndexes: [],
+            focusedItemIndex: -1,
+            isVisible: false
+        };
+
+        if (!this.dropdown || !this.list || !this.data.length) return;
+       
+        this.debouncedHandleInput = this.debounce(this.handleInput.bind(this), this.options.debounceTime);
+        this.initEventListeners();
+    }
+
+
+    debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    
+    initEventListeners() {
+        this.input.addEventListener('input', this.handleInput.bind(this));
+        this.items.forEach((item, index) => {
+            item.addEventListener('click', () => this.selectItem(index));
+            item.addEventListener('focus', () => this.state.focusedItemIndex = index);
+        });
+        document.addEventListener('keydown', this.handleKeydown.bind(this));
+    }
+
+    handleInput() {
+        this.state.inputValue = this.input.value.toLowerCase();
+        this.updateMatchingIndexes();
+        this.updateDropdownVisibility();
+        if (this.state.isVisible) {
+            this.highlightResults();
+        }
+    }
+
+    updateMatchingIndexes() {
+        this.state.matchingIndexes = this.data
+            .map((item, index) => item.toLowerCase().includes(this.state.inputValue) ? index : -1)
             .filter(index => index !== -1);
+    }
 
-        // Toggle dropdown
-        if(!matchingIndexes.length) {
-            dropdown.classList.remove('show');
-            return;
+    updateDropdownVisibility() {
+        const shouldShow = this.state.matchingIndexes.length > 0 && this.state.inputValue.length > 0;
+        this.state.isVisible = shouldShow;
+        this.dropdown.classList.toggle('show', shouldShow);
+        this.input.setAttribute('aria-expanded', shouldShow);
+
+        if (!shouldShow) {
+            this.state.focusedItemIndex = -1;
         }
-        else {
-            dropdown.classList.add('show');
-        }
-        
-        // Highlight Results
-        items.forEach((item, index) => {
-            item.style.display = matchingIndexes.includes(index) ? '' : 'none';
-            if(inputValue.length > 0) {
-                
-                const safeInputValue = inputValue.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'); //secure special characters
-                item.innerHTML = item.textContent.replace(new RegExp(`(${safeInputValue})`, 'gi'), `<strong>$1</strong>`);        
+    }
+
+    highlightResults() {
+        const safeInputValue = this.state.inputValue.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+        const regex = new RegExp(`(${safeInputValue})`, 'gi');
+
+        this.items.forEach((item, index) => {
+            const isMatch = this.state.matchingIndexes.includes(index);
+            item.style.display = isMatch ? '' : 'none';
+            item.tabIndex = isMatch ? 0 : -1;
+            
+            if (this.state.inputValue.length > 0 && isMatch) {
+                item.innerHTML = item.textContent.replace(regex, '<strong>$1</strong>');
+            } else {
+                item.innerHTML = item.textContent;
             }
         });
-        
-    });
+    }
 
-    items.forEach((item, index) => {
-        item.addEventListener('click', () => {
-            input.value = data[index];
-            dropdown.classList.remove('show');
-            input.focus();
-        });
-    });
-    
+    selectItem(index) {
+        this.input.value = this.data[index];
+        this.closeDropdown();
+    }
+
+    closeDropdown() {
+        this.dropdown.classList.remove('show');
+        this.input.setAttribute('aria-expanded', false);
+        this.input.focus();
+        this.input.classList.add('is-focused');
+        this.state.isVisible = false;
+        this.state.focusedItemIndex = -1;
+    }
+
+    handleKeydown(event) {
+        if (!this.state.isVisible) return;
+
+        const keyHandlers = {
+            ArrowDown: () => this.handleArrowDown(event),
+            ArrowUp: () => this.handleArrowUp(event),
+            Enter: () => this.handleEnter(),
+            Escape: () => this.closeDropdown()
+        };
+
+        const handler = keyHandlers[event.key];
+        if (handler) handler();
+    }
+
+    handleArrowDown(event) {
+        event.preventDefault();
+        const { matchingIndexes, focusedItemIndex } = this.state;
+        
+        if (document.activeElement === this.input) {
+            this.items[matchingIndexes[0]]?.focus();
+            this.state.focusedItemIndex = matchingIndexes[0];
+        } else {
+            const currentIndex = matchingIndexes.indexOf(focusedItemIndex);
+            if (currentIndex < matchingIndexes.length - 1) {
+                const nextIndex = matchingIndexes[currentIndex + 1];
+                this.items[nextIndex]?.focus();
+                this.state.focusedItemIndex = nextIndex;
+            }
+        }
+    }
+
+    handleArrowUp(event) {
+        event.preventDefault();
+        const { matchingIndexes, focusedItemIndex } = this.state;
+        
+        if (document.activeElement === this.input) {
+            const lastIndex = matchingIndexes[matchingIndexes.length - 1];
+            this.items[lastIndex]?.focus();
+            this.state.focusedItemIndex = lastIndex;
+        } else {
+            const currentIndex = matchingIndexes.indexOf(focusedItemIndex);
+            if (currentIndex > 0) {
+                const prevIndex = matchingIndexes[currentIndex - 1];
+                this.items[prevIndex]?.focus();
+                this.state.focusedItemIndex = prevIndex;
+            }
+        }
+    }
+
+    handleEnter() {
+        if (this.items.includes(document.activeElement)) {
+            this.selectItem(this.state.focusedItemIndex);
+        }
+    }
 }
- 
- export function initAutocompletes() {
-      document.querySelectorAll('.form-autocomplete').forEach(initAutocomplete);
-  }
+
+export function initAutocompletes() {
+    document.querySelectorAll('.form-autocomplete').forEach(input => new Autocomplete(input));
+}

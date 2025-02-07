@@ -7,8 +7,16 @@
             <div class="input-group --large">
                 <div class="input input--icon-left">
                     <i class="fa fa-search"></i>
-                    <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="Country">
-                  </div>
+                    <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput1" placeholder="Country"  aria-haspopup="true" aria-expanded="false">
+                    
+                    <div class="form-autocomplete-dropdown">
+                        <ul class="form-autocomplete-list">
+                            <% data.countries.forEach(function(country) { %>
+                                <li class="form-autocomplete-item"><%= country %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </div>
                 <button class="btn btn-primary" type="button" id="button-addon1">
                     Search...
                 </button>
@@ -22,12 +30,12 @@
             <div class="input-group">
                 <div class="input input--icon-left">
                     <i class="fa fa-search"></i>
-                    <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput1" placeholder="Country">
+                    <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput2" placeholder="Country" aria-haspopup="true" aria-expanded="false">
                     
-                    <div class="dropdown-menu form-autocomplete-dropdown">
-                        <ul class="dropdown-list form-autocomplete-list">
+                    <div class="form-autocomplete-dropdown">
+                        <ul class="form-autocomplete-list">
                             <% data.countries.forEach(function(country) { %>
-                                <li class="dropdown-item form-autocomplete-item"><%= country %></li>
+                                <li class="form-autocomplete-item"><%= country %></li>
                             <% }); %>
                         </ul>
                     </div>
