@@ -11,7 +11,8 @@ class Autocomplete {
             inputValue: '',
             matchingIndexes: [],
             focusedItemIndex: -1,
-            isVisible: false
+            isVisible: false,
+            isFirstChange: true
         };
 
         if (!this.dropdown || !this.list || !this.data.length) return;
@@ -33,10 +34,8 @@ class Autocomplete {
     handleInput() {
         this.state.inputValue = this.input.value.toLowerCase();
         this.updateMatchingIndexes();
+        this.highlightResults();
         this.updateDropdownVisibility();
-        if (this.state.isVisible) {
-            this.highlightResults();
-        }
     }
 
     updateMatchingIndexes() {
@@ -48,8 +47,28 @@ class Autocomplete {
     updateDropdownVisibility() {
         const shouldShow = this.state.matchingIndexes.length > 0 && this.state.inputValue.length > 0;
         this.state.isVisible = shouldShow;
-        this.dropdown.classList.toggle('show', shouldShow);
+        
+        if (this.state.isFirstChange) {
+            this.state.isFirstChange = false;
+            this.dropdown.classList.remove('dropup');
+            this.dropdown.style.opacity = 0;
+            this.dropdown.classList.toggle('show', shouldShow);
+            const dropdownRect = this.dropdown.getBoundingClientRect();
+            const dropdownTooLow = dropdownRect.y + dropdownRect.height > window.innerHeight;
+
+            this.dropdown.classList.toggle('dropup', dropdownTooLow);
+            this.dropdown.style.opacity = (shouldShow ? 1 : 0);
+        } else {
+            this.dropdown.classList.toggle('show', shouldShow);
+        }
+
         this.input.setAttribute('aria-expanded', shouldShow);
+        
+
+
+        if(this.state.inputValue.length === 0 || !this.state.inputValue) {
+            this.state.isFirstChange = true;   
+        }
 
         if (!shouldShow) {
             this.state.focusedItemIndex = -1;
