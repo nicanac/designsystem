@@ -107,18 +107,93 @@
 
 }
 
-.use-bootstrap-select-wrapper:has( .form-select--small) {
-    width: 6.4rem !important;
+.form-select-wrapper {
+    position: relative;
+    width: 100%;
 
-    .input-wrapper {
-        width: auto;
+    .form-select {
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-right: var(--spacing-big);
+
+        span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
     }
 
+    select:focus + .form-select,
+    input:focus + .form-select  .form-select-item {
+        @include button-focus;
+    }
+
+
+    .dropdown-menu {
+        padding-left: 0;
+        user-select: none;
+    }
+    .dropdown-list {
+        max-height: 20rem;
+        padding-left: var(--overlaypanel-padding-x);
+        @include make-custom-scrollbar;
+        padding-right: var(--spacing-m);
+    }
+
+    .form-select-placeholder {
+        color: var(--theme-input-disabled-placeholder);
+    }
+
+    // .form-select-dropdown {
+    //     @extend .dropdown-menu ;
+
+    // }
+
+    // .form-select-item {
+    //     @extend .dropdown-item;
+    //     gap: 0;
+    
+    //     &:focus, &:focus-visible {
+    //       @include dropdown-item-focus;
+    //     }
+    // }
+    
+    // .form-select-list {
+    //     @extend .dropdown-list;
+    //     max-height: 20rem;
+    //     @include make-custom-scrollbar;
+    // }    
+
+    .form-select.disabled {
+        @include input-disabled;
+
+        &::after {
+            color: var(--theme-disabled-text);
+        }
+    }
+
+    .form-check:not(.form-switch):has(input[type=checkbox]) label{
+
+        margin: 0;
+        width: 100%;
+
+        &::before {
+            left: var(--spacing-s);
+        }
+    }
 }
 
+
+.use-bootstrap-select-wrapper:has( .form-select--small) {
+    width: 6.4rem !important;
+}
+
+.use-bootstrap-select .input-wrapper {
+    width: auto;
+}
 .use-bootstrap-select .dropdown-menu {
     overflow: hidden;
-    padding: 0;
     
     &::before {
         display: none;
@@ -126,7 +201,6 @@
 
     & > div {
         max-height: 20rem !important;
-        padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
         @include make-custom-scrollbar;
     }
     
