@@ -116,12 +116,6 @@
         align-items: center;
         position: relative;
         padding-right: var(--spacing-big);
-
-        span {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
     }
 
     select:focus + .form-select,
@@ -133,6 +127,7 @@
     .select-dropdown-menu {
         padding-left: 0;
         user-select: none;
+        width: 100%;
     }
     .select-dropdown-list {
         max-height: 20rem;
@@ -154,10 +149,24 @@
         }
     }
 
+    .form-select-label {
+        display: inline-block;
+        white-space: nowrap; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        vertical-align: middle; 
+        line-height: 230%; // Fix for text align with images
+        
+        & > * {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    }
+
     .form-check:not(.form-switch):has(input[type=checkbox]) label{
 
-        margin: 0;
-        width: 100%;
+            margin: 0;
+            width: 100%;
 
         &::before {
             left: var(--spacing-s);
@@ -208,8 +217,25 @@
 
 .select-dropdown-item {
     @extend .dropdown-item;
-        
-    &:focus, &:focus-visible {
+    gap: 0;
+    
+    &:focus-visible {
         @include dropdown-item-focus;
+    }
+
+    &.form-check:not(.form-switch):has(label) label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        & > * {
+            flex-shrink: 0;
+        }
+    }
+
+    &.form-check:not(.form-switch):has(input[type=checkbox]) label::before {
+        top: 50%;
+        transform: translateY(-50%);
+        margin-top: 0;
     }
 }

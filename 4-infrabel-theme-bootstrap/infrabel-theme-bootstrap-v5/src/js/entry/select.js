@@ -4,12 +4,14 @@ class CustomSelect {
         this.id = input.id;
         this.wrapper;
         this.button;
-        this.dropdown;
+        this.dropdown = input.nextElementSibling?.classList.contains('select-dropdown-menu') ? input.nextElementSibling : null;
         this.dropdownItems = [];
         this.optionsList;
         this.placeholder = '';
         this.multiple = input.multiple || false;
 
+        console.log(this.dropdown);
+        
         this.state = {
             disabled: input.disabled || false,
             value: input.multiple ? Array.from(input.selectedOptions).map(opt => opt.value).join(', ') : input.value || '',
@@ -32,17 +34,10 @@ class CustomSelect {
         this.button = document.createElement('div');
         this.button.setAttribute('aria-expanded', false);
         this.buttonLabel = document.createElement('span');
+        this.buttonLabel.classList.add('form-select-label');
         this.button.classList.add('form-select');
         this.button.classList.toggle('disabled', this.state.disabled);
         this.button.appendChild(this.buttonLabel);
-
-        this.dropdown = document.createElement('div');
-        this.dropdown.classList.add('select-dropdown-menu');
-
-        this.input.parentNode.insertBefore(this.wrapper, this.input.nextSibling);
-        this.wrapper.appendChild(this.input);
-        this.wrapper.appendChild(this.button);
-        this.wrapper.appendChild(this.dropdown);
 
         if (this.input.tagName === 'SELECT') {
             const options = this.input.querySelectorAll('option');
@@ -56,70 +51,117 @@ class CustomSelect {
                         this.buttonLabel.innerHTML = this.placeholder;
                     }
                 } else {
+                    console.log(option.value);
+                    
+                    const optionContent = (!this.dropdown)? option.textContent : this.dropdown.querySelector('.select-dropdown-item[data-value="' + option.value +'"]').innerHTML;
+
                     optionsList.push({
                         value: option.value,
-                        text: option.textContent,
+                        text: optionContent,
                         disabled: option.disabled,
                         selected: option.selected,
                     });
-
+                    
                     if (!this.multiple && option.value == this.state.value) {
                         this.buttonLabel.classList.remove('form-select-placeholder');
-                        this.buttonLabel.innerHTML = option.textContent;
+                        this.buttonLabel.innerHTML = optionContent;
+                        
                     } else if (this.multiple && option.selected && option.value && option.value.length > 0) {
                         if (index == 1) this.buttonLabel.innerHTML = '';
 
                         this.buttonLabel.classList.remove('form-select-placeholder');
 
                         if (this.buttonLabel.innerHTML.length > 0) this.buttonLabel.innerHTML += ', ';
-                        this.buttonLabel.innerHTML += option.textContent;
+                        this.buttonLabel.innerHTML += optionContent;
                     }
                 }
             });
-
+            
             this.optionsList = optionsList;
+            console.log(this.input, this.optionsList);
+            
         }
 
-        const ul = document.createElement('ul');
-        ul.classList.add('select-dropdown-list');
-        ul.setAttribute('role', 'listbox');
+        if(!this.dropdown) {
+            const ul = document.createElement('ul');
+            ul.classList.add('select-dropdown-list');
+            ul.setAttribute('role', 'listbox');
 
-        this.optionsList.forEach((option, index) => {
-            const li = document.createElement('li');
-            const liId = 'option-' + this.id + '-' + index;
-            li.classList.add('select-dropdown-item');
-            li.setAttribute('role', 'option');
-            if (!this.multiple) {
-                li.tabIndex = !option.disabled ? 0 : -1;
-                li.classList.toggle('disabled', option.disabled);
-                li.classList.toggle('selected', !this.multiple && option.value == this.input.value);
-                li.innerHTML = option.text;
-            } else {
-                li.classList.toggle('form-check');
+            this.optionsList.forEach((option, index) => {
+                const li = document.createElement('li');
+                const liId = 'option-' + this.id + '-' + index;
+                li.classList.add('select-dropdown-item');
+                li.setAttribute('role', 'option');
 
-                const checkbox = document.createElement('input');
-                checkbox.classList.add('form-check-input');
-                checkbox.type = 'checkbox';
-                checkbox.value = option.value;
-                checkbox.checked = option.selected;
-                checkbox.disabled = option.disabled;
-                checkbox.id = liId;
+                if (!this.multiple) {
+                    li.tabIndex = !option.disabled ? 0 : -1;
+                    li.classList.toggle('disabled', option.disabled);
+                    li.classList.toggle('selected', !this.multiple && option.value == this.input.value);
+                    li.innerHTML = option.text;
+                } else {
+                    li.classList.toggle('form-check');
+    
+                    const checkbox = document.createElement('input');
+                    checkbox.classList.add('form-check-input');
+                    checkbox.type = 'checkbox';
+                    checkbox.value = option.value;
+                    checkbox.checked = option.selected;
+                    checkbox.disabled = option.disabled;
+                    checkbox.id = liId;
+    
+                    const label = document.createElement('label');
+                    label.classList.add('form-check-label');
+                    label.setAttribute('for', liId);
+                    label.innerHTML = option.text;
+    
+                    li.appendChild(checkbox);
+                    li.appendChild(label);
+                }
+    
+                li.dataset.value = option.value;
+                this.dropdownItems.push(li);
+                ul.appendChild(li);
+            });
+            
+            this.dropdown = document.createElement('div');
+            this.dropdown.classList.add('select-dropdown-menu');
+            this.dropdown.appendChild(ul);
+        }
+        else {
+            this.dropdown.querySelectorAll('.select-dropdown-item').forEach((li, index) => {
+                const liId = 'option-' + this.id + '-' + index;
+                this.dropdownItems.push(li);
 
-                const label = document.createElement('label');
-                label.classList.add('form-check-label');
-                label.setAttribute('for', liId);
-                label.innerHTML = option.text;
+                if(!this.multiple) {
+                    li.classList.toggle('selected', this.optionsList[index].selected)
+                    li.classList.toggle('disabled', this.optionsList[index].disabled)
+                    li.tabIndex = !this.optionsList[index].disabled ? 0 : -1;
+                } else {
+                    const checkbox = document.createElement('input');
+                    checkbox.classList.add('form-check-input');
+                    checkbox.type = 'checkbox';
+                    checkbox.value = this.optionsList[index].value;
+                    checkbox.checked = this.optionsList[index].selected;
+                    checkbox.disabled = this.optionsList[index].disabled;
+                    checkbox.id = liId;
+    
+                    const label = document.createElement('label');
+                    label.classList.add('form-check-label');
+                    label.setAttribute('for', liId);
+                    label.innerHTML = this.optionsList[index].text;
+    
+                    li.classList.toggle('form-check');
+                    li.innerHTML = "";
+                    li.appendChild(checkbox);
+                    li.appendChild(label);
+                }
+            });
+        }
 
-                li.appendChild(checkbox);
-                li.appendChild(label);
-            }
-
-            li.dataset.value = option.value;
-            this.dropdownItems.push(li);
-            ul.appendChild(li);
-        });
-
-        this.dropdown.appendChild(ul);
+        this.input.parentNode.insertBefore(this.wrapper, this.input.nextSibling);
+        this.wrapper.appendChild(this.input);
+        this.wrapper.appendChild(this.button);
+        this.wrapper.appendChild(this.dropdown);
     }
 
     initEventListeners() {
@@ -128,6 +170,8 @@ class CustomSelect {
         this.button.addEventListener('click', this.handleInputClick.bind(this));
         document.addEventListener('keydown', this.handleKeydown.bind(this));
 
+        console.log('initEventListeners', this.input, this.dropdownItems);
+        
         this.dropdownItems.forEach((item, index) => {
             if (!this.multiple) {
                 item.addEventListener('click', () => this.selectItem(index));
@@ -165,6 +209,8 @@ class CustomSelect {
 
 
     selectItem(index) {
+        console.log("select ITEM");
+        
         const selectedOption = this.optionsList[index];
 
         this.input.value = selectedOption.value;
@@ -196,7 +242,9 @@ class CustomSelect {
                 .filter(opt => opt.selected)
                 .map(opt => opt.value)
                 .join(', ');
-
+            
+            console.log('this.state.value', this.state.value);
+            
             if (this.state.value) {
                 this.buttonLabel.classList.remove('form-select-placeholder');
                 if (this.placeholder) {
@@ -227,6 +275,7 @@ class CustomSelect {
         
         if (event.key === ' ' || event.key === 'Enter') {
             event.preventDefault();
+            event.stopPropagation();
             this.handleDropdown();
         }
     }
