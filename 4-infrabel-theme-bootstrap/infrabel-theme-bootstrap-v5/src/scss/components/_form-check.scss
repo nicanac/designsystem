@@ -35,6 +35,10 @@
                 @include checkbox-box('checked');
             }
         }
+
+        &:has(input[type='checkbox']:focus-visible) label {
+            @include dropdown-item-focus;
+        }
     }
 
     &:has(input[type='checkbox']:not(:checked)) {
@@ -44,8 +48,9 @@
     }
 
     &:has(input[type='checkbox']:disabled) {
+        pointer-events: none;
+        
         label {
-            pointer-events: none;
             opacity: 1;
 
             &::before {
