@@ -4,7 +4,7 @@ import '../scss/demo.scss';
 
 import { initTheme } from './entry/theme.js';
 import { initScrollDetect } from './entry/scrolldetect.js';
-import { initSelects, initCustomSelects } from './entry/select.js';
+import { initCustomSelects } from './entry/select.js';
 import { initPopevers } from './entry/popover.js';
 import { initBreadcrumb } from './entry/breadcrumb.js';
 import { initTooltips } from './entry/tooltip.js';
@@ -24,7 +24,6 @@ initTheme();
 document.addEventListener('DOMContentLoaded', (event) => {
 
     initScrollDetect();
-    // initSelects();
     initCustomSelects();
     initBreadcrumb();
     initTooltips();

@@ -160,6 +160,7 @@
         text-overflow: ellipsis; 
         vertical-align: middle; 
         line-height: 230%; // Fix for text align with images
+        user-select: none;
         
         & > * {
             display: inline-block;
