@@ -136,7 +136,7 @@
         padding-right: var(--spacing-m);
     }
 
-    .form-select-placeholder {
+    .form-select:not(.disabled) .form-select-placeholder {
         color: var(--theme-input-disabled-placeholder);
     }
 

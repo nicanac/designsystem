@@ -145,7 +145,10 @@ class CustomSelect {
     }
 
     updateDropdownItems() {
+        this.dropdown.querySelector('.select-dropdown-list').setAttribute('role', 'listbox');
+        
         this.dropdown.querySelectorAll('.select-dropdown-item').forEach((li, index) => {
+            li.setAttribute('role', 'option');
             const option = this.optionsList[index];
             const liId = 'option-' + this.id + '-' + index;
             this.dropdownItems.push(li);
