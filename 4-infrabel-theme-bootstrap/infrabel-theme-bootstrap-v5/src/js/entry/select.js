@@ -43,7 +43,8 @@ class CustomSelect {
     createButton() {
         this.button = document.createElement('div');
         this.button.setAttribute('aria-expanded', false);
-        this.button.classList.add('form-select');
+        this.button.classList = this.input.classList;
+        this.button.classList.remove('absolute-hidden');
         this.button.classList.toggle('disabled', this.state.disabled);
 
         this.buttonLabel = document.createElement('span');
