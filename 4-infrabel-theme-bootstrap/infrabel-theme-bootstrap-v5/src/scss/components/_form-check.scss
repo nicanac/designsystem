@@ -1,23 +1,25 @@
 .form-check:not(.form-switch) {
-    // bootstrap reset
     padding: 0;
     margin: 0;
     min-height: auto ;
     position: relative;
 
-    // style
-
     .form-check-input {
-        // bootstrap reset
-       float: none;
-       margin: 0;
-    
-        // style
+        float: none;
+        margin: 0;
         position: absolute;
         opacity: 0;
         pointer-events: none;
-   }
+    }
 
+    &:has(input:focus-visible) label {
+        @include button-focus;
+        outline-offset: -.2rem;
+    }
+        
+    &:has(.is-focused) label {
+        outline: none !important;
+    }
 
     &:has(label) {
         @include checkbox-container;
@@ -56,9 +58,9 @@
     }
     
     &:has(input[type='checkbox']:checked:disabled) {
-            label::before {
-                @include checkbox-box('disabled-checked');
-            }
+        label::before {
+            @include checkbox-box('disabled-checked');
+        }
     }
 
 
@@ -93,6 +95,7 @@
             @include checkbox-box('checked');
         }
     }
+ 
     &:has(input[type='checkbox']:only-child:disabled) {
         &::before {
             @include checkbox-box('disabled');
@@ -102,7 +105,12 @@
             pointer-events: none;
         }
     }
-
+    
+    &:has(input[type='checkbox']:focus-visible:only-child) {
+        &::before {
+            @include button-focus;
+        }
+    }
 
     // Radio Button
     // ================================
