@@ -208,6 +208,12 @@
         .select-dropdown-menu {
             min-width: 4.8em
         }
+        .select-dropdown-menu{
+            padding-right: 0;
+        }
+        .select-dropdown-list{
+            padding-right: var(--overlaypanel-padding-y);
+        }
     }
 }
 
