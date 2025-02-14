@@ -1,3 +1,20 @@
+@mixin make-indeterminate-element {
+    &::after {
+        content: "";
+        display: block;
+        color: var(--theme-text);
+        position: absolute;
+        top: 1.55rem;
+        left: .4rem;
+        display: block;
+        width: .8rem;
+        height: 1px;
+        background-color: currentColor;
+        pointer-events: none;
+        @content;
+    }
+}
+
 .form-check:not(.form-switch) {
     padding: 0;
     margin: 0;
@@ -25,6 +42,10 @@
         @include checkbox-container;
     }
 
+    label {
+        user-select: none;
+    }
+
     // Checkbox
     // ================================
     &:has(input[type='checkbox']) {
@@ -36,6 +57,24 @@
         &:has(:checked) {
             label::before {
                 @include checkbox-box('checked');
+            }
+        }
+        &:has(:indeterminate) {
+            label {
+                @include make-indeterminate-element;
+            }
+        }
+
+        &:has(:indeterminate:disabled) {
+            label {
+                &::after {
+                    color: var(--theme-disabled-text);
+                }
+                &::before {
+                    color: var(--theme-input-surface);
+                    background-color: var(--theme-input-surface);
+                    border-color: var(--theme-borders);
+                }
             }
         }
     }
@@ -84,6 +123,16 @@
             pointer-events: none;
         }
     }
+
+    &:has(input[type='checkbox']:indeterminate:only-child) {
+        @include make-indeterminate-element {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-origin: center center;
+        }
+    }
+
     &:has(input[type='checkbox']:not(:checked):hover:only-child) {
         &::before {
             @include checkbox-box('hover');
