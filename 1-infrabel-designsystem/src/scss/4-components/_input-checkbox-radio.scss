@@ -151,6 +151,10 @@
 .checkbox-list-row,
 .radiobutton-list-row {
     @include checkbox-list('row');
+
+    .checkbox-list-label {
+        margin-bottom: 0;
+    }
 }
 
 .checkbox-list-label,
