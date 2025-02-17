@@ -12,6 +12,7 @@ import { initDropdowns } from './entry/dropdown.js';
 import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
 import { initSidemenu } from './entry/sidemenu.js';
+import { InitRangeSliders } from './entry/form-range.js';
 
 if (module.hot) {
     module.hot.accept();
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMegaMenu();
     initMobileMegaMenu();
     initSidemenu();
+    InitRangeSliders();
 });
 
 

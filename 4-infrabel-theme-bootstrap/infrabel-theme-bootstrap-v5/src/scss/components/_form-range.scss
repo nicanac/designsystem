@@ -1,0 +1,119 @@
+@mixin input-range-thumb {
+    position: relative;
+    width: 1.6rem;
+    height: 1.6rem;
+    background-color: var(--color-white);
+    border: solid 2px var(--color-cyan);
+    border-radius: 50%;
+    z-index: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    appearance: none;
+    margin-top: -.6rem;
+
+    &:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+
+}
+
+@mixin input-range-track {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 10rem;
+}
+
+.form-range-container {
+    --slider-size: 3px;
+    --slider-offset: 1.1rem;
+    position: relative;
+    display: block;
+}
+
+.form-range {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--slider-size);
+    border-radius: 10rem;
+    background-color: var(--theme-border-divider);
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    transform: translate(0);
+
+    &  ~ .form-range {
+        position: absolute;
+        background-color: transparent;
+        transform: translateY(-3px);
+    }
+
+}
+
+.form-range-track {
+    position: absolute;
+    height: var(--slider-size);
+    background: var(--color-cyan);
+    border-radius: 10rem;
+    top: 50%;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    transform: translateY(-1px);
+    pointer-events: none;
+}
+
+.form-range::-webkit-slider-runnable-track { @include input-range-track; }
+.form-range::-moz-range-track {  @include input-range-track; }
+.form-range::-ms-track { @include input-range-track; }
+
+.form-range::-webkit-slider-thumb {
+ @include input-range-thumb; 
+}
+
+.form-range:focus::-webkit-slider-thumb {
+    outline: none;
+    box-shadow: none;
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+   @include button-focus;
+}
+
+.form-range::-moz-range-thumb {
+    @include input-range-thumb;
+}
+.form-range-thumb {
+    @include input-range-thumb;
+    position: absolute;
+    top: -4px;
+    pointer-events: none;
+    top: -1px;
+    transform: translateX(-50%);
+
+    .tooltip {
+        position: absolute;
+        top: -5.4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        line-height: 1;
+        border-radius: var(--radius-m);
+
+        opacity: 1!important;
+    }
+}
+
+.form-range:focus::-moz-range-thumb {
+    outline: none;
+    box-shadow: none;
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+    @include button-focus;
+}
