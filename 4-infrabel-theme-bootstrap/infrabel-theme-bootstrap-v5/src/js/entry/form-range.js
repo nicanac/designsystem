@@ -7,6 +7,10 @@ class RangeSlider {
         this.minRule = Number(this.minRange.getAttribute('min'));
         this.maxRule = Number(this.minRange.getAttribute('max'));
         this.stepRule = Number(this.minRange.getAttribute('step'));
+        this.customSteps = container.getAttribute('data-steps')?.split(',').map(num => parseInt(num.trim(), 10)) || false;
+
+        console.log('this.customSteps', this.customSteps);
+        
 
         this.maxRange = container.querySelector('.form-range-max');
         this.isDualRange = this.maxRange !== null;
@@ -18,6 +22,9 @@ class RangeSlider {
 
         this.sliderTrack = this.createSliderTrack();
         container.prepend(this.sliderTrack);
+
+        this.sliderSteps = this.createSliderSteps();
+        container.appendChild(this.sliderSteps);
 
 
         this.minThumb = this.createThumb(this.minRange.value, '-min');
@@ -44,9 +51,6 @@ class RangeSlider {
         this.minRange.addEventListener("mouseup", () => this.minThumb.classList.remove('--dragging'));
         this.minRange.addEventListener("touchend", () => this.minThumb.classList.remove('--dragging'));
 
-
-        this.sliderSteps = this.createSliderSteps();
-        container.appendChild(this.sliderSteps);
 
         this.updateValues();
     }
@@ -105,17 +109,22 @@ class RangeSlider {
         const stepMax = this.createStepForSlider(this.maxRule);
         stepsline.appendChild(stepMin);
 
-        console.log('step', this.steps);
+        // console.log('step', this.steps);
         
-        if(this.stepRule && this.showSteps) {
-           const valuesRange = this.maxRule - this.minRule;
-            const stepValues = Array.from({length: Math.ceil(valuesRange / this.stepRule) + 0}, (v, k) => k * this.stepRule + this.minRule);
+        if(this.showSteps) {
+            let stepValues = [];
             
-            console.log('stepValues', stepValues);
+            if(this.customSteps) {
+                stepValues = this.customSteps;
+            }
+            else if (this.stepRule) {
+                const valuesRange = this.maxRule - this.minRule;
+                stepValues = Array.from({length: Math.ceil(valuesRange / this.stepRule) + 0}, (v, k) => k * this.stepRule + this.minRule);
+            }
             
            
             stepValues.forEach((stepValue, index) => {
-                if(index > 0) {
+                if(stepValue > this.minRule && stepValue < this.maxRule) {
                     const step = this.createStepForSlider(stepValue, this.showStepValues);
                     stepsline.appendChild(step);
                 }
@@ -128,11 +137,13 @@ class RangeSlider {
     }
     
     createStepForSlider(stepValue, showValues = true) {
-        console.log('stepVale', stepValue);
+        // console.log('stepVale', stepValue);
+        const stepPercent = (stepValue - this.minRule) / (this.maxRule - this.minRule) * 100;
         
         const step = document.createElement('span');
         step.classList.add('step');
-       
+        step.style.left = `${stepPercent}%`;
+
         if(showValues) {
             const stepContent = document.createElement('span');
             stepContent.textContent = stepValue;
@@ -166,12 +177,10 @@ class RangeSlider {
         this.minThumb.querySelector('.tooltip-inner .tooltip-value').textContent = min;
         if (this.isDualRange) this.maxThumb.querySelector('.tooltip-inner .tooltip-value').textContent = max;
 
-        // this.minThumb.style.left = `calc(${minPercent}% + (${8 - minPercent * 0.16}px))`;
         this.minThumb.style.left = `${minPercent}%`;
         this.minThumb.style.transform = `translateX(${minPercent * -0.16}px)`;
         
         if (this.isDualRange) {
-            // this.maxThumb.style.left = `calc(${maxPercent}% + (${8 - maxPercent * 0.16}px))`;
             this.maxThumb.style.left = `${maxPercent}%`;
             this.maxThumb.style.transform = `translateX(${maxPercent * -0.16}px)`;
         }
