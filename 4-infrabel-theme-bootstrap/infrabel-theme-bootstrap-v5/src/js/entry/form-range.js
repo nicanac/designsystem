@@ -1,27 +1,53 @@
 class RangeSlider {
     constructor(container) {
         this.container = container;
-        this.minRange = container.querySelector('.min-range');
-        this.maxRange = container.querySelector('.max-range');
+        this.minRange = container.querySelector('.form-range-min');
+        if(!this.minRange) return;
+
+        this.minRule = Number(this.minRange.getAttribute('min'));
+        this.maxRule = Number(this.minRange.getAttribute('max'));
+        this.stepRule = Number(this.minRange.getAttribute('step'));
+
+        this.maxRange = container.querySelector('.form-range-max');
         this.isDualRange = this.maxRange !== null;
+        
         this.valuePrefix = container.dataset.valuePrefix || false;
         this.valueSuffix = container.dataset.valueSuffix || false;
+        this.showSteps = container.hasAttribute('data-show-steps');
+        this.showStepValues = container.hasAttribute('data-show-step-values');
 
-        console.log(this.valuePrefix, this.valueSuffix);
-        
         this.sliderTrack = this.createSliderTrack();
         container.prepend(this.sliderTrack);
 
-        this.minThumb = this.createThumb(this.minRange.value);
+
+        this.minThumb = this.createThumb(this.minRange.value, '-min');
         container.appendChild(this.minThumb);
 
         if (this.isDualRange) {
-            this.maxThumb = this.createThumb(this.maxRange.value);
+            this.maxThumb = this.createThumb(this.maxRange.value, '-max');
             container.appendChild(this.maxThumb);
-            this.maxRange.addEventListener("input", () => this.updateValues());
+
+            this.maxRange.addEventListener("input", () => {
+                this.maxThumb.classList.add('--dragging');
+                this.requestUpdate();
+            });
+
+            this.maxRange.addEventListener("mouseup", () => this.maxThumb.classList.remove('--dragging'));
+            this.maxRange.addEventListener("touchend", () => this.maxThumb.classList.remove('--dragging'));
         }
 
-        this.minRange.addEventListener("input", () => this.updateValues());
+        this.minRange.addEventListener("input", () => {
+            this.minThumb.classList.add('--dragging');
+            this.requestUpdate();
+        });
+
+        this.minRange.addEventListener("mouseup", () => this.minThumb.classList.remove('--dragging'));
+        this.minRange.addEventListener("touchend", () => this.minThumb.classList.remove('--dragging'));
+
+
+        this.sliderSteps = this.createSliderSteps();
+        container.appendChild(this.sliderSteps);
+
         this.updateValues();
     }
 
@@ -31,12 +57,12 @@ class RangeSlider {
         return track;
     }
 
-    createThumb(value) {
+    createThumb(value, classnameModifyer = '') {
         const thumb = document.createElement('div');
-        thumb.classList.add('form-range-thumb');
+        thumb.classList.add('form-range-thumb', 'form-range-thumb' + classnameModifyer);
 
         const tooltip = document.createElement('div');
-        tooltip.classList.add('tooltip', 'bs-tooltip-top');
+        tooltip.classList.add('tooltip', 'bs-tooltip-top', 'form-range-tooltip', 'form-range-tooltip' + classnameModifyer);
 
         const tooltipArrow = document.createElement('span');
         tooltipArrow.classList.add('tooltip-arrow');
@@ -58,9 +84,7 @@ class RangeSlider {
         tooltipInner.appendChild(tooltipValue);
 
         if (this.valueSuffix) {
-            console.log(this.valueSuffix);
-            
-            const suffix = document.createElement('span');  
+            const suffix = document.createElement('span');
             suffix.classList.add('tooltip-suffix');
             suffix.textContent = ' ' + this.valueSuffix;
             tooltipInner.appendChild(suffix);
@@ -71,6 +95,60 @@ class RangeSlider {
         thumb.appendChild(tooltip);
 
         return thumb;
+    }
+
+    createSliderSteps() {
+        const stepsline = document.createElement('div');
+        stepsline.classList.add('form-range-steps');
+
+        const stepMin = this.createStepForSlider(this.minRule);
+        const stepMax = this.createStepForSlider(this.maxRule);
+        stepsline.appendChild(stepMin);
+
+        console.log('step', this.steps);
+        
+        if(this.stepRule && this.showSteps) {
+           const valuesRange = this.maxRule - this.minRule;
+            const stepValues = Array.from({length: Math.ceil(valuesRange / this.stepRule) + 0}, (v, k) => k * this.stepRule + this.minRule);
+            
+            console.log('stepValues', stepValues);
+            
+           
+            stepValues.forEach((stepValue, index) => {
+                if(index > 0) {
+                    const step = this.createStepForSlider(stepValue, this.showStepValues);
+                    stepsline.appendChild(step);
+                }
+            });
+        }
+
+        stepsline.appendChild(stepMax);
+        
+        return stepsline;
+    }
+    
+    createStepForSlider(stepValue, showValues = true) {
+        console.log('stepVale', stepValue);
+        
+        const step = document.createElement('span');
+        step.classList.add('step');
+       
+        if(showValues) {
+            const stepContent = document.createElement('span');
+            stepContent.textContent = stepValue;
+            step.appendChild(stepContent);
+        }
+
+        return step;
+    }
+    requestUpdate() {
+        if (!this.animationFrameRequested) {
+            this.animationFrameRequested = true;
+            requestAnimationFrame(() => {
+                this.updateValues();
+                this.animationFrameRequested = false;
+            });
+        }
     }
 
     updateValues() {
@@ -88,9 +166,14 @@ class RangeSlider {
         this.minThumb.querySelector('.tooltip-inner .tooltip-value').textContent = min;
         if (this.isDualRange) this.maxThumb.querySelector('.tooltip-inner .tooltip-value').textContent = max;
 
-        this.minThumb.style.left = `calc(${minPercent}% + (${8 - minPercent * 0.16}px))`;
+        // this.minThumb.style.left = `calc(${minPercent}% + (${8 - minPercent * 0.16}px))`;
+        this.minThumb.style.left = `${minPercent}%`;
+        this.minThumb.style.transform = `translateX(${minPercent * -0.16}px)`;
+        
         if (this.isDualRange) {
-            this.maxThumb.style.left = `calc(${maxPercent}% + (${8 - maxPercent * 0.16}px))`;
+            // this.maxThumb.style.left = `calc(${maxPercent}% + (${8 - maxPercent * 0.16}px))`;
+            this.maxThumb.style.left = `${maxPercent}%`;
+            this.maxThumb.style.transform = `translateX(${maxPercent * -0.16}px)`;
         }
 
         this.sliderTrack.style.left = this.isDualRange ? `${minPercent}%` : `0%`;

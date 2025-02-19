@@ -60,7 +60,7 @@ p-slider {
   height: 1.6rem;
   background-color: var(--color-white);
   border: solid 2px var(--color-cyan);
-  margin-top: -0.8rem;
+  margin-top: calc(-0.8rem - 1px);
   margin-left: 0;
   transform: translateX(-50%);
   z-index: 1;
