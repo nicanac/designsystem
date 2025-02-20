@@ -435,14 +435,26 @@ class CustomSelect {
         this.multiple ? target.querySelector('input').focus() : target.focus();
     }
     
+    /**
+     * Handles the arrow down key event.
+     * @param {Event} event - The event object.
+     */
     handleArrowDown(event) {
         this.handleArrowKey(event, 'down');
     }
     
+    /**
+     * Handles the arrow up key event.
+     * @param {Event} event - The event object.
+     */
     handleArrowUp(event) {
         this.handleArrowKey(event, 'up');
     }
 
+    /**
+     * Handles the arrow ENTER key event.
+     * @param {Event} event - The event object.
+     */
     handleEnter(event) {
         if (this.dropdownItems.includes(document.activeElement)) {
             event.stopPropagation();
@@ -451,6 +463,10 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Handles the click outside dropdown event.
+     * @param {Event} event - The event object.
+     */
     handleClickOutside(event) {
         if (this.state.isVisible && 
             !this.button.contains(event.target) &&
@@ -461,6 +477,9 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Destoys the dropdown binded events.
+     */
     destroy() {
         document.removeEventListener('click', this.handleClickOutside);
         document.removeEventListener('keydown', this.handleKeydown.bind(this));
