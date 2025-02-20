@@ -1,4 +1,11 @@
+/**
+ * CustomSelect class to enhance native select elements with custom styling and functionality.
+ */
 class CustomSelect {
+    /**
+     * Constructor for the CustomSelect class.
+     * @param {HTMLSelectElement} input - The native select element to be enhanced.
+     */
     constructor(input) {
         if (!(input instanceof Element)) {
             console.error('Invalid input: Not a DOM element.');
