@@ -122,7 +122,6 @@ class CustomSelect {
             li.tabIndex = !option.disabled ? 0 : -1;
             li.classList.toggle('disabled', option.disabled);
             li.classList.toggle('selected', option.value == this.input.value);
-            console.log('option.value', option.text);
             li.textContent = option.text;
         } else {
             li.classList.toggle('form-check');
