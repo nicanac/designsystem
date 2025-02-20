@@ -239,7 +239,9 @@ class CustomSelect {
         this.wrapper.appendChild(this.dropdown);
     }
 
-
+    /**
+     * Appends the created elements to the DOM.
+     */
     initEventListeners() {
         this.input.addEventListener('click', this.handleInputClick.bind(this));
         this.input.addEventListener('keydown', this.handleInputKeydown.bind(this));
