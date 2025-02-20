@@ -55,7 +55,9 @@ class CustomSelect {
         this.wrapper = document.createElement('div');
         this.wrapper.classList.add('form-select-wrapper');
     }
-
+    /**
+     * Creates the button element that will be displayed instead of the native select.
+     */
     createButton() {
         this.button = document.createElement('div');
         this.button.setAttribute('aria-expanded', false);
