@@ -70,6 +70,9 @@ class CustomSelect {
         this.button.appendChild(this.buttonLabel);
     }
 
+    /**
+    * Generates the list of options from the native select element.
+    */
     generateOptionsList() {
         if (this.input.tagName === 'SELECT') {
             const options = this.input.querySelectorAll('option');
@@ -95,6 +98,9 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Creates the dropdown element that will contain the list of options.
+     */
     createDropdown() {
         if (!this.dropdown) {
             this.dropdown = this.createDropdownFromOptions();
@@ -103,6 +109,10 @@ class CustomSelect {
         }
     }
 
+    /**
+    * Creates the dropdown element from the list of options.
+    * @returns {HTMLDivElement} - The dropdown element.
+    */
     createDropdownFromOptions() {
         const ul = document.createElement('ul');
         ul.classList.add('select-dropdown-list');
@@ -120,6 +130,12 @@ class CustomSelect {
         return dropdown;
     }
 
+    /**
+     * Creates a dropdown item for the given option.
+     * @param {object} option - The option object.
+     * @param {number} index - The index of the option.
+     * @returns {HTMLLIElement} - The dropdown item element.
+     */
     createDropdownItem(option, index) {
         const li = document.createElement('li');
         const liId = 'option-' + this.id + '-' + index;
@@ -143,6 +159,12 @@ class CustomSelect {
         return li;
     }
 
+    /**
+     * Creates a checkbox element for the given option.
+     * @param {object} option - The option object.
+     * @param {string} liId - The ID of the list item.
+     * @returns {HTMLInputElement} - The checkbox element.
+     */
     createCheckbox(option, liId) {
         const checkbox = document.createElement('input');
         checkbox.classList.add('form-check-input');
@@ -154,6 +176,12 @@ class CustomSelect {
         return checkbox;
     }
 
+     /**
+     * Creates a label element for the given option.
+     * @param {object} option - The option object.
+     * @param {string} liId - The ID of the list item.
+     * @returns {HTMLLabelElement} - The label element.
+     */
     createLabel(option, liId) {
         const label = document.createElement('label');
         label.classList.add('form-check-label');
@@ -162,6 +190,9 @@ class CustomSelect {
         return label;
     }
 
+    /**
+     * Updates the existing dropdown items list with the current state of the options.
+     */
     updateDropdownItems() {
         this.dropdown.querySelector('.select-dropdown-list').setAttribute('role', 'listbox');
         
