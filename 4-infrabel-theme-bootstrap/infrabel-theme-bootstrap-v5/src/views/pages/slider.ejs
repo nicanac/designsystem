@@ -8,42 +8,77 @@
 
     <div class="section-box --row --large">
         <div class="flex-grow" style="max-width: 50rem;">
-            <div class="form-range-container" data-slider-id="slider1" data-value-suffix="K">
+            <div class="form-range-container" data-value-suffix="K">
                 <input type="range" class="form-range form-range-min" min="0" max="100" value="10" step="1">
             </div>
         </div>
     </div>
-    <div class="section-box --row ">
-        <div class="flex-grow" style="max-width: 50rem;">
-            <div class="form-range-container" data-slider-id="slider1" data-show-steps data-show-steps  data-value-prefix="€">
-                <input type="range" class="form-range form-range-min" min="0" max="100" value="10" step="10">
-            </div>
-        </div>
-    </div>
-    <div class="section-box --row ">
-        <div class="flex-grow" style="max-width: 50rem;">
-            <div class="form-range-container" data-slider-id="slider1" data-show-steps data-show-step-values data-value-prefix="€">
-                <input type="range" class="form-range form-range-min" min="0" max="100" value="10" step="10">
-            </div>
-        </div>
-    </div>
-
-    <!-- <div class="section-box --row --large">
-        <div class="flex-grow" style="max-width: 50rem;">
-            <div class="form-range-container" data-slider-id="slider1" data-show-steps data-show-step-values data-value-suffix="M">
-                <input type="range" class="form-range form-range-min" min="0" max="500" value="200" step="50">
-            </div>
-        </div>
-    </div>
-
     <div class="section-box --row --large">
-        <div class="flex-grow"  style="max-width: 50rem;">
-            <div class="form-range-container" data-slider-id="slider1" data-show-steps data-value-prefix="€"  >
-                <input type="range" class="form-range form-range-min" min="0" max="500" value="200" step="100">
-                <input type="range" class="form-range form-range-max" min="0" max="500" value="400" step="100">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="form-range-container" data-value-prefix="$">
+                <input type="range" class="form-range form-range-min" min="0" max="100" value="30" step="5">
+                <input type="range" class="form-range form-range-max" min="0" max="100" value="30" step="5">
             </div>
         </div>
-    </div> -->
+    </div>
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="form-range-container" data-show-steps data-value-prefix="€">
+                <input type="range" class="form-range form-range-min" min="0" max="100" value="20" step="10">
+                <input type="range" class="form-range form-range-max" min="0" max="100" value="80" step="10">
+            </div>
+        </div>
+    </div>
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="form-range-container" data-show-steps data-show-step-values data-value-prefix="€">
+                <input type="range" class="form-range form-range-min" min="0" max="100" value="20" step="10">
+                <input type="range" class="form-range form-range-max" min="0" max="100" value="80" step="10">
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="form-range-container" data-show-steps data-steps="10,50,90" data-value-suffix="K">
+                <input type="range" class="form-range form-range-min" min="0" max="100" value="10" step="10">
+            </div>
+        </div>
+    </div>
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="form-range-container" data-show-steps data-show-step-values data-steps="10,50,90" data-value-suffix="K">
+                <input type="range" class="form-range form-range-min" min="0" max="100" value="10" step="10">
+            </div>
+        </div>
+    </div>
+    
+    <h2 class="section-title --subtitle">
+        Slider with input
+    </h2>
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="flex-align-center gap-l mb-l">
+                <label for="demoSliderInput1" class="flex-grow">Price</label>
+                <input type="text" class="form-control" id="demoSliderInput1" style="width: 15rem;" value="50 K">
+            </div>
+            <div class="form-range-container" data-linked-input="demoSliderInput1" data-value-suffix="K">
+                <input type="range" id="demoSlider1" class="form-range form-range-min" min="0" max="100" value="50" step="10">
+            </div>
+        </div>
+    </div>
+    <div class="section-box --row ">
+        <div class="flex-grow" style="max-width: 50rem;">
+            <div class="flex-align-center gap-l mb-l">
+                <label for="demoSliderInput1" class="flex-grow">Price</label>
+                <input type="text" class="form-control" id="demoSliderInput2" style="width: 15rem;" value="€ 0 - 100">
+            </div>
+            <div class="form-range-container" data-linked-input="demoSliderInput2" data-value-prefix="€" data-show-steps >
+                <input type="range" id="demoSlider2" class="form-range form-range-min" min="0" max="100" value="0" step="20">
+                <input type="range" id="demoSlider2max" class="form-range form-range-max" min="0" max="100" value="100" step="20">
+            </div>
+        </div>
+    </div>
 </section>
 
 
