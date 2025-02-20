@@ -1,21 +1,21 @@
+import { DOCUMENT } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectorRef,
   Directive,
+  effect,
   ElementRef,
   HostListener,
   inject,
-  Inject,
-  Input,
+  input,
   OnInit,
   Renderer2,
 } from '@angular/core';
+import { InfUtils } from '@infrabel/infrabel-components-angular';
+import { TranslocoService } from '@jsverse/transloco';
 import { Paginator, PaginatorState } from 'primeng/paginator';
 import { Table } from 'primeng/table';
-import { Subject, debounceTime, tap } from 'rxjs';
-import { InfUtils } from '../inf-utils';
-import { DOCUMENT } from '@angular/common';
-import { TranslocoService } from '@jsverse/transloco';
+import { debounceTime, Subject, tap } from 'rxjs';
 
 /**
  * Custom directive for the table pagination and paginator primeng component.
@@ -65,44 +65,39 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
    * Subject on window resizing.
    */
   resize$ = new Subject<void>();
+  totalRecords = input<number>();
 
+  table = input<Table>();
   private destroy$ = InfUtils.destroy();
   private window: Window;
-  private _table: Table;
   private translocoService = inject(TranslocoService);
+  private paginator = inject(Paginator);
+  private elementRef = inject(ElementRef);
+  private renderer = inject(Renderer2);
+  private changeDetectorRef = inject(ChangeDetectorRef);
+  private document = inject(DOCUMENT);
 
   /**
    * Creates a new instance of the PaginatorDirective class.
-   * @param paginator - The paginator component.
-   * @param elementRef - The element ref.
-   * @param renderer - The renderer2.
-   * @param changeDetectorRef - The change detector ref.
-   * @param document - The document.
    */
-  constructor(
-    private paginator: Paginator,
-    private elementRef: ElementRef,
-    private renderer: Renderer2,
-    private changeDetectorRef: ChangeDetectorRef,
-    @Inject(DOCUMENT) private document: any,
-  ) {
+  constructor() {
     this.window = document.defaultView;
-  }
+    effect(() => {
+      const table = this.table();
+      if (!table) return;
+      this.addTablePaginatorAttributes();
+    });
+    effect(() => {
+      const table = this.table();
+      const totalRecords = this.totalRecords();
 
-  /**
-   * Get the primeng table component linked to paginator.
-   */
-  get table() {
-    return this._table;
+      this.hidePaginatorIfSinglePage();
+    });
   }
 
   /**
    * Set a primeng table component to link to the paginator.
    */
-  @Input() set table(val: Table) {
-    this._table = val;
-    this.addTablePaginatorAttributes();
-  }
 
   /**
    * Decorator listens for the resize event on the window object.
@@ -131,9 +126,6 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.resize$
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() => this.determinePageLinkSize());
-
-    // Check if paginator must be hidden
-    this.hidePaginatorIfSinglePage();
   }
 
   /**
@@ -159,11 +151,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     }
   }
 
-  
   private hidePaginatorIfSinglePage(): void {
     const paginatorElement = this.elementRef.nativeElement;
-  
-    if (this.paginator.totalRecords <= this.paginator.rows) {
+    if (this.totalRecords() <= this.paginator.rows) {
       this.renderer.setStyle(paginatorElement, 'display', 'none');
     } else {
       this.renderer.removeStyle(paginatorElement, 'display');
@@ -183,22 +173,18 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
 
   private addTablePaginatorAttributes() {
     this.renderer.addClass(this.elementRef.nativeElement, 'p-paginator-bottom');
-    this.paginator.first = this.table.first;
-    this.paginator.rows = this.table.rows;
-    this.paginator.totalRecords = this.table.totalRecords;
-    this.paginator.rowsPerPageOptions = this.table.rowsPerPageOptions;
-
-    // Check if paginator must be hidden
-    this.hidePaginatorIfSinglePage();
+    this.paginator.first = this.table().first;
+    this.paginator.rows = this.table().rows;
+    this.paginator.rowsPerPageOptions = this.table().rowsPerPageOptions;
   }
 
   private adaptTableOnPageChange() {
-    if (this.table) {
+    if (this.table()) {
       this.paginator.onPageChange
         .pipe(
           this.destroy$(),
           tap((e: PaginatorState) => {
-            this.table.onPageChange({
+            this.table().onPageChange({
               first: e.first,
               rows: e.rows,
             });
@@ -220,4 +206,3 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     );
   }
 }
-
