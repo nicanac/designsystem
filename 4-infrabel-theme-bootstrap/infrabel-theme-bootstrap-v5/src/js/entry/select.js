@@ -216,7 +216,9 @@ class CustomSelect {
             }
         });
     }
-
+/**
+     * Updates the button label with the currently selected option(s).
+     */
     updateButtonLabel() {
         this.optionsList.forEach((option) => {
             if (!this.multiple && option.value == this.state.value) {
