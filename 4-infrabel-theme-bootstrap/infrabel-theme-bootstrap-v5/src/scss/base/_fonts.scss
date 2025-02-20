@@ -1,18 +1,18 @@
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-Regular.woff2"), 400, normal);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-Regular.woff2"), 400, normal);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-Italic.woff2"), 400, italic);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-Italic.woff2"), 400, italic);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-Medium.woff2"), 500, normal);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-Medium.woff2"), 500, normal);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-MediumItalic.woff2"), 500, italic);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-MediumItalic.woff2"), 500, italic);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-SemiBold.woff2"), 600, normal);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-SemiBold.woff2"), 600, normal);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-SemiBoldItalic.woff2"), 600, italic);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-SemiBoldItalic.woff2"), 600, italic);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-ExtraBold.woff2"), 800, normal);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-ExtraBold.woff2"), 800, normal);
 
-@include fontfaceInter("Inter", url("../assets/fonts/Inter-ExtraBoldItalic.woff2"), 800, italic);
+@include fontfaceInter("Inter", url($path-to-assets + "/fonts/Inter-ExtraBoldItalic.woff2"), 800, italic);
 
 
 // Font Awesome
@@ -22,7 +22,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: $fa-font-display;
-  src: url("../assets/fonts/fa-regular-400.woff2") format("woff2");
+  src: url($path-to-assets + "/fonts/fa-regular-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -30,7 +30,7 @@
     font-style: normal;
     font-weight: 400;
     font-display: $fa-font-display;
-    src: url("../assets/fonts/fa-brands-400.woff2") format("woff2");
+    src: url($path-to-assets + "/fonts/fa-brands-400.woff2") format("woff2");
 }
 
 @font-face {
@@ -38,6 +38,6 @@
     font-style: normal;
     font-weight: 900;
     font-display: $fa-font-display;
-    src: url("../assets/fonts/fa-solid-900.woff2") format("woff2");
+    src: url($path-to-assets + "/fonts/fa-solid-900.woff2") format("woff2");
 }
   
