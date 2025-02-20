@@ -1,5 +1,14 @@
 class CustomSelect {
     constructor(input) {
+        if (!(input instanceof Element)) {
+            console.error('Invalid input: Not a DOM element.');
+            return;
+        }
+        if (input.tagName !== 'SELECT') {
+            console.error('Invalid input: Not a select element.');
+            return;
+        }
+
         this.input = input;
         this.id = input.id;
         this.wrapper = null;
@@ -113,7 +122,8 @@ class CustomSelect {
             li.tabIndex = !option.disabled ? 0 : -1;
             li.classList.toggle('disabled', option.disabled);
             li.classList.toggle('selected', option.value == this.input.value);
-            li.innerHTML = option.text;
+            console.log('option.value', option.text);
+            li.textContent = option.text;
         } else {
             li.classList.toggle('form-check');
             const checkbox = this.createCheckbox(option, liId);
