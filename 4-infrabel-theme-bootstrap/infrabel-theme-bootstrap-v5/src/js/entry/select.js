@@ -216,7 +216,8 @@ class CustomSelect {
             }
         });
     }
-/**
+    
+    /**
      * Updates the button label with the currently selected option(s).
      */
     updateButtonLabel() {
@@ -232,6 +233,9 @@ class CustomSelect {
         });
     }
 
+    /**
+     * Appends the created elements to the DOM.
+     */
     appendElements() {
         this.input.parentNode.insertBefore(this.wrapper, this.input.nextSibling);
         this.wrapper.appendChild(this.input);
@@ -239,9 +243,7 @@ class CustomSelect {
         this.wrapper.appendChild(this.dropdown);
     }
 
-    /**
-     * Appends the created elements to the DOM.
-     */
+
     initEventListeners() {
         this.input.addEventListener('click', this.handleInputClick.bind(this));
         this.input.addEventListener('keydown', this.handleInputKeydown.bind(this));
@@ -263,6 +265,9 @@ class CustomSelect {
         document.addEventListener('click', this.handleClickOutside);
     }
 
+    /**
+     * Handles the dropdown visibility.
+     */
     handleDropdown() {
         this.state.isVisible = !this.state.isVisible;
         this.state.focusedItemIndex = -1;
@@ -284,6 +289,10 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Selects an item in the dropdown.
+     * @param {number} index - The index of the item to select.
+     */
     selectItem(index) {
         const selectedOption = this.optionsList[index];
 
@@ -302,6 +311,11 @@ class CustomSelect {
         this.input.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
+    /**
+     * Checks multiple items in the dropdown.
+     * @param {Event} event - The event object.
+     * @param {number} index - The index of the item to check.
+     */
     checkMultipleItem(event, index) {
         if (event.target.type === 'checkbox') {
             event.stopPropagation();
@@ -339,10 +353,18 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Handles the input click event.
+     * @param {Event} event - The event object.
+     */
     handleInputClick(event) {
         this.handleDropdown();
     }
 
+    /**
+     * Handles the input keydown event.
+     * @param {Event} event - The event object.
+     */
     handleInputKeydown(event) {
         if (event.key === ' ' || event.key === 'Enter') {
             event.preventDefault();
@@ -351,6 +373,10 @@ class CustomSelect {
         }
     }
 
+    /**
+     * Handles the keydown event.
+     * @param {Event} event - The event object.
+     */
     handleKeydown(event) {
         if (!this.state.isVisible) return;
 
@@ -366,6 +392,12 @@ class CustomSelect {
         if (handler) handler();
     }
 
+    /**
+     * Finds the next valid index in the dropdown.
+     * @param {number} currentIndex - The current index.
+     * @param {string} direction - The direction to search in.
+     * @returns {number} - The next valid index.
+     */
     findNextValidIndex(currentIndex, direction) {
         const increment = direction === 'down' ? 1 : -1;
         let nextIndex = currentIndex + increment;
@@ -381,6 +413,11 @@ class CustomSelect {
         return nextIndex;
     }
     
+    /**
+     * Handles the arrow key event.
+     * @param {Event} event - The event object.
+     * @param {string} direction - The direction to move in.
+     */
     handleArrowKey(event, direction) {
         event.preventDefault();
         
@@ -430,6 +467,9 @@ class CustomSelect {
     }
 }
 
+/**
+ * Initializes all custom select elements on the page.
+ */
 export function initCustomSelects() {
     document.querySelectorAll('.form-select').forEach(
         input => new CustomSelect(input)
