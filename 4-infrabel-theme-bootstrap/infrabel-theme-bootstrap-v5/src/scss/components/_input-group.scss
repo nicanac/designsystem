@@ -1,0 +1,87 @@
+.input-group {
+        display: flex;
+        align-items: stretch;
+        position: relative;
+
+        &.--large {
+            height: 5.2rem;
+    
+            & > * {
+                height: 100%;
+            }
+
+            .btn, .form-control {
+                height: 100%;
+            }
+        }
+
+    .form-control {
+        width: auto;
+        flex-grow: 1;
+    }
+
+    &:has(.btn) .form-control {
+        border-radius: var(--radius-m);
+    }
+
+    .input {
+        width: auto;
+        flex-grow: 1;
+        position: unset;
+
+        .form-control {
+            width: 100%;
+        }
+    }
+
+    
+
+    > *:first-child{
+        &.form-control,
+        .form-control {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: 0;
+        }
+
+        &.btn,
+        .btn {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+    }
+
+    > *:last-child{
+        &.form-control,
+        .form-control {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-left: 0;
+        }
+
+        &.btn,
+        .btn {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+
+    &.--large {
+        > *:first-child{
+            &.form-control,
+            .form-control {
+                    padding-left: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+                    padding-right: var(--spacing-l);
+            }
+        }
+        .input--icon-left [class*=fa] {
+            left: var(--spacing-l);
+        }
+
+        .btn {
+            padding-left: var(--spacing-xxl);
+            padding-right: var(--spacing-xxl);
+        }
+    }
+
+}
