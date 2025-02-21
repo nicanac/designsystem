@@ -1,47 +1,86 @@
-export function initTristateCheckboxes() {
-    document.querySelectorAll(".form-check-input[data-state='indeterminate']").forEach(checkbox => { // set indeterminate style on page load
+/**
+ * Initializes indeterminate checkboxes on page load.
+ */
+function initIndeterminateCheckboxes () {
+    document.querySelectorAll(".form-check-input[data-state='indeterminate']").forEach(checkbox => {
         checkbox.indeterminate = true;
-        checkbox.checked = false; 
+        checkbox.checked = false;
     });
+}
 
+/**
+ * Initializes the select all handlers for tristate checkboxes.
+ */
+function initSelectAllCheckboxes () {
+    document.querySelectorAll("input[type='checkbox'][data-select-all-group]").forEach(selectAll => {
+        new SelectAllHandler(selectAll);
+    });
+}
 
-    class SelectAllHandler {
-        constructor(selectAllCheckbox) {
-            this.selectAll = selectAllCheckbox;
-            this.group = selectAllCheckbox.getAttribute("data-select-all-group");
+/**
+ * Main function to initialize tristate checkboxes and their select all handlers.
+ */
+export function initTristateCheckboxes () {
+    initIndeterminateCheckboxes();
+    initSelectAllCheckboxes();
+}
 
-            this.checkboxList = Array.from(document.querySelectorAll(`input[type='checkbox'][data-group='${this.group}']`));
-            this.initEvents();
-            this.handleCheckboxChange();
+class SelectAllHandler {
+    constructor(selectAllCheckbox) {
+        if (!selectAllCheckbox) {
+            console.error('selectAllCheckbox is null or undefined.');
+            return;
         }
-    
-        initEvents() {
-            this.selectAll.addEventListener("change", (event) =>  this.handleSelectAll(event));
 
-            this.checkboxList.forEach(checkbox => {
-                checkbox.addEventListener("change", this.handleCheckboxChange.bind(this));
-            })
+        this.selectAll = selectAllCheckbox;
+        this.group = selectAllCheckbox.getAttribute("data-select-all-group");
+
+        const checkboxList = document.querySelectorAll(`input[type='checkbox'][data-group='${this.group}']`);
+        if (!checkboxList || checkboxList.length === 0) {
+            console.warn('No checkboxes found for group:', this.group);
+            this.checkboxList = []; // Initialize as an empty array to avoid errors
+            return;
         }
 
-        handleCheckboxChange() {
-                this.selectAll.checked = this.checkboxList.every(checkbox => checkbox.checked);
+        this.checkboxList = Array.from(checkboxList);
+        this.initEvents();
+        this.handleCheckboxChange();
+    }
 
-                if (this.selectAll.checked && this.selectAll.indeterminate) {
-                    this.selectAll.indeterminate = false;
+    initEvents () {
+        this.selectAll.addEventListener("change", (event) => {
+            try {
+                this.handleSelectAll(event);
+            } catch (error) {
+                console.error('Error in handleSelectAll:', error);
+            }
+        });
+
+        this.checkboxList.forEach(checkbox => {
+            checkbox.addEventListener("change", () => {
+                try {
+                    this.handleCheckboxChange();
+                } catch (error) {
+                    console.error('Error in handleCheckboxChange:', error);
                 }
-                else if (!this.selectAll.checked) {
-                    this.selectAll.indeterminate = this.checkboxList.some(checkbox => checkbox.checked);
-                }
-        }
+            });
+        })
+    }
 
-        handleSelectAll(event) {
-            this.checkboxList.forEach(checkbox => {
-                checkbox.checked = event.target.checked;
-            })            
+    handleCheckboxChange () {
+        this.selectAll.checked = this.checkboxList.every(checkbox => checkbox.checked);
+
+        if (this.selectAll.checked && this.selectAll.indeterminate) {
+            this.selectAll.indeterminate = false;
+        }
+        else if (!this.selectAll.checked) {
+            this.selectAll.indeterminate = this.checkboxList.some(checkbox => checkbox.checked);
         }
     }
-    
-    document.querySelectorAll("input[type='checkbox'][data-select-all-group]").forEach(selectAll => { 
-       const selectAllHandler = new SelectAllHandler(selectAll);
-    });
+
+    handleSelectAll (event) {
+        this.checkboxList.forEach(checkbox => {
+            checkbox.checked = event.target.checked;
+        })
+    }
 }
