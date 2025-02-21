@@ -137,6 +137,15 @@ class CustomSelect {
      * @returns {HTMLLIElement} - The dropdown item element.
      */
     createDropdownItem(option, index) {
+        if (!option) {
+            console.error('Invalid option provided to createDropdownItem.');
+            return null;
+        }
+        if (typeof index !== 'number' || index < 0) {
+            console.error('Invalid index provided to createDropdownItem.');
+            return null;
+        }
+
         const li = document.createElement('li');
         const liId = 'option-' + this.id + '-' + index;
         li.classList.add('select-dropdown-item');
