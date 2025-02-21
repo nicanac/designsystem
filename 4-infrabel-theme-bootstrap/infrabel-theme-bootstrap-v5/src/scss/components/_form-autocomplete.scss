@@ -1,6 +1,7 @@
 .form-autocomplete-dropdown {
     @extend .dropdown-menu ;
-
+    padding-left: 0;
+    
     .input-group & {
         width: auto;
         left: 0;
@@ -21,5 +22,6 @@
 .form-autocomplete-list {
     @extend .dropdown-list;
     max-height: 20rem;
+    padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
     @include make-custom-scrollbar;
 }

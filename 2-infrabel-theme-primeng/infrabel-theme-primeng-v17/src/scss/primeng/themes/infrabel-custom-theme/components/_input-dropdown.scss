@@ -84,7 +84,6 @@ chevrondownicon,
 }
 
 .p-dropdown-items-wrapper {
-    // overflow: visible;
     @include make-custom-scrollbar;
 
     padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
