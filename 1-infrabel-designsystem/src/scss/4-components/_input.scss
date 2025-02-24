@@ -48,6 +48,7 @@
 
 @mixin input-textarea {
     position: relative;
+    display: block;
     resize: vertical;
     min-height: 4.6rem;
     height: var(--spacing-section-xxl);
@@ -79,6 +80,10 @@
             margin-top: 0;
             pointer-events: none;
             color: var(--theme-text-subdued);
+        }
+
+        &:has(input:disabled) [class*= 'fa'] {
+            color: var(--theme-disabled-text);
         }
     }
     

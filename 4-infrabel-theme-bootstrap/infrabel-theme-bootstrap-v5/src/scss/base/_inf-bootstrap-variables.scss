@@ -1,3 +1,5 @@
+$path-to-assets: "../assets";
+
 $inf-theme-colors: (
   "primary":    var(--theme-primary),
   "success":    var(--theme-functional-success),
@@ -8,7 +10,7 @@ $inf-theme-colors: (
 );
 
 :root {
-    --bs-body-font-size: var(--fz-default);
+  --bs-body-font-size: var(--fz-default);
   --bs-border-width: 1px;
   --bs-border-color: var(--theme-borders);
   --bs-form-valid-color: var(--theme-functional-success);

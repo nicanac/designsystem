@@ -43,6 +43,7 @@
         padding-left: calc(#{$checkboxWidth} + #{var(--chexboxlist-extra-padding-x)} + #{var(--spacing-s)});
         border-radius: var(--radius-m);
         cursor: pointer;
+        user-select: none;
         
         &.p-disabled {
             color: var(--theme-disabled-text);

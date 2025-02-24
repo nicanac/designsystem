@@ -4,7 +4,7 @@ import '../scss/demo.scss';
 
 import { initTheme } from './entry/theme.js';
 import { initScrollDetect } from './entry/scrolldetect.js';
-import { initSelects } from './entry/select.js';
+import { initCustomSelects } from './entry/select.js';
 import { initPopevers } from './entry/popover.js';
 import { initBreadcrumb } from './entry/breadcrumb.js';
 import { initTooltips } from './entry/tooltip.js';
@@ -13,6 +13,9 @@ import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
 import { initSidemenu } from './entry/sidemenu.js';
 import { InitRangeSliders } from './entry/form-range.js';
+import { initTristateCheckboxes } from './entry/tristate-checkbox.js';
+import { initFormValidation, initInputFocusWithin } from './entry/forms.js';
+import { initAutocompletes } from './entry/autocomplete.js';
 
 if (module.hot) {
     module.hot.accept();
@@ -22,9 +25,9 @@ initPopevers();
 initTheme();
 
 document.addEventListener('DOMContentLoaded', (event) => {
-
+    
     initScrollDetect();
-    initSelects();
+    initCustomSelects();
     initBreadcrumb();
     initTooltips();
     initDropdowns();
@@ -34,6 +37,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMobileMegaMenu();
     initSidemenu();
     InitRangeSliders();
+    initTristateCheckboxes();
+    initInputFocusWithin();
+    initFormValidation();
+    initAutocompletes();
 });
 
 
