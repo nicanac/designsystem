@@ -1,25 +1,50 @@
+@mixin make-indeterminate-element {
+    &::after {
+        content: "";
+        display: block;
+        color: var(--theme-text);
+        position: absolute;
+        top: 1.55rem;
+        left: .4rem;
+        display: block;
+        width: .8rem;
+        height: 1px;
+        background-color: currentColor;
+        pointer-events: none;
+        @content;
+    }
+}
+
+// style
 .form-check:not(.form-switch) {
-    // bootstrap reset
     padding: 0;
     margin: 0;
     min-height: auto ;
     position: relative;
 
-    // style
     .form-check-input {
-        // bootstrap reset
-       float: none;
-       margin: 0;
-    
-        // style
+        float: none;
+        margin: 0;
         position: absolute;
         opacity: 0;
         pointer-events: none;
-   }
+    }
 
+    &:has(input:focus-visible) label {
+        @include button-focus;
+        outline-offset: -.2rem;
+    }
+        
+    &:has(.is-focused) label {
+        outline: none !important;
+    }
 
     &:has(label) {
         @include checkbox-container;
+    }
+
+    label {
+        user-select: none;
     }
 
     // Checkbox
@@ -35,10 +60,28 @@
                 @include checkbox-box('checked');
             }
         }
-
-        &:has(input[type='checkbox']:focus-visible) label {
-            @include dropdown-item-focus;
+        &:has(:indeterminate) {
+            label {
+                @include make-indeterminate-element;
+            }
         }
+
+        &:has(:indeterminate:disabled) {
+            label {
+                &::after {
+                    color: var(--theme-disabled-text);
+                }
+                &::before {
+                    color: var(--theme-input-surface);
+                    background-color: var(--theme-input-surface);
+                    border-color: var(--theme-borders);
+                }
+            }
+        }
+    }
+    
+    &:has(input[type='checkbox']:focus-visible) label {
+        @include dropdown-item-focus;
     }
 
     &:has(input[type='checkbox']:not(:checked)) {
@@ -60,13 +103,14 @@
     }
     
     &:has(input[type='checkbox']:checked:disabled) {
-            label::before {
-                @include checkbox-box('disabled-checked');
-            }
+        label::before {
+            @include checkbox-box('disabled-checked');
+        }
     }
 
 
     // Withouth label
+    // ================================
     &:has(input[type='checkbox']:only-child) {
         
         .form-check-input {
@@ -86,6 +130,16 @@
             pointer-events: none;
         }
     }
+
+    &:has(input[type='checkbox']:indeterminate:only-child) {
+        @include make-indeterminate-element {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transform-origin: center center;
+        }
+    }
+
     &:has(input[type='checkbox']:not(:checked):hover:only-child) {
         &::before {
             @include checkbox-box('hover');
@@ -97,6 +151,7 @@
             @include checkbox-box('checked');
         }
     }
+ 
     &:has(input[type='checkbox']:only-child:disabled) {
         &::before {
             @include checkbox-box('disabled');
@@ -106,7 +161,12 @@
             pointer-events: none;
         }
     }
-
+    
+    &:has(input[type='checkbox']:focus-visible:only-child) {
+        &::before {
+            @include button-focus;
+        }
+    }
 
     // Radio Button
     // ================================
@@ -145,7 +205,5 @@
         label::before {
             @include radiobutton-box('disabled-checked');
         }
+    }
 }
-}
-
-
