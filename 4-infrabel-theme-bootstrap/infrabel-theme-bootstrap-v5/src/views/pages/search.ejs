@@ -1,1 +1,82 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">Form elements</h1>
+    <h2 class="section-title --subtitle">Search Bar</h2>
+
+    <div class="section-box --large">
+        <div style="width: 100%; max-width: 642px;">
+            <div class="input-group --large">
+                <div class="input input--icon-left">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput1" placeholder="Country"  aria-haspopup="true" aria-expanded="false">
+                    
+                    <div class="form-autocomplete-dropdown">
+                        <ul class="form-autocomplete-list">
+                            <% data.countries.forEach(function(country) { %>
+                                <li class="form-autocomplete-item"><%- country %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </div>
+                <button class="btn btn-primary" type="button" id="button-addon1">
+                    Search...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title --subtitle">Search Bar Small</h2>
+    <div class="section-box --large">
+        <div style="width: 100%; max-width: 314px;">
+            <div class="input-group">
+                <div class="input input--icon-left">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput2" placeholder="Country" aria-haspopup="true" aria-expanded="false">
+                    
+                    <div class="form-autocomplete-dropdown">
+                        <ul class="form-autocomplete-list">
+                            <% data.countries.forEach(function(country) { %>
+                                <li class="form-autocomplete-item"><%- country %></li>
+                            <% }); %>
+                        </ul>
+                    </div>
+                </div>
+                <button class="btn btn-primary" type="button" id="button-addon2">
+                    Search...
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+
+    
+    <h2 class="section-title --subtitle">Search Input</h2>
+    <div class="section-box ">
+        <div class="input input--icon-left">
+            <i class="fa fa-search"></i>
+            <input type="text" class="form-control form-autocomplete" id="exampleFormControlInput3" placeholder="Country" aria-haspopup="true" aria-expanded="false">
+                    
+            <div class="form-autocomplete-dropdown">
+                <ul class="form-autocomplete-list">
+                    <% data.countries.forEach(function(country) { %>
+                        <li class="form-autocomplete-item"><%- country %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="section-box ">
+        <div class="input input--icon-left">
+            <i class="fa fa-search"></i>
+            <input type="text" class="form-control form-autocomplete" disabled id="exampleFormControlInput4" placeholder="Country" aria-haspopup="true" aria-expanded="false">
+                    
+            <div class="form-autocomplete-dropdown">
+                <ul class="form-autocomplete-list">
+                    <% data.countries.forEach(function(country) { %>
+                        <li class="form-autocomplete-item"><%- country %></li>
+                    <% }); %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

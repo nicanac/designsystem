@@ -25,7 +25,8 @@
     width: 35rem;
     }
 
-    .dropup & {
+    .dropup &,
+    &.dropup {
         margin-top:0 !important;
         margin-bottom: var(--spacing-s) !important;
         bottom: 100% !important;
