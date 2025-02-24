@@ -14,21 +14,10 @@ p-fieldset {
 }
 
 .p-fieldset-legend {
-    display: flex;
-    justify-content: flex-start;
-    padding-bottom: var(--spacing-s);
-    width: 100%;
-    text-align: left;
-    color:  var(--theme-text-subdued);
-    border: none;
-    border-bottom: solid 1px currentColor;
-    border-radius: 0;
-    background-color: transparent;
-    @include text-default;
+    @include make-fieldset-legend
 }
 
 .p-fieldset-content {
     padding: 0 ;
-    padding-top: var(--spacing-l);
     @include make-form-list;
 }
