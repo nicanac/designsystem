@@ -1,9 +1,9 @@
 .input-group {
     display: flex;
-    gap: var(--spacing-m);
+    gap: 0;
+    flex-wrap: nowrap;
 
     &--phone:has(> *:nth-child(2)) {
-        gap: 0;
 
             & > * {
                 width: auto;

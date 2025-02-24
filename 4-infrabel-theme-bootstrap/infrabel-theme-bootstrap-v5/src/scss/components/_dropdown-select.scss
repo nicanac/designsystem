@@ -107,18 +107,88 @@
 
 }
 
-.use-bootstrap-select-wrapper:has( .form-select--small) {
-    width: 6.4rem !important;
+.form-select-wrapper {
+    position: relative;
+    width: 100%;
 
-    .input-wrapper {
-        width: auto;
+    .form-select {
+        display: flex;
+        align-items: center;
+        position: relative;
+        padding-right: var(--spacing-big);
     }
 
+    select:focus + .form-select,
+    input:focus + .form-select  .form-select-item {
+        @include button-focus;
+    }
+
+
+    .select-dropdown-menu {
+        padding-left: 0;
+        user-select: none;
+        width: 100%;
+    }
+    .select-dropdown-list {
+        max-height: 20rem;
+        padding-left: var(--overlaypanel-padding-x);
+        @include make-custom-scrollbar;
+        padding-right: var(--spacing-m);
+    }
+
+    .form-select:not(.disabled) .form-select-placeholder {
+        color: var(--theme-input-disabled-placeholder);
+    }
+
+
+    .form-select.disabled {
+        @include input-disabled;
+
+        &::after {
+            color: var(--theme-disabled-text);
+        }
+    }
+
+    .form-select--small {
+        min-width: 7rem;
+    }
+
+    .form-select-label {
+        display: inline-block;
+        white-space: nowrap; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        vertical-align: middle; 
+        line-height: 230%; // Fix for text align with images
+        user-select: none;
+        
+        & > * {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    }
+
+    .form-check:not(.form-switch):has(input[type=checkbox]) label{
+
+            margin: 0;
+            width: 100%;
+
+        &::before {
+            left: var(--spacing-s);
+        }
+    }
+}
+.form-select-container--small .form-select
+
+.use-bootstrap-select-wrapper:has( .form-select--small) {
+    width: 6.4rem !important;
 }
 
+.use-bootstrap-select .input-wrapper {
+    width: auto;
+}
 .use-bootstrap-select .dropdown-menu {
     overflow: hidden;
-    padding: 0;
     
     &::before {
         display: none;
@@ -126,7 +196,6 @@
 
     & > div {
         max-height: 20rem !important;
-        padding:  var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
         @include make-custom-scrollbar;
     }
     
@@ -134,11 +203,48 @@
 
 .form-select-container {
     &--small {
-        width: 6.4rem;
-
         .form-select,
-        .dropdown-menu {
-            min-width: auto;
+        .select-dropdown-menu {
+            min-width: 4.8em
         }
+        .select-dropdown-menu{
+            padding-right: 0;
+        }
+        .select-dropdown-list{
+            padding-right: var(--overlaypanel-padding-y);
+        }
+    }
+}
+
+.select-dropdown-menu {
+    @extend .dropdown-menu;
+}
+
+.select-dropdown-list {
+    @extend .dropdown-list;
+}
+
+.select-dropdown-item {
+    @extend .dropdown-item;
+    gap: 0;
+    
+    &:focus-visible {
+        @include dropdown-item-focus;
+    }
+
+    &.form-check:not(.form-switch):has(label) label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        & > * {
+            flex-shrink: 0;
+        }
+    }
+
+    &.form-check:not(.form-switch):has(input[type=checkbox]) label::before {
+        top: 50%;
+        transform: translateY(-50%);
+        margin-top: 0;
     }
 }

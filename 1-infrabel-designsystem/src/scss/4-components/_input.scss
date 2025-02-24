@@ -81,6 +81,10 @@
             pointer-events: none;
             color: var(--theme-text-subdued);
         }
+
+        &:has(input:disabled) [class*= 'fa'] {
+            color: var(--theme-disabled-text);
+        }
     }
     
     &--icon-left {

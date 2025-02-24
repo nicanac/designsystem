@@ -3,33 +3,112 @@
     <h2 class="section-title --subtitle">Select Dropdown</h2>
 
     <div class="section-box">
-        <select class="form-select">
-            <option value="">Select a city</option>
+        <select class="form-select" id="select1">
+            <option value="" disabled selected >Select a city</option>
+            <option value="amsterdam">Amsterdam</option>
+            <option value="brussels" >Brussels</option>
             <option value="new-york">New York</option>
             <option value="rome">Rome</option>
-            <option value="london">London</option>
-            <option value="istanbul">Istanbul</option>
+            <option value="london" disabled>London</option>
+            <option value="istanbul" disabled>Istanbul</option>
             <option value="paris">Paris</option>
+            <option value="tokyo">Tokyo</option>
+            <option value="moscow">Moscow</option>
         </select>
     </div>
 
     <div class="section-box">
-        <select class="form-select" disabled>
-            <option value="">Select a city</option>
+        <select class="form-select" id="select3">
+            <option value="" disabled selected>Select a country</option>
+            <option value="netherlands">Netherlands</option>
+            <option value="belgium">Belgium</option>
+            <option value="usa" disabled>USA</option>
+            <option value="italy">Italy</option>
+            <option value="united-kingdom">United Kingdom</option>
+            <option value="turkey" >Turkey</option>
+            <option value="france">France</option>
+            <option value="japan">Japan</option>
+            <option value="russia">Russia</option>
+        </select>
+        <div class="select-dropdown-menu">
+            <ul class="select-dropdown-list">
+                <li class="select-dropdown-item" data-value="netherlands"><span class="mr-s inline-block flag flag-nl"></span>Netherlands</li>
+                <li class="select-dropdown-item" data-value="belgium"><span class="mr-s inline-block flag flag-be"></span>Belgium</li>
+                <li class="select-dropdown-item" data-value="usa"><span class="mr-s inline-block flag flag-us"></span>USA</li>
+                <li class="select-dropdown-item" data-value="italy"><span class="mr-s inline-block flag flag-it"></span>Italy</li>
+                <li class="select-dropdown-item" data-value="united-kingdom"><span class="mr-s inline-block flag flag-uk"></span>United Kingdom</li>
+                <li class="select-dropdown-item" data-value="turkey"><span class="mr-s inline-block flag flag-tr"></span>Turkey</li>
+                <li class="select-dropdown-item" data-value="france"><span class="mr-s inline-block flag flag-fr"></span>France</li>
+                <li class="select-dropdown-item" data-value="japan"><span class="mr-s inline-block flag flag-jp"></span>Japan</li>
+                <li class="select-dropdown-item" data-value="russia"><span class="mr-s inline-block flag flag-ru"></span>Russia</li>
+            </ul>
+        </div>
+
+    </div>
+    
+    <h2 class="section-title --subtitle">Multiple</h2>
+    <div class="section-box">
+        <select class="form-select" id="select2" multiple>
+            <option value="" disabled selected>Select a city</option>
+            <option value="amsterdam">Amsterdam</option>
+            <option value="brussels">Brussels</option>
             <option value="new-york">New York</option>
-            <option value="rome" selected>Rome</option>
-            <option value="london">London</option>
-            <option value="istanbul">Istanbul</option>
+            <option value="rome">Rome</option>
+            <option value="london" disabled>London</option>
+            <option value="istanbul" disabled>Istanbul</option>
             <option value="paris">Paris</option>
+            <option value="tokyo">Tokyo</option>
+            <option value="moscow">Moscow</option>
         </select>
     </div>
+
+    <div class="section-box">
+            <select class="form-select" id="select4" multiple>
+                <option value="" disabled selected>Select a country</option>
+                <option value="netherlands">Netherlands</option>
+                <option value="belgium">Belgium</option>
+                <option value="usa" disabled>USA</option>
+                <option value="italy">Italy</option>
+                <option value="united-kingdom">United Kingdom</option>
+                <option value="turkey">Turkey</option>
+                <option value="france">France</option>
+                <option value="japan">Japan</option>
+                <option value="russia">Russia</option>
+            </select>
+            <div class="select-dropdown-menu">
+                <ul class="select-dropdown-list">
+                    <li class="select-dropdown-item" data-value="netherlands"><span class="mr-s inline-block flag flag-nl"></span>Netherlands</li>
+                    <li class="select-dropdown-item" data-value="belgium"><span class="mr-s inline-block flag flag-be"></span>Belgium</li>
+                    <li class="select-dropdown-item" data-value="usa"><span class="mr-s inline-block flag flag-us"></span>USA</li>
+                    <li class="select-dropdown-item" data-value="italy"><span class="mr-s inline-block flag flag-it"></span>Italy</li>
+                    <li class="select-dropdown-item" data-value="united-kingdom"><span class="mr-s inline-block flag flag-uk"></span>United Kingdom</li>
+                    <li class="select-dropdown-item" data-value="turkey"><span class="mr-s inline-block flag flag-tr"></span>Turkey</li>
+                    <li class="select-dropdown-item" data-value="france"><span class="mr-s inline-block flag flag-fr"></span>France</li>
+                    <li class="select-dropdown-item" data-value="japan"><span class="mr-s inline-block flag flag-jp"></span>Japan</li>
+                    <li class="select-dropdown-item" data-value="russia"><span class="mr-s inline-block flag flag-ru"></span>Russia</li>
+                </ul>
+            </div>
+
+    </div>
+
+
+
+
+    <h2 class="section-title --subtitle">Disabled</h2>
+
+    <div class="section-box">
+        <select class="form-select" id="select9" disabled>
+            <option value="" disabled selected >Select a city</option>
+            <option value="amsterdam">Amsterdam</option>
+            <option value="brussels" >Brussels</option>
+            <option value="new-york">New York</option>
+            <option value="rome">Rome</option>
+            <option value="london" disabled>London</option>
+            <option value="istanbul" disabled>Istanbul</option>
+            <option value="paris">Paris</option>
+            <option value="tokyo">Tokyo</option>
+            <option value="moscow">Moscow</option>
+        </select>
+    </div>
+
 </section>
-
-<script>
-    // const allSelect = document.querySelectorAll('.form-select');
-
-    // allSelect.forEach(function (selectField) {
-    //     const select = new UseBootstrapSelect(selectField);
-    // });
-
-</script>
