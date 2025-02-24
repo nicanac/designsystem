@@ -48,6 +48,7 @@
 
 @mixin input-textarea {
     position: relative;
+    display: block;
     resize: vertical;
     min-height: 4.6rem;
     height: var(--spacing-section-xxl);

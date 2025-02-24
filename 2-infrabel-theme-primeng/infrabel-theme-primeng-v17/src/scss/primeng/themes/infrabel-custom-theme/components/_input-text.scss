@@ -52,11 +52,21 @@ p-inputmask,
         min-width: auto;
     }
 
-    &.ng-dirty.ng-invalid {
+    &.ng-dirty.ng-invalid,
+    &.ng-touched.ng-invalid {
         border-color: var(--theme-functional-error);
         
         &:hover {
             border-color: var(--theme-functional-error);
+        }
+    }
+
+    &.ng-dirty.ng-valid,
+    &.ng-touched.ng-valid {
+        border-color: var(--theme-functional-success);
+        
+        &:hover {
+            border-color: var(--theme-functional-success);
         }
     }
 }

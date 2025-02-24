@@ -12,6 +12,7 @@ import { initDropdowns } from './entry/dropdown.js';
 import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
 import { initSidemenu } from './entry/sidemenu.js';
+import { initFormValidation, initInputFocusWithin } from './entry/forms.js';
 import { initAutocompletes } from './entry/autocomplete.js';
 
 if (module.hot) {
@@ -22,7 +23,7 @@ initPopevers();
 initTheme();
 
 document.addEventListener('DOMContentLoaded', (event) => {
-
+    
     initScrollDetect();
     initCustomSelects();
     initBreadcrumb();
@@ -33,6 +34,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMegaMenu();
     initMobileMegaMenu();
     initSidemenu();
+    initInputFocusWithin();
+    initFormValidation();
     initAutocompletes();
 });
 
