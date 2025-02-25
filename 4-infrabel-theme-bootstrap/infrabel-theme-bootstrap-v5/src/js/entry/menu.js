@@ -63,8 +63,6 @@ export function initMegaMenu() {
 }
 
 export function initMobileMegaMenu() {
-    console.log("init mobile mega menu");
-    
     const buttons = document.querySelectorAll('.mobile-navigation  button.mega-menu-mobile__link--level-0');
     const submenus = document.querySelectorAll('.mobile-navigation  .mega-menu-mobile__submenu-wrapper--level-0');
     let submenuOpened = false;

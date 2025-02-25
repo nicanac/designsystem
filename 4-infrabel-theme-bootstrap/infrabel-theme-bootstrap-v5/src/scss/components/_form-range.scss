@@ -216,3 +216,39 @@
         }
     }
   }
+
+
+// Disabled form range
+.form-range:disabled {
+    background-color: var(--theme-border-divider);
+    pointer-events: none;
+
+    &::-webkit-slider-thumb {
+        border-color: var(--theme-border-divider);
+        background-color: var(--theme-disabled-surface);
+        pointer-events: none;  
+    }
+
+    &::-moz-range-thumb {
+        border-color: var(--theme-border-divider);
+        background-color: var(--theme-disabled-surface);
+        pointer-events: none;  
+    }
+}
+
+.form-range-container:has(input:disabled) {
+    &::before,
+    &::after {
+        background-color: var(--theme-border-divider);
+    }
+
+    .form-range-thumb {
+        border-color: var(--theme-border-divider);
+        background-color: var(--theme-disabled-surface);  
+        pointer-events: none;
+    }
+
+    .form-range-steps {
+        color: var(--theme-disabled-text);
+      }
+}

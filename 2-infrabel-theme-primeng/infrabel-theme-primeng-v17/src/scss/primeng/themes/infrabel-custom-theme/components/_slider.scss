@@ -178,12 +178,6 @@ p-slider:has(.p-disabled) {
     border-color: var(--theme-border-divider);
     background-color: var(--theme-disabled-surface);
   }
-  .p-slider {
-    &::before,
-    &::after {
-      background-color: var(--theme-border-divider) !important;
-    }
-  }
   .p-slider-steps {
     color: var(--theme-disabled-text);
   }
