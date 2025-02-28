@@ -1,1 +1,279 @@
-<%- include('../partials/emptypage') %>
+<style>
+  /* Toast Container */
+  .p-toast {
+    position: fixed;
+    z-index: 999999;
+  }
+
+  .p-toast-top-right {
+    top: 20px;
+    right: 20px;
+  }
+
+  .p-toast-item {
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    animation: p-toast-in 0.3s;
+  }
+
+  .p-toast-message {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .p-toast-message-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 1rem;
+  }
+
+  .p-toastmessage-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+  }
+
+  .p-toastmessage-close {
+    display: flex;
+    align-items: center;
+  }
+
+  .p-toast-detail-section {
+    padding: 0 1rem 1rem 1rem;
+  }
+
+  .p-toast-detail {
+    margin: 0;
+  }
+
+  /* Toast severity colors */
+  .p-toast-success {
+    background-color: #edf7ed;
+    border-left: 4px solid #4caf50;
+    color: #1e4620;
+  }
+
+  .p-toast-info {
+    background-color: #e5f6fd;
+    border-left: 4px solid #03a9f4;
+    color: #01579b;
+  }
+
+  .p-toast-warning {
+    background-color: #fff8e1;
+    border-left: 4px solid #ffc107;
+    color: #7e5b08;
+  }
+
+  .p-toast-error {
+    background-color: #fdecea;
+    border-left: 4px solid #f44336;
+    color: #d32f2f;
+  }
+
+  /* Progress Circle */
+  .progress-ring {
+    position: relative;
+    transform: rotate(-90deg);
+    margin-right: 0.5rem;
+  }
+
+  .circle-bkg {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.1);
+  }
+
+  .circle {
+    fill: none;
+    stroke: rgba(0, 0, 0, 0.5);
+    stroke-dasharray: var(--circumference);
+    stroke-dashoffset: var(--percentage);
+    transition: stroke-dashoffset 0.1s linear;
+  }
+
+  .p-button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .p-button-link {
+    color: #007bff;
+    text-decoration: underline;
+    padding: 0.5rem 0;
+  }
+
+  .p-toast-close-button {
+    padding: 0.25rem;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .p-toast-close-button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  /* Animations */
+  @keyframes p-toast-in {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .p-toast-message-exit {
+    animation: p-toast-out 0.3s forwards;
+  }
+
+  @keyframes p-toast-out {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+
+  /* Responsive */
+  @media screen and (max-width: 576px) {
+    .p-toast {
+      width: 100%;
+    }
+
+    .p-toast-top-right {
+      top: 0;
+      right: 0;
+      width: 100%;
+    }
+
+    .p-toast-item {
+      margin: 0;
+      border-radius: 0;
+    }
+  }
+</style>
+<section class="demo-section">
+  <h1 class="section-title">Toaster</h1>
+
+  <!-- Use the new custom element tag just like in Angular -->
+  <inf-toast></inf-toast>
+
+  <h2 class="section-title --subtitle">Message types</h2>
+
+  <div class="section-box">
+    <button
+      class="btn btn-primary"
+      onclick="toast.info('Info Message', 'This is an informational message')"
+    >
+      Info toast
+    </button>
+  </div>
+  <div class="section-box">
+    <button
+      class="btn btn-success"
+      onclick="toast.success('Success Message', 'Operation completed successfully')"
+    >
+      Success toast
+    </button>
+  </div>
+  <div class="section-box">
+    <button
+      class="btn btn-primary"
+      onclick="toast.critical('Info Message', 'This is an informational message')"
+    >
+      Info toast
+    </button>
+  </div>
+  <div class="section-box">
+    <button
+      class="btn btn-warning"
+      onclick="toast.warning('Custom Warning', 'This warning has custom settings', {
+      life: 8000,                         // 8 seconds for this toast
+      icon: 'fas fa-bell',                // Custom icon for this toast
+      showProgress: true,                // Hide progress indicator
+      sticky: true                        // Make this toast sticky
+  })"
+    >
+      Warning toast
+    </button>
+  </div>
+  <div class="section-box">
+    <button
+      class="btn btn-danger"
+      onclick="toast.error('Error Message', 'An error has occurred')"
+    >
+      Error toast
+    </button>
+  </div>
+
+  <h2 class="section-title --subtitle">Variations</h2>
+  <div class="section-box">
+    <button
+      class="btn btn-success"
+      onclick="toast.success('No Icon Message', 'This toast appears without an icon', {icon: false})"
+    >
+      No icon toast
+    </button>
+  </div>
+  <div class="section-box">
+    <button
+      class="btn btn-danger"
+      onclick="toast.error('Action Message', 'Click the button below', {
+          linkLabel: 'Click me',
+          action: function() { alert('Action clicked!'); }
+        })"
+    >
+      With action button
+    </button>
+  </div>
+
+  <h2 class="section-title --subtitle">Without timer</h2>
+  <div class="section-box">
+    <button
+      class="btn btn-info"
+      onclick="toast.info('Sticky Message', 'This toast will stay until dismissed', {sticky: true})"
+    >
+      Toast without timer
+    </button>
+  </div>
+
+  <h2 class="section-title --subtitle">Clear all toasters</h2>
+  <div class="section-box">
+    <button
+      class="btn btn-outline-secondary"
+      onclick="toast.deleteAll()"
+    >
+      <i class="far fa-trash"></i>
+      Clear all
+    </button>
+  </div>
+</section>
+
+<!-- Include the CSS file -->
+
+<!-- Include the JS file -->
+<script type="module">
+  // Initialize toaster on page load
+  document.addEventListener('DOMContentLoaded', () => {
+    // Now the 'toast' object is available globally
+    console.log('Toast system initialized in dark');
+  });
+</script>
