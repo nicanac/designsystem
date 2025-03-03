@@ -36,6 +36,16 @@ class RangeSlider {
             return;
         }
         
+        if (this.minRule >= this.maxRule) {
+            console.error(`Invalid range: min (${this.minRule}) should be less than max (${this.maxRule}).`);
+            return;
+        }
+
+        if (this.stepRule <= 0) {
+            console.error(`Invalid step value: step (${this.stepRule}) should be a positive number.`);
+            return;
+        }
+        
         this.customSteps = this.container.getAttribute('data-steps')?.split(',').map(num => parseInt(num.trim(), 10)) ?? false;
         this.linkedInput = this.container.hasAttribute('data-linked-input') ? 
             document.getElementById(this.container.dataset.linkedInput) : false;
