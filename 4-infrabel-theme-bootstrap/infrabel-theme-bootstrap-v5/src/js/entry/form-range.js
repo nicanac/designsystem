@@ -7,6 +7,11 @@ class RangeSlider {
      * @param {HTMLDivElement} container - The div container element containing the range input(s).
      */
     constructor(container) {
+        if (!(container instanceof Element)) {
+            console.error('Invalid container: Not a DOM element.');
+            return;
+        }
+
         this.container = container;
         this.minRange = container.querySelector('.form-range-min');
         if (!this.minRange || this.minRange.type !== 'range') {
@@ -288,6 +293,12 @@ class RangeSlider {
             });
             return false;
         }
+
+        // Check if min and max follow the rules
+        if(min < this.minRule || max > this.maxRule) {
+            console.error('Min or Max value exceed the minRule or maxRule limit.')
+            return false;
+        }
         
         // Avoid thumb overlap
         if (this.isDualRange && min >= max - this.stepRule) {
@@ -373,67 +384,66 @@ class RangeSlider {
      * When the input value changes, it updates the minRange and maxRange values accordingly. 
      */
     linkedInputEventListeners() {
-    this.linkedInput.addEventListener("change", () => {
-        try {
-            // Get the input value and sanitize it
-            let val = this.linkedInput.value;
-            
-            // Strip any non-numeric, non-dash, non-whitespace characters
-            val = val.replace(/[^\d\s\-]/g, '');
-            
-            // Extract numeric values using a strict pattern
-            const numbers = [];
-            const matches = val.match(/\d+/g);
-            
-            // If no valid numbers found, exit early
-            if (!matches || matches.length === 0) {
-                console.warn('No valid numeric values found in input');
-                return;
-            }
-            
-            // Parse matches as numbers and validate range
-            matches.forEach(match => {
-                const num = parseInt(match, 10);
+        this.linkedInput.addEventListener("change", () => {
+            try {
+                // Get the input value and sanitize it
+                let val = this.linkedInput.value;
                 
-                // Validate the number is within allowed range
-                if (!isNaN(num) && num >= this.minRule && num <= this.maxRule) {
-                    numbers.push(num);
+                // Strip any non-numeric, non-dash, non-whitespace characters
+                val = val.replace(/[^\d\s\-]/g, '');
+                
+                // Extract numeric values using a strict pattern
+                const numbers = [];
+                const matches = val.match(/\d+/g);
+                
+                // If no valid numbers found, exit early
+                if (!matches || matches.length === 0) {
+                    console.warn('No valid numeric values found in input');
+                    return;
                 }
-            });
-            
-            // If no valid numbers within range, exit early
-            if (numbers.length === 0) {
-                console.warn('No valid numbers within allowed range found in input');
-                return;
-            }
-            
-            // Update min range with first valid number
-            this.minRange.value = numbers[0];
-            this.minRange.dispatchEvent(new Event("input", { bubbles: true }));
-            
-            // Update max range if in dual mode and we have a second value
-            if (this.isDualRange) {
-                const maxValue = numbers.length > 1 ? numbers[1] : numbers[0];
                 
-                // Ensure max is greater than or equal to min
-                if (maxValue >= numbers[0]) {
-                    this.maxRange.value = maxValue;
-                    this.maxRange.dispatchEvent(new Event("input", { bubbles: true }));
-                } else if (numbers.length > 1) {
-                    // If second number is smaller than first, swap them
-                    this.minRange.value = maxValue;
-                    this.maxRange.value = numbers[0];
+                // Parse matches as numbers and validate range
+                matches.forEach(match => {
+                    const num = parseInt(match, 10);
                     
-                    // Dispatch events after updating both values
-                    this.minRange.dispatchEvent(new Event("input", { bubbles: true }));
-                    this.maxRange.dispatchEvent(new Event("input", { bubbles: true }));
+                    // Validate the number is within allowed range
+                    if (!isNaN(num) && num >= this.minRule && num <= this.maxRule) {
+                        numbers.push(num);
+                    }
+                });
+                
+                // If no valid numbers within range, exit early
+                if (numbers.length === 0) {
+                    console.warn('No valid numbers within allowed range found in input');
+                    return;
                 }
+                
+                // Update min range with first valid number
+                this.minRange.value = numbers[0];
+                this.minRange.dispatchEvent(new Event("input", { bubbles: true }));
+                
+                // Update max range if in dual mode and we have a second value
+                if (this.isDualRange) {
+                    const maxValue = numbers.length > 1 ? numbers[1] : numbers[0];
+                    
+                    // Ensure max is greater than or equal to min
+                    if (maxValue >= numbers[0]) {
+                        this.maxRange.value = maxValue;
+                        this.maxRange.dispatchEvent(new Event("input", { bubbles: true }));
+                    } else if (numbers.length > 1) {
+                        // If second number is smaller than first, swap them
+                        this.minRange.value = maxValue;
+                        this.maxRange.value = numbers[0];
+                        
+                        // Dispatch events after updating both values
+                        this.minRange.dispatchEvent(new Event("input", { bubbles: true }));
+                        this.maxRange.dispatchEvent(new Event("input", { bubbles: true }));
+                    }
+                }
+            } catch (error) {
+                console.error('Error processing input value:', error);
             }
-        } catch (error) {
-            console.error('Error processing input value:', error);
-        }
-    });
-}
+        });
         this.linkedInput.addEventListener("change", () => {
             let val = this.linkedInput.value;
             let valArray = val.split('-')
