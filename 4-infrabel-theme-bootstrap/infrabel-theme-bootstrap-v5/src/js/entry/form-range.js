@@ -45,7 +45,7 @@ class RangeSlider {
             console.error(`Invalid step value: step (${this.stepRule}) should be a positive number.`);
             return;
         }
-        
+
         this.customSteps = this.container.getAttribute('data-steps')?.split(',').map(num => parseInt(num.trim(), 10)) ?? false;
         this.linkedInput = this.container.hasAttribute('data-linked-input') ? 
             document.getElementById(this.container.dataset.linkedInput) : false;
@@ -358,6 +358,10 @@ class RangeSlider {
      * of the minimum and maximum thumbs as percentages.
      */
     calculateThumbsPositions(min, max) {
+        if (min < this.minRule || max > this.maxRule) {
+            console.error('Min or Max value does not follow the minRule or maxRule limit.')
+            return false;
+        }
         const minPercent = ((min - this.minRange.min) / (this.minRange.max - this.minRange.min)) * 100;
         const maxPercent = this.isDualRange ? 
             ((max - this.maxRange.min) / (this.maxRange.max - this.maxRange.min)) * 100 : 
