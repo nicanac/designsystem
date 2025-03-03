@@ -71,37 +71,63 @@ class RangeSlider {
     /**
      * Creates the custom slider DOM elements and appends them to the container element.
      */
-   createElements() {
-        try {
-            this.sliderTrack = this.createSliderTrack();
-            this.container.prepend(this.sliderTrack);
-        } catch (error) {
-            console.error('Error creating slider track:', error);
-        }
-
-        try {
-            this.sliderSteps = this.createSliderSteps();
-            this.container.appendChild(this.sliderSteps);
-        } catch (error) {
-            console.error('Error creating slider steps:', error);
-        }
-
-        try {
-            this.minThumb = this.createThumb(this.minRange.value, '-min');
-            this.container.appendChild(this.minThumb);
-        } catch (error) {
-            console.error('Error creating min thumb:', error);
-        }
-
-        if (this.isDualRange) {
-            try {
-                this.maxThumb = this.createThumb(this.maxRange.value, '-max');
-                this.container.appendChild(this.maxThumb);
-            } catch (error) {
-                console.error('Error creating max thumb:', error);
+  createElements() {
+    try {
+        // Create and append all required elements in a structured way
+        const elements = [
+            {
+                name: 'sliderTrack',
+                creator: () => this.createSliderTrack(),
+                append: (el) => this.container.prepend(el),
+                required: true
+            },
+            {
+                name: 'sliderSteps',
+                creator: () => this.createSliderSteps(),
+                append: (el) => this.container.appendChild(el),
+                required: true
+            },
+            {
+                name: 'minThumb',
+                creator: () => this.createThumb(this.minRange.value, '-min'),
+                append: (el) => this.container.appendChild(el),
+                required: true
+            },
+            {
+                name: 'maxThumb',
+                creator: () => this.createThumb(this.maxRange.value, '-max'),
+                append: (el) => this.container.appendChild(el),
+                required: this.isDualRange,
+                condition: this.isDualRange
             }
-        }
+        ];
+
+        // Process each element definition
+        elements.forEach(({ name, creator, append, required, condition = true }) => {
+            if (!condition) return;
+            
+            try {
+                const element = creator();
+                if (element) {
+                    append(element);
+                    this[name] = element;
+                } else if (required) {
+                    console.warn(`Required element ${name} could not be created`);
+                }
+            } catch (elementError) {
+                console.error(`Error creating ${name}:`, elementError);
+                // Only rethrow if this is a required element that would break functionality
+                if (required) {
+                    throw new Error(`Failed to create required element: ${name}`);
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Critical error in slider creation:', error);
+        // Add a visual indicator that the slider failed to initialize properly
+        this.container.classList.add('slider-init-failed');
     }
+}
     
     /**
      * Sets up event listeners for the range inputs to detect when the user is currently interacting with the input (dragging or typing).
