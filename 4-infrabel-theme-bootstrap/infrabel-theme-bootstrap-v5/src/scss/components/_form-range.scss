@@ -1,9 +1,9 @@
 @mixin input-range-thumb {
     position: relative;
-    width: 1.6rem;
-    height: 1.6rem;
-    background-color: var(--color-white);
-    border: solid 2px var(--color-cyan);
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    background-color: var(--range-thumb-surface);
+    border: solid 2px var(--range-thumb-stroke);
     border-radius: 50%;
     z-index: 1;
     cursor: pointer;
@@ -22,16 +22,16 @@
 @mixin input-range-track {
     background-color: transparent;
     box-shadow: none;
-    border-radius: 10rem;
+    border-radius: var(--range-radius);
 }
 
 .form-range-container {
-    --slider-size: 2.5px; // 2.5px fixes the height of the track
-    --slider-offset: 1.1rem;
+    @include input-range-slider-variables;
+    
     position: relative;
     display: block;
-      margin-left: calc(#{var(--slider-offset)} - (16px / 2));
-      margin-right: calc(#{var(--slider-offset)} - (16px / 2));
+    margin-left: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
+    margin-right: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
 
     &::before,
     &::after {
@@ -39,34 +39,34 @@
       position: absolute;
       top: 0;
       display: block;
-      width: calc(#{var(--slider-offset)} - (16px / 2));
-      height: var(--slider-size);
-      background-color: var(--theme-border-divider);
+      width: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
+      height: var(--range-size);
+      background-color: var(--range-surface);
     }
     
     &::before {
         right: 100%;
-        border-top-left-radius: 10rem;
-        border-bottom-left-radius: 10rem;
+        border-top-left-radius: var(--range-radius);
+        border-bottom-left-radius: var(--range-radius);
     }
 
     &::after {
         right: auto;
         left: 100%;
-        border-top-right-radius: 10rem;
-        border-bottom-right-radius: 10rem;
+        border-top-right-radius: var(--range-radius);
+        border-bottom-right-radius: var(--range-radius);
     }
 
 
     &:has(.form-range-track[style*="left: 0%"]) {
       &::before {
-        background-color: var(--color-cyan);
+        background-color: var(--range-track-surface);
       }
     }
 
     &:has(.form-range-thumb[style*="left: 100%"]) {
       &::after {
-        background-color: var(--color-cyan);
+        background-color: var(--range-track-surface);
       }
     }
 }
@@ -75,9 +75,9 @@
     display: block;
     position: relative;
     width: 100%;
-    height: var(--slider-size);
+    height: var(--range-size);
     border-radius: 0;
-    background-color: var(--theme-border-divider);
+    background-color: var(--range-surface);
     appearance: none;
     -webkit-appearance: none;
     pointer-events: none;
@@ -95,8 +95,8 @@
 
 .form-range-track {
     position: absolute;
-    height: var(--slider-size);
-    background: var(--color-cyan);
+    height: var(--range-size);
+    background: var(--range-track-surface);
     border-radius: 0;
     top: 0;
     z-index: 1;
@@ -175,12 +175,12 @@
 .form-range-steps {
     position: relative;
     display: flex;
-    margin-left: calc( 1.6rem / 2);
-    margin-right: calc( 1.6rem / 2);
+    margin-left: calc( #{var(--range-thumb-size)} / 2);
+    margin-right: calc( #{var(--range-thumb-size)} / 2);
     justify-content: space-between;
-    color: var(--color-grey-300);
+    color: var(--range-steps-color);
     @include text-xs;
-    margin-top: 0.2rem;
+    margin-top: var(--range-steps-offset);
     user-select: none;
     pointer-events: none;
     z-index: 0;
@@ -208,10 +208,10 @@
         }
     
         &:empty::before {
-            height: var(--slider-size);
-            width: var(--slider-size);
+            height: var(--range-size);
+            width: var(--range-size);
             border-radius: 50%;
-            margin-top: -.2rem;
+            margin-top: calc(#{var(--range-steps-offset)} * -1);
             transform: translateY(-100%);
         }
     }
@@ -220,18 +220,18 @@
 
 // Disabled form range
 .form-range:disabled {
-    background-color: var(--theme-border-divider);
+    background-color: var(--range-track-disabled-surface);
     pointer-events: none;
 
     &::-webkit-slider-thumb {
-        border-color: var(--theme-border-divider);
-        background-color: var(--theme-disabled-surface);
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);
         pointer-events: none;  
     }
 
     &::-moz-range-thumb {
-        border-color: var(--theme-border-divider);
-        background-color: var(--theme-disabled-surface);
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);
         pointer-events: none;  
     }
 }
@@ -239,16 +239,16 @@
 .form-range-container:has(input:disabled) {
     &::before,
     &::after {
-        background-color: var(--theme-border-divider);
+        background-color: var(--range-track-disabled-surface);
     }
 
     .form-range-thumb {
-        border-color: var(--theme-border-divider);
-        background-color: var(--theme-disabled-surface);  
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);  
         pointer-events: none;
     }
 
     .form-range-steps {
-        color: var(--theme-disabled-text);
+        color: var(--range-steps-disabled-color);
       }
 }

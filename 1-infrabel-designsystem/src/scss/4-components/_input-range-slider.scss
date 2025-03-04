@@ -1,0 +1,18 @@
+@mixin input-range-slider-variables {
+    --range-size: 3px;
+    --range-offset: 1.1rem;
+    --range-surface: var(--theme-border-divider);
+    --range-radius: 10rem;
+    --range-track-surface: var(--color-cyan);
+    --range-track-disabled-surface: var(--theme-border-divider);
+    
+    --range-thumb-size: 1.6rem;
+    --range-thumb-surface: var(--color-white);
+    --range-thumb-stroke: var(--color-cyan);
+    --range-thumb-disabled-stroke: var(--theme-border-divider);
+    --range-thumb-disabled-surface: var(--theme-disabled-surface);
+
+    --range-steps-color: var(--color-grey-300);
+    --range-steps-offset: 0.2rem;
+    --theme-disabled-text: var(--color-grey-300);
+}

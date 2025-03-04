@@ -1,17 +1,15 @@
 p-slider {
-  --slider-offset: 1.1rem;
-  --slider-size: 3px;
-
+  @include input-range-slider-variables;
   width: 100%;
 }
 
 .p-slider {
   position: relative;
-  background-color: var(--theme-border-divider);
-  margin-left: var(--slider-offset);
-  margin-right: var(--slider-offset);
+  background-color: var(--range-surface);
+  margin-left: var(--range-offset);
+  margin-right: var(--range-offset);
   border-radius: 0;
-  height: var(--slider-size);
+  height: var(--range-size);
 
   &:not(:first-child) {
     margin-top: var(--spacing-l);
@@ -23,43 +21,43 @@ p-slider {
     position: absolute;
     top: 0;
     display: block;
-    width: var(--slider-offset);
-    height: var(--slider-size);
-    background-color: var(--theme-border-divider);
+    width: var(--range-offset);
+    height: var(--range-size);
+    background-color: var(--range-surface);
   }
 
   &::before {
     right: 100%;
-    border-top-left-radius: 10rem;
-    border-bottom-left-radius: 10rem;
+    border-top-left-radius: var(--range-radius);
+    border-bottom-left-radius: var(--range-radius);
   }
 
   &::after {
     right: auto;
     left: 100%;
-    border-top-right-radius: 10rem;
-    border-bottom-right-radius: 10rem;
+    border-top-right-radius: var(--range-radius);
+    border-bottom-right-radius: var(--range-radius);
   }
 
   &:has(.p-slider-range + .p-slider-handle:last-child),
   &:has(.p-slider-handle[style*="left: 0%"]) {
     &::before {
-      background-color: var(--color-cyan);
+      background-color: var(--range-track-surface);
     }
   }
 
   &:has(.p-slider-handle[style*="left: 100%"]) {
     &::after {
-      background-color: var(--color-cyan);
+      background-color: var(--range-track-surface);
     }
   }
 }
 
 .p-slider-handle {
-  width: 1.6rem;
-  height: 1.6rem;
-  background-color: var(--color-white);
-  border: solid 2px var(--color-cyan);
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
+  background-color: var(--range-thumb-surface);
+  border: solid 2px var(--range-thumb-stroke);
   margin-top: calc(-0.8rem - 1px);
   margin-left: 0;
   transform: translateX(-50%);
@@ -84,10 +82,10 @@ p-slider {
 }
 
 .p-slider-range {
-  background-color: var(--color-cyan);
+  background-color: var(--range-track-surface);
   border-radius: 0;
   margin-right: -.3rem;
-  height: var(--slider-size);
+  height: var(--range-size);
   z-index: 1;
 }
 
@@ -111,35 +109,30 @@ p-slider {
     opacity: 1;
   }
 
-  &::before {
-    content: "";
-    display: block;
-    width: 1.4rem;
-    height: 1.4rem;
-    border-radius: 0.3rem 0;
-    background-color: $tooltipBg;
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translate(-50%, -50%) rotate(45deg);
-    transform-origin: center center;
-    margin: 0;
-    border: none;
-    box-shadow: var(--shadow-s);
-    clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
+  @include dropdown-pin {
+      content: "";
+      background-color: $tooltipBg;
+      left: 50%;
+      top: 100%;
+      bottom: auto;
+      transform: translate(-50%, -50%) rotate(45deg);
+      transform-origin: center center;
+      clip-path: polygon(100% 0%, -50% 150%, 150% 150%, 150% -50%);
   }
 }
+
+ 
 
 .p-slider-steps {
   position: relative;
   display: flex;
-  padding-left: var(--slider-offset);
-  padding-right: var(--slider-offset);
+  padding-left: var(--range-offset);
+  padding-right: var(--range-offset);
   width: 100%;
   justify-content: space-between;
-  color: var(--color-grey-300);
+  color: var(--range-steps-color);
   @include text-xs;
-  padding-top: 0.2rem;
+  padding-top: var(--range-steps-offset);
   user-select: none;
   z-index: 0;
 
@@ -163,10 +156,10 @@ p-slider {
     }
 
     &:empty::before {
-      height: var(--slider-size);
-      width: var(--slider-size);
+      height: var(--range-size);
+      width: var(--range-size);
       border-radius: 50%;
-      margin-top: -.2rem;
+      margin-top: calc(#{var(--range-steps-offset)} * -1);
       transform: translateY(-100%);
     }
   }
@@ -174,11 +167,15 @@ p-slider {
 
 // Disabled
 p-slider:has(.p-disabled) {
+  .p-slider {
+    background-color: var(--range-track-disabled-surface);
+  }
+
   .p-slider-handle {
-    border-color: var(--theme-border-divider);
-    background-color: var(--theme-disabled-surface);
+    border-color: var(--range-thumb-disabled-stroke);
+    background-color: var(--range-thumb-disabled-surface);
   }
   .p-slider-steps {
-    color: var(--theme-disabled-text);
+    color: var(--range-steps-disabled-color);
   }
 }
