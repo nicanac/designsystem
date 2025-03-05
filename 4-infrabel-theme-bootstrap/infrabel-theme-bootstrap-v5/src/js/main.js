@@ -15,6 +15,7 @@ import { initSidemenu } from './entry/sidemenu.js';
 import { initTristateCheckboxes } from './entry/tristate-checkbox.js';
 import { initFormValidation, initInputFocusWithin } from './entry/forms.js';
 import { initAutocompletes } from './entry/autocomplete.js';
+import { initCarouselSlider } from './entry/carouselslider.js';
 
 if (module.hot) {
     module.hot.accept();
@@ -39,6 +40,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initInputFocusWithin();
     initFormValidation();
     initAutocompletes();
+    initCarouselSlider();
 });
 
 

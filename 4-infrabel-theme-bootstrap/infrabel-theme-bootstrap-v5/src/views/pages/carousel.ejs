@@ -1,1 +1,88 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+        Content Blocks
+    </h1>
+    <h2 class="section-title --subtitle">
+        Carousel
+    </h2>
+    <div class="section-box --large --extended --transparent">
+        <div class="slider-container" style="max-width: 1080px;" data-items-visible="3" data-items-move="1">
+            <div class="slider-header">
+                <h2 class="title-h3 mb-0">Title of carousel section</h2>
+                <div class="slider-header-actions">
+                    <div class="slider-controls">
+                        <button type="button" class="slider-control slider-control--prev btn-icon btn-icon-primary" aria-label="Previous slide"><i class="fa fa-arrow-left"></i></button>
+                        <button type="button" class="slider-control slider-control--next btn-icon btn-icon-primary" aria-label="Next slide"><i class="fa fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slider-inner">
+                    <% var slides = 10 %>
+                    <% for (var i = 0; i < slides; i++) { %>
+                        <div class="slider-item">
+                            <div class="card">
+                                <div class="card-badge">
+                                    <span class="badge badge-primary">New</span>
+                                </div>
+                                <img class="card-img" src="dist/assets/images/infrabel-worker.jpg" alt="Card image">
+                                <div class="card-body">
+                                    <div class="card-date">05-09-2024</div>
+                                    <div class="tag-list">
+                                        <span class="tag"><i class="fa fa-check"></i>Technician</span>
+                                        <span class="tag"><i class="fa fa-train"></i>Infrabel</span>
+                                    </div>
+                                    <h3 class="card-title"><%- i + 1 %> Title section</h3>
+                                    <div class="card-subtitle">Secondary text</div>
+                                    <div class="card-content">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+                                    </div>
+                                    
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-secondary">Action 2</a>
+                                        <a href="#" class="btn btn-primary">Action 1</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }; %>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-box --large --extended --transparent">
+        <div class="slider-container" style="max-width: 1080px;" data-items-visible="4" data-items-move="2">
+            <div class="slider-header">
+                <h2 class="title-h3 mb-0">Title of carousel section</h2>
+                <div class="slider-header-actions">
+                    <div class="slider-controls">
+                        <button type="button" class="slider-control slider-control--prev btn-icon btn-icon-primary" aria-label="Previous slide"><i class="fa fa-arrow-left"></i></button>
+                        <button type="button" class="slider-control slider-control--next btn-icon btn-icon-primary" aria-label="Next slide"><i class="fa fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slider-inner">
+                    <% var slides = 15 %>
+                    <% for (var i = 0; i < slides; i++) { %>
+                        <div class="slider-item">
+                            <div class="card">
+                                <div class="card-badge">
+                                    <span class="badge badge-primary">New</span>
+                                </div>
+                                <img class="card-img" src="dist/assets/images/infrabel-worker.jpg" alt="Card image">
+                                <div class="card-body">
+                                    <div class="card-date">05-09-2024</div>
+                                    <h3 class="card-title"><%- i + 1 %> Title section</h3>
+                                    <div class="card-content">
+                                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }; %>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

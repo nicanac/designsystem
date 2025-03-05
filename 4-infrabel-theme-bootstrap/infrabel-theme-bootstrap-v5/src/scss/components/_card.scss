@@ -129,7 +129,8 @@
     margin-top: var(--spacing-s);
     padding: 0;
     flex-grow: 1;
-
+    white-space: normal;
+    
     p {
         margin: 0;
         @include line-clamp(3);
