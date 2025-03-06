@@ -1,14 +1,13 @@
 .slider-container {
     --slider-visible-items : 3;
-    --slider-max-width : 1080px;
     --slider-gap : var(--main-grid-margin);
     width: 100%;
 }
 
 .slider {
     width: 100%;
-    overflow-x: auto;
-    @include hide-scrollbar; 
+    // overflow-x: auto;
+    // @include hide-scrollbar; 
 }
 
 .slider-header {
@@ -29,7 +28,9 @@
     width: 100%;
     display: flex;
     white-space: nowrap;
-    gap: var(--slider-gap)
+    gap: var(--slider-gap);
+    will-change: tranform;
+    transition: transform .4s ease-in-out;
 }
 
 .slider-item {

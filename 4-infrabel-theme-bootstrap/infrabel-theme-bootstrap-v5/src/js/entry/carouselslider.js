@@ -8,8 +8,6 @@ class CarouselSlider {
         this.visibleItems = parseFloat(this.container.getAttribute('data-items-visible')) ?? 3;
         this.itemsToMove = parseFloat(this.container.getAttribute('data-items-move')) ?? 1;
         this.activeView = 0
-        console.log(this.carouselInner.scrollWidth);
-        
         this.slideNext = this.container.querySelector('.slider-control--next');
         this.slidePrev = this.container.querySelector('.slider-control--prev');
 
@@ -22,6 +20,7 @@ class CarouselSlider {
 
     initStyle() {
         this.container.style.setProperty('--slider-visible-items', this.visibleItems);
+        this.carouselInner.style.transform = `translateX(0px)`;
     }
 
     getSizes() {
@@ -53,43 +52,38 @@ class CarouselSlider {
         }
         
         this.container.appendChild(indicators);
-        
+
         this.items.forEach((item, index) => {
-            const scrollPosition = item.offsetLeft - this.carousel.offsetLeft;
-            console.log(item, scrollPosition);
-        })
+            console.log(
+                index,
+                item, 
+                item.offsetLeft - this.carousel.offsetLeft,
+            );
+        });
     }
 
-    moveCarousel(index) {
-        console.log('click to indicator', index);
+    moveCarousel(viewIndex) {
+        const itemIndex = viewIndex * this.itemsToMove;
+        const scrollPosition =   this.items[itemIndex].offsetLeft;
         
-        const move = index * this.itemsToMove;
-
-        const itemIndex = index * this.itemsToMove;
-        const scrollPosition =  this.items[itemIndex].offsetLeft - this.carousel.offsetLeft;
-
         this.indicators[this.activeView].classList.remove('--active');
 
-        if (index === this.totalViews - 1) {
-            this.carousel.scrollTo({
-                left: this.carouselInnerWidth ,
-                behavior: 'smooth'
-            });
+        if (viewIndex >= this.totalViews - 1) {
+            this.carouselInner.style.transform = `translateX(-${this.carouselInnerWidth - this.carouselWidth}px)`;
+        }
+        else if (viewIndex <= 0 ) {
+            this.carouselInner.style.transform = `translateX(0px)`;
         }
         else {
-            this.carousel.scrollTo({
-                left: scrollPosition,
-                behavior: 'smooth'
-            });
+            this.carouselInner.style.transform = `translateX(-${scrollPosition}px)`;
         }
 
-        this.activeView = this.setNewActiveView(index);
+        this.activeView = this.setNewActiveView(viewIndex);
     }
 
     setNewActiveView(index) {
 
         this.indicators[index].classList.add('--active');
-
 
         if (index >= this.totalViews - 1) {
             this.slideNext.disabled = true;
@@ -107,9 +101,8 @@ class CarouselSlider {
         return index;
     }
 
-    handleEvents() {
-        this.carousel.addEventListener('wheel', event => event.preventDefault());
 
+    handleEvents() {
         this.indicators.forEach((indicator, index) => {
             indicator.addEventListener('click', () => {
                 this.moveCarousel(index);
@@ -122,6 +115,9 @@ class CarouselSlider {
             this.moveCarousel(this.activeView - 1);
         });
 
+        window.addEventListener('resize', () => {
+            this.getSizes();
+        });
     }
 }   
 
