@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-designsystem",
-  "version": "3.0.17",
+  "version": "3.0.19",
   "description": "CSS package for the Infrabel Design System",
   "main": "index.js",
   "scripts": {
@@ -38,3 +38,4 @@
     "webpack-svg-spritely": "^2.2.2"
   }
 }
+

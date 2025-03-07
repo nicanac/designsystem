@@ -1,6 +1,6 @@
 {
   "name": "@infrabel/infrabel-components-angular",
-  "version": "18.0.9",
+  "version": "18.0.11",
   "exports": {
     "./styles.min.css": {
       "default": "./styles.min.css"
@@ -15,3 +15,4 @@
   },
   "sideEffects": false
 }
+
