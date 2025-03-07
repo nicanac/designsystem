@@ -13,7 +13,6 @@ import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
 import { initSidemenu } from './entry/sidemenu.js';
 import { initTristateCheckboxes } from './entry/tristate-checkbox.js';
-import { initTables } from './entry/table.js';
 import { initToaster } from './entry/toaster.js';
 
 if (module.hot) {
@@ -36,7 +35,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMobileMegaMenu();
     initSidemenu();
     initTristateCheckboxes();
-    initTables();
     initToaster({
         colors: {
             success: {

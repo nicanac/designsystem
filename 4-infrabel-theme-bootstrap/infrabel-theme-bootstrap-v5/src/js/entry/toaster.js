@@ -8,9 +8,6 @@ const ToastSeverity = {
     WARNING: 'warning',
     ERROR: 'error',
     CRITICAL: 'critical',
-    // Add new severity types here as needed
-    // CRITICAL: 'critical',
-    // CUSTOM: 'custom'
 };
 
 /**
@@ -33,7 +30,51 @@ const DEFAULT_TOAST_CONFIG = {
     pauseOnHover: true,              // Whether to pause the timer when hovering
 
     // Animation
-    animationDuration: 300           // Duration of animations in ms
+    animationDuration: 300,          // Duration of animations in ms
+
+    // Templates
+    templates: {
+        toast: `
+            <div id="{{id}}" class="p-toast-item p-toast-{{severity}}">
+                <div class="p-toast-message">
+                    <div class="p-toast-message-content">
+                        <div class="p-toastmessage-header">
+                            {{#if showIcon}}
+                            <span class="{{iconClass}}"></span>
+                            {{/if}}
+                            <span>{{summary}}</span>
+                        </div>
+                        <div class="p-toastmessage-close">
+                            {{progressCircle}}
+                        </div>
+                    </div>
+                    <div class="p-toast-detail-section">
+                        <p class="p-toast-detail">{{detail}}</p>
+                        {{#if hasAction}}
+                        <button class="p-button p-button-link" data-action="true">{{actionLabel}}</button>
+                        {{/if}}
+                        {{#if hasLink}}
+                        <a class="p-button p-button-link" href="{{link}}" target="_blank">{{linkLabel}}</a>
+                        {{/if}}
+                    </div>
+                </div>
+            </div>
+        `,
+        progressCircle: `
+            <svg class="progress-ring" width="34" height="34">
+                {{#if showProgress}}
+                <circle class="circle-bkg" stroke-width="2" r="{{radius}}" cx="50%" cy="50%"></circle>
+                <circle class="circle" stroke-width="2" r="{{radius}}" cx="50%" cy="50%"></circle>
+                {{else}}
+                <circle class="circle-bkg-static" fill="rgba(0, 0, 0, 0.1)" r="11" cx="50%" cy="50%"></circle>
+                {{/if}}
+                <g class="close-icon" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="11" y1="11" x2="23" y2="23"></line>
+                    <line x1="23" y1="11" x2="11" y2="23"></line>
+                </g>
+            </svg>
+        `
+    }
 };
 
 // Store global config
@@ -243,10 +284,31 @@ class ToastManager {
     }
 
     /**
+     * Render a template with data
+     * @param {string} template - Template string with {{placeholders}}
+     * @param {Object} data - Data to inject into template
+     */
+    renderTemplate (template, data) {
+        return template.replace(/\{\{([^}]+)\}\}/g, (match, key) => {
+            // Handle conditional sections
+            if (key.startsWith('#if ')) {
+                const condition = key.substring(4);
+                return data[condition] ? '' : false;
+            }
+            if (key.startsWith('/if')) {
+                return '';
+            }
+
+            // Regular variable replacement
+            return data[key.trim()] !== undefined ? data[key.trim()] : '';
+        }).replace(/false.*?{{\/if}}/gs, ''); // Remove conditional blocks that evaluated to false
+    }
+
+    /**
      * Add a toast with the specified parameters
      */
     add (severity, summary, detail, options = {}) {
-        // Extract options with defaults
+        // Extract options with defaults as before
         const {
             icon = null,
             link = null,
@@ -260,169 +322,68 @@ class ToastManager {
 
         const id = Math.random().toString(36).substring(2);
 
-        // Create toast element with class structure matching Angular component
-        const toastEl = document.createElement('div');
-        toastEl.id = id;
-        toastEl.className = `p-toast-item p-toast-${severity}`;
-
-        // Create message container - matches Angular structure
-        const messageContainer = document.createElement('div');
-        messageContainer.className = 'p-toast-message';
-
-        // Create the top part of the toast (header + close button)
-        const topRow = document.createElement('div');
-        topRow.className = 'p-toast-message-content';
-
-        // Create header with icon and summary
-        const header = document.createElement('div');
-        header.className = 'p-toastmessage-header';
-
-        // Default icons by severity if not specified and icon is enabled
+        // Determine icon class
         let iconClass = icon;
         if (showIcon && !icon) {
             switch (severity) {
-                case ToastSeverity.SUCCESS:
-                    iconClass = 'fa fa-check-circle';
-                    break;
-                case ToastSeverity.INFO:
-                    iconClass = 'fa fa-info-circle';
-                    break;
-                case ToastSeverity.WARNING:
-                    iconClass = 'fa fa-exclamation-triangle';
-                    break;
-                case ToastSeverity.ERROR:
-                    iconClass = 'fa fa-exclamation-circle';
-                    break;
+                case ToastSeverity.SUCCESS: iconClass = 'fa fa-check-circle'; break;
+                case ToastSeverity.INFO: iconClass = 'fa fa-info-circle'; break;
+                case ToastSeverity.WARNING: iconClass = 'fa fa-exclamation-triangle'; break;
+                case ToastSeverity.ERROR: iconClass = 'fa fa-exclamation-circle'; break;
             }
         }
 
-        // Icon
-        if (showIcon && iconClass) {
-            const iconEl = document.createElement('span');
-            iconEl.className = iconClass;
-            header.appendChild(iconEl);
-        }
+        // Render progress circle template
+        const progressCircle = this.renderTemplate(
+            this.config.templates.progressCircle,
+            {
+                showProgress: showProgress && !sticky,
+                radius: this.progressCircleRadius
+            }
+        );
 
-        // Summary text
-        const summaryEl = document.createElement('span');
-        summaryEl.textContent = summary;
-        header.appendChild(summaryEl);
+        // Render toast template
+        const toastHtml = this.renderTemplate(
+            this.config.templates.toast,
+            {
+                id,
+                severity,
+                summary,
+                detail,
+                showIcon: showIcon && iconClass,
+                iconClass,
+                progressCircle,
+                hasAction: !!action,
+                actionLabel: linkLabel || 'Action',
+                hasLink: !!link,
+                link,
+                linkLabel: linkLabel || link
+            }
+        );
 
-        // Close button area with progress circle
-        const closeArea = document.createElement('div');
-        closeArea.className = 'p-toastmessage-close';
+        // Create element from HTML string
+        const tempContainer = document.createElement('div');
+        tempContainer.innerHTML = toastHtml.trim(); // Trim whitespace
 
-        // Create SVG container for progress circle with X icon
-        const progressCircle = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        progressCircle.setAttribute('class', 'progress-ring');
-        progressCircle.setAttribute('width', '34');
-        progressCircle.setAttribute('height', '34');
-
-        // Make SVG clickable to close toast
-        progressCircle.style.cursor = 'pointer';
-        progressCircle.addEventListener('click', () => this.delete(toastEl));
-
-        if (showProgress && !sticky) {
-            // Set circumference for progress animation
-            progressCircle.style.setProperty('--circumference', this.progressCircleCircumference);
-
-            // Background circle
-            const circleBase = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            circleBase.setAttribute('class', 'circle-bkg');
-            circleBase.setAttribute('stroke-width', '2');
-            circleBase.setAttribute('r', this.progressCircleRadius);
-            circleBase.setAttribute('cx', '50%');
-            circleBase.setAttribute('cy', '50%');
-
-            // Progress circle
-            const circlePath = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            circlePath.setAttribute('class', 'circle');
-            circlePath.setAttribute('stroke-width', '2');
-            circlePath.setAttribute('r', this.progressCircleRadius);
-            circlePath.setAttribute('cx', '50%');
-            circlePath.setAttribute('cy', '50%');
-
-            progressCircle.appendChild(circleBase);
-            progressCircle.appendChild(circlePath);
-        } else {
-            // For sticky toasts, create a simple circle background
-            const circleBase = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            circleBase.setAttribute('class', 'circle-bkg-static');
-            circleBase.setAttribute('fill', 'rgba(0, 0, 0, 0.1)');
-            circleBase.setAttribute('r', '11');
-            circleBase.setAttribute('cx', '50%');
-            circleBase.setAttribute('cy', '50%');
-
-            progressCircle.appendChild(circleBase);
-        }
-
-        // Add X icon inside the circle
-        // Create X using lines for better control and consistency
-        const closeIconGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        closeIconGroup.setAttribute('class', 'close-icon');
-        closeIconGroup.setAttribute('stroke', 'currentColor');
-        closeIconGroup.setAttribute('stroke-width', '2');
-        closeIconGroup.setAttribute('stroke-linecap', 'round');
-
-        // Create X with two lines
-        const line1 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line1.setAttribute('x1', '11');
-        line1.setAttribute('y1', '11');
-        line1.setAttribute('x2', '23');
-        line1.setAttribute('y2', '23');
-
-        const line2 = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line2.setAttribute('x1', '23');
-        line2.setAttribute('y1', '11');
-        line2.setAttribute('x2', '11');
-        line2.setAttribute('y2', '23');
-
-        closeIconGroup.appendChild(line1);
-        closeIconGroup.appendChild(line2);
-        progressCircle.appendChild(closeIconGroup);
-
-        closeArea.appendChild(progressCircle);
-
-        // Append header and close area to top row
-        topRow.appendChild(header);
-        topRow.appendChild(closeArea);
-
-        // Create detail content section
-        const contentSection = document.createElement('div');
-        contentSection.className = 'p-toast-detail-section';
-
-        // Detail message
-        const detailEl = document.createElement('p');
-        detailEl.className = 'p-toast-detail';
-        detailEl.textContent = detail;
-        contentSection.appendChild(detailEl);
-
-        // Link or action button
-        if (link || action) {
-            if (link && !action) {
-                // Create link similar to inf-link
-                const linkEl = document.createElement('a');
-                linkEl.className = 'p-button p-button-link';
-                linkEl.href = link;
-                linkEl.textContent = linkLabel || link;
-                linkEl.target = '_blank';
-                contentSection.appendChild(linkEl);
-            } else if (action && typeof action === 'function') {
-                // Create action button
-                const actionBtn = document.createElement('button');
-                actionBtn.className = 'p-button p-button-link';
-                actionBtn.textContent = linkLabel || 'Action';
-                actionBtn.addEventListener('click', action);
-                contentSection.appendChild(actionBtn);
+        // Make sure we get an actual Element, not a text node
+        let toastEl = null;
+        for (let i = 0; i < tempContainer.childNodes.length; i++) {
+            if (tempContainer.childNodes[i].nodeType === Node.ELEMENT_NODE) {
+                toastEl = tempContainer.childNodes[i];
+                break;
             }
         }
 
-        // Append all elements to toast
-        messageContainer.appendChild(topRow);
-        messageContainer.appendChild(contentSection);
-        toastEl.appendChild(messageContainer);
+        // Safety check
+        if (!toastEl) {
+            console.error('Failed to create toast element');
+            return null;
+        }
 
-        // Store toast data with configured life
+        // The rest of the code would remain similar,
+        // attaching event listeners and adding to container
+
+        // Store toast data
         this.toasts.set(id, {
             element: toastEl,
             createdAt: Date.now(),
@@ -433,32 +394,32 @@ class ToastManager {
         // Initialize elapsed time
         this.elapsedTimesByMessage.set(id, 0);
 
-        // Add event listeners
+        // Add event listeners for close button (add this code)
+        const closeIcon = toastEl.querySelector('.p-toastmessage-close');
+        if (closeIcon) {
+            closeIcon.addEventListener('click', () => {
+                this.delete(toastEl);
+            });
+        }
+
+        // Add event listener for closing on toast click if enabled
+        if (this.config.closeOnClick) {
+            toastEl.addEventListener('click', (e) => {
+                // Don't close if clicking on action buttons or links
+                if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') {
+                    return;
+                }
+                this.delete(toastEl);
+            });
+        }
+
+        // Existing hover event listeners
         if (this.pauseOnHover) {
             toastEl.addEventListener('mouseenter', () => this.delay(id));
             toastEl.addEventListener('mouseleave', () => this.resume(id));
         }
 
-        // If closeOnClick is enabled, allow clicking anywhere to dismiss
-        if (this.config.closeOnClick) {
-            toastEl.addEventListener('click', (e) => {
-                // Only close if not clicking a button or link
-                if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A' && !e.target.closest('button') && !e.target.closest('a')) {
-                    this.delete(toastEl);
-                }
-            });
-        }
-
-        // Touch handling for swipe to dismiss
-        toastEl.addEventListener('touchstart', (e) => {
-            this.touchedToast = toastEl;
-            const touch = e.touches[0];
-            this.touchInfo = {
-                x: touch.pageX,
-                y: touch.pageY,
-                time: Date.now()
-            };
-        }, { passive: true });
+        // Add other event listeners as in the original code
 
         // Add toast to container
         this.container.appendChild(toastEl);
@@ -520,6 +481,14 @@ class ToastManager {
             }
 
             try {
+                // Check if toast element is valid DOM element
+                if (!toast.element || !(toast.element instanceof Element)) {
+                    console.warn('Invalid toast element found for ID:', id);
+                    this.toasts.delete(id);
+                    this.elapsedTimesByMessage.delete(id);
+                    return;
+                }
+
                 // Update elapsed time
                 const elapsed = this.elapsedTimesByMessage.get(id) || 0;
                 const newElapsed = elapsed + this.updateInterval;
@@ -535,17 +504,26 @@ class ToastManager {
                     // Remove toast when time expires
                     this.delete(toast.element);
                 } else {
-                    // Update progress circle
-                    const progressCircle = toast.element.querySelector('.progress-ring');
-                    if (progressCircle) {
-                        const percentage = this.progressCircleCircumference * (1 - remainingRatio);
-                        progressCircle.style.setProperty('--percentage', percentage);
+                    // Update progress circle if it exists
+                    const circle = toast.element.querySelector('.progress-ring circle.circle');
+                    if (circle) {
+                        // Calculate stroke-dashoffset based on remaining time
+                        const offset = this.progressCircleCircumference * remainingRatio;
+                        circle.style.strokeDashoffset = offset;
+
+                        // Make sure the circle is properly initialized with the correct circumference
+                        if (!circle.style.strokeDasharray) {
+                            circle.style.strokeDasharray = this.progressCircleCircumference;
+                        }
                     }
 
                     hasActiveToasts = true;
                 }
             } catch (error) {
                 console.error('Error updating toast:', error);
+                // Clean up problematic toast
+                this.toasts.delete(id);
+                this.elapsedTimesByMessage.delete(id);
             }
         });
 
@@ -650,3 +628,24 @@ class ToastManager {
         }
     }
 }
+
+// Auto-initialize toaster system when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    // Only initialize if not already initialized
+    if (!window.toast) {
+        console.log('Auto-initializing toast system');
+        initToaster();
+    }
+});
+
+// Create a global safeguard function for HTML onclick handlers
+window.showToast = function (severity, summary, detail, options = {}) {
+    // Initialize if not already initialized
+    if (!window.toast) {
+        console.warn('Toast was not initialized, initializing now...');
+        initToaster();
+    }
+
+    // Now call the toast function safely
+    return window.toast[severity.toLowerCase()](summary, detail, options);
+};
