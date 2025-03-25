@@ -12,7 +12,9 @@
     "compodoc": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run compodoc",
     "compodoc:serve": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run compodoc:serve",
     "bumppatch": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm version patch --no-git-tag-version && cd ./projects/infrabel-components-angular && npm version patch --no-git-tag-version && cd ../../../../1-infrabel-designsystem && npm version patch --no-git-tag-version && cd ../2-infrabel-theme-primeng/infrabel-theme-primeng-v17 && npm version patch --no-git-tag-version",
-    "release": "standard-version"
+    "release": "standard-version",
+    "generate-sbom-xml": "cyclonedx-npm --output-format XML --output-file cdt-frontend-bom.xml",
+    "generate-sbom-json": "cyclonedx-npm --output-format JSON --output-file cdt-frontend-bom.json"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
@@ -20,6 +22,8 @@
     "chalk": "^5.3.0",
     "husky": "^9.0.11",
     "standard-version": "^9.5.0"
+  },
+  "dependencies": {
+    "@cyclonedx/cyclonedx-npm": "^2.1.0"
   }
 }
-

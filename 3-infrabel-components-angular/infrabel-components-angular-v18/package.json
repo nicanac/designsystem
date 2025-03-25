@@ -23,7 +23,9 @@
     "publishPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish",
     "publishAlphaPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish --tag alpha --@infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/i-ict-213/_packaging/designsystem-v3/npm/registry/",
     "lint": "ng lint",
-    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files"
+    "combine": "ngx-i18n-combine -i ./projects/infrabel-components-angular/src/assets/i18n/ -o ./projects/infrabel-components-angular/src/assets/i18n-ds3/files",
+    "generate-sbom-xml": "cyclonedx-npm --output-format XML --output-file cdt-frontend-bom.xml",
+    "generate-sbom-json": "cyclonedx-npm --output-format JSON --output-file cdt-frontend-bom.json"
   },
   "private": false,
   "peerDependencies": {
