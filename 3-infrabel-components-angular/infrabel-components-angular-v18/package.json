@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "18.0.13",
+  "version": "18.0.14",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
@@ -94,3 +94,4 @@
     "webpack-cli": "^5.1.4"
   }
 }
+
