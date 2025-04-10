@@ -1,0 +1,59 @@
+# Bootstrap Theme Pipeline
+# Publishes the Infrabel Theme Bootstrap v5 to Azure Artifacts
+
+trigger:
+  branches:
+    include:
+    - develop
+  paths:
+    include:
+      - ./4-infrabel-theme-bootstrap
+  tags:
+    include:
+    - 'release-alpha-*'
+
+pool:
+  vmImage: "windows-latest"
+
+variables:
+  projectFolder: "./4-infrabel-theme-bootstrap/infrabel-theme-bootstrap-v5"
+  resultFolder: "./4-infrabel-theme-bootstrap/infrabel-theme-bootstrap-v5/dist"
+  artifactName: 'infrabel-theme-bootstrap'
+
+steps:
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '$(projectFolder)/.npmrc'
+    
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '18.19'
+
+- task: Npm@1
+  displayName: 'Restore the package (npm install)'
+  inputs:
+    command: 'custom'
+    customCommand: install
+    workingDir: '$(projectFolder)'
+ 
+- task: Npm@1
+  displayName: 'Build the library'
+  inputs:
+    command: 'custom'
+    customCommand: run build
+    workingDir: $(projectFolder)
+ 
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish artifact'
+  inputs:
+    ArtifactName: '$(artifactName)'
+    PathtoPublish: '$(resultFolder)'
+
+- task: Npm@1
+  displayName: 'Publish to Azure Artifacts'
+  inputs:
+    command: 'publish'
+    workingDir: '$(resultFolder)'
+    publishRegistry: 'useFeed'
+    publishFeed: 'i-ict-213/designsystem-v3'
