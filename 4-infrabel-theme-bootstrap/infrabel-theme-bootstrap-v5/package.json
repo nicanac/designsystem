@@ -1,7 +1,7 @@
 {
   "name": "@infrabel/infrabel-theme-bootstrap",
   "description": "Infrabel html/js library of the design systeme that include Bootstrap's source Sass and individual JavaScript plugins with Webpack.",
-  "version": "5.3.4-alpha.1",
+  "version": "0.0.1-alpha.1",
   "scripts": {
     "start:dev": "webpack-dev-server --mode development --open",
     "start": "node ./src/app.js",
