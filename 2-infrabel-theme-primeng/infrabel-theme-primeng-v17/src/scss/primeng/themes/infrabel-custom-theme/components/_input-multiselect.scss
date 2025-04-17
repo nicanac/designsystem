@@ -1,13 +1,16 @@
 p-multiselect {
-
     .p-multiselect {
         height: var(--input-height);
         &.p-disabled {
-                @include input-disabled;
+            @include input-disabled;
 
-                    &::after {
-                        color: currentColor;
-                    }
+            &::after {
+                color: currentColor;
+            }
+        }
+
+        &:has(.p-hidden-accessible input:focus-visible) {
+            @include button-focus;
         }
     }
 

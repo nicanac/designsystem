@@ -129,13 +129,7 @@ $justify-content: (
     .gap-#{$key} {
         gap: var(--spacing-#{$key}) ;
     }
+    .gap-y-#{$key} {
+        row-gap: var(--spacing-#{$key}) ;
+    }
 }
-
-.gap-y-0 {
-    row-gap: 0;
-  }
-  
-.gap-y-s {
-    row-gap: var(--spacing-s);
-}
-  
