@@ -13,6 +13,7 @@ import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-checkbox',
@@ -25,6 +26,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     CommonModule,
     ReactiveFormsModule,
     Button,
+    ShowSourceComponent
   ],
   templateUrl: './checkbox.component.html',
   styleUrl: './checkbox.component.scss',

@@ -13,11 +13,12 @@ import { ScrollPanel } from 'primeng/scrollpanel';
 import { objectEquals } from '../utils';
 import { TableModule } from 'primeng/table';
 import { Button } from 'primeng/button';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'group-dates-table',
   standalone: true,
-  imports: [Button, DatePipe, NgClass, TableModule],
+  imports: [Button, DatePipe, NgClass, TableModule,ShowSourceComponent],
   templateUrl: './group-dates-table.component.html',
   styleUrls: ['./group-dates-table.component.scss'],
   encapsulation: ViewEncapsulation.None,

@@ -10,6 +10,7 @@ import { Button } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { InputWrapperComponent } from '../../../../../infrabel-components-angular/src/lib/input-wrapper/input-wrapper.component';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-radio-button',
@@ -23,6 +24,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     InputWrapperComponent,
     Button,
     ReactiveFormsModule,
+    ShowSourceComponent
   ],
 })
 export class RadioButtonComponent {

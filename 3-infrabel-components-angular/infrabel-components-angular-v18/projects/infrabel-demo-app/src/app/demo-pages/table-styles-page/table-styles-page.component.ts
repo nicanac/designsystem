@@ -5,7 +5,7 @@ import { AvatarModule } from 'primeng/avatar';
 import { Button, ButtonDirective } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { TableModule } from 'primeng/table';
-
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface User {
   prod: string;
   stat: string;
@@ -23,6 +23,7 @@ enum Severity {
   Info = 'info',
 }
 
+
 @Component({
   selector: 'table-styles-page',
   standalone: true,
@@ -33,6 +34,7 @@ enum Severity {
     ChipModule,
     CommonModule,
     TableModule,
+    ShowSourceComponent
   ],
   providers: [MessageService],
   templateUrl: './table-styles-page.component.html',

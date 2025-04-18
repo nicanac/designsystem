@@ -1,24 +1,26 @@
+<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
 
-
-- [Infrabel Primeng Package Setup Guide](#infrabel-primeng-package-setup-guide)
+- [Infrabel Angular Project Setup Guide](#infrabel-angular-project-setup-guide)
    * [1. Install Angular CLI](#1-install-angular-cli)
    * [2. Set Up Infrabel feed](#2-set-up-infrabel-feed)
       + [Windows:](#windows)
       + [Linux/Mac:](#linuxmac)
-   * [3. Install the PrimeNG package](#3-install-the-primeng-package)
+   * [3. Install the PrimeNG and Infrabel Packages](#3-install-the-primeng-and-infrabel-packages)
    * [4. Configure `angular.json`](#4-configure-angularjson)
       + [Add to "assets":](#add-to-assets)
       + [Add to "styles":](#add-to-styles)
-   * [5. Usage](#5-usage)
-   * [6. Example `tsconfig.json` Configuration](#6-example-tsconfigjson-configuration)
+   * [5. Translation Management](#5-translation-management)
+      + [In `app.config.ts`, add:](#in-appconfigts-add)
+   * [6. Additional Setup in `app.component.ts`](#6-additional-setup-in-appcomponentts)
+   * [7. Example `tsconfig.json` Configuration](#7-example-tsconfigjson-configuration)
+
+<!-- TOC end -->
 
 
+<!-- TOC --><a name="infrabel-angular-project-setup-guide"></a>
+# Infrabel Angular Project Setup Guide
 
-
-
-# Infrabel Primeng Package Setup Guide
-
-
+<!-- TOC --><a name="1-install-angular-cli"></a>
 ## 1. Install Angular CLI
 
 Ensure you have the latest version of Node.js installed. Then, install the Angular CLI globally:
@@ -27,10 +29,10 @@ Ensure you have the latest version of Node.js installed. Then, install the Angul
 npm install -g @angular/cli
 ```
 
-
+<!-- TOC --><a name="2-set-up-infrabel-feed"></a>
 ## 2. Set Up Infrabel feed
 
-
+<!-- TOC --><a name="windows"></a>
 ### Windows:
 
 1. **Install `vsts-npm-auth`:**
@@ -63,7 +65,7 @@ npm install -g @angular/cli
    vsts-npm-auth -config .npmrc -TargetConfig %userprofile%/.npmrc
    ```
 
-
+<!-- TOC --><a name="linuxmac"></a>
 ### Linux/Mac:
 
 `vsts-npm-auth` is not supported. Instead, generate a Personal Access Token (PAT) with appropriate scopes. Use the following steps to encode it and set up your `.npmrc`:
@@ -91,19 +93,19 @@ npm install -g @angular/cli
    //pkgs.dev.azure.com/INFRABEL/_packaging/INFRABEL/npm/registry/:email=npm requires email to be set but doesn't use the value
    ```
 
-
-## 3. Install the PrimeNG package
+<!-- TOC --><a name="3-install-the-primeng-and-infrabel-packages"></a>
+## 3. Install the PrimeNG and Infrabel Packages
 
 With the authentication set up, you can now install the required packages:
 
 ```bash
-npm install @infrabel/infrabel-theme-primeng
+npm install @infrabel/infrabel-theme-primeng @infrabel/infrabel-components-angular
 ```
 
-
+<!-- TOC --><a name="4-configure-angularjson"></a>
 ## 4. Configure `angular.json`
 
-
+<!-- TOC --><a name="add-to-assets"></a>
 ### Add to "assets":
 
 ```json
@@ -116,6 +118,11 @@ npm install @infrabel/infrabel-theme-primeng
     "output": "assets/images"
   },
   {
+    "glob": "**/*",
+    "input": "node_modules/@infrabel/infrabel-components-angular/assets/",
+    "output": "assets/"
+  },
+  {
     "glob": "**/*.css",
     "input": "node_modules/@infrabel/infrabel-theme-primeng/",
     "output": "css/"
@@ -123,508 +130,113 @@ npm install @infrabel/infrabel-theme-primeng
 ]
 ```
 
-
+<!-- TOC --><a name="add-to-styles"></a>
 ### Add to "styles":
 
 ```json
 "styles": [
-  "node_modules/@infrabel/infrabel-designsystem/styles.scss",
-  "node_modules/primeng/resources/primeng.min.css",
-  "node_modules/@infrabel/infrabel-theme-primeng/infrabel-common.min.css",
+  "@infrabel/infrabel-theme-primeng/infrabel-common.min.css",
+  "@infrabel/infrabel-components-angular/styles.min.css",
   "src/styles.scss"
 ]
 ```
 
 (If you use CSS instead of SCSS, replace `src/styles.scss` with `src/styles.css`.)
 
+<!-- TOC --><a name="5-translation-management"></a>
+## 5. Translation Management
 
-## 5. Usage
-Each component can be imported individually so that you only bundle what you use. Import path is available in the documentation of the corresponding component.
+<!-- TOC --><a name="in-appconfigts-add"></a>
+### In `app.config.ts`, add:
 
 ```typescript
-import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { AccordionModule } from 'primeng/accordion';
-import { Button } from 'primeng/button';
-import { CheckboxModule } from 'primeng/checkbox';
-import { ChipModule } from 'primeng/chip';
-import { DropdownModule } from 'primeng/dropdown';
-import { InputTextModule } from 'primeng/inputtext';
-import {
-  LabelTextDirective,
-  OverlayDirective,
-} from '../../../../../infrabel-components-angular/src/public-api';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig, inject, Injectable, isDevMode } from '@angular/core';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideRouter } from '@angular/router';
+import { provideTransloco, Translation, TranslocoLoader } from '@jsverse/transloco';
+import { forkJoin, map, Observable } from 'rxjs';
+import { routes } from './app.routes';
 
+declare const VERSION: string;
 
-/**
- * Interface representing a list element with a name, code, and optional disabled property.
- */
-interface ListElement {
-  name: string;
-  code: string;
-  disabled?: boolean;
+@Injectable({ providedIn: 'root' })
+export class TranslocoHttpLoader implements TranslocoLoader {
+  private http = inject(HttpClient);
+
+  getTranslation(lang: string) {
+    const path = './assets/i18n';
+
+    const suffix = typeof VERSION !== 'undefined' ? `.json?v=${VERSION}` : '.json';
+    const translations = [
+      `./assets/i18n-ds3/${lang}${suffix}`,
+      `${path}/app/${lang}${suffix}`,
+    ];
+    const httpArray: Observable<Translation>[] = [];
+    translations.forEach((t) => {
+      httpArray.push(this.http.get<Translation>(t));
+    });
+    let combined = {};
+
+    return forkJoin(httpArray).pipe(
+      map((translation) => {
+        translation.forEach((t) => {
+          combined = { ...combined, ...t };
+        });
+        return combined;
+      }),
+    );
+  }
 }
 
-/**
- * AccordionComponent is a component that demonstrates the usage of PrimeNG's Accordion module.
- * It includes a checkbox, dropdown, and a list of cities.
- */
-@Component({
-  selector: 'demo-accordion',
-  standalone: true,
-  imports: [
-    FormsModule,
-    DemoPageTitleComponent,
-    AccordionModule,
-    ChipModule,
-    Button,
-    LabelTextDirective,
-    InputTextModule,
-    OverlayDirective,
-    DropdownModule,
-    CheckboxModule,
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideAnimations(),
+    provideHttpClient(),
+    provideTransloco({
+      config: {
+        reRenderOnLangChange: true,
+        prodMode: !isDevMode(),
+        missingHandler: {
+          allowEmpty: true,
+          logMissingKey: false,
+        },
+      },
+      loader: TranslocoHttpLoader,
+    }),
   ],
-  templateUrl: './accordion.component.html',
-  styleUrl: './accordion.component.scss',
+};
+```
+
+<!-- TOC --><a name="6-additional-setup-in-appcomponentts"></a>
+## 6. Additional Setup in `app.component.ts`
+In order to have the correct styles on focused inputs, add the following into app.component.ts (implemented in a separate project quickstart): [QuickStart](https://dev.azure.com/INFRABEL/8baee5ce-88c1-4401-9529-f74b6c396c1b/_apis/git/repositories/54284148-b13f-4911-88c0-0b0a5a8127d5/Items?path=/.attachments/v18-631f9d71-0dde-413c-b73f-a50b30cf5a03.zip&download=false&resolveLfs=true&%24format=octetStream&api-version=5.0-preview.1&sanitize=true&includeContentMetadata=true&versionDescriptor.version=wikiMaster)   
+To ensure the correct styles for focused inputs, add the following in `app.component.ts`:
+
+```typescript
+import { Component, Inject, Renderer2 } from '@angular/core';
+import { InfUtils } from '@infrabel/infrabel-components-angular';
+import { DOCUMENT } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.scss',
 })
-export class AccordionComponent {
-  simpleCheckbox = true;
-
-  /**
-   * List of cities to populate the dropdown.
-   */
-  cities: ListElement[];
-
-  /**
-   * Selected city from the dropdown.
-   */
-  selectedCity1: ListElement;
-
-  constructor() {
-    this.cities = [
-      { name: 'New York', code: 'NY' },
-      { name: 'Rome', code: 'RM' },
-      { name: 'London', code: 'LDN' },
-      { name: 'Istanbul', code: 'IST' },
-      { name: 'Paris', code: 'PRS' },
-    ];
+export class AppComponent {
+  constructor(
+    @Inject(DOCUMENT) private document: Document,
+    private renderer: Renderer2
+  ) {
+    InfUtils.handleInputFocus(this.document, this.renderer);
   }
 }
 ```
-```html
-<section class="demo-section">
-  <h2 class="section-title">Content Blocks</h2>
-  <demo-page-title subtitle></demo-page-title>
-  <div class="section-box --transparent">
-    <p-accordion>
-      @for (e of [].constructor(3); track e) {
-        <p-accordionTab header="Title 1">
-          <ng-template pTemplate="header">
-            <p-chip label="In progress"></p-chip>
-          </ng-template>
-          <p>
-            If you need to put anything else than text or form-field in this
-            opened accordion, you need to detach this component. You will be
-            able to slide in any component. Make sure to make them fill the
-            width of the container.
-          </p>
-          <div class="input-wrapper">
-            <input
-              type="text"
-              pInputText
-              inputId="input5"
-              infLabelText="Label"
-              placeholder="Placeholder"
-            />
-          </div>
-          <div class="input-wrapper">
-            <label for="host2">Label</label>
-            <p-dropdown
-              #host2
-              [infOverlay]="host2"
-              [options]="cities"
-              [(ngModel)]="cities[1]"
-              optionLabel="name"
-            ></p-dropdown>
-          </div>
-          <div class="flex mt-3 gap-2 justify-content-end">
-            <p-button label="Next"></p-button>
-          </div>
-        </p-accordionTab>
-      }
-    </p-accordion>
-  </div>
 
-  <!-- Borderless version -->
-  <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--flush">
-      @for (e of [].constructor(3); track e) {
-        <p-accordionTab header="Title 1">
-          <ng-template pTemplate="header">
-            <p-chip label="In progress"></p-chip>
-          </ng-template>
-          <p>
-            If you need to put anything else than text or form-field in this
-            opened accordion, you need to detach this component. You will be
-            able to slide in any component. Make sure to make them fill the
-            width of the container.
-          </p>
-          <div class="input-wrapper">
-            <input
-              type="text"
-              pInputText
-              inputId="input5"
-              infLabelText="Label"
-              placeholder="Placeholder"
-            />
-          </div>
-          <div class="input-wrapper">
-            <label for="host2">Label</label>
-            <p-dropdown
-              #host2
-              [infOverlay]="host2"
-              [options]="cities"
-              [(ngModel)]="cities[1]"
-              optionLabel="name"
-            ></p-dropdown>
-          </div>
-
-          <div class="flex mt-3 gap-2 justify-content-end">
-            <p-button label="Next"></p-button>
-          </div>
-        </p-accordionTab>
-      }
-    </p-accordion>
-  </div>
-
-  <!-- Disabled -->
-  <div class="section-box --transparent">
-    <p-accordion>
-      <p-accordionTab
-        header="Title 1"
-        [disabled]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-        <div class="input-wrapper">
-          <input
-            type="text"
-            pInputText
-            inputId="input5"
-            infLabelText="Label"
-            placeholder="Placeholder"
-          />
-        </div>
-        <div class="input-wrapper">
-          <label for="host2">Label</label>
-          <p-dropdown
-            #host2
-            [infOverlay]="host2"
-            [options]="cities"
-            [(ngModel)]="cities[1]"
-            optionLabel="name"
-          ></p-dropdown>
-        </div>
-
-        <div class="flex mt-3 gap-2 justify-content-end">
-          <p-button label="Next"></p-button>
-        </div>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-
-  <!-- Disabled - Borderless version-->
-  <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--flush">
-      <p-accordionTab
-        header="Title 1"
-        [disabled]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-        <div class="input-wrapper">
-          <input
-            type="text"
-            pInputText
-            inputId="input5"
-            infLabelText="Label"
-            placeholder="Placeholder"
-          />
-        </div>
-        <div class="input-wrapper">
-          <label for="host2">Label</label>
-          <p-dropdown
-            #host2
-            [infOverlay]="host2"
-            [options]="cities"
-            [(ngModel)]="cities[1]"
-            optionLabel="name"
-          ></p-dropdown>
-        </div>
-
-        <div class="flex mt-3 gap-2 justify-content-end">
-          <p-button label="Next"></p-button>
-        </div>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-
-  <!-- 2 Levels -->
-  <h3 class="section-title --subtitle">Accordion - 2 levels</h3>
-  <div class="section-box --transparent">
-    <p-accordion>
-      <p-accordionTab
-        header="Title 1"
-        [selected]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-
-        <p-accordion styleClass="p-accordion--level2">
-          @for (e of [].constructor(2); track e) {
-            <p-accordionTab header="Title 2">
-              <ng-template pTemplate="header">
-                <p-chip label="In progress"></p-chip>
-              </ng-template>
-              <p>
-                If you need to put anything else than text or form-field in this
-                opened accordion, you need to detach this component. You will be
-                able to slide in any component. Make sure to make them fill the
-                width of the container.
-              </p>
-              <div class="input-wrapper">
-                <input
-                  type="text"
-                  pInputText
-                  inputId="input5"
-                  infLabelText="Label"
-                  placeholder="Placeholder"
-                />
-              </div>
-              <div class="input-wrapper">
-                <label for="host2">Label</label>
-                <p-dropdown
-                  #host2
-                  [infOverlay]="host2"
-                  [options]="cities"
-                  [(ngModel)]="cities[1]"
-                  optionLabel="name"
-                ></p-dropdown>
-              </div>
-              <div class="flex mt-3 gap-2 justify-content-end">
-                <p-button label="Next"></p-button>
-              </div>
-            </p-accordionTab>
-          }
-        </p-accordion>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-
-  <!-- 2 Levels Borderless version -->
-  <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--flush">
-      <p-accordionTab
-        header="Title 1"
-        [selected]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-
-        <p-accordion styleClass="p-accordion--level2">
-          @for (e of [].constructor(2); track e) {
-            <p-accordionTab header="Title 2">
-              <ng-template pTemplate="header">
-                <p-chip label="In progress"></p-chip>
-              </ng-template>
-              <p>
-                If you need to put anything else than text or form-field in this
-                opened accordion, you need to detach this component. You will be
-                able to slide in any component. Make sure to make them fill the
-                width of the container.
-              </p>
-              <div class="input-wrapper">
-                <input
-                  type="text"
-                  pInputText
-                  inputId="input5"
-                  infLabelText="Label"
-                  placeholder="Placeholder"
-                />
-              </div>
-              <div class="input-wrapper">
-                <label for="host2">Label</label>
-                <p-dropdown
-                  #host2
-                  [infOverlay]="host2"
-                  [options]="cities"
-                  [(ngModel)]="cities[1]"
-                  optionLabel="name"
-                ></p-dropdown>
-              </div>
-              <div class="flex mt-3 gap-2 justify-content-end">
-                <p-button label="Next"></p-button>
-              </div>
-            </p-accordionTab>
-          }
-        </p-accordion>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-
-  <!-- 3 Levels -->
-  <h3 class="section-title --subtitle">Accordion - 3 levels</h3>
-  <div class="section-box --transparent">
-    <p-accordion>
-      <p-accordionTab
-        header="Title 1"
-        [selected]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-
-        <p-accordion styleClass="p-accordion--level2">
-          @for (e of [].constructor(2); track e) {
-            <p-accordionTab header="Title 2">
-              <ng-template pTemplate="header">
-                <p-chip label="In progress"></p-chip>
-              </ng-template>
-              <p>
-                If you need to put anything else than text or form-field in this
-                opened accordion, you need to detach this component. You will be
-                able to slide in any component. Make sure to make them fill the
-                width of the container.
-              </p>
-
-              <p-accordion styleClass="p-accordion--level3">
-                @for (e of [].constructor(2); track e) {
-                  <p-accordionTab header="Title 3">
-                    <ng-template pTemplate="header">
-                      <p-chip label="In progress"></p-chip>
-                    </ng-template>
-                    <p>
-                      If you need to put anything else than text or form-field
-                      in this opened accordion, you need to detach this
-                      component. You will be able to slide in any component.
-                      Make sure to make them fill the width of the container.
-                    </p>
-                    <div class="p-accordion-footer">
-                      <p-checkbox
-                        [binary]="true"
-                        label="La catégorie est correctement complétée"
-                      ></p-checkbox>
-                    </div>
-                  </p-accordionTab>
-                }
-              </p-accordion>
-            </p-accordionTab>
-          }
-        </p-accordion>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-
-  <!-- 3 levels Borderless version -->
-  <div class="section-box px-0">
-    <p-accordion styleClass="p-accordion--flush">
-      <p-accordionTab
-        header="Title 1"
-        [selected]="true"
-      >
-        <ng-template pTemplate="header">
-          <p-chip label="In progress"></p-chip>
-        </ng-template>
-        <p>
-          If you need to put anything else than text or form-field in this
-          opened accordion, you need to detach this component. You will be able
-          to slide in any component. Make sure to make them fill the width of
-          the container.
-        </p>
-
-        <p-accordion styleClass="p-accordion--level2">
-          @for (e of [].constructor(2); track e) {
-            <p-accordionTab header="Title 2">
-              <ng-template pTemplate="header">
-                <p-chip label="In progress"></p-chip>
-              </ng-template>
-              <p>
-                If you need to put anything else than text or form-field in this
-                opened accordion, you need to detach this component. You will be
-                able to slide in any component. Make sure to make them fill the
-                width of the container.
-              </p>
-
-              <p-accordion styleClass="p-accordion--level3">
-                @for (s of [].constructor(2); track s) {
-                  <p-accordionTab header="Title 3">
-                    <ng-template pTemplate="header">
-                      <p-chip label="In progress"></p-chip>
-                    </ng-template>
-                    <p>
-                      If you need to put anything else than text or form-field
-                      in this opened accordion, you need to detach this
-                      component. You will be able to slide in any component.
-                      Make sure to make them fill the width of the container.
-                    </p>
-                    <div class="p-accordion-footer">
-                      <p-checkbox
-                        [binary]="true"
-                        label="La catégorie est correctement complétée"
-                      ></p-checkbox>
-                    </div>
-                  </p-accordionTab>
-                }
-              </p-accordion>
-            </p-accordionTab>
-          }
-        </p-accordion>
-      </p-accordionTab>
-    </p-accordion>
-  </div>
-</section>
-
-
-```
-For more examples and instructions, please visit [PrimeNG Installation](https://primeng.org/installation).  
-For more examples of Infrabel usage and configurations, check out the [PrimeNG Infrabel Demo Page](https://tst-example.infrabel.be/designsystemng/).
-
-## 6. Example `tsconfig.json` Configuration
+<!-- TOC --><a name="7-example-tsconfigjson-configuration"></a>
+## 7. Example `tsconfig.json` Configuration
 
 ```json
 {

@@ -23,7 +23,8 @@ export interface Product {
   name?: string;
   description?: string;
   price?: number;
-}
+}import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+
 @Component({
   selector: 'demo-checkbox-3-state',
   standalone: true,
@@ -38,6 +39,7 @@ export interface Product {
     TableModule,
     Button,
     NgForOf,
+    ShowSourceComponent
   ],
   templateUrl: './checkbox-3-state.component.html',
   styleUrl: './checkbox-3-state.component.scss',

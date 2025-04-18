@@ -21,7 +21,7 @@ import { DividerModule } from 'primeng/divider';
 import { JsonPipe } from '@angular/common';
 import { TranslocoDirective, TranslocoPipe } from '@jsverse/transloco';
 import { InputTextModule } from 'primeng/inputtext';
-
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 interface User {
   prod: string;
@@ -32,6 +32,7 @@ interface User {
   time: string;
   image: string;
 }
+
 
 @Component({
   selector: 'table-filter-page',
@@ -57,7 +58,8 @@ interface User {
     TranslocoDirective,
     InputTextModule,
     TranslocoPipe,
-    TableHeaderComponent
+    TableHeaderComponent,
+    ShowSourceComponent
   ],
   providers: [MessageService, FilterService],
 })

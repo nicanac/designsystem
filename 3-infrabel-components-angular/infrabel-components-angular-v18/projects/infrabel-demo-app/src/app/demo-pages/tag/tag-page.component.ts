@@ -17,6 +17,7 @@ import {
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'inf-tag-page',
@@ -34,6 +35,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     InputTextModule,
     ReactiveFormsModule,
     TranslocoDirective,
+    ShowSourceComponent
   ],
 })
 export class TagPageComponent {

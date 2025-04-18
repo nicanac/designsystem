@@ -1,0 +1,32 @@
+<section class="demo-section">
+  <h2 class="section-title">Indicators</h2>
+
+  <h3 class="section-title --subtitle">Loader Spinner</h3>
+  <div class="section-box">
+    <inf-loader
+      type="spinner"
+      loadingText="Loading"
+    />
+  </div>
+  <div class="section-box">
+    <inf-loader type="spinner-small" />
+  </div>
+
+  <h3 class="section-title --subtitle">Loader Infrabel Horizontal</h3>
+  <div class="section-box --large">
+    <inf-loader type="horizontal" />
+  </div>
+
+  <h3 class="section-title --subtitle">Loader Infrabel Vertical</h3>
+  <div class="section-box --large">
+    <inf-loader type="vertical" />
+  </div>
+
+  <h3 class="section-title --subtitle">Loader Bar</h3>
+  <div class="section-box --large">
+    <ng-container *transloco="let t">
+      <inf-loader [loadingText]="t('infrabel.loading')" />
+    </ng-container>
+  </div>
+</section>
+

@@ -11,26 +11,24 @@ p-button {
         }
         
         // Button Secondary
-        &.p-button-outlined:not(.p-button-icon-only) {
+        &.p-button-outlined {
             @include make-btn('secondary');
         }
     
         // Button Text
-        &.p-button-text:not(.p-button-icon-only)  {
+        &.p-button-text  {
             @include make-btn('text');
         }
     
         // Button Icon 
         &.p-button-icon-only {
-            &:not(.p-button-text):not(.p-button-outlined) {
                 @include make-btn('primary', 'circle');
-            }
             
-            &.p-button-text:not(.p-button-outlined)  {
+            &.p-button-text  {
                 @include make-btn('text', 'circle');
             }
     
-            &.p-button-outlined:not(.p-button-text)  {
+            &.p-button-outlined {
                 @include make-btn('text', 'circle');
                 @include color-btn-transparent('hover');
                 font-size: var(--fz-text-m);
@@ -47,6 +45,24 @@ p-button {
                     border-color: currentColor;   
                 }
             }
+
+            &.--squared {
+                border-radius: var(--radius-m);
+                height: var(--input-height);
+                width: var(--input-height);
+
+                &.p-button-icon-only.p-button-text {
+                  color: var(--theme-primary);
+                }
+              
+                &.p-button-outlined {
+                  border-color: currentColor;
+              
+                  &:not(:hover) {
+                    background-color: transparent;
+                  }
+                }
+              }
         }
     
         // Button Link
@@ -57,8 +73,10 @@ p-button {
         &.--floating:not(.p-disabled):not(:disabled) {
             box-shadow: var(--shadow-s);
         }
+
+       
     }
-    
+   
     
     .p-button-label {
         flex-grow: 0;
@@ -70,7 +88,7 @@ p-button {
         margin-right: 0;
     }
     
-    
+
     // Extended buttons (modal opened)
     .--expanded .p-button,
     .p-button.--expanded {

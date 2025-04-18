@@ -16,6 +16,7 @@ import * as lpn from 'google-libphonenumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { ButtonDirective } from 'primeng/button';
 import { RadioButtonModule } from 'primeng/radiobutton';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'phone-input-page',
@@ -31,6 +32,7 @@ import { RadioButtonModule } from 'primeng/radiobutton';
     LabelTextDirective,
     RadioButtonModule,
     InputSwitchModule,
+    ShowSourceComponent
   ],
   templateUrl: './phone-input-page.component.html',
   styleUrl: './phone-input-page.component.scss',

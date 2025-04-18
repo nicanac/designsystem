@@ -3,6 +3,7 @@ import { PaginatorModule } from 'primeng/paginator';
 import { TableModule } from 'primeng/table';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-table-paginator',
@@ -12,6 +13,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     PaginatorDirective,
     PaginatorModule,
     TableModule,
+    ShowSourceComponent
   ],
   templateUrl: './table-paginator.component.html',
   styleUrl: './table-paginator.component.scss',

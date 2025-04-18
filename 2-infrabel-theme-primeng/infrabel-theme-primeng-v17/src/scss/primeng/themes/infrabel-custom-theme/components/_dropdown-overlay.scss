@@ -29,5 +29,8 @@
 }
 
 .p-overlay-content {
-  padding: 0;
+  padding-top: var(--overlaypanel-padding-y);
+  padding-right: var(--overlaypanel-padding-y);
+  padding-bottom: var(--overlaypanel-padding-y);
+  // padding-right: var(--spacing-s);
 }

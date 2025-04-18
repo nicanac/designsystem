@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { CardModule } from 'primeng/card';
 import { IconComponent } from '../../../../../infrabel-components-angular/src/public-api';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 interface Item{
   title: string;
@@ -11,7 +12,7 @@ interface Item{
 @Component({
   selector: 'demo-tile',
   standalone: true,
-  imports: [DemoPageTitleComponent,CardModule, IconComponent],
+  imports: [DemoPageTitleComponent,CardModule, IconComponent, ShowSourceComponent],
   templateUrl: './tile.component.html',
   styleUrl: './tile.component.scss'
 })

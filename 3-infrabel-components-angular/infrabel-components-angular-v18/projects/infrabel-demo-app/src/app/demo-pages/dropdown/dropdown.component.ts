@@ -7,7 +7,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { OverlayDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 /**
  * Define the interface for list elements.
  */
@@ -20,6 +20,7 @@ interface ListElement {
 /**
  * DropdownComponent is a standalone Angular component that demonstrates dropdown and multiselect features.
  */
+
 @Component({
   selector: 'demo-dropdown',
   standalone: true,
@@ -29,6 +30,7 @@ interface ListElement {
     MultiSelectModule,
     DemoPageTitleComponent,
     OverlayDirective,
+    ShowSourceComponent
   ],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',

@@ -20,6 +20,7 @@ import { PasswordModule } from 'primeng/password';
 import { ButtonDirective } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { InputSwitchModule } from 'primeng/inputswitch';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'password',
@@ -38,6 +39,7 @@ import { InputSwitchModule } from 'primeng/inputswitch';
     PasswordModule,
     ReactiveFormsModule,
     PluralTranslatePipe,
+    ShowSourceComponent
   ],
   templateUrl: './password-page.component.html',
   styleUrl: './password-page.component.scss',

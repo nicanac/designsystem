@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { Button } from 'primeng/button';
 import { InfBadgeDirective } from '../../../../../infrabel-components-angular/src/lib/badge/badge.directive';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'action-button-page',
   standalone: true,
-  imports: [Button, InfBadgeDirective],
+  imports: [Button, InfBadgeDirective,ShowSourceComponent],
   templateUrl: './action-button-page.component.html',
   styleUrl: './action-button-page.component.scss',
 })

@@ -12,6 +12,10 @@
     &:has(.button-group:last-child) {
         padding-bottom: var(--spacing-l);
     }
+
+    .button-group {
+        margin-top: var(--spacing-l);
+    }
     
     @include media("max", "phone") {
         width: 30rem;

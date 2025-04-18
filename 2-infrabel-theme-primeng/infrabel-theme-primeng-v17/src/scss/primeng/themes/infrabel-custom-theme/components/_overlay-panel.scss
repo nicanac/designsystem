@@ -114,6 +114,10 @@
 .p-overlaypanel-content {
   padding: 0;
   white-space: normal;
+
+  .button-group {
+    margin-top: var(--spacing-l);
+  }
 }
 
 .p-overlaypanel-body {

@@ -3,11 +3,12 @@ import { CardModule } from 'primeng/card';
 import { Button } from 'primeng/button';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { FallbackImageDirective } from '../../../../../infrabel-components-angular/src/public-api';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'fallback-image',
   standalone: true,
-  imports: [CardModule, Button, DemoPageTitleComponent, FallbackImageDirective],
+  imports: [CardModule, Button, DemoPageTitleComponent, FallbackImageDirective,ShowSourceComponent],
   templateUrl: './fallback-image.component.html',
   styleUrl: './fallback-image.component.scss',
 })

@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "18.0.6",
+  "version": "18.0.5",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
@@ -19,7 +19,7 @@
     "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
     "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "buildAlphaPackage": "npm run combine && npm run build:webpack && npm version prerelease --preid=alpha && npm version prerelease --preid=alpha --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
-    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ ",
+    "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ && node copy-files.js",
     "publishPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish",
     "publishAlphaPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish --tag alpha --@infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/i-ict-213/_packaging/designsystem-v3/npm/registry/",
     "lint": "ng lint",
@@ -41,7 +41,6 @@
     "@angular/platform-browser-dynamic": "^18.1.1",
     "@angular/router": "^18.1.1",
     "@babel/helpers": "^7.24.8",
-    "@infrabel/infrabel-components-angular": "^18.0.6",
     "google-libphonenumber": "^3.2.37",
     "jest-preset-angular": "^14.2.0",
     "ngx-i18n-combine": "^1.2.0",
@@ -66,7 +65,6 @@
     "@compodoc/compodoc": "^1.1.25",
     "@happy-dom/jest-environment": "^14.12.3",
     "@infrabel/infrabel-designsystem": "^3.0.11-alpha.6",
-    "@infrabel/infrabel-theme-primeng": "^17.0.17-alpha.0",
     "@jsverse/transloco": "^7.4.2",
     "@types/google-libphonenumber": "^7.4.30",
     "@types/jest": "^29.5.12",

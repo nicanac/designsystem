@@ -11,6 +11,8 @@ import {
   OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { HttpClient } from '@angular/common/http';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 
 /**
@@ -40,6 +42,7 @@ interface ListElement {
     OverlayDirective,
     DropdownModule,
     CheckboxModule,
+    ShowSourceComponent
   ],
   templateUrl: './accordion.component.html',
   styleUrl: './accordion.component.scss',
@@ -57,7 +60,7 @@ export class AccordionComponent {
    */
   selectedCity1: ListElement;
 
-  constructor() {
+  constructor(private http: HttpClient) {
     this.cities = [
       { name: 'New York', code: 'NY' },
       { name: 'Rome', code: 'RM' },

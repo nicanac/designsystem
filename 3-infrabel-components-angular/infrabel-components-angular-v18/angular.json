@@ -129,9 +129,7 @@
             ],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "node_modules/",
                 "projects/infrabel-demo-app/src/**/*.scss"
-          
               ]
             },
             "scripts": []

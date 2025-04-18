@@ -2,7 +2,7 @@
 // ----------------------------------------------------------------
 @mixin make-table-wrapper($properties: 'base') {
     @if ($properties == 'base') {
-        @include make-custom-scrollbar('x');
+        @include make-custom-scrollbar('x', var(--theme-bg-page));
         padding-bottom: var(--spacing-s);
         width: 100%;
     }

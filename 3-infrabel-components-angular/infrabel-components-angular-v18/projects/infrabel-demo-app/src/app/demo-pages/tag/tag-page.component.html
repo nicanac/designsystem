@@ -1,5 +1,5 @@
-<ng-container *transloco="let t"
-  ><section class="demo-section">
+<ng-container *transloco="let t">
+  <section class="demo-section">
     <h2 class="section-title">Indicators</h2>
     <!-- Tag/Chip -->
     <demo-page-title subtitle></demo-page-title>
@@ -7,10 +7,7 @@
       <inf-tag-set-choice [tags]="singleDemo"></inf-tag-set-choice>
     </div>
     <div class="section-box">
-      <inf-tag-set-edit
-        [tags]="singleDemo"
-        [removable]="true"
-      ></inf-tag-set-edit>
+      <inf-tag-set-edit [tags]="singleDemo" [removable]="true"></inf-tag-set-edit>
     </div>
 
     <h4 class="section-title --subtitle">Tag Set Choice</h4>
@@ -20,18 +17,9 @@
 
     <h4 class="section-title --subtitle">Tag Set Edit</h4>
     <div class="section-box --large">
-      <form
-        [formGroup]="tagSetForm"
-        (ngSubmit)="onAddFruit()"
-        class="p-form-inline"
-      >
-        <input
-          [formControl]="tagSetForm.controls.fruitInput"
-          type="text"
-          pInputText
-          placeholder="Fruit"
-          [(ngModel)]="fruitInputValue"
-        />
+      <form [formGroup]="tagSetForm" (ngSubmit)="onAddFruit()" class="p-form-inline">
+        <input [formControl]="tagSetForm.controls.fruitInput" type="text" pInputText placeholder="Fruit"
+          [(ngModel)]="fruitInputValue" />
         <!-- <input
         #iconInput
         type="text"
@@ -43,18 +31,15 @@
         [binary]="true"
         label="Disabled"
       ></p-checkbox> -->
-        <p-button
-          [label]="t('infrabel.add')"
-          type="submit"
-        >
+        <p-button [label]="t('infrabel.add')" type="submit">
         </p-button>
       </form>
       <br /><br />
-      <inf-tag-set-edit
-        #tagSetFruits
-        [tags]="fruits"
-        [removable]="true"
-      ></inf-tag-set-edit>
+      <inf-tag-set-edit #tagSetFruits [tags]="fruits" [removable]="true"></inf-tag-set-edit>
+    </div>
+    <h3 class="section-title --subtitle">Source Code</h3>
+    <div class="section-box --large">
+      <inf-demo-page-source-component></inf-demo-page-source-component>
     </div>
   </section>
 </ng-container>

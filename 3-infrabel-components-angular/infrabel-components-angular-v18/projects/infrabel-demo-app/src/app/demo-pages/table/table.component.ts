@@ -14,7 +14,7 @@ import {
   TableTristateCheckboxComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface User {
   prod: string;
   stat: string;
@@ -33,6 +33,7 @@ enum Severity {
   Info = 'info',
 }
 
+
 @Component({
   selector: 'demo-table',
   standalone: true,
@@ -50,6 +51,7 @@ enum Severity {
     ChipModule,
     TooltipModule,
     ScrollDetectDirective,
+    ShowSourceComponent
   ],
   providers: [MessageService],
   templateUrl: './table.component.html',

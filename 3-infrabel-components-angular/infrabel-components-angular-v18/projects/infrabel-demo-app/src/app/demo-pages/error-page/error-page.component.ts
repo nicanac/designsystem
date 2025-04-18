@@ -9,6 +9,7 @@ import {
   DefaultErrorPageComponent,
   InfErrorPageComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
+import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'error-page',
@@ -22,6 +23,7 @@ import {
     DefaultErrorPageComponent,
     InfErrorPageComponent,
     Button,
+    ShowSourceComponent
   ],
   templateUrl: './error-page.component.html',
   styleUrl: './error-page.component.scss',
