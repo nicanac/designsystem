@@ -24,6 +24,7 @@
         padding: 1rem 1rem;
         @include text-small;
         color: var(--theme-text-subdued);
+        background-color: transparent;
 
         &:first-child {
             padding-left: var(--spacing-l);
@@ -193,6 +194,12 @@
                 background-color: var(--theme-bg-page-lvl-60);
             }
         }
+    }
+
+    @else if ($properties == 'small') {
+        height: 3.6rem;
+        padding-bottom: var(--spacing-xs);
+        padding-top: var(--spacing-xs);
     }
 
     @else if ($properties == 'success') {

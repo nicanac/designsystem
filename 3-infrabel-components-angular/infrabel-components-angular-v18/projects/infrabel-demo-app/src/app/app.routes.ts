@@ -45,6 +45,7 @@ import {
   SheetDialogComponent,
   StatusComponent,
   StepperComponent,
+  SymbolsPageComponent,
   TableComponent,
   TableDragComponent,
   TablePaginatorComponent,
@@ -107,6 +108,12 @@ export const visualsMediaRoutes: Routes = [
     component: LogoPageComponent,
     title: 'Infrabel Logo',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'logo-page.component'  },
+  },
+  {
+    path: 'symbols',
+    component: SymbolsPageComponent,
+    title: 'Symbols',
+    data: { statusClass: StatusClass.VALIDATED },
   },
 ];
 
@@ -334,7 +341,7 @@ export const listTablesRoutes: Routes = [
     path: 'table-styles',
     component: TableStylesPageComponent,
     title: 'Table Styles',
-    data: { statusClass: StatusClass.TO_VALIDATE, fileName: 'table-styles-page.component'  },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'table-styles-page.component'  },
   },
 ];
 
@@ -384,7 +391,6 @@ export const overlaysRoutes: Routes = [
     title: 'Basket Dropdown',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'basket-page.component'  },
   },
-
   {
     path: 'notifications',
     component: NotificationsPageComponent,
@@ -478,13 +484,13 @@ export const layoutsRoutes: Routes = [
     path: 'app-layout-centered',
     component: AppLayoutCenteredPageComponent,
     title: 'App centered layout',
-    data: { statusClass: StatusClass.TO_VALIDATE, fileName: 'app-layout-centered-page.component'  },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'app-layout-centered-page.component'  },
   },
   {
     path: 'app-layout-sidebar',
     component: AppLayoutSidebarPageComponent,
     title: 'App sidebar layout',
-    data: { statusClass: StatusClass.TO_VALIDATE, fileName: 'app-layout-sidebar-page.component'  },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'app-layout-sidebar-page.component'  },
   },
   {
     path: 'error-page',
@@ -496,7 +502,7 @@ export const layoutsRoutes: Routes = [
     path: 'email-template',
     component: EmailTemplateComponent,
     title: 'Email template',
-    data: { statusClass: StatusClass.TO_VALIDATE, fileName: 'email-template.component'  },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'email-template.component'  },
   },
 ];
 

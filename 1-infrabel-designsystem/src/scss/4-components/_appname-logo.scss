@@ -74,19 +74,26 @@ a:has(.appname-logo) {
 }
 
 .appname-logo-code {
+    $shadowColor: var(--theme-bg-page-lvl-100);
+    
     display: none;
     font-size: var(--fz-text-s);
     font-weight: 600;
     margin-top: -.25em;
-    text-shadow:
-    -2px -2px 0 var(--theme-bg-page-lvl-100),
-     0   -2px 0 var(--theme-bg-page-lvl-100),
-     2px -2px 0 var(--theme-bg-page-lvl-100),
-     2px  0   0 var(--theme-bg-page-lvl-100),
-     2px  2px 0 var(--theme-bg-page-lvl-100),
-     0    2px 0 var(--theme-bg-page-lvl-100),
-    -2px  2px 0 var(--theme-bg-page-lvl-100),
-    -2px  0   0 var(--theme-bg-page-lvl-100);
+    text-shadow: 
+    -2px -2px 0 $shadowColor,
+    -2px -1px 0 $shadowColor, 
+    0 -2px 0 $shadowColor,
+    0 -1px 0 $shadowColor, 
+    2px -2px 0 $shadowColor,
+    2px -1px 0 $shadowColor, 
+    2px 0 0 $shadowColor,
+    2px 2px 0 $shadowColor, 
+    2px 1px 0 $shadowColor,
+    0 2px 0 $shadowColor, 
+    -2px 2px 0 $shadowColor,
+    -2px 1px 0 $shadowColor, 
+    -2px 0 0 $shadowColor;
 
     svg + & {
         display: block;

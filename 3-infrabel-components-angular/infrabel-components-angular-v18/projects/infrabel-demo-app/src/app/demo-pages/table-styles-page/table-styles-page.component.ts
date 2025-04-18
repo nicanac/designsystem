@@ -6,6 +6,8 @@ import { Button, ButtonDirective } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
 import { TableModule } from 'primeng/table';
 import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { BadgeModule } from 'primeng/badge';
+
 interface User {
   prod: string;
   stat: string;
@@ -29,6 +31,7 @@ enum Severity {
   standalone: true,
   imports: [
     AvatarModule,
+    BadgeModule,
     Button,
     ButtonDirective,
     ChipModule,
@@ -57,7 +60,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Brussels',
-      stat: 'Error',
+      stat: 'New',
       loc: 'Brussels',
       user: 'User 2',
       image: './assets/images/avatar-picture.png',
@@ -65,7 +68,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Brussels',
-      stat: 'Warning',
+      stat: 'Pending',
       loc: 'Brussels',
       user: 'User 3',
       image: './assets/images/avatar-picture.png',
@@ -81,7 +84,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Johannesbourg',
-      stat: 'Pending',
+      stat: 'Warning',
       loc: 'Brussels',
       user: 'User 5',
       image: './assets/images/avatar-picture.png',
@@ -89,7 +92,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Kinshasa',
-      stat: 'Success',
+      stat: 'Error',
       loc: 'Brussels',
       user: 'User 6',
       image: './assets/images/avatar-picture.png',
@@ -97,7 +100,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Kinshasa',
-      stat: 'New',
+      stat: 'Pending',
       loc: 'Brussels',
       user: 'User 7',
       image: './assets/images/avatar-picture.png',
@@ -105,7 +108,7 @@ export class TableStylesPageComponent {
     },
     {
       prod: 'Montreal',
-      stat: 'Error',
+      stat: 'Pending',
       loc: 'Brussels',
       user: 'User 8',
       image: './assets/images/avatar-picture.png',

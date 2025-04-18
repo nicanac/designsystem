@@ -51,7 +51,7 @@
     margin-right: calc(#{var(--spacing-xxl)} * -1);
     margin-left: calc(#{var(--spacing-xxl)} * -1);
     margin-top: var(--spacing-m);
-    max-height: calc(100vh - 40rem);
+    max-height: calc(100vh - 24rem);
     overflow-y: auto;
     @include make-custom-scrollbar;
     background-color: transparent;
@@ -87,6 +87,7 @@
     justify-content: center;
     width: 2.4rem;
     height: 2.4rem;
+    min-height: auto;
     padding: 0;
     margin: 0;
     border-radius: 50%;

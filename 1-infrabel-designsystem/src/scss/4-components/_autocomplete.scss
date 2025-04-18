@@ -1,0 +1,10 @@
+@mixin make-autocomplete-highlight {
+    &:has(strong) {
+        color: var(--theme-disabled-text);
+    
+        strong {
+            color: var(--theme-text);
+            font-weight: normal;
+        }
+    }
+}

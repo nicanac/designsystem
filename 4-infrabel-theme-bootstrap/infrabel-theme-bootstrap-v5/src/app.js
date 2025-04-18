@@ -15,6 +15,7 @@ const users = require('./data/table-users');
 const cars = require('./data/table-cars');
 const product_data = require('./data/product-data');
 const menuList = require('./data/menu-list');
+const countries = require('./data/countries-data');
 
 const liveReloadServer = livereload.createServer();
 liveReloadServer.server.once("connection", () => {
@@ -84,7 +85,7 @@ const routes = [
     { route: '/input-wrapper', title: 'Input Wrapper', page: 'pages/input-wrapper' },
     { route: '/password-input', title: 'Password Input', page: 'pages/password-input' },
     { route: '/radio-button', title: 'Radio Button', page: 'pages/radio-button' },
-    { route: '/search', title: 'Search', page: 'pages/search' },
+    { route: '/search', title: 'Search', page: 'pages/search', data: {countries}  },
     { route: '/select-dropdown', title: 'Select Dropdown', page: 'pages/select-dropdown' },
     { route: '/slider', title: 'Slider', page: 'pages/slider' },
     { route: '/switch', title: 'Switch', page: 'pages/switch' },
@@ -125,6 +126,7 @@ const routes = [
     { route: '/scrollbar', title: 'Scrollbar', page: 'pages/scrollbar' },
     { route: '/skeleton-loading', title: 'Skeleton Loading', page: 'pages/skeleton-loading' },
     { route: '/status-chip', title: 'Status Chip', page: 'pages/status-chip' },
+    { route: '/symbols', title: 'Symbols', page: 'pages/symbols' },
     { route: '/tag', title: 'Tag', page: 'pages/tag' },
     { route: '/error-page-layout', title: 'Error Page Layout', page: 'pages/error-page-layout' },
 ];

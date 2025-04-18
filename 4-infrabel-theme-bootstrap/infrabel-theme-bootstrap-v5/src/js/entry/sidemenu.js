@@ -2,9 +2,11 @@
 
 export function initSidemenu() {
     const sideNavigation = document.getElementById('sideNavigation');
+    if(!sideNavigation) return;
+   
     const toggler = document.getElementById('sideNavigationToggle');
-    const logo = sideNavigation.querySelector('.appname-logo');
-    const sideMenuMask = sideNavigation.querySelector('.side-menu__mask');
+    const logo = sideNavigation?.querySelector('.appname-logo');
+    const sideMenuMask = sideNavigation?.querySelector('.side-menu__mask');
     const submenus = document.querySelectorAll('[data-js="submenuTrigger"]');
     const inputButtons = document.querySelectorAll('.input .form-control');
 

@@ -15,17 +15,21 @@ $utils-colors: (
   'text-invert' : var(--theme-text-invert),
   'page' : var(--theme-bg-page),
   'page-decor' : var(--theme-bg-decor),
+  'page-decor2' : var(--theme-bg-decor2),
   'surface' : var(--theme-bg-page-lvl-100),
   'surface-disabled' : var(--theme-disabled-surface),
   'error' : var(--theme-functional-error),
   'error-shade' : var(--theme-functional-error-shade),
   'info' : var(--theme-functional-info),
   'success' : var(--theme-functional-success),
+  'success-shade' : var(--theme-functional-success-shade),
   'warning' : var(--theme-functional-warning),
+  'warning-shade' : var(--theme-functional-warning-shade),
   'grey' : var(--theme-border-divider),
   
   'white'   : var(--color-white),
   'blue'   : var(--color-blue),
+  'cyan'   : var(--color-cyan),
 );
 
  

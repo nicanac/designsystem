@@ -31,5 +31,12 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
   templateUrl: './loader-spinner.component.html',
   styleUrl: './loader-spinner.component.scss',
 })
-export class LoaderSpinnerComponent {}
+export class LoaderSpinnerComponent {
+  isLoadedDemo = false;
 
+  constructor() {
+    setTimeout(() => {
+      this.isLoadedDemo = true;
+    }, 5000);
+  }
+}

@@ -5,20 +5,28 @@
     &:focus-visible {
         box-shadow: none;
 
-        @include button-focus;
+        &:not(.is-focused) {
+            @include button-focus;
+        }
+
     }
     
     &:disabled {
         @include input-disabled;
     }
 
-    &:invalid,
-    &.is-invalid {
-        &, &:hover {
-            border-color: var(--theme-functional-error);
-        }
+    .needs-validation.was-validated &:invalid,
+    :not(.needs-validation) &.is-invalid {
+            &, &:hover {
+                border-color: var(--theme-functional-error);
+            }
     }
-    
+    .needs-validation.was-validated &:valid,
+    :not(.needs-validation) &.is-valid {
+            &, &:hover {
+                border-color: var(--theme-functional-success);
+            }
+    }
 }
 
 textarea.form-control {

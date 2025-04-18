@@ -29,17 +29,10 @@
 
 .p-autocomplete-items {
     @extend .p-dropdown-items;
+    padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
 }
 
 .p-autocomplete-item {
     @extend .p-dropdown-item;
-
-    &:has(strong) {
-        color: var(--theme-disabled-text);
-
-        strong {
-            color: var(--theme-text);
-            font-weight: normal;
-        }
-    }
+    @include make-autocomplete-highlight;
 }

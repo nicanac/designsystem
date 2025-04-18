@@ -47,6 +47,7 @@ export * from './scrollbar-page/scrollbar-page.component';
 export * from './sheet-dialog/sheet-dialog.component';
 export * from './status/status.component';
 export * from './stepper/stepper.component';
+export * from './symbols-page/symbols-page.component';
 export * from './table-paginator/table-paginator.component';
 export * from './table/table.component';
 export * from './table-drag/table-drag.component';

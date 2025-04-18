@@ -67,6 +67,10 @@ $theme-colors: map-extend(
       "light": var(--color-cyan-light),
       "dark": var(--color-cyan-dark)
     ),
+    "bg-decor2": (
+      "light": var(--color-white),
+      "dark": var(--color-cyan-dark)
+    ),
     "bg-items": (
       "light": var(--color-white),
       "dark": var(--color-grey-700)

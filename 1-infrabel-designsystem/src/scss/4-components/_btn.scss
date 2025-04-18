@@ -279,6 +279,38 @@
   }
 }
 
+@mixin make-btn-severity($severity : 'default') {
+  background-color: transparent !important;
+  z-index: 0;
+
+  &::before {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    border-radius: var(--radius-m);
+    z-index: -1;
+
+    @if $severity == 'error' {  
+      background-color: var(--theme-functional-error);
+    }
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+      opacity: .16;
+  }
+
+  &:active::before {
+      opacity: .24;
+  }
+}
+
+
+
 // Styles
 // ----------------------------------------------------------------
 
@@ -296,7 +328,6 @@
   }
 }
 
-
 .inf-button {
   @include make-btn;
 
@@ -306,5 +337,58 @@
 
   &-text {
     @include make-btn('text');
+  }
+}
+
+
+.button-area {
+ @include btn-reset;
+ position: relative;
+ width: 100%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ height: 100%;
+ padding: var(--spacing-s);
+ background-color: var(--theme-bg-items);
+ border-radius: var(--radius-m);
+ outline: dashed var(--theme-borders) 1.5px;
+
+ &:hover {
+  background-color: var(--theme-bg-items-hover-100);
+ }
+
+ &:focus-visible {
+  outline: dashed var(--theme-functional-info) 2px;
+  background-color: var(--theme-bg-items-hover-100);
+
+  .button-area-button {
+    @include color-btn-transparent('hover');
+  }
+}
+
+&:active {
+  background-color: var(--theme-bg-decor);
+  
+  .button-area-button {
+    @include color-btn-transparent('active');
+  }
+}
+}
+
+.button-area-button {
+  position: unset;
+
+  &::after {
+    content:'';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    z-index: 1;
+    border-radius: var(--radius-m);
+    opacity: 0;
   }
 }

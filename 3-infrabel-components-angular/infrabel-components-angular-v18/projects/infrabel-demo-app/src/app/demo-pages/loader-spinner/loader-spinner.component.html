@@ -2,16 +2,27 @@
   <h2 class="section-title">Indicators</h2>
 
   <h3 class="section-title --subtitle">Loader Spinner</h3>
-  <div class="section-box">
+  <div class="section-box --large">
     <inf-loader
       type="spinner"
       loadingText="Loading"
     />
   </div>
   <div class="section-box">
-    <inf-loader type="spinner-small" />
+    <inf-loader type="spinner-small"
+      [isLoaded]="isLoadedDemo"
+    />
   </div>
-
+  <div class="section-box">
+    <div class="flex justify-content-end" style="width: 100px;">
+      <inf-loader 
+        type="spinner-xs"  
+        loadingText="Saving"
+        loadedText="Saved"
+        [isLoaded]="isLoadedDemo"    
+        />
+    </div>
+  </div>
   <h3 class="section-title --subtitle">Loader Infrabel Horizontal</h3>
   <div class="section-box --large">
     <inf-loader type="horizontal" />

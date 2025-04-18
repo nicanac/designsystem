@@ -1,0 +1,27 @@
+.form-autocomplete-dropdown {
+    @extend .dropdown-menu ;
+    padding-left: 0;
+    
+    .input-group & {
+        width: auto;
+        left: 0;
+        right: 0;
+    }
+}
+
+.form-autocomplete-item {
+    @extend .dropdown-item;
+    gap: 0;
+    @include make-autocomplete-highlight;
+
+    &:focus, &:focus-visible {
+      @include dropdown-item-focus;
+    }
+}
+
+.form-autocomplete-list {
+    @extend .dropdown-list;
+    max-height: 20rem;
+    padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
+    @include make-custom-scrollbar;
+}

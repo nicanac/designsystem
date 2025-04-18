@@ -68,6 +68,12 @@ p-button {
         // Button Link
         &.p-button-link {
            @include make-btn-link;
+
+           &--clean {
+            &:not(:hover)::before {
+              height: 0;
+            }
+          }
         }
     
         &.--floating:not(.p-disabled):not(:disabled) {
@@ -95,5 +101,9 @@ p-button {
         .fa-caret-down {
             transform: scaleY(-1);
         }
+    }
+
+    .p-button-danger {
+        @include make-btn-severity('error');
     }
 }
