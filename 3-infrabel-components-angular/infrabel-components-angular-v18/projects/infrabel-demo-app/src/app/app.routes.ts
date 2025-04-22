@@ -113,7 +113,7 @@ export const visualsMediaRoutes: Routes = [
     path: 'symbols',
     component: SymbolsPageComponent,
     title: 'Symbols',
-    data: { statusClass: StatusClass.VALIDATED },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'symbols-page.component' },
   },
 ];
 
