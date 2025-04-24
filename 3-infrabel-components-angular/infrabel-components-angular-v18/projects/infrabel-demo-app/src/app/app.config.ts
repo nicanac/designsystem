@@ -11,6 +11,7 @@ import {
   TranslocoLoader,
 } from '@jsverse/transloco';
 import { forkJoin, map, Observable } from 'rxjs';
+import { provideHighlightOptions } from 'ngx-highlightjs';
 
 declare const VERSION: string;
 @Injectable({ providedIn: 'root' })
@@ -56,6 +57,10 @@ export class TranslocoHttpLoader implements TranslocoLoader {
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideHighlightOptions({
+      fullLibraryLoader: () => import('highlight.js'),
+      lineNumbersLoader: () => import('ngx-highlightjs/line-numbers'),
+    }),
     provideRouter(routes),
     provideAnimations(),
     provideHttpClient(),
