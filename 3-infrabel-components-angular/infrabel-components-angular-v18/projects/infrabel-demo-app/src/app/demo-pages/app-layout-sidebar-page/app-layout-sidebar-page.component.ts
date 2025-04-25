@@ -15,7 +15,7 @@ import {
 
 import { SidebarModule } from 'primeng/sidebar';
 import { TranslocoDirective, translate } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface FooterLink {
   link?: string;
   label: string;
@@ -58,7 +58,7 @@ interface InfMenuItem {
     SwipeDirective,
     ThemeSwitchComponent,
     TranslocoDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './app-layout-sidebar-page.component.html',
   styleUrl: './app-layout-sidebar-page.component.scss'

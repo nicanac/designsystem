@@ -1,31 +1,44 @@
 const fs = require('fs');
 const path = require('path');
 
-const sourceDir = path.join(__dirname, 'projects','infrabel-demo-app','src','app','demo-pages');
-const targetDir = path.join(__dirname, 'dist','infrabel-demo-app','browser', 'assets', 'components');
+const sourceDir = path.join(__dirname, 'projects', 'infrabel-demo-app', 'src', 'app', 'demo-pages');
+const targetDir = path.join(__dirname, 'dist', 'infrabel-demo-app', 'browser', 'assets', 'components');
 
-function copyFiles() {
-  if (!fs.existsSync(targetDir)) {
-    fs.mkdirSync(targetDir, { recursive: true });
-  }
-
+function copyComponentFiles() {
   const filesToCopy = ['.ts', '.html'];
-  
+
   function copyRecursive(srcDir) {
     const entries = fs.readdirSync(srcDir, { withFileTypes: true });
-    for (let entry of entries) {
+
+    for (const entry of entries) {
       const srcPath = path.join(srcDir, entry.name);
-      const destPath = path.join(targetDir, entry.name);
+
       if (entry.isDirectory()) {
         copyRecursive(srcPath);
       } else if (filesToCopy.includes(path.extname(entry.name))) {
+        const destPath = path.join(targetDir, entry.name);
+
+        //overwriting
+        if (fs.existsSync(destPath)) {
+          console.warn(`Overwriting ${entry.name}`);
+        }
+
         fs.copyFileSync(srcPath, destPath);
+        console.log(`Copied: ${entry.name}`);
       }
     }
   }
 
-  copyRecursive(sourceDir);
-  console.log('Component files copied to assets/components');
+  try {
+    if (!fs.existsSync(targetDir)) {
+      fs.mkdirSync(targetDir, { recursive: true });
+    }
+
+    copyRecursive(sourceDir);
+    console.log('Component files copied!');
+  } catch (error) {
+    console.error('Something went wrong:', error);
+  }
 }
 
-copyFiles();
+copyComponentFiles();

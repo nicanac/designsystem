@@ -4,7 +4,7 @@ import { ButtonDirective } from 'primeng/button';
 
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TooltipModule } from 'primeng/tooltip';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'tooltip',
@@ -14,7 +14,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     ButtonDirective,
     DemoPageTitleComponent,
     TooltipModule,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './tooltip.component.html',
   styleUrl: './tooltip.component.scss',

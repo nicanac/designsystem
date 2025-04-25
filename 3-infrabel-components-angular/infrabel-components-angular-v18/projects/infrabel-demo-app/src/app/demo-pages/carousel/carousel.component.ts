@@ -10,7 +10,7 @@ import {
   CarouselDirective,
   Tag,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 export interface Element {
   header?: string;
   subheader?: string;
@@ -35,7 +35,7 @@ export interface Element {
     ChipModule,
     DatePipe,
     CarouselDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   providers: [Carousel],
   templateUrl: './carousel.component.html',

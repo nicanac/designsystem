@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { Button } from 'primeng/button';
 import { DialogModule } from 'primeng/dialog';
 import { PopupDialogSeverityDirective } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-popup-dialog',
   standalone: true,
-  imports: [DialogModule, Button, PopupDialogSeverityDirective, ShowSourceComponent],
+  imports: [DialogModule, Button, PopupDialogSeverityDirective, DemoPageSourceComponent],
   templateUrl: './popup-dialog.component.html',
   styleUrl: './popup-dialog.component.scss',
 })

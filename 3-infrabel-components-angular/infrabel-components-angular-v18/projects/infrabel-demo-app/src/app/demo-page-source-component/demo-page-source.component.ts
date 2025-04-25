@@ -1,8 +1,8 @@
-import { ChangeDetectorRef, Component, Input, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AccordionModule } from 'primeng/accordion';
 import { ChipModule } from 'primeng/chip';
-import { ComponentSourceService } from './source-code.service';
+import { SourceCodeService } from './source-code.service';
 import { ActivatedRoute } from '@angular/router';
 import { Highlight } from 'ngx-highlightjs';
 import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
@@ -25,18 +25,19 @@ import { forkJoin } from 'rxjs';
       </p-accordionTab>
     </p-accordion>
   `,
-  styleUrls: ['./demo-page-source.component.scss']
+  styleUrls: ['./demo-page-source.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class ShowSourceComponent implements OnInit {
+export class DemoPageSourceComponent implements OnInit {
   // Input to pass the component name
-  @Input() componentName!: string;
-  @Input() code!: string;
-  @Input() onlyHTML!: boolean;
+  @Input() componentName: string;
+  @Input() code: string;
+  @Input() onlyHTML: boolean;
 
   tabs: { title: string, content: string, type: string }[] = [];
   protected readonly route = inject(ActivatedRoute);
   // Inject service
-  private sourceService = inject(ComponentSourceService);
+  private sourceService = inject(SourceCodeService);
   private cdr = inject(ChangeDetectorRef);
   constructor() { }
   ngOnInit(): void {
@@ -51,18 +52,26 @@ export class ShowSourceComponent implements OnInit {
     const name = this.componentName ?? this.route.snapshot.data?.['fileName'];
     if (!name) return console.error('The componentName input is required.');
     // Construct base path to source
-    const basePath = `assets/components/${name}`;
     // Fetch both HTML and TypeScript files in parallel
     forkJoin({
-      html: this.sourceService.getSource(`${basePath}.html`),
-      ts: this.sourceService.getSource(`${basePath}.ts`)
-    }).subscribe(({ html, ts }) => {
-      this.tabs = [
-        { title: 'Html', content: html, type: 'html' },
-        { title: 'TypeScript', content: ts, type: 'ts' }
-      ];
-      // check for changes
-      this.cdr.markForCheck();
+      html: this.sourceService.getSource(`${name}.html`),
+      ts: this.sourceService.getSource(`${name}.ts`)
+    }).subscribe({
+      next: ({ html, ts }) => {
+        this.tabs = [
+          { title: 'Html', content: html, type: 'html' },
+          { title: 'TypeScript', content: ts, type: 'ts' }
+        ];
+        // check for changes
+        this.cdr.markForCheck();
+      },
+      error: (err) => {
+        console.error('Failed to load sources:', err);
+        this.tabs = [
+          { title: 'Error', content: 'Unable to load source files.', type: 'text' }
+        ];
+        this.cdr.markForCheck();
+      }
     });
   }
   private codeFromInput() {

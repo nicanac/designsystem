@@ -6,10 +6,12 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class ComponentSourceService {
+export class SourceCodeService {
   private http = inject(HttpClient);
 
-  getSource(filePath: string): Observable<string> {
-    return this.http.get(filePath, { responseType: 'text' });
+  getSource(fileName: string): Observable<string> {
+    return this.http.get('assets/components/' + fileName, {
+      responseType: 'text',
+    });
   }
 }

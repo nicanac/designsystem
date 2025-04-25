@@ -37,7 +37,7 @@ import { RadioButtonModule } from 'primeng/radiobutton';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoDirective, translate } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-side-navigation',
@@ -65,7 +65,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     ThemeSwitchComponent,
     TranslocoDirective,
     UserMenuComponent,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './demo-side-navigation.component.html',
   styleUrl: './demo-side-navigation.component.scss',

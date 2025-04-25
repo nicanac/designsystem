@@ -18,7 +18,7 @@ import {
   InputWrapperComponent,
   StepperDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 /**
  * StepperComponent is a component based on PrimeNG's StepperModule that
@@ -42,7 +42,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     InputWrapperComponent,
     CircleStepperComponent,
     StepperDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',

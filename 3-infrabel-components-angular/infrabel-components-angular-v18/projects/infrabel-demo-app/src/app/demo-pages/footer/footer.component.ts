@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { NgTemplateOutlet } from '@angular/common';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 
 interface FooterLink {
@@ -14,7 +14,7 @@ interface FooterLink {
 @Component({
   selector: 'demo-footer',
   standalone: true,
-  imports: [FormsModule, DemoPageTitleComponent, NgTemplateOutlet, ShowSourceComponent],
+  imports: [FormsModule, DemoPageTitleComponent, NgTemplateOutlet, DemoPageSourceComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
 })

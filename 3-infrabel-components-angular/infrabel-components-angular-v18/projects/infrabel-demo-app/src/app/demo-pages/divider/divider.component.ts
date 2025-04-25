@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { DividerModule } from 'primeng/divider';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 /**
  * DividerComponent is very a component that adds a divider to the HTML page using
@@ -10,7 +10,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
 @Component({
   selector: 'demo-divider',
   standalone: true,
-  imports: [DividerModule, ShowSourceComponent],
+  imports: [DividerModule, DemoPageSourceComponent],
   templateUrl: './divider.component.html',
   styleUrl: './divider.component.scss',
 })

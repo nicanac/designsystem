@@ -12,7 +12,7 @@ export class TemplateFormModel {
     public requiredInputContentValue?: string,
   ) {}
 }
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'template-driven-form-demo',
@@ -24,7 +24,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     InputWrapperComponent,
     JsonPipe,
     InputTextModule,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './template-driven-form-demo.component.html',
   styleUrl: './template-driven-form-demo.component.scss',

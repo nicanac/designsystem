@@ -53,7 +53,6 @@ export class AppComponent {
     InfUtils.handleInputFocus(this.document, this.renderer);
     this.envName = this.config.envName;
     this.envGroup = envMapper[this.envName];
-  }
-  
+  } 
 }
 

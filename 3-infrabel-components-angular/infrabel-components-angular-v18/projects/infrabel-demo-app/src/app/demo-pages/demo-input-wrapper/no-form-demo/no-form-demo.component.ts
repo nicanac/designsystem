@@ -5,7 +5,7 @@ import { InputTextareaModule } from 'primeng/inputtextarea';
 import { FieldsetModule } from 'primeng/fieldset';
 import { Subject } from 'rxjs';
 import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'no-form-demo',
@@ -16,7 +16,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     FieldsetModule,
     InputTextModule,
     InputTextareaModule,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './no-form-demo.component.html',
   styleUrl: './no-form-demo.component.scss',

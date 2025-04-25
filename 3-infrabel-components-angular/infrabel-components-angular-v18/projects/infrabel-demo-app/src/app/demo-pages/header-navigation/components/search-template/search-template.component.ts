@@ -15,7 +15,7 @@ import {
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'search-template',
@@ -29,7 +29,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     OverlayPanelModule,
     OverlayDirective,
     TranslocoDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

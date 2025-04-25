@@ -6,7 +6,7 @@ import { DividerModule } from 'primeng/divider';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputWrapperComponent } from '../../../../../../infrabel-components-angular/src/public-api';
 import { RadioButtonModule } from 'primeng/radiobutton';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'reactive-form-demo',
@@ -19,7 +19,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     ReactiveFormsModule,
     InputTextModule,
     RadioButtonModule,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './reactive-form-demo.component.html',
   styleUrl: './reactive-form-demo.component.scss',

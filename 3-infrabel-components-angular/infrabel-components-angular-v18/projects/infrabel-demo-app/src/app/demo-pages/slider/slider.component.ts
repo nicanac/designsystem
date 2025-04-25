@@ -8,7 +8,7 @@ import {
   LabelTextDirective,
   SliderDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'slider',
@@ -21,7 +21,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     InputTextModule,
     LabelTextDirective,
     SliderDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './slider.component.html',
   styleUrl: './slider.component.scss',

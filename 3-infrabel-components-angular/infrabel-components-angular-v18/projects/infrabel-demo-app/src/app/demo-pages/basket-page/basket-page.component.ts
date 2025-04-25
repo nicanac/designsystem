@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { Button } from 'primeng/button';
 import { DatePipe } from '@angular/common';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface ShoppingBasketItemExtend extends ShoppingBasketItem {
   title2: string;
   itemDate: Date;
@@ -30,7 +30,7 @@ interface ShoppingBasketItemExtend extends ShoppingBasketItem {
     InputNumberModule,
     ShoppingBasketComponent,
     TranslocoDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './basket-page.component.html',
   styleUrl: './basket-page.component.scss',

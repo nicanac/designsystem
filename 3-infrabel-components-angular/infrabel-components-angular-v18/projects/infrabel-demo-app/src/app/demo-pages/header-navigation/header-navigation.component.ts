@@ -49,7 +49,7 @@ import { SidebarModule } from 'primeng/sidebar';
 import { InputSwitchModule } from 'primeng/inputswitch';
 import { BadgeModule } from 'primeng/badge';
 import { TranslocoDirective, translate } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 type NavType = 'default' | 'custom' | 'link';
 
 
@@ -92,7 +92,7 @@ type NavType = 'default' | 'custom' | 'link';
     ThemeSwitchComponent,
     TranslocoDirective,
     UserMenuComponent,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

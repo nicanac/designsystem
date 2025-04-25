@@ -20,7 +20,7 @@ import {
 import { AccordionModule } from 'primeng/accordion';
 import { EditFormGroupComponent } from './edit-form-group/edit-form-group.component';
 import { GroupDatesTableComponent } from './group-dates-table/group-dates.component';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'complex-form',
@@ -30,7 +30,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     AccordionModule,
     EditFormGroupComponent,
     GroupDatesTableComponent,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './complex-form.component.html',
   styleUrl: './complex-form.component.scss',

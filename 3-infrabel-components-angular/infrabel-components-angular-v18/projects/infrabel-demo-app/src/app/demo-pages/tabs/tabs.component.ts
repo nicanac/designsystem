@@ -9,7 +9,7 @@ import {
   Tag,
   TagSetEditComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 /**
  * TabsComponent is a component that demonstrates the usage of PrimeNG's TabViewModule.
  * Different states and styles of tabs are implemented such as the standard dynamic
@@ -28,7 +28,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     AddTabDirective,
     ChipModule,
     TabViewDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',

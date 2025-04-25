@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { Button } from 'primeng/button';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface Item {
   title: string;
   content: string;
@@ -11,7 +11,7 @@ interface Item {
 @Component({
   selector: 'content-layout',
   standalone: true,
-  imports: [DemoPageTitleComponent, Button, ShowSourceComponent],
+  imports: [DemoPageTitleComponent, Button, DemoPageSourceComponent],
   templateUrl: './content-layout.component.html',
   styleUrl: './content-layout.component.scss',
 })

@@ -9,7 +9,7 @@ import {
   LabelTextDirective,
   OverlayDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-action-menu',
@@ -22,7 +22,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     Button,
     LabelTextDirective,
     OverlayDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './action-menu.component.html',
   styleUrl: './action-menu.component.scss',

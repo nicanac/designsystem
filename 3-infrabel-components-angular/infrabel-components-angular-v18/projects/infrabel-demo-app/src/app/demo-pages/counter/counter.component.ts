@@ -5,7 +5,7 @@ import { Button } from 'primeng/button';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { CounterDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-counter',
@@ -17,7 +17,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
     FormsModule,
     InputNumberModule,
     NgClass,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './counter.component.html',
   styleUrl: './counter.component.scss',

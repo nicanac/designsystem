@@ -82,7 +82,6 @@ export const visualsMediaRoutes: Routes = [
     path: 'app-name',
     component: AppnameLogoPageComponent,
     title: 'App Name',
-    
     data: { statusClass: StatusClass.VALIDATED, fileName: 'appname-logo-page.component' },
   },
   {

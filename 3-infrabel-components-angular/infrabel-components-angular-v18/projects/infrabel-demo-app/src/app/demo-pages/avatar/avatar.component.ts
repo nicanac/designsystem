@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { Button } from 'primeng/button';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { AvatarModule } from 'primeng/avatar';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 /**
  * Displays avatars from different size and different content based on attribute. Example usage:
  *
@@ -26,7 +26,7 @@ import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-pag
 @Component({
   selector: 'avatar',
   standalone: true,
-  imports: [Button, DemoPageTitleComponent, AvatarModule, ShowSourceComponent],
+  imports: [Button, DemoPageTitleComponent, AvatarModule, DemoPageSourceComponent],
   templateUrl: './avatar.component.html',
   styleUrl: './avatar.component.scss',
 })

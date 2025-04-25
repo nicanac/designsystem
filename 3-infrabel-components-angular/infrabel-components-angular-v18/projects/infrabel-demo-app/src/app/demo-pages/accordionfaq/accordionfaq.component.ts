@@ -7,7 +7,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { LabelTextDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { ShowSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 /** 
  * The `interface ListElement` is defining a structure for objects that will be used in the `cities`
@@ -36,7 +36,7 @@ interface ListElement {
     InputTextModule,
     DropdownModule,
     TranslocoDirective,
-    ShowSourceComponent
+    DemoPageSourceComponent
   ],
   templateUrl: './accordionfaq.component.html',
   styleUrl: './accordionfaq.component.scss',
