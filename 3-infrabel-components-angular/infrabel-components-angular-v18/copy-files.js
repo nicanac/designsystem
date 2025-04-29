@@ -2,8 +2,10 @@ const fs = require('fs');
 const path = require('path');
 
 const sourceDir = path.join(__dirname, 'projects', 'infrabel-demo-app', 'src', 'app', 'demo-pages');
-const targetDir = path.join(__dirname, 'dist', 'infrabel-demo-app', 'browser', 'assets', 'components');
-
+let targetDir = process.argv[2];
+if (!targetDir) {
+  targetDir = path.join(__dirname, 'dist', 'infrabel-demo-app', 'browser', 'assets', 'components');
+}
 function copyComponentFiles() {
   const filesToCopy = ['.ts', '.html'];
 

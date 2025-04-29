@@ -19,6 +19,7 @@
     "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
     "buildPackage": "npm run combine && npm run build:webpack && npm version patch && npm version patch --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
     "buildAlphaPackage": "npm run combine && npm run build:webpack && npm version prerelease --preid=alpha && npm version prerelease --preid=alpha --workspace projects/infrabel-components-angular && ng build infrabel-components-angular",
+    "generateSourceCodeFiles":"node copy-files.js ./projects/infrabel-demo-app/src/assets/components",
     "buildWebsite": "npm run combine && ng build infrabel-demo-app --base-href /designsystemng/ && node copy-files.js",
     "publishPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish",
     "publishAlphaPackage": "cd ../dist/infrabel-components-angular-v18 && npm publish --tag alpha --@infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/i-ict-213/_packaging/designsystem-v3/npm/registry/",

@@ -201,7 +201,7 @@ export const formRoutes: Routes = [
     path: 'radio-button',
     component: RadioButtonComponent,
     title: 'Radio button',
-    data: { statusClass: StatusClass.VALIDATED, fileName: 'password-page.component'  },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'radio-button.component'  },
   },
   {
     path: 'input-search',
