@@ -1,3 +1,11 @@
 :host{
     width: 100%;
 }
+.copy-button{
+    background-color: #0000;
+    border: #0000;
+    color: inherit;
+    font-size: var(--fz-text-s);
+    line-height: normal;
+    font-weight: 500;
+}
