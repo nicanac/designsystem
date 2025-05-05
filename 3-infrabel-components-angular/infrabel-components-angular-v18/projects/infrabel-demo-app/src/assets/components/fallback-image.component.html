@@ -1,0 +1,108 @@
+<section class="demo-section">
+  <h2 class="section-title">Directives</h2>
+  <h3 class="section-title --subtitle">Invalid src and default</h3>
+  <div class="section-box">
+    <p-card
+      header="Advanced Card"
+      subheader="Card Subheader"
+      [style]="{ width: '360px' }"
+    >
+      <ng-template pTemplate="header">
+        <img
+          infFallbackImage
+          default="fgdwg"
+          alt="Card"
+          src=""
+        />
+      </ng-template>
+      <p>Lorem ipsum dolor sit amet...</p>
+      <ng-template pTemplate="footer">
+        <div class="flex gap-3 mt-1">
+          <p-button
+            label="Cancel"
+            severity="secondary"
+            class="w-full"
+            styleClass="w-full"
+          />
+          <p-button
+            label="Save"
+            class="w-full"
+            styleClass="w-full"
+          />
+        </div>
+      </ng-template>
+    </p-card>
+  </div>
+
+  <h3 class="section-title --subtitle">Invalid src and valid default</h3>
+  <div class="section-box">
+    <p-card
+      header="Advanced Card"
+      subheader="Card Subheader"
+      [style]="{ width: '360px' }"
+    >
+      <ng-template pTemplate="header">
+        <img
+          infFallbackImage
+          default="./assets/images/avatar-picture.png"
+          alt="Card"
+          src=""
+        />
+      </ng-template>
+      <p>Lorem ipsum dolor sit amet...</p>
+      <ng-template pTemplate="footer">
+        <div class="flex gap-3 mt-1">
+          <p-button
+            label="Cancel"
+            severity="secondary"
+            class="w-full"
+            styleClass="w-full"
+          />
+          <p-button
+            label="Save"
+            class="w-full"
+            styleClass="w-full"
+          />
+        </div>
+      </ng-template>
+    </p-card>
+  </div>
+
+  <h3 class="section-title --subtitle">Valid src</h3>
+  <div class="section-box">
+    <p-card
+      header="Advanced Card"
+      subheader="Card Subheader"
+      [style]="{ width: '360px' }"
+    >
+      <ng-template pTemplate="header">
+        <img
+          infFallbackImage
+          src="./assets/images/infrabel-worker.jpg"
+          default="./assets/images/avatar-picture.png"
+          alt="Card"
+        />
+      </ng-template>
+      <p>Lorem ipsum dolor sit amet...</p>
+      <ng-template pTemplate="footer">
+        <div class="flex gap-3 mt-1">
+          <p-button
+            label="Cancel"
+            severity="secondary"
+            class="w-full"
+            styleClass="w-full"
+          />
+          <p-button
+            label="Save"
+            class="w-full"
+            styleClass="w-full"
+          />
+        </div>
+      </ng-template>
+    </p-card>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

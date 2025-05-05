@@ -78,6 +78,7 @@ demo-menu .menu-header {
 .demo-section {
   display: grid;
   grid-template-columns: 1fr;
+  align-items: start;
 
   @include media("min", 480) {
     grid-template-columns: repeat(auto-fill, minmax(36rem, 1fr));
@@ -140,7 +141,7 @@ demo-menu .menu-header {
     padding: 4rem 2rem;
     min-height: 200px;
     height: 100%;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-s);
     background-color: var(--theme-bg-page-lvl-100);
     border: solid var(--theme-border-divider) 1px;
     // overflow: auto;
@@ -180,6 +181,35 @@ demo-menu .menu-header {
       min-height: 12rem;
       gap: var(--spacing-m);
     }
+
+
+
+    &:has(inf-demo-page-source-component:not(:only-child)) {
+      padding-bottom: 0;
+      padding-top: 80px;
+      height: auto;
+
+      &.--large {
+        padding-top: 100px;
+
+        inf-demo-page-source-component {
+          margin-top: 100px;
+        }
+      }
+  
+      inf-demo-page-source-component {
+        display: block;
+        margin-top: 80px;
+        margin-bottom: -1px;
+        width: calc(100% + 42px);
+
+        .codesnippets-container {
+          border-top-left-radius: 0;
+          border-top-right-radius: 0;
+        }
+      }
+    }
+
   }
 }
 
@@ -219,4 +249,136 @@ p-button.menu-trigger button.p-button {
 
 .mt-3 {
   margin-top: 1rem;
+}
+
+
+
+
+
+ // Highlight JS theme
+
+ body.inftheme-light {
+  pre code.hljs {
+      display: block;
+      overflow-x: auto;
+      padding: 1em
+  }
+  
+  code.hljs {
+      padding: 3px 5px
+  }
+  
+  .hljs {
+      color: #383a42;
+      background: transparent;
+  }
+  
+  .hljs-comment,.hljs-quote {
+      color: #a0a1a7;
+      font-style: italic
+  }
+  
+  .hljs-doctag,.hljs-formula,.hljs-keyword {
+      color: #a626a4
+  }
+  
+  .hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst {
+      color: #e45649
+  }
+  
+  .hljs-literal {
+      color: #0184bb
+  }
+  
+  .hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string {
+      color: #50a14f
+  }
+  
+  .hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable {
+      color: #986801
+  }
+  
+  .hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title {
+      color: #4078f2
+  }
+  
+  .hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_ {
+      color: #c18401
+  }
+  
+  .hljs-emphasis {
+      font-style: italic
+  }
+  
+  .hljs-strong {
+      font-weight: 700
+  }
+  
+  .hljs-link {
+      text-decoration: underline
+  }
+  
+}
+
+body.inftheme-dark {
+  pre code.hljs {
+      display: block;
+      overflow-x: auto;
+      padding: 1em
+  }
+  
+  code.hljs {
+      padding: 3px 5px
+  }
+  
+  .hljs {
+      color: #abb2bf;
+      background: transparent;
+  }
+  
+  .hljs-comment,.hljs-quote {
+      color: #5c6370;
+      font-style: italic
+  }
+  
+  .hljs-doctag,.hljs-formula,.hljs-keyword {
+      color: #c678dd
+  }
+  
+  .hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst {
+      color: #e06c75
+  }
+  
+  .hljs-literal {
+      color: #56b6c2
+  }
+  
+  .hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string {
+      color: #98c379
+  }
+  
+  .hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable {
+      color: #d19a66
+  }
+  
+  .hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title {
+      color: #61aeee
+  }
+  
+  .hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_ {
+      color: #e6c07b
+  }
+  
+  .hljs-emphasis {
+      font-style: italic
+  }
+  
+  .hljs-strong {
+      font-weight: 700
+  }
+  
+  .hljs-link {
+      text-decoration: underline
+  }
+  
 }

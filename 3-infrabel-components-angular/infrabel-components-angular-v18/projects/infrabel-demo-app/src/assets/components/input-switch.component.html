@@ -1,0 +1,33 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Radio Button -->
+
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <p-inputSwitch
+    [(ngModel)]="valueExemple1"
+    />
+    </div>
+  
+    <h3  class="section-title --subtitle">Labeled Input Switch</h3>
+    <div class="section-box">
+      <p-inputSwitch
+        inputId="input2"
+        infLabelText="This is a right label"
+        infHasLabelRight
+        [(ngModel)]="valueExemple2"
+      />
+    </div>
+    <div class="section-box">
+      <p-inputSwitch
+      inputId="input3"
+      infLabelText="This is a left label"
+      infHasLabelLeft
+      [(ngModel)]="valueExemple3"
+      />
+    </div>
+    <h3 class="section-title --subtitle">Source Code</h3>
+    <div class="section-box --large">
+      <inf-demo-page-source-component></inf-demo-page-source-component>
+    </div>
+</section>

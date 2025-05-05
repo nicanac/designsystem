@@ -1,0 +1,183 @@
+<section class="demo-section">
+  <h1 class="section-title">Overlays</h1>
+  <h2 class="section-title --subtitle">Popup dialog</h2>
+  <div class="section-box">
+    <p-button
+      (click)="withoutIconVisible = !withoutIconVisible"
+      icon="far fa-icons"
+      label="Closable modal"
+    ></p-button>
+    <p-dialog 
+      [(visible)]="withoutIconVisible" 
+      [draggable]="false" 
+      [resizable]="false"
+      [dismissableMask]="true"
+      [modal]="true"
+    >
+      <ng-template pTemplate="header">
+        <span>Title comes here</span>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="withoutIconVisible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="withoutIconVisible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+<!--         
+        <p-button
+        (click)="withoutIconVisible = false"
+          class="p-dialog-backdrop"
+        ></p-button> -->
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+    </p-dialog>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="withIconVisible = !withIconVisible"
+      icon="far fa-icons"
+      label="Not closable modal"
+    ></p-button>
+    <p-dialog
+      [(visible)]="withIconVisible"
+      [draggable]="false" 
+      [resizable]="false"
+      closeIcon="false"
+    >
+      <ng-template pTemplate="header">
+        <span class="far fa-icons"></span>
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="withIconVisible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="withIconVisible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="warningVisible = !warningVisible"
+      icon="far fa-icons"
+      label="Warning popup"
+    ></p-button>
+    <p-dialog
+      [(visible)]="warningVisible"
+      [draggable]="false" 
+      [resizable]="false"
+      infPopupDialogSeverity="warning"
+      closeIcon="false"
+    >
+      <ng-template pTemplate="header">
+        <span class="far fa-icons"></span>
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="warningVisible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="warningVisible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="errorVisible = !errorVisible"
+      icon="far fa-icons"
+      label="Error popup"
+    ></p-button>
+    <p-dialog
+      [(visible)]="errorVisible"
+      [draggable]="false" 
+      [resizable]="false"
+      infPopupDialogSeverity="error"
+      closeIcon="false"
+    >
+      <ng-template pTemplate="header">
+        <span class="far fa-icons"></span>
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+      <ng-template pTemplate="footer">
+        <p-button
+          (click)="errorVisible = false"
+          label="Button"
+          [outlined]="true"
+        ></p-button>
+        <p-button
+          (click)="errorVisible = false"
+          label="Button"
+          pAutoFocus
+          [autofocus]="true"
+        ></p-button>
+      </ng-template>
+    </p-dialog>
+  </div>
+  <div class="section-box">
+    <p-button
+      (click)="withoutActionVisible = !withoutActionVisible"
+      icon="far fa-icons"
+      label="No action"
+    ></p-button>
+    <p-dialog 
+      [(visible)]="withoutActionVisible"
+      [draggable]="false" 
+      [resizable]="false"
+      [dismissableMask]="true"
+      [modal]="true"
+    >
+      <ng-template pTemplate="header">
+        <span>Title comes here</span>
+      </ng-template>
+      <p>
+        Lorem ipsum dolor sit amet consectetur. Vulputate vitae tortor molestie
+        et. Et proin velit hac at. Nisl in lacinia ac sit viverra aliquam purus
+        nunc ac.
+      </p>
+    </p-dialog>
+  </div>
+<h3 class="section-title --subtitle">Source Code</h3>
+<h3 class="section-title --subtitle">Source Code</h3>
+<div class="section-box --large">
+  <inf-demo-page-source-component></inf-demo-page-source-component>
+</div>
+</section>

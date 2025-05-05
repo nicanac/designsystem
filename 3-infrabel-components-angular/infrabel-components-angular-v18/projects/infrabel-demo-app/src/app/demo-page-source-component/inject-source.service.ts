@@ -15,6 +15,7 @@ export class DomInjectorService {
   readonly componentsToSkip = [
     'icons.component',
     'header-navigation.component',
+    'demo-side-navigation.component',
   ];
   private router = inject(Router);
   private sourceService = inject(SourceCodeService);

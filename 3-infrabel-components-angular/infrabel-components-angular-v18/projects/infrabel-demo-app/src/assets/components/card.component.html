@@ -1,0 +1,196 @@
+<section class="demo-section">
+  <h2 class="section-title">Content Blocks</h2>
+  <h3 class="section-title --subtitle">Card</h3>
+  <div class="section-box --large">
+    <p-card
+      header="Title section"
+      subheader="Secondary text"
+    >
+      <ng-template pTemplate="header">
+        @if(isNew) {
+        <p-chip
+          label="New"
+        ></p-chip>
+        }
+        <img
+          alt="Card"
+          class="p-card-img"
+          src="assets/images/infrabel-worker.jpg"
+        />
+        <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+        @if(tags) {
+          <div class="p-tag-container">
+            <div class="p-tag-list">
+              @for(tag of tags; track tag) {
+                <p-tag [value]="tag.label" class="p-highlight">
+                  @if (tag.icon) {
+                    <i [class]="tag.icon"></i>
+                  }
+                </p-tag>
+              }
+            </div>
+          </div>
+        }
+      </ng-template>
+
+
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+
+      <ng-template pTemplate="footer">
+        <p-button
+          label="Action 2"
+          [outlined]="true"
+          (click)="clickBtn()"
+        ></p-button>
+        <p-button
+          label="Action 1"
+          (click)="clickBtn()"
+        ></p-button>
+      </ng-template>
+    </p-card>
+  </div>
+
+  <!-- Card Link -->
+
+  <h3 class="section-title --subtitle">Card Link</h3>
+  <div class="section-box">
+    <a href="/card" class="p-card-link">
+      <p-card
+        header="Title section"
+        subheader="Secondary text"
+      >
+        <ng-template pTemplate="header">
+          @if(isNew) {
+          <p-chip
+            label="New"
+          ></p-chip>
+          }
+          <img
+            alt="Card"
+            class="p-card-img"
+            src="assets/images/infrabel-worker.jpg"
+          />
+          <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+          @if(tags) {
+            <div class="p-tag-container">
+              <div class="p-tag-list">
+                @for(tag of tags; track tag) {
+                  <p-tag [value]="tag.label" class="p-highlight">
+                    @if (tag.icon) {
+                      <i [class]="tag.icon"></i>
+                    }
+                  </p-tag>
+                }
+              </div>
+            </div>
+          }
+        </ng-template>
+  
+  
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+
+      </p-card>
+    </a>
+  </div>
+  <div class="section-box">
+    <a class="p-card-link p-disabled" aria-disabled="true">
+      <p-card
+        header="Title section"
+        subheader="Secondary text"
+      >
+        <ng-template pTemplate="header">
+          @if(isNew) {
+          <p-chip
+            label="New"
+          ></p-chip>
+          }
+          <img
+            alt="Card"
+            class="p-card-img"
+            src="assets/images/infrabel-worker.jpg"
+          />
+          <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+          @if(tags) {
+            <div class="p-tag-container">
+              <div class="p-tag-list">
+                @for(tag of tags; track tag) {
+                  <p-tag [value]="tag.label" class="p-highlight">
+                    @if (tag.icon) {
+                      <i [class]="tag.icon"></i>
+                    }
+                  </p-tag>
+                }
+              </div>
+            </div>
+          }
+     
+        </ng-template>
+  
+  
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna. sed do eiusmoet dolore magna.</p>
+
+      </p-card>
+    </a>
+  </div>
+  <!-- Card List -->
+  <h3 class="section-title --subtitle">Cards List</h3>
+  <div class="section-box --extended">
+    <div class="p-card-list">
+      @for(i of [1,2,3,4,5,6,7]; track i) {
+      <p-card
+        header="{{'Lorem ipsum dolor sit'}}"
+        subheader="{{'Lorem ipsum dolor sit amet, consectetur adipiscing elit.'}}"
+      >
+        <ng-template pTemplate="header">
+          @if(isNew) {
+            <p-chip
+              label="New"
+            ></p-chip>
+          }
+          <img
+            alt="Card"
+            class="p-card-img"
+            src="assets/images/infrabel-worker.jpg"
+          />
+        <div class="p-card-date">{{ date | date : 'dd-MM-YYYY' }}</div>
+
+        @if(tags) {
+          <div class="p-tag-container">
+            <div class="p-tag-list">
+              @for(tag of tags; track tag) {
+                <p-tag [value]="tag.label" class="p-highlight">
+                  @if (tag.icon) {
+                    <i [class]="tag.icon"></i>
+                  }
+                </p-tag>
+              }
+            </div>
+          </div>
+        }
+
+        </ng-template>
+
+
+        <p>{{ 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. In nec erat pretium, cursus sem et, congue neque. Suspendisse viverra magna in tortor dictum, vel placerat ipsum facilisis.' }}</p>
+    
+
+        <ng-template pTemplate="footer">
+          <p-button
+            label="Action 2"
+            [outlined]="true"
+            (click)="clickBtn()"
+          ></p-button>
+          <p-button
+            label="Action 1"
+            (click)="clickBtn()"
+          ></p-button>
+      </ng-template>
+    </p-card>
+      }
+    </div>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

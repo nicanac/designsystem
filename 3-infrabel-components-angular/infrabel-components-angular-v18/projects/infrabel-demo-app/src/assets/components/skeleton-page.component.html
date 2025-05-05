@@ -1,0 +1,179 @@
+<section class="demo-section">
+  <h2 class="section-title">Indicators</h2>
+  <!-- Skeleton -->
+  <demo-page-title subtitle></demo-page-title>
+
+  <div class="section-box --large ">
+    <div style="
+    max-width: 500px; 
+    width: 100%; 
+    display: grid; 
+    grid-template-columns: auto 1fr; 
+    gap: var(--spacing-xl); 
+    align-items: center;
+    ">
+      <!-- Styling wrapper div ended -->
+
+      <span>Default</span>
+      <p-skeleton
+      ></p-skeleton>
+    
+      <span class="text-small">Small</span>
+      <p-skeleton class="p-skeleton--small"
+      ></p-skeleton>
+
+      <div></div>
+      <div></div>
+      
+      <span class="title-h1 m-0">H1</span>
+      <p-skeleton class="p-skeleton--h1"
+      ></p-skeleton>
+
+      <span class="title-h2 m-0">H2</span>
+      <p-skeleton class="p-skeleton--h2"
+      ></p-skeleton>
+
+      <span class="title-h3 m-0">H3</span>
+      <p-skeleton class="p-skeleton--h3"
+      ></p-skeleton>
+
+      <span class="title-h4 m-0">H4</span>
+      <p-skeleton class="p-skeleton--h4"
+      ></p-skeleton>
+
+      <span class="title-h5 m-0">H5</span>
+      <p-skeleton class="p-skeleton--h5"
+      ></p-skeleton>
+
+      <span class="title-h6 m-0">H6</span>
+      <p-skeleton class="p-skeleton--h6"
+      ></p-skeleton>
+
+    </div>
+  </div>
+
+  <div class="section-box ">
+    <h4 class="title-h6 mb-xl">Paragraph</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      <div class="p-skeleton-group">
+        <p-skeleton
+        ></p-skeleton>
+        <p-skeleton
+        ></p-skeleton>
+        <p-skeleton
+        ></p-skeleton>
+        <p-skeleton width="80%"
+        ></p-skeleton>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-box ">
+    <h4 class="title-h6 mb-xxl">Avatar</h4>
+    <div class="flex flex-center" style="gap: 4rem; width: 100%;">
+      <!-- Styling wrapper div -->
+
+      <p-skeleton class="p-skeleton--avatar-small"
+      ></p-skeleton>
+      <p-skeleton class="p-skeleton--avatar"
+      ></p-skeleton>
+      <p-skeleton class="p-skeleton--avatar-large"
+      ></p-skeleton>
+    </div>
+  </div>
+
+  <div class="section-box --large gap-xxl ">
+    <h4 class="title-h6 mb-xxl">Image</h4>
+      <!-- Styling wrapper div -->
+
+      <p-skeleton height="100px" class="p-skeleton--image"
+      ></p-skeleton>
+
+      <p-skeleton height="200px" class="p-skeleton--image"
+      ></p-skeleton>
+
+      <p-skeleton height="300px" class="p-skeleton--image"
+      ></p-skeleton>
+  </div>
+
+
+  <div class="section-box --extended">
+    <h4 class="title-h6 mb-xl">Cards List</h4>
+    <div class="p-card-list --fluid">
+      <!-- Styling wrapper div -->
+      <p-skeleton class="p-skeleton--card"
+      ></p-skeleton>
+      <p-skeleton class="p-skeleton--card"
+      ></p-skeleton>
+      <p-skeleton class="p-skeleton--card"
+      ></p-skeleton> 
+      <p-skeleton class="p-skeleton--card"
+      ></p-skeleton> 
+    </div>
+  </div>
+
+
+  <h3 class="section-title --subtitle">Custom sizes</h3>
+  <div class="section-box">
+    <div style="width: 100%;">
+      <!-- Styling wrapper div -->
+
+      <p-skeleton height="400px"></p-skeleton>
+    </div>
+  </div>
+
+
+  <div class="section-box">
+    <div  class="flex-center" style="width: 100%;">
+      <!-- Styling wrapper div -->
+
+      <p-skeleton height="200px" width="200px" shape="circle"></p-skeleton>
+    </div>
+  </div>
+
+
+
+  <h3 class="section-title --subtitle">Demos</h3>
+
+
+  <div class="section-box  --large">
+    <h4 class="section-title --subtitle">Loading deferred by {{loadTimeInSeconds}} seconds</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      @defer(when loaded) {
+        <div style="height: 100px; background: red">
+          <p>Loaded content</p>
+        </div>
+      } @placeholder {
+        <p-skeleton height="100px"></p-skeleton>
+      }
+    </div>
+  </div>
+
+
+  <div class="section-box  --large">
+    <h4 class="section-title --subtitle">Load by clicking</h4>
+    <div style="width: 100%">
+      <!-- Styling wrapper div -->
+      @if (loadingToggle) {
+        <div style="height: 100px; background: red">
+          <p>Loaded content</p>
+        </div>
+      } @else {
+        <p-skeleton height="100px"></p-skeleton>
+      }
+    </div>
+    <div class="button-group button-group--center">
+      <p-button
+        type="button"
+        (click)="loadingToggle = !loadingToggle"
+        >{{ loadingToggle ? 'Reset' : 'Load' }}</p-button
+      >
+    </div>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

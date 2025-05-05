@@ -1,0 +1,61 @@
+<!-- Button -->
+<section class="demo-section">
+  <h2 class="section-title">Actions</h2>
+  <h3 class="section-title --subtitle">Primary Button</h3>
+  <div class="section-box --large">
+    <p-button label="Submit"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Add item" icon="far fa-plus"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [disabled]="true"></p-button>
+  </div>
+
+  <h3 class="section-title --subtitle">Secondary Button</h3>
+  <div class="section-box --large">
+    <p-button label="Submit" [outlined]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Add item" icon="far fa-plus" [outlined]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [outlined]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Delete" icon="far fa-trash" [outlined]="true" severity="danger"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [outlined]="true" [disabled]="true"></p-button>
+  </div>
+
+  <h3 class="section-title --subtitle">Text Button</h3>
+  <div class="section-box --large">
+    <p-button label="Submit" [text]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Add item" icon="far fa-plus" [text]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [text]="true"></p-button>
+  </div>
+  <div class="section-box">
+    <p-button label="Submit" icon="far fa-arrow-right" iconPos="right" [text]="true" [disabled]="true"></p-button>
+  </div>
+
+  <h3 class="section-title --subtitle">Button Area</h3>
+  <div class="section-box --large">
+    <div style="width: 400px; height: 200px">
+      <button class="button-area">
+        <span class="button-area-button p-button p-button-text"><i class="far fa-plus"></i>Create new season</span>
+      </button>
+    </div>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

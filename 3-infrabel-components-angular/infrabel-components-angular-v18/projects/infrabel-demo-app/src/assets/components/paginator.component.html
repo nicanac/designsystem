@@ -1,0 +1,45 @@
+<section class="demo-section">
+  <h2 class="section-title">Navigation</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <p-paginator
+      [first]="firstOnPaginator1"
+      [rows]="rowsOnPaginator1"
+      [showFirstLastIcon]="true"
+      [totalRecords]="totalRecordsOnPaginator1"
+      (onPageChange)="onPageChangeOnPaginator1($event)"
+      infPaginator
+    >
+    </p-paginator>
+  </div>
+
+  <div class="section-box --large">
+    <p-paginator
+      [first]="firstOnPaginator2"
+      [rows]="rowsOnPaginator2"
+      [showFirstLastIcon]="true"
+      [showCurrentPageReport]="true"
+      [totalRecords]="totalRecordsOnPaginator2"
+      (onPageChange)="onPageChangeOnPaginator2($event)"
+      infPaginator
+    >
+    </p-paginator>
+  </div>
+
+  <div class="section-box --large">
+    <p-paginator
+      [first]="firstOnPaginator3"
+      [rows]="rowsOnPaginator3"
+      [showFirstLastIcon]="false"
+      [showCurrentPageReport]="true"
+      [totalRecords]="totalRecordsOnPaginator3"
+      (onPageChange)="onPageChangeOnPaginator3($event)"
+      infPaginator
+    >
+    </p-paginator>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>
