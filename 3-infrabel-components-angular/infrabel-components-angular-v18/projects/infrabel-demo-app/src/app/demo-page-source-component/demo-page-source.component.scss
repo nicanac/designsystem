@@ -22,7 +22,7 @@
     position: relative;
     background-color: var(--theme-bg-page-lvl-70);
     border-radius: var(--radius-s);
-    border-top: var(--theme-border-divider) 1px solid;
+    border: var(--theme-border-divider) 1px solid;
     
     pre {
         display: flex;
@@ -37,14 +37,5 @@
         padding-right: 0;
         max-height: 600px;
     }
-
-    .p-tabview-nav-container {
-        border-color: transparent;
-       
-        &:has(.p-highlight) {
-            border-color: var(--color-grey-300);
-        }
-    }
-
   }
 
