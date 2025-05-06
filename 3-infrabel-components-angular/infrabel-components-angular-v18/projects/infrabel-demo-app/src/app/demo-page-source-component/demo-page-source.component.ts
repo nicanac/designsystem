@@ -43,7 +43,32 @@ import {
   <inf-toast />
   <ng-container *transloco="let t">
     <div class="codesnippets-container">
-            <p-tabView infTabView>
+    <div class="p-tabview p-component">
+  <div class="p-tabview-nav-container">
+    <div class="p-tabview-nav-content" data-pc-section="navcontent">
+      <ul role="tablist" class="p-tabview-nav" data-pc-section="nav">
+        <li [ngClass]="{'p-highlight': isHtmlVisible}" role="presentation">
+          <a role="tab" (click)="toggleHtml()" class="p-element p-ripple p-tabview-nav-link" id="pn_id_83_header_action" aria-controls="pn_id_83_content" aria-selected="true" tabindex="0" aria-disabled="false" data-pc-index="0" data-pc-section="headeraction">
+            <span class="p-tabview-title">Html</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div *ngIf="isHtmlVisible" class="p-tabview-panels">
+    <div role="tabpanel" *ngFor="let tab of tabs" class="p-tabview-panel" id="pn_id_83_content" aria-hidden="false" aria-labelledby="pn_id_83_header_action" data-pc-name="tabpanel">
+                <p-button label="{{ t('infrabel.copy') }}" icon="far fa-copy" [link]="true" styleClass="p-button-link--clean" class="copy-button" (click)="copyCode(tab.content)"></p-button>
+              <pre>
+                <code [highlight]="tab.content" class="overflow-scroll-x overflow-scroll-y"
+              [language]="tab.type" 
+              lineNumbers></code></pre>
+    </div>
+  </div>
+</div>
+
+  
+
+            <!-- <p-tabView infTabView>
               <p-tabPanel *ngFor="let tab of tabs" header="{{ tab.title }}">
                 <p-button label="{{ t('infrabel.copy') }}" icon="far fa-copy" [link]="true" styleClass="p-button-link--clean" class="copy-button" (click)="copyCode(tab.content)"></p-button>
               <pre>
@@ -51,7 +76,7 @@ import {
               [language]="tab.type" 
               lineNumbers></code></pre>
             </p-tabPanel>
-          </p-tabView>
+          </p-tabView> -->
     </div>
        
     </ng-container>
@@ -68,6 +93,7 @@ export class DemoPageSourceComponent implements OnInit {
   
   toastSeverity = ToastSeverity;
   tabs: { title: string; content: string; type: string }[] = [];
+  isHtmlVisible = false;
   protected readonly route = inject(ActivatedRoute);
   // Inject service
   private sourceService = inject(SourceCodeService);
@@ -82,9 +108,13 @@ export class DemoPageSourceComponent implements OnInit {
     }
     this.getCodeFromFile();
   }
+
+  toggleHtml() {
+    this.isHtmlVisible = !this.isHtmlVisible;
+  }
+
   copyCode(content: string) {
     if (this.clipboard.copy(content)) {
-      console.log('Copied!');
       this.toaster.add(
         this.toastSeverity.SUCCESS,
         'Copied!',
@@ -129,4 +159,6 @@ export class DemoPageSourceComponent implements OnInit {
     this.tabs = [{ title: 'Html', content: this.code, type: 'html' }];
     this.cdr.markForCheck();
   }
+
+
 }

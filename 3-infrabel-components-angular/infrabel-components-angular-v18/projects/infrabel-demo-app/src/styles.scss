@@ -88,7 +88,7 @@ demo-menu .menu-header {
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   }
 
-  grid-gap: 1rem;
+  grid-gap: 1.6rem;
 
   &.--full {
     display: flex;
@@ -144,7 +144,6 @@ demo-menu .menu-header {
     border-radius: var(--radius-s);
     background-color: var(--theme-bg-page-lvl-100);
     border: solid var(--theme-border-divider) 1px;
-    // overflow: auto;
 
     &.--transparent {
       background-color: transparent;
@@ -152,12 +151,12 @@ demo-menu .menu-header {
 
     &.--large {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
     }
 
     &.--extended {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
 
       --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
 
@@ -200,8 +199,8 @@ demo-menu .menu-header {
       inf-demo-page-source-component {
         display: block;
         margin-top: 80px;
-        margin-bottom: -1px;
-        width: calc(100% + 42px);
+        margin-bottom: 0;
+        width: calc(100% + 2rem + 2rem);
 
         .codesnippets-container {
           border-top-left-radius: 0;
