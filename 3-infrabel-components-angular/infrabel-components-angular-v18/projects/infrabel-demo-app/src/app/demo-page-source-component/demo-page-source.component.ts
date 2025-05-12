@@ -36,7 +36,7 @@ import {
     ToastComponent,
   ], // Import necessary modules
   template: `
-  <inf-toast />
+    <inf-toast />
     <ng-container *transloco="let t">
       <p-accordion>
         <p-accordionTab
@@ -68,7 +68,7 @@ export class DemoPageSourceComponent implements OnInit {
   @Input() code: string;
   @Input() onlyHTML: boolean;
   @ViewChild(ToastComponent) toaster: ToastComponent;
-  
+
   toastSeverity = ToastSeverity;
   tabs: { title: string; content: string; type: string }[] = [];
   protected readonly route = inject(ActivatedRoute);
@@ -78,7 +78,6 @@ export class DemoPageSourceComponent implements OnInit {
   private clipboard = inject(Clipboard);
   constructor() {}
   ngOnInit(): void {
-    
     if (this.onlyHTML) {
       this.codeFromInput();
       return;
@@ -109,8 +108,16 @@ export class DemoPageSourceComponent implements OnInit {
     }).subscribe({
       next: ({ html, ts }) => {
         this.tabs = [
-          { title: 'Html', content: html, type: 'html' },
-          { title: 'TypeScript', content: ts, type: 'ts' },
+          {
+            title: 'Html',
+            content: this.removeEmptyLines(html),
+            type: 'html',
+          },
+          {
+            title: 'TypeScript',
+            content: this.removeEmptyLines(ts),
+            type: 'ts',
+          },
         ];
         // check for changes
         this.cdr.markForCheck();
@@ -129,7 +136,16 @@ export class DemoPageSourceComponent implements OnInit {
     });
   }
   private codeFromInput() {
-    this.tabs = [{ title: 'Html', content: this.code, type: 'html' }];
+    this.tabs = [
+      {
+        title: 'Html',
+        content: this.removeEmptyLines(this.code),
+        type: 'html',
+      },
+    ];
     this.cdr.markForCheck();
+  }
+  private removeEmptyLines(str: string): string {
+    return str.replace(/^\s*\n/gm, '').replace(/\n\s*$/g, '');
   }
 }
