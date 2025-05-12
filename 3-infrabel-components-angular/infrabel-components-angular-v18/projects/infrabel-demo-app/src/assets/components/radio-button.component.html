@@ -1,0 +1,237 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+  <!-- Radio Button -->
+  <demo-page-title subtitle></demo-page-title>
+
+  <!-- Without label -->
+  <h2 class="section-title --subtitle">Without label</h2>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="Apple"
+        [(ngModel)]="fruit"
+        label="Apple"
+      ></p-radioButton>
+      <p-radioButton
+        value="Banana"
+        [(ngModel)]="fruit"
+        label="Banana"
+      ></p-radioButton>
+      <p-radioButton
+        value="Cherry"
+        [(ngModel)]="fruit"
+        label="Cherry"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p-radioButton
+        value="Volkswagen"
+        [(ngModel)]="car"
+        label="Volkswagen"
+      ></p-radioButton>
+      <p-radioButton
+        value="Porsche"
+        [(ngModel)]="car"
+        label="Porsche"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <!-- With label -->
+  <h2 class="section-title --subtitle">With label</h2>
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select a sport</p>
+      <p-radioButton
+        value="Soccer"
+        [(ngModel)]="sport"
+        label="Soccer"
+      ></p-radioButton>
+      <p-radioButton
+        value="Golf"
+        [(ngModel)]="sport"
+        label="Golf"
+      ></p-radioButton>
+      <p-radioButton
+        value="Hockey"
+        [(ngModel)]="sport"
+        label="Hockey"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select a drink</p>
+      <p-radioButton
+        value="Coca Cola"
+        [(ngModel)]="brand"
+        label="Coca Cola"
+      ></p-radioButton>
+      <p-radioButton
+        value="Pepsi Cola"
+        [(ngModel)]="brand"
+        label="Pepsi Cola"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list">
+      <p class="p-radiobutton-list-label">Select an option</p>
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <div class="section-box">
+    <div class="p-radiobutton-list --row">
+      <p class="p-radiobutton-list-label">Select an option</p>
+      <p-radioButton
+        value="Disabled checked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabed checked"
+      ></p-radioButton>
+      <p-radioButton
+        value="Disabled unchecked"
+        [(ngModel)]="disabledRadioButtonGroup"
+        [disabled]="true"
+        label="Disabled unchecked"
+      ></p-radioButton>
+    </div>
+  </div>
+
+  <!-- No default -->
+  <h2 class="section-title --subtitle">No default</h2>
+  <div class="section-box">
+    <form
+      [formGroup]="colorFormGroup"
+      (ngSubmit)="onSubmitColor()"
+    >
+      <inf-input-wrapper
+        labelText="Select a color"
+        labelFor="colorSelector"
+        errorText="Uhoh! You should select something"
+        [isCustomDirty]="colorFormGroup.dirty"
+        [isCustomValid]="colorFormGroup.valid"
+      >
+        <div class="p-radiobutton-list">
+          @for (color of colors; track color) {
+            <p-radioButton
+              formControlName="colorSelector"
+              [label]="color"
+              [value]="color"
+            />
+          }
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!colorFormGroup.valid"
+        >
+          Submit
+        </p-button>
+        <p-button
+          type="button"
+          (click)="resetColor()"
+          >Reset</p-button
+        >
+      </div>
+      <span>Submitted color: {{ submittedColor }}</span>
+    </form>
+  </div>
+
+  <div class="section-box">
+    <form
+      [formGroup]="flowerFormGroup"
+      (ngSubmit)="onSubmitFlower()"
+    >
+      <inf-input-wrapper
+        labelText="Select a flower"
+        labelFor="flowerSelector"
+        errorText="Uhoh! You should select something"
+        [isCustomDirty]="flowerFormGroup.dirty"
+        [isCustomValid]="flowerFormGroup.valid"
+      >
+        <div class="p-radiobutton-list --row">
+          @for (flower of flowers; track flower) {
+            <p-radioButton
+              formControlName="flowerSelector"
+              [label]="flower"
+              [value]="flower"
+            />
+          }
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button
+          type="submit"
+          [disabled]="!flowerFormGroup.valid"
+        >
+          Submit
+        </p-button>
+        <p-button
+          type="button"
+          (click)="resetFlower()"
+          >Reset</p-button
+        >
+      </div>
+      <span>Submitted flower: {{ submittedFlower }}</span>
+    </form>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

@@ -9,7 +9,9 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AccordionModule } from 'primeng/accordion';
+import { Button } from 'primeng/button';
 import { ChipModule } from 'primeng/chip';
+import { TabViewModule } from 'primeng/tabview';
 import { SourceCodeService } from './source-code.service';
 import { ActivatedRoute } from '@angular/router';
 import { Highlight } from 'ngx-highlightjs';
@@ -28,35 +30,94 @@ import {
   imports: [
     CommonModule,
     AccordionModule,
+    Button,
     ChipModule,
     Highlight,
     HighlightLineNumbers,
     ClipboardModule,
+    TabViewModule,
     TranslocoDirective,
     ToastComponent,
   ], // Import necessary modules
   template: `
     <inf-toast />
     <ng-container *transloco="let t">
-      <p-accordion>
-        <p-accordionTab
-          *ngFor="let tab of tabs"
-          header="{{ tab.title }}"
-        >
-          <ng-template pTemplate="header">
-            <p-chip label="{{ tab.title }}"></p-chip>
-          </ng-template>
-          <button
-            class="copy-button"
-            (click)="copyCode(tab.content)"
+      <div *ngIf="this.onlyHTML" class="codesnippets-container">
+        <div class="p-tabview p-component">
+          <div class="p-tabview-nav-container">
+            <div
+              class="p-tabview-nav-content"
+              data-pc-section="navcontent"
+            >
+              <ul
+                role="tablist"
+                class="p-tabview-nav"
+                data-pc-section="nav"
+              >
+                <li
+                  [ngClass]="{ 'p-highlight': isHtmlVisible }"
+                  role="presentation"
+                >
+                  <a
+                    role="tab"
+                    (click)="toggleHtml()"
+                    class="p-element p-ripple p-tabview-nav-link"
+                    id="pn_id_83_header_action"
+                    aria-controls="pn_id_83_content"
+                    aria-selected="true"
+                    tabindex="0"
+                    aria-disabled="false"
+                    data-pc-index="0"
+                    data-pc-section="headeraction"
+                  >
+                    <span class="p-tabview-title">Html</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div
+            *ngIf="isHtmlVisible"
+            class="p-tabview-panels"
           >
-            {{ t('infrabel.copyToClipoard') }}
-          </button>
-          <pre class="overflow-scroll-x"><code [highlight]="tab.content"
-        [language]="tab.type" 
-        lineNumbers></code></pre>
-        </p-accordionTab>
-      </p-accordion>
+            <div
+              role="tabpanel"
+              *ngFor="let tab of tabs"
+              class="p-tabview-panel"
+              id="pn_id_83_content"
+              aria-hidden="false"
+              aria-labelledby="pn_id_83_header_action"
+              data-pc-name="tabpanel"
+            >
+              <p-button
+                label="{{ t('infrabel.copy') }}"
+                icon="far fa-copy"
+                [link]="true"
+                styleClass="p-button-link--clean"
+                class="copy-button"
+                (click)="copyCode(tab.content)"
+              ></p-button>
+              <pre>
+                <code [highlight]="tab.content" class="overflow-scroll-x overflow-scroll-y"
+              [language]="tab.type" 
+              lineNumbers></code></pre>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+      <div *ngIf="!this.onlyHTML" class="codesnippets-container">
+      <p-tabView infTabView>
+              <p-tabPanel *ngFor="let tab of tabs" header="{{ tab.title }}">
+                <p-button label="{{ t('infrabel.copy') }}" icon="far fa-copy" [link]="true" styleClass="p-button-link--clean" class="copy-button" (click)="copyCode(tab.content)"></p-button>
+              <pre>
+                <code [highlight]="tab.content" class="overflow-scroll-x overflow-scroll-y"
+              [language]="tab.type" 
+              lineNumbers></code></pre>
+            </p-tabPanel>
+          </p-tabView>
+      </div>
     </ng-container>
   `,
   styleUrls: ['./demo-page-source.component.scss'],
@@ -71,6 +132,7 @@ export class DemoPageSourceComponent implements OnInit {
 
   toastSeverity = ToastSeverity;
   tabs: { title: string; content: string; type: string }[] = [];
+  isHtmlVisible = false;
   protected readonly route = inject(ActivatedRoute);
   // Inject service
   private sourceService = inject(SourceCodeService);
@@ -84,9 +146,13 @@ export class DemoPageSourceComponent implements OnInit {
     }
     this.getCodeFromFile();
   }
+
+  toggleHtml() {
+    this.isHtmlVisible = !this.isHtmlVisible;
+  }
+
   copyCode(content: string) {
     if (this.clipboard.copy(content)) {
-      console.log('Copied!');
       this.toaster.add(
         this.toastSeverity.SUCCESS,
         'Copied!',

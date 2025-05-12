@@ -1,0 +1,87 @@
+<section class="demo-section">
+  <h2 class="section-title">Content Blocks</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div
+    class="section-box --transparent --extended"
+    style="overflow: hidden"
+  >
+    <div style="width: 100%; max-width: 1080px">
+      <p-carousel
+        infCarousel
+        [value]="elements"
+        [numVisible]="3"
+        [numScroll]="1"
+        [circular]="false"
+        [responsiveOptions]="[
+          {
+            breakpoint: '992px',
+            numVisible: 2,
+            numScroll: 1
+          },
+          {
+            breakpoint: '560px',
+            numVisible: 1,
+            numScroll: 1
+          }
+        ]"
+      >
+        <ng-template pTemplate="header">
+          <h2 class="title-h3 mb-0">Title of carousel section</h2>
+        </ng-template>
+        <ng-template
+          let-element
+          pTemplate="item"
+        >
+          <p-card
+            [header]="element.header"
+            [subheader]="element.subheader"
+          >
+            <ng-template pTemplate="header">
+              @if (isNew) {
+                <p-chip label="New"></p-chip>
+              }
+              <img
+                alt="Card"
+                class="p-card-img"
+                [src]="element.srcImage"
+              />
+
+              <div class="p-card-date">
+                {{ element.date | date: 'dd-MM-YYYY' }}
+              </div>
+              @if (tags) {
+                <div class="p-tag-container">
+                  <div class="p-tag-list">
+                    @for (tag of tags; track tag) {
+                      <p-tag
+                        [value]="tag.label"
+                        class="p-highlight"
+                      >
+                      </p-tag>
+                    }
+                  </div>
+                </div>
+              }
+            </ng-template>
+            <p>{{ element.text }}</p>
+            <ng-template pTemplate="footer">
+              <p-button
+                [label]="element.button1Label"
+                [outlined]="true"
+                (click)="clickBtn()"
+              ></p-button>
+              <p-button
+                [label]="element.button2Label"
+                (click)="clickBtn()"
+              ></p-button>
+            </ng-template>
+          </p-card>
+        </ng-template>
+      </p-carousel>
+    </div>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

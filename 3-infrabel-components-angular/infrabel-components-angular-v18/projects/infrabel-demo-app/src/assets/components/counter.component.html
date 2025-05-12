@@ -1,0 +1,93 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+
+  <!-- Input Text -->
+  <demo-page-title subtitle></demo-page-title>
+
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="value"
+      inputId="horizontal"
+      styleClass="p-inputnumber--small"
+    />
+  </div>
+
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueFloat"
+      inputId="horizontal2"
+      [step]="0.25"
+    />
+  </div>
+
+  <h3 class="section-title --subtitle">Limited counter</h3>
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueLimit1"
+      inputId="horizontal3"
+      [min]="minValue"
+      [max]="maxValue"
+      styleClass="p-inputnumber--small"
+    />
+  </div>
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueLimit2"
+      inputId="horizontal4"
+      [min]="minValue"
+      [max]="maxValue"
+      [step]="0.25"
+    />
+  </div>
+
+  <h3 class="section-title --subtitle">States</h3>
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueDirty"
+      class="ng-invalid ng-dirty"
+      inputId="horizontal5"
+      [step]="0.25"
+      styleClass="p-inputnumber--small"
+    />
+  </div>
+
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueDisable"
+      [disabled]="true"
+      inputId="horizontal6"
+      [step]="0.25"
+      styleClass="p-inputnumber--small"
+    ></p-inputNumber>
+  </div>
+
+  <h3 class="section-title --subtitle">Stepped Counter</h3>
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="ValueStep"
+      inputId="horizontal6"
+      [step]="5"
+      styleClass="p-inputnumber--small"
+    ></p-inputNumber>
+  </div>
+
+  <div class="section-box">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueBiggerStep"
+      inputId="horizontal7"
+      [step]="1000"
+    ></p-inputNumber>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>
