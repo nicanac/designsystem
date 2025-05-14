@@ -35,6 +35,7 @@ import { InputTextareaModule } from 'primeng/inputtextarea';
 import { Button } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'edit-form-group',
@@ -55,6 +56,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     TranslocoDirective,
     LowerCasePipe,
     LabelTextDirective,
+    DemoPageSourceComponent
   ],
   templateUrl: './edit-form-group.component.html',
   styleUrls: ['./edit-form-group.component.scss'],

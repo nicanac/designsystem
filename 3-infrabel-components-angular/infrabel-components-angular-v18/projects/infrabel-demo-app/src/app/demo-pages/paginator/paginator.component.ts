@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'app-paginator',
   standalone: true,
-  imports: [DemoPageTitleComponent, PaginatorDirective, PaginatorModule],
+  imports: [DemoPageTitleComponent, PaginatorDirective, PaginatorModule,DemoPageSourceComponent],
   templateUrl: './paginator.component.html',
   styleUrl: './paginator.component.scss',
 })

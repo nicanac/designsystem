@@ -9,7 +9,7 @@ import {
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { SidebarModule } from 'primeng/sidebar';
 import * as lib from '../../../../../infrabel-components-angular/src/public-api';
-
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 interface FooterLink {
   link?: string;
   label: string;
@@ -50,6 +50,7 @@ interface InfMenuItem {
     lib.LanguageSwitchComponent,
     lib.ThemeSwitchComponent,
     lib.AppnameLogoComponent,
+    DemoPageSourceComponent
   ],
   templateUrl: './app-layout-centered-page.component.html',
   styleUrl: './app-layout-centered-page.component.scss'

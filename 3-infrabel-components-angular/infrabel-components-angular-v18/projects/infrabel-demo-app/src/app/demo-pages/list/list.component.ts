@@ -3,11 +3,12 @@ import { AvatarModule } from 'primeng/avatar';
 import { Button } from 'primeng/button';
 import { CheckboxModule } from 'primeng/checkbox';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-list',
   standalone: true,
-  imports: [DemoPageTitleComponent, CheckboxModule, AvatarModule, Button],
+  imports: [DemoPageTitleComponent, CheckboxModule, AvatarModule, Button, DemoPageSourceComponent],
   templateUrl: './list.component.html',
   styleUrl: './list.component.scss',
 })

@@ -11,6 +11,7 @@ import {
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-search-bar-big',
@@ -23,6 +24,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     FormsModule,
     OverlayDirective,
     TranslocoDirective,
+    DemoPageSourceComponent
   ],
   templateUrl: './search-bar.component.html',
   styleUrl: './search-bar.component.scss',

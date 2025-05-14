@@ -1,0 +1,139 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box">
+    <p-dropdown
+      #host1
+      [infOverlay]="host1"
+      [autofocusFilter]="false"
+      [options]="cities"
+      [(ngModel)]="selectedCity1"
+      placeholder="Select a City"
+      optionLabel="name"
+    ></p-dropdown>
+  </div>
+  <div class="section-box">
+    <p-dropdown
+      #host2
+      [infOverlay]="host2"
+      [options]="cities"
+      [(ngModel)]="cities[1]"
+      [disabled]="true"
+      optionLabel="name"
+    ></p-dropdown>
+  </div>
+
+  <h3 class="section-title --subtitle">Country</h3>
+  <div class="section-box --large">
+    <p-dropdown
+      #host3
+      [infOverlay]="host3"
+      [options]="countries"
+      [(ngModel)]="selectedCountry"
+      optionLabel="name"
+      placeholder="Select a Country"
+    >
+      <ng-template pTemplate="selectedItem">
+        @if (selectedCountry) {
+          <div class="flex align-items-center gap-2">
+            <span
+              [class]="'mr-s flag flag-' + selectedCountry.code.toLowerCase()"
+            ></span>
+            <div>{{ selectedCountry.name }}</div>
+          </div>
+        }
+      </ng-template>
+      <ng-template
+        let-country
+        pTemplate="item"
+      >
+        <div class="flex align-items-center gap-2">
+          <span [class]="'mr-s flag flag-' + country.code.toLowerCase()"></span>
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-dropdown>
+  </div>
+  <h3 class="section-title --subtitle">Search list</h3>
+  <div class="section-box --large">
+    <p-dropdown
+      #host4
+      [infOverlay]="host4"
+      [options]="countries"
+      [(ngModel)]="selectedCountry1"
+      optionLabel="name"
+      [filter]="true"
+      filterBy="name"
+      placeholder="Select a Country"
+    >
+      <ng-template
+        pTemplate="selectedItem"
+        let-selectedOption
+      >
+        <div class="flex align-items-center gap-2">
+          <span
+            [class]="'mr-s flag flag-' + selectedCountry1.code.toLowerCase()"
+          ></span>
+          <div>{{ selectedOption.name }}</div>
+        </div>
+      </ng-template>
+      <ng-template
+        let-country
+        pTemplate="item"
+      >
+        <div class="flex align-items-center gap-2">
+          <span [class]="'mr-s flag flag-' + country.code.toLowerCase()"></span>
+          <div>{{ country.name }}</div>
+        </div>
+      </ng-template>
+    </p-dropdown>
+  </div>
+
+  <h3 class="section-title --subtitle">Multiselect dropdown</h3>
+  <div class="section-box">
+    <p-multiSelect
+      #host5
+      [infOverlay]="host5"
+      [options]="countriesDisabledItem"
+      [(ngModel)]="selectedItemMulti"
+      placeholder="Select a City"
+      optionLabel="name"
+      [showHeader]="false"
+    >
+      <ng-template
+        let-country
+        pTemplate="item"
+      >
+        <label class="flex align-items-center gap-2">
+          {{ country.name }}
+        </label>
+      </ng-template>
+    </p-multiSelect>
+  </div>
+
+  <div class="section-box">
+    <p-multiSelect
+      #host6
+      [infOverlay]="host6"
+      [options]="countries"
+      [(ngModel)]="selectedItemMulti1"
+      placeholder="Select a City"
+      [disabled]="true"
+      optionLabel="name"
+      [showHeader]="false"
+    >
+      <ng-template
+        let-country
+        pTemplate="item"
+      >
+        <label class="flex align-items-center gap-2">
+          {{ country.name }}
+        </label>
+      </ng-template>
+    </p-multiSelect>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

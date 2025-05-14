@@ -18,7 +18,7 @@ import {
   InputWrapperComponent,
   StepperDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
-
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 /**
  * StepperComponent is a component based on PrimeNG's StepperModule that
@@ -27,6 +27,7 @@ import {
  *  - A circle stepper with form inputs and validation
  *  - A vertical stepper with form inputs and validation
  */
+
 @Component({
   selector: 'demo-stepper',
   standalone: true,
@@ -41,6 +42,7 @@ import {
     InputWrapperComponent,
     CircleStepperComponent,
     StepperDirective,
+    DemoPageSourceComponent
   ],
   templateUrl: './stepper.component.html',
   styleUrl: './stepper.component.scss',

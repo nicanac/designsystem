@@ -1,0 +1,67 @@
+<ng-container *transloco="let t"
+  ><section class="demo-section">
+    <h2 class="section-title">Indicators</h2>
+
+    <demo-page-title subtitle></demo-page-title>
+
+    <div class="section-box --large">
+      <div class="p-progressBar-wrapper">
+        <p-progressBar [value]="number"></p-progressBar>
+        <label>{{ t('infrabel.loadingInProgress') }}</label>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="p-progressBar-wrapper">
+        <p-progressBar
+          [showValue]="false"
+          [value]="number"
+        ></p-progressBar>
+        <label>{{ t('infrabel.loadingInProgress') }}</label>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="p-progressBar-wrapper">
+        <p-progressBar
+          [showValue]="false"
+          [value]="number"
+        ></p-progressBar>
+      </div>
+    </div>
+
+    <h3 class="section-title --subtitle">Undeterminate loading (2 ways)</h3>
+    <div class="section-box --large">
+      <div class="p-progressBar-wrapper">
+        <inf-loader [loadingText]="t('infrabel.loadingInProgress')" />
+        <br /><br />
+
+        <p-progressBar
+          mode="indeterminate"
+          [value]="50"
+        ></p-progressBar>
+        <label>{{ t('infrabel.loadingInProgress') }}</label>
+      </div>
+    </div>
+
+    <h3 class="section-title --subtitle">Fixed values</h3>
+    <div class="section-box">
+      <div class="p-progressBar-wrapper">
+        <p-progressBar [value]="50"></p-progressBar>
+        <label>{{ t('infrabel.loadingInProgress') }}</label>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <p-progressBar
+        [showValue]="false"
+        [value]="50"
+      ></p-progressBar>
+    </div>
+
+    <h3 class="section-title --subtitle">Source Code</h3>
+    <div class="section-box --large p-0 bg-transparent border-transparent">
+      <inf-demo-page-source-component></inf-demo-page-source-component>
+    </div>
+  </section>
+</ng-container>

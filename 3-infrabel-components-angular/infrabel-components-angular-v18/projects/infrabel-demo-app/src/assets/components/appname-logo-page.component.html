@@ -1,0 +1,37 @@
+<section class="demo-section">
+  <h2 class="section-title">Visuals & Media</h2>
+
+  <h3 class="section-title --subtitle">Appname logo - Responsive</h3>
+  <div class="section-box --large">
+    <inf-appname-logo [title]="app.title" [shortTitle]="app.short" [acroTitle]="app.code"></inf-appname-logo>
+  </div>
+
+  <h3 class="section-title --subtitle">Long & Short</h3>
+
+  <div class="section-box">
+    <inf-appname-logo [title]="app.title"></inf-appname-logo>
+  </div>
+  <div class="section-box">
+    <inf-appname-logo [shortTitle]="app.short"></inf-appname-logo>
+  </div>
+
+  <h3 class="section-title --subtitle">Acronym</h3>
+  <div class="section-box --large">
+    <inf-appname-logo [showLogoAcro]="true" [title]="app.title" [acroTitle]="app.code"></inf-appname-logo>
+  </div>
+
+  <h3 class="section-title --subtitle">Coloured variations</h3>
+  <div class="section-box">
+    <inf-appname-logo [title]="app.title" logoColor="var(--theme-functional-warning)"></inf-appname-logo>
+  </div>
+  <div class="section-box">
+    <inf-appname-logo [shortTitle]="app.short" logoColor="var(--theme-functional-warning)"></inf-appname-logo>
+  </div>
+  <div class="section-box">
+    <inf-appname-logo [acroTitle]="app.code" logoColor="var(--theme-functional-warning)"></inf-appname-logo>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

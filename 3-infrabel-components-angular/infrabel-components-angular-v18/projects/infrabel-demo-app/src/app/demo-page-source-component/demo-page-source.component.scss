@@ -1,0 +1,41 @@
+:host{
+    width: 100%;
+}
+.copy-button{
+    position: absolute;
+    top: 13px;
+    right: var(--spacing-l);
+}
+
+
+.p-tabview-nav {
+    padding-left: 0;
+    margin-top: 0;
+    list-style: none;
+ 
+ li a  {
+    cursor: pointer;
+ }
+}
+
+.codesnippets-container {
+    position: relative;
+    background-color: var(--theme-bg-page-lvl-70);
+    border-radius: var(--radius-s);
+    border: var(--theme-border-divider) 1px solid;
+    
+    pre {
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+    pre code {
+        display: block;
+        width: 100%;
+        font-size: 14px;
+        padding-left: 0;
+        padding-right: 0;
+        max-height: 600px;
+    }
+  }
+

@@ -8,6 +8,7 @@ import {
   ShoppingBasketItem,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'sb-template',
@@ -20,6 +21,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     Button,
     FormsModule,
     TranslocoDirective,
+    DemoPageSourceComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -9,13 +9,14 @@ import {
   Tag,
   TagSetEditComponent,
 } from '../../../../../infrabel-components-angular/src/public-api';
-
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 /**
  * TabsComponent is a component that demonstrates the usage of PrimeNG's TabViewModule.
  * Different states and styles of tabs are implemented such as the standard dynamic
  * tabs, tab disabled state, multiple tabs with a scroll option to display the complete list,
  * tabs with icons, delete option, tags in the name and a function to dynamically add a tab.
  */
+
 @Component({
   selector: 'demo-tabs',
   standalone: true,
@@ -27,6 +28,7 @@ import {
     AddTabDirective,
     ChipModule,
     TabViewDirective,
+    DemoPageSourceComponent
   ],
   templateUrl: './tabs.component.html',
   styleUrl: './tabs.component.scss',

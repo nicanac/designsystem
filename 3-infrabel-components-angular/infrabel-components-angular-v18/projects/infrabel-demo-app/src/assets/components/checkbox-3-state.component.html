@@ -1,0 +1,79 @@
+<section class="demo-section">
+  <h2 class="section-title">Form elements</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large">
+    <p-table [value]="products" [(selection)]="selectedProducts" dataKey="id">
+      <ng-template pTemplate="header">
+        <tr>
+          <th style="width: 4rem">
+            <inf-table-tristate-checkbox />
+          </th>
+          <th>Name</th>
+          <th>Price</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-product>
+        <tr>
+          <td>
+            <p-tableCheckbox [value]="product" />
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.price }}</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p-triStateCheckbox [(ngModel)]="firstListPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Apple"></p-triStateCheckbox>
+      <p-triStateCheckbox [(ngModel)]="secondListPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Banana"></p-triStateCheckbox>
+      <p-triStateCheckbox [(ngModel)]="thirdListPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Cherry"></p-triStateCheckbox>
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <p-triStateCheckbox [(ngModel)]="firstPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+      checkboxFalseIcon="far fa-sharp fa-hyphen"></p-triStateCheckbox>
+  </div>
+  <div class="section-box --large">
+    <div class="p-checkbox-list">
+      <p-triStateCheckbox [(ngModel)]="thirdPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Disabled indeterminate"
+        [disabled]="true"></p-triStateCheckbox>
+      <p-triStateCheckbox [(ngModel)]="fourthPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Disabled checked" [disabled]="true"></p-triStateCheckbox>
+      <p-triStateCheckbox [(ngModel)]="fifthPartiallyCheckboxChecked" checkboxTrueIcon="far fa-check"
+        checkboxFalseIcon="far fa-sharp fa-hyphen" label="Disabled unchecked" [disabled]="true"></p-triStateCheckbox>
+    </div>
+  </div>
+
+  <div class="section-box --large">
+    <form [formGroup]="form" (ngSubmit)="onSubmitFlowers()">
+      <inf-input-wrapper labelText="Select some flowers" labelFor="flowerSelector"
+        errorText="Uhoh! You should select something" [isCustomDirty]="form.controls['flowers'].dirty"
+        [isCustomValid]="form.controls['selectedFlowers'].valid">
+        <div class="p-checkbox-list" formArray="'flowers'">
+          <div *ngFor="let control of getControls()" [formGroup]="control">
+            <p-triStateCheckbox formControlName="checkbox" [label]="control.controls['text'].value"
+              checkboxTrueIcon="far fa-check" checkboxFalseIcon="far fa-sharp fa-hyphen"></p-triStateCheckbox>
+          </div>
+        </div>
+      </inf-input-wrapper>
+
+      <div class="button-group">
+        <p-button type="submit" [disabled]="!form.valid">
+          Submit
+        </p-button>
+      </div>
+      <span>Submitted flowers: {{ submittedFlowers.join(', ') }}</span>
+    </form>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

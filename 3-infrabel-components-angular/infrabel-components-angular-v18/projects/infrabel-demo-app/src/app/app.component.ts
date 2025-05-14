@@ -9,6 +9,7 @@ import { DemoMenuComponent } from './demo-menu/demo-menu.component';
 import { InfUtils } from '../../../infrabel-components-angular/src/public-api';
 import { DOCUMENT } from '@angular/common';
 import { ConfigService, Environment } from './services/config.service';
+import { DomInjectorService } from './demo-page-source-component/inject-source.service';
 export const envMapper = {
   [Environment.DEV]: lib.EnvironmentGroup.DEV,
   [Environment.INT]: lib.EnvironmentGroup.DEV,
@@ -47,10 +48,11 @@ export class AppComponent {
     @Inject(DOCUMENT) private document: Document,
     private renderer: Renderer2,
     private config: ConfigService,
+    private domInjector: DomInjectorService,
   ) {
     InfUtils.handleInputFocus(this.document, this.renderer);
     this.envName = this.config.envName;
     this.envGroup = envMapper[this.envName];
-  }
+  } 
 }
 

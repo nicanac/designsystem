@@ -3,6 +3,7 @@ import { ProgressBarModule } from 'primeng/progressbar';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
 import { LoaderComponent } from '../../../../../infrabel-components-angular/src/public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-progress-bar',
@@ -12,6 +13,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     DemoPageTitleComponent,
     LoaderComponent,
     TranslocoDirective,
+    DemoPageSourceComponent
   ],
   templateUrl: './progress-bar.component.html',
   styleUrl: './progress-bar.component.scss',

@@ -5,11 +5,12 @@ import {
   ToastComponent,
   ToastSeverity,
 } from '../../../../../infrabel-components-angular/src/public-api';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'toasterpage',
   standalone: true,
-  imports: [ToastComponent, Button, DemoPageTitleComponent],
+  imports: [ToastComponent, Button, DemoPageTitleComponent, DemoPageSourceComponent],
   templateUrl: './toasterpage.component.html',
   styleUrl: './toasterpage.component.css',
 })

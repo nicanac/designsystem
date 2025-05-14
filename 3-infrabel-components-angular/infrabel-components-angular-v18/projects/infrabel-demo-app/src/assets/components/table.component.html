@@ -1,0 +1,690 @@
+<section class="demo-section">
+  <h2 class="section-title">List & Tables</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box --large --extended --transparent">
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Product</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Time</th>
+          <th>Participants</th>
+          <th>Action</th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-users
+      >
+        <tr>
+          <td>
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td class="cell--shrink">
+            <div class="flex-align-center gap-l">
+              <p-button
+                label="Button"
+                [outlined]="true"
+              ></p-button>
+              <p-button label="Button"></p-button>
+
+              <button
+                pButton
+                class="tooltip-icon"
+                pTooltip="Plain Tooltip Text"
+                tooltipPosition="top"
+                label="?"
+                tooltipEvent="focus"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <h3 class="section-title --subtitle">Select and Sortings</h3>
+
+  <div class="section-box --large --extended --transparent">
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>
+            <inf-table-tristate-checkbox />
+          </th>
+          <th pSortableColumn="prod">
+            Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat">
+            Status&nbsp;<p-sortIcon field="stat"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc">
+            Location&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time">
+            Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user">
+            Participants&nbsp;<p-sortIcon field="user"></p-sortIcon>
+          </th>
+          <th pSortableColumn="action">
+            Action&nbsp;<p-sortIcon field="action"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-users
+      >
+        <tr>
+          <td class="cell--shrink">
+            <p-tableCheckbox [value]="users"></p-tableCheckbox>
+          </td>
+          <td>
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td class="cell--shrink">
+            <div class="flex-align-center gap-l">
+              <p-button
+                label="Button"
+                [outlined]="true"
+              ></p-button>
+              <p-button label="Button"></p-button>
+
+              <button
+                pButton
+                class="tooltip-icon"
+                pTooltip="Plain Tooltip Text"
+                tooltipPosition="top"
+                label="?"
+                tooltipEvent="focus"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <h3 class="section-title --subtitle">Responsive columns removal</h3>
+
+  <div class="section-box --large --extended --transparent">
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>
+            <inf-table-tristate-checkbox />
+          </th>
+          <th>Product</th>
+          <th class="max-tablet:hidden">Status</th>
+          <th class="max-desktop:hidden">Location</th>
+          <th class="max-large:hidden">Time</th>
+          <th class="max-large:hidden">Participants</th>
+          <th>Action</th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-users
+      >
+        <tr>
+          <td class="cell--shrink">
+            <p-tableCheckbox [value]="users"></p-tableCheckbox>
+          </td>
+          <td>
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td class="max-tablet:hidden">
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td class="max-desktop:hidden">
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td class="max-large:hidden">
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td class="max-large:hidden">
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td class="cell--shrink">
+            <div class="flex-align-center gap-l">
+              <p-button
+                class="max-tablet:hidden"
+                label="Button"
+                [outlined]="true"
+              ></p-button>
+              <p-button label="Button"></p-button>
+
+              <button
+                pButton
+                class="tooltip-icon"
+                pTooltip="Plain Tooltip Text"
+                tooltipPosition="top"
+                label="?"
+                tooltipEvent="focus"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <h3 class="section-title --subtitle">Sticky columns</h3>
+
+  <div class="section-box --large --extended --transparent">
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="cell--shrink cell--sticky">
+            <inf-table-tristate-checkbox />
+          </th>
+          <th
+            class="cell--shrink cell--sticky"
+            pSortableColumn="prod"
+          >
+            Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat">
+            Status&nbsp;<p-sortIcon field="stat"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc">
+            Location&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time">
+            Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user">
+            Participants&nbsp;<p-sortIcon field="user"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat2">
+            Status&nbsp;<p-sortIcon field="stat2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc2">
+            Location&nbsp;<p-sortIcon field="loc2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time2">
+            Time&nbsp;<p-sortIcon field="time2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user2">
+            Participants&nbsp;<p-sortIcon field="user2"></p-sortIcon>
+          </th>
+          <th
+            class="cell--shrink cell--sticky"
+            pSortableColumn="action"
+          >
+            Action&nbsp;<p-sortIcon field="action"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-users
+      >
+        <tr>
+          <td class="cell--shrink cell--sticky">
+            <p-tableCheckbox [value]="users"></p-tableCheckbox>
+          </td>
+          <td class="cell--shrink cell--sticky">
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td class="cell--shrink cell--sticky">
+            <div class="flex-align-center gap-l">
+              <p-button
+                label="Button"
+                [outlined]="true"
+              ></p-button>
+              <p-button label="Button"></p-button>
+
+              <button
+                pButton
+                class="tooltip-icon"
+                pTooltip="Plain Tooltip Text"
+                tooltipPosition="top"
+                label="?"
+                tooltipEvent="focus"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <h3 class="section-title --subtitle">Fixed scrollbar</h3>
+
+  <div class="section-box --large --extended">
+    
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      [infFixedScrollbar]="'var(--theme-bg-page-lvl-100)'"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="cell--shrink ">
+            <inf-table-tristate-checkbox />
+          </th>
+          <th
+            class="cell--shrink "
+            pSortableColumn="prod"
+          >
+            Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat">
+            Status&nbsp;<p-sortIcon field="stat"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc">
+            Location&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time">
+            Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user">
+            Participants&nbsp;<p-sortIcon field="user"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat2">
+            Status&nbsp;<p-sortIcon field="stat2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc2">
+            Location&nbsp;<p-sortIcon field="loc2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time2">
+            Time&nbsp;<p-sortIcon field="time2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user2">
+            Participants&nbsp;<p-sortIcon field="user2"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat3">
+            Status&nbsp;<p-sortIcon field="stat3"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc3">
+            Location&nbsp;<p-sortIcon field="loc3"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time3">
+            Time&nbsp;<p-sortIcon field="time3"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user3">
+            Participants&nbsp;<p-sortIcon field="user3"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="body"
+        let-users
+      >
+        <tr>
+          <td class="cell--shrink ">
+            <p-tableCheckbox [value]="users"></p-tableCheckbox>
+          </td>
+          <td class="cell--shrink ">
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <h3 class="section-title --subtitle">Expandable Row Table</h3>
+
+  <div class="section-box --large --extended --transparent">
+    <p-table
+      infScrollDetect=".p-datatable-wrapper"
+      [value]="users"
+      dataKey="user"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>
+            <inf-table-tristate-checkbox />
+          </th>
+          <th pSortableColumn="prod">
+            Product&nbsp;<p-sortIcon field="prod"></p-sortIcon>
+          </th>
+          <th pSortableColumn="stat">
+            Status&nbsp;<p-sortIcon field="stat"></p-sortIcon>
+          </th>
+          <th pSortableColumn="loc">
+            Location&nbsp;<p-sortIcon field="loc"></p-sortIcon>
+          </th>
+          <th pSortableColumn="time">
+            Time&nbsp;<p-sortIcon field="time"></p-sortIcon>
+          </th>
+          <th pSortableColumn="user">
+            Participants&nbsp;<p-sortIcon field="user"></p-sortIcon>
+          </th>
+          <th pSortableColumn="action">
+            Action&nbsp;<p-sortIcon field="action"></p-sortIcon>
+          </th>
+        </tr>
+      </ng-template>
+
+      <ng-template
+        pTemplate="body"
+        let-users
+        let-expanded="expanded"
+      >
+        <tr>
+          <td class="cell--shrink">
+            <p-tableCheckbox [value]="users"></p-tableCheckbox>
+          </td>
+          <td>
+            <strong>{{ users.prod }}</strong> <br />
+            <small>{{ users.loc }}</small>
+          </td>
+          <td>
+            <p-chip
+              [label]="users.stat"
+              [styleClass]="'p-chip--' + getSeverity(users.stat)"
+            >
+            </p-chip>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-map-location"></i>
+              {{ users.loc }}
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <i class="fa fa-clock-rotate-left"></i>
+              11:27
+            </div>
+          </td>
+          <td>
+            <div class="flex-align-center gap-s">
+              <p-avatar
+                [image]="users.image"
+                shape="circle"
+              ></p-avatar>
+              {{ users.user }}
+            </div>
+          </td>
+          <td class="cell--shrink">
+            <div class="flex-align-center gap-l">
+              <p-button label="Button"></p-button>
+
+              <button
+                type="button"
+                pButton
+                pRipple
+                [pRowToggler]="users"
+                class="p-button-text p-button-rounded p-button-plain"
+                [icon]="expanded ? 'fa fa-chevron-up' : 'fa fa-chevron-down'"
+              ></button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template
+        pTemplate="rowexpansion"
+        let-users
+      >
+        <tr>
+          <td
+            colspan="7"
+            class="py-0 px-l"
+          >
+            <div class="grid pt-l">
+              @for (item of product_data; track $index) {
+                <div
+                  class="flex flex-column gap-s text-xs mb-l pr-s col-6 tablet:col-3"
+                >
+                  <label
+                    class="color-text-light"
+                    for=""
+                  >
+                    <i class="{{ item.iconClass }} mr-s"></i
+                    >{{ item.field }}</label
+                  >
+                  <span
+                    ><strong class="bolder">{{ item.value }}</strong></span
+                  >
+                </div>
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

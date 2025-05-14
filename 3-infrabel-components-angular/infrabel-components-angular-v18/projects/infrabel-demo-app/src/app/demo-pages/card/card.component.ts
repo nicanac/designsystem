@@ -6,12 +6,13 @@ import { ChipModule } from 'primeng/chip';
 import { DatePipe, SlicePipe } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/tag';
-
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 /**
  * CardComponent is a component that creates and display cards elements by using the
  * PrimeNG's CardModule.
  * Different templating options are implemented including usage of chips, tags, date and buttons.
  */
+
 @Component({
   selector: 'demo-card',
   standalone: true,
@@ -23,6 +24,7 @@ import { Tag } from '../../../../../infrabel-components-angular/src/lib/tag-set/
     DatePipe,
     RouterModule,
     SlicePipe,
+    DemoPageSourceComponent
   ],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss',

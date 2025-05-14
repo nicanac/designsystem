@@ -18,6 +18,7 @@ import {
   DatesValidatorService,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-date-picker',
@@ -32,6 +33,7 @@ import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.co
     DatesBetweenDirective,
     DatesRangeDirective,
     JsonPipe,
+    DemoPageSourceComponent
   ],
   providers: [DatesValidatorService],
   templateUrl: './date-time-picker.component.html',

@@ -11,6 +11,7 @@ import {
   SwipeDirective,
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { AccordionModule } from 'primeng/accordion';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'demo-sheet-dialog',
@@ -26,6 +27,7 @@ import { AccordionModule } from 'primeng/accordion';
     CheckboxModule,
     ScrollDetectDirective,
     InputWrapperComponent,
+    DemoPageSourceComponent
   ],
   templateUrl: './sheet-dialog.component.html',
   styleUrl: './sheet-dialog.component.scss',

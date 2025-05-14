@@ -22,6 +22,7 @@ import {
 } from '../../../../../infrabel-components-angular/src/public-api';
 import { of } from 'rxjs';
 import { TranslocoModule } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'table-filter-page',
@@ -46,7 +47,8 @@ import { TranslocoModule } from '@jsverse/transloco';
     TableFilterComponent,
     InfTableActionComponent,
     TableHeaderComponent,
-    TranslocoModule
+    TranslocoModule,
+    DemoPageSourceComponent
   ],
   providers: [MessageService, FilterService],
 })

@@ -8,6 +8,7 @@ import {
   PushNotificationsComponent,
 } from '../../../../../../../infrabel-components-angular/src/public-api';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({
   selector: 'notifications-template',
@@ -20,6 +21,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
     FormsModule,
     LinkComponent,
     TranslocoDirective,
+    DemoPageSourceComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
