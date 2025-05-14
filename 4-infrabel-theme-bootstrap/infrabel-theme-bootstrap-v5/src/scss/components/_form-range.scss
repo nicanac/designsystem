@@ -1,0 +1,254 @@
+@mixin input-range-thumb {
+    position: relative;
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    background-color: var(--range-thumb-surface);
+    border: solid 2px var(--range-thumb-stroke);
+    border-radius: 50%;
+    z-index: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    appearance: none;
+    margin-top: -.6rem;
+
+    &:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+
+}
+
+@mixin input-range-track {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: var(--range-radius);
+}
+
+.form-range-container {
+    @include input-range-slider-variables;
+    
+    position: relative;
+    display: block;
+    margin-left: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
+    margin-right: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
+
+    &::before,
+    &::after {
+      content:'';
+      position: absolute;
+      top: 0;
+      display: block;
+      width: calc(#{var(--range-offset)} - (#{var(--range-thumb-size)} / 2));
+      height: var(--range-size);
+      background-color: var(--range-surface);
+    }
+    
+    &::before {
+        right: 100%;
+        border-top-left-radius: var(--range-radius);
+        border-bottom-left-radius: var(--range-radius);
+    }
+
+    &::after {
+        right: auto;
+        left: 100%;
+        border-top-right-radius: var(--range-radius);
+        border-bottom-right-radius: var(--range-radius);
+    }
+
+
+    &:has(.form-range-track[style*="left: 0%"]) {
+      &::before {
+        background-color: var(--range-track-surface);
+      }
+    }
+
+    &:has(.form-range-thumb[style*="left: 100%"]) {
+      &::after {
+        background-color: var(--range-track-surface);
+      }
+    }
+}
+
+.form-range {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: var(--range-size);
+    border-radius: 0;
+    background-color: var(--range-surface);
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    transform: translate(0);
+
+    & ~ .form-range {
+        position: absolute;
+        background-color: transparent;
+        transform: translateY(-3px);
+    }
+}
+
+.form-range-track {
+    position: absolute;
+    height: var(--range-size);
+    background: var(--range-track-surface);
+    border-radius: 0;
+    top: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.form-range::-webkit-slider-runnable-track { @include input-range-track; }
+.form-range::-moz-range-track {  @include input-range-track; }
+.form-range::-ms-track { @include input-range-track; }
+
+.form-range::-webkit-slider-thumb {
+ @include input-range-thumb; 
+}
+
+.form-range:focus::-webkit-slider-thumb {
+    outline: none;
+    box-shadow: none;
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+   @include button-focus;
+}
+
+.form-range::-moz-range-thumb {
+    @include input-range-thumb;
+    background-color: transparent;
+    border-color: transparent; 
+}
+.form-range-thumb {
+    @include input-range-thumb;
+    position: absolute;
+    top: -1px;
+    z-index: 1;
+    pointer-events: none;
+    
+    .tooltip {
+        position: absolute;
+        top: -5.4rem;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        line-height: 1;
+        border-radius: var(--radius-m);
+        pointer-events: none !important;
+        opacity: 0;
+    }
+}
+
+.form-range-container:has(.form-range-min:focus-visible),
+.form-range-container:has(.form-range-thumb-min.--dragging) {
+    .form-range-tooltip-min  {
+        opacity: 1!important;
+    }
+}
+
+.form-range-container:has(.form-range-max:focus-visible),
+.form-range-container:has(.form-range-thumb-max.--dragging) {
+    .form-range-tooltip-max  {
+        opacity: 1!important;
+    }
+}
+
+.form-range:focus::-moz-range-thumb {
+    outline: none;
+    box-shadow: none;
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+    @include button-focus;
+}
+
+
+
+.form-range-steps {
+    position: relative;
+    display: flex;
+    margin-left: calc( #{var(--range-thumb-size)} / 2);
+    margin-right: calc( #{var(--range-thumb-size)} / 2);
+    justify-content: space-between;
+    color: var(--range-steps-color);
+    @include text-xs;
+    margin-top: var(--range-steps-offset);
+    user-select: none;
+    pointer-events: none;
+    z-index: 0;
+    height: 2.3rem;
+  
+    .step {
+        position: absolute;
+        top: 0;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xs);
+        width: 1px;
+        overflow: visible;
+        white-space: nowrap;
+    
+        &::before {
+            order: -1;
+            content: "";
+            display: block;
+            width: 1px;
+            height: 0.4rem;
+            background-color: currentColor;
+    
+        }
+    
+        &:empty::before {
+            height: var(--range-size);
+            width: var(--range-size);
+            border-radius: 50%;
+            margin-top: calc(#{var(--range-steps-offset)} * -1);
+            transform: translateY(-100%);
+        }
+    }
+  }
+
+
+// Disabled form range
+.form-range:disabled {
+    background-color: var(--range-track-disabled-surface);
+    pointer-events: none;
+
+    &::-webkit-slider-thumb {
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);
+        pointer-events: none;  
+    }
+
+    &::-moz-range-thumb {
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);
+        pointer-events: none;  
+    }
+}
+
+.form-range-container:has(input:disabled) {
+    &::before,
+    &::after {
+        background-color: var(--range-track-disabled-surface);
+    }
+
+    .form-range-thumb {
+        border-color: var(--range-thumb-disabled-stroke);
+        background-color: var(--range-thumb-disabled-surface);  
+        pointer-events: none;
+    }
+
+    .form-range-steps {
+        color: var(--range-steps-disabled-color);
+      }
+}
