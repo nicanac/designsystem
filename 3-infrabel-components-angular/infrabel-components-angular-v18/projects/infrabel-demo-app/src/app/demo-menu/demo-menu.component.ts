@@ -13,6 +13,7 @@ import { MenuItem, SharedModule } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { Menu, MenuModule } from 'primeng/menu';
 import {
+  foundationRoutes,
   visualsMediaRoutes,
   actionRoutes,
   formRoutes,
@@ -85,6 +86,10 @@ export class DemoMenuComponent implements AfterViewInit {
           url: './documentation',
           statusClass: 2,
         }],
+      },
+      {
+        label: '🏛️ ' + this.translocoService.translate('app.foundations'),
+        items: this.mapRoutes(foundationRoutes),
       },
       {
         label: '📷 ' + this.translocoService.translate('app.visuals'),
