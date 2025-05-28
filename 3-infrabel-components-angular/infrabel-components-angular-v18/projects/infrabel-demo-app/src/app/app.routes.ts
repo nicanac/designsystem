@@ -14,6 +14,7 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
+  ColorsPageComponent,
   CounterComponent,
   DateTimePickerComponent,
   DemoActionMenuComponent,
@@ -76,6 +77,15 @@ export enum StatusClass {
   TO_VALIDATE,
   VALIDATED,
 }
+
+export const foundationRoutes: Routes = [
+  {
+    path: 'colors',
+    component: ColorsPageComponent,
+    title: 'Colors',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'colors-page.component' },
+  }
+];
 
 export const visualsMediaRoutes: Routes = [
   {
@@ -512,7 +522,7 @@ export const routes: Routes = [
     title: 'Design System',
   },
 
-  ...navigationRoutes,
+  ...foundationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,

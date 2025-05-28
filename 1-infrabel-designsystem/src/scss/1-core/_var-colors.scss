@@ -1,9 +1,9 @@
 :root {
   // Main
   // ----------------------------------------------------------------
-  --color-blue: #025697;
-  --color-blue-dark: #213a53;
-  --color-cyan: #02bcf0;
+  // --color-blue: #025697;
+  // --color-blue-dark: #213a53;
+  // --color-cyan: #02bcf0;
 
   // Decorative
   // ----------------------------------------------------------------
@@ -57,13 +57,91 @@
   --color-disabled: #565B61;
   --color-disabled-light: #999999;
   
+
+
+  // ----------------------------------------------------------------
+  // R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
+  // ----------------------------------------------------------------
+  // ----------------------------------------------------------------
+  // R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
+  // ----------------------------------------------------------------
+
+  
+  // Blue Wheel
+  // ----------------------------------------------------------------
+  --newcolor-blue-50: #f9fbfd;  //Light BG 0.5
+  --newcolor-blue-100: #f2f7fa;
+  --newcolor-blue-200: #D6E9F5;
+  
+  --newcolor-blue-600: #0779CF;
+  --newcolor-blue-700: #025697; // Brand blue
+  --newcolor-blue-800: #034184;
+  --newcolor-blue-900: #213a53;
+  
+  // CyanBlue Wheel
+  // ----------------------------------------------------------------
+  --newcolor-cyanblue-50: #DDF5FD;
+  --newcolor-cyanblue-100: #C8F3FF;
+  --newcolor-cyanblue-200: #95E7FD;
+  --newcolor-cyanblue-300: #73D4FE;
+  --newcolor-cyanblue-400: #02bcf0; // Brand cyan
+  --newcolor-cyanblue-500: #09A6D3;
+  --newcolor-cyanblue-600: #1091B6;
+  --newcolor-cyanblue-700: #187C9A;
+  --newcolor-cyanblue-800: #1F667D;
+  --newcolor-cyanblue-900: #25505F;
+  --newcolor-cyanblue-950: #2D3B43;
+    
+  // Grey Wheel
+  // ----------------------------------------------------------------
+  --newcolor-grey-100: #f2f2f2;
+  --newcolor-grey-200: #dfdfdf;
+  --newcolor-grey-300: #B4B3B3;
+  --newcolor-grey-400: #A4A4A4;
+  --newcolor-grey-500: #717171;
+  --newcolor-grey-600: #646768;
+  --newcolor-grey-700: #41464D;
+  --newcolor-grey-800: #33363C; //Dark BG 0.5
+  --newcolor-grey-900: #2D2E33;
+  --newcolor-grey-950: #232325;
+
+
+  // Green Wheel
+  // ----------------------------------------------------------------
+  --newcolor-green-100: #F5F8F5;
+  --newcolor-green-400: #00bd6a;
+  --newcolor-green-600: #2e7d32;
+  --newcolor-green-900: #20322C;
+
+  // Orange Wheel
+  // ----------------------------------------------------------------
+  --newcolor-orange-100: #FDF8F5;
+  --newcolor-orange-400: #ff9800;
+  --newcolor-orange-600: #d04900;
+  --newcolor-orange-900: #2C2523;
+
+  // Red Wheel
+  // ----------------------------------------------------------------
+  --newcolor-red-100: #FFF7F8;
+  --newcolor-red-400: #fe5d79;
+  --newcolor-red-600: #da1717;
+  --newcolor-red-900: #39292D;
+
   // Binary
   // ----------------------------------------------------------------
   --color-white: white;
   --color-black: black;
-
+  
+  // Main colors
+  // ----------------------------------------------------------------
+  --color-cyan: var(--newcolor-cyanblue-400);
+  --color-blue: var(--newcolor-blue-700);
+  --color-blue-dark: var(--newcolor-blue-900);
+  --color-medium-grey: var(--newcolor-grey-400);
+  
   // Environement
   // ----------------------------------------------------------------
   --env-color: var(--color-cyan);
   --env-opacity: 0;
+ 
 }
