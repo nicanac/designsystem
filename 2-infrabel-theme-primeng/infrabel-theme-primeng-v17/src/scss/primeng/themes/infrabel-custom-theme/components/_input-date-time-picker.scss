@@ -364,7 +364,7 @@ p-calendar {
             top: 0;
             left: calc($calendarPadding * -1);
             bottom: 0;
-            border-left: solid var(--theme-border-divider) 1px;
+            border-left: solid var(--theme-border) 1px;
           }
         }
 
@@ -412,7 +412,7 @@ p-calendar {
       top: 50%;
       right: 1.2rem;
       transform: translate(0, -50%);
-      color: var(--theme-text-subdued);
+      color: var(--theme-text-muted);
       pointer-events: none;
     }
     &:has(input:hover, input:focus, input:focus-visible) .p-calendar::after {
@@ -460,7 +460,7 @@ p-calendar .p-datepicker {
       margin-top: var(--spacing-s);
       padding: var(--spacing-m) 0 0 0 ;
       user-select: none;
-      border-top: solid var(--theme-border-divider) 1px;
+      border-top: solid var(--theme-border) 1px;
 
       & > div {
           display: block;
@@ -533,7 +533,7 @@ p-calendar .p-monthpicker,
 p-calendar .p-yearpicker {
   margin-top: 0;
   padding-top: calc(#{var(--spacing-s)});
-  border-top: solid var(--theme-border-divider) 1px;
+  border-top: solid var(--theme-border) 1px;
 }
 
 p-calendar .p-monthpicker {

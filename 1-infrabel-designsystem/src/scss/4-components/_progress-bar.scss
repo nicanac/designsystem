@@ -12,7 +12,7 @@ $progressbar_size : 284px;
 @mixin progress-bar-front {
     border: 0 none;
     margin: 0;
-    background: var(--color-cyan);
+    background: var(--newcolor-cyan);
     height: 100%;
     border-radius: 10rem;
 }

@@ -6,7 +6,7 @@
     z-index: 300;
     background-color: var(--theme-menu-surface);
     padding: 0 var(--main-grid-margin);
-    border-bottom: var(--theme-border-divider) solid 1px;
+    border-bottom: var(--theme-border) solid 1px;
 
     a {
         text-decoration: none;
@@ -64,7 +64,7 @@
         flex-shrink: 0;
 
         path {
-            fill: var(--color-cyan);
+            fill: var(--newcolor-cyan);
         }
     }
 

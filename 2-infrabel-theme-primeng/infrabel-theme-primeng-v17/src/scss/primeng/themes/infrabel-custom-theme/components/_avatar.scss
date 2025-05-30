@@ -23,7 +23,7 @@ p-avatar {
     }
 
     &:has(.p-avatar-icon) {
-        background-color: var(--color-cyan);
-        color: var(--color-white)
+        background-color: var(--newcolor-cyan);
+        color: var(--newcolor-white)
     }
 }

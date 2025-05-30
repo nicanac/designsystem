@@ -3,12 +3,12 @@
 $theme-colors: map-extend(
     (
     'logo-primary': (
-        'light': var(--color-cyan),
-        'dark': var(--color-white),
+        'light': var(--newcolor-cyan),
+        'dark': var(--newcolor-white),
     ),
     'logo-secondary': (
-        'light': var(--color-blue),
-        'dark': var(--color-white),
+        'light': var(--newcolor-blue),
+        'dark': var(--newcolor-white),
     ),
   ),
   $theme-colors

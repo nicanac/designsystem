@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
     (
     'paginator-item-active-surface': (
-        'light': var(--color-white),
-        'dark': var(--color-disabled),
+        'light': var(--newcolor-white),
+        'dark': var(--newcolor-disabled),
     )
   ),
   $theme-colors

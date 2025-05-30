@@ -11,7 +11,7 @@
     line-height: normal;
     color: var(--theme-text);
     background: var(--theme-input-surface);
-    border: 1px solid var(--theme-borders);
+    border: 1px solid var(--theme-border-input);
     box-shadow: none;
     appearance: none;
     transition: none;
@@ -79,7 +79,7 @@
             transform: translateY(-50%);
             margin-top: 0;
             pointer-events: none;
-            color: var(--theme-text-subdued);
+            color: var(--theme-text-muted);
         }
 
         &:has(input:disabled) [class*= 'fa'] {

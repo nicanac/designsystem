@@ -25,7 +25,7 @@
     &:has(> .accordion-header .accordion-button:hover),
     &:has(> .accordion-collapse.show),
     &:has(> .accordion-collapse.collapsing) {
-        border-color: var(--theme-border-items-hover);
+        border-color: var(--theme-border2);
 
         .accordion-flush & {
             @include accordion-container( "active");
@@ -117,7 +117,7 @@
     padding-bottom: var(--spacing-l);
     padding-left: var(--spacing-xl);
     padding-right: var(--spacing-xl);
-    border-top: solid var(--theme-borders) 1px;
+    border-top: solid var(--theme-border-input) 1px;
     border-bottom-left-radius: var(--accordion-radius);
     border-bottom-right-radius: var(--accordion-radius);
 
@@ -152,7 +152,7 @@
         }
 
         &:has(> .accordion-header .accordion-button:hover) {
-            border-color: var(--theme-border-divider);
+            border-color: var(--theme-border);
 
             & > .accordion-header .accordion-button {
                 background-color: var(--theme-bg-items-hover-70);
@@ -162,11 +162,11 @@
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                border-color: var(--theme-borders);
-                background-color: var(--theme-bg-page-lvl-50);
+                border-color: var(--theme-border-input);
+                background-color: var(--theme-surface3);
 
                 &::before {
-                    background-color:  var(--theme-borders) !important;
+                    background-color:  var(--theme-border-input) !important;
                     opacity: 1;
                 }
                 
@@ -234,7 +234,7 @@
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
                 @include accordion-container( "active");
-                background-color: var(--theme-bg-page-lvl-70);
+                background-color: var(--theme-card-surface2);
             }
         }
     }

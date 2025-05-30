@@ -7,8 +7,8 @@
     z-index: 100;
     display: block;
     width: var(--demo-side-menu-width);
-    background: var(--theme-bg-page-lvl-100);
-    border-right: var(--theme-border-divider) solid 1px;
+    background: var(--theme-card-surface);
+    border-right: var(--theme-border) solid 1px;
     overflow: hidden;
     
     .menu-scroller {
@@ -52,7 +52,7 @@
         span {
           display: block;
           width: 100%;
-          border-bottom: solid var(--theme-border-divider) 1px;
+          border-bottom: solid var(--theme-border) 1px;
           padding-bottom: var(--spacing-xs);
         }
         
@@ -118,7 +118,7 @@
           top: 50%;
           right: var(--spacing-m);
           transform: translate(0, -50%);
-          border: solid 2px var(--theme-bg-page-lvl-100);
+          border: solid 2px var(--theme-card-surface);
           opacity: 0;
           pointer-events: none;
         }

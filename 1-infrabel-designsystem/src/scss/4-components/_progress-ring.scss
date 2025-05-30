@@ -8,7 +8,7 @@
             transition: 0.15s stroke-dashoffset;
             transform: rotate(-90deg);
             transform-origin: 50% 50%;
-            stroke: var(--color-cyan);
+            stroke: var(--newcolor-cyan);
             fill: transparent;
         }
         .circle-bkg {
@@ -36,6 +36,6 @@
     @include text-xs;
     white-space: nowrap;
     font-weight: 600;
-    color: var(--theme-border-items-hover)
+    color: var(--theme-border2)
 
 }

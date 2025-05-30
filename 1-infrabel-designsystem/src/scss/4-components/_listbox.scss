@@ -186,7 +186,7 @@
 .listbox-item-description {
     @include text-small;
     font-style: italic;
-    color: var(--theme-text-subdued);
+    color: var(--theme-text-muted);
 
     .--file & {
         @include text-xs;

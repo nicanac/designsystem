@@ -34,7 +34,7 @@ p-accordion {
   }
 
   &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
-        border-color: var(--theme-border-items-hover);
+        border-color: var(--theme-border2);
   }
 
   &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
@@ -123,7 +123,7 @@ p-accordion {
   padding-left: var(--spacing-xl);
   padding-right: var(--spacing-xl);
   width: calc(100% + (#{var(--spacing-xl)} * 2));
-  border-top: solid var(--theme-borders) 1px;
+  border-top: solid var(--theme-border-input) 1px;
   border-bottom-left-radius: var(--radius-l);
   border-bottom-right-radius: var(--radius-l);
 
@@ -224,7 +224,7 @@ p-accordion {
     }
     p-accordiontab {
       &:has(.p-accordion-tab-active) + p-accordiontab > .p-accordion-tab {
-          border-color: var(--theme-borders) !important;
+          border-color: var(--theme-border-input) !important;
       }
       & > .p-accordion-tab {
         border-radius: 0;
@@ -232,7 +232,7 @@ p-accordion {
         border-right: 0;
         border-bottom: 0;
         margin-bottom: 0;
-        border-color: var(--theme-border-divider);
+        border-color: var(--theme-border);
         margin-left: calc(#{var(--spacing-xl)} * -1);
         margin-right: calc(#{var(--spacing-xl)} * -1);
         background-color: transparent;
@@ -275,12 +275,12 @@ p-accordion {
         }
 
         &.p-accordion-tab-active {
-          border-color: var(--theme-borders);
-          background-color: var(--theme-bg-page-lvl-50);
+          border-color: var(--theme-border-input);
+          background-color: var(--theme-surface3);
         }
 
         &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
-          border-color: var(--theme-border-divider);
+          border-color: var(--theme-border);
         }
       }
 
@@ -352,7 +352,7 @@ p-accordion {
 
           &.p-accordion-tab-active {
             @include tile-selected;
-            background-color: var(--theme-bg-page-lvl-70);
+            background-color: var(--theme-card-surface2);
           }
         }
         &:last-child > .p-accordion-tab {

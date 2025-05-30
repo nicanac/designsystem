@@ -4,7 +4,7 @@
 
     padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
     margin: 0;
-    background: var(--theme-bg-page-lvl-100);
+    background: var(--theme-card-surface);
     color: var(--theme-text);
     border: none;
     border-radius: var(--radius-l);
@@ -20,7 +20,7 @@
         width: 1.4rem;
         height: 1.4rem;
         border-radius: 0.3rem 0;
-        background-color: var(--theme-bg-page-lvl-100);
+        background-color: var(--theme-card-surface);
         left: 50%;
         bottom: 100%;
         transform: translate(-50%, 50%) rotate(45deg);
@@ -96,7 +96,7 @@
         font-weight: 600;
         
         &:before {
-            background-color: var(--color-cyan);
+            background-color: var(--newcolor-cyan);
         }
     }
     @else if($properties == 'focus'){
@@ -212,7 +212,7 @@
         display: block;
         @include line-clamp(1);
         @include text-xs;
-        color: var(--theme-text-subdued);
+        color: var(--theme-text-muted);
     
         &:not(:last-child) {
           margin-bottom: var(--spacing-s);
@@ -234,7 +234,7 @@
     
     i {
         @include make-circle-icon(3.2rem);
-        background-color: var(--color-cyan);
+        background-color: var(--newcolor-cyan);
         font-size: 1.5rem;
     
         &:not(:only-child) {
@@ -270,7 +270,7 @@
     text-decoration: none;
     align-items: flex-start;
     border-radius: 0;
-    border-bottom: solid var(--theme-border-divider) 1px;
+    border-bottom: solid var(--theme-border) 1px;
 
     &:focus-visible {
         @include button-focus;
@@ -306,5 +306,5 @@
 
 @mixin dropdown-footer {
     margin-top: var(--spacing-s);
-    border-top: solid 1px var(--theme-border-divider);
+    border-top: solid 1px var(--theme-border);
 }

@@ -9,7 +9,7 @@
     align-items: center;
     width: 100%;
     gap: var(--spacing-l);
-    color: var(--color-grey-100);
+    color: var(--newcolor-grey-100);
     border-top: solid 1px var(--theme-footer-border);
 
     &:has(> .footer-information) {
@@ -112,7 +112,7 @@
                 }
 
                 &:focus-visible {
-                    @include button-focus(var(--color-white));
+                    @include button-focus(var(--newcolor-white));
                     border-color: transparent; 
                 }
         }
@@ -130,7 +130,7 @@
         margin: 0;
         padding: 0;
         padding-top: var(--spacing-l);
-        color: var(--color-grey-200);
+        color: var(--newcolor-grey-200);
         @include text-xs;
         line-height: 1.3;
         list-style: none; 
@@ -144,7 +144,7 @@
             display: block;
             height: 1px;
             width: 100%;
-            background-color: var(--color-white);
+            background-color: var(--newcolor-white);
             opacity: .2;
         }
         

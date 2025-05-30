@@ -3,13 +3,13 @@
 $theme-colors: map-extend(
   (
     "footer-surface": (
-      "light": var(--color-blue-dark),
-      "dark": var(--color-grey-black)
+      "light": var(--newcolor-blue-dark),
+      "dark": var(--newcolor-grey-950)
     ),
 
     "footer-border": (
       "light": transparent,
-      "dark": var(--color-grey-600)
+      "dark": var(--newcolor-grey-600)
     ),
   ),
   $theme-colors

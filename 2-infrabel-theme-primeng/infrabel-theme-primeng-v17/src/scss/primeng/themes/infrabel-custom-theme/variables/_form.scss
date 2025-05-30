@@ -20,7 +20,7 @@ $inputIconColor: var(--theme-text);
 
 /// Border of an input field
 /// @group form
-$inputBorder: 1px solid var(--theme-borders);
+$inputBorder: 1px solid var(--theme-border-input);
 
 /// Border of an input field in hover state
 /// @group form
@@ -36,7 +36,7 @@ $inputErrorBorderColor: var(--theme-functional-error);
 
 /// Text color of a placeholder
 /// @group form
-$inputPlaceholderTextColor: var(--theme-text-subdued);
+$inputPlaceholderTextColor: var(--theme-text-muted);
 
 /// Background of a filled input
 /// @group form
@@ -64,7 +64,7 @@ $inputGroupAddOnMinWidth: 2.357rem;
 
 /// Background of an input list such as dropdown, listbox, multiselect
 /// @group form
-$inputListBg:  var(--theme-bg-page-lvl-100);
+$inputListBg:  var(--theme-card-surface);
 
 /// Text color of an input list
 /// @group form
@@ -169,7 +169,7 @@ $checkboxHeight: 1.6rem;
 
 /// Border of a checkbox
 /// @group form
-$checkboxBorder: 1px solid var(--theme-borders);
+$checkboxBorder: 1px solid var(--theme-border-input);
 
 /// Size of a checkbox icon
 /// @group form
@@ -209,7 +209,7 @@ $radiobuttonHeight: 1.6rem;
 
 /// Border of a radiobutton
 /// @group form
-$radiobuttonBorder: 1px solid var(--theme-borders);
+$radiobuttonBorder: 1px solid var(--theme-border-input);
 
 /// Font size of a radiobutton icon
 /// @group form
@@ -225,7 +225,7 @@ $radiobuttonActiveBg: var(--theme-primary);
 
 /// Icon color of a selected radiobutton
 /// @group form
-$radiobuttonIconActiveColor: var(--color-white);
+$radiobuttonIconActiveColor: var(--newcolor-white);
 
 /// Background of a selected radiobutton in hover state
 /// @group form
@@ -233,7 +233,7 @@ $radiobuttonActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected radiobutton in hover state
 /// @group form
-$radiobuttonIconActiveHoverColor: var(--color-white);
+$radiobuttonIconActiveHoverColor: var(--newcolor-white);
 
 /// Border color of a selected radiobutton in hover state
 /// @group form
@@ -341,11 +341,11 @@ $calendarPadding: var(--spacing-xxl);
 
 /// Background of a calendar
 /// @group form
-$calendarBg: var(--theme-bg-page-lvl-100);
+$calendarBg: var(--theme-card-surface);
 
 /// Background of an inlime calendar
 /// @group form
-$calendarInlineBg: var(--theme-bg-page-lvl-100);
+$calendarInlineBg: var(--theme-card-surface);
 
 /// Text color of a calendar
 /// @group form
@@ -485,7 +485,7 @@ $inputSwitchSliderOffBg: var(--theme-switch-off-surface);
 
 /// Background color of an inputswitch handle when unselected
 /// @group form
-$inputSwitchHandleOffBg: var(--color-white);
+$inputSwitchHandleOffBg: var(--newcolor-white);
 
 /// Hover background color of an inputswitch slider when unselected
 /// @group form
@@ -501,7 +501,7 @@ $inputSwitchSliderOnHoverBg: var(--theme-primary-hover);
 
 /// Background color of an inputswitch handle when selected
 /// @group form
-$inputSwitchHandleOnBg: var(--color-white);
+$inputSwitchHandleOnBg: var(--newcolor-white);
 
 /// Height for the progress bar of a fileupload
 /// @group input

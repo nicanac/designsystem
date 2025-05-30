@@ -142,8 +142,8 @@ demo-menu .menu-header {
     min-height: 200px;
     height: 100%;
     border-radius: var(--radius-s);
-    background-color: var(--theme-bg-page-lvl-100);
-    border: solid var(--theme-border-divider) 1px;
+    background-color: var(--theme-card-surface);
+    border: solid var(--theme-border) 1px;
 
     &.--transparent {
       background-color: transparent;
@@ -213,7 +213,7 @@ demo-menu .menu-header {
             border-color: transparent;
            
             &:has(.p-highlight) {
-                border-color: var(--color-grey-300);
+                border-color: var(--newcolor-grey-400);
             }
           }
         }
@@ -229,8 +229,8 @@ demo-menu .menu-header {
 }
 
 p-button.menu-trigger button.p-button {
-  background-color: var(--theme-bg-page-lvl-100);
-  border-color: var(--theme-border-divider);
+  background-color: var(--theme-card-surface);
+  border-color: var(--theme-border);
 
   &::before {
     content: "";
@@ -240,7 +240,7 @@ p-button.menu-trigger button.p-button {
     right: 0;
     bottom: 0;
     border-radius: 50%;
-    background-color: var(--theme-bg-page-lvl-100);
+    background-color: var(--theme-card-surface);
     z-index: -1;
   }
 

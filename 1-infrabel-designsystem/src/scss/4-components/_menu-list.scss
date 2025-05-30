@@ -33,7 +33,7 @@
       padding: 0 0 var(--spacing-l) 0;
       margin-top: 0;
       margin-bottom: var(--spacing-l);
-      border-bottom: solid var(--theme-border-divider) 1px;
+      border-bottom: solid var(--theme-border) 1px;
     }
   }
 
@@ -261,12 +261,12 @@
         left: calc(#{var(--main-grid-margin)} * -1);
         right: calc(#{var(--main-grid-margin)} * -1);
         height: 1px;
-        background-color: var(--theme-borders);
+        background-color: var(--theme-border-input);
       }
     }
 
     &--level-1 {
-      border-bottom: solid var(--theme-border-divider) 1px;
+      border-bottom: solid var(--theme-border) 1px;
     }
   }
 }
@@ -294,7 +294,7 @@
   &__item {
 
     &:has(.--expanded) {
-      border-bottom: solid var(--theme-border-divider) 1px;
+      border-bottom: solid var(--theme-border) 1px;
       padding-bottom: var(--spacing-s);
 
       &:before {
@@ -415,7 +415,7 @@
       height: 0px;
       width: var(--spacing-xxl);
       overflow: hidden;
-      border-color: var(--theme-border-divider);
+      border-color: var(--theme-border);
     }
   }
 
@@ -428,7 +428,7 @@
       padding: var(--spacing-s) ;
       overflow: hidden;
       border-radius: 10px;
-      background-color: var(--theme-bg-page-lvl-100);
+      background-color: var(--theme-card-surface);
       box-shadow: var(--shadow-l);
 
       .side-menu__list {
@@ -465,7 +465,7 @@
       width: var(--spacing-xxl);
       overflow: hidden;
       border-bottom: solid 1px;
-      border-color: var(--theme-border-divider);
+      border-color: var(--theme-border);
   }
 
   &.--collapsed .p-inputtext,

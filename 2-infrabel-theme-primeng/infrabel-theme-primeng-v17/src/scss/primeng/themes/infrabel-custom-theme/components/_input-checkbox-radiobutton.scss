@@ -14,12 +14,12 @@
     &:has(+ label:hover),
     &:hover {
         &:not(.p-radiobutton-checked) .p-radiobutton-box {
-            background-color: var(--theme-bg-page);
+            background-color: var(--theme-page-background);
         }
         
         .p-checkbox-box {
-            background-color: var(--theme-bg-page);
-            border-color: var(--theme-borders);
+            background-color: var(--theme-page-background);
+            border-color: var(--theme-border-input);
 
             &:has(.p-checkbox-icon) {
                 background-color: var(--theme-primary);
@@ -27,8 +27,8 @@
             }
 
             &:has(.p-checkbox-icon.fa-hyphen) {
-                background-color: var(--theme-bg-page);
-                border-color: var(--theme-borders);
+                background-color: var(--theme-page-background);
+                border-color: var(--theme-border-input);
             }
         }
     }
@@ -101,7 +101,7 @@
     .ng-dirty.ng-invalid & {
         .p-radiobutton-box,
         .p-checkbox-box {
-            border-color: var(--theme-borders);
+            border-color: var(--theme-border-input);
         }
     }
 
@@ -127,14 +127,14 @@
 
 .p-checkbox-box {
     border-radius: var(--radius-s);
-    border-color: var(--theme-borders);
+    border-color: var(--theme-border-input);
     
     &:has(.p-checkbox-icon) {
         border-color: transparent;
         
         &:has(.fa-hyphen) {
             background-color: var(--theme-input-surface);
-            border-color: var(--theme-borders);
+            border-color: var(--theme-border-input);
         }
     }
     

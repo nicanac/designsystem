@@ -201,7 +201,7 @@
         display: block;
         height: 2.4rem;
         width: 1px;
-        background-color: var(--theme-border-divider);
+        background-color: var(--theme-border);
       }
     }
   }
@@ -234,7 +234,7 @@
     border-radius: 0;
 
     border-radius: var(--radius-l);
-    border: solid 1px var(--theme-border-divider);
+    border: solid 1px var(--theme-border);
     box-shadow: var(--shadow-l);
     overflow: hidden;
 

@@ -144,8 +144,8 @@ demo-menu .menu-header {
     min-height: 200px;
     height: 100%;
     border-radius: var(--radius-l);
-    background-color: var(--theme-bg-page-lvl-100);
-    border: solid var(--theme-border-divider) 1px;
+    background-color: var(--theme-card-surface);
+    border: solid var(--theme-border) 1px;
     // overflow: auto;
   
     &.--transparent {
@@ -188,8 +188,8 @@ demo-menu .menu-header {
 
 
 p-button.menu-trigger button.p-button {
-  background-color: var(--theme-bg-page-lvl-100);
-  border-color: var(--theme-border-divider);
+  background-color: var(--theme-card-surface);
+  border-color: var(--theme-border);
 
   &::before {
     content: "";
@@ -199,7 +199,7 @@ p-button.menu-trigger button.p-button {
     right: 0;
     bottom: 0;
     border-radius: 50%;
-    background-color: var(--theme-bg-page-lvl-100);
+    background-color: var(--theme-card-surface);
     z-index: -1;
   }
 

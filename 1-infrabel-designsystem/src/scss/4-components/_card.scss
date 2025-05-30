@@ -94,7 +94,7 @@
 @mixin card-date($properties : 'default') {
     @if($properties == 'default'){
         @include text-small;
-        color: var(--theme-text-subdued);
+        color: var(--theme-text-muted);
         margin: 0 var(--card-padding);
         margin-bottom: var(--spacing-s);
         line-height: 2rem;
