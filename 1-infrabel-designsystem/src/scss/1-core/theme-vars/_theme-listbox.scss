@@ -3,12 +3,12 @@
 $theme-colors: map-extend(
     (
     'listbox-hover-border': (
-        'light': var(--newcolor-grey-500),
-        'dark': var(--newcolor-grey-600),
+        'light': var(--color-grey-500),
+        'dark': var(--color-grey-600),
     ),
     'listbox-active-border': (
-        'light': var(--newcolor-blue-dark),
-        'dark': var(--newcolor-cyan),
+        'light': var(--color-blue-dark),
+        'dark': var(--color-cyan),
     )
   ),
   $theme-colors

@@ -225,7 +225,7 @@ $radiobuttonActiveBg: var(--theme-primary);
 
 /// Icon color of a selected radiobutton
 /// @group form
-$radiobuttonIconActiveColor: var(--newcolor-white);
+$radiobuttonIconActiveColor: var(--color-white);
 
 /// Background of a selected radiobutton in hover state
 /// @group form
@@ -233,7 +233,7 @@ $radiobuttonActiveHoverBg: var(--theme-primary-pressed);
 
 /// Icon color of a selected radiobutton in hover state
 /// @group form
-$radiobuttonIconActiveHoverColor: var(--newcolor-white);
+$radiobuttonIconActiveHoverColor: var(--color-white);
 
 /// Border color of a selected radiobutton in hover state
 /// @group form
@@ -485,7 +485,7 @@ $inputSwitchSliderOffBg: var(--theme-switch-off-surface);
 
 /// Background color of an inputswitch handle when unselected
 /// @group form
-$inputSwitchHandleOffBg: var(--newcolor-white);
+$inputSwitchHandleOffBg: var(--color-white);
 
 /// Hover background color of an inputswitch slider when unselected
 /// @group form
@@ -501,7 +501,7 @@ $inputSwitchSliderOnHoverBg: var(--theme-primary-hover);
 
 /// Background color of an inputswitch handle when selected
 /// @group form
-$inputSwitchHandleOnBg: var(--newcolor-white);
+$inputSwitchHandleOnBg: var(--color-white);
 
 /// Height for the progress bar of a fileupload
 /// @group input

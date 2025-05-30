@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
   (
     "tile-border": (
-      "light": var(--newcolor-grey-400),
-      "dark": var(--newcolor-grey-600)
+      "light": var(--color-grey-400),
+      "dark": var(--color-grey-600)
     ),
   ),
   $theme-colors

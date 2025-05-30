@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
   (
     "env-dev": (
-      "light": var(--newcolor-grey-500),
-      "dark": var(--newcolor-disabled-light)
+      "light": var(--color-grey-500),
+      "dark": var(--color-disabled-light)
     ),
     "env-opacity": (
       "light": .12,

@@ -71,7 +71,7 @@
         &,
         &:hover {
           background-color: var(--theme-menu-item-active-surface);
-          color: var(--newcolor-blue-dark);
+          color: var(--color-blue-dark);
         }
   
         .fa-chevron-down {
@@ -129,7 +129,7 @@
       &:active,
       &.--active {
         background-color: var(--theme-menu-item-active-surface);
-        color: var(--newcolor-blue-dark);
+        color: var(--color-blue-dark);
       }
       
       &:focus-visible {

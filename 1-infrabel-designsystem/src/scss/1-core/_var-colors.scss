@@ -1,137 +1,83 @@
 :root {
-  // Main
-  // ----------------------------------------------------------------
-  // --newcolor-blue: #025697;
-  // --newcolor-blue-dark: #213a53;
-  // --newcolor-cyan: #02bcf0;
-
-  // Decorative
-  // ----------------------------------------------------------------
-  // --color-bluish-100: #f9fbfd;
-  // --color-bluish-200: #f2f7fa;
-  // --color-bluish-300: #D6E9F5;
-
-  // --newcolor-cyan-light: #ddf5fd;
-  // --newcolor-cyan-dark: #2d3b43;
-
-  // Blue shades
-  // ----------------------------------------------------------------
-  // --newcolor-blue-100: #C8F3FF;
-  // --newcolor-blue-200: #95E7FD;
-  // --newcolor-blue-300: #73d4fe;
-  // --newcolor-blue-400: #07bcf0;
-  // --newcolor-blue-500: #0e9cf6;
-  // --newcolor-blue-600: #0779cf;
-  // --newcolor-blue-700: #005697;
-  // --newcolor-blue-800: #034184;
-  // --newcolor-blue-900: #01295c;
-
-  // Greys
-  // ----------------------------------------------------------------
-  // --color-grey-100: #f2f2f2;
-  // --color-grey-200: #dfdfdf;
-  // --color-grey-300: #a4a4a4;
-  // --color-grey-400: #999999;
-  // --color-grey-500: #717171;
-  // --color-grey-600: #585a5b;
-  // --color-grey-700: #41464d;
-  // --color-grey-800: #33363c;
-  // --color-grey-900: #2d2e33;
-
-  // --color-grey-black: #232325;
-
-
-  
-
-
-  // ----------------------------------------------------------------
-  // R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
-  // ----------------------------------------------------------------
-  // ----------------------------------------------------------------
-  // R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
-  // ----------------------------------------------------------------
-
-  
   // Blue Wheel
   // ----------------------------------------------------------------
-  --newcolor-blue-50: #f9fbfd;  //Light BG 0.5
-  --newcolor-blue-100: #f2f7fa;
-  --newcolor-blue-200: #D6E9F5;
+  --color-blue-50: #f9fbfd;  //Light BG 0.5
+  --color-blue-100: #f2f7fa;
+  --color-blue-200: #D6E9F5;
   
-  --newcolor-blue-600: #0779CF;
-  --newcolor-blue-700: #025697; // Brand blue
-  --newcolor-blue-800: #034184;
-  --newcolor-blue-900: #213a53;
+  --color-blue-600: #0779CF;
+  --color-blue-700: #025697; // Brand blue
+  --color-blue-800: #034184;
+  --color-blue-900: #213a53;
   
   // CyanBlue Wheel
   // ----------------------------------------------------------------
-  --newcolor-cyanblue-50: #DDF5FD;
-  --newcolor-cyanblue-100: #C8F3FF;
-  --newcolor-cyanblue-200: #95E7FD;
-  --newcolor-cyanblue-300: #73D4FE;
-  --newcolor-cyanblue-400: #02bcf0; // Brand cyan
-  --newcolor-cyanblue-500: #09A6D3;
-  --newcolor-cyanblue-600: #1091B6;
-  --newcolor-cyanblue-700: #187C9A;
-  --newcolor-cyanblue-800: #1F667D;
-  --newcolor-cyanblue-900: #25505F;
-  --newcolor-cyanblue-950: #2D3B43;
+  --color-cyanblue-50: #DDF5FD;
+  --color-cyanblue-100: #C8F3FF;
+  --color-cyanblue-200: #95E7FD;
+  --color-cyanblue-300: #73D4FE;
+  --color-cyanblue-400: #02bcf0; // Brand cyan
+  --color-cyanblue-500: #09A6D3;
+  --color-cyanblue-600: #1091B6;
+  --color-cyanblue-700: #187C9A;
+  --color-cyanblue-800: #1F667D;
+  --color-cyanblue-900: #25505F;
+  --color-cyanblue-950: #2D3B43;
     
   // Grey Wheel
   // ----------------------------------------------------------------
-  --newcolor-grey-100: #f2f2f2;
-  --newcolor-grey-200: #dfdfdf;
-  --newcolor-grey-300: #B4B3B3;
-  --newcolor-grey-400: #A4A4A4;
-  --newcolor-grey-500: #717171;
-  --newcolor-grey-600: #646768;
-  --newcolor-grey-700: #41464D;
-  --newcolor-grey-800: #33363C; //Dark BG 0.5
-  --newcolor-grey-900: #2D2E33;
-  --newcolor-grey-950: #232325;
-
+  --color-grey-100: #f2f2f2;
+  --color-grey-200: #dfdfdf;
+  --color-grey-300: #B4B3B3;
+  --color-grey-400: #A4A4A4;
+  --color-grey-500: #717171;
+  --color-grey-600: #646768;
+  --color-grey-700: #41464D;
+  --color-grey-800: #33363C; //Dark BG 0.5
+  --color-grey-900: #2D2E33;
+  --color-grey-950: #232325;
 
   // Green Wheel
   // ----------------------------------------------------------------
-  --newcolor-green-100: #F5F8F5;
-  --newcolor-green-400: #00bd6a;
-  --newcolor-green-600: #2e7d32;
-  --newcolor-green-900: #20322C;
+  --color-green-100: #F5F8F5;
+  --color-green-400: #00bd6a;
+  --color-green-600: #2e7d32;
+  --color-green-900: #20322C;
 
   // Orange Wheel
   // ----------------------------------------------------------------
-  --newcolor-orange-100: #FDF8F5;
-  --newcolor-orange-400: #ff9800;
-  --newcolor-orange-600: #d04900;
-  --newcolor-orange-900: #2C2523;
+  --color-orange-100: #FDF8F5;
+  --color-orange-400: #ff9800;
+  --color-orange-600: #d04900;
+  --color-orange-900: #2C2523;
 
   // Red Wheel
   // ----------------------------------------------------------------
-  --newcolor-red-100: #FFF7F8;
-  --newcolor-red-400: #fe5d79;
-  --newcolor-red-600: #da1717;
-  --newcolor-red-900: #39292D;
+  --color-red-100: #FFF7F8;
+  --color-red-400: #fe5d79;
+  --color-red-600: #da1717;
+  --color-red-900: #39292D;
 
   // Binary
   // ----------------------------------------------------------------
-  --newcolor-white: white;
-  --newcolor-black: black;
+  --color-white: white;
+  --color-black: black;
   
   // Main colors
   // ----------------------------------------------------------------
-  --newcolor-cyan: var(--newcolor-cyanblue-400);
-  --newcolor-blue: var(--newcolor-blue-700);
-  --newcolor-blue-dark: var(--newcolor-blue-900);
-  --newcolor-medium-grey: var(--newcolor-grey-400);
+  --color-cyan: var(--color-cyanblue-400);
+  --color-blue: var(--color-blue-700);
+  --color-blue-dark: var(--color-blue-900);
+  --color-medium-grey: var(--color-grey-400);
   
   // Disabled colors
   // ----------------------------------------------------------------
-  --newcolor-disabled: #565B61;
-  --newcolor-disabled-light: #999999;
+  --color-disabled: #565B61;
+  --color-disabled-light: #999999;
 
   // Environement
   // ----------------------------------------------------------------
-  --env-color: var(--newcolor-cyan);
+  --env-color: var(--color-cyan);
   --env-opacity: 0;
  
 }

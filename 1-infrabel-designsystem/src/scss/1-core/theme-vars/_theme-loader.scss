@@ -3,12 +3,12 @@
 $theme-colors: map-extend(
     (
     'loader-active-surface': (
-        'light': var(--newcolor-cyan),
-        'dark': var(--newcolor-cyan),
+        'light': var(--color-cyan),
+        'dark': var(--color-cyan),
     ),
     'loader-subdued-surface': (
-        'light': var(--newcolor-cyanblue-200),
-        'dark': var(--newcolor-grey-700),
+        'light': var(--color-cyanblue-200),
+        'dark': var(--color-grey-700),
     ),
   ),
   $theme-colors

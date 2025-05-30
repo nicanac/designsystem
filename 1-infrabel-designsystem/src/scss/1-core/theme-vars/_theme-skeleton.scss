@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
     (
     'skeleton-surface': (
-        'light': var(--newcolor-blue-100),
-        'dark': var(--newcolor-grey-900),
+        'light': var(--color-blue-100),
+        'dark': var(--color-grey-900),
     ),
   ),
   $theme-colors

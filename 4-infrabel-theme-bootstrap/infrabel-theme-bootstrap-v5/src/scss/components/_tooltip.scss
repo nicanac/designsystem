@@ -30,8 +30,8 @@
     }
 
     &:has(.tooltip-inner > *) {
-        --theme-tooltip-surface : var(--newcolor-white);
-        --theme-tooltip-text : var(--newcolor-blue-dark);
+        --theme-tooltip-surface : var(--color-white);
+        --theme-tooltip-text : var(--color-blue-dark);
 
         .tooltip-inner {
             padding: var(--spacing-m);

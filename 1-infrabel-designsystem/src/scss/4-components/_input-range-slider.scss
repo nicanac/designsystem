@@ -3,16 +3,16 @@
     --range-offset: 1.1rem;
     --range-surface: var(--theme-border);
     --range-radius: 10rem;
-    --range-track-surface: var(--newcolor-cyan);
+    --range-track-surface: var(--color-cyan);
     --range-track-disabled-surface: var(--theme-border);
     
     --range-thumb-size: 1.6rem;
-    --range-thumb-surface: var(--newcolor-white);
-    --range-thumb-stroke: var(--newcolor-cyan);
+    --range-thumb-surface: var(--color-white);
+    --range-thumb-stroke: var(--color-cyan);
     --range-thumb-disabled-stroke: var(--theme-border);
     --range-thumb-disabled-surface: var(--theme-disabled-surface);
 
-    --range-steps-color: var(--newcolor-grey-400);
+    --range-steps-color: var(--color-grey-400);
     --range-steps-offset: 0.2rem;
-    --theme-disabled-text: var(--newcolor-grey-400);
+    --theme-disabled-text: var(--color-grey-400);
 }

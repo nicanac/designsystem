@@ -96,7 +96,7 @@ p-carousel {
         }
 
         &:hover::before {
-            background-color: var(--newcolor-cyan);
+            background-color: var(--color-cyan);
         }
     }   
     
@@ -106,7 +106,7 @@ p-carousel {
             width: 4.8rem;
 
             &::before {
-                background-color: var(--newcolor-cyan);
+                background-color: var(--color-cyan);
             }
         }
     } 

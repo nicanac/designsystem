@@ -3,12 +3,12 @@
 $theme-colors: map-extend(
   (
     "icon-color-primary": (
-      "light": var(--newcolor-cyan),
-      "dark": var(--newcolor-cyan)
+      "light": var(--color-cyan),
+      "dark": var(--color-cyan)
     ),
     "icon-color-secondary": (
-      "light": var(--newcolor-blue-dark),
-      "dark": var(--newcolor-grey-100)
+      "light": var(--color-blue-dark),
+      "dark": var(--color-grey-100)
     )
   ),
   $theme-colors

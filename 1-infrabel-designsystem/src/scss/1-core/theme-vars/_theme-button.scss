@@ -13,12 +13,12 @@ $theme-colors: map-extend(
             'dark': var(--theme-primary-hover), 
         ),
         "button-primary-text": (
-            'light': var(--newcolor-white),
-            'dark': var(--newcolor-blue-dark)
+            'light': var(--color-white),
+            'dark': var(--color-blue-dark)
         ),
         "button-secondary-border-disabled": (
-            'light': var(--newcolor-grey-200), 
-            'dark': var(--newcolor-grey-500),
+            'light': var(--color-grey-200), 
+            'dark': var(--color-grey-500),
         ),
 
         // Button Transparency
@@ -37,7 +37,7 @@ $theme-colors: map-extend(
         ),
         "button-transparent-surface-disabled": (
             'light': rgba(var(--theme-button-transparent-rgb), 0),
-            'dark': var(--newcolor-disabled),
+            'dark': var(--color-disabled),
         ),
 
 
@@ -45,8 +45,8 @@ $theme-colors: map-extend(
         // ...................
        
         "button-floating-surface-disabled": (
-            'light': var(--newcolor-grey-100),
-            'dark': var(--newcolor-grey-700),
+            'light': var(--color-grey-100),
+            'dark': var(--color-grey-700),
         ),
   
     ),

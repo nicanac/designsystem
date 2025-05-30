@@ -3,60 +3,60 @@
 $theme-colors: map-extend(
   (
     // "bg-page-lvl-100": (
-    //   "light": var(--newcolor-white),
-    //   "dark": var(--newcolor-grey-800)
+    //   "light": var(--color-white),
+    //   "dark": var(--color-grey-800)
     // ),
     // "bg-page-lvl-90": (
-    //   "light": var(--newcolor-blue-100),
-    //   "dark": var(--newcolor-grey-900)
+    //   "light": var(--color-blue-100),
+    //   "dark": var(--color-grey-900)
     // ),
     // "bg-page-lvl-80": (
-    //   "light": var(--newcolor-blue-200),
-    //   "dark": var(--newcolor-grey-800)
+    //   "light": var(--color-blue-200),
+    //   "dark": var(--color-grey-800)
     // ),
     // "bg-page-lvl-70": (
-    //   "light": var(--newcolor-white),
-    //   "dark": var(--newcolor-grey-900)
+    //   "light": var(--color-white),
+    //   "dark": var(--color-grey-900)
     // ),
     "bg-page-lvl-60": (
-      "light": var(--newcolor-blue-50),
-      "dark": var(--newcolor-grey-900)
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-900)
     ),
     // "bg-page-lvl-50": (
-    //   "light": var(--newcolor-blue-50),
-    //   "dark": var(--newcolor-grey-800)
+    //   "light": var(--color-blue-50),
+    //   "dark": var(--color-grey-800)
     // ),
     // "bg-page-lvl-40": (
-    //   "light": var(--newcolor-grey-200),
-    //   "dark": var(--newcolor-grey-950)
+    //   "light": var(--color-grey-200),
+    //   "dark": var(--color-grey-950)
     // ),
     // "bg-decor": (
-    //   "light": var(--newcolor-cyanblue-50),
-    //   "dark": var(--newcolor-cyanblue-950)
+    //   "light": var(--color-cyanblue-50),
+    //   "dark": var(--color-cyanblue-950)
     // ),
     // "bg-decor2": (
-    //   "light": var(--newcolor-white),
-    //   "dark": var(--newcolor-cyanblue-950)
+    //   "light": var(--color-white),
+    //   "dark": var(--color-cyanblue-950)
     // ),
     "bg-items": (
-      "light": var(--newcolor-white),
-      "dark": var(--newcolor-grey-700)
+      "light": var(--color-white),
+      "dark": var(--color-grey-700)
     ),
     "bg-items-hover": (
-      "light": var(--newcolor-blue-100),
-      "dark": var(--newcolor-grey-700)
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-700)
     ),
     "bg-items-hover-50": (
-      "light": var(--newcolor-blue-50),
-      "dark": var(--newcolor-grey-700)
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-700)
     ),
     "bg-items-hover-70": (
-      "light": var(--newcolor-blue-200),
-      "dark": var(--newcolor-grey-700)
+      "light": var(--color-blue-200),
+      "dark": var(--color-grey-700)
     ),
     "bg-items-hover-100": (
-      "light": var(--newcolor-blue-50),
-      "dark": var(--newcolor-grey-800)
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-800)
     ),
 
     
@@ -64,21 +64,21 @@ $theme-colors: map-extend(
 
     "disabled-surface": (
       "light": #EDEDED,
-      "dark": var(--newcolor-grey-900)
+      "dark": var(--color-grey-900)
     ),
     "disabled-text": (
       "light": #9A9898,
       "dark": #8B8A8F
     ),
     "disabled-border": (
-      "light": var(--newcolor-grey-200),
+      "light": var(--color-grey-200),
       "dark": #484C51
     ),
    
 
     "functional-info": (
-      "light": var(--newcolor-blue),
-      "dark": var(--newcolor-white)
+      "light": var(--color-blue),
+      "dark": var(--color-white)
     ),
 
      
@@ -99,54 +99,54 @@ $theme-colors: map-extend(
     // Main colors
     // ----------------------------------------------------------------
     "primary": (
-      "light": var(--newcolor-blue),
-      "dark": var(--newcolor-cyan)
+      "light": var(--color-blue),
+      "dark": var(--color-cyan)
     ),
     "accent": (
-      "light": var(--newcolor-cyan),
-      "dark": var(--newcolor-blue)
+      "light": var(--color-cyan),
+      "dark": var(--color-blue)
     ),
     "accent-alt": (
-      "light": var(--newcolor-blue),
-      "dark": var(--newcolor-white)
+      "light": var(--color-blue),
+      "dark": var(--color-white)
     ),
 
     // Text colors
     // ----------------------------------------------------------------
     "text": (
-      "light": var(--newcolor-blue-dark),
-      "dark": var(--newcolor-grey-100)
+      "light": var(--color-blue-dark),
+      "dark": var(--color-grey-100)
     ),
     "text-invert": (
-      "light": var(--newcolor-grey-100),
-      "dark": var(--newcolor-blue-dark)
+      "light": var(--color-grey-100),
+      "dark": var(--color-blue-dark)
     ),
     "text-muted": (
-      "light": var(--newcolor-grey-500),
-      "dark": var(--newcolor-grey-300)
+      "light": var(--color-grey-500),
+      "dark": var(--color-grey-300)
     ),
     "text-highlight": (
-      "light": var(--newcolor-cyan),
-      "dark": var(--newcolor-cyanblue-200)
+      "light": var(--color-cyan),
+      "dark": var(--color-cyanblue-200)
     ),
 
     // Background - Surface colors
     // ----------------------------------------------------------------
     "surface": (
-      "light": var(--newcolor-blue-100),
-      "dark": var(--newcolor-grey-950)
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-950)
     ),
     "surface2": (
-      "light": var(--newcolor-white),
-      "dark": var(--newcolor-grey-700)
+      "light": var(--color-white),
+      "dark": var(--color-grey-700)
     ),
     "surface3": (
-      "light": var(--newcolor-blue-50),
-      "dark": var(--newcolor-grey-800)
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-800)
     ),
     "surface4": (
-      "light": var(--newcolor-blue-200),
-      "dark": var(--newcolor-grey-900)
+      "light": var(--color-blue-200),
+      "dark": var(--color-grey-900)
     ),
 
     "page-background": (
@@ -154,137 +154,137 @@ $theme-colors: map-extend(
       "dark": var(--theme-surface)
     ),
     "card-surface": (
-      "light": var(--newcolor-white),
-      "dark": var(--newcolor-grey-800)
+      "light": var(--color-white),
+      "dark": var(--color-grey-800)
     ),
     "card-surface2": (
-      "light": var(--newcolor-white),
-      "dark": var(--newcolor-grey-900)
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
     ),
     "card-surface2-invert": (
-      "light": var(--newcolor-grey-900),
-      "dark": var(--newcolor-white)
+      "light": var(--color-grey-900),
+      "dark": var(--color-white)
     ),
     "card-surface-half": (
-      "light": var(--newcolor-blue-50),
-      "dark": var(--newcolor-grey-800)
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-800)
     ),
 
     // Specific colors
     // ----------------------------------------------------------------
     "border": (
-      "light": var(--newcolor-grey-200),
-      "dark": var(--newcolor-grey-600)
+      "light": var(--color-grey-200),
+      "dark": var(--color-grey-600)
     ),
     "border2": (
-      "light": var(--newcolor-grey-500),
-      "dark": var(--newcolor-grey-100)
+      "light": var(--color-grey-500),
+      "dark": var(--color-grey-100)
     ),
     "border-active": (
       "light": var(--theme-text),
       "dark": var(--theme-text)
     ),
     "border-input": (
-      "light": var(--newcolor-medium-grey),
-      "dark": var(--newcolor-medium-grey)
+      "light": var(--color-medium-grey),
+      "dark": var(--color-medium-grey)
     ),
 
     // CyanBlue colors
     // ----------------------------------------------------------------
     "cyanblue-50": (
-      "light": var(--newcolor-cyanblue-50),
-      "dark": var(--newcolor-cyanblue-950)
+      "light": var(--color-cyanblue-50),
+      "dark": var(--color-cyanblue-950)
     ),
     "cyanblue-100": (
-      "light": var(--newcolor-cyanblue-100),
-      "dark": var(--newcolor-cyanblue-900)
+      "light": var(--color-cyanblue-100),
+      "dark": var(--color-cyanblue-900)
     ),
     "cyanblue-200": (
-      "light": var(--newcolor-cyanblue-200),
-      "dark": var(--newcolor-cyanblue-800)
+      "light": var(--color-cyanblue-200),
+      "dark": var(--color-cyanblue-800)
     ),
     "cyanblue-300": (
-      "light": var(--newcolor-cyanblue-300),
-      "dark": var(--newcolor-cyanblue-700)
+      "light": var(--color-cyanblue-300),
+      "dark": var(--color-cyanblue-700)
     ),
     "cyanblue-400": (
-      "light": var(--newcolor-cyanblue-400),
-      "dark": var(--newcolor-cyanblue-600)
+      "light": var(--color-cyanblue-400),
+      "dark": var(--color-cyanblue-600)
     ),
     "cyanblue-500": (
-      "light": var(--newcolor-cyanblue-500),
-      "dark": var(--newcolor-cyanblue-500)
+      "light": var(--color-cyanblue-500),
+      "dark": var(--color-cyanblue-500)
     ),
     "cyanblue-600": (
-      "light": var(--newcolor-cyanblue-600),
-      "dark": var(--newcolor-cyanblue-400)
+      "light": var(--color-cyanblue-600),
+      "dark": var(--color-cyanblue-400)
     ),
     "cyanblue-700": (
-      "light": var(--newcolor-cyanblue-700),
-      "dark": var(--newcolor-cyanblue-300)
+      "light": var(--color-cyanblue-700),
+      "dark": var(--color-cyanblue-300)
     ),
     "cyanblue-800": (
-      "light": var(--newcolor-cyanblue-800),
-      "dark": var(--newcolor-cyanblue-200)
+      "light": var(--color-cyanblue-800),
+      "dark": var(--color-cyanblue-200)
     ),
     "cyanblue-900": (
-      "light": var(--newcolor-cyanblue-900),
-      "dark": var(--newcolor-cyanblue-100)
+      "light": var(--color-cyanblue-900),
+      "dark": var(--color-cyanblue-100)
     ),
     "cyanblue-950": (
-      "light": var(--newcolor-cyanblue-950),
-      "dark": var(--newcolor-cyanblue-50)
+      "light": var(--color-cyanblue-950),
+      "dark": var(--color-cyanblue-50)
     ),
     // ---------------------------------------
     "blue-600": (
-      "light": var(--newcolor-blue-600),
-      "dark": var(--newcolor-cyanblue-300)
+      "light": var(--color-blue-600),
+      "dark": var(--color-cyanblue-300)
     ),
     "blue-700": (
-      "light": var(--newcolor-blue-700),
-      "dark": var(--newcolor-cyanblue-300)
+      "light": var(--color-blue-700),
+      "dark": var(--color-cyanblue-300)
     ),
     "blue-800": (
-      "light": var(--newcolor-blue-800),
-      "dark": var(--newcolor-cyanblue-200)
+      "light": var(--color-blue-800),
+      "dark": var(--color-cyanblue-200)
     ),
     "blue-900": (
-      "light": var(--newcolor-blue-900),
-      "dark": var(--newcolor-grey-100)
+      "light": var(--color-blue-900),
+      "dark": var(--color-grey-100)
     ),
 
     // Functional colors
     // ----------------------------------------------------------------
     "functional-success": (
-      "light": var(--newcolor-green-600),
-      "dark": var(--newcolor-green-400)
+      "light": var(--color-green-600),
+      "dark": var(--color-green-400)
     ),
     "functional-success-muted": (
-      "light": var(--newcolor-green-100),
-      "dark": var(--newcolor-green-900)
+      "light": var(--color-green-100),
+      "dark": var(--color-green-900)
     ),
     "functional-warning": (
-      "light": var(--newcolor-orange-600),
-      "dark": var(--newcolor-orange-400)
+      "light": var(--color-orange-600),
+      "dark": var(--color-orange-400)
     ),
     "functional-warning-muted": (
-      "light": var(--newcolor-orange-100),
-      "dark": var(--newcolor-orange-900)
+      "light": var(--color-orange-100),
+      "dark": var(--color-orange-900)
     ),
     "functional-error": (
-      "light": var(--newcolor-red-600),
-      "dark": var(--newcolor-red-400)
+      "light": var(--color-red-600),
+      "dark": var(--color-red-400)
     ),
     "functional-error-muted": (
-      "light": var(--newcolor-red-100),
-      "dark": var(--newcolor-red-900)
+      "light": var(--color-red-100),
+      "dark": var(--color-red-900)
     ),
 
     // Disabled colors
     // ----------------------------------------------------------------
     "disabled-surface": (
       "light": #EDEDED,
-      "dark": var(--newcolor-grey-900)
+      "dark": var(--color-grey-900)
     ),
     "disabled-surface2": (
       "light": #EDEDED,
@@ -295,7 +295,7 @@ $theme-colors: map-extend(
       "dark": #8B8A8F
     ),
     "disabled-border": (
-      "light": var(--newcolor-grey-200),
+      "light": var(--color-grey-200),
       "dark": #484C51
     ),
 
@@ -319,12 +319,12 @@ $theme-colors: map-extend(
       "dark": rgba(0, 0, 0, 0.6)
     ),
     "binary-light": (
-      "light": var(--newcolor-white),
-      "dark": var(--newcolor-grey-950)
+      "light": var(--color-white),
+      "dark": var(--color-grey-950)
     ),
     "binary-dark": (
-      "light": var(--newcolor-grey-950),
-      "dark": var(--newcolor-white)
+      "light": var(--color-grey-950),
+      "dark": var(--color-white)
     ),
     "overlay-transparent": (
       "light": rgba(214, 233, 245, 0.6),

@@ -96,7 +96,7 @@
         font-weight: 600;
         
         &:before {
-            background-color: var(--newcolor-cyan);
+            background-color: var(--color-cyan);
         }
     }
     @else if($properties == 'focus'){
@@ -234,7 +234,7 @@
     
     i {
         @include make-circle-icon(3.2rem);
-        background-color: var(--newcolor-cyan);
+        background-color: var(--color-cyan);
         font-size: 1.5rem;
     
         &:not(:only-child) {

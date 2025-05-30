@@ -47,7 +47,7 @@
             background-color: var(--theme-menu-item-hover-surface);
 
             &::before {
-                background-color: var(--newcolor-cyan);
+                background-color: var(--color-cyan);
             }
         }
         &:has(.p-submenu-list) > .p-menuitem-content .p-menuitem-link::before {

@@ -122,7 +122,7 @@
     @else if $properties == 'checked' {
         border-color: var(--theme-primary);
         border-width: .4rem;
-        background-color: var(--newcolor-white);
+        background-color: var(--color-white);
     }
 
     @else if $properties == 'disabled' {

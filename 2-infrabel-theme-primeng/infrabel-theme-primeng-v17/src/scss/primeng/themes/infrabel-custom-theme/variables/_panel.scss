@@ -156,7 +156,7 @@ $accordionContentPadding: var(--spacing-l) var(--spacing-xl);
 
 /// Border for a parent element containing all the headers of a tabview
 /// @group panel
-$tabviewNavBorder: 1px solid var(--newcolor-grey-400);
+$tabviewNavBorder: 1px solid var(--color-grey-400);
 
 /// Border width for a parent element containing all the headers of a tabview
 /// @group panel
@@ -172,7 +172,7 @@ $tabviewHeaderSpacing: 0;
 
 /// Border of a tabview header
 /// @group panel
-$tabviewHeaderBorder: solid var(--newcolor-grey-400);
+$tabviewHeaderBorder: solid var(--color-grey-400);
 
 /// Border width of a tabview header
 /// @group panel
@@ -180,7 +180,7 @@ $tabviewHeaderBorderWidth: 0 0 1px 0;
 
 /// Border color of a tabview header
 /// @group panel
-$tabviewHeaderBorderColor: transparent transparent var(--newcolor-grey-400) transparent;
+$tabviewHeaderBorderColor: transparent transparent var(--color-grey-400) transparent;
 
 /// Background of a tabview header
 /// @group panel
@@ -208,7 +208,7 @@ $tabviewHeaderHoverBg: transparent;
 
 /// Border of a tabview header in hover state
 /// @group panel
-$tabviewHeaderHoverBorderColor: var(--newcolor-grey-400);
+$tabviewHeaderHoverBorderColor: var(--color-grey-400);
 
 /// Text color of a tabview header in hover state
 /// @group panel

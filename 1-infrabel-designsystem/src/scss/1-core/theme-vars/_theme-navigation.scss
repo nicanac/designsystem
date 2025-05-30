@@ -3,20 +3,20 @@
 $theme-colors: map-extend(
     (
     'menu-surface': (
-        'light': var(--newcolor-white),
-        'dark': var(--newcolor-grey-900),
+        'light': var(--color-white),
+        'dark': var(--color-grey-900),
     ),
     'menu-indicator-surface': (
-        'light': var(--newcolor-cyan),
-        'dark': var(--newcolor-cyan), 
+        'light': var(--color-cyan),
+        'dark': var(--color-cyan), 
     ),
     'menu-item-active-text': (
-        'light': var(--newcolor-blue),
-        'dark': var(--newcolor-blue-dark),
+        'light': var(--color-blue),
+        'dark': var(--color-blue-dark),
     ),
     'menu-item-active-surface': (
-        'light': var(--newcolor-cyanblue-100),
-        'dark': var(--newcolor-cyan),
+        'light': var(--color-cyanblue-100),
+        'dark': var(--color-cyan),
     ),
     'menu-item-hover-surface': (
         'light': var(--theme-button-transparent-surface-hover),

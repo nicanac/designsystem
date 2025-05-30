@@ -19,8 +19,8 @@ $theme-colors: map-extend(
       'dark': rgba(254, 93, 121, .04),
     ),
     'table-column-even': (
-        'light': var(--newcolor-blue-100),
-        'dark': var(--newcolor-cyanblue-950),
+        'light': var(--color-blue-100),
+        'dark': var(--color-cyanblue-950),
     ),
   ),
   $theme-colors
