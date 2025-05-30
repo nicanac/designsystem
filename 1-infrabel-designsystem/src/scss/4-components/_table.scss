@@ -191,7 +191,7 @@
                 background-color: var(--theme-card-surface);
             }
             &:nth-child(even) td::before {
-                background-color: var(--theme-bg-page-lvl-60);
+                background-color: var(--theme-card-surface-half2);
             }
         }
     }

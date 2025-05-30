@@ -10,9 +10,13 @@
     font-weight: 500;
     
     &, &:focus, &:focus-visible {
-        background-color: var(--theme-functional-info);
+        background-color: var(--theme-accent-alt);
     }
-    
+
+    &:focus, &:focus-visible {
+        @include button-focus;
+    }
+
     &:hover {
         background-color: var(--theme-tag-hover-border);
     }

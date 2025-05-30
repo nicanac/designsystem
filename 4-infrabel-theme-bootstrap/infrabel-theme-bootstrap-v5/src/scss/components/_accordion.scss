@@ -206,7 +206,7 @@
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                background-color: var(--theme-bg-page-lvl-60);
+                background-color: var(--theme-card-surface-half2);
             }
         }
     }

@@ -359,7 +359,7 @@
  }
 
  &:focus-visible {
-  outline: dashed var(--theme-functional-info) 2px;
+  outline: dashed var(--theme-accent-alt) 2px;
   background-color: var(--theme-bg-items-hover-100);
 
   .button-area-button {
