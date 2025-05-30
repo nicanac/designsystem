@@ -53,7 +53,7 @@
         flex-direction: column;
         width: 100%;
         padding: var(--spacing-m);
-        background-color: var(--theme-bg-items);
+        background-color: var(--theme-surface-0);
         border-radius: var(--radius-l) var(--radius-l) 0 0;
         order: 100;
         
@@ -119,7 +119,7 @@
         padding: var(--spacing-m);
         padding-top: 0;
         margin-top: calc(#{var(--spacing-xl)} * -1);
-        background-color: var(--theme-bg-items);
+        background-color: var(--theme-surface-0);
         border-radius: 0 0 var(--radius-l) var(--radius-l) ;
         order: 100;
 

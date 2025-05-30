@@ -7,7 +7,7 @@
         &:has(th:nth-child(#{$i}) .sortable.desc) {
             tbody tr td:nth-child(#{$i}) {
                 &::before {
-                    background-color: var(--theme-bg-items-hover-50);
+                    background-color: var(--theme-surface-50);
                 }
             }
         }

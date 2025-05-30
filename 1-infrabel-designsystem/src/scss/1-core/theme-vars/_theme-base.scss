@@ -2,46 +2,6 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
   (
-    "bg-items": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover": (
-      "light": var(--color-blue-100),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-50": (
-      "light": var(--color-blue-50),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-70": (
-      "light": var(--color-blue-200),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-100": (
-      "light": var(--color-blue-50),
-      "dark": var(--color-grey-800)
-    ),
-
-    
-
-
-
-     
-  ),
-  $theme-colors
-);
-
-
-// ----------------------------------------------------------------
-// R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
-// ----------------------------------------------------------------
-// ----------------------------------------------------------------
-// R E F A C T O R  --  R E F A C T O R  --  R E F A C T O R
-// ----------------------------------------------------------------
-
-$theme-colors: map-extend(
-  (
     // Main colors
     // ----------------------------------------------------------------
     "primary": (
@@ -78,46 +38,71 @@ $theme-colors: map-extend(
 
     // Background - Surface colors
     // ----------------------------------------------------------------
-    "surface": (
-      "light": var(--color-blue-100),
-      "dark": var(--color-grey-950)
-    ),
-    "surface2": (
+    
+    "surface-0": (
       "light": var(--color-white),
       "dark": var(--color-grey-700)
     ),
-    "surface3": (
+    "surface-0-2": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-800)
+    ),
+    "card-surface-0-3": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
+    ),
+    "surface-50": (
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-50-2": (
       "light": var(--color-blue-50),
       "dark": var(--color-grey-800)
     ),
-    "surface4": (
+    "surface-50-3": (
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-900)
+    ),
+    "surface-100": (
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-100-2": (
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-950)
+    ),
+    "surface-200": (
+      "light": var(--color-blue-200),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-200-2": (
       "light": var(--color-blue-200),
       "dark": var(--color-grey-900)
     ),
-
+    // - - - - - - - - - - - - - - - - - -
     "page-background": (
-      "light": var(--theme-surface),
-      "dark": var(--theme-surface)
+      "light": var(--theme-surface-100-2),
+      "dark": var(--theme-surface-100-2)
     ),
     "card-surface": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-800)
+      "light": var(--theme-surface-0-2),
+      "dark": var(--theme-surface-0-2)
     ),
     "card-surface2": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-900)
+      "light": var(--theme-surface-0-3),
+      "dark": var(--theme-surface-0-3)
     ),
     "card-surface2-invert": (
       "light": var(--color-grey-900),
       "dark": var(--color-white)
     ),
     "card-surface-half": (
-      "light": var(--color-blue-50),
-      "dark": var(--color-grey-800)
+      "light": var(--theme-surface-50-2),
+      "dark": var(--theme-surface-50-2)
     ),
     "card-surface-half2": (
-      "light": var(--color-blue-50),
-      "dark": var(--color-grey-900)
+      "light": var(--theme-surface-50-3),
+      "dark": var(--theme-surface-50-3)
     ),
 
     // Specific colors
@@ -252,7 +237,6 @@ $theme-colors: map-extend(
       "light": var(--color-grey-200),
       "dark": #484C51
     ),
-
 
     // Miscellaneous
     // ----------------------------------------------------------------

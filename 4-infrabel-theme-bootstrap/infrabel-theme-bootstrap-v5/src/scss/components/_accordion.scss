@@ -155,7 +155,7 @@
             border-color: var(--theme-border);
 
             & > .accordion-header .accordion-button {
-                background-color: var(--theme-bg-items-hover-70);
+                background-color: var(--theme-surface-200);
             }
         }
 
@@ -171,7 +171,7 @@
                 }
                 
                 & > .accordion-header .accordion-button {
-                    background-color: var(--theme-bg-items-hover-70);
+                    background-color: var(--theme-surface-200);
                 }
             }
         }
@@ -222,7 +222,7 @@
 
     & > .accordion-item {
         @include accordion-container( "default");
-        background-color: var(--theme-bg-items);
+        background-color: var(--theme-surface-0);
 
 
         & > .accordion-header .accordion-button {

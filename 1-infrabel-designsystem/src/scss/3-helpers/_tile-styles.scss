@@ -1,12 +1,12 @@
 @mixin tile-base {
-    background-color: var(--theme-bg-items);
+    background-color: var(--theme-surface-0);
     border: solid var(--theme-border) 1px;
     border-radius: var(--radius-l);
     color: var(--theme-text);
 }
 
 @mixin tile-hover {
-    background-color: var(--theme-bg-items-hover-100);
+    background-color: var(--theme-surface3);
     border-color: var(--theme-border2);
 }
 
@@ -19,7 +19,7 @@
 }
 
 @mixin tile-selected-hover {
-    background-color: var(--theme-bg-items-hover);
+    background-color: var(--theme-surface-100);
     border-color: var(--theme-text);
 }
 

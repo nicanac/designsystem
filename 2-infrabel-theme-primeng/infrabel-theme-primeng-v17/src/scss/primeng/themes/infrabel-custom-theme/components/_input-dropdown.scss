@@ -140,7 +140,7 @@ p-dropdownitem {
     }
 
     &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
     }
 
     &.p-focus {
@@ -157,7 +157,7 @@ p-dropdownitem {
         }
 
         &:hover {
-            background-color: var(--theme-bg-items-hover);
+            background-color: var(--theme-surface-100);
         }
     }
 }

@@ -121,7 +121,7 @@ p-calendar {
 
           > span:not(.p-highlight) {
             &::before {
-              background-color: var(--theme-bg-items-hover);
+              background-color: var(--theme-surface-100);
             }
           }
         }
@@ -156,7 +156,7 @@ p-calendar {
           left: 0;
           right: 0;
           background-color: var(--theme-primary);
-          box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-bg-items-hover);
+          box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-surface-100);
         }
 
         &::after {
@@ -171,7 +171,7 @@ p-calendar {
           border-radius: 0;
           left: $calendarCellDatePadding * -1.5;
           right: $calendarCellDatePadding * -1.5;
-          background-color: var(--theme-bg-items-hover);
+          background-color: var(--theme-surface-100);
         }
       }
 
@@ -199,7 +199,7 @@ p-calendar {
           background-color: var(--theme-primary);
           left: 0;
           right: 0;
-          box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-bg-items-hover);
+          box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-surface-100);
         }
 
         &::after {
@@ -551,7 +551,7 @@ p-calendar .p-monthpicker {
       @include text-small;
       
       &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
       }
       
       &.p-disabled {
@@ -579,7 +579,7 @@ p-calendar .p-monthpicker {
       @include text-small;
       
       &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
       }
 
       &.p-disabled {

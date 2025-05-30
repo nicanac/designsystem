@@ -350,17 +350,17 @@
  justify-content: center;
  height: 100%;
  padding: var(--spacing-s);
- background-color: var(--theme-bg-items);
+ background-color: var(--theme-surface-0);
  border-radius: var(--radius-m);
  outline: dashed var(--theme-border-input) 1.5px;
 
  &:hover {
-  background-color: var(--theme-bg-items-hover-100);
+  background-color: var(--theme-surface3);
  }
 
  &:focus-visible {
   outline: dashed var(--theme-accent-alt) 2px;
-  background-color: var(--theme-bg-items-hover-100);
+  background-color: var(--theme-surface3);
 
   .button-area-button {
     @include color-btn-transparent('hover');

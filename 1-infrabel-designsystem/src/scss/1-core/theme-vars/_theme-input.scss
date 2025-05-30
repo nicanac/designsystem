@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
     (
     'input-surface': (
-        'light': var(--theme-bg-items),
-        'dark': var(--theme-bg-items),
+        'light': var(--theme-surface-0),
+        'dark': var(--theme-surface-0),
     ),
     'input-disabled-surface': (
         'light': var(--color-grey-100),

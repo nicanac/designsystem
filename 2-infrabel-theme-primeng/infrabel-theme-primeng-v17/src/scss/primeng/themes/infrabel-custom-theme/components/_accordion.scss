@@ -252,7 +252,7 @@ p-accordion {
             min-height: 5.6rem;
 
             &:hover {
-              background-color: var(--theme-bg-items-hover-70);
+              background-color: var(--theme-surface-200);
             }
             
             .p-accordion-header-text {
@@ -262,7 +262,7 @@ p-accordion {
           }
           
           &.p-highlight .p-accordion-header-link {
-            background-color: var(--theme-bg-items-hover-70);
+            background-color: var(--theme-surface-200);
           }
         }
 
@@ -341,7 +341,7 @@ p-accordion {
           & > .p-toggleable-content > .p-accordion-content {
             padding-left: var(--spacing-xl);
             padding-right: var(--spacing-xl);
-            // background-color: var(--theme-bg-items);
+            // background-color: var(--theme-surface-0);
             border-bottom-left-radius: var(--radius-l);
             border-bottom-right-radius: var(--radius-l);
 
