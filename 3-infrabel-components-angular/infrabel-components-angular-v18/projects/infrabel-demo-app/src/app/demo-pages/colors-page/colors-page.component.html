@@ -1,29 +1,48 @@
 <section class="demo-section">
     <h1 class="section-title">Colors</h1>
-    
     <h2 class="section-title --subtitle">Main Colors</h2>
     <div class="section-box --large">
-        <div class="flex gap-xxl">
-            <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-primary);"></div>
+        <div class="flex gap-l" style="width: 100%">
+            <div class="color-card color-card--large">
+                <div class="color-card-color bg-cyan"></div>
                 <div class="color-card-legend">
-                    Primary
+                    Cyanblue
+                </div>
+            </div>
+            <div class="color-card color-card--large">
+                <div class="color-card-color bg-blue"></div>
+                <div class="color-card-legend">
+                    Blue
+                </div>
+            </div>
+            <div class="color-card color-card--large">
+                <div class="color-card-color" style="background: var(--theme-text);"></div>
+                <div class="color-card-legend">
+                    Text
+                </div>
+            </div>
+            <div class="color-card color-card--large">
+                <div class="color-card-color bg-page"></div>
+                <div class="color-card-legend border-top-card">
+                    Background
                 </div>
             </div>
             
-            <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-accent);"></div>
-                <div class="color-card-legend">
-                    Accent
+            <!-- <div class="color-card color-card--large">
+                <div class="color-card-color bg-surface"></div>
+                <div class="color-card-legend border-top-card">
+                    Card
                 </div>
-            </div>
+            </div> -->
             
-            <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-accent-alt);"></div>
-                <div class="color-card-legend">
-                    Accent alt
+            <div class="color-card color-card--large">
+                <div class="color-card-color bg-card2"></div>
+                <div class="color-card-legend border-top-default">
+                    Surface
                 </div>
             </div>
+
+        
         </div>
     </div>
 
@@ -31,30 +50,36 @@
     <div class="section-box --large">
         <div class="flex gap-xxl">
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-text);"></div>
-                <div class="color-card-legend">
-                    Text <br>
+                <div class="color-card-color color-card-color--typo bg-card-muted text-default">Aa</div>
+                <div class="color-card-legend border-top-default">
+                    Default<br>
+                    <small>.text-default</small>
                 </div>
             </div>
-            
+
+
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-text-invert);"></div>
-                <div class="color-card-legend">
-                    Text invert <br>
+                <div class="color-card-color color-card-color--typo bg-card-muted text-muted">Aa</div>
+                <div class="color-card-legend border-top-default">
+                    Muted<br>
+                    <small>.text-muted</small>
                 </div>
             </div>
 
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-text-muted);"></div>
-                <div class="color-card-legend">
-                    Text muted<br> 
+                <div class="color-card-color color-card-color--typo bg-card-muted text-highlight">Aa</div>
+                <div class="color-card-legend border-top-default">
+                    Highlight<br>
+                    <small>.text-highlight</small>
                 </div>
             </div>
 
+                        
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-text-highlight);"></div>
+                <div class="color-card-color color-card-color--typo text-invert" style="background: var(--theme-card-surface2-invert);">Aa</div>
                 <div class="color-card-legend">
-                    Text highlight<br> 
+                    Invert<br>
+                    <small>.text-invert</small>
                 </div>
             </div>
         </div>
@@ -62,21 +87,65 @@
 
     <h2 class="section-title --subtitle">Background Colors</h2>
     <div class="section-box --large">
+       
         <div class="flex gap-xxl">
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-primary);"></div>
-                <div class="color-card-legend">
-                    Page
+                <div class="color-card-color" style="background: var(--theme-card-surface2);"></div>
+                <div class="color-card-legend border-top-default">
+                    Card <br>
+                    <small>.bg-card</small>
                 </div>
             </div>
-          
+           
+            <div class="color-card">
+                <div class="color-card-color" style="background: var(--theme-card-surface);"></div>
+                <div class="color-card-legend border-top-default">
+                    Card 100<br>
+                    <small>.bg-card-100</small>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-card-color" style="background: var(--theme-surface-0);"></div>
+                <div class="color-card-legend border-top-default">
+                    Item <br>
+                    <small>.bg-item</small>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="flex gap-xxl">
+        
+            <div class="color-card">
+                <div class="color-card-color bg-card2-muted"></div>
+                <div class="color-card-legend border-top-default">
+                    Alt <br>
+                    <small>.bg-alt</small>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-card-color bg-card-muted"></div>
+                <div class="color-card-legend border-top-default">
+                    Alt 100 <br>
+                    <small>.bg-alt-100</small>
+                </div>
+            </div>
+           
+
+            <div class="color-card">
+                <div class="color-card-color bg-page"></div>
+                <div class="color-card-legend border-top-default">
+                    Page <br>
+                    <small>.bg-page</small>
+                </div>
+            </div>
+            
         </div>
     </div>
  
 
     <h2 class="section-title --subtitle">CyanBlue Wheel</h2>
     <div class="section-box --large --extended">
-        <div class="flex gap-xxl flex-wrap">
+        <div class="flex gap-l flex-wrap">
 
             <div class="color-card color-card--small">
                 <div class="color-card-color" style="background: var(--theme-cyanblue-50);"></div>
@@ -156,21 +225,24 @@
             <div class="color-card">
                 <div class="color-card-color" style="background: var(--theme-functional-success);"></div>
                 <div class="color-card-legend">
-                    Success
+                    Success<br>
+                    <small>.bg-success</small>
                 </div>
             </div>
            
             <div class="color-card">
                 <div class="color-card-color" style="background: var(--theme-functional-warning);"></div>
                 <div class="color-card-legend">
-                    Warning
+                    Warning<br>
+                    <small>.bg-warning</small>
                 </div>
             </div>
            
             <div class="color-card">
                 <div class="color-card-color" style="background: var(--theme-functional-error);"></div>
                 <div class="color-card-legend">
-                    Error
+                    Error<br>
+                    <small>.bg-error</small>
                 </div>
             </div>
            
@@ -180,23 +252,29 @@
 
         <div class="flex gap-xxl">
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-functional-success-muted);"></div>
+                <div class="color-card-color color-card-color--typo bg-success-muted text-success">Aa</div>
                 <div class="color-card-legend">
-                    Success muted
+                    Success muted<br>
+                    <small>.bg-success-muted</small><br>
+                    <small>.text-success</small>
                 </div>
             </div>
    
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-functional-warning-muted);"></div>
+                <div class="color-card-color color-card-color--typo bg-warning-muted text-warning">Aa</div>
                 <div class="color-card-legend">
-                    Warning muted
+                    Warning muted<br>
+                    <small>.bg-warning-muted</small><br>
+                    <small>.text-warning</small>
                 </div>
             </div>
   
             <div class="color-card">
-                <div class="color-card-color" style="background: var(--theme-functional-error-muted);"></div>
+                <div class="color-card-color color-card-color--typo bg-error-muted text-error">Aa</div>
                 <div class="color-card-legend">
-                    Error muted
+                    Error muted<br>
+                    <small>.bg-error-muted</small><br>
+                    <small>.text-error</small>
                 </div>
             </div>
         </div>

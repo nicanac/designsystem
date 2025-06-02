@@ -20,12 +20,12 @@ $theme-colors: map-extend(
     // Text colors
     // ----------------------------------------------------------------
     "text": (
-      "light": var(--color-blue-dark),
+      "light": var(--color-darkblue),
       "dark": var(--color-grey-100)
     ),
     "text-invert": (
       "light": var(--color-grey-100),
-      "dark": var(--color-blue-dark)
+      "dark": var(--color-darkblue)
     ),
     "text-muted": (
       "light": var(--color-grey-500),
@@ -47,7 +47,7 @@ $theme-colors: map-extend(
       "light": var(--color-white),
       "dark": var(--color-grey-800)
     ),
-    "card-surface-0-3": (
+    "surface-0-3": (
       "light": var(--color-white),
       "dark": var(--color-grey-900)
     ),

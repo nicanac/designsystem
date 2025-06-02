@@ -9,29 +9,77 @@ $utils-colors: (
   'transparent': transparent,
   'primary' : var(--theme-primary),
   'secondary' : var(--theme-accent),
-  'text' : var(--theme-text),
-  'text-light' : var(--theme-text-muted),
-  'text-disabled' : var(--theme-disabled-text),
-  'text-invert' : var(--theme-text-invert),
-  'page' : var(--theme-page-background),
-  'page-decor' : var(--theme-cyanblue-50),
-  'page-decor2' : var(--theme-cyanblue-100),
-  'surface' : var(--theme-card-surface),
-  'surface-disabled' : var(--theme-disabled-surface),
+  
   'error' : var(--theme-functional-error),
-  'error-shade' : var(--theme-functional-error-muted),
-  'info' : var(--theme-functional-info),
   'success' : var(--theme-functional-success),
-  'success-shade' : var(--theme-functional-success-muted),
   'warning' : var(--theme-functional-warning),
-  'warning-shade' : var(--theme-functional-warning-muted),
-  'grey' : var(--theme-border),
+  'info' : var(--theme-functional-info),
   
   'white'   : var(--color-white),
   'blue'   : var(--color-blue),
   'cyan'   : var(--color-cyan),
+  'cyanblue'   : var(--color-cyan),
+  'darkblue'   : var(--color-darkblue),
+  'grey' : var(--color-medium-grey),
+
+  'cyanblue-50': var(--theme-cyanblue-50),
+  'cyanblue-100': var(--theme-cyanblue-100),
+  'cyanblue-200': var(--theme-cyanblue-200),
+  'cyanblue-300': var(--theme-cyanblue-300),
+  'cyanblue-400': var(--theme-cyanblue-400),
+  'cyanblue-500': var(--theme-cyanblue-500),
+  'cyanblue-600': var(--theme-cyanblue-600),
+  'cyanblue-700': var(--theme-cyanblue-700),
+  'cyanblue-800': var(--theme-cyanblue-800),
+  'cyanblue-900': var(--theme-cyanblue-900),
+  'cyanblue-950': var(--theme-cyanblue-950)
 );
 
+
+$utils-colors-surface: (
+    'page' : var(--theme-page-background),
+    'page-decor' : var(--theme-cyanblue-50),
+    'page-decor2' : var(--theme-cyanblue-100),
+    'surface' : var(--theme-card-surface),
+    'surface-disabled' : var(--theme-disabled-surface),
+    'disabled' : var(--theme-disabled-surface),
+    'card' : var(--theme-card-surface),
+    'card-muted' : var(--theme-card-surface-half2),
+    'card2-muted' : var(--theme-card-surface-half),
+    'card2' : var(--theme-card-surface2),
+
+    'error-muted' : var(--theme-functional-error-muted),
+    'error-shade' : var(--theme-functional-error-muted),
+    'success-muted' : var(--theme-functional-success-muted),
+    'success-shade' : var(--theme-functional-success-muted),
+    'warning-muted' : var(--theme-functional-warning-muted),
+    'warning-shade' : var(--theme-functional-warning-muted),
+);
+
+$utils-colors-border: (
+    'default' : var(--theme-border),
+    'card' : var(--theme-border),
+    'input' : var(--theme-border-input),
+    'active' : var(--theme-border-active),
+    'disabled' : var(--theme-disabled-border),
+);
+
+$utils-colors-text: (
+    //old
+    // 'text' : var(--theme-text),
+    'text-light' : var(--theme-text-muted),
+    'text-muted' : var(--theme-text-muted),
+    'text-disabled' : var(--theme-disabled-text),
+    'text-invert' : var(--theme-text-invert),
+
+    // new
+    'text' : var(--theme-text),
+    'default' : var(--theme-text),
+    'muted' : var(--theme-text-muted),
+    'disabled' : var(--theme-disabled-text),
+    'invert' : var(--theme-text-invert),
+    'highlight' : var(--theme-text-highlight),
+);
  
 // Styles
 // ----------------------------------------------------------------
@@ -39,14 +87,56 @@ $utils-colors: (
     .bg-#{$class} {
         background-color: $value !important ;
     }
-}
-@each $class, $value in $utils-colors {
     .color-#{$class} {
         color: $value !important ;
     }
-} 
-@each $class, $value in $utils-colors {
+    .text-#{$class} {
+        color: $value !important ;
+    }
     .border-#{$class} {
         border: solid $value 1px !important ;
+    }
+    .border-top-#{$class} {
+        border-top: solid $value 1px !important ;
+    }
+    .border-left-#{$class} {
+        border-left: solid $value 1px !important ;
+    }
+    .border-right-#{$class} {
+        border-right: solid $value 1px !important ;
+    }
+    .border-bottom-#{$class} {
+        border-bottom: solid $value 1px !important ;
+    }
+}
+
+@each $class, $value in $utils-colors-surface {
+    .bg-#{$class} {
+        background-color: $value !important ;
+    }
+} 
+@each $class, $value in $utils-colors-text {
+    .color-#{$class} {
+        color: $value !important ;
+    }
+    .text-#{$class} {
+        color: $value !important ;
+    }
+} 
+@each $class, $value in $utils-colors-border {
+    .border-#{$class} {
+        border: solid $value 1px !important ;
+    }
+    .border-top-#{$class} {
+        border-top: solid $value 1px !important ;
+    }
+    .border-left-#{$class} {
+        border-left: solid $value 1px !important ;
+    }
+    .border-right-#{$class} {
+        border-right: solid $value 1px !important ;
+    }
+    .border-bottom-#{$class} {
+        border-bottom: solid $value 1px !important ;
     }
 } 
