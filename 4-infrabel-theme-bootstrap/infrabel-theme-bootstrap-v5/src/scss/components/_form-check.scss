@@ -72,8 +72,8 @@
                     color: var(--theme-disabled-text);
                 }
                 &::before {
-                    color: var(--theme-input-surface);
-                    background-color: var(--theme-input-surface);
+                    color: var(--theme-surface-0);
+                    background-color: var(--theme-surface-0);
                     border-color: var(--theme-border-input);
                 }
             }

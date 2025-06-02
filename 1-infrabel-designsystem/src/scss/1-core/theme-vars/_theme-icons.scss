@@ -1,15 +1,15 @@
 // Icons Theme colors
 // ----------------------------------------------------------------
-$theme-colors: map-extend(
-  (
-    "icon-color-primary": (
-      "light": var(--color-cyan),
-      "dark": var(--color-cyan)
-    ),
-    "icon-color-secondary": (
-      "light": var(--color-darkblue),
-      "dark": var(--color-grey-100)
-    )
-  ),
-  $theme-colors
-);
+// $theme-colors: map-extend(
+//   (
+//     "icon-color-primary": (
+//       "light": var(--color-cyan),
+//       "dark": var(--color-cyan)
+//     ),
+//     "icon-color-secondary": (
+//       "light": var(--color-darkblue),
+//       "dark": var(--color-grey-100)
+//     )
+//   ),
+//   $theme-colors
+// );

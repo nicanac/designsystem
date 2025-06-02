@@ -18,7 +18,7 @@
         gap: var(--spacing-xl);
         padding: var(--spacing-xl);
         background-color: var(--theme-surface-0);
-        border-color: var(--theme-tile-border);
+        border-color: var(--theme-border2);
     }
     @else if($properties == 'row'){
         flex-direction: row;

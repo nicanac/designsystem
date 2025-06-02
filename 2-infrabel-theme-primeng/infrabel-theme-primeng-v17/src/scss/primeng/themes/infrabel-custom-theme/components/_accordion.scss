@@ -34,7 +34,7 @@ p-accordion {
   }
 
   &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
-        border-color: var(--theme-border2);
+        border-color: var(--theme-border3);
   }
 
   &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {

@@ -10,15 +10,15 @@
     font-size: 1.6rem;
     line-height: normal;
     color: var(--theme-text);
-    background: var(--theme-input-surface);
+    background: var(--theme-surface-0);
     border: 1px solid var(--theme-border-input);
     box-shadow: none;
     appearance: none;
     transition: none;
 
     &::placeholder {
-        color: var(--theme-input-disabled-placeholder);
-        opacity: 1;
+        color: var(--color-medium-grey);
+        opacity: 1; 
     }
 
     &:not(:disabled):hover {

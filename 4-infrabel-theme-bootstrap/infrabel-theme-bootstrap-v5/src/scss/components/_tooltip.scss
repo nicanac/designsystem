@@ -5,7 +5,7 @@
     max-width: 20rem;
     padding: 0;
     pointer-events: auto !important;
-    background-color: var(--theme-tooltip-surface);
+    background-color: var(--theme-card-surface2-invert);
     border-radius: var(--radius-s);
     z-index: 1;
     
@@ -68,7 +68,7 @@
     pointer-events: none;
 
     @include dropdown-pin {
-        background-color: var(--theme-tooltip-surface);
+        background-color: var(--theme-card-surface2-invert);
     }
    
     

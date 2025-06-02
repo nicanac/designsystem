@@ -24,8 +24,8 @@
 
 
     &:has(.p-tooltip-text > *) {
-        --theme-tooltip-surface : var(--color-white);
-        --theme-tooltip-text : var(--color-darkblue);
+        --theme-tooltip-surface : var(--theme-surface-0);
+        --theme-tooltip-text : var(--theme-text);
     }
 }
 

@@ -112,9 +112,13 @@ $theme-colors: map-extend(
       "dark": var(--color-grey-600)
     ),
     "border2": (
+      "light": var(--color-grey-400),
+      "dark": var(--color-grey-600)
+    ),
+    "border3": (
       "light": var(--color-grey-500),
       "dark": var(--color-grey-100)
-    ),
+      ),
     "border-active": (
       "light": var(--theme-text),
       "dark": var(--theme-text)

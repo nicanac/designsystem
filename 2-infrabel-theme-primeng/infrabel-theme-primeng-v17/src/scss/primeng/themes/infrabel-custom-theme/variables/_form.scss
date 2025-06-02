@@ -4,7 +4,7 @@ $inputPadding: 1.2rem 1.2rem;
 
 /// Background of an input field
 /// @group form
-$inputBg: var(--theme-input-surface);
+$inputBg: var(--theme-surface-0);
 
 /// Font size of an input field
 /// @group form
@@ -40,15 +40,15 @@ $inputPlaceholderTextColor: var(--theme-text-muted);
 
 /// Background of a filled input
 /// @group form
-$inputFilledBg:var(--theme-input-surface);
+$inputFilledBg:var(--theme-surface-0);
 
 /// Background of a filled input in hover state
 /// @group form
-$inputFilledHoverBg:var(--theme-input-surface);
+$inputFilledHoverBg:var(--theme-surface-0);
 
 /// Background of a filled input in focus state
 /// @group form
-$inputFilledFocusBg:var(--theme-input-surface);
+$inputFilledFocusBg:var(--theme-surface-0);
 
 /// Backgroud color of an input group addon
 /// @group form

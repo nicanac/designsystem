@@ -36,7 +36,7 @@
 
 @mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
   @if $state == 'hover' or $state == 'focus'  {
-    background-color: var(--theme-button-primary-surface-hover);
+    background-color: var(--theme-primary-hover);
   }
   @else if $state == 'active' {
     background-color: var(--theme-primary-pressed);
@@ -46,8 +46,8 @@
     color: var(--color-disabled-light); 
   }
   @else { // Default
-    background-color: var(--theme-button-primary-surface);
-    color: var(--theme-button-primary-text);
+    background-color: var(--theme-primary);
+    color: var(--theme-text-invert);
   }
 }
 
@@ -95,7 +95,7 @@
 
     &:disabled {
       @include color-btn-transparent('disabled');
-      border-color: var(--theme-button-secondary-border-disabled);
+      border-color: var(--theme-disabled-border);
     }
   }
 
