@@ -80,11 +80,13 @@ $fa-var-arrow-down-right: \e093;
 $fa-var-arrow-down-short-wide: \f884;
 $fa-var-sort-amount-desc: \f884;
 $fa-var-sort-amount-down-alt: \f884;
+$fa-var-arrow-down-to-arc: \e4ae;
 $fa-var-arrow-down-to-bracket: \e094;
 $fa-var-arrow-down-to-dotted-line: \e095;
 $fa-var-arrow-down-to-line: \f33d;
 $fa-var-arrow-to-bottom: \f33d;
 $fa-var-arrow-down-to-square: \e096;
+$fa-var-arrow-down-up-across-line: \e4af;
 $fa-var-arrow-down-wide-short: \f160;
 $fa-var-sort-amount-asc: \f160;
 $fa-var-sort-amount-down: \f160;
@@ -97,6 +99,8 @@ $fa-var-arrow-from-right: \f344;
 $fa-var-arrow-left-long: \f177;
 $fa-var-long-arrow-left: \f177;
 $fa-var-arrow-left-long-to-line: \e3d4;
+$fa-var-arrow-left-to-arc: \e616;
+$fa-var-arrow-left-to-bracket: \e669;
 $fa-var-arrow-left-to-line: \f33e;
 $fa-var-arrow-to-left: \f33e;
 $fa-var-arrow-right: \f061;
@@ -109,6 +113,7 @@ $fa-var-arrow-from-left: \f343;
 $fa-var-arrow-right-long: \f178;
 $fa-var-long-arrow-right: \f178;
 $fa-var-arrow-right-long-to-line: \e3d5;
+$fa-var-arrow-right-to-arc: \e4b2;
 $fa-var-arrow-right-to-bracket: \f090;
 $fa-var-sign-in: \f090;
 $fa-var-arrow-right-to-line: \f340;
@@ -149,6 +154,8 @@ $fa-var-arrow-up-right-from-square: \f08e;
 $fa-var-external-link: \f08e;
 $fa-var-arrow-up-short-wide: \f885;
 $fa-var-sort-amount-up-alt: \f885;
+$fa-var-arrow-up-to-arc: \e617;
+$fa-var-arrow-up-to-bracket: \e66a;
 $fa-var-arrow-up-to-dotted-line: \e0a1;
 $fa-var-arrow-up-to-line: \f341;
 $fa-var-arrow-to-top: \f341;
@@ -179,10 +186,12 @@ $fa-var-audio-description: \f29e;
 $fa-var-audio-description-slash: \e0a8;
 $fa-var-baby-carriage: \f77d;
 $fa-var-carriage-baby: \f77d;
+$fa-var-backward: \f04a;
 $fa-var-backward-fast: \f049;
 $fa-var-fast-backward: \f049;
 $fa-var-backward-step: \f048;
 $fa-var-step-backward: \f048;
+$fa-var-ballot-check: \f733;
 $fa-var-ban: \f05e;
 $fa-var-cancel: \f05e;
 $fa-var-bars-progress: \f828;
@@ -203,7 +212,16 @@ $fa-var-bolt: \f0e7;
 $fa-var-zap: \f0e7;
 $fa-var-bolt-lightning: \e0b7;
 $fa-var-bolt-slash: \e0b8;
+$fa-var-book: \f02d;
+$fa-var-book-atlas: \f558;
+$fa-var-atlas: \f558;
+$fa-var-book-blank: \f5d9;
+$fa-var-book-alt: \f5d9;
+$fa-var-book-bookmark: \e0bb;
+$fa-var-book-font: \e0bf;
 $fa-var-book-open: \f518;
+$fa-var-book-open-cover: \e0c0;
+$fa-var-book-open-alt: \e0c0;
 $fa-var-bookmark: \f02e;
 $fa-var-bookmark-slash: \e0c2;
 $fa-var-books: \f5db;
@@ -267,6 +285,7 @@ $fa-var-chart-line-up: \e0e5;
 $fa-var-chart-pie-simple: \f64e;
 $fa-var-chart-pie-alt: \f64e;
 $fa-var-chart-pyramid: \e0e6;
+$fa-var-chart-simple: \e473;
 $fa-var-chart-simple-horizontal: \e474;
 $fa-var-check: \f00c;
 $fa-var-chevron-down: \f078;
@@ -352,6 +371,7 @@ $fa-var-clock-rotate-left: \f1da;
 $fa-var-history: \f1da;
 $fa-var-clock-ten: \e354;
 $fa-var-clock-three: \e356;
+$fa-var-clone: \f24d;
 $fa-var-closed-captioning: \f20a;
 $fa-var-closed-captioning-slash: \e135;
 $fa-var-cloud: \f0c2;
@@ -570,6 +590,7 @@ $fa-var-inbox-out: \f311;
 $fa-var-inbox-arrow-up: \f311;
 $fa-var-inboxes: \e1bb;
 $fa-var-infinity: \f534;
+$fa-var-key: \f084;
 $fa-var-kit-medical: \f479;
 $fa-var-first-aid: \f479;
 $fa-var-language: \f1ab;
@@ -585,6 +606,9 @@ $fa-var-left-to-line: \f34b;
 $fa-var-arrow-alt-to-left: \f34b;
 $fa-var-light-emergency: \e41f;
 $fa-var-light-emergency-on: \e420;
+$fa-var-light-switch: \e017;
+$fa-var-light-switch-off: \e018;
+$fa-var-light-switch-on: \e019;
 $fa-var-lightbulb: \f0eb;
 $fa-var-lightbulb-on: \f672;
 $fa-var-link: \f0c1;
@@ -624,6 +648,8 @@ $fa-var-message-captions: \e1de;
 $fa-var-comment-alt-captions: \e1de;
 $fa-var-message-check: \f4a2;
 $fa-var-comment-alt-check: \f4a2;
+$fa-var-message-lines: \f4a6;
+$fa-var-comment-alt-lines: \f4a6;
 $fa-var-message-question: \e1e3;
 $fa-var-messages: \f4b6;
 $fa-var-comments-alt: \f4b6;
@@ -717,9 +743,13 @@ $fa-var-redo-alt: \f2f9;
 $fa-var-rotate-forward: \f2f9;
 $fa-var-rss: \f09e;
 $fa-var-feed: \f09e;
+$fa-var-ruler: \f545;
 $fa-var-ruler-horizontal: \f547;
 $fa-var-ruler-vertical: \f548;
 $fa-var-scanner-image: \f8f3;
+$fa-var-screencast: \e23e;
+$fa-var-screwdriver-wrench: \f7d9;
+$fa-var-tools: \f7d9;
 $fa-var-seat-airline: \e244;
 $fa-var-shield: \f132;
 $fa-var-shield-blank: \f132;
@@ -757,6 +787,8 @@ $fa-var-sort-desc: \f0dd;
 $fa-var-sort-up: \f0de;
 $fa-var-sort-asc: \f0de;
 $fa-var-sparkles: \f890;
+$fa-var-spinner-scale: \e62a;
+$fa-var-split: \e254;
 $fa-var-square-caret-down: \f150;
 $fa-var-caret-square-down: \f150;
 $fa-var-square-caret-left: \f191;
@@ -765,6 +797,8 @@ $fa-var-square-caret-right: \f152;
 $fa-var-caret-square-right: \f152;
 $fa-var-square-caret-up: \f151;
 $fa-var-caret-square-up: \f151;
+$fa-var-square-check: \f14a;
+$fa-var-check-square: \f14a;
 $fa-var-square-h: \f0fd;
 $fa-var-h-square: \f0fd;
 $fa-var-square-sliders-vertical: \f3f2;
@@ -864,6 +898,8 @@ $fa-var-up: \f357;
 $fa-var-arrow-alt-up: \f357;
 $fa-var-up-down: \f338;
 $fa-var-arrows-alt-v: \f338;
+$fa-var-up-down-left-right: \f0b2;
+$fa-var-arrows-alt: \f0b2;
 $fa-var-up-from-bracket: \e590;
 $fa-var-up-from-dotted-line: \e456;
 $fa-var-up-from-line: \f346;
@@ -901,6 +937,9 @@ $fa-var-user-times: \f235;
 $fa-var-users: \f0c0;
 $fa-var-users-viewfinder: \e595;
 $fa-var-utility-pole: \e2c3;
+$fa-var-video: \f03d;
+$fa-var-video-camera: \f03d;
+$fa-var-video-slash: \f4e2;
 $fa-var-voicemail: \f897;
 $fa-var-volume: \f6a8;
 $fa-var-volume-medium: \f6a8;
@@ -1080,11 +1119,13 @@ $fa-icons: (
   "arrow-down-short-wide": $fa-var-arrow-down-short-wide,
   "sort-amount-desc": $fa-var-sort-amount-desc,
   "sort-amount-down-alt": $fa-var-sort-amount-down-alt,
+  "arrow-down-to-arc": $fa-var-arrow-down-to-arc,
   "arrow-down-to-bracket": $fa-var-arrow-down-to-bracket,
   "arrow-down-to-dotted-line": $fa-var-arrow-down-to-dotted-line,
   "arrow-down-to-line": $fa-var-arrow-down-to-line,
   "arrow-to-bottom": $fa-var-arrow-to-bottom,
   "arrow-down-to-square": $fa-var-arrow-down-to-square,
+  "arrow-down-up-across-line": $fa-var-arrow-down-up-across-line,
   "arrow-down-wide-short": $fa-var-arrow-down-wide-short,
   "sort-amount-asc": $fa-var-sort-amount-asc,
   "sort-amount-down": $fa-var-sort-amount-down,
@@ -1097,6 +1138,8 @@ $fa-icons: (
   "arrow-left-long": $fa-var-arrow-left-long,
   "long-arrow-left": $fa-var-long-arrow-left,
   "arrow-left-long-to-line": $fa-var-arrow-left-long-to-line,
+  "arrow-left-to-arc": $fa-var-arrow-left-to-arc,
+  "arrow-left-to-bracket": $fa-var-arrow-left-to-bracket,
   "arrow-left-to-line": $fa-var-arrow-left-to-line,
   "arrow-to-left": $fa-var-arrow-to-left,
   "arrow-right": $fa-var-arrow-right,
@@ -1109,6 +1152,7 @@ $fa-icons: (
   "arrow-right-long": $fa-var-arrow-right-long,
   "long-arrow-right": $fa-var-long-arrow-right,
   "arrow-right-long-to-line": $fa-var-arrow-right-long-to-line,
+  "arrow-right-to-arc": $fa-var-arrow-right-to-arc,
   "arrow-right-to-bracket": $fa-var-arrow-right-to-bracket,
   "sign-in": $fa-var-sign-in,
   "arrow-right-to-line": $fa-var-arrow-right-to-line,
@@ -1149,6 +1193,8 @@ $fa-icons: (
   "external-link": $fa-var-external-link,
   "arrow-up-short-wide": $fa-var-arrow-up-short-wide,
   "sort-amount-up-alt": $fa-var-sort-amount-up-alt,
+  "arrow-up-to-arc": $fa-var-arrow-up-to-arc,
+  "arrow-up-to-bracket": $fa-var-arrow-up-to-bracket,
   "arrow-up-to-dotted-line": $fa-var-arrow-up-to-dotted-line,
   "arrow-up-to-line": $fa-var-arrow-up-to-line,
   "arrow-to-top": $fa-var-arrow-to-top,
@@ -1179,10 +1225,12 @@ $fa-icons: (
   "audio-description-slash": $fa-var-audio-description-slash,
   "baby-carriage": $fa-var-baby-carriage,
   "carriage-baby": $fa-var-carriage-baby,
+  "backward": $fa-var-backward,
   "backward-fast": $fa-var-backward-fast,
   "fast-backward": $fa-var-fast-backward,
   "backward-step": $fa-var-backward-step,
   "step-backward": $fa-var-step-backward,
+  "ballot-check": $fa-var-ballot-check,
   "ban": $fa-var-ban,
   "cancel": $fa-var-cancel,
   "bars-progress": $fa-var-bars-progress,
@@ -1203,7 +1251,16 @@ $fa-icons: (
   "zap": $fa-var-zap,
   "bolt-lightning": $fa-var-bolt-lightning,
   "bolt-slash": $fa-var-bolt-slash,
+  "book": $fa-var-book,
+  "book-atlas": $fa-var-book-atlas,
+  "atlas": $fa-var-atlas,
+  "book-blank": $fa-var-book-blank,
+  "book-alt": $fa-var-book-alt,
+  "book-bookmark": $fa-var-book-bookmark,
+  "book-font": $fa-var-book-font,
   "book-open": $fa-var-book-open,
+  "book-open-cover": $fa-var-book-open-cover,
+  "book-open-alt": $fa-var-book-open-alt,
   "bookmark": $fa-var-bookmark,
   "bookmark-slash": $fa-var-bookmark-slash,
   "books": $fa-var-books,
@@ -1267,6 +1324,7 @@ $fa-icons: (
   "chart-pie-simple": $fa-var-chart-pie-simple,
   "chart-pie-alt": $fa-var-chart-pie-alt,
   "chart-pyramid": $fa-var-chart-pyramid,
+  "chart-simple": $fa-var-chart-simple,
   "chart-simple-horizontal": $fa-var-chart-simple-horizontal,
   "check": $fa-var-check,
   "chevron-down": $fa-var-chevron-down,
@@ -1352,6 +1410,7 @@ $fa-icons: (
   "history": $fa-var-history,
   "clock-ten": $fa-var-clock-ten,
   "clock-three": $fa-var-clock-three,
+  "clone": $fa-var-clone,
   "closed-captioning": $fa-var-closed-captioning,
   "closed-captioning-slash": $fa-var-closed-captioning-slash,
   "cloud": $fa-var-cloud,
@@ -1570,6 +1629,7 @@ $fa-icons: (
   "inbox-arrow-up": $fa-var-inbox-arrow-up,
   "inboxes": $fa-var-inboxes,
   "infinity": $fa-var-infinity,
+  "key": $fa-var-key,
   "kit-medical": $fa-var-kit-medical,
   "first-aid": $fa-var-first-aid,
   "language": $fa-var-language,
@@ -1585,6 +1645,9 @@ $fa-icons: (
   "arrow-alt-to-left": $fa-var-arrow-alt-to-left,
   "light-emergency": $fa-var-light-emergency,
   "light-emergency-on": $fa-var-light-emergency-on,
+  "light-switch": $fa-var-light-switch,
+  "light-switch-off": $fa-var-light-switch-off,
+  "light-switch-on": $fa-var-light-switch-on,
   "lightbulb": $fa-var-lightbulb,
   "lightbulb-on": $fa-var-lightbulb-on,
   "link": $fa-var-link,
@@ -1624,6 +1687,8 @@ $fa-icons: (
   "comment-alt-captions": $fa-var-comment-alt-captions,
   "message-check": $fa-var-message-check,
   "comment-alt-check": $fa-var-comment-alt-check,
+  "message-lines": $fa-var-message-lines,
+  "comment-alt-lines": $fa-var-comment-alt-lines,
   "message-question": $fa-var-message-question,
   "messages": $fa-var-messages,
   "comments-alt": $fa-var-comments-alt,
@@ -1717,9 +1782,13 @@ $fa-icons: (
   "rotate-forward": $fa-var-rotate-forward,
   "rss": $fa-var-rss,
   "feed": $fa-var-feed,
+  "ruler": $fa-var-ruler,
   "ruler-horizontal": $fa-var-ruler-horizontal,
   "ruler-vertical": $fa-var-ruler-vertical,
   "scanner-image": $fa-var-scanner-image,
+  "screencast": $fa-var-screencast,
+  "screwdriver-wrench": $fa-var-screwdriver-wrench,
+  "tools": $fa-var-tools,
   "seat-airline": $fa-var-seat-airline,
   "shield": $fa-var-shield,
   "shield-blank": $fa-var-shield-blank,
@@ -1757,6 +1826,8 @@ $fa-icons: (
   "sort-up": $fa-var-sort-up,
   "sort-asc": $fa-var-sort-asc,
   "sparkles": $fa-var-sparkles,
+  "spinner-scale": $fa-var-spinner-scale,
+  "split": $fa-var-split,
   "square-caret-down": $fa-var-square-caret-down,
   "caret-square-down": $fa-var-caret-square-down,
   "square-caret-left": $fa-var-square-caret-left,
@@ -1765,6 +1836,8 @@ $fa-icons: (
   "caret-square-right": $fa-var-caret-square-right,
   "square-caret-up": $fa-var-square-caret-up,
   "caret-square-up": $fa-var-caret-square-up,
+  "square-check": $fa-var-square-check,
+  "check-square": $fa-var-check-square,
   "square-h": $fa-var-square-h,
   "h-square": $fa-var-h-square,
   "square-sliders-vertical": $fa-var-square-sliders-vertical,
@@ -1864,6 +1937,8 @@ $fa-icons: (
   "arrow-alt-up": $fa-var-arrow-alt-up,
   "up-down": $fa-var-up-down,
   "arrows-alt-v": $fa-var-arrows-alt-v,
+  "up-down-left-right": $fa-var-up-down-left-right,
+  "arrows-alt": $fa-var-arrows-alt,
   "up-from-bracket": $fa-var-up-from-bracket,
   "up-from-dotted-line": $fa-var-up-from-dotted-line,
   "up-from-line": $fa-var-up-from-line,
@@ -1901,6 +1976,9 @@ $fa-icons: (
   "users": $fa-var-users,
   "users-viewfinder": $fa-var-users-viewfinder,
   "utility-pole": $fa-var-utility-pole,
+  "video": $fa-var-video,
+  "video-camera": $fa-var-video-camera,
+  "video-slash": $fa-var-video-slash,
   "voicemail": $fa-var-voicemail,
   "volume": $fa-var-volume,
   "volume-medium": $fa-var-volume-medium,
