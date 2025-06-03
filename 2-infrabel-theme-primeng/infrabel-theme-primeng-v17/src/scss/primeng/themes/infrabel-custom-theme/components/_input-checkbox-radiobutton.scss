@@ -133,7 +133,7 @@
         border-color: transparent;
         
         &:has(.fa-hyphen) {
-            background-color: var(--theme-surface-0);
+            background-color: var(--theme-item-surface);
             border-color: var(--theme-border-input);
         }
     }

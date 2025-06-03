@@ -27,7 +27,7 @@
             width: 200%;
             height: 100%;
             right: auto;
-            background: linear-gradient(90deg, var(--theme-skeleton-surface), var(--theme-surface-0) 30% , var(--theme-surface-0) 70%, var(--theme-skeleton-surface) );
+            background: linear-gradient(90deg, var(--theme-skeleton-surface), var(--theme-item-surface) 30% , var(--theme-item-surface) 70%, var(--theme-skeleton-surface) );
             animation-duration: 2s;
             animation: skeleton-animation 1.5s infinite;
         }

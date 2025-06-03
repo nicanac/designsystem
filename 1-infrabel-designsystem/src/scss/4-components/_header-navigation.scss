@@ -3,7 +3,7 @@ header {
     .p-button-icon-only.p-button-outlined,
     .header-user-button:is(button) {
       &, &:hover {
-          background-color: var(--theme-surface-0);
+          background-color: var(--theme-item-surface);
       }
     }
   }

@@ -151,7 +151,7 @@ p-card {
             @include card('active');     
 
             &--tile {
-                background-color: var(--theme-surface-0);
+                background-color: var(--theme-item-surface);
             }
         }
     }

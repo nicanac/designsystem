@@ -9,10 +9,6 @@ $theme-colors: map-extend(
       "dark": var(--color-cyan)
     ),
     "accent": (
-      "light": var(--color-cyan),
-      "dark": var(--color-blue)
-    ),
-    "accent-alt": (
       "light": var(--color-blue),
       "dark": var(--color-white)
     ),
@@ -39,17 +35,17 @@ $theme-colors: map-extend(
     // Background - Surface colors
     // ----------------------------------------------------------------
     
-    "surface-0": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-700)
-    ),
-    "surface-0-2": (
+    "surface-0-1": (
       "light": var(--color-white),
       "dark": var(--color-grey-800)
+      ),
+    "surface-0-2": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
     ),
     "surface-0-3": (
       "light": var(--color-white),
-      "dark": var(--color-grey-900)
+      "dark": var(--color-grey-700)
     ),
     "surface-50": (
       "light": var(--color-blue-50),
@@ -85,12 +81,12 @@ $theme-colors: map-extend(
       "dark": var(--theme-surface-100-2)
     ),
     "card-surface": (
-      "light": var(--theme-surface-0-2),
-      "dark": var(--theme-surface-0-2)
+      "light": var(--theme-surface-0-1),
+      "dark": var(--theme-surface-0-1)
     ),
     "card-surface2": (
-      "light": var(--theme-surface-0-3),
-      "dark": var(--theme-surface-0-3)
+      "light": var(--theme-surface-0-2),
+      "dark": var(--theme-surface-0-2)
     ),
     "card-surface2-invert": (
       "light": var(--color-grey-900),
@@ -103,6 +99,10 @@ $theme-colors: map-extend(
     "card-surface-half2": (
       "light": var(--theme-surface-50-3),
       "dark": var(--theme-surface-50-3)
+    ),
+    "item-surface": (
+      "light": var(--theme-surface-0-3),
+      "dark": var(--theme-surface-0-3)
     ),
 
     // Specific colors

@@ -17,7 +17,7 @@
     @else if($properties == 'tile'){
         gap: var(--spacing-xl);
         padding: var(--spacing-xl);
-        background-color: var(--theme-surface-0);
+        background-color: var(--theme-item-surface);
         border-color: var(--theme-border2);
     }
     @else if($properties == 'row'){

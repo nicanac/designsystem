@@ -222,7 +222,7 @@
 
     & > .accordion-item {
         @include accordion-container( "default");
-        background-color: var(--theme-surface-0);
+        background-color: var(--theme-item-surface);
 
 
         & > .accordion-header .accordion-button {

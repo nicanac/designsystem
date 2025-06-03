@@ -24,7 +24,7 @@
 
 
     &:has(.p-tooltip-text > *) {
-        --theme-tooltip-surface : var(--theme-surface-0);
+        --theme-tooltip-surface : var(--theme-item-surface);
         --theme-tooltip-text : var(--theme-text);
     }
 }
