@@ -278,6 +278,62 @@ $theme-colors: map-extend(
       "dark": .2
     ),
 
+
+    // Old variables (to depricate)
+    // ----------------------------------------------------------------
+
+    "bg-page": (
+      "light": var(--theme-page-background),
+      "dark": var(--theme-page-background)
+    ),
+    "bg-page-lvl-100": (
+      "light": var(--theme-card-surface),
+      "dark": var(--theme-card-surface),
+    ),
+    "bg-page-lvl-70": (
+      "light": var(--theme-card-surface2),
+      "dark": var(--theme-card-surface2),
+    ),
+    "bg-page-lvl-60": (
+      "light": var(--theme-card-surface-half2),
+      "dark": var(--theme-card-surface-half2),
+    ),
+    "bg-page-lvl-50": (
+      "light": var(--theme-card-surface-half),
+      "dark": var(--theme-card-surface-half),
+    ),
+    "bg-decor": (
+      "light": var(--theme-cyanblue-50),
+      "dark": var(--theme-cyanblue-50),
+    ),
+    "bg-decor2": (                          // ?
+      "light": var(--color-white),
+      "dark": var(--theme-cyanblue-50),
+    ),
+    "bg-items": (
+      "light": var(--theme-item-surface),
+      "dark": var(--theme-item-surface),
+    ),
+    "borders": (                            // ?
+      "light": var(--color-grey-300),
+      "dark": var(--color-grey-300)
+    ),
+    "border-divider": (
+      "light": var(--theme-border),
+      "dark": var(--theme-border)
+    ),
+    "functional-success-shade": (
+      "light": var(--theme-functional-success-muted),
+      "dark": var(--theme-functional-success-muted)
+    ),
+    "functional-warning-shade": (
+      "light": var(--theme-functional-warning-muted),
+      "dark": var(--theme-functional-warning-muted),
+    ),
+    "functional-error-shade": (
+      "light": var(--theme-functional-error-muted),
+      "dark": var(--theme-functional-error-muted),
+    ),
   ),
   $theme-colors
 );
