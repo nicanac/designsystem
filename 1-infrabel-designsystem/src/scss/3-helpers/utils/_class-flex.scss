@@ -127,9 +127,9 @@ $justify-content: (
 // Gap
 @each $key, $value in $spacers {
     .gap-#{$key} {
-        gap: var(--spacing-#{$key}) ;
+        gap: var(--spacing-#{$key}) !important ;
     }
     .gap-y-#{$key} {
-        row-gap: var(--spacing-#{$key}) ;
+        row-gap: var(--spacing-#{$key}) !important;
     }
 }
