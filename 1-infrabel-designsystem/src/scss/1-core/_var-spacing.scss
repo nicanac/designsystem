@@ -4,6 +4,7 @@ $spacers : (
     'auto' : auto,
     '0' : 0,
     
+    'xxs': calc(0.25 * $spacing-unit), // .2rem
     'xs': calc(0.5 * $spacing-unit), // .4rem
     's': calc(1 * $spacing-unit), // .8rem
     'm': calc(1.5 * $spacing-unit), // 1.2rem
