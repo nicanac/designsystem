@@ -14,6 +14,7 @@ export * from './breadcrumb-page/breadcrumb-page.component';
 export * from './card/card.component';
 export * from './checkbox-3-state/checkbox-3-state.component';
 export * from './checkbox/checkbox.component';
+export * from './colors-page/colors-page.component';
 export * from './content-layout/content-layout.component';
 export * from './counter/counter.component';
 export * from './date-time-picker/date-time-picker.component';

@@ -84,7 +84,7 @@ p-inputmask,
         margin-top: 0;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--theme-text-subdued);
+        color: var(--theme-text-muted);
 
         &:not(.fa-close) {
             pointer-events: none;

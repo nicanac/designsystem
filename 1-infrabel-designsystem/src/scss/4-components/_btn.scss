@@ -36,7 +36,7 @@
 
 @mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
   @if $state == 'hover' or $state == 'focus'  {
-    background-color: var(--theme-button-primary-surface-hover);
+    background-color: var(--theme-primary-hover);
   }
   @else if $state == 'active' {
     background-color: var(--theme-primary-pressed);
@@ -46,8 +46,8 @@
     color: var(--color-disabled-light); 
   }
   @else { // Default
-    background-color: var(--theme-button-primary-surface);
-    color: var(--theme-button-primary-text);
+    background-color: var(--theme-primary);
+    color: var(--theme-text-invert);
   }
 }
 
@@ -95,7 +95,7 @@
 
     &:disabled {
       @include color-btn-transparent('disabled');
-      border-color: var(--theme-button-secondary-border-disabled);
+      border-color: var(--theme-disabled-border);
     }
   }
 
@@ -350,17 +350,17 @@
  justify-content: center;
  height: 100%;
  padding: var(--spacing-s);
- background-color: var(--theme-bg-items);
+ background-color: var(--theme-item-surface);
  border-radius: var(--radius-m);
- outline: dashed var(--theme-borders) 1.5px;
+ outline: dashed var(--theme-border-input) 1.5px;
 
  &:hover {
-  background-color: var(--theme-bg-items-hover-100);
+  background-color: var(--theme-surface3);
  }
 
  &:focus-visible {
-  outline: dashed var(--theme-functional-info) 2px;
-  background-color: var(--theme-bg-items-hover-100);
+  outline: dashed var(--theme-accent) 2px;
+  background-color: var(--theme-surface3);
 
   .button-area-button {
     @include color-btn-transparent('hover');
@@ -368,7 +368,7 @@
 }
 
 &:active {
-  background-color: var(--theme-bg-decor);
+  background-color: var(--theme-cyanblue-50);
   
   .button-area-button {
     @include color-btn-transparent('active');

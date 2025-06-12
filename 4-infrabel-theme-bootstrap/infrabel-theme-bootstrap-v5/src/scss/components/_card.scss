@@ -35,7 +35,7 @@
             @include card('active');     
 
             &--tile {
-                background-color: var(--theme-bg-items);
+                background-color: var(--theme-item-surface);
             }
         }
     }

@@ -13,7 +13,7 @@
         --skeleton-height: 2rem;
         
         display: block;
-        background-color:var(--theme-bg-page-lvl-90);
+        background-color:var(--theme-skeleton-surface);
         border-radius: var(--radius-s);
         overflow: hidden;
         opacity: 1;
@@ -27,7 +27,7 @@
             width: 200%;
             height: 100%;
             right: auto;
-            background: linear-gradient(90deg, var(--theme-bg-page-lvl-90), var(--theme-bg-items) 30% , var(--theme-bg-items) 70%, var(--theme-bg-page-lvl-90) );
+            background: linear-gradient(90deg, var(--theme-skeleton-surface), var(--theme-item-surface) 30% , var(--theme-item-surface) 70%, var(--theme-skeleton-surface) );
             animation-duration: 2s;
             animation: skeleton-animation 1.5s infinite;
         }

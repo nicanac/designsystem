@@ -28,17 +28,17 @@
         cursor: pointer;
     }
     @else if $properties == 'hover' {
-        background: var(--theme-bg-items-hover);
+        background: var(--theme-surface-100);
         border-color: transparent;
     }
     @else if $properties == 'active' {
         background-color: var(--theme-paginator-item-active-surface);
         color: var(--theme-text);
-        border-color: var(--theme-border-divider);
+        border-color: var(--theme-border);
     }
     @else if $properties == 'focus' {
         @include button-focus;
-        background-color:var(--theme-bg-items-hover);
+        background-color:var(--theme-surface-100);
         border-color: transparent;
     }
     @else if $properties == 'disabled' {

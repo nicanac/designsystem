@@ -58,10 +58,9 @@
     item.label
   }}</span>
 
-  @if (item?.statusClass >= 2) {
+  @if (item?.statusClass === 2) {
     <i
-      class="circlebadge"
-      [ngClass]="{ '--success': item?.statusClass === 3 }"
+      class="circlebadge --warning"
     ></i>
   }
 </ng-template>

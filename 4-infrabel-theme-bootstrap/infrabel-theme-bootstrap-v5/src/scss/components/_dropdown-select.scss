@@ -77,7 +77,7 @@
         cursor: pointer;
 
         &::placeholder {
-            color: var(--theme-input-disabled-placeholder);
+            color: var(--theme-disabled-text);
         }
 
         &:disabled::placeholder {
@@ -90,11 +90,11 @@
         &, &:not(:hover) {
            outline: none;
            box-shadow: none;
-           border-color: var(--theme-borders);
+           border-color: var(--theme-border-input);
         }
     }
    .use-bootstrap-select &:hover{
-          border-color: var(--theme-borders);
+          border-color: var(--theme-border-input);
     }
 
     .use-bootstrap-select  &.disabled {
@@ -137,7 +137,8 @@
     }
 
     .form-select:not(.disabled) .form-select-placeholder {
-        color: var(--theme-input-disabled-placeholder);
+        color: var(--theme-disabled-text);
+        opacity: .7;
     }
 
 

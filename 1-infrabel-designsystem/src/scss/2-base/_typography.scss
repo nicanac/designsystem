@@ -78,7 +78,7 @@ p {
     color: var(--theme-primary);
   
     &:not(.btn):not(.btn-link):hover {
-      color: var(--theme-button-primary-surface-hover);
+      color: var(--theme-primary-hover);
     }
   }
 }

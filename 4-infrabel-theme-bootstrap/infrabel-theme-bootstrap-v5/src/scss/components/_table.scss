@@ -78,7 +78,7 @@
     }
 
     .cell--odd::before {
-        background-color: var(--theme-bg-items-hover-50);
+        background-color: var(--theme-surface-50);
     }
     .cell--even::before {
         background-color: var(--theme-table-column-even);

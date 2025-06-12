@@ -6,8 +6,8 @@ $theme-colors: map-extend(
         'light': var(--color-cyan),
         'dark': var(--color-cyan),
     ),
-    'loader-subdued-surface': (
-        'light': var(--color-blue-200),
+    'loader-surface': (
+        'light': var(--color-cyanblue-200),
         'dark': var(--color-grey-700),
     ),
   ),

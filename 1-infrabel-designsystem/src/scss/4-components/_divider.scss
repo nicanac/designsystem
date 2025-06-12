@@ -1,6 +1,6 @@
 @mixin make-divider($properties: 'base') {
     @if($properties == 'base') {
-        background-color: var(--theme-border-divider);
+        background-color: var(--theme-border);
         border: none;
         opacity: 1;
     }

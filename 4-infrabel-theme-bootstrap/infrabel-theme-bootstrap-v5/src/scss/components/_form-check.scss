@@ -72,9 +72,9 @@
                     color: var(--theme-disabled-text);
                 }
                 &::before {
-                    color: var(--theme-input-surface);
-                    background-color: var(--theme-input-surface);
-                    border-color: var(--theme-borders);
+                    color: var(--theme-item-surface);
+                    background-color: var(--theme-item-surface);
+                    border-color: var(--theme-border-input);
                 }
             }
         }

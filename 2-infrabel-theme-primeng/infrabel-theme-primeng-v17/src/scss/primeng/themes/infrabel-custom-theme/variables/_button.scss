@@ -12,11 +12,11 @@ $buttonIconOnlyPadding: .5rem .5rem;
 
 /// Background of a button
 /// @group button
-$buttonBg: var(--theme-button-primary-surface);
+$buttonBg: var(--theme-primary);
 
 /// Text color of a button
 /// @group button
-$buttonTextColor:  var(--theme-button-primary-text);
+$buttonTextColor:  var(--theme-text-invert);
 
 /// Border of a button
 /// @group button
@@ -24,7 +24,7 @@ $buttonBorder: currentColor;
 
 /// Background of a button in hover state
 /// @group button
-$buttonHoverBg: var(--theme-button-primary-surface-hover);
+$buttonHoverBg: var(--theme-primary-hover);
 
 /// Text color of a button in hover state
 /// @group button

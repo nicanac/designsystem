@@ -19,7 +19,7 @@
     border-bottom: solid transparent 1px;
     
     .mobile-navigation:has(.--scrolling-y) & {
-        border-color: var(--theme-border-divider);
+        border-color: var(--theme-border);
     }
 }
 
@@ -34,7 +34,7 @@
 .mobile-menu-footer {
     margin-top: var(--spacing-section-s);
     padding-top: var(--spacing-l);
-    border-top: solid var(--theme-border-divider) 1px;
+    border-top: solid var(--theme-border) 1px;
 }
 
 .mobile-menu-main {

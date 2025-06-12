@@ -121,7 +121,7 @@ p-calendar {
 
           > span:not(.p-highlight) {
             &::before {
-              background-color: var(--theme-bg-items-hover);
+              background-color: var(--theme-surface-100);
             }
           }
         }
@@ -149,14 +149,14 @@ p-calendar {
       // Style Range Days - From To Datepicker
 
       @mixin firstday {
-        color: var(--theme-button-primary-text);
+        color: var(--theme-text-invert);
 
         &::before {
           border-radius: var(--radius-m) 0 0 var(--radius-m);
           left: 0;
           right: 0;
           background-color: var(--theme-primary);
-          box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-bg-items-hover);
+          box-shadow: calc($calendarCellDatePadding + 0.1rem) 0 0 0 var(--theme-surface-100);
         }
 
         &::after {
@@ -171,7 +171,7 @@ p-calendar {
           border-radius: 0;
           left: $calendarCellDatePadding * -1.5;
           right: $calendarCellDatePadding * -1.5;
-          background-color: var(--theme-bg-items-hover);
+          background-color: var(--theme-surface-100);
         }
       }
 
@@ -192,14 +192,14 @@ p-calendar {
       }
 
       @mixin lastday {
-        color: var(--theme-button-primary-text);
+        color: var(--theme-text-invert);
 
         &::before {
           border-radius: 0 var(--radius-m) var(--radius-m) 0;
           background-color: var(--theme-primary);
           left: 0;
           right: 0;
-          box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-bg-items-hover);
+          box-shadow: calc(($calendarCellDatePadding + 0.1rem) * -1) 0 0 0 var(--theme-surface-100);
         }
 
         &::after {
@@ -298,7 +298,7 @@ p-calendar {
               span.p-disabled {
                 @include lastday();
                 @include hiddenday();
-                color: var(--theme-button-primary-text);
+                color: var(--theme-text-invert);
               }
             }
             
@@ -313,7 +313,7 @@ p-calendar {
               span.p-disabled {
                 @include firstday();
                 @include hiddenday();
-                color: var(--theme-button-primary-text);
+                color: var(--theme-text-invert);
               }
             }
           }
@@ -364,7 +364,7 @@ p-calendar {
             top: 0;
             left: calc($calendarPadding * -1);
             bottom: 0;
-            border-left: solid var(--theme-border-divider) 1px;
+            border-left: solid var(--theme-border) 1px;
           }
         }
 
@@ -412,7 +412,7 @@ p-calendar {
       top: 50%;
       right: 1.2rem;
       transform: translate(0, -50%);
-      color: var(--theme-text-subdued);
+      color: var(--theme-text-muted);
       pointer-events: none;
     }
     &:has(input:hover, input:focus, input:focus-visible) .p-calendar::after {
@@ -460,7 +460,7 @@ p-calendar .p-datepicker {
       margin-top: var(--spacing-s);
       padding: var(--spacing-m) 0 0 0 ;
       user-select: none;
-      border-top: solid var(--theme-border-divider) 1px;
+      border-top: solid var(--theme-border) 1px;
 
       & > div {
           display: block;
@@ -533,7 +533,7 @@ p-calendar .p-monthpicker,
 p-calendar .p-yearpicker {
   margin-top: 0;
   padding-top: calc(#{var(--spacing-s)});
-  border-top: solid var(--theme-border-divider) 1px;
+  border-top: solid var(--theme-border) 1px;
 }
 
 p-calendar .p-monthpicker {
@@ -551,7 +551,7 @@ p-calendar .p-monthpicker {
       @include text-small;
       
       &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
       }
       
       &.p-disabled {
@@ -579,7 +579,7 @@ p-calendar .p-monthpicker {
       @include text-small;
       
       &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
       }
 
       &.p-disabled {

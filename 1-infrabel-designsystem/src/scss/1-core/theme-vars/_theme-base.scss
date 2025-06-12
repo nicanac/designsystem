@@ -2,114 +2,236 @@
 // ----------------------------------------------------------------
 $theme-colors: map-extend(
   (
+    // Main colors
+    // ----------------------------------------------------------------
     "primary": (
       "light": var(--color-blue),
       "dark": var(--color-cyan)
     ),
-    "primary-hover": (
-      "light": var(--color-blue-600),
-      "dark": var(--color-blue-300)
-    ),
-    "primary-pressed": (
-      "light": var(--color-blue-800),
-      // 'dark': var(--color-blue-500),
-      "dark": #26cefd
-    ),
     "accent": (
-      "light": var(--color-cyan),
-      "dark": var(--color-blue)
+      "light": var(--color-blue),
+      "dark": var(--color-white)
     ),
+
+    // Text colors
+    // ----------------------------------------------------------------
     "text": (
-      "light": var(--color-blue-dark),
+      "light": var(--color-darkblue),
       "dark": var(--color-grey-100)
     ),
     "text-invert": (
       "light": var(--color-grey-100),
-      "dark": var(--color-blue-dark)
+      "dark": var(--color-darkblue)
     ),
-    "text-subdued": (
+    "text-muted": (
       "light": var(--color-grey-500),
-      "dark": #b4b3b3
-    ),
-    "bg-page": (
-      "light": var(--color-bluish-200),
-      "dark": var(--color-grey-black)
-    ),
-    "bg-page-lvl-100": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-800)
-    ),
-    "bg-page-lvl-90": (
-      "light": var(--color-bluish-200),
-      "dark": var(--color-grey-900)
-    ),
-    "bg-page-lvl-80": (
-      "light": var(--color-bluish-300),
-      "dark": var(--color-grey-800)
-    ),
-    "bg-page-lvl-70": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-900)
-    ),
-    "bg-page-lvl-60": (
-      "light": var(--color-bluish-100),
-      "dark": var(--color-grey-900)
-    ),
-    "bg-page-lvl-50": (
-      "light": var(--color-bluish-100),
-      "dark": var(--color-grey-800)
-    ),
-    "bg-page-lvl-40": (
-      "light": var(--color-grey-200),
-      "dark": var(--color-grey-black)
-    ),
-    "bg-decor": (
-      "light": var(--color-cyan-light),
-      "dark": var(--color-cyan-dark)
-    ),
-    "bg-decor2": (
-      "light": var(--color-white),
-      "dark": var(--color-cyan-dark)
-    ),
-    "bg-items": (
-      "light": var(--color-white),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover": (
-      "light": var(--color-bluish-200),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-50": (
-      "light": var(--color-bluish-100),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-70": (
-      "light": var(--color-bluish-300),
-      "dark": var(--color-grey-700)
-    ),
-    "bg-items-hover-100": (
-      "light": var(--color-bluish-100),
-      "dark": var(--color-grey-800)
-    ),
-    "borders": (
-      "light": var(--color-grey-300),
       "dark": var(--color-grey-300)
     ),
-    "border-divider": (
+    "text-highlight": (
+      "light": var(--color-cyan),
+      "dark": var(--color-cyanblue-200)
+    ),
+
+    // Background - Surface colors
+    // ----------------------------------------------------------------
+    
+    "surface-0-1": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-800)
+      ),
+    "surface-0-2": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-900)
+    ),
+    "surface-0-3": (
+      "light": var(--color-white),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-50": (
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-50-2": (
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-800)
+    ),
+    "surface-50-3": (
+      "light": var(--color-blue-50),
+      "dark": var(--color-grey-900)
+    ),
+    "surface-100": (
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-100-2": (
+      "light": var(--color-blue-100),
+      "dark": var(--color-grey-950)
+    ),
+    "surface-200": (
+      "light": var(--color-blue-200),
+      "dark": var(--color-grey-700)
+    ),
+    "surface-200-2": (
+      "light": var(--color-blue-200),
+      "dark": var(--color-grey-900)
+    ),
+    // - - - - - - - - - - - - - - - - - -
+    "page-background": (
+      "light": var(--theme-surface-100-2),
+      "dark": var(--theme-surface-100-2)
+    ),
+    "card-surface": (
+      "light": var(--theme-surface-0-1),
+      "dark": var(--theme-surface-0-1)
+    ),
+    "card-surface2": (
+      "light": var(--theme-surface-0-2),
+      "dark": var(--theme-surface-0-2)
+    ),
+    "card-surface2-invert": (
+      "light": var(--color-grey-900),
+      "dark": var(--color-white)
+    ),
+    "card-surface-half": (
+      "light": var(--theme-surface-50-2),
+      "dark": var(--theme-surface-50-2)
+    ),
+    "card-surface-half2": (
+      "light": var(--theme-surface-50-3),
+      "dark": var(--theme-surface-50-3)
+    ),
+    "item-surface": (
+      "light": var(--theme-surface-0-3),
+      "dark": var(--theme-surface-0-3)
+    ),
+
+    // Specific colors
+    // ----------------------------------------------------------------
+    "border": (
       "light": var(--color-grey-200),
       "dark": var(--color-grey-600)
     ),
-    "border-items-hover": (
+    "border2": (
+      "light": var(--color-grey-400),
+      "dark": var(--color-grey-600)
+    ),
+    "border3": (
       "light": var(--color-grey-500),
       "dark": var(--color-grey-100)
+      ),
+    "border-active": (
+      "light": var(--theme-text),
+      "dark": var(--theme-text)
     ),
-    "focus-outline": (
-      "light": var(--color-blue-dark),
+    "border-input": (
+      "light": var(--color-medium-grey),
+      "dark": var(--color-medium-grey)
+    ),
+
+    // CyanBlue colors
+    // ----------------------------------------------------------------
+    "cyanblue-50": (
+      "light": var(--color-cyanblue-50),
+      "dark": var(--color-cyanblue-950)
+    ),
+    "cyanblue-100": (
+      "light": var(--color-cyanblue-100),
+      "dark": var(--color-cyanblue-900)
+    ),
+    "cyanblue-200": (
+      "light": var(--color-cyanblue-200),
+      "dark": var(--color-cyanblue-800)
+    ),
+    "cyanblue-300": (
+      "light": var(--color-cyanblue-300),
+      "dark": var(--color-cyanblue-700)
+    ),
+    "cyanblue-400": (
+      "light": var(--color-cyanblue-400),
+      "dark": var(--color-cyanblue-600)
+    ),
+    "cyanblue-500": (
+      "light": var(--color-cyanblue-500),
+      "dark": var(--color-cyanblue-500)
+    ),
+    "cyanblue-600": (
+      "light": var(--color-cyanblue-600),
+      "dark": var(--color-cyanblue-400)
+    ),
+    "cyanblue-700": (
+      "light": var(--color-cyanblue-700),
+      "dark": var(--color-cyanblue-300)
+    ),
+    "cyanblue-800": (
+      "light": var(--color-cyanblue-800),
+      "dark": var(--color-cyanblue-200)
+    ),
+    "cyanblue-900": (
+      "light": var(--color-cyanblue-900),
+      "dark": var(--color-cyanblue-100)
+    ),
+    "cyanblue-950": (
+      "light": var(--color-cyanblue-950),
+      "dark": var(--color-cyanblue-50)
+    ),
+    // - - - - - - - - - - - - - - - - - -
+    "blue-600": (
+      "light": var(--color-blue-600),
+      "dark": var(--color-cyanblue-300)
+    ),
+    "blue-700": (
+      "light": var(--color-blue-700),
+      "dark": var(--color-cyanblue-300)
+    ),
+    "blue-800": (
+      "light": var(--color-blue-800),
+      "dark": var(--color-cyanblue-200)
+    ),
+    "blue-900": (
+      "light": var(--color-blue-900),
       "dark": var(--color-grey-100)
     ),
+
+    // Functional colors
+    // ----------------------------------------------------------------
+    "functional-success": (
+      "light": var(--color-green-600),
+      "dark": var(--color-green-400)
+    ),
+    "functional-success-muted": (
+      "light": var(--color-green-100),
+      "dark": var(--color-green-900)
+    ),
+    "functional-warning": (
+      "light": var(--color-orange-600),
+      "dark": var(--color-orange-400)
+    ),
+    "functional-warning-muted": (
+      "light": var(--color-orange-100),
+      "dark": var(--color-orange-900)
+    ),
+    "functional-error": (
+      "light": var(--color-red-600),
+      "dark": var(--color-red-400)
+    ),
+    "functional-error-muted": (
+      "light": var(--color-red-100),
+      "dark": var(--color-red-900)
+    ),
+    "functional-info": (
+      "light": var(--color-blue),
+      "dark": var(--color-white)
+    ),
+
+    // Disabled colors
+    // ----------------------------------------------------------------
     "disabled-surface": (
       "light": #EDEDED,
       "dark": var(--color-grey-900)
+    ),
+    "disabled-surface2": (
+      "light": #EDEDED,
+      "dark": #484C51
     ),
     "disabled-text": (
       "light": #9A9898,
@@ -119,34 +241,18 @@ $theme-colors: map-extend(
       "light": var(--color-grey-200),
       "dark": #484C51
     ),
-    "functional-success": (
-      "light": var(--color-green),
-      "dark": var(--color-green-light)
+
+    // Miscellaneous
+    // ----------------------------------------------------------------
+    "primary-hover": (
+      "light": var(--theme-blue-600),
+      "dark": var(--theme-blue-600)
     ),
-    "functional-success-shade": (
-      "light": var(--color-green-shade),
-      "dark": var(--color-green-shade-dark)
+    "primary-pressed": (
+      "light": var(--theme-blue-800),
+      "dark": var(--theme-blue-800)
     ),
-    "functional-warning": (
-      "light": var(--color-orange),
-      "dark": var(--color-orange-light)
-    ),
-    "functional-warning-shade": (
-      "light": var(--color-orange-shade),
-      "dark": var(--color-orange-shade-dark)
-    ),
-    "functional-error": (
-      "light": var(--color-red),
-      "dark": var(--color-red-light)
-    ),
-    "functional-error-shade": (
-      "light": var(--color-red-shade),
-      "dark": var(--color-red-shade-dark)
-    ),
-    "functional-info": (
-      "light": var(--color-blue),
-      "dark": var(--color-white)
-    ),
+
     "shadow-close": (
       "light": rgba(0, 0, 0, 0.2),
       "dark": rgba(0, 0, 0, 0.6)
@@ -157,10 +263,10 @@ $theme-colors: map-extend(
     ),
     "binary-light": (
       "light": var(--color-white),
-      "dark": var(--color-grey-black)
+      "dark": var(--color-grey-950)
     ),
     "binary-dark": (
-      "light": var(--color-grey-black),
+      "light": var(--color-grey-950),
       "dark": var(--color-white)
     ),
     "overlay-transparent": (
@@ -170,6 +276,63 @@ $theme-colors: map-extend(
     "light-asset-opacity": (
       "light": 1,
       "dark": .2
+    ),
+
+
+    // Old variables (to depricate)
+    // ----------------------------------------------------------------
+
+    "bg-page": (
+      "light": var(--theme-page-background),
+      "dark": var(--theme-page-background)
+    ),
+    "bg-page-lvl-100": (
+      "light": var(--theme-card-surface),
+      "dark": var(--theme-card-surface),
+    ),
+    "bg-page-lvl-70": (
+      "light": var(--theme-card-surface2),
+      "dark": var(--theme-card-surface2),
+    ),
+    "bg-page-lvl-60": (
+      "light": var(--theme-card-surface-half2),
+      "dark": var(--theme-card-surface-half2),
+    ),
+    "bg-page-lvl-50": (
+      "light": var(--theme-card-surface-half),
+      "dark": var(--theme-card-surface-half),
+    ),
+    "bg-decor": (
+      "light": var(--theme-cyanblue-50),
+      "dark": var(--theme-cyanblue-50),
+    ),
+    "bg-decor2": (                          // ?
+      "light": var(--color-white),
+      "dark": var(--theme-cyanblue-50),
+    ),
+    "bg-items": (
+      "light": var(--theme-item-surface),
+      "dark": var(--theme-item-surface),
+    ),
+    "borders": (                            // ?
+      "light": var(--color-grey-300),
+      "dark": var(--color-grey-300)
+    ),
+    "border-divider": (
+      "light": var(--theme-border),
+      "dark": var(--theme-border)
+    ),
+    "functional-success-shade": (
+      "light": var(--theme-functional-success-muted),
+      "dark": var(--theme-functional-success-muted)
+    ),
+    "functional-warning-shade": (
+      "light": var(--theme-functional-warning-muted),
+      "dark": var(--theme-functional-warning-muted),
+    ),
+    "functional-error-shade": (
+      "light": var(--theme-functional-error-muted),
+      "dark": var(--theme-functional-error-muted),
     ),
   ),
   $theme-colors

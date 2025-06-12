@@ -7,5 +7,9 @@
   @each $key, $val in $theme-colors {
     --theme-#{$key}: #{get-in-map($val, "light")};
   }
+
+  .light\:hidden {
+    display: none !important;
+  }
 }
  

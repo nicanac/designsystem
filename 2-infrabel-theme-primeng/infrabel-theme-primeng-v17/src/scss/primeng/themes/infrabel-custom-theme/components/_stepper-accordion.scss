@@ -46,7 +46,7 @@
             top: calc(#{var(--stepper-vertical-offset)} + #{var(--stepper-index-size)} + #{var(--spacing-m)});
             bottom: calc((#{var(--stepper-vertical-offset)} - .4rem) * -1);
             width: 1px;
-            background-color: var(--theme-borders);
+            background-color: var(--theme-border-input);
 
             @include media('max', 'tablet' ) {
                 display: none;

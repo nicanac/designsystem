@@ -13,7 +13,7 @@ $area: var(--scrollbar-size);
   }
 }
 
-@mixin make-custom-scrollbar($direction: 'y', $bgColor : var(--theme-bg-page-lvl-100)) {
+@mixin make-custom-scrollbar($direction: 'y', $bgColor : var(--theme-card-surface)) {
   --scrollbar-bg : #{$bgColor};
   
   overflow-#{$direction}: auto;
@@ -27,13 +27,13 @@ $area: var(--scrollbar-size);
 
       /* Track */
       &::-webkit-scrollbar-track {
-        background-color: var(--theme-border-divider);
+        background-color: var(--theme-border);
         border-radius: 100px;
         border: solid var(--scrollbar-bg) 2px ;
       }
   
       &::-webkit-scrollbar-track:hover {
-        background-color: var(--theme-border-divider);
+        background-color: var(--theme-border);
         border: solid var(--scrollbar-bg) 2px ;
       }
   

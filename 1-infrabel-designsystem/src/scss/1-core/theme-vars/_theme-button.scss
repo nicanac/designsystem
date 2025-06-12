@@ -2,24 +2,25 @@
 
 // Button Theme colors
 // ----------------------------------------------------------------
+
 $theme-colors: map-extend(
     (
-        "button-primary-surface": (
-            'light': var(--theme-primary),
-            'dark': var(--theme-primary),
-        ),
-        "button-primary-surface-hover": (
-            'light': var(--theme-primary-hover),
-            'dark': var(--theme-primary-hover), 
-        ),
-        "button-primary-text": (
-            'light': var(--color-white),
-            'dark': var(--color-blue-dark)
-        ),
-        "button-secondary-border-disabled": (
-            'light': var(--color-grey-200), 
-            'dark': var(--color-grey-500),
-        ),
+        // "button-primary-surface": (
+        //     'light': var(--theme-primary),
+        //     'dark': var(--theme-primary),
+        // ),
+        // "button-primary-surface-hover": (
+        //     'light': var(--theme-primary-hover),
+        //     'dark': var(--theme-primary-hover), 
+        // ),
+        // "button-primary-text": (
+        //     'light': var(--color-white),
+        //     'dark': var(--color-darkblue)
+        // ),
+        // "button-secondary-border-disabled": (
+        //     'light': var(--color-grey-200), 
+        //     'dark': var(--color-grey-500),
+        // ),
 
         // Button Transparency
         // ...................
@@ -44,10 +45,10 @@ $theme-colors: map-extend(
         // Button Misc
         // ...................
        
-        "button-floating-surface-disabled": (
-            'light': var(--color-grey-100),
-            'dark': var(--color-grey-700),
-        ),
+        // "button-floating-surface-disabled": (
+        //     'light': var(--color-grey-100),
+        //     'dark': var(--color-grey-700),
+        // ),
   
     ),
     $theme-colors

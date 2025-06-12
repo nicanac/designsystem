@@ -22,6 +22,7 @@ import {
   overlaysRoutes,
   indicatorsRoutes,
   layoutsRoutes,
+  foundationRoutes,
 } from '../app.routes';
 import {
   FilterNavPipe,
@@ -85,6 +86,10 @@ export class DemoMenuComponent implements AfterViewInit {
           url: './documentation',
           statusClass: 2,
         }],
+      },
+      {
+        label: '🏛️ ' + 'Foundations',
+        items: this.mapRoutes(foundationRoutes),
       },
       {
         label: '📷 ' + this.translocoService.translate('app.visuals'),

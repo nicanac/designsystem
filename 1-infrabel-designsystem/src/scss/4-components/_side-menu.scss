@@ -7,7 +7,7 @@
   z-index: zindex("header");
   width: var(--side-menu-width);
   background-color: var(--theme-menu-surface);
-  border-right: var(--theme-border-divider) solid 1px;
+  border-right: var(--theme-border) solid 1px;
   box-shadow: none;
   overflow: visible;
   
@@ -117,7 +117,7 @@
         height: 4rem;
         width: 2.8rem;
         border-radius: 0 var(--radius-l) var(--radius-l) 0;
-        border: solid var(--theme-border-divider) 1px;
+        border: solid var(--theme-border) 1px;
         border-left-color: var(--theme-menu-surface);
         background-color: var(--theme-menu-surface);
 
@@ -171,7 +171,7 @@
   }
 
   &__footer {
-    border-top: solid var(--theme-border-divider) 1px;
+    border-top: solid var(--theme-border) 1px;
     padding-top: var(--menu-list-spacing);
 
     .--collapsed & {

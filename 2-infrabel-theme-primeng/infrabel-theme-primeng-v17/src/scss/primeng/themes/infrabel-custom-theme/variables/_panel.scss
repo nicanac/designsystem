@@ -84,7 +84,7 @@ $accordionSpacing: var(--spacing-s);
 
 /// Border of an accordion panel header
 /// @group panel
-$accordionHeaderBorder: solid var(--theme-border-divider) 1px;
+$accordionHeaderBorder: solid var(--theme-border) 1px;
 
 /// Background of an accordion panel header
 /// @group panel
@@ -104,11 +104,11 @@ $accordionHeaderPadding: var(--spacing-xxl) var(--spacing-xl);
 
 /// Background of an accordion panel header in hover state
 /// @group panel
-$accordionHeaderHoverBg: var(--theme-bg-items-hover-100);
+$accordionHeaderHoverBg: var(--theme-surface3);
 
 /// Border of an accordion panel header in hover state
 /// @group panel
-$accordionHeaderHoverBorderColor: var(--theme-border-divider);
+$accordionHeaderHoverBorderColor: var(--theme-border);
 
 /// Text color of an accordion panel header in hover state
 /// @group panel
@@ -116,11 +116,11 @@ $accordionHeaderTextHoverColor: $textColor;
 
 /// Background of an accordion panel header in expanded state
 /// @group panel
-$accordionHeaderActiveBg: var(--theme-bg-page-lvl-100);
+$accordionHeaderActiveBg: var(--theme-card-surface);
 
 /// Border of an accordion panel header in expanded state
 /// @group panel
-$accordionHeaderActiveBorderColor: var(--theme-border-divider);
+$accordionHeaderActiveBorderColor: var(--theme-border);
 
 /// Text color of an accordion panel header in expanded state
 /// @group panel
@@ -132,7 +132,7 @@ $accordionHeaderActiveHoverBg: var(--theme-accordion-hover);
 
 /// Hover border of an accordion panel header in expanded state
 /// @group panel
-$accordionHeaderActiveHoverBorderColor: var(--theme-border-divider);
+$accordionHeaderActiveHoverBorderColor: var(--theme-border);
 
 /// Text color of an accordion panel header in expanded state
 /// @group panel
@@ -140,11 +140,11 @@ $accordionHeaderTextActiveHoverColor: $textColor;
 
 /// Border for a content section of an accordion panel
 /// @group panel
-$accordionContentBorder: solid var(--theme-border-divider) 1px;
+$accordionContentBorder: solid var(--theme-border) 1px;
 
 /// Background for a content section of an accordion panel
 /// @group panel
-$accordionContentBg: var(--theme-bg-page-lvl-100);
+$accordionContentBg: var(--theme-card-surface);
 
 /// Text color for a content section of an accordion panel
 /// @group panel
@@ -156,7 +156,7 @@ $accordionContentPadding: var(--spacing-l) var(--spacing-xl);
 
 /// Border for a parent element containing all the headers of a tabview
 /// @group panel
-$tabviewNavBorder: 1px solid var(--color-grey-300);
+$tabviewNavBorder: 1px solid var(--color-grey-400);
 
 /// Border width for a parent element containing all the headers of a tabview
 /// @group panel
@@ -172,7 +172,7 @@ $tabviewHeaderSpacing: 0;
 
 /// Border of a tabview header
 /// @group panel
-$tabviewHeaderBorder: solid var(--color-grey-300);
+$tabviewHeaderBorder: solid var(--color-grey-400);
 
 /// Border width of a tabview header
 /// @group panel
@@ -180,7 +180,7 @@ $tabviewHeaderBorderWidth: 0 0 1px 0;
 
 /// Border color of a tabview header
 /// @group panel
-$tabviewHeaderBorderColor: transparent transparent var(--color-grey-300) transparent;
+$tabviewHeaderBorderColor: transparent transparent var(--color-grey-400) transparent;
 
 /// Background of a tabview header
 /// @group panel
@@ -188,7 +188,7 @@ $tabviewHeaderBg: transparent;
 
 /// Text color of a tabview header
 /// @group panel
-$tabviewHeaderTextColor: var(--theme-text-subdued);
+$tabviewHeaderTextColor: var(--theme-text-muted);
 
 /// Font weight of a tabview header
 /// @group panel
@@ -208,11 +208,11 @@ $tabviewHeaderHoverBg: transparent;
 
 /// Border of a tabview header in hover state
 /// @group panel
-$tabviewHeaderHoverBorderColor: var(--color-grey-300);
+$tabviewHeaderHoverBorderColor: var(--color-grey-400);
 
 /// Text color of a tabview header in hover state
 /// @group panel
-$tabviewHeaderTextHoverColor: var(--theme-text-subdued);
+$tabviewHeaderTextHoverColor: var(--theme-text-muted);
 
 /// Background of a tabview header in selected state
 /// @group panel
@@ -316,7 +316,7 @@ $dividerSize:1px;
 
 /// Color of the divider border
 /// @group panel
-$dividerColor:var(--theme-border-divider);
+$dividerColor:var(--theme-border);
 
 /// Background of the splitter gutter
 /// @group panel
