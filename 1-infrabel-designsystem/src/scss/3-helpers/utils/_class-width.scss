@@ -1,7 +1,7 @@
 @for $i from 0 through 20 {
     $percentage: $i * 5;
     .w-#{$percentage} {
-      width: $percentage * 1%;
+      width: $percentage * 1% !important;
     }
   }
 
