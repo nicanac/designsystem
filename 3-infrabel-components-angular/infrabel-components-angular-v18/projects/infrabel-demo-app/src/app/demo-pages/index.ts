@@ -46,6 +46,7 @@ export * from './radio-button/radio-button.component';
 export * from './search-bar/search-bar.component';
 export * from './scrollbar-page/scrollbar-page.component';
 export * from './sheet-dialog/sheet-dialog.component';
+export * from './spacings-page/spacings-page.component';
 export * from './status/status.component';
 export * from './stepper/stepper.component';
 export * from './symbols-page/symbols-page.component';

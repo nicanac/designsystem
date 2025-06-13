@@ -1,42 +1,76 @@
-/*===================================================================================*/
-/*  Utility Classes - Spacings
-/*===================================================================================*/
-
-
 // Variables
 // ----------------------------------------------------------------
 
-$propertyPrefix: (
-    'm': margin,
-    'p': padding,
-);
-
+$properties: ('m': margin, 'p': padding);
 $directions: (
-    'x': (left, right),
-    'y': (top, bottom),
-    't': (top),
-    'r': (right),
-    'b': (bottom),
-    'l': (left),
+  '': (),
+  'x': (left, right),
+  'y': (top, bottom),
+  't': (top),
+  'r': (right),
+  'b': (bottom),
+  'l': (left)
 );
 
-
-// Style
+// Mixins
 // ----------------------------------------------------------------
-@each $prefix, $property in $propertyPrefix {
-    @each $key, $value in $spacers {
-        .#{$prefix}-#{$key} {
-            #{$property}: var(--spacing-#{$key}) !important;
+
+@mixin spacing-utils($size, $aliases: ()) {
+  @each $abbr, $prop in $properties {
+    // Full property (e.g., .m-1)
+    $selectors: (".#{$abbr}-#{$size}");
+
+    @each $alias in $aliases {
+      $selectors: append($selectors, ".#{$abbr}-#{$alias}", comma);
+    }
+    
+    #{join($selectors, ', ')} {
+      #{$prop}: var(--spacing-#{$size}) !important;
+    }
+
+    // Directional (e.g., .mt-1, .px-2)
+    @each $dirKey, $sides in $directions {
+      @if $dirKey != '' {
+        $dirSelectors: (".#{$abbr}#{$dirKey}-#{$size}");
+
+        @each $alias in $aliases {
+          $dirSelectors: append($dirSelectors, ".#{$abbr}#{$dirKey}-#{$alias}", comma);
         }
 
-        @each $directionKey, $directionMap in $directions {
-            .#{$prefix}#{$directionKey}-#{$key} {
-    
-                @each $direction in $directionMap {
-                    #{$property}-#{$direction}: var(--spacing-#{$key}) !important;
-                }
-            }
+        #{join($dirSelectors, ', ')} {
+          @each $side in $sides {
+            #{$prop}-#{$side}: var(--spacing-#{$size}) !important;
+          }
         }
+      }
     }
+  }
+
+  // Gaps (gap + row-gap)
+  $gapSelectors: (".gap-#{$size}");
+  $gapYSelectors: (".gap-y-#{$size}");
+
+  @each $alias in $aliases {
+    $gapSelectors: append($gapSelectors, ".gap-#{$alias}", comma);
+    $gapYSelectors: append($gapYSelectors, ".gap-y-#{$alias}", comma);
+  }
+
+  #{join($gapSelectors, ', ')} {
+    gap: var(--spacing-#{$size}) !important;
+  }
+  #{join($gapYSelectors, ', ')} {
+    row-gap: var(--spacing-#{$size}) !important;
+  }
 }
 
+// Styles
+// ----------------------------------------------------------------
+
+@each $size, $val in $spacers {
+  $aliases: map-get($spacers-names, $size);
+
+  @if $aliases == null {
+    $aliases: ();
+  }
+  @include spacing-utils($size, $aliases);
+}

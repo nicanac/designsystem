@@ -61,6 +61,7 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
   SkeletonPageComponent,
+  SpacingsPageComponent,
   ErrorPageComponent,
   FallbackImageComponent,
   WelcomePageComponent,
@@ -83,7 +84,13 @@ export const foundationRoutes: Routes = [
     path: 'colors',
     component: ColorsPageComponent,
     title: 'Colors',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'colors-page.component' },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'colors-page.component' },
+  },
+  {
+    path: 'Spacings',
+    component: SpacingsPageComponent,
+    title: 'Spacings',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'spacings-page.component' },
   }
 ];
 

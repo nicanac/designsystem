@@ -1,34 +1,69 @@
+// Variables
+// ----------------------------------------------------------------
+
 $spacing-unit : 0.8rem;
 
-$spacers : (
-    'auto' : auto,
-    '0' : 0,
-    
-    'xxs': calc(0.25 * $spacing-unit), // .2rem
-    'xs': calc(0.5 * $spacing-unit), // .4rem
-    's': calc(1 * $spacing-unit), // .8rem
-    'm': calc(1.5 * $spacing-unit), // 1.2rem
-    'l': calc(2 * $spacing-unit), // 1.6rem
-    'xl': calc(2.5 * $spacing-unit), // 2rem
-    'xxl': calc(3 * $spacing-unit), // 2.4rem
-    'big': calc(4 * $spacing-unit), // 3.2rem 
+$spacers: (
+  'auto': 'auto',
+  '0': 0,
+  '1': calc(0.25 * $spacing-unit),      // .2rem (xxs)
+  '2': calc(0.5 * $spacing-unit),       // .4rem (xs)
+  '3': calc(1 * $spacing-unit),         // .8rem (s)
+  '4': calc(1.5 * $spacing-unit),       // 1.2rem (m)
+  '5': calc(2 * $spacing-unit),         // 1.6rem (l)
+  '6': calc(2.5 * $spacing-unit),       // 2rem (xl)
+  '7': calc(3 * $spacing-unit),         // 2.4rem (xxl)
+  '8': calc(4 * $spacing-unit),         // 3.2rem (3xl)
+  '9': calc(5 * $spacing-unit),         // 4rem (4xl / section-s)
+  '10': calc(6.5 * $spacing-unit),      // 5.2rem (section-m)
+  '11': calc(8 * $spacing-unit),        // 6.4rem (section-l)
+  '12': calc(10 * $spacing-unit),       // 8rem (section-xl)
+  '13': calc(15 * $spacing-unit),       // 12rem (section-xxl)
+  '14': calc(20 * $spacing-unit),       // 16rem (section-3xl)
+  '15': calc(25 * $spacing-unit)        // 20rem (section-4xl)
+);
+
+$spacers-names: (
+  '1': ('xxs'),
+  '2': ('xs'),
+  '3': ('s'),
+  '4': ('m'),
+  '5': ('l'),
+  '6': ('xl'),
+  '7': ('xxl'),
+  '8': ('big', '3xl'),
+  '9': ('4xl')
 );
 
 $section-spacers : (
-    'section-s': calc(5 * $spacing-unit), // 4rem
-    'section-m': calc(6.5 * $spacing-unit), // 5.2rem
-    'section-l': calc(8 * $spacing-unit), // 6.4rem
-    'section-xl': calc(10 * $spacing-unit), // 8rem
-    'section-xxl': calc(15 * $spacing-unit), // 12rem
-    'section-big': calc(20 * $spacing-unit) // 16rem
+  'section-s': var(--spacing-9),        // 4rem
+  'section-m': var(--spacing-10),       // 5.2rem
+  'section-l': var(--spacing-11),       // 6.4rem
+  'section-xl': var(--spacing-12),      // 8rem
+  'section-xxl': var(--spacing-13),     // 12rem
+  'section-3xl': var(--spacing-14),     // 16rem
+  'section-4xl': var(--spacing-15)      // 20rem
 );
 
+// Styles
+// ----------------------------------------------------------------
 
 :root {
-  @each $key, $val in $spacers {
-    --spacing-#{$key}: #{$val};
+
+  @each $key, $names in $spacers-names {
+    @each $name in $names {
+      --spacing-#{$name}: var(--spacing-#{$key});
+    }
   }
   @each $key, $val in $section-spacers {
     --spacing-#{$key}: #{$val};
   }
+
+  @for $i from 0 through length(map-keys($spacers)) - 1 {
+    $mapKey: nth(map-keys($spacers), $i + 1);
+    $mapVal: map-get($spacers, $mapKey);
+  
+    --spacing-#{$mapKey}: #{$mapVal};
+  }
+  
 }
