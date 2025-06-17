@@ -355,15 +355,16 @@
  outline: dashed var(--theme-border-input) 1.5px;
 
  &:hover {
-  background-color: var(--theme-surface3);
+  background-color: var(--theme-card-surface-half);
  }
 
  &:focus-visible {
   outline: dashed var(--theme-accent) 2px;
-  background-color: var(--theme-surface3);
+  background-color: var(--theme-card-surface-half);
 
   .button-area-button {
     @include color-btn-transparent('hover');
+    pointer-events: none;
   }
 }
 

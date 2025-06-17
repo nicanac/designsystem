@@ -61,14 +61,25 @@ p-inputmask,
         }
     }
 
-    &.ng-dirty.ng-valid,
-    &.ng-touched.ng-valid {
-        border-color: var(--theme-functional-success);
+    // &.ng-dirty.ng-valid,
+    // &.ng-touched.ng-valid {
+    //     border-color: var(--theme-functional-success);
         
-        &:hover {
-            border-color: var(--theme-functional-success);
+    //     &:hover {
+    //         border-color: var(--theme-functional-success);
+    //     }
+    // }
+
+    &[type="number"] {
+        appearance: none;
+        -moz-appearance: textfield;
+      
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
         }
-    }
+      }
 }
 
 .p-inputtextarea {

@@ -276,7 +276,7 @@ p-accordion {
 
         &.p-accordion-tab-active {
           border-color: var(--theme-border-input);
-          background-color: var(--theme-surface3);
+          background-color: var(--theme-card-surface-half);
         }
 
         &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
