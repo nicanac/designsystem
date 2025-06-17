@@ -1,0 +1,77 @@
+.select-button-group {
+    @include make-view-toggle-container;
+    
+    input[type="radio"] {
+        @include v-hidden;
+    }
+}
+
+.select-button-group-item {
+    @include btn-base;
+    @include make-view-toggle-button;
+
+    &:nth-child(2) {
+        @include make-view-toggle-button($position:"first");
+    }
+
+    &:last-child {
+        @include make-view-toggle-button($position:"last");
+    }
+
+    i {
+        color: inherit;
+    }
+
+    &:has(i:last-child),
+    &:has(.v-hidden){
+        width: 4rem;
+    }
+
+    // Hover - pressed
+    input:not(:checked) + &:hover {
+        @include make-view-toggle-button($properties:"hover");
+    }
+
+    input:not(:checked) + &:active {
+        @include make-view-toggle-button($properties:"pressed");
+    }
+
+    &:has(+ input + .select-button-group-item:hover)::after {
+        display: none;
+    }
+
+    // focus;
+    input:focus-visible + & {
+        @include button-focus;
+    }
+
+    // Active
+    input:checked + & {
+        @include make-view-toggle-button($properties:"active");
+    }
+
+    &:has(+ input:checked)::after {
+        display: none;
+    }
+
+    // Disabled
+    input:disabled + & {
+        @include make-view-toggle-button($properties:"disabled");
+
+        &:nth-child(2) {
+            @include make-view-toggle-button($properties:"disabled", $position:"first");
+        }
+        
+        &:last-child {
+            @include make-view-toggle-button($properties:"disabled", $position:"last");
+        }
+
+        &:not(:nth-child(2)):not(:last-child) {
+            border-radius: 0;
+        }
+    }
+
+    &:has(+ input:disabled)::after {
+        display: none;
+      }
+}

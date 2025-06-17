@@ -1,0 +1,47 @@
+<section class="demo-section">
+    <h2 class="section-title">Navigation</h2>
+    <h3 class="section-title --subtitle">View toggle</h3>
+    <div class="section-box --large">
+        <p-selectButton
+            [options]="options()"
+            [(ngModel)]="value"
+            [allowEmpty]="false"
+            optionLabel="label"
+            optionValue="value"
+            optionDisabled="disabled"
+            />
+    </div>
+    <h3 class="section-title --subtitle">Optional icons</h3>
+    <div class="section-box">
+        <p-selectButton
+            [options]="options2()"
+            [(ngModel)]="value2"
+            [allowEmpty]="false"
+            optionLabel="label"
+            optionValue="value"
+            optionDisabled="disabled"
+            />
+    </div>
+    <div class="section-box">
+        <p-selectButton
+            [options]="options3()"
+            [(ngModel)]="value3"
+            [allowEmpty]="false"
+            optionLabel="label"
+            optionValue="value"
+            optionDisabled="disabled"
+            optionAriaLabel="ariaLabel"
+            />
+    </div>
+    <h3 class="section-title --subtitle">Disabled</h3>
+    <div class="section-box">
+        <p-selectButton
+            [options]="options4()"
+            [(ngModel)]="value4"
+            [allowEmpty]="false"
+            optionLabel="label"
+            optionValue="value"
+            optionDisabled="disabled"
+            />
+    </div>
+</section>

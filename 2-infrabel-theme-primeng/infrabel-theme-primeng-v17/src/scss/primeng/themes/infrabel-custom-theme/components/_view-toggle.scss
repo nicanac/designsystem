@@ -1,0 +1,70 @@
+.p-selectbutton {
+    @include make-view-toggle-container;
+
+    .p-button {
+        @include make-view-toggle-button;
+  
+      &:first-child {
+        @include make-view-toggle-button($position:"first");
+      }
+  
+      &:last-child {
+        @include make-view-toggle-button($position:"last");
+      }
+  
+      .p-button-icon {
+        color: currentColor;
+      }
+     
+    // Hover - pressed
+    &:not(.p-highlight):hover {
+        @include make-view-toggle-button($properties:"hover");
+    }
+
+    &:not(.p-highlight):active {
+        @include make-view-toggle-button($properties:"pressed");
+    }
+
+    &:has(+ .p-button:hover)::after {
+        display: none;
+    }
+
+    // focus
+    &:not(.p-highlight):focus,
+    &:not(.p-highlight):focus-visible {
+      outline-offset: -1px;
+    }
+
+    // Active
+    &.p-highlight {
+        @include make-view-toggle-button($properties:"active");
+    }
+    
+    &:has(+ .p-highlight)::after {
+        display: none;
+    }
+
+    // Disabled
+    &.p-disabled {
+        @include make-view-toggle-button($properties:"disabled");
+
+        
+        &:first-child {
+            @include make-view-toggle-button($properties:"disabled", $position:"first");
+        }
+        
+        &:last-child {
+            @include make-view-toggle-button($properties:"disabled", $position:"last");
+
+        }
+
+        &:not(:first-child):not(:last-child) {
+            border-radius: 0;
+        }
+    }
+
+    &:has(+ .p-disabled)::after {
+        display: none;
+    }
+}
+}
