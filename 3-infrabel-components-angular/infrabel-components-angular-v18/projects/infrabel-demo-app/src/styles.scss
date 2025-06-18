@@ -192,7 +192,14 @@ demo-menu .menu-header {
       
       &.--large {
         --source-code-spacing : 12rem;
+      
+        &.--extended {
+          --source-code-spacing : 4rem;
+        }
+  
       }
+
+      
 
       inf-demo-page-source-component {
         display: block;
