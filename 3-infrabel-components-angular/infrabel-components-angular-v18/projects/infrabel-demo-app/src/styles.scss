@@ -184,22 +184,20 @@ demo-menu .menu-header {
 
 
     &:has(inf-demo-page-source-component:not(:only-child)) {
-      padding-bottom: 0;
-      padding-top: 80px;
-      justify-content: space-between;
+      --source-code-spacing : 7rem;
+
+      padding-top: var(--source-code-spacing);
+      padding-bottom: 0rem;  
+      min-height: auto;
       
       &.--large {
-        padding-top: 100px;
-
-        inf-demo-page-source-component {
-          margin-top: 100px;
-        }
+        --source-code-spacing : 12rem;
       }
-  
+
       inf-demo-page-source-component {
         display: block;
-        margin-top: 80px;
-        margin-bottom: 0;
+        margin-top: auto !important;
+        padding-top: calc(#{var(--source-code-spacing)} - 1rem);
 
         .codesnippets-container {
           border-top-left-radius: 0;
@@ -219,7 +217,10 @@ demo-menu .menu-header {
         }
       }
     }
+
     &:not(.px-0){
+      min-height: auto;
+      
       inf-demo-page-source-component {
         width: calc(100% + 2rem + 2rem);
       }
