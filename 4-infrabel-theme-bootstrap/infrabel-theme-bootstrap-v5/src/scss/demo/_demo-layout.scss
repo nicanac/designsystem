@@ -140,7 +140,7 @@ body {
     padding: 4rem 2rem;
     min-height: 200px;
     height: 100%;
-    border-radius: var(--radius-l);
+    border-radius: var(--radius-s);
     background-color: var(--theme-card-surface);
     border: solid var(--theme-border) 1px;
   
@@ -150,12 +150,12 @@ body {
   
     &.--large {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
     }
   
     &.--extended {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
   
       --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
   

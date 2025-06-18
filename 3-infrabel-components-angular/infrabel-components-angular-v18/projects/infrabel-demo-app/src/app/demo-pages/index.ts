@@ -73,3 +73,4 @@ export * from './table-filter/table-filter-page.component';
 export * from './password-page/password-page.component';
 export * from './phone-input-page/phone-input-page.component';
 export * from './table-bulk-actions-page/table-bulk-actions-page.component';
+export * from './view-toggle-page/view-toggle-page.component';

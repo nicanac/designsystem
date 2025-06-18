@@ -16,6 +16,8 @@ export class DomInjectorService {
     'icons.component',
     'header-navigation.component',
     'demo-side-navigation.component',
+    'colors-page.component',
+    'spacings-page.component',
   ];
   private router = inject(Router);
   private sourceService = inject(SourceCodeService);

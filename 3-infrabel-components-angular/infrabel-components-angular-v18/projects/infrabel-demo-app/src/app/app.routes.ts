@@ -69,6 +69,7 @@ import {
   PasswordPageComponent,
   PhoneInputPageComponent,
   TableBulkActionsPageComponent,
+  ViewTogglePageComponent
 } from './demo-pages';
 import { EmailTemplateComponent } from './demo-pages/email-template/email-template.component';
 
@@ -319,6 +320,12 @@ export const navigationRoutes: Routes = [
     component: DemoThemeSwitchComponent,
     title: 'Theme switch',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'theme-switch.component'  },
+  },
+  {
+    path: 'view-toggle',
+    component: ViewTogglePageComponent,
+    title: 'View toggle',
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'view-toggle-page.component'  },
   },
 ];
 
