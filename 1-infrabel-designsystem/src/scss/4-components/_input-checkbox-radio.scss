@@ -62,10 +62,10 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        border: 1px solid var(--theme-borders);
+        border: 1px solid var(--theme-border-input);
         width: 1.6rem;
         height: 1.6rem;
-        background-color: var(--theme-input-surface);
+        background-color: var(--theme-item-surface);
         font-size: 1.2rem;
         line-height: 1;
         color: transparent;
@@ -89,8 +89,8 @@
     }
 
     @else if $properties == 'hover' {
-        background-color: var(--theme-bg-page);
-        border-color: var(--theme-borders);
+        background-color: var(--theme-page-background);
+        border-color: var(--theme-border-input);
     }
     
     @else if $properties == 'disabled' {
@@ -110,8 +110,8 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        border: 1px solid var(--theme-borders);
-        background: var(--theme-input-surface);
+        border: 1px solid var(--theme-border-input);
+        background: var(--theme-item-surface);
         width: 1.6rem;
         height: 1.6rem;
         color: var(--theme-text);

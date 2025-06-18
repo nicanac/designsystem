@@ -71,7 +71,7 @@
         &,
         &:hover {
           background-color: var(--theme-menu-item-active-surface);
-          color: var(--color-blue-dark);
+          color: var(--color-darkblue);
         }
   
         .fa-chevron-down {
@@ -129,7 +129,7 @@
       &:active,
       &.--active {
         background-color: var(--theme-menu-item-active-surface);
-        color: var(--color-blue-dark);
+        color: var(--color-darkblue);
       }
       
       &:focus-visible {
@@ -167,7 +167,7 @@
     padding-right: var(--main-grid-margin);
     padding-bottom: var(--spacing-xxl);
     background-color: var(--theme-menu-surface);
-    border-bottom: var(--theme-border-divider) solid 1px;
+    border-bottom: var(--theme-border) solid 1px;
     z-index: -1;
   }
 }  
@@ -183,7 +183,7 @@
     padding-left: var(--spacing-l);
     padding-right: var(--spacing-l);
     width: 100%;
-    border-top: var(--theme-border-divider) solid 1px;
+    border-top: var(--theme-border) solid 1px;
   }
 }
 

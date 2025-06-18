@@ -14,6 +14,7 @@ import {
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
+  ColorsPageComponent,
   CounterComponent,
   DateTimePickerComponent,
   DemoActionMenuComponent,
@@ -60,6 +61,7 @@ import {
   CarouselComponent,
   ContentLayoutComponent,
   SkeletonPageComponent,
+  SpacingsPageComponent,
   ErrorPageComponent,
   FallbackImageComponent,
   WelcomePageComponent,
@@ -67,6 +69,7 @@ import {
   PasswordPageComponent,
   PhoneInputPageComponent,
   TableBulkActionsPageComponent,
+  ViewTogglePageComponent
 } from './demo-pages';
 import { EmailTemplateComponent } from './demo-pages/email-template/email-template.component';
 
@@ -76,6 +79,21 @@ export enum StatusClass {
   TO_VALIDATE,
   VALIDATED,
 }
+
+export const foundationRoutes: Routes = [
+  {
+    path: 'colors',
+    component: ColorsPageComponent,
+    title: 'Colors',
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'colors-page.component' },
+  },
+  {
+    path: 'Spacings',
+    component: SpacingsPageComponent,
+    title: 'Spacings',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'spacings-page.component' },
+  }
+];
 
 export const visualsMediaRoutes: Routes = [
   {
@@ -303,6 +321,12 @@ export const navigationRoutes: Routes = [
     title: 'Theme switch',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'theme-switch.component'  },
   },
+  {
+    path: 'view-toggle',
+    component: ViewTogglePageComponent,
+    title: 'View toggle',
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'view-toggle-page.component'  },
+  },
 ];
 
 export const listTablesRoutes: Routes = [
@@ -512,7 +536,7 @@ export const routes: Routes = [
     title: 'Design System',
   },
 
-  ...navigationRoutes,
+  ...foundationRoutes,
   ...visualsMediaRoutes,
   ...actionRoutes,
   ...formRoutes,

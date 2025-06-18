@@ -11,7 +11,7 @@ $theme-colors: map-extend(
         'dark': transparent,
     ),
     'tag-border': (
-        'light': var(--color-bluish-300),
+        'light': var(--color-blue-200),
         'dark': var(--color-grey-600),
     ),
 
@@ -47,7 +47,7 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-100),
     ),
     'tag-active-surface': (
-        'light': var(--color-bluish-300),
+        'light': var(--color-blue-200),
         'dark': var(--color-grey-600),
     ),
     'tag-active-border': (
@@ -60,7 +60,7 @@ $theme-colors: map-extend(
         'dark': var(--color-grey-100),
     ),
     'tag-active-hover-surface': (
-        'light': var(--color-bluish-200),
+        'light': var(--color-blue-100),
         'dark': var(--color-grey-800),
     ),
     'tag-active-hover-border': (

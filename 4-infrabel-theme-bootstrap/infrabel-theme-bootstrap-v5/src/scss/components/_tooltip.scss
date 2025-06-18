@@ -5,7 +5,7 @@
     max-width: 20rem;
     padding: 0;
     pointer-events: auto !important;
-    background-color: var(--theme-tooltip-surface);
+    background-color: var(--theme-card-surface2-invert);
     border-radius: var(--radius-s);
     z-index: 1;
     
@@ -31,7 +31,7 @@
 
     &:has(.tooltip-inner > *) {
         --theme-tooltip-surface : var(--color-white);
-        --theme-tooltip-text : var(--color-blue-dark);
+        --theme-tooltip-text : var(--color-darkblue);
 
         .tooltip-inner {
             padding: var(--spacing-m);
@@ -58,8 +58,8 @@
 
 
 .tooltip-arrow {
+    position: absolute;
     border: none;
-  
     transform-origin: center center;
     scale: 1;
     width: 0px;
@@ -68,7 +68,7 @@
     pointer-events: none;
 
     @include dropdown-pin {
-        background-color: var(--theme-tooltip-surface);
+        background-color: var(--theme-card-surface2-invert);
     }
    
     

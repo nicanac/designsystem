@@ -12,10 +12,10 @@ $theme-colors: map-extend(
     ),
     'menu-item-active-text': (
         'light': var(--color-blue),
-        'dark': var(--color-blue-dark),
+        'dark': var(--color-darkblue),
     ),
     'menu-item-active-surface': (
-        'light': var(--color-blue-100),
+        'light': var(--color-cyanblue-100),
         'dark': var(--color-cyan),
     ),
     'menu-item-hover-surface': (

@@ -168,9 +168,9 @@
     margin-left: auto;
 
     button.p-button-icon-only {
-      background-color: var(--theme-bg-items-hover);
+      background-color: var(--theme-surface-100);
       margin-left: var(--spacing-m);
-      color: var(--theme-functional-info);
+      color: var(--theme-accent);
     }
   }
 }
@@ -201,7 +201,7 @@
         display: block;
         height: 2.4rem;
         width: 1px;
-        background-color: var(--theme-border-divider);
+        background-color: var(--theme-border);
       }
     }
   }
@@ -234,7 +234,7 @@
     border-radius: 0;
 
     border-radius: var(--radius-l);
-    border: solid 1px var(--theme-border-divider);
+    border: solid 1px var(--theme-border);
     box-shadow: var(--shadow-l);
     overflow: hidden;
 

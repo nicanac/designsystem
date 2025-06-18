@@ -5,7 +5,7 @@ html {
 
 body {
     min-height: 100%;
-    background-color: var(--theme-bg-page);
+    background-color: var(--theme-page-background);
     color: var(--theme-text);
     font-size: 1.6rem;
     margin: 0;
@@ -22,7 +22,7 @@ body {
   width: 100vw;
   height: 100dvh;
   z-index: 1000;
-  background-color: var(--theme-bg-page);
+  background-color: var(--theme-page-background);
   padding-top: var(--header-height);
 }
 
@@ -140,9 +140,9 @@ body {
     padding: 4rem 2rem;
     min-height: 200px;
     height: 100%;
-    border-radius: var(--radius-l);
-    background-color: var(--theme-bg-page-lvl-100);
-    border: solid var(--theme-border-divider) 1px;
+    border-radius: var(--radius-s);
+    background-color: var(--theme-card-surface);
+    border: solid var(--theme-border) 1px;
   
     &.--transparent {
       background-color: transparent;
@@ -150,12 +150,12 @@ body {
   
     &.--large {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
     }
   
     &.--extended {
       grid-column: 1 / -1;
-      min-height: 300px;
+      min-height: 280px;
   
       --extended-box-offset: calc((100vw - #{var(--demo-content-width)} - #{var(--demo-side-menu-width)}) / -2);
   

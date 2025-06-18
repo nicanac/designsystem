@@ -10,6 +10,7 @@
     &--solid {
         color: var(--theme-binary-light);
         border: none;
+        background-color: var(--theme-text-muted);
 
         @each $key, $value in $inf-theme-colors {
             &.badge-#{$key} {

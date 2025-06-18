@@ -5,7 +5,7 @@
         padding-top: var(--spacing-m);
         padding-bottom: var(--spacing-m);
         border-radius: 0;
-        border-bottom: solid var(--theme-border-divider) 1px;
+        border-bottom: solid var(--theme-border) 1px;
         cursor: default;
         gap: 0;
 
@@ -19,9 +19,9 @@
     }
 
     .dropdown-item-meta .btn-icon {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
         margin-left: var(--spacing-m);
-        color: var(--theme-functional-info);
+        color: var(--theme-accent);
     }
 
     .form-counter {

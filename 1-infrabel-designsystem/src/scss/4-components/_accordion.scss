@@ -13,7 +13,7 @@
 
             @include tile-base;
             position: relative;
-            background-color: var(--theme-bg-page-lvl-70);
+            background-color: var(--theme-card-surface2);
             border-radius: var(--accordion-radius);
             overflow: visible;
             transition: border-radius 0.4s ease;

@@ -8,13 +8,8 @@
         margin-bottom: var(--spacing-xs);
     }
 
-    .--unthemed & {
-        background-color: get-in-map($theme-colors, 'bg-page-lvl-100', 'light');
-        color: get-in-map($theme-colors, 'primary', 'light');
-    }
-
     &--pending {
-        color: var(--theme-text-subdued);
+        color: var(--theme-text-muted);
     }
     &--success {
         color: var(--theme-functional-success);
@@ -38,7 +33,7 @@
         border: none;
 
         &.p-chip--pending {
-            background-color: var(--theme-text-subdued);
+            background-color: var(--theme-text-muted);
         }
         &.p-chip--success {
             background-color: var(--theme-functional-success);

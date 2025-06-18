@@ -23,7 +23,7 @@
       >
         @if (item?.routerLink || item?.routerLink === '') {
           <a
-            class="p-menuitem-link p-3"
+            class="p-menuitem-link"
             [id]="'menu-' + item.routerLink"
             [routerLink]="item.routerLink"
             routerLinkActive="--active"
@@ -58,10 +58,9 @@
     item.label
   }}</span>
 
-  @if (item?.statusClass >= 2) {
+  @if (item?.statusClass === 2) {
     <i
-      class="circlebadge"
-      [ngClass]="{ '--success': item?.statusClass === 3 }"
+      class="circlebadge --warning"
     ></i>
   }
 </ng-template>

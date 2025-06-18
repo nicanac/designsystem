@@ -16,6 +16,8 @@ export class DomInjectorService {
     'icons.component',
     'header-navigation.component',
     'demo-side-navigation.component',
+    'colors-page.component',
+    'spacings-page.component',
   ];
   private router = inject(Router);
   private sourceService = inject(SourceCodeService);
@@ -60,7 +62,6 @@ export class DomInjectorService {
         this.appRef.attachView(componentRef.hostView);
         const domElem = (componentRef.hostView as any)
           .rootNodes[0] as HTMLElement;
-        domElem.classList.add('mt-3');
         box.appendChild(domElem);
       });
     });

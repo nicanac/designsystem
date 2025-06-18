@@ -1,7 +1,7 @@
 .p-sidebar {
   --sidebar-padding: var(--spacing-l);
   width: 100%;
-  background: var(--theme-bg-page-lvl-50);
+  background: var(--theme-card-surface-half);
   transition: all 0.4s ease;
 
 
@@ -43,7 +43,7 @@
   border-bottom: solid transparent 1px;
 
   .p-sidebar:has(.--scrolling) & {
-    border-color: var(--theme-border-divider);
+    border-color: var(--theme-border);
   }
 
   h2 {
@@ -60,8 +60,8 @@
 
 .p-sidebar-footer {
   padding: var(--spacing-xl) var(--sidebar-padding);
-  border-top: solid 1px var(--theme-border-divider);
-  background-color: var(--theme-bg-page-lvl-100);
+  border-top: solid 1px var(--theme-border);
+  background-color: var(--theme-card-surface);
 
   @include media("min", "phone") {
     padding: var(--spacing-m) var(--sidebar-padding);
@@ -96,7 +96,7 @@
         width: 4.4rem;
         height: 0.4rem;
         border-radius: 0.2rem;
-        background-color: var(--theme-borders);
+        background-color: var(--theme-border-input);
         left: 50%;
         transform: translateX(-50%);
         top: var(--spacing-m);
@@ -134,7 +134,7 @@
   .p-sidebar-content-footer {
     margin-top: var(--spacing-section-s);
     padding-top: var(--spacing-l);
-    border-top: solid var(--theme-border-divider) 1px;
+    border-top: solid var(--theme-border) 1px;
   }
 }
 

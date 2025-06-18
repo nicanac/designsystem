@@ -17,6 +17,20 @@ body.freeze-animation {
 .overflow-hidden {
     overflow: hidden !important;
 }
+
 .overflow-visible {
     overflow: visible !important;
 }
+
+.relative {
+    position: relative !important;
+}
+
+.absolute {
+    position: absolute !important;
+}
+
+.h-100 {
+    height: 100% !important;
+}
+

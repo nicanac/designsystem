@@ -3,7 +3,7 @@ header {
     .p-button-icon-only.p-button-outlined,
     .header-user-button:is(button) {
       &, &:hover {
-          background-color: var(--theme-bg-items);
+          background-color: var(--theme-item-surface);
       }
     }
   }
@@ -30,7 +30,7 @@ header {
   z-index: zindex("header");
   background-color: var(--theme-menu-surface);
   padding: 0 var(--main-grid-margin);
-  border-bottom: var(--theme-border-divider) solid 1px;
+  border-bottom: var(--theme-border) solid 1px;
 
 }
 
@@ -91,7 +91,7 @@ header {
   display: inline-block;
   width: 1px;
   height: 2rem;
-  background-color: var(--theme-border-divider);
+  background-color: var(--theme-border);
   
   &:has(+ inf-language-switch)  {
     margin-right: -.4rem;

@@ -12,6 +12,7 @@ import { initDropdowns } from './entry/dropdown.js';
 import { initCounters } from './entry/counter.js';
 import { initMobilemenu, initMegaMenu, initMobileMegaMenu } from './entry/menu.js';
 import { initSidemenu } from './entry/sidemenu.js';
+import { InitRangeSliders } from './entry/form-range.js';
 import { initTristateCheckboxes } from './entry/tristate-checkbox.js';
 import { initFormValidation, initInputFocusWithin } from './entry/forms.js';
 import { initAutocompletes } from './entry/autocomplete.js';
@@ -35,6 +36,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
     initMegaMenu();
     initMobileMegaMenu();
     initSidemenu();
+    InitRangeSliders();
     initTristateCheckboxes();
     initInputFocusWithin();
     initFormValidation();

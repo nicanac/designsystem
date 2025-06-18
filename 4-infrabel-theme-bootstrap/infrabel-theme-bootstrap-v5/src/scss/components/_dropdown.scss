@@ -144,7 +144,7 @@
 
 .dropdown-divider {
     height: 1px;
-    background-color: var(--theme-border-divider);
+    background-color: var(--theme-border);
     border: none;
     margin-top: calc(#{var(--spacing-xs)} / 2);
     margin-bottom: calc(#{var(--spacing-xs)} / 2);
@@ -215,7 +215,7 @@
             display: block;
             height: 2.4rem;
             width: 1px;
-            background-color: var(--theme-border-divider);
+            background-color: var(--theme-border);
         }
     }
   

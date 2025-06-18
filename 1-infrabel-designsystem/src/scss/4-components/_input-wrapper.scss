@@ -75,7 +75,7 @@
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    color: var(--theme-text-subdued);
+    color: var(--theme-text-muted);
 
     &:empty {
         display: none;

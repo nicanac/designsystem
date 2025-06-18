@@ -3,6 +3,13 @@
     // ----------------------------------------------------------------
     --fz-default: 1.6rem;
 
+    // Body
+    // ----------------------------------------------------------------
+    --fz-text-l: 1.8rem;
+    --fz-text-m: var(--fz-default);
+    --fz-text-s: 1.4rem;
+    --fz-text-xs: 1.2rem;
+
     // Headings
     // ----------------------------------------------------------------
     @include media('max','tablet') {
@@ -23,12 +30,7 @@
         --fz-heading-6: 1.6rem;
     }
 
-    // Body
-    // ----------------------------------------------------------------
-    --fz-text-l: 1.8rem;
-    --fz-text-m: var(--fz-default);
-    --fz-text-s: 1.4rem;
-    --fz-text-xs: 1.2rem;
+
 }
 
 // Map used to generate styles and classes

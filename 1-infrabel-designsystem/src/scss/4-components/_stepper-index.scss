@@ -9,10 +9,10 @@
     font-weight: 400;
     line-height: 1;
     border-radius: 50%;
-    background-color: var(--theme-border-divider);
+    background-color: var(--theme-border);
 }
 
 @mixin make-stepper-index-active {
     background-color: var(--color-cyan);
-    color: var(--color-blue-dark);
+    color: var(--color-darkblue);
 }

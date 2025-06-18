@@ -14,7 +14,7 @@ p-dropdown  {
         @extend .p-inputtext;
 
         &.p-placeholder {
-            color: var(--theme-text-subdued);
+            color: var(--theme-text-muted);
         }
         
     }
@@ -116,7 +116,7 @@ p-dropdownitem {
 
 .p-dropdown-item-group {
     background-color: transparent;
-    color: var(--theme-text-subdued);
+    color: var(--theme-text-muted);
     font-weight: 600;
 }
 
@@ -140,7 +140,7 @@ p-dropdownitem {
     }
 
     &:hover {
-        background-color: var(--theme-bg-items-hover);
+        background-color: var(--theme-surface-100);
     }
 
     &.p-focus {
@@ -157,7 +157,7 @@ p-dropdownitem {
         }
 
         &:hover {
-            background-color: var(--theme-bg-items-hover);
+            background-color: var(--theme-surface-100);
         }
     }
 }
@@ -188,7 +188,7 @@ p-dropdownitem {
 
 .p-dropdown-empty-message {
     pointer-events: none;
-    color: var(--theme-text-subdued)
+    color: var(--theme-text-muted)
 }
 p-dropdown.--selected-hidden .p-dropdown {
     p-dropdownitem:has(.p-dropdown-item.p-highlight) {

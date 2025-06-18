@@ -1,0 +1,12 @@
+// Skeleton Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'skeleton-surface': (
+        'light': var(--color-blue-100),
+        'dark': var(--color-grey-900),
+    ),
+  ),
+  $theme-colors
+);
+

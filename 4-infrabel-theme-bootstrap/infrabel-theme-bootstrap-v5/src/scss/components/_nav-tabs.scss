@@ -1,5 +1,5 @@
 .nav-tabs-container {
-    --tabview-background-color: var(--theme-bg-page-lvl-100);
+    --tabview-background-color: var(--theme-card-surface);
     
     @include make-tabs-container;
 }

@@ -2,7 +2,7 @@
 .table-header {
     position: relative;
     width: 100%;
-    border-bottom: solid var(--theme-border-divider) 1px;
+    border-bottom: solid var(--theme-border) 1px;
     margin-bottom: 1rem;
     
     &:has(.inline-filter-list) {
