@@ -171,6 +171,40 @@ p-multiselectitem .p-multiselect-item {
     margin: 0;
 }
 
+// Checkbox-Radio Areas
+p-checkbox:has(.p-checkbox.p-checkbox-area) {
+    width: 100%;
+}
+  
+.p-checkbox.p-checkbox-area {
+    top: var(--spacing-m);
+    left: var(--spacing-m);
+    margin-top: 0.1rem;
+  
+    & + label {
+      width: 100%;
+      margin: 0;
+      border-radius: var(--radius-m);
+      background-color: var(--theme-card-surface-half);
+      padding-top: var(--spacing-m);
+      padding-right: var(--spacing-m);
+      padding-bottom: var(--spacing-m);
+      padding-left: calc(#{var(--spacing-m)} + 1.6rem + #{var(--spacing-s)});
+      
+      &:hover {
+          background-color: var(--theme-cyanblue-50);
+      }
+    }
+
+    &:has(input:checked) + label {
+        background-color: var(--theme-cyanblue-100) !important;
+    }
+
+    &:has(input[disabled]) + label,
+    &:has(input[disabled]:checked) + label {
+        background-color: var(--theme-disabled-surface) !important;
+    }
+}
 
 // List of radio buttons / checkboxes
 .p-radiobutton-list,
@@ -179,7 +213,10 @@ p-multiselectitem .p-multiselect-item {
 
     &.--row {
         @include checkbox-list('row');
+    }
 
+    &:has(.p-checkbox-area) {
+        gap: var(--spacing-m);
     }
 }
 
