@@ -529,19 +529,20 @@ export class InfTableActionComponent implements AfterViewInit {
       .pipe(this.destroy$())
       .subscribe({
         next: (undoAction: (() &#x3D;&gt; void) | undefined) &#x3D;&gt; {
-          this.toaster()?.showToast(
+          this.toaster()?.add(
             ToastSeverity.INFO,
             &#x27;Action completed&#x27;,
             null,
             undoAction ? &#x27;fa fa-undo&#x27; : null,
             undoAction ? &#x27;Undo Action&#x27; : null,
-            undoAction ? () &#x3D;&gt; undoAction() : null,
+            undoAction ? &#x27;Undo Action Link&#x27; : null,
+            undoAction ?? null,
             false,
           );
         },
         error: (error) &#x3D;&gt; {
           console.error(&#x27;Action execution failed&#x27;, error);
-          this.toaster()?.showToast(
+          this.toaster()?.add(
             ToastSeverity.ERROR,
             &#x27;Action failed&#x27;,
             &#x27;An error occurred while executing the action.&#x27;,

@@ -178,7 +178,7 @@ It also supports optional fields and associating the label with an input switch 
                                 <a href="#inputId" >inputId</a>
                             </li>
                             <li>
-                                <a href="#label" >label</a>
+                                <a href="#labelTag" >labelTag</a>
                             </li>
                             <li>
                                 <a href="#optional" >optional</a>
@@ -207,7 +207,7 @@ It also supports optional fields and associating the label with an input switch 
                 </tr>
                         <tr>
                             <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="91" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:91</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:83</a></div>
                             </td>
                         </tr>
 
@@ -250,7 +250,7 @@ It also supports optional fields and associating the label with an input switch 
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:29</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:30</a></div>
                         </td>
                     </tr>
 
@@ -278,7 +278,7 @@ It also supports optional fields and associating the label with an input switch 
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:46</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:47</a></div>
                         </td>
                     </tr>
 
@@ -312,7 +312,7 @@ the label will not be positioned to the right.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:33</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:34</a></div>
                         </td>
                     </tr>
 
@@ -343,7 +343,7 @@ the label will not be positioned to the right.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:60</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:61</a></div>
                         </td>
                     </tr>
 
@@ -360,29 +360,16 @@ the label will not be positioned to the right.</p>
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="label"></a>
+                    <a name="labelTag"></a>
                     <span class="name">
-                        <span ><b>label</b></span>
-                        <a href="#label"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>labelTag</b></span>
+                        <a href="#labelTag"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Default value : </i><code>computed&lt;HTMLLabelElement&gt;(() &#x3D;&gt; {
-    const labelText &#x3D; this.infLabelText();
-
-    const label &#x3D; &lt;HTMLLabelElement&gt;this.renderer.createElement(&#x27;label&#x27;);
-    label.innerText &#x3D; labelText;
-
-    if (this.optional())
-      label.innerText +&#x3D; &#x60;(${this.translocoService.translate(
-        &#x27;infrabel.optional&#x27;,
-      )})&#x60;;
-    if (this.inputId())
-      this.renderer.setAttribute(label, &#x27;for&#x27;, this.inputId());
-    return label;
-  })</code>
+                        <i>Default value : </i><code>signal&lt;HTMLLabelElement&gt;(undefined)</code>
                     </td>
                 </tr>
                     <tr>
@@ -393,7 +380,7 @@ the label will not be positioned to the right.</p>
 
             <tr>
                 <td class="col-md-4">
-                    <div class="io-description"><p>Represents a computed property that returns an HTMLLabelElement.</p>
+                    <div class="io-description"><p>Represents a signal property that returns an HTMLLabelElement.</p>
 </div>
                 </td>
             </tr>
@@ -421,7 +408,7 @@ the label will not be positioned to the right.</p>
                 </tr>
                     <tr>
                         <td class="col-md-4">
-                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:53</a></div>
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">projects/infrabel-components-angular/src/lib/label-text/label-text.directive.ts:54</a></div>
                         </td>
                     </tr>
 
@@ -445,12 +432,13 @@ the label will not be positioned to the right.</p>
   Directive,
   ElementRef,
   Renderer2,
-  computed,
   effect,
   inject,
   input,
+  signal,
 } from &#x27;@angular/core&#x27;;
 import { TranslocoService } from &#x27;@jsverse/transloco&#x27;;
+import { InfUtils } from &#x27;../inf-utils&#x27;;
 
 /**
  * Represents a directive that adds label functionality to an element.
@@ -501,24 +489,10 @@ export class LabelTextDirective {
    * The ID of the input switch element associated with the label.
    */
   inputId &#x3D; input(&#x27;&#x27;);
-
   /**
-   * Represents a computed property that returns an HTMLLabelElement.
+   * Represents a signal property that returns an HTMLLabelElement.
    */
-  label &#x3D; computed&lt;HTMLLabelElement&gt;(() &#x3D;&gt; {
-    const labelText &#x3D; this.infLabelText();
-
-    const label &#x3D; &lt;HTMLLabelElement&gt;this.renderer.createElement(&#x27;label&#x27;);
-    label.innerText &#x3D; labelText;
-
-    if (this.optional())
-      label.innerText +&#x3D; &#x60;(${this.translocoService.translate(
-        &#x27;infrabel.optional&#x27;,
-      )})&#x60;;
-    if (this.inputId())
-      this.renderer.setAttribute(label, &#x27;for&#x27;, this.inputId());
-    return label;
-  });
+  labelTag &#x3D; signal&lt;HTMLLabelElement&gt;(undefined);
 
   /**
    * The renderer used for manipulating the DOM.
@@ -534,25 +508,41 @@ export class LabelTextDirective {
   private elementRef &#x3D; inject(ElementRef&lt;any&gt;);
 
   /**
+   * Allows automatic unsubscriptions when the component is destroyed.
+   */
+  private destroy$ &#x3D; InfUtils.destroy();
+
+  /**
    * Adds effects: create a wrapper on infHasLabelRight change, add id attribute to input or textarea element, add id attribute to label
    */
   constructor() {
     this.el &#x3D; this.elementRef.nativeElement;
-
+    this.labelTag.set(&lt;HTMLLabelElement&gt;this.renderer.createElement(&#x27;label&#x27;));
+    this.translocoService.langChanges$.pipe(this.destroy$()).subscribe(() &#x3D;&gt; {
+      this.labelTag().innerText &#x3D; this.getTotalLabel();
+    });
     effect(() &#x3D;&gt; {
       this.createWrapper(this.infHasLabelRight());
     });
+
+    effect(() &#x3D;&gt; {
+      const labelText &#x3D; this.infLabelText();
+      if (!labelText) return;
+      this.labelTag().innerText &#x3D; this.getTotalLabel();
+    });
+
     effect(() &#x3D;&gt; {
       const inputId &#x3D; this.inputId();
-      const label &#x3D; this.label();
+      const label &#x3D; this.labelTag();
 
       if (!inputId) return;
+      this.renderer.setAttribute(this.labelTag(), &#x27;for&#x27;, this.inputId());
 
       if (this.el.tagName &#x3D;&#x3D;&#x3D; &#x27;INPUT&#x27; || this.el.tagName &#x3D;&#x3D;&#x3D; &#x27;TEXTAREA&#x27;) {
         this.renderer.setAttribute(this.el, &#x27;id&#x27;, inputId);
       }
       if (!label) return;
-      this.renderer.setAttribute(this.label(), &#x27;for&#x27;, inputId);
+      this.renderer.setAttribute(this.labelTag(), &#x27;for&#x27;, inputId);
     });
   }
 
@@ -566,10 +556,20 @@ export class LabelTextDirective {
       const wrapper &#x3D; &lt;HTMLDivElement&gt;this.renderer.createElement(&#x27;div&#x27;);
       this.renderer.addClass(wrapper, &#x27;p-inputswitch-wrapper&#x27;);
       if (reverse) this.renderer.addClass(wrapper, &#x27;--reverse&#x27;);
-      this.renderer.appendChild(wrapper, this.label());
+      this.renderer.appendChild(wrapper, this.labelTag());
       this.el.parentNode.insertBefore(wrapper, this.el);
       wrapper.appendChild(this.el);
     }
+  }
+
+  /** Creates the inner text of the &lt;label&gt; tag */
+
+  private getTotalLabel() {
+    let labelText &#x3D; this.translocoService.translate(this.infLabelText());
+
+    if (this.optional())
+      labelText +&#x3D; &#x60;(${this.translocoService.translate(&#x27;infrabel.optional&#x27;)})&#x60;;
+    return labelText;
   }
 }
 </code></pre>
