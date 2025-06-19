@@ -408,13 +408,13 @@ import {
   effect,
   input,
 } from &#x27;@angular/core&#x27;;
+import { Calendar } from &#x27;primeng/calendar&#x27;;
 import { Dropdown } from &#x27;primeng/dropdown&#x27;;
+import { Menu } from &#x27;primeng/menu&#x27;;
 import { MultiSelect } from &#x27;primeng/multiselect&#x27;;
+import { OverlayPanel } from &#x27;primeng/overlaypanel&#x27;;
 import { filter, fromEvent, take, takeUntil, tap } from &#x27;rxjs&#x27;;
 import { InfUtils } from &#x27;../inf-utils&#x27;;
-import { Calendar } from &#x27;primeng/calendar&#x27;;
-import { Menu } from &#x27;primeng/menu&#x27;;
-import { OverlayPanel } from &#x27;primeng/overlaypanel&#x27;;
 export enum overlayCls {
   TOP &#x3D; &#x27;p-overlay--is-top&#x27;,
   RIGHT &#x3D; &#x27;p-overlay--is-right&#x27;,
@@ -517,8 +517,8 @@ export class OverlayDirective {
     if (this.host() instanceof Dropdown || this.host() instanceof MultiSelect) {
       const overlay &#x3D; this.host().overlayViewChild?.el?.nativeElement;
       const filterInput &#x3D; overlay?.querySelector(&#x27;.p-dropdown-filter&#x27;);
-      this.addFocusedClass(overlay?.querySelector(&#x27;.p-focus&#x27;), filterInput);
-      if (filterInput)
+      if (filterInput) {        
+        this.addFocusedClass(overlay?.querySelector(&#x27;.p-focus&#x27;), filterInput);
         fromEvent(filterInput, &#x27;mousedown&#x27;)
           .pipe(takeUntil(this.onHideEvent))
           .subscribe(() &#x3D;&gt;
@@ -527,6 +527,7 @@ export class OverlayDirective {
               filterInput,
             ),
           );
+      }
     }
   }
 

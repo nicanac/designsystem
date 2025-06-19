@@ -538,7 +538,7 @@ Uses LanguageService to get the available languages and display them in a dropdo
                 </tr>
                 <tr>
                     <td class="col-md-4">
-                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                        <i>Type : </i>    <code>string | undefined</code>
 
                     </td>
                 </tr>
@@ -613,8 +613,8 @@ Uses LanguageService to get the available languages and display them in a dropdo
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="130"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/language-switch/language-switch.component.ts:130</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="131"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/language-switch/language-switch.component.ts:131</a></div>
                         </td>
                     </tr>
 
@@ -652,8 +652,8 @@ Uses LanguageService to get the available languages and display them in a dropdo
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="110"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/language-switch/language-switch.component.ts:110</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/language-switch/language-switch.component.ts:111</a></div>
                         </td>
                     </tr>
 
@@ -744,7 +744,7 @@ Uses LanguageService to get the available languages and display them in a dropdo
 
                 <tr>
                     <td class="col-md-4">
-                        <span class="accessor"><b>set</b><code>selectedLang(val: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code></span>
+                        <span class="accessor"><b>set</b><code>selectedLang(val: string | undefined)</code></span>
                     </td>
                 </tr>
                             <tr>
@@ -773,7 +773,7 @@ Uses LanguageService to get the available languages and display them in a dropdo
                                                             <td>val</td>
                                                     
                                                             <td>
-                                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                                                        <code>string | undefined</code>
                                                             </td>
                                                     
                                                         <td>
@@ -984,7 +984,8 @@ export class LanguageSwitchComponent implements OnInit {
    * Sets the selected language and updates the component.
    * @param val - The selected language.
    */
-  @Input() set selectedLang(val: string) {
+  @Input() set selectedLang(val: string | undefined) {
+    if (!val) return;
     this.languageService.setLanguage(val);
     this.changeLang();
   }
@@ -1109,8 +1110,8 @@ export class LanguageSwitchComponent implements OnInit {
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
         var COMPONENT_TEMPLATE = '<div><p-dropdown  #dd  [infOverlay]="dd"  [options]="langs"  [(ngModel)]="selectedLang"  [ngClass]="{    \'--input-small\': !isFull,    \'--uc\': !isFull,    \'--language-header\': context === \'header\',    \'--language-side-nav\': context === \'side-nav\',  }">  <ng-template    pTemplate="selectedItem"    let-selected  >    @if (isFull) {      {{ selected.label }}    } @else {      {{ selected.value }}    }  </ng-template>  <ng-template    pTemplate="item"    let-option  >    @if (option !== selectedLang) {      @if (isFull) {        {{ option.label }}      } @else {        {{ option.value }}      }    }  </ng-template></p-dropdown></div>'
-    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
-    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'SymbolComponent', 'selector': 'inf-symbol'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'FixedScrollbarDirective', 'selector': '[infFixedScrollbar]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
     var ACTUAL_COMPONENT = {'name': 'LanguageSwitchComponent'};
 </script>
 <script src="../js/tree.js"></script>

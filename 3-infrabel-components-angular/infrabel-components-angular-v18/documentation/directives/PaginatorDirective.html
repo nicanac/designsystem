@@ -498,8 +498,8 @@ This directive adds features to pagination such as styling, the number of page l
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="140"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/paginator/paginator.directive.ts:140</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/paginator/paginator.directive.ts:143</a></div>
                         </td>
                     </tr>
 
@@ -940,6 +940,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.resize$
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() &#x3D;&gt; this.determinePageLinkSize());
+
+    // Check if paginator must be hidden
+    this.hidePaginatorIfSinglePage();
   }
 
   /**
@@ -965,6 +968,17 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     }
   }
 
+  
+  private hidePaginatorIfSinglePage(): void {
+    const paginatorElement &#x3D; this.elementRef.nativeElement;
+  
+    if (this.paginator.totalRecords &lt;&#x3D; this.paginator.rows) {
+      this.renderer.setStyle(paginatorElement, &#x27;display&#x27;, &#x27;none&#x27;);
+    } else {
+      this.renderer.removeStyle(paginatorElement, &#x27;display&#x27;);
+    }
+  }
+
   private determinePageLinkSize(): void {
     const screenWidth &#x3D; window.innerWidth;
     if (screenWidth &gt;&#x3D; 1024) {
@@ -982,6 +996,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.paginator.rows &#x3D; this.table.rows;
     this.paginator.totalRecords &#x3D; this.table.totalRecords;
     this.paginator.rowsPerPageOptions &#x3D; this.table.rowsPerPageOptions;
+
+    // Check if paginator must be hidden
+    this.hidePaginatorIfSinglePage();
   }
 
   private adaptTableOnPageChange() {

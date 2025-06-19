@@ -485,6 +485,11 @@ export class PhoneInputComponent implements OnInit {
       typeof value &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? value &#x3D;&#x3D;&#x3D; &#x27;&#x27; : value,
   });
 
+  /** Field name in descriptions.
+   * @defaultValue infrabel.phone.[fieldName()] */
+
+  customFieldName &#x3D; input&lt;string&gt;(undefined);
+
   /**
    * The type of phone number for the phone input component. Can be either &#x60;PhoneNumberType.FIXED_LINE_OR_MOBILE&#x60;, &#x60;PhoneNumberType.MOBILE&#x60; or &#x60;PhoneNumberType.FIXED_LINE&#x60;.
    * @defaultValue &#x60;PhoneNumberType.FIXED_LINE_OR_MOBILE&#x60;
@@ -582,6 +587,7 @@ export class PhoneInputComponent implements OnInit {
    * @returns The field name.
    */
   fieldName &#x3D; computed(() &#x3D;&gt; {
+    if (this.customFieldName()) return this.customFieldName();
     switch (this.phoneType()) {
       case lpn.PhoneNumberType.FIXED_LINE:
         return &#x27;infrabel.phone.fixed&#x27;;
@@ -591,6 +597,7 @@ export class PhoneInputComponent implements OnInit {
         return &#x27;infrabel.phone.fixedOrMobile&#x27;;
     }
   });
+
   /**
    * The computed property that returns the help text for the phone input component.
    * It resolves the help text based on the phone number type.
