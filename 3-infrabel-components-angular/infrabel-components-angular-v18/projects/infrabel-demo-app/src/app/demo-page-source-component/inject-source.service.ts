@@ -80,7 +80,6 @@ export class DomInjectorService {
         this.appRef.attachView(componentRef.hostView);
         const domElem = (componentRef.hostView as any)
           .rootNodes[0] as HTMLElement;
-        domElem.classList.add('mt-3');
         box.appendChild(domElem);
       });
     });
