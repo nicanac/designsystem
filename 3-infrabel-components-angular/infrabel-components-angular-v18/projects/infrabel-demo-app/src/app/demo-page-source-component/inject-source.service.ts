@@ -9,7 +9,9 @@ import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { DemoPageSourceComponent } from './demo-page-source.component';
 import { SourceCodeService } from './source-code.service';
-
+import { parseDocument, DomUtils } from 'htmlparser2';
+import { isTag } from 'domhandler';
+import serialize from 'dom-serializer';
 @Injectable({ providedIn: 'root' })
 export class DomInjectorService {
   readonly componentsToSkip = [
@@ -34,31 +36,47 @@ export class DomInjectorService {
         this.injectHtmlAfterSectionBoxes();
       });
   }
-
   private injectHtmlAfterSectionBoxes(): void {
     const currentPath = this.router.url.split('?')[0].replace(/^\//, '');
-    const name = this.router.config.find((r) => r.path === currentPath)?.data[
-      'fileName'
-    ];
+    const route = this.router.config.find((r) => r.path === currentPath);
+    const name = route?.data?.['fileName'];
+
     if (!name || this.componentsToSkip.includes(name)) return;
 
     this.sourceService.getSource(`${name}.html`).subscribe((htmlString) => {
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(htmlString, 'text/html');
+      const doc = parseDocument(htmlString, {
+        xmlMode: true,
+      });
 
-      const sourceBoxes = doc.querySelectorAll('.section-box');
+      const sourceBoxes = DomUtils.findAll(
+        (el) =>
+          isTag(el) &&
+          el.name === 'div' &&
+          el.attribs?.['class']?.includes('section-box'),
+        doc.children,
+      );
+
       const targetBoxes = document.querySelectorAll('.section-box');
 
       targetBoxes.forEach((box, index) => {
         if (box.querySelector('inf-demo-page-source-component')) return;
+
         const sourceBox = sourceBoxes[index];
         if (!sourceBox) return;
+
+        const rawHtml = sourceBox.children
+          .map((child) =>
+            serialize(child, { decodeEntities: false, selfClosingTags: true }),
+          )
+          .join('');
+
         const factory = this.cfr.resolveComponentFactory(
           DemoPageSourceComponent,
         );
         const componentRef = factory.create(this.injector);
         componentRef.instance.onlyHTML = true;
-        componentRef.instance.code = sourceBox.innerHTML;
+        componentRef.instance.code = rawHtml;
+
         this.appRef.attachView(componentRef.hostView);
         const domElem = (componentRef.hostView as any)
           .rootNodes[0] as HTMLElement;

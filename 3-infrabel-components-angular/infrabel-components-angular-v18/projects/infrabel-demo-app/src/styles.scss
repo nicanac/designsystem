@@ -179,27 +179,44 @@ demo-menu .menu-header {
       padding: 2rem;
       min-height: 12rem;
       gap: var(--spacing-m);
+      font-size: var(--fz-text-xs);
+      
+      i {
+        font-size: var(--fz-text-m);
+      }
     }
 
 
 
     &:has(inf-demo-page-source-component:not(:only-child)) {
-      padding-bottom: 0;
-      padding-top: 80px;
-      height: auto;
+      --source-code-spacing : 7rem;
 
+      padding-top: var(--source-code-spacing);
+      padding-bottom: 0rem;  
+      min-height: auto;
+      
       &.--large {
-        padding-top: 100px;
+        --source-code-spacing : 12rem;
+      
+        &.--extended {
+          --source-code-spacing : 4rem;
+        }
+  
+      }
+
+      &.--icon {
+        --source-code-spacing : 4rem;
 
         inf-demo-page-source-component {
-          margin-top: 100px;
+          padding-top: 1rem;
         }
       }
   
+
       inf-demo-page-source-component {
         display: block;
-        margin-top: 80px;
-        margin-bottom: 0;
+        margin-top: auto !important;
+        padding-top: calc(#{var(--source-code-spacing)} - 1rem);
 
         .codesnippets-container {
           border-top-left-radius: 0;
@@ -219,7 +236,10 @@ demo-menu .menu-header {
         }
       }
     }
-    &:not(.px-0){
+
+    &:has(inf-demo-page-source-component):not(.px-0){
+      min-height: auto;
+      
       inf-demo-page-source-component {
         width: calc(100% + 2rem + 2rem);
       }
@@ -262,16 +282,10 @@ p-button.menu-trigger button.p-button {
   z-index: 1000;
 }
 
-.mt-3 {
-  margin-top: 1rem;
-}
-
-
 
 
 
  // Highlight JS theme
-
  body.inftheme-light {
   pre code.hljs {
       display: block;
@@ -396,4 +410,10 @@ body.inftheme-dark {
       text-decoration: underline
   }
   
+}
+.section-container{
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
 }
