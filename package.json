@@ -1,6 +1,6 @@
 {
   "name": "design-system-v3",
-  "version": "18.0.11",
+  "version": "18.0.14",
   "scripts": {
     "start": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 && npm run start",
     "lint": "cd ./3-infrabel-components-angular/infrabel-components-angular-v18 &&  ng lint",
@@ -27,3 +27,4 @@
     "@cyclonedx/cyclonedx-npm": "^2.1.0"
   }
 }
+
