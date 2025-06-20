@@ -12,16 +12,13 @@
         @include card('row');
     }
 
-
-    .tag {
-        @include make-tag('active');
-        pointer-events: none;
-    }
 }
 
 
 
 .card-link {
+    max-width: 450px;
+    width: 100%;
     @include card-link;     
 
     &:hover {
