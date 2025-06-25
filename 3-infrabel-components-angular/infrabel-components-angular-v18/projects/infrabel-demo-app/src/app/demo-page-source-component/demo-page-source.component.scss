@@ -40,6 +40,11 @@
         padding-left: 0;
         padding-right: 0;
         max-height: 600px;
+        white-space: nowrap;
+
+        &:has(table) {
+            white-space: unset;
+        }
     }
   }
 

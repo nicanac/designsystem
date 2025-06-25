@@ -129,6 +129,7 @@ const routes = [
     { route: '/symbols', title: 'Symbols', page: 'pages/symbols' },
     { route: '/tag', title: 'Tag', page: 'pages/tag' },
     { route: '/error-page-layout', title: 'Error Page Layout', page: 'pages/error-page-layout' },
+    { route: '/view-toggle', title: 'View toggle', page: 'pages/view-toggle' },
 ];
 
 routes.forEach(({ route, title, page, data = false }) => {

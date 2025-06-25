@@ -293,8 +293,8 @@
 
                     <tr>
                         <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="98"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.service.ts:98</a></div>
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/theme-switch/theme-switch.service.ts:99</a></div>
                         </td>
                     </tr>
 
@@ -694,6 +694,7 @@ export class ThemeSwitchService {
     this.window.localStorage.setItem(StorageKey.THEME, theme);
     this.theme$.next(theme);
     this.updateStylesheet();
+    this.updateBodyClass(theme);
   }
 
   /**
@@ -704,6 +705,22 @@ export class ThemeSwitchService {
   setStylesheet(stylesheet: HTMLLinkElement) {
     if (stylesheet?.href.includes(this.theme)) return;
     this.stylesheet &#x3D; stylesheet;
+  }
+  
+  /**
+ * Updates the class on the body element to reflect the current theme.
+ * @param theme - The theme to be applied.
+ */
+  private updateBodyClass(theme: Theme): void {
+    const body &#x3D; this.document.body;
+    const currentThemeClass &#x3D; &#x60;inftheme-${theme}&#x60;;
+    const oppositeThemeClass &#x3D; theme &#x3D;&#x3D;&#x3D; &#x27;light&#x27; ? &#x27;inftheme-dark&#x27; : &#x27;inftheme-light&#x27;;
+  
+    // Remove the opposite theme class
+    this.renderer.removeClass(body, oppositeThemeClass);
+  
+    // Add the current theme class
+    this.renderer.addClass(body, currentThemeClass);
   }
 
   /**

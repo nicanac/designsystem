@@ -255,12 +255,16 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
                     <td class="col-md-4">
                         <ul class="index-list">
                             <li>
-                                    <span class="modifier">Public</span>
-                                <a href="#closeToast" >closeToast</a>
+                                <a href="#add" >add</a>
                             </li>
                             <li>
-                                    <span class="modifier">Public</span>
-                                <a href="#delayToast" >delayToast</a>
+                                <a href="#delay" >delay</a>
+                            </li>
+                            <li>
+                                <a href="#delete" >delete</a>
+                            </li>
+                            <li>
+                                <a href="#deleteAll" >deleteAll</a>
                             </li>
                             <li>
                                     <span class="modifier"></span>
@@ -270,14 +274,9 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
                             </li>
                             <li>
                                     <span class="modifier">Public</span>
-                                <a href="#resumeToast" >resumeToast</a>
+                                <a href="#resume" >resume</a>
                             </li>
                             <li>
-                                    <span class="modifier">Public</span>
-                                <a href="#showToast" >showToast</a>
-                            </li>
-                            <li>
-                                    <span class="modifier">Public</span>
                                 <a href="#touchstart" >touchstart</a>
                             </li>
                         </ul>
@@ -594,375 +593,16 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
         <tbody>
             <tr>
                 <td class="col-md-4">
-                    <a name="closeToast"></a>
+                    <a name="add"></a>
                     <span class="name">
-                            <span class="modifier">Public</span>
-                        <span ><b>closeToast</b></span>
-                        <a href="#closeToast"><span class="icon ion-ios-link"></span></a>
+                        <span ><b>add</b></span>
+                        <a href="#add"><span class="icon ion-ios-link"></span></a>
                     </span>
                 </td>
             </tr>
             <tr>
                 <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>closeToast(message: Message)</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="240"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:240</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Closes a toast message.</p>
-</div>
-
-                            <div class="io-description">
-                                <b>Parameters :</b>
-                                
-                                <table class="params">
-                                    <thead>
-                                        <tr>
-                                            <td>Name</td>
-                                                <td>Type</td>
-                                            <td>Optional</td>
-                                                <td>Description</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                                <td>message</td>
-                                            <td>
-                                                        <code>Message</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The message to be closed.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                            <div class="io-description">
-                                
-                            </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="delayToast"></a>
-                    <span class="name">
-                            <span class="modifier">Public</span>
-                        <span ><b>delayToast</b></span>
-                        <a href="#delayToast"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>delayToast(e: MouseEvent, message: Message)</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="224"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:224</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Pauses the toast and highlights other toast messages.</p>
-</div>
-
-                            <div class="io-description">
-                                <b>Parameters :</b>
-                                
-                                <table class="params">
-                                    <thead>
-                                        <tr>
-                                            <td>Name</td>
-                                                <td>Type</td>
-                                            <td>Optional</td>
-                                                <td>Description</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                                <td>e</td>
-                                            <td>
-                                                        <code>MouseEvent</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The mouse event.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                                <td>message</td>
-                                            <td>
-                                                        <code>Message</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The message to be delayed.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                            <div class="io-description">
-                                
-                            </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="handleTouch"></a>
-                    <span class="name">
-                            <span class="modifier"></span>
-                            <span class="modifier"></span>
-                            <span class="modifier"></span>
-                        <span ><b>handleTouch</b></span>
-                        <a href="#handleTouch"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>handleTouch(event: TouchEvent)</code>
-                </td>
-            </tr>
-
-            <tr>
-                <td class="col-md-4">
-                    <b>Decorators : </b>
-                    <br />
-                    <code>@HostListener(&#x27;touchstart&#x27;, [&#x27;$event&#x27;])<br />@HostListener(&#x27;touchend&#x27;, [&#x27;$event&#x27;])<br />@HostListener(&#x27;touchcancel&#x27;, [&#x27;$event&#x27;])<br /></code>
-                </td>
-            </tr>
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="137"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:137</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Handles touch events on the toast component.</p>
-</div>
-
-                            <div class="io-description">
-                                <b>Parameters :</b>
-                                
-                                <table class="params">
-                                    <thead>
-                                        <tr>
-                                            <td>Name</td>
-                                                <td>Type</td>
-                                            <td>Optional</td>
-                                                <td>Description</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                                <td>event</td>
-                                            <td>
-                                                        <code>TouchEvent</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The touch event.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                            <div class="io-description">
-                                
-                            </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="resumeToast"></a>
-                    <span class="name">
-                            <span class="modifier">Public</span>
-                        <span ><b>resumeToast</b></span>
-                        <a href="#resumeToast"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>resumeToast(e: MouseEvent, message: Message)</code>
-                </td>
-            </tr>
-
-
-                    <tr>
-                        <td class="col-md-4">
-                            <div class="io-line">Defined in <a href="" data-line="253"
-                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:253</a></div>
-                        </td>
-                    </tr>
-
-
-            <tr>
-                <td class="col-md-4">
-                        <div class="io-description"><p>Resumes the toast and removes the highlight from other toast messages.</p>
-</div>
-
-                            <div class="io-description">
-                                <b>Parameters :</b>
-                                
-                                <table class="params">
-                                    <thead>
-                                        <tr>
-                                            <td>Name</td>
-                                                <td>Type</td>
-                                            <td>Optional</td>
-                                                <td>Description</td>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                                <td>e</td>
-                                            <td>
-                                                        <code>MouseEvent</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The mouse event.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                                <td>message</td>
-                                            <td>
-                                                        <code>Message</code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The message to be resumed.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <div class="io-description">
-                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
-
-                        </div>
-                            <div class="io-description">
-                                
-                            </div>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-    <table class="table table-sm table-bordered">
-        <tbody>
-            <tr>
-                <td class="col-md-4">
-                    <a name="showToast"></a>
-                    <span class="name">
-                            <span class="modifier">Public</span>
-                        <span ><b>showToast</b></span>
-                        <a href="#showToast"><span class="icon ion-ios-link"></span></a>
-                    </span>
-                </td>
-            </tr>
-            <tr>
-                <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>showToast(severity: <a href="../undefineds/ToastSeverity.html" target="_self">ToastSeverity</a>, summary: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, detail: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, icon?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, link?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, linkLabel?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, action?: () => void, sticky: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+<code>add(severity: <a href="../undefineds/ToastSeverity.html" target="_self">ToastSeverity</a>, summary: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, detail: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, icon?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, link?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, linkLabel?: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, action?: () => void, sticky: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>, id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
                 </td>
             </tr>
 
@@ -1151,6 +791,379 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
 
                                             </td>
                                         </tr>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>Math.random().toString(36).substring(2)</code>
+                                            </td>
+
+                                            <td>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delay"></a>
+                    <span class="name">
+                        <span ><b>delay</b></span>
+                        <a href="#delay"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delay(message: Message)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="224"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:224</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Pauses the toast and highlights other toast messages.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                        <code>Message</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The message to be delayed.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="delete"></a>
+                    <span class="name">
+                        <span ><b>delete</b></span>
+                        <a href="#delete"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>delete(message: Message)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="240"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:240</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Closes a toast message.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                        <code>Message</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The message to be closed.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteAll"></a>
+                    <span class="name">
+                        <span ><b>deleteAll</b></span>
+                        <a href="#deleteAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="253"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:253</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hides all messages.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleTouch"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier"></span>
+                            <span class="modifier"></span>
+                        <span ><b>handleTouch</b></span>
+                        <a href="#handleTouch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>handleTouch(event: TouchEvent)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;touchstart&#x27;, [&#x27;$event&#x27;])<br />@HostListener(&#x27;touchend&#x27;, [&#x27;$event&#x27;])<br />@HostListener(&#x27;touchcancel&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Handles touch events on the toast component.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>TouchEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The touch event.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resume"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>resume</b></span>
+                        <a href="#resume"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resume(message: Message)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="265"
+                                    class="link-to-prism">projects/infrabel-components-angular/src/lib/toast/toast.component.ts:265</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Resumes the toast and removes the highlight from other toast messages.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                        <code>Message</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>The message to be resumed.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -1171,7 +1184,6 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
                 <td class="col-md-4">
                     <a name="touchstart"></a>
                     <span class="name">
-                            <span class="modifier">Public</span>
                         <span ><b>touchstart</b></span>
                         <a href="#touchstart"><span class="icon ion-ios-link"></span></a>
                     </span>
@@ -1179,8 +1191,7 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
             </tr>
             <tr>
                 <td class="col-md-4">
-                        <span class="modifier-icon icon ion-ios-reset"></span>
-                    <code>touchstart($event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, msg: Message)</code>
+<code>touchstart(msg: Message)</code>
                 </td>
             </tr>
 
@@ -1211,24 +1222,6 @@ toast.showToast(&#39;success&#39;, &#39;Success&#39;, &#39;Operation completed s
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                                <td>$event</td>
-                                            <td>
-                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
-                                            </td>
-
-                                            <td>
-                                                    No
-                                            </td>
-
-
-                                            <td>
-                                                    <ul>
-<li>The touch event.</li>
-</ul>
-
-                                            </td>
-                                        </tr>
                                         <tr>
                                                 <td>msg</td>
                                             <td>
@@ -1613,7 +1606,7 @@ export class ToastComponent {
         if (deltaTime &lt; 500) {
           if (Math.abs(deltaX) &gt; 60) {
             if (deltaX &gt; 0) {
-              this.closeToast(this.touchedMessage);
+              this.delete(this.touchedMessage);
               this.touchedMessage &#x3D; undefined;
             }
           }
@@ -1633,7 +1626,7 @@ export class ToastComponent {
    * @param $event - The touch event.
    * @param msg - The touched message.
    */
-  public touchstart($event: any, msg: Message): void {
+  touchstart(msg: Message): void {
     this.touchedMessage &#x3D; msg;
   }
 
@@ -1648,7 +1641,7 @@ export class ToastComponent {
    * @param action - The action to be performed when the toast message is clicked.
    * @param sticky - Indicates whether the toast message is sticky or not.
    */
-  public showToast(
+  add(
     severity: ToastSeverity,
     summary: string,
     detail: string,
@@ -1657,8 +1650,8 @@ export class ToastComponent {
     linkLabel?: string,
     action?: () &#x3D;&gt; void,
     sticky: boolean &#x3D; false,
+    id: string &#x3D; Math.random().toString(36).substring(2),
   ): void {
-    const id &#x3D; Math.random().toString(36).substring(2);
     if (!sticky) this.elapsedTimesByMessage().set(id, 0);
     if (this.elapsedTimesByMessage().size &#x3D;&#x3D;&#x3D; 1) {
       this._startIncrement();
@@ -1684,7 +1677,7 @@ export class ToastComponent {
    * @param e - The mouse event.
    * @param message - The message to be delayed.
    */
-  public delayToast(e: MouseEvent, message: Message): void {
+  delay(message: Message): void {
     this.isToastPaused &#x3D; true;
     this.toast.containerViewChild.nativeElement
       .querySelectorAll(&#x27;.p-toast-message&#x27;)
@@ -1700,10 +1693,22 @@ export class ToastComponent {
    *
    * @param message - The message to be closed.
    */
-  public closeToast(message: Message): void {
-    const index &#x3D; this.toast.messages.findIndex((x) &#x3D;&gt; x.id &#x3D;&#x3D;&#x3D; message.id);
+  delete(message: Message): void {
+    const index &#x3D; this.toast.messages.findIndex(
+      (x: Message) &#x3D;&gt; x.id &#x3D;&#x3D;&#x3D; message.id,
+    );
     this.toast.onMessageClose({ message, index });
     this.elapsedTimesByMessage().delete(message.id);
+    this.isToastPaused &#x3D; false;
+  }
+
+  /**
+   * Hides all messages.
+   *
+   */
+  deleteAll() {
+    this.toast.messageService.clear();
+    this.elapsedTimesByMessage().clear();
     this.isToastPaused &#x3D; false;
   }
 
@@ -1713,7 +1718,7 @@ export class ToastComponent {
    * @param e - The mouse event.
    * @param message - The message to be resumed.
    */
-  public resumeToast(e: MouseEvent, message: Message): void {
+  public resume(message: Message): void {
     this.isToastPaused &#x3D; false;
     this.toast.containerViewChild.nativeElement
       .querySelectorAll(&#x27;.p-toast-message&#x27;)
@@ -1734,14 +1739,16 @@ export class ToastComponent {
         this.destroy$(),
         tap(() &#x3D;&gt; {
           const newMap &#x3D; new Map();
-          this.elapsedTimesByMessage().forEach((elapsedTime, messageId) &#x3D;&gt; {
-            if (elapsedTime &lt;&#x3D; this.messageLife) {
-              newMap.set(
-                messageId,
-                elapsedTime + this.updateElapsedTimeInterval,
-              );
-            }
-          });
+          this.elapsedTimesByMessage().forEach(
+            (elapsedTime: number, messageId: string) &#x3D;&gt; {
+              if (elapsedTime &lt;&#x3D; this.messageLife) {
+                newMap.set(
+                  messageId,
+                  elapsedTime + this.updateElapsedTimeInterval,
+                );
+              }
+            },
+          );
           this.elapsedTimesByMessage.set(newMap);
         }),
         takeWhile(() &#x3D;&gt; this.elapsedTimesByMessage().size &gt; 0),
@@ -1762,9 +1769,9 @@ export class ToastComponent {
     &gt;
       &lt;div
         [id]&#x3D;&quot;message.id&quot;
-        (mouseenter)&#x3D;&quot;delayToast($event, message)&quot;
-        (mouseleave)&#x3D;&quot;resumeToast($event, message)&quot;
-        (touchstart)&#x3D;&quot;touchstart($event, message)&quot;
+        (mouseenter)&#x3D;&quot;delay(message)&quot;
+        (mouseleave)&#x3D;&quot;resume(message)&quot;
+        (touchstart)&#x3D;&quot;touchstart(message)&quot;
       &gt;
         &lt;div&gt;
           &lt;div&gt;
@@ -1806,7 +1813,7 @@ export class ToastComponent {
               &lt;/svg&gt;
               &lt;p-button
                 icon&#x3D;&quot;fa fa-close&quot;
-                (click)&#x3D;&quot;closeToast(message)&quot;
+                (click)&#x3D;&quot;delete(message)&quot;
                 [text]&#x3D;&quot;true&quot;
               &gt;&lt;/p-button&gt;
             &lt;/div&gt;
@@ -1872,9 +1879,9 @@ export class ToastComponent {
 <script src="../js/libs/htmlparser.js"></script>
 <script src="../js/libs/deep-iterator.js"></script>
 <script>
-        var COMPONENT_TEMPLATE = '<div><ng-container *transloco="let t">  <p-toast [life]="messageLife">    <ng-template      let-message      pTemplate="headless"    >      <div        [id]="message.id"        (mouseenter)="delayToast($event, message)"        (mouseleave)="resumeToast($event, message)"        (touchstart)="touchstart($event, message)"      >        <div>          <div>            <div class="p-toastmessage-header">              @if (message.icon) {                <span class="{{ message.icon }}"></span>              }              <span>{{ t(message.summary) }}</span>            </div>            <div class="p-toastmessage-close">              <svg                class="progress-ring"                width="34"                height="34"                [style.--circumference]="progressCircleCircumference"                [style.--percentage]="                  (progressCircleCircumference *                    elapsedTimesByMessage().get(message.id)) /                  messageLife                "              >                @if (!message.sticky) {                  <circle                    class="circle-bkg"                    stroke-width="2"                    [attr.r]="progressCircleRadius"                    cx="50%"                    cy="50%"                  />                  <circle                    class="circle"                    stroke-width="2"                    [attr.r]="progressCircleRadius"                    cx="50%"                    cy="50%"                  />                }              </svg>              <p-button                icon="fa fa-close"                (click)="closeToast(message)"                [text]="true"              ></p-button>            </div>          </div>        </div>        <div>          <div>            <p>{{ t(message.detail) }}</p>            @if (message.data.link && !message.data.action) {              <inf-link                [url]="message.data.link"                [linkLabel]="t(message.data.linkLabel) || message.data.link"                styleClass="p-button-link"                displayAsButton              />            } @else if (              message.data.action !== undefined && message.data.action !== null            ) {              <p-button                (click)="message.data.action()"                [link]="true"                [label]="t(message.data.linkLabel)"              ></p-button>            }          </div>        </div>      </div>    </ng-template>  </p-toast></ng-container></div>'
-    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
-    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
+        var COMPONENT_TEMPLATE = '<div><ng-container *transloco="let t">  <p-toast [life]="messageLife">    <ng-template      let-message      pTemplate="headless"    >      <div        [id]="message.id"        (mouseenter)="delay(message)"        (mouseleave)="resume(message)"        (touchstart)="touchstart(message)"      >        <div>          <div>            <div class="p-toastmessage-header">              @if (message.icon) {                <span class="{{ message.icon }}"></span>              }              <span>{{ t(message.summary) }}</span>            </div>            <div class="p-toastmessage-close">              <svg                class="progress-ring"                width="34"                height="34"                [style.--circumference]="progressCircleCircumference"                [style.--percentage]="                  (progressCircleCircumference *                    elapsedTimesByMessage().get(message.id)) /                  messageLife                "              >                @if (!message.sticky) {                  <circle                    class="circle-bkg"                    stroke-width="2"                    [attr.r]="progressCircleRadius"                    cx="50%"                    cy="50%"                  />                  <circle                    class="circle"                    stroke-width="2"                    [attr.r]="progressCircleRadius"                    cx="50%"                    cy="50%"                  />                }              </svg>              <p-button                icon="fa fa-close"                (click)="delete(message)"                [text]="true"              ></p-button>            </div>          </div>        </div>        <div>          <div>            <p>{{ t(message.detail) }}</p>            @if (message.data.link && !message.data.action) {              <inf-link                [url]="message.data.link"                [linkLabel]="t(message.data.linkLabel) || message.data.link"                styleClass="p-button-link"                displayAsButton              />            } @else if (              message.data.action !== undefined && message.data.action !== null            ) {              <p-button                (click)="message.data.action()"                [link]="true"                [label]="t(message.data.linkLabel)"              ></p-button>            }          </div>        </div>      </div>    </ng-template>  </p-toast></ng-container></div>'
+    var COMPONENTS = [{'name': 'ActionMenuComponent', 'selector': 'inf-action-menu'},{'name': 'AppnameLogoComponent', 'selector': 'inf-appname-logo'},{'name': 'BaseMenuComponent', 'selector': ''},{'name': 'BaseMenuOverlayComponent', 'selector': ''},{'name': 'BaseOverlayPanelWrapperComponent', 'selector': 'inf-overlay-panel-wrapper-base'},{'name': 'BreadcrumbComponent', 'selector': 'inf-breadcrumb'},{'name': 'BurgerComponent', 'selector': 'inf-burger'},{'name': 'CalendarComponent', 'selector': 'inf-calendar'},{'name': 'CatalogComponent', 'selector': 'inf-catalog'},{'name': 'CircleStepperComponent', 'selector': 'inf-circle-stepper'},{'name': 'DefaultErrorPageComponent', 'selector': 'inf-default-page'},{'name': 'Error401PageComponent', 'selector': 'inf-401-page'},{'name': 'Error404PageComponent', 'selector': 'inf-404-page'},{'name': 'Error500PageComponent', 'selector': 'inf-500-page'},{'name': 'Error504PageComponent', 'selector': 'inf-504-page'},{'name': 'IconComponent', 'selector': 'inf-icon'},{'name': 'InfErrorPageComponent', 'selector': 'inf-error-page'},{'name': 'InfTableActionComponent', 'selector': 'inf-table-action'},{'name': 'InputWrapperComponent', 'selector': 'inf-input-wrapper'},{'name': 'LanguageSwitchComponent', 'selector': 'inf-language-switch'},{'name': 'LinkComponent', 'selector': 'inf-link'},{'name': 'LoaderComponent', 'selector': 'inf-loader'},{'name': 'MegaMenuComponent', 'selector': 'inf-mega-menu'},{'name': 'MegaMenuMobileComponent', 'selector': 'inf-mega-menu-mobile'},{'name': 'NavComponent', 'selector': 'inf-nav'},{'name': 'PasswordComponent', 'selector': 'inf-password'},{'name': 'PhoneInputComponent', 'selector': 'inf-phone-input'},{'name': 'PushNotificationsComponent', 'selector': 'inf-push-notifications'},{'name': 'SearchBarComponent', 'selector': 'inf-search-bar'},{'name': 'SearchNavComponent', 'selector': 'inf-search-nav'},{'name': 'ShoppingBasketComponent', 'selector': 'inf-shopping-basket'},{'name': 'SideMenuComponent', 'selector': 'inf-side-menu'},{'name': 'SymbolComponent', 'selector': 'inf-symbol'},{'name': 'TableFilterComponent', 'selector': 'inf-table-filter'},{'name': 'TableHeaderComponent', 'selector': 'inf-table-header'},{'name': 'TableTristateCheckboxComponent', 'selector': 'inf-table-tristate-checkbox'},{'name': 'TagSetChoiceComponent', 'selector': 'inf-tag-set-choice'},{'name': 'TagSetEditComponent', 'selector': 'inf-tag-set-edit'},{'name': 'ThemeSwitchComponent', 'selector': 'inf-theme-switch'},{'name': 'ToastComponent', 'selector': 'inf-toast'},{'name': 'UploadComponent', 'selector': 'inf-upload'},{'name': 'UserMenuComponent', 'selector': 'inf-user-menu'}];
+    var DIRECTIVES = [{'name': 'AddTabDirective', 'selector': '[infAddTab]'},{'name': 'AutocompleteDirective', 'selector': '[infAutocomplete]'},{'name': 'CalendarDirective', 'selector': '[infCalendar]'},{'name': 'CarouselDirective', 'selector': '[infCarousel]'},{'name': 'CounterDirective', 'selector': '[infCounter]'},{'name': 'DatesBetweenDirective', 'selector': '[infDatesBetween]'},{'name': 'DatesRangeDirective', 'selector': '[infDatesRange]'},{'name': 'EnvDirective', 'selector': '[infEnv]'},{'name': 'FallbackImageDirective', 'selector': '[infFallbackImage]'},{'name': 'FileUploadDragDropDirective', 'selector': '[infFileUploadDragDrop]'},{'name': 'FilterDirective', 'selector': '[infFilterField]'},{'name': 'FixedScrollbarDirective', 'selector': '[infFixedScrollbar]'},{'name': 'InfBadgeDirective', 'selector': '[infBadge]'},{'name': 'InfTemplateDirective', 'selector': '[infTemplate]'},{'name': 'LabelTextDirective', 'selector': '[infLabelText]'},{'name': 'OverlayDirective', 'selector': '[infOverlay]'},{'name': 'PaginatorDirective', 'selector': '[infPaginator]'},{'name': 'PopupDialogSeverityDirective', 'selector': '[infPopupDialogSeverity]'},{'name': 'ReorderableRowDirective', 'selector': '[infReorderableRow]'},{'name': 'ScrollDetectDirective', 'selector': '[infScrollDetect]'},{'name': 'SliderDirective', 'selector': '[infSlider]'},{'name': 'StepperDirective', 'selector': '[infStepper]'},{'name': 'SwipeDirective', 'selector': '[infSwipe]'},{'name': 'TabViewDirective', 'selector': '[infTabView]'}];
     var ACTUAL_COMPONENT = {'name': 'ToastComponent'};
 </script>
 <script src="../js/tree.js"></script>

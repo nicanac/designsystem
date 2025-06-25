@@ -468,7 +468,7 @@ export class ToastComponent {
         if (deltaTime &lt; 500) {
           if (Math.abs(deltaX) &gt; 60) {
             if (deltaX &gt; 0) {
-              this.closeToast(this.touchedMessage);
+              this.delete(this.touchedMessage);
               this.touchedMessage &#x3D; undefined;
             }
           }
@@ -488,7 +488,7 @@ export class ToastComponent {
    * @param $event - The touch event.
    * @param msg - The touched message.
    */
-  public touchstart($event: any, msg: Message): void {
+  touchstart(msg: Message): void {
     this.touchedMessage &#x3D; msg;
   }
 
@@ -503,7 +503,7 @@ export class ToastComponent {
    * @param action - The action to be performed when the toast message is clicked.
    * @param sticky - Indicates whether the toast message is sticky or not.
    */
-  public showToast(
+  add(
     severity: ToastSeverity,
     summary: string,
     detail: string,
@@ -512,8 +512,8 @@ export class ToastComponent {
     linkLabel?: string,
     action?: () &#x3D;&gt; void,
     sticky: boolean &#x3D; false,
+    id: string &#x3D; Math.random().toString(36).substring(2),
   ): void {
-    const id &#x3D; Math.random().toString(36).substring(2);
     if (!sticky) this.elapsedTimesByMessage().set(id, 0);
     if (this.elapsedTimesByMessage().size &#x3D;&#x3D;&#x3D; 1) {
       this._startIncrement();
@@ -539,7 +539,7 @@ export class ToastComponent {
    * @param e - The mouse event.
    * @param message - The message to be delayed.
    */
-  public delayToast(e: MouseEvent, message: Message): void {
+  delay(message: Message): void {
     this.isToastPaused &#x3D; true;
     this.toast.containerViewChild.nativeElement
       .querySelectorAll(&#x27;.p-toast-message&#x27;)
@@ -555,10 +555,22 @@ export class ToastComponent {
    *
    * @param message - The message to be closed.
    */
-  public closeToast(message: Message): void {
-    const index &#x3D; this.toast.messages.findIndex((x) &#x3D;&gt; x.id &#x3D;&#x3D;&#x3D; message.id);
+  delete(message: Message): void {
+    const index &#x3D; this.toast.messages.findIndex(
+      (x: Message) &#x3D;&gt; x.id &#x3D;&#x3D;&#x3D; message.id,
+    );
     this.toast.onMessageClose({ message, index });
     this.elapsedTimesByMessage().delete(message.id);
+    this.isToastPaused &#x3D; false;
+  }
+
+  /**
+   * Hides all messages.
+   *
+   */
+  deleteAll() {
+    this.toast.messageService.clear();
+    this.elapsedTimesByMessage().clear();
     this.isToastPaused &#x3D; false;
   }
 
@@ -568,7 +580,7 @@ export class ToastComponent {
    * @param e - The mouse event.
    * @param message - The message to be resumed.
    */
-  public resumeToast(e: MouseEvent, message: Message): void {
+  public resume(message: Message): void {
     this.isToastPaused &#x3D; false;
     this.toast.containerViewChild.nativeElement
       .querySelectorAll(&#x27;.p-toast-message&#x27;)
@@ -589,14 +601,16 @@ export class ToastComponent {
         this.destroy$(),
         tap(() &#x3D;&gt; {
           const newMap &#x3D; new Map();
-          this.elapsedTimesByMessage().forEach((elapsedTime, messageId) &#x3D;&gt; {
-            if (elapsedTime &lt;&#x3D; this.messageLife) {
-              newMap.set(
-                messageId,
-                elapsedTime + this.updateElapsedTimeInterval,
-              );
-            }
-          });
+          this.elapsedTimesByMessage().forEach(
+            (elapsedTime: number, messageId: string) &#x3D;&gt; {
+              if (elapsedTime &lt;&#x3D; this.messageLife) {
+                newMap.set(
+                  messageId,
+                  elapsedTime + this.updateElapsedTimeInterval,
+                );
+              }
+            },
+          );
           this.elapsedTimesByMessage.set(newMap);
         }),
         takeWhile(() &#x3D;&gt; this.elapsedTimesByMessage().size &gt; 0),

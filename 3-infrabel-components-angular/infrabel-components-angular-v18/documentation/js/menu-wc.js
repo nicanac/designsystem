@@ -219,6 +219,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/SideMenuComponent.html" data-type="entity-link" >SideMenuComponent</a>
                             </li>
                             <li class="link">
+                                <a href="components/SymbolComponent.html" data-type="entity-link" >SymbolComponent</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/TableFilterComponent.html" data-type="entity-link" >TableFilterComponent</a>
                             </li>
                             <li class="link">
@@ -287,6 +290,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 </li>
                                 <li class="link">
                                     <a href="directives/FilterDirective.html" data-type="entity-link" >FilterDirective</a>
+                                </li>
+                                <li class="link">
+                                    <a href="directives/FixedScrollbarDirective.html" data-type="entity-link" >FixedScrollbarDirective</a>
                                 </li>
                                 <li class="link">
                                     <a href="directives/InfBadgeDirective.html" data-type="entity-link" >InfBadgeDirective</a>

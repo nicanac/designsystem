@@ -42,7 +42,7 @@ import {
   template: `
     <inf-toast />
     <ng-container *transloco="let t">
-      <div *ngIf="this.onlyHTML" class="codesnippets-container">
+      <div *ngIf="onlyHTML" class="codesnippets-container">
         <div class="p-tabview p-component">
           <div class="p-tabview-nav-container">
             <div
@@ -107,7 +107,7 @@ import {
 
         
       </div>
-      <div *ngIf="!this.onlyHTML" class="codesnippets-container">
+      <div *ngIf="!onlyHTML" class="codesnippets-container">
       <p-tabView infTabView>
               <p-tabPanel *ngFor="let tab of tabs" header="{{ tab.title }}">
                 <p-button label="{{ t('infrabel.copy') }}" icon="far fa-copy" [link]="true" styleClass="p-button-link--clean" class="copy-button" (click)="copyCode(tab.content)"></p-button>
