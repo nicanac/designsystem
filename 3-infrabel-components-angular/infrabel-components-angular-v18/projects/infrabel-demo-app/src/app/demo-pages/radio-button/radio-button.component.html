@@ -230,6 +230,34 @@
       <span>Submitted flower: {{ submittedFlower }}</span>
     </form>
   </div>
+
+  <!-- Radio Area -->
+  <h3 class="section-title --subtitle">Radio Area</h3>
+  <div class="section-box --large bg-surface2">
+    <div style="max-width:300px; width: 100%">
+      <div class="p-radiobutton-list">
+        <p-radioButton
+          value="Apple"
+          [(ngModel)]="fruit"
+          label="Apple"
+          styleClass="p-radiobutton-area"
+        ></p-radioButton>
+        <p-radioButton
+          value="Banana"
+          [(ngModel)]="fruit"
+          label="Banana"
+          styleClass="p-radiobutton-area"
+        ></p-radioButton>
+        <p-radioButton
+          value="Cherry"
+          [(ngModel)]="fruit"
+          label="Cherry"
+          styleClass="p-radiobutton-area"
+        ></p-radioButton>
+      </div>
+    </div>
+  </div>
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>
