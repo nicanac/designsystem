@@ -73,25 +73,6 @@ p {
   margin-top: 0;
   line-height: 1.45;
   margin-bottom: var(--spacing-l);
-  
-  a {
-    color: var(--theme-primary);
-  
-    &:not(.btn):not(.btn-link):hover {
-      color: var(--theme-primary-hover);
-    }
-  }
-}
-
-.hyperlink {
-  color: var(--theme-primary);
-
-  &:is(a),
-  &:is(button) {
-      &:hover {
-          color: var(--theme-primary-hover);
-      }
-  }
 }
 
 strong, b {
