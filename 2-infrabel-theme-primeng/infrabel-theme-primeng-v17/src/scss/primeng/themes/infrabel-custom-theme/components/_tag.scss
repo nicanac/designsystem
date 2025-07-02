@@ -35,23 +35,28 @@ p-tag {
         @include make-tag('active-disabled');
     }
 
-
-    p-tag:focus-visible &,
-    p-tag:has(button:focus-visible) & {
-        @include button-focus;
-        color: var(--theme-tag-hover-text);
-    }
-
-    button {
+    .p-tag-remove {
         @include make-tag-remove-btn;
     }
 }
 
-.p-tag-set {
- 
+
+p-tag:focus-visible,
+p-tag:has(button:focus-visible) {
+    &:not(.p-disabled) {
+        .p-tag {
+            @include make-tag('focus');
+        }
+    
+        &.p-highlight .p-tag {
+            border-color: currentColor;
+        }
+    }
+}
+
+inf-tag-set-choice {
     .p-tag {
         cursor: pointer;
-        user-select: none;
 
             &:hover {
                 @include make-tag('hover');          
@@ -60,7 +65,7 @@ p-tag {
 
     .p-highlight .p-tag  {
             &:hover {
-                @include make-tag('active');       
+                @include make-tag('active-hover');       
         }
     }
 }

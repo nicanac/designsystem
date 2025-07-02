@@ -7,9 +7,27 @@
 .tag {
     @include make-tag;
 
-
     .tag-remove {
         @include make-tag-remove-btn;
+    }
+
+    &:has(input[type="checkbox"]),
+    &:is(a),
+    &:is(button) {
+
+        cursor: pointer;
+         
+        &:hover {
+            @include make-tag('hover');
+        }
+
+        &:has(input:focus-visible) {
+            @include make-tag('focus');
+        }
+    }
+
+    &:has(button:focus-visible) {
+        @include make-tag('focus');
     }
 
     &.active,
@@ -17,26 +35,14 @@
         @include make-tag('active');
 
         &:hover {
-            @include make-tag('active');
+            @include make-tag('active-hover');
         }
     }
 
-    &:not(:disabled) {
-        &:has(input[type="checkbox"]),
-        &:is(a),
-        &:is(button) {
-
-            cursor: pointer;
-            
-            &:hover {
-                @include make-tag('hover');
-            }
-        }
-    }
-  
     &.disabled,
     &:is(button:disabled),
-    &:has(input:disabled) {
+    &:has(input:disabled),
+    &:has(button:disabled)  {
         @include make-tag('disabled');
     }
 
