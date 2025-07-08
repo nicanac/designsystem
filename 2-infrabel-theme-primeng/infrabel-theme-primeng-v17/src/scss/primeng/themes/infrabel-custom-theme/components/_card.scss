@@ -129,6 +129,8 @@ p-card {
 // Card Link
 
 .p-card-link {
+    max-width: 450px;
+    width: 100%;
     @include card-link;     
 
 
