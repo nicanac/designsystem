@@ -82,6 +82,10 @@
 .btn-link,
 .btn.btn-link {
     @include make-btn-link;
+    
+    &.--underline {
+        @include make-btn-link('underline');
+    }
 }
 
 .btn-error {

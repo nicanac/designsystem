@@ -14,20 +14,14 @@ $theme-colors: map-extend(
         'light': var(--color-blue-200),
         'dark': var(--color-grey-600),
     ),
-
     'tag-hover-text': (
         'light': var(--color-blue-600),
         'dark': var(--color-grey-100),
-    ),
-   'tag-hover-surface': (
-        'light': transparent,
-        'dark': transparent,
     ),
     'tag-hover-border': (
         'light': var(--color-blue-600),
         'dark': var(--color-grey-100),
     ),
-
     'tag-disabled-text': (
         'light': var(--color-disabled-light),
         'dark': var(--color-disabled-light),
@@ -37,35 +31,17 @@ $theme-colors: map-extend(
         'dark': var(--color-disabled),
     ),
     'tag-disabled-border': (
-        'light': transparent,
-        'dark': transparent,
-    ),
-
-
-    'tag-active-text': (
-        'light': var(--color-blue),
-        'dark': var(--color-grey-100),
+        'light': var(--theme-disabled-border),
+        'dark': var(--theme-disabled-border),
     ),
     'tag-active-surface': (
-        'light': var(--color-blue-200),
-        'dark': var(--color-grey-600),
-    ),
-    'tag-active-border': (
-        'light': var(--color-blue),
-        'dark': var(--color-grey-100),
+        'light': var(--color-cyanblue-50),
+        'dark': var(--color-cyanblue-900),
     ),
 
-    'tag-active-hover-text': (
-        'light': var(--color-blue),
-        'dark': var(--color-grey-100),
-    ),
     'tag-active-hover-surface': (
-        'light': var(--color-blue-100),
-        'dark': var(--color-grey-800),
-    ),
-    'tag-active-hover-border': (
-        'light': var(--color-blue),
-        'dark': var(--color-grey-100),
+        'light': var(--color-cyanblue-100),
+        'dark': var(--color-cyanblue-800),
     ),
 
     'tag-active-disabled-text': (

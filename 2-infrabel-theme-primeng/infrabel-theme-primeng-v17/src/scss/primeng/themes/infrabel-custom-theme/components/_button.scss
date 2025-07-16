@@ -74,6 +74,10 @@ p-button {
               height: 0;
             }
           }
+
+          &.--underline {
+            @include make-btn-link('underline');
+          }
         }
     
         &.--floating:not(.p-disabled):not(:disabled) {

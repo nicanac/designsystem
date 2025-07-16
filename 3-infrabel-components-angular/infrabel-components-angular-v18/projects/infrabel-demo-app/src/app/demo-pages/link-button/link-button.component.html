@@ -4,33 +4,51 @@
 
   <h3 class="section-title --subtitle">Button Link</h3>
   <div class="section-box">
-    <p-button label="Read more" [link]="true"></p-button>
+    <p-button label="Clear all" [link]="true"></p-button>
   </div>
   <div class="section-box">
     <p-button label="Read more" icon="far fa-arrow-right" iconPos="right" [link]="true"></p-button>
   </div>
   <div class="section-box">
-    <p-button label="Read more" [link]="true" [disabled]="true"></p-button>
+    <p-button label="Clear all" [link]="true" [disabled]="true"></p-button>
   </div>
   <div class="section-box">
     <p-button label="Read more" icon="far fa-arrow-right" iconPos="right" [link]="true" [disabled]="true"></p-button>
   </div>
 
-  <h3 class="section-title --subtitle">Button Link Clean</h3>
+  <h3 class="section-title --subtitle">Link</h3>
   <div class="section-box">
-    <p-button label="Read more" [link]="true" styleClass="p-button-link--clean"></p-button>
+    <p-button label="Read manual" [link]="true" icon="far fa-file" iconPos="left" styleClass="--underline"></p-button>
   </div>
   <div class="section-box">
-    <p-button label="Read more" icon="far fa-arrow-right" iconPos="right" [link]="true"
-      styleClass="p-button-link--clean"></p-button>
+    <p-button label="Visit website" icon="far fa-arrow-up-right-from-square" iconPos="right" [link]="true"
+      styleClass="--underline"></p-button>
   </div>
   <div class="section-box">
-    <p-button label="Read more" [link]="true" styleClass="p-button-link--clean" [disabled]="true"></p-button>
+    <p-button label="Read manual" [link]="true" icon="far fa-file" iconPos="left" styleClass="--underline" [disabled]="true"></p-button>
   </div>
   <div class="section-box">
-    <p-button label="Read more" icon="far fa-arrow-right" iconPos="right" [link]="true"
-      styleClass="p-button-link--clean" [disabled]="true"></p-button>
+      <p-button label="Visit website" icon="far fa-arrow-up-right-from-square" iconPos="right" [link]="true"
+      styleClass="--underline" [disabled]="true"></p-button>
   </div>
+
+  <h3 class="section-title --subtitle">Hyperlink</h3>
+  <div class="section-box">
+    <p class="mb-0" style="max-width:240px">
+      Lorem ipsum dolor sit amet, nec <a class="hyperlink" href="#" target="_blank">sapien sit amet <i class="far fa-arrow-up-right-from-square"></i></a> metus vestibulum.
+    <br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur nec <a href="#" target="_blank">sapien sit amet metus vestibulum sed</a> eu metus.
+    </p>
+  </div>
+  <div class="section-box">
+    <p class="mb-0 text-small" style="max-width:200px">
+      Lorem ipsum dolor sit amet, nec <a class="hyperlink" href="#" target="_blank">sapien sit amet <i class="far fa-arrow-up-right-from-square"></i></a> metus vestibulum.
+    <br>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur nec <a href="#" target="_blank">sapien sit amet metus vestibulum sed</a> eu metus.
+    </p>
+  </div>
+
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>

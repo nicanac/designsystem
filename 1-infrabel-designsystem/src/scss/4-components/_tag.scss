@@ -12,32 +12,39 @@
         line-height: 1.5;
         padding: var(--spacing-xs) var(--spacing-s);
         border-radius: 10rem;
+        user-select: none;
     }
     @else if($properties == "hover") {
-        background-color: var(--theme-tag-hover-surface);
-        border-color: var(--theme-tag-hover-border);
         color: var(--theme-tag-hover-text);            
+        border-color: currentColor;
     }
     @else if($properties == "active") {
         background-color: var(--theme-tag-active-surface);
-        border-color: var(--theme-tag-active-border);
-        color: var(--theme-tag-active-text);
+        color: var(--theme-tag-text);
+        border-color: currentColor;
     }
     @else if($properties == "active-hover") {
         background-color: var(--theme-tag-active-hover-surface);
-        border-color: var(--theme-tag-active-hover-border);
-        color: var(--theme-tag-active-hover-text);            
+        color: var(--theme-tag-text);
+        border-color: currentColor;
 }
     @else if($properties == "disabled") {
-        background-color: var(--theme-tag-disabled-surface);
-        border-color: var(--theme-tag-disabled-border);
-        color: var(--theme-tag-disabled-text);
+        background-color: transparent;
+        color: var(--theme-disabled-text);
+        border-color: var(--theme-disabled-border);
         pointer-events: none;
     }
     @else if($properties == "active-disabled") {
-        background-color: var(--theme-tag-active-disabled-surface);
-        border-color: var(--theme-tag-active-disabled-border);
+        background-color: var(--theme-disabled-surface2);
         color: var(--theme-tag-active-disabled-text);
+        border-color: currentColor;
+        pointer-events: none;
+    }
+    @else if($properties == "focus") {
+        @include button-focus;
+        outline-offset: 0.1rem;
+        color: var(--theme-tag-text);
+        border-color: currentColor;
     }
 }
 
@@ -71,4 +78,6 @@
     color: inherit;
     order: 10;
     background-color: transparent;
+    font-size: var(--fz-text-s);
+    line-height: 1;
 }
