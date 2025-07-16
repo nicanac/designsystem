@@ -15,7 +15,7 @@
         &::before {
             content: counter(steps_counter);
             @include make-stepper-index;
-            position: absolute;
+            position: absolute; 
             top: var(--stepper-vertical-offset);
             left: var(--spacing-l);
             z-index: 2;
