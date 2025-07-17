@@ -171,15 +171,62 @@ p-multiselectitem .p-multiselect-item {
     margin: 0;
 }
 
+// Checkbox-Radio Areas
+p-checkbox:has(.p-checkbox.p-checkbox-area),
+p-radioButton:has(.p-radiobutton.p-radiobutton-area) {
+    width: 100%;
+}
+  
+.p-checkbox.p-checkbox-area,
+.p-radiobutton.p-radiobutton-area {
+    top: var(--spacing-m);
+    left: var(--spacing-m);
+    margin-top: 0.1rem;
+  
+    & + label {
+      width: 100%;
+      margin: 0;
+      border-radius: var(--radius-m);
+      background-color: var(--theme-card-surface-half);
+      padding-top: var(--spacing-m);
+      padding-right: var(--spacing-m);
+      padding-bottom: var(--spacing-m);
+      padding-left: calc(#{var(--spacing-m)} + 1.6rem + #{var(--spacing-s)});
+      
+      &:hover {
+          background-color: var(--theme-cyanblue-50);
+      }
+    }
+
+    &:has(input:checked) + label {
+        background-color: var(--theme-cyanblue-100) !important;
+    }
+
+    &:has(input[disabled]) + label,
+    &:has(input[disabled]:checked) + label {
+        background-color: var(--theme-disabled-surface) !important;
+    }
+
+    &:has(input:focus-visible) + label {
+        outline-offset: -1px;
+        background-color: var(--theme-cyanblue-50);
+    }
+}
 
 // List of radio buttons / checkboxes
 .p-radiobutton-list,
-.p-checkbox-list {
+.p-checkbox-list,
+.p-inputswitch-list {
     @include checkbox-list;
 
     &.--row {
         @include checkbox-list('row');
+    }
 
+    &:has(.p-checkbox-area),
+    &:has(.p-radiobutton-area),
+    &:has(.p-inputswitch-area) {
+        gap: var(--spacing-m);
     }
 }
 

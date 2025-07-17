@@ -67,7 +67,7 @@ p-button {
     
         // Button Link
         &.p-button-link {
-           @include make-btn-link;
+           @include make-btn-link; 
 
            &--clean {
             &:not(:hover)::before {

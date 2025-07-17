@@ -45,11 +45,13 @@
     .p-inputswitch-wrapper {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: var(--spacing-m);
     
         &.--reverse {
-            flex-flow: row-reverse;
+            p-inputswitch {
+                order: -1;
+            }
         }
     
         label {
@@ -58,4 +60,52 @@
         }
     }
     
+    // Inputswitch Area
+    .p-inputswitch-wrapper:has(.p-inputswitch-area) {
+        position: relative;
+        width: 100%;
+
+        padding-left: var(--spacing-m);
+        padding-right: var(--spacing-m);
+        padding-top: calc(#{var(--spacing-m)} - 2px);
+        padding-bottom: calc(#{var(--spacing-m)} - 2px);
+        background-color: var(--theme-card-surface-half);
+        border-radius: var(--radius-m);
+
+        label {
+            z-index: 0;
+
+            &::before {
+                content:'';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: -1;
+                border-radius: var(--radius-m);
+            }
+        }
+
+        &:hover {
+            background-color: var(--theme-cyanblue-50);
+        }
+        
+        &:has(input:checked) {
+            background-color: var(--theme-cyanblue-100) !important;
+        }
+        
+        &:has(input:focus-visible) {
+            background-color: var(--theme-cyanblue-50);
+            @include button-focus;
+            outline-offset: -1px;
+
+            .p-hidden-accessible::before {
+                outline: none !important;
+            } 
+        }
+        }
+        
+        
+//end @layer
 }

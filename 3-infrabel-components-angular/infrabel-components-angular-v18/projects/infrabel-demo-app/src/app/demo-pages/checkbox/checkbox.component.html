@@ -106,6 +106,66 @@
       <span>Submitted flowers: {{ submittedFlowers }}</span>
     </form>
   </div>
+
+
+  <!-- Checkbox Area -->
+  <h3 class="section-title --subtitle">Checkbox Area</h3>
+  <div class="section-box --large bg-surface2">
+    <div style="max-width:300px; width: 100%">
+      <div class="p-checkbox-list">
+        <p-checkbox
+          [(ngModel)]="soccerChecked"
+          [binary]="true"
+          label="Soccer"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="golfChecked"
+          [binary]="true"
+          label="Golf"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="rugbyChecked"
+          [binary]="true"
+          label="Rugby"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+      </div>
+    </div>
+  </div>
+  <div class="section-box bg-surface2">
+    <div style="max-width:300px; width: 100%">
+      <p-checkbox
+          [(ngModel)]="firstSimpleCheckboxChecked"
+          [binary]="true"
+          label="Apple"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+    </div>
+  </div>
+
+  <div class="section-box bg-surface2">
+    <div style="max-width:300px; width: 100%">
+      <div class="p-checkbox-list">
+        <p-checkbox
+          [(ngModel)]="thirdSimpleCheckboxChecked"
+          [binary]="true"
+          label="Disabled checked"
+          [disabled]="true"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+        <p-checkbox
+          [(ngModel)]="fourthSimpleCheckboxChecked"
+          [binary]="true"
+          label="Disabled unchecked"
+          [disabled]="true"
+          styleClass="p-checkbox-area"
+        ></p-checkbox>
+      </div>
+    </div>
+  </div>
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>
