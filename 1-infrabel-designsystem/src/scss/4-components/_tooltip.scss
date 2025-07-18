@@ -1,0 +1,45 @@
+// Mixins
+// ----------------------------------------------------------------
+
+@mixin make-tooltip {
+    --tooltip-offset: var(--spacing-m);
+
+    @include text-small;
+    font-family: var(--font-family-main);
+    max-width: 20rem;
+    padding: var(--spacing-m);
+    background-color: var(--theme-card-surface2);
+    color: var(--theme-text);
+    border-radius: var(--radius-m);
+    box-shadow: 0 .1rem .6rem var(--theme-shadow-close);
+    pointer-events: auto !important;
+    z-index: 1;
+}
+
+@mixin make-tooltip-inner {
+    padding: 0;
+    background-color: transparent;
+    border-radius: 0;
+    text-align: left;
+    line-height: 1.2;
+    color: var(--theme-text);
+    box-shadow: none;
+    white-space: normal;
+
+    h2,h3,h4,h5,h6 {
+        @include title('h6');
+        margin-bottom: var(--spacing-s);
+    }
+
+    p {
+        margin-bottom: var(--spacing-s);
+    
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .--underline {
+        margin-bottom: var(--spacing-xs);
+    }
+}

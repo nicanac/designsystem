@@ -90,18 +90,15 @@ p-slider {
 }
 
 .tooltip-slider {
+  @include make-tooltip;
+
   position: absolute;
   bottom: calc(100% + #{var(--spacing-s)} + 0.9rem);
   left: 50%;
   transform: translate(-50%, 0);
-  background-color: $tooltipBg;
-  color: $tooltipTextColor;
-  padding: $tooltipPadding;
   white-space: nowrap;
   line-height: 1;
-  border-radius: var(--radius-m);
-  box-shadow: var(--shadow-s);
-  pointer-events: none;
+  pointer-events: none !important;
   opacity: 0;
 
   .p-slider-handle.--dragging &,

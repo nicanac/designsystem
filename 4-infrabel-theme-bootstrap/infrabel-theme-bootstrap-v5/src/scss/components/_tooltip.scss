@@ -1,13 +1,5 @@
 .tooltip {
-    --tooltip-offset: var(--spacing-m);
-    
-    @include text-small;
-    max-width: 20rem;
-    padding: 0;
-    pointer-events: auto !important;
-    background-color: var(--theme-card-surface2-invert);
-    border-radius: var(--radius-s);
-    z-index: 1;
+    @include make-tooltip;
     
     &.show {
         opacity: 1;
@@ -28,34 +20,11 @@
     &.bs-tooltip-bottom {
         margin-top: var(--tooltip-offset) !important;
     }
-
-    &:has(.tooltip-inner > *) {
-        --theme-tooltip-surface : var(--color-white);
-        --theme-tooltip-text : var(--color-darkblue);
-
-        .tooltip-inner {
-            padding: var(--spacing-m);
-            text-align: left;
-        }
-    }
-
 }
 
 .tooltip-inner {
-    padding: 1rem var(--spacing-m);
-    background-color: transparent;
-    border-radius: 0;
-    font-family: var(--font-family-main);
-    color: var(--theme-tooltip-text );
-    text-align: left;
-    line-height: 1.2;
-
-    h2,h3,h4,h5,h6 {
-        @include title('h6');
-        margin-bottom: var(--spacing-xs);
-    }
+    @include make-tooltip-inner;
 }
-
 
 .tooltip-arrow {
     position: absolute;
@@ -68,10 +37,9 @@
     pointer-events: none;
 
     @include dropdown-pin {
-        background-color: var(--theme-card-surface2-invert);
+        background-color: var(--theme-card-surface2);
     }
    
-    
     .bs-tooltip-top & {
         left: 50% !important;
         top: 100% !important;
