@@ -134,16 +134,19 @@
     z-index: 1;
     pointer-events: none;
     
-    .tooltip {
+    .tooltip { 
         position: absolute;
         top: -5.4rem;
         left: 50%;
         transform: translateX(-50%);
         white-space: nowrap;
         line-height: 1;
-        border-radius: var(--radius-m);
         pointer-events: none !important;
         opacity: 0;
+
+        .tooltip-inner {
+            white-space: nowrap;
+        }
     }
 }
 

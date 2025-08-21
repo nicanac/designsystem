@@ -13,7 +13,7 @@
         background-color: var(--theme-accent);
     }
 
-    &:focus, &:focus-visible {
+    &:focus-visible {
         @include button-focus;
     }
 

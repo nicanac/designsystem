@@ -30,7 +30,11 @@ class RangeSlider {
     initializeProperties() {
         this.minRule = Number(this.minRange.getAttribute('min'));
         this.maxRule = Number(this.minRange.getAttribute('max'));
-        this.stepRule = Number(this.minRange.getAttribute('step'));
+
+        const stepAttr = this.minRange.getAttribute('step');
+        const parsedStep = Number(stepAttr);
+        this.stepRule = !isNaN(parsedStep) && parsedStep > 0 ? parsedStep : 1;
+        
         if (isNaN(this.minRule) || isNaN(this.maxRule) || isNaN(this.stepRule)) {
             console.error('Invalid "min", "max" or "step" attribute value for the range input.');
             return;
