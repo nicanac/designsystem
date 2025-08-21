@@ -56,6 +56,7 @@ $fa-var-contact-book: \f2b9;
 $fa-var-address-card: \f2bb;
 $fa-var-contact-card: \f2bb;
 $fa-var-vcard: \f2bb;
+$fa-var-align-left: \f036;
 $fa-var-aperture: \e2df;
 $fa-var-arrow-down: \f063;
 $fa-var-arrow-down-1-9: \f162;
@@ -208,6 +209,7 @@ $fa-var-bell: \f0f3;
 $fa-var-bell-ring: \e62c;
 $fa-var-bell-slash: \f1f6;
 $fa-var-bicycle: \f206;
+$fa-var-bluetooth: \f293;
 $fa-var-bolt: \f0e7;
 $fa-var-zap: \f0e7;
 $fa-var-bolt-lightning: \e0b7;
@@ -231,6 +233,9 @@ $fa-var-box-archive: \f187;
 $fa-var-archive: \f187;
 $fa-var-box-open: \f49e;
 $fa-var-boxes-packing: \e4c7;
+$fa-var-bracket-round: \28;
+$fa-var-parenthesis: \28;
+$fa-var-bracket-round-right: \29;
 $fa-var-braille: \f2a1;
 $fa-var-brake-warning: \e0c7;
 $fa-var-bridge: \e4c8;
@@ -281,6 +286,8 @@ $fa-var-shopping-cart: \f07a;
 $fa-var-cart-shopping-fast: \e0dc;
 $fa-var-cart-xmark: \e0dd;
 $fa-var-charging-station: \f5e7;
+$fa-var-chart-line: \f201;
+$fa-var-line-chart: \f201;
 $fa-var-chart-line-up: \e0e5;
 $fa-var-chart-pie-simple: \f64e;
 $fa-var-chart-pie-alt: \f64e;
@@ -387,6 +394,7 @@ $fa-var-cloud-slash: \e137;
 $fa-var-code: \f121;
 $fa-var-code-fork: \e13b;
 $fa-var-code-simple: \e13d;
+$fa-var-colon: \3a;
 $fa-var-comment-dots: \f4ad;
 $fa-var-commenting: \f4ad;
 $fa-var-comment-lines: \f4b0;
@@ -458,6 +466,7 @@ $fa-var-envelope-circle-check: \e4e8;
 $fa-var-envelope-dot: \e16f;
 $fa-var-envelope-badge: \e16f;
 $fa-var-envelope-open: \f2b6;
+$fa-var-equals: \3d;
 $fa-var-eraser: \f12d;
 $fa-var-escalator: \e171;
 $fa-var-euro-sign: \f153;
@@ -548,6 +557,7 @@ $fa-var-grip-horizontal: \f58d;
 $fa-var-grip-vertical: \f58e;
 $fa-var-hand: \f256;
 $fa-var-hand-paper: \f256;
+$fa-var-hand-pointer: \f25a;
 $fa-var-hand-wave: \e1a7;
 $fa-var-hands-asl-interpreting: \f2a3;
 $fa-var-american-sign-language-interpreting: \f2a3;
@@ -618,6 +628,8 @@ $fa-var-chain-horizontal: \e1cb;
 $fa-var-link-horizontal-slash: \e1cc;
 $fa-var-chain-horizontal-slash: \e1cc;
 $fa-var-link-simple: \e1cd;
+$fa-var-list: \f03a;
+$fa-var-list-squares: \f03a;
 $fa-var-list-check: \f0ae;
 $fa-var-tasks: \f0ae;
 $fa-var-list-music: \f8c9;
@@ -625,10 +637,6 @@ $fa-var-list-radio: \e1d0;
 $fa-var-location-dot: \f3c5;
 $fa-var-map-marker-alt: \f3c5;
 $fa-var-lock: \f023;
-$fa-var-lock-keyhole: \f30d;
-$fa-var-lock-alt: \f30d;
-$fa-var-lock-keyhole-open: \f3c2;
-$fa-var-lock-open-alt: \f3c2;
 $fa-var-lock-open: \f3c1;
 $fa-var-magnifying-glass: \f002;
 $fa-var-search: \f002;
@@ -741,6 +749,7 @@ $fa-var-rotate-reverse: \e631;
 $fa-var-rotate-right: \f2f9;
 $fa-var-redo-alt: \f2f9;
 $fa-var-rotate-forward: \f2f9;
+$fa-var-route: \f4d7;
 $fa-var-rss: \f09e;
 $fa-var-feed: \f09e;
 $fa-var-ruler: \f545;
@@ -894,6 +903,7 @@ $fa-var-shipping-fast: \f48b;
 $fa-var-truck-medical: \f0f9;
 $fa-var-ambulance: \f0f9;
 $fa-var-universal-access: \f29a;
+$fa-var-unlock: \f09c;
 $fa-var-up: \f357;
 $fa-var-arrow-alt-up: \f357;
 $fa-var-up-down: \f338;
@@ -956,6 +966,7 @@ $fa-var-wand-magic-sparkles: \e2ca;
 $fa-var-magic-wand-sparkles: \e2ca;
 $fa-var-watch: \f2e1;
 $fa-var-water: \f773;
+$fa-var-wave-sine: \f899;
 $fa-var-wheelchair: \f193;
 $fa-var-wheelchair-move: \e2ce;
 $fa-var-wheelchair-alt: \e2ce;
@@ -1095,6 +1106,7 @@ $fa-icons: (
   "address-card": $fa-var-address-card,
   "contact-card": $fa-var-contact-card,
   "vcard": $fa-var-vcard,
+  "align-left": $fa-var-align-left,
   "aperture": $fa-var-aperture,
   "arrow-down": $fa-var-arrow-down,
   "arrow-down-1-9": $fa-var-arrow-down-1-9,
@@ -1247,6 +1259,7 @@ $fa-icons: (
   "bell-ring": $fa-var-bell-ring,
   "bell-slash": $fa-var-bell-slash,
   "bicycle": $fa-var-bicycle,
+  "bluetooth": $fa-var-bluetooth,
   "bolt": $fa-var-bolt,
   "zap": $fa-var-zap,
   "bolt-lightning": $fa-var-bolt-lightning,
@@ -1270,6 +1283,9 @@ $fa-icons: (
   "archive": $fa-var-archive,
   "box-open": $fa-var-box-open,
   "boxes-packing": $fa-var-boxes-packing,
+  "bracket-round": $fa-var-bracket-round,
+  "parenthesis": $fa-var-parenthesis,
+  "bracket-round-right": $fa-var-bracket-round-right,
   "braille": $fa-var-braille,
   "brake-warning": $fa-var-brake-warning,
   "bridge": $fa-var-bridge,
@@ -1320,6 +1336,8 @@ $fa-icons: (
   "cart-shopping-fast": $fa-var-cart-shopping-fast,
   "cart-xmark": $fa-var-cart-xmark,
   "charging-station": $fa-var-charging-station,
+  "chart-line": $fa-var-chart-line,
+  "line-chart": $fa-var-line-chart,
   "chart-line-up": $fa-var-chart-line-up,
   "chart-pie-simple": $fa-var-chart-pie-simple,
   "chart-pie-alt": $fa-var-chart-pie-alt,
@@ -1426,6 +1444,7 @@ $fa-icons: (
   "code": $fa-var-code,
   "code-fork": $fa-var-code-fork,
   "code-simple": $fa-var-code-simple,
+  "colon": $fa-var-colon,
   "comment-dots": $fa-var-comment-dots,
   "commenting": $fa-var-commenting,
   "comment-lines": $fa-var-comment-lines,
@@ -1497,6 +1516,7 @@ $fa-icons: (
   "envelope-dot": $fa-var-envelope-dot,
   "envelope-badge": $fa-var-envelope-badge,
   "envelope-open": $fa-var-envelope-open,
+  "equals": $fa-var-equals,
   "eraser": $fa-var-eraser,
   "escalator": $fa-var-escalator,
   "euro-sign": $fa-var-euro-sign,
@@ -1587,6 +1607,7 @@ $fa-icons: (
   "grip-vertical": $fa-var-grip-vertical,
   "hand": $fa-var-hand,
   "hand-paper": $fa-var-hand-paper,
+  "hand-pointer": $fa-var-hand-pointer,
   "hand-wave": $fa-var-hand-wave,
   "hands-asl-interpreting": $fa-var-hands-asl-interpreting,
   "american-sign-language-interpreting": $fa-var-american-sign-language-interpreting,
@@ -1657,6 +1678,8 @@ $fa-icons: (
   "link-horizontal-slash": $fa-var-link-horizontal-slash,
   "chain-horizontal-slash": $fa-var-chain-horizontal-slash,
   "link-simple": $fa-var-link-simple,
+  "list": $fa-var-list,
+  "list-squares": $fa-var-list-squares,
   "list-check": $fa-var-list-check,
   "tasks": $fa-var-tasks,
   "list-music": $fa-var-list-music,
@@ -1664,10 +1687,6 @@ $fa-icons: (
   "location-dot": $fa-var-location-dot,
   "map-marker-alt": $fa-var-map-marker-alt,
   "lock": $fa-var-lock,
-  "lock-keyhole": $fa-var-lock-keyhole,
-  "lock-alt": $fa-var-lock-alt,
-  "lock-keyhole-open": $fa-var-lock-keyhole-open,
-  "lock-open-alt": $fa-var-lock-open-alt,
   "lock-open": $fa-var-lock-open,
   "magnifying-glass": $fa-var-magnifying-glass,
   "search": $fa-var-search,
@@ -1780,6 +1799,7 @@ $fa-icons: (
   "rotate-right": $fa-var-rotate-right,
   "redo-alt": $fa-var-redo-alt,
   "rotate-forward": $fa-var-rotate-forward,
+  "route": $fa-var-route,
   "rss": $fa-var-rss,
   "feed": $fa-var-feed,
   "ruler": $fa-var-ruler,
@@ -1933,6 +1953,7 @@ $fa-icons: (
   "truck-medical": $fa-var-truck-medical,
   "ambulance": $fa-var-ambulance,
   "universal-access": $fa-var-universal-access,
+  "unlock": $fa-var-unlock,
   "up": $fa-var-up,
   "arrow-alt-up": $fa-var-arrow-alt-up,
   "up-down": $fa-var-up-down,
@@ -1995,6 +2016,7 @@ $fa-icons: (
   "magic-wand-sparkles": $fa-var-magic-wand-sparkles,
   "watch": $fa-var-watch,
   "water": $fa-var-water,
+  "wave-sine": $fa-var-wave-sine,
   "wheelchair": $fa-var-wheelchair,
   "wheelchair-move": $fa-var-wheelchair-move,
   "wheelchair-alt": $fa-var-wheelchair-alt,
