@@ -261,7 +261,7 @@
         left: calc(#{var(--main-grid-margin)} * -1);
         right: calc(#{var(--main-grid-margin)} * -1);
         height: 1px;
-        background-color: var(--theme-border-input);
+        background-color: var(--theme-border-item);
       }
     }
 
@@ -428,7 +428,7 @@
       padding: var(--spacing-s) ;
       overflow: hidden;
       border-radius: 10px;
-      background-color: var(--theme-card-surface);
+      background-color: var(--theme-menu-surface);
       box-shadow: var(--shadow-l);
 
       .side-menu__list {

@@ -1,7 +1,7 @@
 .p-sidebar {
   --sidebar-padding: var(--spacing-l);
   width: 100%;
-  background: var(--theme-card-surface-half);
+  background: var(--theme-surface2);
   transition: all 0.4s ease;
 
 
@@ -61,7 +61,7 @@
 .p-sidebar-footer {
   padding: var(--spacing-xl) var(--sidebar-padding);
   border-top: solid 1px var(--theme-border);
-  background-color: var(--theme-card-surface);
+  background-color: var(--theme-surface);
 
   @include media("min", "phone") {
     padding: var(--spacing-m) var(--sidebar-padding);
@@ -96,7 +96,7 @@
         width: 4.4rem;
         height: 0.4rem;
         border-radius: 0.2rem;
-        background-color: var(--theme-border-input);
+        background-color: var(--theme-border-item);
         left: 50%;
         transform: translateX(-50%);
         top: var(--spacing-m);

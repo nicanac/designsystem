@@ -61,7 +61,7 @@
                 min-height: 3.6rem;
     
                 &::before {
-                    background: var(--theme-card-surface);
+                    background: var(--theme-surface);
                 }
     
                 &:first-child::before {
@@ -110,7 +110,7 @@
             right: 0;
             bottom: calc(#{var(--table-row-gap)} / 2);
             z-index: -1;
-            background-color: var(--theme-card-surface);
+            background-color: var(--theme-surface);
             border-style: solid;
             border-color: var(--theme-border);
             border-width: 0px;
@@ -188,10 +188,10 @@
     @else if ($properties == 'striped') {
         @if ($parentSelector) {
             &:nth-child(odd) td::before {
-                background-color: var(--theme-card-surface);
+                background-color: var(--theme-surface);
             }
             &:nth-child(even) td::before {
-                background-color: var(--theme-card-surface-half2);
+                background-color: var(--theme-surface2);
             }
         }
     }

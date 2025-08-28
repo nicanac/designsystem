@@ -1,18 +1,3 @@
-// Override Bootstrap's Sass default variables
-// Override Bootstrap's Sass default variables
-//
-// Nearly all variables in Bootstrap are written with the `!default` flag.
-// This allows you to override the default values of those variables before
-// you import Bootstrap's source Sass files.
-//
-// Overriding the default variable values is the best way to customize your
-// CSS without writing _new_ styles. For example, you can either change
-// `$body-color` or write more CSS that override's Bootstrap's CSS like so:
-// `body { color: red; }`.
-
-
-//
-// Bring in Bootstrap
 @layer bootstrap {
   // Toggle global options
   $enable-gradients: true;
@@ -31,6 +16,13 @@
   @import '~bootstrap/scss/utilities';
   @import '~bootstrap/scss/root';
   @import '~bootstrap/scss/reboot';
+
+  // Remove specific utilities from bootstrap
+  $utilities: map-remove($utilities, 
+    "color",
+    "background-color", 
+    "border-color"
+  );
 
   // NOT Required
   @import '~bootstrap/scss/type';

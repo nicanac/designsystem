@@ -5,7 +5,7 @@
     height: 1px;
     margin-left: var(--spacing-s);
     margin-right: var(--spacing-s);
-    background-color: var(--theme-border-input);
+    background-color: var(--theme-border-item);
   }
   @else if($properties == 'active') {
     background-color: var(--theme-primary);

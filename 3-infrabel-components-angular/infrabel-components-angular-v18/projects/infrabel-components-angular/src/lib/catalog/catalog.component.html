@@ -1,11 +1,11 @@
 <button
   #trigger
   type="button"
-  class="p-button p-button-text flex-align-center gap-xs p-s no-border color-text"
+  class="p-button p-button-text flex-align-center gap-xs p-s no-border text-default"
   (click)="overlay.toggle($event)"
 >
   <div style="text-align: left">
-    <small class="color-text-light">{{ btnSmallLabel() }}</small
+    <small class="text-muted">{{ btnSmallLabel() }}</small
     ><br />
     <span class="flex gap-xs"
       >{{ btnLabel() }}

@@ -3,8 +3,8 @@
 $theme-colors: map-extend(
     (
     'tooltip-surface': (
-        'light': var(--theme-card-surface2),
-        'dark':  var(--theme-card-surface2),
+        'light': var(--theme-surface-alt),
+        'dark':  var(--theme-surface-alt),
     ),
     'tooltip-text': (
         'light': var(--theme-text),

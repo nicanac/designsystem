@@ -142,7 +142,7 @@ demo-menu .menu-header {
     min-height: 200px;
     height: 100%;
     border-radius: var(--radius-s);
-    background-color: var(--theme-card-surface);
+    background-color: var(--theme-surface);
     border: solid var(--theme-border) 1px;
 
     &.--transparent {
@@ -249,7 +249,7 @@ demo-menu .menu-header {
 }
 
 p-button.menu-trigger button.p-button {
-  background-color: var(--theme-card-surface);
+  background-color: var(--theme-surface-alt);
   border-color: var(--theme-border);
 
   &::before {
@@ -260,7 +260,7 @@ p-button.menu-trigger button.p-button {
     right: 0;
     bottom: 0;
     border-radius: 50%;
-    background-color: var(--theme-card-surface);
+    background-color: var(--theme-surface-alt);
     z-index: -1;
   }
 

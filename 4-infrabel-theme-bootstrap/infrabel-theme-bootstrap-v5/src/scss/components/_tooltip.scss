@@ -37,7 +37,7 @@
     pointer-events: none;
 
     @include dropdown-pin {
-        background-color: var(--theme-card-surface2);
+        background-color: var(--theme-surface-alt);
     }
    
     .bs-tooltip-top & {
