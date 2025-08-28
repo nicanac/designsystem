@@ -6,7 +6,7 @@
   z-index: 100;
   display: block;
   width: var(--demo-side-menu-width);
-  background: var(--theme-card-surface);
+  background: var(--theme-surface-alt);
   border-right: var(--theme-border) solid 1px;
   overflow: hidden;
 
@@ -149,7 +149,7 @@
     right: var(--spacing-m);
     transform: translate(0, -50%);
     opacity: 0.5;
-    border: solid 2px var(--theme-card-surface);
+    border: solid 2px var(--theme-surface-alt);
 
     &.--success {
       background-color: var(--theme-functional-success);
@@ -171,7 +171,7 @@
     z-index: 2;
     margin-left: -1.2rem;
     margin-right: -1.2rem;
-    background-color: var(--theme-card-surface);
+    background-color: var(--theme-surface-alt);
     padding: var(--spacing-l)  1.2rem;
   } 
 

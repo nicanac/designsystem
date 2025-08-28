@@ -7,7 +7,7 @@
     z-index: 100;
     display: block;
     width: var(--demo-side-menu-width);
-    background: var(--theme-card-surface);
+    background: var(--theme-surface-alt);
     border-right: var(--theme-border) solid 1px;
     overflow: hidden;
     
@@ -118,7 +118,7 @@
           top: 50%;
           right: var(--spacing-m);
           transform: translate(0, -50%);
-          border: solid 2px var(--theme-card-surface);
+          border: solid 2px var(--theme-surface-alt);
           opacity: 0;
           pointer-events: none;
         }

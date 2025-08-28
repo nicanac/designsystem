@@ -4,7 +4,7 @@
 
     padding: var(--overlaypanel-padding-y) var(--overlaypanel-padding-x);
     margin: 0;
-    background: var(--theme-card-surface);
+    background: var(--theme-surface-alt);
     color: var(--theme-text);
     border: none;
     border-radius: var(--radius-l);
@@ -20,7 +20,7 @@
         width: 1.4rem;
         height: 1.4rem;
         border-radius: 0.3rem 0;
-        background-color: var(--theme-card-surface);
+        background-color: var(--theme-surface-alt);
         left: 50%;
         bottom: 100%;
         transform: translate(-50%, 50%) rotate(45deg);
@@ -287,7 +287,7 @@
         }
 
         &:hover {
-        background-color: var(--theme-card-surface-half2);
+        background-color: var(--theme-surface2-alt);
         }
     }
     

@@ -20,28 +20,28 @@ $theme-colors: map-extend(
       "dark": var(--color-grey-100)
     ),
     "text-invert": (
-      "light": var(--color-grey-100),
+      "light": var(--color-white),
       "dark": var(--color-darkblue)
     ),
     "text-muted": (
       "light": var(--color-grey-500),
       "dark": var(--color-grey-300)
     ),
-    "text-highlight": (
-      "light": var(--color-cyan),
-      "dark": var(--color-cyanblue-200)
-    ),
+    // "text-highlight": (
+    //   "light": var(--color-cyan),
+    //   "dark": var(--color-cyanblue-200)
+    // ),
 
     // Background - Surface colors
     // ----------------------------------------------------------------
     
     "surface-0-1": (
       "light": var(--color-white),
-      "dark": var(--color-grey-800)
+      "dark": var(--color-grey-900)
       ),
     "surface-0-2": (
       "light": var(--color-white),
-      "dark": var(--color-grey-900)
+      "dark": var(--color-grey-800)
     ),
     "surface-0-3": (
       "light": var(--color-white),
@@ -75,36 +75,47 @@ $theme-colors: map-extend(
       "light": var(--color-blue-200),
       "dark": var(--color-grey-900)
     ),
-    // - - - - - - - - - - - - - - - - - -
+    // Surface names
+    // - - - - - - - - - - - - - - - - - - 
     "page-background": (
       "light": var(--theme-surface-100-2),
       "dark": var(--theme-surface-100-2)
     ),
-    "card-surface": (
+    "surface": (
       "light": var(--theme-surface-0-1),
       "dark": var(--theme-surface-0-1)
     ),
-    "card-surface2": (
+    "surface-alt": (
       "light": var(--theme-surface-0-2),
       "dark": var(--theme-surface-0-2)
-    ),
-    "card-surface2-invert": (
-      "light": var(--color-grey-900),
-      "dark": var(--color-white)
-    ),
-    "card-surface-half": (
-      "light": var(--theme-surface-50-2),
-      "dark": var(--theme-surface-50-2)
-    ),
-    "card-surface-half2": (
-      "light": var(--theme-surface-50-3),
-      "dark": var(--theme-surface-50-3)
     ),
     "item-surface": (
       "light": var(--theme-surface-0-3),
       "dark": var(--theme-surface-0-3)
     ),
 
+    "surface2": (
+      "light": var(--theme-surface-50-2),
+      "dark": var(--theme-surface-50-2)
+    ),
+    "surface2-alt": (
+      "light": var(--theme-surface-50-3),
+      "dark": var(--theme-surface-50-3)
+    ),
+
+    "surface3": ( 
+      "light": var(--theme-cyanblue-50),
+      "dark": var(--theme-cyanblue-50)
+    ),
+    "surface3-alt": ( 
+      "light": var(--theme-cyanblue-100),
+      "dark": var(--theme-cyanblue-100)
+    ),
+
+    "surface-invert": (
+      "light": var(--color-grey-900),
+      "dark": var(--color-white)
+    ),
     // Specific colors
     // ----------------------------------------------------------------
     "border": (
@@ -123,9 +134,13 @@ $theme-colors: map-extend(
       "light": var(--theme-text),
       "dark": var(--theme-text)
     ),
-    "border-input": (
+    "border-item": (
       "light": var(--color-medium-grey),
       "dark": var(--color-medium-grey)
+    ),
+    "border-muted": (
+      "light": var(--color-grey-200),
+      "dark": #484C51
     ),
 
     // CyanBlue colors
@@ -287,20 +302,20 @@ $theme-colors: map-extend(
       "dark": var(--theme-page-background)
     ),
     "bg-page-lvl-100": (
-      "light": var(--theme-card-surface),
-      "dark": var(--theme-card-surface),
+      "light": var(--theme-surface),
+      "dark": var(--theme-surface),
     ),
     "bg-page-lvl-70": (
-      "light": var(--theme-card-surface2),
-      "dark": var(--theme-card-surface2),
+      "light": var(--theme-surface-alt),
+      "dark": var(--theme-surface-alt),
     ),
     "bg-page-lvl-60": (
-      "light": var(--theme-card-surface-half2),
-      "dark": var(--theme-card-surface-half2),
+      "light": var(--theme-surface2-alt),
+      "dark": var(--theme-surface2-alt),
     ),
     "bg-page-lvl-50": (
-      "light": var(--theme-card-surface-half),
-      "dark": var(--theme-card-surface-half),
+      "light": var(--theme-surface2),
+      "dark": var(--theme-surface2),
     ),
     "bg-decor": (
       "light": var(--theme-cyanblue-50),
@@ -333,6 +348,10 @@ $theme-colors: map-extend(
     "functional-error-shade": (
       "light": var(--theme-functional-error-muted),
       "dark": var(--theme-functional-error-muted),
+    ),
+    "card-surface": (
+      "light": var(--theme-surface),
+      "dark": var(--theme-surface)
     ),
   ),
   $theme-colors

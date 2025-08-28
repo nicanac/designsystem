@@ -41,17 +41,18 @@ $utils-colors-surface: (
     'page' : var(--theme-page-background),
     'page-decor' : var(--theme-cyanblue-50),
     'page-decor2' : var(--theme-cyanblue-100),
-    'card' : var(--theme-card-surface),
-    'surface' : var(--theme-card-surface),
-    'surface-invert' : var(--theme-card-surface2-invert),
-    'surface2' : var(--theme-card-surface2),
-    'surface3' : var(--theme-item-surface),
+    'card' : var(--theme-surface),
+    'surface' : var(--theme-surface),
+    'surface-alt' : var(--theme-surface-alt),
+    'surface-alt2' : var(--theme-item-surface),
+    'surface2' : var(--theme-surface2),
+    'surface2-alt' : var(--theme-surface2-alt),
+    'surface3' : var(--theme-surface3),
+    'surface3-alt' : var(--theme-surface3-alt),
+    'surface-invert' : var(--theme-surface-invert),
     'surface-disabled' : var(--theme-disabled-surface),
     'disabled' : var(--theme-disabled-surface),
-    'muted' : var(--theme-card-surface-half),
-    'muted2' : var(--theme-card-surface-half2),
-    'alt' : var(--theme-cyanblue-50),
-    'alt-100' : var(--theme-cyanblue-100),
+    'disabled2' : var(--theme-disabled-surface2),
 
     'error-muted' : var(--theme-functional-error-muted),
     'error-shade' : var(--theme-functional-error-muted),
@@ -59,15 +60,25 @@ $utils-colors-surface: (
     'success-shade' : var(--theme-functional-success-muted),
     'warning-muted' : var(--theme-functional-warning-muted),
     'warning-shade' : var(--theme-functional-warning-muted),
+
+    //old
+    'muted' : var(--theme-surface2),
+    'muted2' : var(--theme-surface2-alt),
+    'alt' : var(--theme-cyanblue-50),
+    'alt-100' : var(--theme-cyanblue-100),
 );
 
 $utils-colors-border: (
     'default' : var(--theme-border),
     'card' : var(--theme-border),
-    'input' : var(--theme-border-input),
+    'item' : var(--theme-border-item),
     'active' : var(--theme-border-active),
+    'muted' : var(--theme-disabled-border),
     'disabled' : var(--theme-disabled-border),
-);
+
+    //old
+    'input' : var(--theme-border-item),
+    );
 
 $utils-colors-text: (
     //old
@@ -83,7 +94,7 @@ $utils-colors-text: (
     'muted' : var(--theme-text-muted),
     'disabled' : var(--theme-disabled-text),
     'invert' : var(--theme-text-invert),
-    'highlight' : var(--theme-text-highlight),
+    // 'highlight' : var(--theme-text-highlight),
 );
  
 // Styles

@@ -343,15 +343,15 @@
  padding: var(--spacing-s);
  background-color: var(--theme-item-surface);
  border-radius: var(--radius-m);
- outline: dashed var(--theme-border-input) 1.5px;
+ outline: dashed var(--theme-border-item) 1.5px;
 
  &:hover {
-  background-color: var(--theme-card-surface-half);
+  background-color: var(--theme-surface2);
  }
 
  &:focus-visible {
   outline: dashed var(--theme-accent) 2px;
-  background-color: var(--theme-card-surface-half);
+  background-color: var(--theme-surface2);
 
   .button-area-button {
     @include color-btn-transparent('hover');

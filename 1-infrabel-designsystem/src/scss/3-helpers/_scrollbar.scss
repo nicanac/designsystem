@@ -13,7 +13,7 @@ $area: var(--scrollbar-size);
   }
 }
 
-@mixin make-custom-scrollbar($direction: 'y', $bgColor : var(--theme-card-surface)) {
+@mixin make-custom-scrollbar($direction: 'y', $bgColor : var(--theme-surface)) {
   --scrollbar-bg : #{$bgColor};
   
   overflow-#{$direction}: auto;

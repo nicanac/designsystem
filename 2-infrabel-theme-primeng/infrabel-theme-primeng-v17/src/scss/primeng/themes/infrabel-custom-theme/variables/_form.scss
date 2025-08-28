@@ -20,7 +20,7 @@ $inputIconColor: var(--theme-text);
 
 /// Border of an input field
 /// @group form
-$inputBorder: 1px solid var(--theme-border-input);
+$inputBorder: 1px solid var(--theme-border-item);
 
 /// Border of an input field in hover state
 /// @group form
@@ -64,7 +64,7 @@ $inputGroupAddOnMinWidth: 2.357rem;
 
 /// Background of an input list such as dropdown, listbox, multiselect
 /// @group form
-$inputListBg:  var(--theme-card-surface);
+$inputListBg:  var(--theme-surface-alt);
 
 /// Text color of an input list
 /// @group form
@@ -169,7 +169,7 @@ $checkboxHeight: 1.6rem;
 
 /// Border of a checkbox
 /// @group form
-$checkboxBorder: 1px solid var(--theme-border-input);
+$checkboxBorder: 1px solid var(--theme-border-item);
 
 /// Size of a checkbox icon
 /// @group form
@@ -209,7 +209,7 @@ $radiobuttonHeight: 1.6rem;
 
 /// Border of a radiobutton
 /// @group form
-$radiobuttonBorder: 1px solid var(--theme-border-input);
+$radiobuttonBorder: 1px solid var(--theme-border-item);
 
 /// Font size of a radiobutton icon
 /// @group form
@@ -341,11 +341,11 @@ $calendarPadding: var(--spacing-xxl);
 
 /// Background of a calendar
 /// @group form
-$calendarBg: var(--theme-card-surface);
+$calendarBg: var(--theme-surface-alt);
 
 /// Background of an inlime calendar
 /// @group form
-$calendarInlineBg: var(--theme-card-surface);
+$calendarInlineBg: var(--theme-surface-alt);
 
 /// Text color of a calendar
 /// @group form

@@ -402,13 +402,13 @@
 
   <h3 class="section-title --subtitle">Fixed scrollbar</h3>
 
-  <div class="section-box --large --extended">
+  <div class="section-box --large --extended --transparent">
     
     <p-table
       infScrollDetect=".p-datatable-wrapper"
       [value]="users"
       [tableStyle]="{ 'min-width': '50rem' }"
-      [infFixedScrollbar]="'var(--theme-card-surface)'"
+      [infFixedScrollbar]="'var(--theme-surface)'"
     >
       <ng-template pTemplate="header">
         <tr>
@@ -666,7 +666,7 @@
                   class="flex flex-column gap-s text-xs mb-l pr-s col-6 tablet:col-3"
                 >
                   <label
-                    class="color-text-light"
+                    class="text-muted"
                     for=""
                   >
                     <i class="{{ item.iconClass }} mr-s"></i

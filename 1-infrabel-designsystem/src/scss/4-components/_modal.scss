@@ -5,7 +5,7 @@
     @if($properties == 'default') {
         width: 100%;
         padding: var(--spacing-xxl);
-        background-color: var(--theme-card-surface);
+        background-color: var(--theme-surface-alt);
         border-radius: var(--radius-l);
         outline: solid var(--theme-overlay-transparent) 150vw;
         max-height: none;

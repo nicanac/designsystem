@@ -62,7 +62,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        border: 1px solid var(--theme-border-input);
+        border: 1px solid var(--theme-border-item);
         width: 1.6rem;
         height: 1.6rem;
         background-color: var(--theme-item-surface);
@@ -90,7 +90,7 @@
 
     @else if $properties == 'hover' {
         background-color: var(--theme-page-background);
-        border-color: var(--theme-border-input);
+        border-color: var(--theme-border-item);
     }
     
     @else if $properties == 'disabled' {
@@ -110,7 +110,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        border: 1px solid var(--theme-border-input);
+        border: 1px solid var(--theme-border-item);
         background: var(--theme-item-surface);
         width: 1.6rem;
         height: 1.6rem;

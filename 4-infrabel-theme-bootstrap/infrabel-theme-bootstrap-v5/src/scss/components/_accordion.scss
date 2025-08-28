@@ -117,7 +117,7 @@
     padding-bottom: var(--spacing-l);
     padding-left: var(--spacing-xl);
     padding-right: var(--spacing-xl);
-    border-top: solid var(--theme-border-input) 1px;
+    border-top: solid var(--theme-border-item) 1px;
     border-bottom-left-radius: var(--accordion-radius);
     border-bottom-right-radius: var(--accordion-radius);
 
@@ -162,11 +162,11 @@
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                border-color: var(--theme-border-input);
-                background-color: var(--theme-card-surface-half);
+                border-color: var(--theme-border-item);
+                background-color: var(--theme-surface2);
 
                 &::before {
-                    background-color:  var(--theme-border-input) !important;
+                    background-color:  var(--theme-border-item) !important;
                     opacity: 1;
                 }
                 
@@ -206,7 +206,7 @@
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                background-color: var(--theme-card-surface-half2);
+                background-color: var(--theme-surface2-alt);
             }
         }
     }
@@ -234,7 +234,7 @@
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
                 @include accordion-container( "active");
-                background-color: var(--theme-card-surface2);
+                background-color: var(--theme-surface-alt);
             }
         }
     }

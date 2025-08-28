@@ -74,7 +74,7 @@ a:has(.appname-logo) {
 }
 
 .appname-logo-code {
-    $shadowColor: var(--theme-card-surface);
+    $shadowColor: var(--theme-menu-surface);
     
     display: none;
     font-size: var(--fz-text-s);

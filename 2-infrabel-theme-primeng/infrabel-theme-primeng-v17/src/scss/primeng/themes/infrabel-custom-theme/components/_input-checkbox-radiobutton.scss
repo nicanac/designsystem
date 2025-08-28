@@ -19,7 +19,7 @@
         
         .p-checkbox-box {
             background-color: var(--theme-page-background);
-            border-color: var(--theme-border-input);
+            border-color: var(--theme-border-item);
 
             &:has(.p-checkbox-icon) {
                 background-color: var(--theme-primary);
@@ -28,7 +28,7 @@
 
             &:has(.p-checkbox-icon.fa-hyphen) {
                 background-color: var(--theme-page-background);
-                border-color: var(--theme-border-input);
+                border-color: var(--theme-border-item);
             }
         }
     }
@@ -101,7 +101,7 @@
     .ng-dirty.ng-invalid & {
         .p-radiobutton-box,
         .p-checkbox-box {
-            border-color: var(--theme-border-input);
+            border-color: var(--theme-border-item);
         }
     }
 
@@ -127,14 +127,14 @@
 
 .p-checkbox-box {
     border-radius: var(--radius-s);
-    border-color: var(--theme-border-input);
+    border-color: var(--theme-border-item);
     
     &:has(.p-checkbox-icon) {
         border-color: transparent;
         
         &:has(.fa-hyphen) {
             background-color: var(--theme-item-surface);
-            border-color: var(--theme-border-input);
+            border-color: var(--theme-border-item);
         }
     }
     
@@ -187,7 +187,7 @@ p-radioButton:has(.p-radiobutton.p-radiobutton-area) {
       width: 100%;
       margin: 0;
       border-radius: var(--radius-m);
-      background-color: var(--theme-card-surface-half);
+      background-color: var(--theme-surface2);
       padding-top: var(--spacing-m);
       padding-right: var(--spacing-m);
       padding-bottom: var(--spacing-m);
