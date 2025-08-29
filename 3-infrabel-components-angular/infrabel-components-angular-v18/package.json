@@ -1,6 +1,6 @@
 {
   "name": "infrabel-components-angular",
-  "version": "18.0.14",
+  "version": "18.0.15",
   "workspaces": [
     "projects/infrabel-components-angular"
   ],
