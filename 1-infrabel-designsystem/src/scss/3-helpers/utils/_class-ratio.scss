@@ -1,0 +1,26 @@
+@mixin ratio($width, $height) {
+    position: relative;
+    width: 100%;
+  
+    &::before {
+      display: block;
+      padding-top: calc(($height / $width) * 100%);
+      content: "";
+    }
+  
+    > * {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+    }
+  }
+  
+  .ratio {
+    &-1x1   { @include ratio(1, 1); }
+    &-4x3   { @include ratio(4, 3); }
+    &-16x9  { @include ratio(16, 9); }
+    &-21x9  { @include ratio(21, 9); }
+  }
