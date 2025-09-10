@@ -51,7 +51,7 @@ export class CardComponent {
   tags: Tag[] = [
     {
       label: 'Technician',
-      icon: 'fa fa-check',
+      icon: 'fa fa-tools',
     },
     {
       label: 'Infrabel',

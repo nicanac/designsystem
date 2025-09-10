@@ -16,5 +16,8 @@ export class InputSwitchComponent {
   valueExemple1 = true;
   valueExemple2 = true;
   valueExemple3 = true;
+  valueExemple4 = false;
+  valueExemple5 = false;
+  valueExemple6 = false;
 }
 

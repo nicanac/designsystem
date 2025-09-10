@@ -1,0 +1,16 @@
+.grid-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--theme-cyanblue-300);
+    height: 100px;
+}
+
+.section-box {
+    min-height: auto !important;
+    // display: block;
+
+    .grid {
+        background-color: rgba(red, .3);
+    }
+}
