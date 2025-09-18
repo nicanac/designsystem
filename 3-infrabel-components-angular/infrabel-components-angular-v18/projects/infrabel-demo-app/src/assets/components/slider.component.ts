@@ -38,6 +38,7 @@ export class SliderComponent {
   value5 = 0;
   value6 = 0;
   value7 = 0;
+  value8 = 200;
   rangeValues0: number[] = [this.min, this.max];
   rangeValues1: number[] = [this.min, this.max];
   rangeValues2: number[] = [this.min, this.max];

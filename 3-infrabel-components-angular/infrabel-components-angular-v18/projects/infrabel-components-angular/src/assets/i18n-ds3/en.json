@@ -32,6 +32,8 @@
 		"quantity": "Quantity",
 		"remove": "Remove",
 		"search": "Search...",
+		"copyToClipoard": "Copy to clipboard",
+		"copy": "Copy",
 		"seeAll": "See all",
 		"clearAll": "Clear all",
 		"selectAll": "Select all",
@@ -113,6 +115,7 @@
 			}
 		},
 		"required": "Field {{fieldName}} is required",
+		"valid": "Field {{fieldName}} is valid",
 		"and": "and",
 		"password": {
 			"fieldName": "password",

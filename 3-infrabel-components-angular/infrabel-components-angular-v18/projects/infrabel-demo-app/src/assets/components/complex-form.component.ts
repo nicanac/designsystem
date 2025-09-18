@@ -19,7 +19,7 @@ import {
 } from './utils';
 import { AccordionModule } from 'primeng/accordion';
 import { EditFormGroupComponent } from './edit-form-group/edit-form-group.component';
-import { GroupDatesTableComponent } from './group-dates-table/group-dates.component';
+import { GroupDatesTableComponent } from './group-dates-table/group-dates-table.component';
 import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
 
 @Component({

@@ -26,6 +26,7 @@ import {
   DropdownComponent,
   FileUploadComponent,
   FooterComponent,
+  GridsPageComponent,
   HeaderNavigationComponent,
   IconButtonComponent,
   IconsComponent,
@@ -88,10 +89,16 @@ export const foundationRoutes: Routes = [
     data: { statusClass: StatusClass.VALIDATED, fileName: 'colors-page.component' },
   },
   {
-    path: 'Spacings',
+    path: 'grids',
+    component: GridsPageComponent,
+    title: 'Grids',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'grids-page.component' },
+  },
+  {
+    path: 'spacings',
     component: SpacingsPageComponent,
     title: 'Spacings',
-    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'spacings-page.component' },
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'spacings-page.component' },
   }
 ];
 

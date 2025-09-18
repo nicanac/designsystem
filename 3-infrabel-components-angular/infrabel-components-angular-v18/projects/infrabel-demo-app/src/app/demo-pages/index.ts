@@ -28,6 +28,7 @@ export * from './error-page/error-page.component';
 export * from './fallback-image/fallback-image.component';
 export * from './file-upload/file-upload.component';
 export * from './footer/footer.component';
+export * from './grids-page/grids-page.component';
 export * from './header-navigation/header-navigation.component';
 export * from './icon-button/icon-button.component';
 export * from './icons/icons.component';

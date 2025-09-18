@@ -32,6 +32,8 @@
 		"quantity": "Quantité",
 		"remove": "Retirer",
 		"search": "Rechercher..",
+		"copyToClipoard": "Copier dans le presse-papiers",
+		"copy": "Copier",
 		"seeAll": "Voir tout",
 		"clearAll": "Tout effacer",
 		"selectAll": "Tout sélectionner",
@@ -112,6 +114,7 @@
 			}
 		},
 		"required": "Le champ {{fieldName}} est requis",
+		"valid": "Le champ {{fieldName}} est valide",
 		"and": "et",
 		"password": {
 			"show": "Montrer le mot de passe",
