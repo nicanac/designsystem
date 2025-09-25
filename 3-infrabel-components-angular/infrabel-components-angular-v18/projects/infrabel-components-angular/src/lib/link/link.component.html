@@ -3,12 +3,11 @@
     <a
       [routerLink]="routerLink"
       routerLinkActive="--active"
-      [routerLinkActiveOptions]="{ exact: true }"
       [ngClass]="{
         'p-button': displayAsButton,
         'p-button-icon-only': !linkLabel && displayAsButton,
         'p-button-text': buttonText && displayAsButton,
-        'p-button-outlined': outlined && displayAsButton
+        'p-button-outlined': outlined && displayAsButton,
       }"
       [class]="styleClass"
       [attr.aria-label]="t(ariaLabel)"
@@ -25,7 +24,7 @@
         'p-button': displayAsButton,
         'p-button-icon-only': !linkLabel && displayAsButton,
         'p-button-text': buttonText && displayAsButton,
-        'p-button-outlined': outlined && displayAsButton
+        'p-button-outlined': outlined && displayAsButton,
       }"
       [class]="styleClass"
       (click)="onClick.emit()"
