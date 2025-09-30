@@ -394,6 +394,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
+    this.isDoneButtonDisabled = false;
   }
 
   /**
@@ -454,8 +455,6 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * Cancels the selection in the calendar component.
    */
   cancel() {
-    this.selectedValue = undefined;
-    this.selectedInputValue = undefined;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
