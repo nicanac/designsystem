@@ -179,6 +179,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
   selectedInputValue?: string;
 
   /**
+   * The last saved input value of the calendar component.
+   */
+  originalValue: Date | Date[] | undefined;
+
+  /**
    * The disabled done button switch of the calendar component.
    */
   isDoneButtonDisabled = true;
@@ -394,6 +399,7 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.onComplete.emit(event);
+    this.isDoneButtonDisabled = false;
   }
 
   /**
@@ -454,8 +460,14 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
    * Cancels the selection in the calendar component.
    */
   cancel() {
-    this.selectedValue = undefined;
-    this.selectedInputValue = undefined;
+    if (!this.originalValue) {
+      this.selectedValue = undefined;
+    } else if (Array.isArray(this.originalValue)) {
+      this.selectedValue = this.originalValue.map(date => new Date(date));
+    } else {
+      this.selectedValue = new Date(this.originalValue);
+    }
+    this.selectedInputValue = this.selectedValue ? this.transform(this.selectedValue) : undefined;
     this.onChange(this.selectedValue);
     this.onTouched(this.selectedValue);
     this.overlayPanel.hide();
@@ -501,6 +513,11 @@ export class CalendarComponent implements OnInit, ControlValueAccessor {
     if (!this.disabled) {
       this.overlayPanel.show(event);
       this.isDoneButtonDisabled = true;
+      this.originalValue = this.selectedValue
+      ? Array.isArray(this.selectedValue)
+        ? this.selectedValue.map(date => new Date(date))
+        : new Date(this.selectedValue)
+      : undefined;
       this.selectedValue = this.parseFromInputField(this.selectedInputValue);
     }
   }
