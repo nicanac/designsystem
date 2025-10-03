@@ -13,7 +13,7 @@
     border-radius: var(--radius-m);
     box-shadow: 0 .1rem .6rem var(--theme-shadow-close);
     pointer-events: auto !important;
-    z-index: 1;
+    z-index: zindex('tooltip');
 }
 
 @mixin make-tooltip-inner {

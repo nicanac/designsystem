@@ -1,0 +1,39 @@
+.offcanvas {
+    @include make-sidesheet-container;
+
+    & + .modal-backdrop {
+        z-index: zindex('sidesheet', - 1);
+    }
+}
+
+.offcanvas-title {
+    @include make-sidesheet-title;
+}
+
+.offcanvas-header {
+    @include make-sidesheet-header;
+
+    .btn-close {
+        @include modal-close-button;
+        margin-left: auto;
+        transform: translateX(.5rem);
+    }
+    
+    .offcanvas:has(.--scrolling-y) & {
+        border-color: var(--theme-border);
+    }
+}
+
+.offcanvas-body { 
+    @include make-sidesheet-body;
+}
+
+
+.offcanvas-footer {
+  @include make-sidesheet-footer;
+
+  .btn-group,
+  .button-group {
+    margin-top: 0;
+  }
+}

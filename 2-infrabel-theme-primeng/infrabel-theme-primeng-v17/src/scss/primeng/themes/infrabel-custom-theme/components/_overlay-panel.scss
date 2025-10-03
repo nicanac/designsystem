@@ -115,7 +115,8 @@
   padding: 0;
   white-space: normal;
 
-  .button-group {
+  .button-group,
+  .btn-group {
     margin-top: var(--spacing-l);
   }
 }

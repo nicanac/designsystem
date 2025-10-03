@@ -1,1 +1,97 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">Overlays</h1>
+    <h2 class="section-title --subtitle">Sheets</h2>
+
+    <div class="section-box --large">
+        <button class="btn-icon btn-icon-primary" aria-label="Validate" data-bs-toggle="offcanvas" data-bs-target="#sideSheet"><i class="far fa-plus"></i></button>
+
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="sideSheet" data-bs-scroll="true" data-bs-backdrop="true">
+            <div class="offcanvas-header">
+                <i class="fa fa-icons mr-s"> </i><h2 class="offcanvas-title"></i> Filters</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body" data-js="scrolldetect">
+                <form>
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Optional Label</legend>
+
+                        <div class="fieldset-content">
+                            <div class="input-wrapper">
+                                <label for="">Field required</label>
+                                <input type="text" class="form-control" required="" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Field (Optional)</label>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Field with a tooltip (Optional)</label>
+                                <button type="button" 
+                                        class="tooltip-icon" 
+                                        data-bs-toggle="tooltip" 
+                                        aria-label="Informations" 
+                                        data-bs-placement="right" 
+                                        data-bs-html="true" 
+                                        title="" 
+                                        data-bs-original-title="This is a tooltip of the input">
+                                        ?
+                                    </button>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                            <div class="tooltip border-primary" ></div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Field labels</legend>
+
+                        <div class="fieldset-content">
+                            <div class="input-wrapper">
+                                <label for="">Required field</label>
+                                <input type="text" class="form-control" required="" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Optional field (Optional)</label>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Field with tooltip text</label>
+                                <button type="button" class="tooltip-icon" data-bs-toggle="tooltip" aria-label="Informations" data-bs-placement="right" data-bs-html="true" title="" data-bs-original-title="This is a tooltip of the input">
+                                        ?
+                                    </button>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                        </div>
+                    </fieldset>
+                    <fieldset class="fieldset">
+                        <legend class="fieldset-legend">Field labels</legend>
+
+                        <div class="fieldset-content">
+                            <div class="input-wrapper">
+                                <label for="">Required field</label>
+                                <input type="text" class="form-control" required="" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Optional field (Optional)</label>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="">Field with tooltip text</label>
+                                <button type="button" class="tooltip-icon" data-bs-toggle="tooltip" aria-label="Informations" data-bs-placement="right" data-bs-html="true" title="" data-bs-original-title="This is a tooltip of the input">
+                                        ?
+                                    </button>
+                                <input type="text" class="form-control" placeholder="Placeholder">
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+            <div class="offcanvas-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary">Filter</button>
+                    <button type="button" class="btn btn-text">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

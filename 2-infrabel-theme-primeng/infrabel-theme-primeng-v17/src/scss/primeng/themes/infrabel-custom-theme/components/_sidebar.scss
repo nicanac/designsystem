@@ -1,8 +1,5 @@
 .p-sidebar {
-  --sidebar-padding: var(--spacing-l);
-  width: 100%;
-  background: var(--theme-surface2);
-  transition: all 0.4s ease;
+  @include make-sidesheet-container;
 
 
   &.p-sidebar-right::before {
@@ -11,61 +8,29 @@
   }
   
 
-  @include media("max", "phone") {
-    @include touch-device {
-      &:not(.mobile-navigation) {
-        margin-top: 3.4rem;
-        height: calc(100% - var(--header-height));
-        border-radius: var(--radius-l) var(--radius-l) 0 0;
-  
-        &:has(.--scrolling) {
-          margin-top: 0;
-          border-radius: 0;
-          height: 100%;
-        }
-      }
-    }
-  }
 
-  @include media("min", "phone") {
-    --sidebar-padding: var(--spacing-xl);
-    max-width: 51rem;
-  }
 
-  @include media("min", "desktop") {
-    --sidebar-padding: var(--spacing-section-s);
-  }
+
 }
 
 .p-sidebar-header {
-  flex-wrap: wrap;
-  padding: var(--spacing-xxl) var(--sidebar-padding);
-  border-bottom: solid transparent 1px;
+    @include make-sidesheet-header;
 
   .p-sidebar:has(.--scrolling) & {
     border-color: var(--theme-border);
   }
 
-  h2 {
-    @include title("h5");
-    margin-bottom: 0;
+  h2, .p-sidebar-title {
+    @include make-sidesheet-title;
   }
 }
 
 .p-sidebar-content {
-  padding: 0 var(--sidebar-padding);
-  padding-bottom: var(--spacing-xl);
-  @include make-custom-scrollbar;
+  @include make-sidesheet-body;
 }
 
 .p-sidebar-footer {
-  padding: var(--spacing-xl) var(--sidebar-padding);
-  border-top: solid 1px var(--theme-border);
-  background-color: var(--theme-surface);
-
-  @include media("min", "phone") {
-    padding: var(--spacing-m) var(--sidebar-padding);
-  }
+  @include make-sidesheet-footer;
 
   &:has(button, a) {
     @include make-btn-group;
