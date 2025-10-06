@@ -11,7 +11,9 @@ $vars: (
     'phone': 480px,
   ),
   'z-indexes': (
+    'tooltip',
     'modal',
+    'sidesheet',
     'floating',
     'header',
     'mobile-menu',

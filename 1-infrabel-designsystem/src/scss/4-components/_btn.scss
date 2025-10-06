@@ -305,7 +305,8 @@
 // Styles
 // ----------------------------------------------------------------
 
-.button-group {
+.button-group,
+.btn-group {
   width: 100%;
   @include make-btn-group;
   margin-top: var(--spacing-xxl);
@@ -316,6 +317,11 @@
 
   &--center {
     justify-content: center;
+  }
+
+  .btn {
+    flex-shrink: unset;
+    flex-grow: unset;
   }
 }
 
