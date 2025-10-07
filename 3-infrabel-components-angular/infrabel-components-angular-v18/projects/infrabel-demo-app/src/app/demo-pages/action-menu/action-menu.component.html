@@ -28,6 +28,58 @@
     </inf-action-menu>
   </div>
 
+  <h3 class="section-title --subtitle">Small</h3>
+  <div class="section-box --large">
+    <p-button
+      #btn2
+      [outlined]="true"
+      icon="fas fa-ellipsis-vertical"
+      (click)="actionMenuSmall.toggleOverlay($event)"
+    />
+    <inf-action-menu
+      #actionMenuSmall
+      [model]="smallItems"
+      popup
+      small
+    >
+    </inf-action-menu>
+  </div>
+
+
+  
+  <h3 class="section-title --subtitle">Alignment</h3>
+  <div class="section-box">
+    <p-button
+      #btn3
+      [outlined]="true"
+      icon="fas fa-ellipsis-vertical"
+      (click)="actionMenuLeft.toggleOverlay($event)"
+    />
+    <inf-action-menu
+      #actionMenuLeft
+      [model]="smallItems"
+      [align]="'left'"
+      popup
+      small
+    >
+    </inf-action-menu>
+  </div>
+  <div class="section-box">
+    <p-button
+      #btn4
+      [outlined]="true"
+      icon="fas fa-ellipsis-vertical"
+      (click)="actionMenuRight.toggleOverlay($event)"
+    />
+    <inf-action-menu
+      #actionMenuRight
+      [model]="smallItems"
+      [align]="'right'"
+      popup
+      small
+    >
+    </inf-action-menu>
+  </div>
 
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">

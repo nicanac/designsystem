@@ -4,7 +4,11 @@
     [infOverlay]="overlay"
     [infOverlayTrigger]="trigger"
     [dismissable]="true"
-    styleClass="action-menu__list js-overlay"
+    [styleClass]="
+    'action-menu__list js-overlay' +
+    (small() ? ' p-overlaypanel--small' : '') +
+    ' p-overlaypanel--' + align()
+    "
   >
     <inf-nav
       classPrefix="action-menu"
