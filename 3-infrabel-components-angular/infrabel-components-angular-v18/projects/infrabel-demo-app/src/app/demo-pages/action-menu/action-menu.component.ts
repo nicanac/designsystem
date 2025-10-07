@@ -100,9 +100,9 @@ export class DemoActionMenuComponent {
     ];
 
     this.smallItems = [
-      { icon: 'far fa-trash-can', label: 'Supprimer', command: () => console.log('Supprimer') },
-      { icon: 'far fa-copy', label: 'Copier', command: () => console.log('Copier') },
-      { icon: 'far fa-paste', label: 'Dupliquer', command: () => console.log('Dupliquer') },
+      { icon: 'far fa-edit', label: 'Edit', command: () => console.log('Edit') },
+      { icon: 'fas fa-grip-vertical', label: 'Re-order', command: () => console.log('Reorder') },
+      { icon: 'fa fa-trash', label: 'Delete', disabled: true, command: () => console.log('Delete') }
     ];
   }
 }
