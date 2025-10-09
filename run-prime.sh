@@ -1,15 +1,38 @@
 #!/bin/bash
 set -euo pipefail
 
+echo "=========================================="
+echo "  Starting Infrabel Design System Build  "
+echo "=========================================="
+echo ""
+echo "This script will:"
+echo "  1. Check and install dependencies in all required folders"
+echo "  2. Build necessary artifacts"
+echo "  3. Launch development servers in separate tabs"
+echo ""
+
 BASE_DIR=$(pwd)
 
 function ensure_dependencies() {
   local directory="$1"
+  local package_json="$directory/package.json"
   local lock_file="$directory/package-lock.json"
 
-  if [ ! -d "$directory/node_modules" ] || { [ -f "$lock_file" ] && [ "$lock_file" -nt "$directory/node_modules" ]; }; then
-    echo ">> Installing dependencies in $directory"
+  # Check if package.json exists
+  if [ ! -f "$package_json" ]; then
+    echo ">> Warning: No package.json found in $directory"
+    return
+  fi
+
+  # Install if node_modules doesn't exist OR if package-lock.json is newer than node_modules
+  if [ ! -d "$directory/node_modules" ]; then
+    echo ">> Installing dependencies in $directory (node_modules not found)"
     (cd "$directory" && npm install)
+  elif [ -f "$lock_file" ] && [ "$lock_file" -nt "$directory/node_modules" ]; then
+    echo ">> Installing dependencies in $directory (package-lock.json updated)"
+    (cd "$directory" && npm install)
+  else
+    echo ">> Dependencies already installed in $directory"
   fi
 }
 
@@ -43,6 +66,12 @@ ensure_dependencies "$BASE_DIR/3-infrabel-components-angular/infrabel-components
 # Prebuild packages so downstream watchers have assets immediately
 ensure_build_artifact "$BASE_DIR/1-infrabel-designsystem" "dist/styles.scss" "npm run buildForWebsite"
 ensure_build_artifact "$BASE_DIR/2-infrabel-theme-primeng" "dist/infrabel-theme-primeng-v17/infrabel-common.scss" "cd infrabel-theme-primeng-v17 && npm run buildForWebsite"
+
+echo ""
+echo "=========================================="
+echo "  Launching development servers...        "
+echo "=========================================="
+echo ""
 
 # Design system
 new_tab "Design system" "cd $BASE_DIR/1-infrabel-designsystem; chmod +x run.sh; ./run.sh"
