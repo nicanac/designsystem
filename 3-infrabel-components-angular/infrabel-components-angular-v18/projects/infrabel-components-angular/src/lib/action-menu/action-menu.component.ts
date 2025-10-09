@@ -111,6 +111,21 @@ export class ActionMenuComponent
     transform: (value: boolean | string) =>
       typeof value === 'string' ? value === '' : value,
   });
+
+   /**
+   * if true, the component will give a styleClass to p-overlay-panel to make it small.
+   */
+  small = input(false, {
+  transform: (value: boolean | string) =>
+    typeof value === 'string' ? value === '' : value,
+});
+
+
+  /**
+  * Horizontal alignment of the overlay menu.
+  */
+  align = input<'left' | 'center' | 'right'>('center');
+
   /**
    * The computed property that returns the template for the item switch.
    * @returns A nullable TemplateRef object.

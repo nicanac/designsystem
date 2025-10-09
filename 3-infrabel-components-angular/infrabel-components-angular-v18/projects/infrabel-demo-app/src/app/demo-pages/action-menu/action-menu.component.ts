@@ -30,7 +30,8 @@ import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo
 export class DemoActionMenuComponent {
   inputSwitchChecked: false;
   inputSwitchChecked2: false;
-  items!: InfMenuItem[];
+    items: InfMenuItem[] = [];
+  smallItems: InfMenuItem[] = [];
 
   constructor() {
     this.items = [];
@@ -96,6 +97,12 @@ export class DemoActionMenuComponent {
       },
       { separator: true },
       { label: 'Disabled', disabled: true },
+    ];
+
+    this.smallItems = [
+      { icon: 'far fa-edit', label: 'Edit', command: () => console.log('Edit') },
+      { icon: 'fas fa-grip-vertical', label: 'Re-order', command: () => console.log('Reorder') },
+      { icon: 'fa fa-trash', label: 'Delete', disabled: true, command: () => console.log('Delete') }
     ];
   }
 }
