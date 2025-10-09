@@ -1,0 +1,99 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  - main
+
+
+variables:
+  nodejsVersion: 18.19.x
+  projectFolder1: "./1-infrabel-designsystem"
+  projectFolder2: "./2-infrabel-theme-primeng/infrabel-theme-primeng-v17"
+  projectFolder3: "./3-infrabel-components-angular/infrabel-components-angular-v18"
+  docFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18"
+  docResultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18/documentation"
+  resultFolder: "./3-infrabel-components-angular/infrabel-components-angular-v18/dist/infrabel-demo-app/browser"
+  docArtifactName: "designsystemv3_snippets_documentation"
+  artifactName: "designsystemv3_snippets_website"
+
+pool:
+  vmImage: "windows-latest"
+
+steps:
+- task: NodeTool@0
+  displayName: 'Installing Node.js version $(nodejsVersion)'
+  inputs:
+    versionSpec: '$(nodejsVersion)'
+    
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder1)/.npmrc'
+
+- task: Npm@1
+  displayName: 'Installing project 1 packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder1)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the project 1"
+  inputs:
+    command: "custom"
+    customCommand: run buildForWebsite
+    workingDir: $(projectFolder1)
+
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder2)/.npmrc'
+
+- task: Npm@1
+  displayName: 'Installing project 2 packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder2)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build the project 2"
+  inputs:
+    command: "custom"
+    customCommand: run buildForWebsite
+    workingDir: $(projectFolder2)
+
+- task: npmAuthenticate@0
+  displayName: 'Authenticating the .npmrc file'
+  inputs:
+    workingFile: './$(projectFolder3)/.npmrc'
+
+- task: Npm@1
+  displayName: 'Installing project 3 packages'
+  inputs:
+    command: 'install'
+    workingDir: '$(projectFolder3)'
+    verbose: true    
+
+- task: Npm@1
+  displayName: "Build documentation"
+  inputs:
+    command: "custom"
+    customCommand: run compodoc
+    workingDir: $(projectFolder3)
+
+- task: Npm@1
+  displayName: "Build the project 3"
+  inputs:
+    command: "custom"
+    customCommand: run buildWebsite
+    workingDir: $(projectFolder3)
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish artifacts'
+  inputs:
+    targetPath: $(resultFolder)
+    artifactName: '$(artifactName)'
+  condition:  succeeded()
