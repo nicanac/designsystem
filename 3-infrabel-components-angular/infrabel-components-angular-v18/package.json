@@ -14,6 +14,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "test:lib": "ng test infrabel-components-angular",
+    "test:lib:file": "ng test infrabel-components-angular --test-path-pattern",
+    "test:lib:name": "ng test infrabel-components-angular --test-name-pattern",
     "test:lib:coverage": "ng test infrabel-components-angular --coverage",
     "test:app": "ng test infrabel-demo-app",
     "buildForDev": "npm run combine && npm run build:webpack && ng build infrabel-components-angular --watch",
