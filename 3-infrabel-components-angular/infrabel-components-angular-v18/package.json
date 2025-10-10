@@ -31,7 +31,7 @@
   "private": false,
   "peerDependencies": {
     "@infrabel/infrabel-designsystem": "^3.0.23-alpha.0",
-    "@infrabel/infrabel-theme-primeng": "^17.0.18-alpha.0"
+    "@infrabel/infrabel-theme-primeng": "^17.0.24-alpha.0"
   },
   "dependencies": {
     "@angular/animations": "^18.1.1",
