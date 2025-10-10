@@ -30,7 +30,7 @@
   },
   "private": false,
   "peerDependencies": {
-    "@infrabel/infrabel-designsystem": "^3.0.11-alpha.6",
+    "@infrabel/infrabel-designsystem": "^3.0.23-alpha.0",
     "@infrabel/infrabel-theme-primeng": "^17.0.18-alpha.0"
   },
   "dependencies": {
@@ -70,7 +70,7 @@
     "@babel/preset-typescript": "^7.24.7",
     "@compodoc/compodoc": "^1.1.25",
     "@happy-dom/jest-environment": "^14.12.3",
-    "@infrabel/infrabel-designsystem": "^3.0.11-alpha.6",
+    "@infrabel/infrabel-designsystem": "^3.0.23-alpha.0",
     "@jsverse/transloco": "^7.4.2",
     "@types/google-libphonenumber": "^7.4.30",
     "@types/jest": "^29.5.12",
