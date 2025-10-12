@@ -1,0 +1,32 @@
+<div class="top-paginator">
+  <button
+    class="p-paginator-prev p-paginator-element p-link"
+    [disabled]="isPreviousDisabled"
+    (click)="goToPage(currentPage - 1)"
+    type="button"
+  >
+    <i class="fa fa-chevron-left"></i>
+  </button>
+
+  <div class="paginator-input-container">
+    <input
+      type="number"
+      [value]="currentPage"
+      [min]="1"
+      [max]="totalPages"
+      [disabled]="disabled"
+      (keyup.enter)="onInputPageChange($event)"
+      (blur)="onInputPageChange($event)"
+    />
+    <span>/ {{ totalPages }}</span>
+  </div>
+
+  <button
+    class="p-paginator-next p-paginator-element p-link"
+    [disabled]="isNextDisabled"
+    (click)="goToPage(currentPage + 1)"
+    type="button"
+  >
+    <i class="fa fa-chevron-right"></i>
+  </button>
+</div>
