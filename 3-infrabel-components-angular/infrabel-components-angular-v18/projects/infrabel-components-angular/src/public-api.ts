@@ -54,6 +54,7 @@ export * from './lib/stepper/stepper.directive';
 export * from './lib/symbol/symbol.component';
 export * from './lib/storage-key.enum';
 export * from './lib/fixed-scrollbar/fixed-scrollbar.directive';
+export * from './lib/top-paginator/top-paginator.component';
 export * from './lib/theme-switch/theme-switch.component';
 export * from './lib/theme-switch/theme-switch.service';
 export * from './lib/search-nav/search-nav.component';
