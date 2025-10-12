@@ -6,21 +6,24 @@ p-inputnumber {
     }
 }
 
-.p-inputnumber {
+.p-inputnumber:has(.p-inputnumber-button-up) {
     @include counter-container;
 
     .p-inputtext {
         @include counter-input;
     }
 
-    &--small {
+    &.p-inputnumber--small {
         @include counter-container('small');
 
         .p-inputtext {
             @include counter-input('small');
         } 
-    }
 
+         .p-inputnumber-button {
+            height: 100%;
+         }
+    }
     
     .p-inputnumber-button {
         @include counter-button;
@@ -47,7 +50,10 @@ p-inputnumber {
             border-right: none;
         }
     }
+
+
 }
+
 
 
 .p-overlaypanel-nav .p-inputnumber {

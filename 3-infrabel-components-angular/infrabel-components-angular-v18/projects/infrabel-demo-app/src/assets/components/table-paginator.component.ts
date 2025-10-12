@@ -1,9 +1,13 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
-import { TableModule } from 'primeng/table';
-import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
-import { DemoPageTitleComponent } from '../../demo-page-title/demo-page-title.component';
+import { Table, TableModule } from 'primeng/table';
+import { DemoPageTitleComponent } from 'src/app/demo-page-title/demo-page-title.component';
 import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo-page-source.component';
+import {
+  PaginatorDirective,
+  TopPaginatorComponent
+} from '../../../../infrabel-components-angular/src/public-api';
+
 
 @Component({
   selector: 'demo-table-paginator',
@@ -13,43 +17,48 @@ import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo
     PaginatorDirective,
     PaginatorModule,
     TableModule,
-    DemoPageSourceComponent
+    DemoPageSourceComponent,
+    TopPaginatorComponent,
   ],
   templateUrl: './table-paginator.component.html',
   styleUrl: './table-paginator.component.scss',
 })
 export class TablePaginatorComponent {
+  @ViewChild('dt') table!: Table;
+
+  rowsPerPageOptions = [5, 10, 20, 30];
+
   cars = [
-    { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
-    { vin: '456', year: 2013, brand: 'Ford', color: 'Blue' },
-    { vin: '789', year: 2014, brand: 'Audi', color: 'Black' },
-    { vin: '123456', year: 2015, brand: 'Toyota', color: 'Red' },
-    { vin: '789012', year: 2016, brand: 'Honda', color: 'Blue' },
-    { vin: '345678', year: 2017, brand: 'Ford', color: 'Green' },
-    { vin: '901234', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
-    { vin: '1234', year: 2019, brand: 'Toyota', color: 'Gray' },
-    { vin: '4567', year: 2020, brand: 'Ford', color: 'Purple' },
-    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' },
-    { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
-    { vin: '456', year: 2013, brand: 'Ford', color: 'Blue' },
-    { vin: '789', year: 2014, brand: 'Audi', color: 'Black' },
-    { vin: '123456', year: 2015, brand: 'Toyota', color: 'Red' },
-    { vin: '789012', year: 2016, brand: 'Honda', color: 'Blue' },
-    { vin: '345678', year: 2017, brand: 'Ford', color: 'Green' },
-    { vin: '901234', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
-    { vin: '1234', year: 2019, brand: 'Toyota', color: 'Gray' },
-    { vin: '4567', year: 2020, brand: 'Ford', color: 'Purple' },
-    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' },
-    { vin: '123', year: 2012, brand: 'Toyota', color: 'White' },
-    { vin: '456', year: 2013, brand: 'Ford', color: 'Blue' },
-    { vin: '789', year: 2014, brand: 'Audi', color: 'Black' },
-    { vin: '123456', year: 2015, brand: 'Toyota', color: 'Red' },
-    { vin: '789012', year: 2016, brand: 'Honda', color: 'Blue' },
-    { vin: '345678', year: 2017, brand: 'Ford', color: 'Green' },
-    { vin: '901234', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
-    { vin: '1234', year: 2019, brand: 'Toyota', color: 'Gray' },
-    { vin: '4567', year: 2020, brand: 'Ford', color: 'Purple' },
-    { vin: '78910', year: 2021, brand: 'Audi', color: 'Reg' },
+    { vin: '7823', year: 2012, brand: 'Toyota', color: 'White' },
+    { vin: '4561', year: 2013, brand: 'Ford', color: 'Blue' },
+    { vin: '9102', year: 2014, brand: 'Audi', color: 'Black' },
+    { vin: '2345', year: 2015, brand: 'BMW', color: 'Red' },
+    { vin: '6789', year: 2016, brand: 'Honda', color: 'Silver' },
+    { vin: '1534', year: 2017, brand: 'Mercedes', color: 'Green' },
+    { vin: '8901', year: 2018, brand: 'Chevrolet', color: 'Yellow' },
+    { vin: '3456', year: 2019, brand: 'Volkswagen', color: 'Gray' },
+    { vin: '7890', year: 2020, brand: 'Nissan', color: 'Purple' },
+    { vin: '2341', year: 2021, brand: 'Mazda', color: 'Orange' },
+    { vin: '5678', year: 2022, brand: 'Subaru', color: 'Brown' },
+    { vin: '9012', year: 2015, brand: 'Hyundai', color: 'Navy' },
+    { vin: '4567', year: 2016, brand: 'Kia', color: 'Beige' },
+    { vin: '8123', year: 2017, brand: 'Volvo', color: 'Maroon' },
+    { vin: '1290', year: 2018, brand: 'Porsche', color: 'Turquoise' },
+    { vin: '6745', year: 2019, brand: 'Ferrari', color: 'Gold' },
+    { vin: '3098', year: 2020, brand: 'Lamborghini', color: 'Pink' },
+    { vin: '5432', year: 2021, brand: 'Tesla', color: 'Midnight Blue' },
+    { vin: '9876', year: 2022, brand: 'Jeep', color: 'Forest Green' },
+    { vin: '1078', year: 2023, brand: 'Land Rover', color: 'Champagne' },
+    { vin: '4321', year: 2014, brand: 'Mitsubishi', color: 'Coral' },
+    { vin: '7654', year: 2015, brand: 'Lexus', color: 'Pearl White' },
+    { vin: '2109', year: 2016, brand: 'Infiniti', color: 'Ruby Red' },
+    { vin: '5890', year: 2017, brand: 'Acura', color: 'Sky Blue' },
+    { vin: '8456', year: 2018, brand: 'Cadillac', color: 'Lime' },
+    { vin: '3721', year: 2019, brand: 'Lincoln', color: 'Copper' },
+    { vin: '9234', year: 2020, brand: 'Genesis', color: 'Teal' },
+    { vin: '1567', year: 2021, brand: 'Alfa Romeo', color: 'Burgundy' },
+    { vin: '6023', year: 2022, brand: 'Maserati', color: 'Charcoal' },
+    { vin: '4089', year: 2023, brand: 'Bentley', color: 'Ivory' }
   ];
 
   cols = [
@@ -58,5 +67,21 @@ export class TablePaginatorComponent {
     { field: 'brand', header: 'Brand' },
     { field: 'color', header: 'Color' },
   ];
+
+  get currentPage(): number {
+    return this.table ? Math.floor(this.table.first / this.table.rows) + 1 : 1;
+  }
+
+  get totalPages(): number {
+    return this.table
+      ? Math.ceil(this.table.totalRecords / this.table.rows)
+      : Math.ceil(this.cars.length / 5);
+  }
+
+  onPageChange(pageNumber: number) {
+    if (this.table && pageNumber >= 1 && pageNumber <= this.totalPages) {
+      this.table.first = (pageNumber - 1) * this.table.rows;
+    }
+  }
 }
 

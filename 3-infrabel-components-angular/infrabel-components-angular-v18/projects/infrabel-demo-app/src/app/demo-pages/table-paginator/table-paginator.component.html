@@ -1,37 +1,69 @@
 <section class="demo-section">
   <h2 class="section-title">Navigation</h2>
   <demo-page-title subtitle></demo-page-title>
+  
+  <div class="section-box --large">
+      <p-table
+        #dt1
+        [columns]="cols"
+        [value]="cars"
+        [tableStyle]="{ 'min-width': '50rem', 'opacity': '0.4' }"
+        [paginator]="true"
+        [(first)]="first"
+        [(rows)]="rows"
+      >
+        <ng-template pTemplate="header" let-columns>
+          <tr>
+            @for(col of columns; track col) {
+              <th>{{ col.header }}</th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-car let-columns="columns">
+          <tr>
+            @for(col of columns; track col) {
+              <td>{{ car[col.field] }}</td>
+            }
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-paginator
+        [showFirstLastIcon]="true"
+        [showCurrentPageReport]="true"
+        [first]="first"
+        [rows]="rows"
+        [totalRecords]="cars.length"
+        (onPageChange)="onPaginatorChange($event)"
+        infPaginator
+        [table]="dt1"
+      >
+      </p-paginator>
+    </div>
 
+    
+  <h3 class="section-title --subtitle">Rows per page select</h3>
   <div class="section-box --large">
     <p-table
-      #dt
+      #dt2
       [columns]="cols"
       [value]="cars"
-      [tableStyle]="{ 'min-width': '50rem' }"
+      [tableStyle]="{ 'min-width': '50rem', 'opacity': '0.4' }"
       [paginator]="true"
-      [rows]="5"
-      [style]="{ 
-        opacity: '0.4',  
-    }"
+      [(first)]="first"
+      [(rows)]="rows"
+      [rowsPerPageOptions]="rowsPerPageOptions"
     >
-      <ng-template
-        pTemplate="header"
-        let-columns
-      >
+      <ng-template pTemplate="header" let-columns>
         <tr>
           @for(col of columns; track col) {
-          <th>{{ col.header }}</th>
+            <th>{{ col.header }}</th>
           }
         </tr>
       </ng-template>
-      <ng-template
-        pTemplate="body"
-        let-car
-        let-columns="columns"
-      >
+      <ng-template pTemplate="body" let-car let-columns="columns">
         <tr>
           @for(col of columns; track col) {
-          <td>{{ car[col.field] }}</td>
+            <td>{{ car[col.field] }}</td>
           }
         </tr>
       </ng-template>
@@ -39,11 +71,67 @@
     <p-paginator
       [showFirstLastIcon]="true"
       [showCurrentPageReport]="true"
+      [first]="first"
+      [rows]="rows"
+      [totalRecords]="cars.length"
+      [rowsPerPageOptions]="rowsPerPageOptions"
+      (onPageChange)="onPaginatorChange($event)"
       infPaginator
-      [table]="dt"
+      [table]="dt2"
     >
     </p-paginator>
   </div>
+
+  <h3 class="section-title --subtitle">Small top pagination</h3>
+  <div class="section-box --large">
+    <div class="flex align-items-center w-100 mb-m">
+      <h2 class="title-h4 mb-0">Table title</h2>
+      <inf-top-paginator
+        [currentPage]="currentPage"
+        [totalPages]="totalPages"
+        (pageChange)="onPageChange($event)"
+        class="ml-auto"
+      ></inf-top-paginator>
+    </div>
+    <p-table
+      #dt3
+      [columns]="cols"
+      [value]="cars"
+      [tableStyle]="{ 'min-width': '50rem', 'opacity': '0.4' }"
+      [paginator]="true"
+      [(first)]="first"
+      [(rows)]="rows"
+      [rowsPerPageOptions]="rowsPerPageOptions"
+    >
+      <ng-template pTemplate="header" let-columns>
+        <tr>
+          @for(col of columns; track col) {
+            <th>{{ col.header }}</th>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-car let-columns="columns">
+        <tr>
+          @for(col of columns; track col) {
+            <td>{{ car[col.field] }}</td>
+          }
+        </tr>
+      </ng-template>
+    </p-table>
+    <p-paginator
+      [showFirstLastIcon]="true"
+      [showCurrentPageReport]="true"
+      [first]="first"
+      [rows]="rows"
+      [totalRecords]="cars.length"
+      [rowsPerPageOptions]="rowsPerPageOptions"
+      (onPageChange)="onPaginatorChange($event)"
+      infPaginator
+      [table]="dt3"
+    >
+    </p-paginator>
+  </div>
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>
