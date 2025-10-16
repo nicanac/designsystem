@@ -1,0 +1,36 @@
+@if (isVisible) {
+  <p-messages [severity]="type" [closable]="false">
+    <ng-template pTemplate>
+
+      @if (showIcon || customIcon){
+        <i class="p-message-icon" [class]="iconClass"></i>
+      }
+
+      <div class="p-message-container">
+        <div class="p-message-content" [innerHTML]="message"></div>
+
+        @if (metaAction){
+          <p-button
+            [label]="metaAction.label"
+            [icon]="metaAction.icon"
+            [iconPos]="metaAction.iconPos === 'right' ? 'right' : 'left'"
+            [link]="true"
+            (onClick)="metaAction.onClick()"
+            styleClass="p-message-link">
+          </p-button>
+        }
+      </div>
+
+      @if (closable) {
+
+        <p-button
+          icon="far fa-close"
+          [text]="true"
+          (click)="onClose()"
+          aria-label="Close message"
+          styleClass="--small p-message-close"
+        ></p-button>
+      }
+    </ng-template>
+  </p-messages>
+}

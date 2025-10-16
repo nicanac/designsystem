@@ -32,6 +32,7 @@ export * from './lib/loader/loader.component';
 export * from './lib/menu-resources/models';
 export * from './lib/mega-menu/mega-menu.component';
 export * from './lib/mega-menu-mobile/mega-menu-mobile.component';
+export * from './lib/message/message.component';
 export * from './lib/nav/nav.component';
 export * from './lib/overlay/overlay.directive';
 export * from './lib/paginator/paginator.directive';

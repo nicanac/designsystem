@@ -38,6 +38,7 @@ import {
   ListComponent,
   LoaderSpinnerComponent,
   LogoPageComponent,
+  MessagesComponent,
   NotificationsPageComponent,
   PaginatorComponent,
   PopupDialogComponent,
@@ -484,6 +485,12 @@ export const indicatorsRoutes: Routes = [
     component: LoaderSpinnerComponent,
     title: 'Loader',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'loader-spinner.component'  },
+  },
+  {
+    path: 'messages',
+    component: MessagesComponent,
+    title: 'Messages',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'messages.component'  },
   },
   {
     path: 'progress-bar',

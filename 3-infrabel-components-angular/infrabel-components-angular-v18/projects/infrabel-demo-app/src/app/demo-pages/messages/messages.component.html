@@ -1,0 +1,152 @@
+<ng-container>
+  <section class="demo-section">
+    <h2 class="section-title">Messages Component</h2>
+
+    <h3 class="section-title --subtitle">Message Types</h3>
+    <div class="section-box">
+      <inf-message
+        message="Info message"
+        type="info">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Success message"
+        type="success">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Warning message"
+        type="warning">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Error message"
+        type="error">
+      </inf-message>
+    </div>
+
+    <h3 class="section-title --subtitle">Messages with icon</h3>
+    <div class="section-box">
+      <inf-message
+        message="Message with icon"
+        type="info"
+        [showIcon]="true">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Success message with icon"
+        type="success"
+        [showIcon]="true">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Warning with icon"
+        type="warning"
+        [showIcon]="true">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Error message with icon"
+        type="error"
+        [showIcon]="true">
+      </inf-message>
+    </div>
+
+    <h3 class="section-title --subtitle">Messages With Custom Icons</h3>
+    <div class="section-box">
+      <inf-message
+        message="Message with custom user icon"
+        type="info"
+        customIcon="fa fa-user">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Message with custom pen icon"
+        type="success"
+        customIcon="fa fa-pen">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Message with custom bell icon"
+        type="warning"
+        customIcon="fa fa-bell">
+      </inf-message>
+    </div>
+
+    <h3 class="section-title --subtitle">Closable Messages</h3>
+    <div class="section-box">
+      <inf-message
+        message="This message can be closed by <b>clicking the X button</b>"
+        type="info"
+        [closable]="true">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="This warning can be dismissed"
+        type="warning"
+        [closable]="true">
+      </inf-message>
+    </div>
+
+    <h3 class="section-title --subtitle">Messages With Action Button</h3>
+    <div class="section-box">
+      <inf-message
+        message="File deleted successfully"
+        type="success"
+        [metaAction]="openAction">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="New notification available"
+        type="info"
+        [metaAction]="viewAction">
+      </inf-message>
+    </div>
+
+    <div class="section-box">
+      <inf-message
+        message="Connection failed"
+        type="error"
+        [metaAction]="retryAction">
+      </inf-message>
+    </div>
+
+    <h3 class="section-title --subtitle">Complex Examples</h3>
+    <div class="section-box --large">
+      <div class="w-100">
+        <inf-message
+          message="Custom styled message with all features enabled"
+          type="warning"
+          customIcon="fa fa-exclamation-circle"
+          [closable]="true"
+          [metaAction]="viewAction">
+        </inf-message>
+      </div>
+    </div>
+
+    <h3 class="section-title --subtitle">Source Code</h3>
+    <div class="section-box --large p-0 bg-transparent border-transparent">
+      <inf-demo-page-source-component></inf-demo-page-source-component>
+    </div>
+  </section>
+</ng-container>

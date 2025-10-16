@@ -1,0 +1,12 @@
+// Logo Theme colors
+// ----------------------------------------------------------------
+$theme-colors: map-extend(
+    (
+    'message-bg': (
+        'light': var(--color-blue-100),
+        'dark': var(--color-grey-800),
+    ),
+  ),
+  $theme-colors
+);
+
