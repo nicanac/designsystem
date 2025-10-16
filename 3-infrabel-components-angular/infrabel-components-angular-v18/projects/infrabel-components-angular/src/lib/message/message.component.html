@@ -1,0 +1,37 @@
+<p-messages *ngIf="isVisible" [severity]="type" [closable]="false">
+  <ng-template pTemplate>
+    <div class="flex align-items-center w-full">
+      <span *ngIf="showIcon" class="p-message-icon">
+        <i [class]="iconClass"></i>
+      </span>
+
+      <span class="ml-2 flex-grow-1">{{ message }}</span>
+
+      <button
+        *ngIf="metaAction"
+        class="ml-3 p-link"
+        style="border: none; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline;"
+        (click)="metaAction.onClick()">
+
+        <i *ngIf="metaAction.icon && metaAction.iconPlacement === 'before'"
+           [class]="metaAction.icon"
+           class="mr-1"></i>
+
+        <span>{{ metaAction.label }}</span>
+
+        <i *ngIf="metaAction.icon && metaAction.iconPlacement === 'after'"
+           [class]="metaAction.icon"
+           class="ml-1"></i>
+      </button>
+
+      <button
+        *ngIf="closable"
+        class="p-message-close p-link ml-2"
+        type="button"
+        (click)="onClose()"
+        aria-label="Close">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+  </ng-template>
+</p-messages>
