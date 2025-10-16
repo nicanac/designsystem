@@ -13,6 +13,32 @@ echo ""
 
 BASE_DIR=$(pwd)
 
+function ensure_node_version() {
+  if ! command -v node >/dev/null 2>&1; then
+    echo "Error: Node.js is not installed. Please install a version between 20.0 and 20.99." >&2
+    exit 1
+  fi
+
+  local raw_version
+  raw_version=$(node --version 2>/dev/null | sed 's/^v//')
+  local major minor
+  major=${raw_version%%.*}
+  minor=${raw_version#*.}
+  minor=${minor%%.*}
+
+  if [ "$major" != "20" ]; then
+    echo "Error: Node.js version $raw_version detected. Please use a version between 20.0 and 20.99." >&2
+    exit 1
+  fi
+
+  if [ "$minor" -gt 99 ]; then
+    echo "Error: Node.js version $raw_version detected. Please use a version between 20.0 and 20.99." >&2
+    exit 1
+  fi
+
+  echo ">> Node.js version $raw_version detected"
+}
+
 function ensure_dependencies() {
   local directory="$1"
   local package_json="$directory/package.json"
@@ -36,6 +62,41 @@ function ensure_dependencies() {
   fi
 }
 
+# Ensure vsts-npm-auth is installed and .npmrc is present for private feed auth
+function ensure_npm_auth() {
+  local pkg_dir="$BASE_DIR/3-infrabel-components-angular/infrabel-components-angular-v18"
+  local npmrc_file="$pkg_dir/.npmrc"
+
+  # Install vsts-npm-auth globally if missing
+  if ! command -v vsts-npm-auth >/dev/null 2>&1; then
+    echo ">> Installing vsts-npm-auth globally"
+    npm i -g vsts-npm-auth || echo "Warning: failed to install vsts-npm-auth (you may need to run this script with sufficient privileges)"
+  else
+    echo ">> vsts-npm-auth already installed"
+  fi
+
+  # Create or ensure .npmrc contains required lines
+  if [ ! -f "$npmrc_file" ] || ! grep -q "@infrabel:registry" "$npmrc_file"; then
+    echo ">> Creating/updating $npmrc_file with Infrabel registry settings"
+    mkdir -p "$(dirname "$npmrc_file")"
+    cat > "$npmrc_file" <<'NPMRC'
+@infrabel:registry=https://pkgs.dev.azure.com/INFRABEL/a1831-ds/_packaging/a1831-dsv3-feed/npm/registry/
+registry=https://registry.npmjs.org/
+@infrabel:always-auth=true
+NPMRC
+  else
+    echo ">> .npmrc already contains Infrabel registry settings"
+  fi
+
+  # Attempt to generate token (idempotent). Do not fail the whole script if this step fails.
+  if [ -x "$(command -v vsts-npm-auth)" ]; then
+    echo ">> Running vsts-npm-auth to generate authentication token"
+    (cd "$pkg_dir" && vsts-npm-auth -config .npmrc) || echo "Warning: vsts-npm-auth failed (check your network/credentials)"
+  else
+    echo "Warning: vsts-npm-auth not available to run token generation"
+  fi
+}
+
 function ensure_build_artifact() {
   local directory="$1"
   local artifact="$2"
@@ -56,6 +117,12 @@ function new_tab() {
     -e "do script \"printf '\\e]1;$tab_name\\a'; $command\" in front window" \
     -e "end tell" > /dev/null
 }
+
+# Verify Node.js version before proceeding
+ensure_node_version
+
+# Ensure npm authentication is configured
+ensure_npm_auth
 
 # Ensure workspace dependencies are ready
 ensure_dependencies "$BASE_DIR"
