@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { Table, TableModule } from 'primeng/table';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
@@ -24,6 +24,8 @@ import {
 })
 export class TablePaginatorComponent {
   @ViewChild('dt') table!: Table;
+  first = 0;
+  rows = 5;
 
   rowsPerPageOptions = [5, 10, 20, 30];
 
@@ -67,6 +69,8 @@ export class TablePaginatorComponent {
     { field: 'color', header: 'Color' },
   ];
 
+  constructor(private cdr: ChangeDetectorRef) {}
+
   get currentPage(): number {
     return this.table ? Math.floor(this.table.first / this.table.rows) + 1 : 1;
   }
@@ -78,9 +82,17 @@ export class TablePaginatorComponent {
   }
 
   onPageChange(pageNumber: number) {
-    if (this.table && pageNumber >= 1 && pageNumber <= this.totalPages) {
-      this.table.first = (pageNumber - 1) * this.table.rows;
+    if (pageNumber >= 1 && pageNumber <= this.totalPages) {
+      this.first = (pageNumber - 1) * this.rows;
+      this.cdr.detectChanges();
     }
   }
+
+  onPaginatorChange(event: any) {
+    this.first = event.first;
+    this.rows = event.rows;
+    this.cdr.detectChanges();
+  }
+
 }
 
