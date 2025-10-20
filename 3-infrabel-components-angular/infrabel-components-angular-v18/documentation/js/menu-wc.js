@@ -153,6 +153,9 @@ customElements.define('compodoc-menu', class extends HTMLElement {
                                 <a href="components/CircleStepperComponent.html" data-type="entity-link" >CircleStepperComponent</a>
                             </li>
                             <li class="link">
+                                <a href="components/DataTagComponent.html" data-type="entity-link" >DataTagComponent</a>
+                            </li>
+                            <li class="link">
                                 <a href="components/DefaultErrorPageComponent.html" data-type="entity-link" >DefaultErrorPageComponent</a>
                             </li>
                             <li class="link">

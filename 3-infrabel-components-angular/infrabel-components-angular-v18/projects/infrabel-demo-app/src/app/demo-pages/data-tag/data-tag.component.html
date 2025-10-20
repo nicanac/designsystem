@@ -1,0 +1,34 @@
+<section class="demo-section">
+  <h2 class="section-title">Indicators</h2>
+  <demo-page-title subtitle></demo-page-title>
+  <div class="section-box">
+    <inf-data-tag
+    [unsafeHtmlContent]="text"
+    >
+    </inf-data-tag>
+    </div>
+  <div class="section-box">
+    <inf-data-tag
+    [icon]="'fas fa-icons'"
+    [unsafeHtmlContent]="text"
+    >
+    </inf-data-tag>  
+  </div>
+  <div class="section-box">
+    <inf-data-tag
+    [unsafeHtmlContent]="longText"
+    > 
+    </inf-data-tag>  
+  </div>
+    <div class="section-box">
+    <inf-data-tag
+    [icon]="'fa-regular fa-circle-info'"
+    [unsafeHtmlContent]="longText"
+    > 
+    </inf-data-tag>  
+  </div>
+  <h3 class="section-title --subtitle">Source Code</h3>
+  <div class="section-box --large p-0 bg-transparent border-transparent">
+    <inf-demo-page-source-component></inf-demo-page-source-component>
+  </div>
+</section>

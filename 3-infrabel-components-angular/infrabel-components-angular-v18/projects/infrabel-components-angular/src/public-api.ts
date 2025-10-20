@@ -86,4 +86,4 @@ export * from './lib/error-page/inf-error-page.component';
 export * from './lib/error-page/model/error-data.model';
 export * from './lib/table-action/inf-table-action.component';
 export * from './lib/table-header/table-header.component';
-
+export * from './lib/data-tag/data-tag.component';
