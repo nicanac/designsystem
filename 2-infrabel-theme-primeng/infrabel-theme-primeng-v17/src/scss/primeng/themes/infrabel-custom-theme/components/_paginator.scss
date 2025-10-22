@@ -66,4 +66,46 @@ p-paginator {
         }
     }
 
+
+    .p-paginator-first,
+    .p-paginator-prev,
+    .p-paginator-next,
+    .p-paginator-last {
+
+        .p-icon-wrapper {
+            display: none;
+        }
+
+        &::before {
+            font-family: "Font Awesome 6 Pro";
+            font-size: var(--fz-text-s);
+        }
+    }
+
+    .p-paginator-first::before {
+    content: "\f323"; /* fa-angle-double-left */
+    
+    }
+
+    .p-paginator-prev::before {
+    content: "\f053"; /* fa-angle-left */
+    }
+
+    .p-paginator-next::before {
+    content: "\f054"; /* fa-angle-right */
+    }
+
+    .p-paginator-last::before {
+    content: "\f324"; /* fa-angle-double-right */
+    }
+}
+
+.p-paginator--small {
+    .p-inputtext {
+        min-width: auto;
+        width: 4.8rem;
+        text-align: center;
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+    }
 }

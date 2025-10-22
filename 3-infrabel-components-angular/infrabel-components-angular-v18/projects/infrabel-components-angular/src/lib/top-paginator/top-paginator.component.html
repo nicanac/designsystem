@@ -1,32 +1,33 @@
-<div class="top-paginator">
-  <button
-    class="p-paginator-prev p-paginator-element p-link"
-    [disabled]="isPreviousDisabled"
-    (click)="goToPage(currentPage - 1)"
-    type="button"
-  >
-    <i class="fa fa-chevron-left"></i>
-  </button>
-
-  <div class="paginator-input-container">
-    <input
-      type="number"
-      [value]="currentPage"
-      [min]="1"
-      [max]="totalPages"
-      [disabled]="disabled"
-      (keyup.enter)="onInputPageChange($event)"
-      (blur)="onInputPageChange($event)"
-    />
-    <span>/ {{ totalPages }}</span>
+<div class="p-paginator p-paginator--small">
+  <div class="p-paginator-element-list flex align-items-center gap-s">
+    <p-button
+      [disabled]="isPreviousDisabled"
+      (onClick)="goToPage(currentPage - 1)"
+      styleClass="p-paginator-prev p-paginator-element"
+      aria-label="Previous"
+    ></p-button>
+  
+    <div class="paginator-input-container flex align-items-center gap-s">
+      <p-inputNumber
+        [(ngModel)]="currentPage"
+        [min]="1"
+        [max]="totalPages"
+        [disabled]="disabled"
+        [showButtons]="false"
+        [useGrouping]="false"
+        (onBlur)="onInputPageChange($event)"
+        (onKeyDown.enter)="onInputPageChange($event)"
+        inputId="page-input"
+        styleClass="paginator-input"
+      />
+      <span class="flex-shrink-0">/ {{ totalPages }}</span>
+    </div>
+  
+    <p-button
+      [disabled]="isNextDisabled"
+      (onClick)="goToPage(currentPage + 1)"
+      styleClass="p-paginator-next p-paginator-element"
+      aria-label="Next"
+    ></p-button>
   </div>
-
-  <button
-    class="p-paginator-next p-paginator-element p-link"
-    [disabled]="isNextDisabled"
-    (click)="goToPage(currentPage + 1)"
-    type="button"
-  >
-    <i class="fa fa-chevron-right"></i>
-  </button>
 </div>

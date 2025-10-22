@@ -1,9 +1,16 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { InputNumberModule } from 'primeng/inputnumber';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'inf-top-paginator',
   standalone: true,
-  imports: [],
+  imports: [
+    ButtonModule,
+    FormsModule,  
+    InputNumberModule
+  ],
   templateUrl: './top-paginator.component.html',
   styleUrl: './top-paginator.component.scss'
 })
