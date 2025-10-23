@@ -155,44 +155,17 @@
 
 
 
-
-// Sortable Js
-.sortable-fallback {
-    // display: flex;
-    // justify-content: flex-start;
-    // align-items: center;
-    // padding: 1rem var(--spacing-l);
-    background: var(--theme-surface);
-    border: solid 1px var(--theme-border);
-    border-radius: var(--radius-s);
-    opacity: 1 !important;
-    border: solid red 2px !important;
-    
-    & > * {
-        
-        border: solid green 2px !important;
-
-          & > * {
-        
-        border: solid purple 2px !important;
-    }
-    }
-
-    // min-width: 1000px;
-    // cursor: grabbing;
-
-    // td,
-    // & > * {
-    //     display: inline-block !important;
-    // }
-}
-
-
-.table-warning {
-    border: solid red !important;
-}
+//  Sortabke JS 
 .sortable-chosen {
-opacity: .2;
+    opacity: 1;
+    
+    &:not(.sortable-ghost) td::before {
+        background-color: var(--theme-surface-100-2);
+    }
+
+    &.sortable-ghost {
+    opacity: .3;
+    }
 }
 
 .sortable-drop-indicator {
