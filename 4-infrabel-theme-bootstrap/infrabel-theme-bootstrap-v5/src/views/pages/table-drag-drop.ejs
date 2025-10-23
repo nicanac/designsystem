@@ -1,1 +1,144 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+      Tables
+    </h1>
+    <h2 class="section-title --subtitle">
+      Table Drag and drop
+    </h2>
+    <div class="section-box --extended --transparent">
+                
+        <div class="flex justify-content-end w-100">
+
+        <div class="table-wrapper">
+            <table id="s" class="table">
+                <thead>
+                    <tr>
+                        <th class="cell--shrink"></th>
+                        <th>Product</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Time</th>
+                        <th>Participants</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                 <tbody data-js="sortable">
+                    <% data.users.forEach(function(user) { %>
+                    <tr>
+                        <td class="cell--shrink">
+                            <button class="table-reorder-handle fas fa-grip-vertical" data-sortable="handle"></button>
+                        </td>
+                        <td>
+                            <strong><%= user.prod %></strong> <br>
+                            <small><%= user.loc %></small>
+                        </td>
+                        <td><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td><%= user.loc %></td>
+                        <td>
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class="cell--shrink">
+                            <div class="flex-align-center gap-l">
+                                <button class="btn btn-secondary">Button</button>
+                                <button class="btn btn-primary">Button</button>
+                            </div>
+                        </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+    <script>
+    const sortables = document.querySelectorAll('[data-js="sortable"]');
+    sortables.forEach((sortable) => {
+        // Création de la ligne d’indication
+        const dropIndicator = document.createElement('tr');
+        const dropCell = document.createElement('td');
+        dropCell.setAttribute('colspan', '100%'); // couvre toutes les colonnes
+        dropIndicator.className = 'sortable-drop-indicator';
+        dropIndicator.appendChild(dropCell);
+
+       new Sortable(sortable, {
+            handle: '[data-sortable="handle"]',
+            animation: 150,
+            forceFallback: true,           // désactive la ghost image native
+            fallbackClass: 'sortable-fallback', // style du clone personnalisé
+            chosenClass: 'sortable-chosen',     // style de la ligne originale
+            fallbackOnBody: true,          // évite les bugs d'overflow
+
+            onStart: (evt) => {
+                const clone = evt.clone;
+                const originalRow = evt.item;
+
+                // Largeur totale de la ligne
+                clone.style.width = originalRow.offsetWidth + 'px';
+                
+                // Copier la largeur exacte de chaque cellule
+                const originalCells = originalRow.querySelectorAll('td');
+                const cloneCells = clone.querySelectorAll('td');
+
+                originalCells.forEach((cell, i) => {
+                    if (cloneCells[i]) {
+                    cloneCells[i].style.width = cell.offsetWidth + 'px';
+                    cloneCells[i].style.boxSizing = 'border-box'; // pour inclure padding/border
+                    }
+                });
+
+                // Style visuel
+                clone.classList.add('sortable-fallback');
+                clone.style.opacity = '0.9';
+                clone.style.cursor = 'grabbing';
+            },
+            onMove: (evt) => {
+            const tbody = evt.from;
+            const item = evt.dragged;
+            const mouseY = evt.originalEvent.clientY;
+            const rows = [...tbody.querySelectorAll('tr')]
+                .filter(tr => tr !== item && tr !== dropIndicator);
+
+            if (dropIndicator.parentElement) {
+                dropIndicator.parentElement.removeChild(dropIndicator);
+            }
+
+            // Position basée sur la moitié du <tr>
+            const target = rows.find(tr => {
+                const rect = tr.getBoundingClientRect();
+                const middle = rect.top + rect.height / 2;
+                return mouseY < middle;
+            });
+
+            if (target) {
+                tbody.insertBefore(dropIndicator, target);
+            } else {
+                tbody.appendChild(dropIndicator);
+            }
+
+            return false; // bloque le réarrangement visuel
+            },
+            onEnd: (evt) => {
+            const tbody = evt.from;
+            const item = evt.item;
+            if (dropIndicator.parentElement) {
+                tbody.insertBefore(item, dropIndicator);
+                dropIndicator.remove();
+            }
+            }
+        });
+        })
+        
+    </script>

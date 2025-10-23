@@ -59,6 +59,10 @@
             }
         }
     }
+
+    .table-reorder-handle {
+        @include make-table-row-reorder-handle;
+    }
 }
 
 .table {
@@ -148,3 +152,5 @@
         transform: scaleY(-1);
     }
 } 
+
+

@@ -103,7 +103,7 @@ const routes = [
     { route: '/listbox', title: 'Listbox', page: 'pages/listbox' },
     { route: '/table', title: 'Table', page: 'pages/table', data: {users, product_data} },
     { route: '/table-bulk-actions', title: 'Table Bulk Actions', page: 'pages/table-bulk-actions', data: {users} },
-    { route: '/table-drag-drop', title: 'Table Drag Drop', page: 'pages/table-drag-drop' },
+    { route: '/table-drag-drop', title: 'Table Drag Drop', page: 'pages/table-drag-drop', data: {users} },
     { route: '/table-filters', title: 'Table Filters', page: 'pages/table-filters' },
     { route: '/table-styles', title: 'Table Styles', page: 'pages/table-styles', data: {users} },
     { route: '/accordion', title: 'Accordion', page: 'pages/accordion' },
