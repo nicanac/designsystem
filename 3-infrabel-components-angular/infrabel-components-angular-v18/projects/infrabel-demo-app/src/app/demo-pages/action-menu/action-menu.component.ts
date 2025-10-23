@@ -30,7 +30,7 @@ import { DemoPageSourceComponent } from 'src/app/demo-page-source-component/demo
 export class DemoActionMenuComponent {
   inputSwitchChecked: false;
   inputSwitchChecked2: false;
-    items: InfMenuItem[] = [];
+  items: InfMenuItem[] = [];
   smallItems: InfMenuItem[] = [];
 
   constructor() {

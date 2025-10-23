@@ -1,7 +1,8 @@
 .select-button-group {
     @include make-view-toggle-container;
     
-    input[type="radio"] {
+    input[type="radio"],
+    input[type="checkbox"] {
         @include v-hidden;
     }
 }
