@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, ViewChild } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { PaginatorModule } from 'primeng/paginator';
 import { Table, TableModule } from 'primeng/table';
 import { PaginatorDirective } from '../../../../../infrabel-components-angular/src/public-api';
@@ -23,9 +23,18 @@ import {
   styleUrl: './table-paginator.component.scss',
 })
 export class TablePaginatorComponent {
-  @ViewChild('dt') table!: Table;
-  first = 0;
-  rows = 5;
+  @ViewChild('dt1') table1!: Table;
+  @ViewChild('dt2') table2!: Table;
+  @ViewChild('dt3') table3!: Table;
+
+  first1 = 0;
+  rows1 = 5;
+
+  first2 = 0;
+  rows2 = 5;
+
+  first3 = 0;
+  rows3 = 5;
 
   rowsPerPageOptions = [5, 10, 20, 30];
 
@@ -69,29 +78,26 @@ export class TablePaginatorComponent {
     { field: 'color', header: 'Color' },
   ];
 
-  constructor(private cdr: ChangeDetectorRef) {}
-
-  get currentPage(): number {
-    return this.table ? Math.floor(this.table.first / this.table.rows) + 1 : 1;
+  getCurrentPage(table: Table): number {
+    return table ? Math.floor(table.first / table.rows) + 1 : 1;
   }
 
-  get totalPages(): number {
-    return this.table
-      ? Math.ceil(this.table.totalRecords / this.table.rows)
-      : Math.ceil(this.cars.length / 5);
+  getTotalPages(table: Table, rows: number): number {
+    return table
+      ? Math.ceil(table.totalRecords / table.rows)
+      : Math.ceil(this.cars.length / rows);
   }
 
-  onPageChange(pageNumber: number) {
-    if (pageNumber >= 1 && pageNumber <= this.totalPages) {
-      this.first = (pageNumber - 1) * this.rows;
-      this.cdr.detectChanges();
+  onPageChange(table: Table, pageNumber: number, firstVar: 'first1' | 'first2' | 'first3', rowsVar: 'rows1' | 'rows2' | 'rows3') {
+    const totalPages = this.getTotalPages(table, this[rowsVar]);
+    if (pageNumber >= 1 && pageNumber <= totalPages) {
+      this[firstVar] = (pageNumber - 1) * this[rowsVar];
     }
   }
 
-  onPaginatorChange(event: any) {
-    this.first = event.first;
-    this.rows = event.rows;
-    this.cdr.detectChanges();
+  onPaginatorChange(event: any, firstVar: 'first1' | 'first2' | 'first3', rowsVar: 'rows1' | 'rows2' | 'rows3') {
+    this[firstVar] = event.first;
+    this[rowsVar] = event.rows;
   }
 
 }
