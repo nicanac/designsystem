@@ -73,37 +73,11 @@
         dropIndicator.className = 'sortable-drop-indicator';
         dropIndicator.appendChild(dropCell);
 
-       new Sortable(sortable, {
+        new Sortable(sortable, {
             handle: '[data-sortable="handle"]',
             animation: 150,
-            forceFallback: true,           // désactive la ghost image native
-            fallbackClass: 'sortable-fallback', // style du clone personnalisé
-            chosenClass: 'sortable-chosen',     // style de la ligne originale
-            fallbackOnBody: true,          // évite les bugs d'overflow
-
-            onStart: (evt) => {
-                const clone = evt.clone;
-                const originalRow = evt.item;
-
-                // Largeur totale de la ligne
-                clone.style.width = originalRow.offsetWidth + 'px';
-                
-                // Copier la largeur exacte de chaque cellule
-                const originalCells = originalRow.querySelectorAll('td');
-                const cloneCells = clone.querySelectorAll('td');
-
-                originalCells.forEach((cell, i) => {
-                    if (cloneCells[i]) {
-                    cloneCells[i].style.width = cell.offsetWidth + 'px';
-                    cloneCells[i].style.boxSizing = 'border-box'; // pour inclure padding/border
-                    }
-                });
-
-                // Style visuel
-                clone.classList.add('sortable-fallback');
-                clone.style.opacity = '0.9';
-                clone.style.cursor = 'grabbing';
-            },
+            fallbackOnBody: false,
+           
             onMove: (evt) => {
             const tbody = evt.from;
             const item = evt.dragged;
@@ -111,34 +85,40 @@
             const rows = [...tbody.querySelectorAll('tr')]
                 .filter(tr => tr !== item && tr !== dropIndicator);
 
-            if (dropIndicator.parentElement) {
-                dropIndicator.parentElement.removeChild(dropIndicator);
-            }
-
-            // Position basée sur la moitié du <tr>
+            // Trouve la ligne sous la souris
             const target = rows.find(tr => {
-                const rect = tr.getBoundingClientRect();
-                const middle = rect.top + rect.height / 2;
-                return mouseY < middle;
+            const rect = tr.getBoundingClientRect();
+            const middle = rect.top + rect.height / 2;
+            return mouseY < middle;
             });
 
+            // Supprime toute ancienne ligne d’indicateur
+            if (dropIndicator.parentElement) dropIndicator.parentElement.removeChild(dropIndicator);
+
+            // Insère la ligne d’indication
             if (target) {
                 tbody.insertBefore(dropIndicator, target);
             } else {
                 tbody.appendChild(dropIndicator);
             }
 
-            return false; // bloque le réarrangement visuel
+            return false; // Empêche le tri visuel
             },
             onEnd: (evt) => {
-            const tbody = evt.from;
-            const item = evt.item;
-            if (dropIndicator.parentElement) {
-                tbody.insertBefore(item, dropIndicator);
-                dropIndicator.remove();
-            }
+                const tbody = evt.from;
+                const item = evt.item;
+
+                // Insère l’élément à la place de la ligne d’indicateur
+                if (dropIndicator.parentElement) {
+                    tbody.insertBefore(item, dropIndicator);
+                    dropIndicator.remove();
+                }
+
+                console.log('Nouvel ordre appliqué.');
             }
         });
+
+
         })
         
     </script>

@@ -348,34 +348,3 @@
         background-color: transparent;
     }
 }
-
-
-// Sortable Js
-  .sortable-fallback {
-    opacity: 1;
-    cursor: grabbing;
-  }
-
-  /* Surligne la ligne sélectionnée */
-  .sortable-chosen {
-    opacity: .2;
-  }
-
-.sortable-drop-indicator {
-    td {
-        height: 3px;
-        padding: 0;
-
-        &::after {
-            display: none;
-        }
-
-        &::before {
-                content: "";
-                background-color: var(--theme-primary);
-                height: 1px;
-                border: none;
-                top: 1px;
-        }
-    }
-}

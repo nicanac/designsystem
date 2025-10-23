@@ -154,3 +154,64 @@
 } 
 
 
+
+
+// Sortable Js
+.sortable-fallback {
+    // display: flex;
+    // justify-content: flex-start;
+    // align-items: center;
+    // padding: 1rem var(--spacing-l);
+    background: var(--theme-surface);
+    border: solid 1px var(--theme-border);
+    border-radius: var(--radius-s);
+    opacity: 1 !important;
+    border: solid red 2px !important;
+    
+    & > * {
+        
+        border: solid green 2px !important;
+
+          & > * {
+        
+        border: solid purple 2px !important;
+    }
+    }
+
+    // min-width: 1000px;
+    // cursor: grabbing;
+
+    // td,
+    // & > * {
+    //     display: inline-block !important;
+    // }
+}
+
+
+.table-warning {
+    border: solid red !important;
+}
+.sortable-chosen {
+opacity: .2;
+}
+
+.sortable-drop-indicator {
+    td {
+        height: 3px;
+        padding: 0;
+
+        &::after {
+            display: none;
+        }
+
+        &::before {
+                content: "";
+                background-color: var(--theme-primary);
+                height: 1px;
+                border: none;
+                top: 1px;
+        }
+    }
+}
+
+
