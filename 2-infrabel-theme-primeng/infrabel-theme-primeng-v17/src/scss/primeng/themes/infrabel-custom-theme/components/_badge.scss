@@ -21,4 +21,26 @@ p-badge {
         top: .6rem;
         right: .4rem;
     }
+
+    &-success {
+        background-color: var(--theme-functional-success);
+    }
+
+    &-info {
+        background-color: var(--theme-functional-info);
+    }
+
+    &-warn,
+    &-warning {
+        background-color: var(--theme-functional-warning);
+    }
+
+    &-danger,
+    &-error {
+        background-color: var(--theme-functional-error);
+    }
+
+    &.bg-grey {
+        background-color: var(--theme-text-muted) !important;
+    }
 }

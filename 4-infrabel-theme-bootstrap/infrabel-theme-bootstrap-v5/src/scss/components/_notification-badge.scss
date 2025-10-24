@@ -10,4 +10,8 @@
         transform-origin: 100% 0;
         margin: 0;
     }
+
+    &.bg-grey {
+        background-color: var(--theme-text-muted) !important;
+    }
 }
