@@ -5,13 +5,19 @@
   left: var(--trigger-position-left) !important;
   transform: translateX(calc(-50% + (#{var(--trigger-size)} / 2))) !important;
   
+  @include dropdown-pin; 
+
   &--right {
+    --offsetX : var(--spacing-l);
     left: calc(#{var(--trigger-position-left)} + #{var(--trigger-size)}) !important;
-    transform: translateX(-100%) !important;
+    transform: translateX(calc(-100% + #{'var(--offsetX)'})) !important;
+    @include dropdown-pin('right'); 
   }
   
   &--left {
-    transform: translateX(0) !important;
+    --offsetX : var(--spacing-l);
+   transform: translateX(calc(-1 * var(--offsetX))) !important;
+    @include dropdown-pin('left'); 
   }
 
 
@@ -30,6 +36,11 @@
 
   &.p-overlaypanel--small {
     width: auto;
+
+    &.p-overlaypanel--right,
+    &.p-overlaypanel--left {
+      --offsetX : 0px;
+    }
 
     &::before {
       display: none;
@@ -222,9 +233,6 @@
 }
 
 .p-overlaypanel {
-  // Arrow
-  @include dropdown-pin; 
-
   // Overlaypanel used for Calendar
   ////////////////////////////
   &.p-overlaypanel--calendar {
