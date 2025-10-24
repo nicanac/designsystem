@@ -1,25 +1,26 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MessagesModule } from 'primeng/messages';
+import { Button } from 'primeng/button';
 import { PrimeTemplate } from 'primeng/api';
 import { NgIf } from '@angular/common';
 
 export interface MetaAction {
   label: string;
   icon?: string;
-  iconPlacement?: 'before' | 'after';
+  iconPos?: 'left' | 'right';
   onClick: () => void;
 }
 
 @Component({
   selector: 'inf-message',
   standalone: true,
-  imports: [MessagesModule, PrimeTemplate, NgIf],
+  imports: [MessagesModule, PrimeTemplate, NgIf, Button],
   templateUrl: './message.component.html',
   styleUrl: './message.component.scss',
 })
 export class MessageComponent {
   @Input({ required: true }) message!: string;
-  @Input() type: 'info' | 'error' | 'warn' | 'success' = 'info';
+  @Input() type: 'info' | 'error' | 'warning' | 'success' = 'info';
   @Input() showIcon = true;
   @Input() customIcon?: string;
   @Input() closable = false;
@@ -37,13 +38,13 @@ export class MessageComponent {
 
     switch (this.type) {
       case 'info':
-        return 'fa fa-info-circle';
+        return 'fa fa-circle-info';
       case 'success':
-        return 'fa fa-check-circle';
-      case 'warn':
-        return 'fa fa-exclamation-triangle';
+        return 'fa fa-circle-check';
+      case 'warning':
+        return 'fa fa-triangle-exclamation';
       case 'error':
-        return 'fa fa-times-circle';
+        return 'fa fa-octagon-exclamation';
       default:
         return 'fa fa-info-circle';
     }

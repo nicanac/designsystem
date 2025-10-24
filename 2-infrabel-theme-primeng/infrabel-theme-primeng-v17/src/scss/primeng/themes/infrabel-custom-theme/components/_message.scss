@@ -1,0 +1,72 @@
+.p-message {
+    --message-color : var(--theme-primary);
+    margin: 0;
+    color: var(--message-color);
+    border: solid currentColor 1px;
+    background: var(--theme-message-bg);
+    border-radius: var(--radius-m);
+
+
+    .p-message-icon {
+        color: var(--message-color);
+        width: 18px;
+        text-align: center;
+        margin-right: var(--spacing-s);
+
+    }
+
+    &.p-message-warning {
+        --message-color : var(--theme-functional-warning);
+        background: var(--theme-functional-warning-muted);
+    }
+    &.p-message-success {
+        --message-color : var(--theme-functional-success);
+        background: var(--theme-functional-success-muted);
+    }
+    &.p-message-error {
+        --message-color : var(--theme-functional-error);
+        background: var(--theme-functional-error-muted);
+    }
+}
+
+.p-message-wrapper {
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: var(--spacing-m);
+    padding-right: var(--spacing-m);
+
+    &:has(.p-message-close) {
+        padding-right: var(--spacing-xs);
+    }
+}
+
+.p-message-container {
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-xs) var(--spacing-xl);
+    padding-top: var(--spacing-s);
+    padding-bottom: var(--spacing-s);
+
+    p-button {
+      margin-top: .1rem;  
+      display: inline-flex;
+    }
+}
+
+.p-message-icon {
+    margin: 0;
+}
+
+.p-message-link {
+    white-space: nowrap;
+}
+
+.p-message-close {
+    color: var(--theme-text);
+    margin-left: var(--spacing-s);
+}

@@ -12,21 +12,21 @@
 
     <div class="section-box">
       <inf-message
-        message="Operation completed successfully!"
+        message="Operation completed successfully"
         type="success">
       </inf-message>
     </div>
 
     <div class="section-box">
       <inf-message
-        message="Warning: Please review your input"
-        type="warn">
+        message="Please review your input"
+        type="warning">
       </inf-message>
     </div>
 
     <div class="section-box">
       <inf-message
-        message="Error: Something went wrong"
+        message="Something went wrong"
         type="error">
       </inf-message>
     </div>
@@ -68,7 +68,7 @@
     <div class="section-box">
       <inf-message
         message="Message with custom bell icon"
-        type="warn"
+        type="warning"
         customIcon="fa fa-bell">
       </inf-message>
     </div>
@@ -85,7 +85,7 @@
     <div class="section-box">
       <inf-message
         message="This warning can be dismissed"
-        type="warn"
+        type="warning"
         [closable]="true">
       </inf-message>
     </div>
@@ -117,14 +117,16 @@
     </div>
 
     <h3 class="section-title --subtitle">Complex Examples</h3>
-    <div class="section-box">
-      <inf-message
-        message="Custom styled message with all features enabled"
-        type="warn"
-        customIcon="fa fa-exclamation-circle"
-        [closable]="true"
-        [metaAction]="viewAction">
-      </inf-message>
+    <div class="section-box --large">
+      <div class="w-100">
+        <inf-message
+          message="Custom styled message with all features enabled"
+          type="warning"
+          customIcon="fa fa-exclamation-circle"
+          [closable]="true"
+          [metaAction]="viewAction">
+        </inf-message>
+      </div>
     </div>
 
     <h3 class="section-title --subtitle">Source Code</h3>

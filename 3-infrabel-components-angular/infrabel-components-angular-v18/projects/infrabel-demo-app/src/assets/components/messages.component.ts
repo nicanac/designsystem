@@ -17,7 +17,7 @@ export class MessagesComponent {
   openAction: MetaAction = {
     label: 'Open',
     icon: 'fa fa-folder-open',
-    iconPlacement: 'before',
+    iconPos: 'left',
     onClick: () => {
       console.log('Open clicked!');
       alert('Open action triggered');
@@ -27,7 +27,7 @@ export class MessagesComponent {
   viewAction: MetaAction = {
     label: 'View Details',
     icon: 'fa fa-arrow-right',
-    iconPlacement: 'after',
+    iconPos: 'right',
     onClick: () => {
       console.log('View details clicked!');
       alert('View details action triggered');
