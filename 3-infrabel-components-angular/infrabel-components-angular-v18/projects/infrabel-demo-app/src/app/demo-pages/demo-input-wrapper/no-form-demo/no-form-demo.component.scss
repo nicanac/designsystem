@@ -1,0 +1,62 @@
+.input-with-clear {
+  position: relative;
+  width: 100%;
+}
+
+.input-with-clear i {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #888;
+  pointer-events: none;
+}
+
+.input-with-clear .clear-button {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #888;
+}
+
+.input-with-clear .clear-button:hover {
+  color: #000;
+}
+
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+.input-container input {
+  width: 100%;
+  padding-left: 60px;
+  padding-right: 30px;
+  box-sizing: border-box;
+}
+
+.input-container .input-prefix {
+  position: absolute;
+  top: 50%;
+  left: 30px;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #555;
+  pointer-events: none;
+}
+
+.input-container .input-suffix {
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #555;
+  pointer-events: none;
+}

@@ -8,12 +8,38 @@
       labelText="Required field"
       labelFor="label-input"
     >
-      <input
-        id="label-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
     </inf-input-wrapper>
 
     <inf-input-wrapper
@@ -21,12 +47,38 @@
       labelFor="label-input"
       [optional]="true"
     >
-      <input
-        id="label-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue1"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue1) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
     </inf-input-wrapper>
 
     <!-- TOOLTIPTEXT -->
@@ -35,12 +87,61 @@
       tooltipText="This is a tooltip of the input"
       labelFor="label-tooltip-input"
     >
-      <input
-        id="label-tooltip-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-tooltip-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue2"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue2) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
+    </inf-input-wrapper>
+    <inf-input-wrapper
+      labelText="Field disabled"
+      labelFor="Field disabled"
+    >
+      <div class="input-container">
+        <span
+          class="input-prefix"
+          *ngIf="prefixText"
+          >{{ prefixText }}</span
+        >
+        <input
+          type="text"
+          pInputText
+          placeholder="Placeholder"
+          disabled="true"
+        />
+        <span
+          class="input-suffix"
+          *ngIf="suffixText"
+          >{{ suffixText }}</span
+        >
+      </div>
     </inf-input-wrapper>
   </p-fieldset>
 
@@ -51,12 +152,38 @@
       descriptionText="This is a description of the input"
       labelFor="label-description-input"
     >
-      <input
-        id="label-description-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-description-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue3"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue3) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
     </inf-input-wrapper>
 
     <!-- DESCRIPTIONCONTENT LEFT -->
@@ -64,18 +191,47 @@
       labelText="Field with custom description"
       labelFor="label-descriptioncontent-input"
     >
-      <input
-        id="label-descriptioncontent-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
-      <ng-template #descriptionContent>
-        <p>
-          Description with <strong>strong content</strong> or
-          <span class="color-success">coloured description</span>.
-        </p>
-      </ng-template>
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-descriptioncontent-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue4"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue4) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+        <ng-container>
+          <ng-template #descriptionContent>
+            <p>
+              Description with <strong>strong content</strong> or
+              <span class="color-success">coloured description</span>.
+            </p>
+          </ng-template>
+          <ng-container *ngTemplateOutlet="descriptionContent"></ng-container>
+        </ng-container>
+      </div>
     </inf-input-wrapper>
 
     <!-- DESCRIPTIONCONTENT RIGHT -->
@@ -85,12 +241,38 @@
       descriptionText="Description aligned right"
       [descriptionRight]="true"
     >
-      <input
-        id="label-descriptioncontent-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-      />
+      <div class="input-with-clear">
+        <div class="input-container">
+          <span
+            class="input-prefix"
+            *ngIf="prefixText"
+            >{{ prefixText }}</span
+          >
+          <input
+            id="label-descriptioncontent-input"
+            type="text"
+            pInputText
+            placeholder="Placeholder"
+            [(ngModel)]="inputValue5"
+            (input)="onInputChanged($event)"
+          />
+          <span
+            class="input-suffix"
+            *ngIf="suffixText"
+            >{{ suffixText }}</span
+          >
+        </div>
+        <i class="fas fa-icons"></i>
+        @if (inputValue5) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
     </inf-input-wrapper>
 
     <!-- DESCRIPTIONTEXT RIGHT -->
@@ -99,14 +281,26 @@
       [descriptionRight]="true"
       labelFor="label-descriptionright-input"
     >
-      <textarea
-        id="label-descriptionright-input"
-        #txtarea
-        pInputTextarea
-        placeholder="Your message"
-        maxlength="255"
-      ></textarea>
-
+      <div class="input-with-clear">
+        <textarea
+          id="label-descriptionright-input"
+          #txtarea
+          pInputTextarea
+          placeholder="Your message"
+          maxlength="255"
+          [(ngModel)]="inputValue6"
+          (input)="onInputChanged($event)"
+        ></textarea>
+        @if (inputValue6) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
       <ng-template #descriptionContent>
         <p>{{ txtarea.value.length }}/{{ txtarea.maxLength }}</p>
       </ng-template>
@@ -123,13 +317,25 @@
       [isCustomValid]="isValid"
       [isCustomDirty]="isInputDirty"
     >
-      <input
-        id="required-label-input"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        (input)="onInputChanged($event)"
-      />
+      <div class="input-with-clear">
+        <input
+          id="required-label-input"
+          type="text"
+          pInputText
+          placeholder="Placeholder"
+          (input)="onInputChanged($event)"
+          [(ngModel)]="inputValue7"
+        />
+        @if (inputValue7) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+      </div>
     </inf-input-wrapper>
 
     <!-- ERRORCONTENT -->
@@ -139,25 +345,41 @@
       [isCustomValid]="isValidContent"
       [isCustomDirty]="isInputContentDirty"
     >
-      <input
-        id="required-label-input-errorcontent"
-        type="text"
-        pInputText
-        placeholder="Placeholder"
-        (input)="onInputTemplateContentChanged($event)"
-      />
-      <ng-template #errorContent>
-        <p>
-          <strong>Text </strong> must contain
-          <span class="color-error"> 2 letters</span> minimum.
-        </p>
-      </ng-template>
-      <ng-template #successContent>
-        <p>
-          <strong>The field </strong> has a
-          <span class="color-success"> valid</span> value.
-        </p>
-      </ng-template>
+      <div class="input-with-clear">
+        <input
+          id="required-label-input-errorcontent"
+          type="text"
+          pInputText
+          placeholder="Placeholder"
+          (input)="onInputTemplateContentChanged($event)"
+          [(ngModel)]="inputValue8"
+        />
+        @if (inputValue8) {
+          <button
+            type="button"
+            class="clear-button"
+            (click)="clearInput()"
+          >
+            ✖
+          </button>
+        }
+
+        @if (inputValue7) {
+          <ng-template #errorContent>
+            <p>
+              <strong>Text </strong> must contain
+              <span class="color-error"> 2 letters</span> minimum.
+            </p>
+          </ng-template>
+          <ng-template #successContent>
+            <p>
+              <strong>The field </strong> has a
+              <span class="color-success"> valid</span> value.
+            </p>
+          </ng-template>
+        }
+      </div>
     </inf-input-wrapper>
   </p-fieldset>
 </div>
+
