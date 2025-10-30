@@ -45,12 +45,28 @@ export interface InProgressFile {
    * True if start loading file, otherwise false.
    */
   start: boolean;
+  /**
+   * The file being uploaded.
+   */
+  file?: File;
+  /**
+   * The file
+   */
+  fileUploaded?: File;
+  /**
+   * Data URL for image thumbnail preview (only for image files).
+   */
+  thumbnailUrl?: string;
 }
 
 /**
  * The upload file interface is used by the upload component for a file uploaded.
  */
 export interface UploadFile {
+  /**
+   * Data URL for image thumbnail preview (only for image files).
+   */
+  thumbnailUrl: string;
   /**
    * The file name.
    */
@@ -64,3 +80,4 @@ export interface UploadFile {
    */
   inputReadonly: boolean;
 }
+
