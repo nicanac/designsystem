@@ -8,7 +8,8 @@
         margin-bottom: var(--spacing-xs);
     }
 
-    &--pending {
+    &--pending,
+    &--grey {
         color: var(--theme-text-muted);
     }
     &--success {
@@ -26,13 +27,21 @@
         margin: 0;
     }
 
+    &:has(.p-chip-icon:only-child) {
+        padding-left: 0;
+        padding-right: 0;
+        width: 2.4rem;
+        justify-content: center;
+    }
+
 
     &--solid {
         color: var(--theme-binary-light);
         background-color: var(--theme-primary);
         border: none;
 
-        &.p-chip--pending {
+        &.p-chip--pending,
+        &.p-chip--grey {
             background-color: var(--theme-text-muted);
         }
         &.p-chip--success {
