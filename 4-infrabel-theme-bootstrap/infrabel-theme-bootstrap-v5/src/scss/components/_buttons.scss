@@ -47,6 +47,10 @@
         &.show {
             @include color-btn-transparent('active');
         }
+
+        &:disabled {
+             @include color-btn-primary('disabled');
+        }
     }
 
     &-text {

@@ -44,6 +44,10 @@ p-button {
                 &:hover {
                     border-color: currentColor;   
                 }
+
+                &:disabled {
+                    @include color-btn-primary('disabled');
+                }
     
                 .--expanded &,
                 &.--expanded {
