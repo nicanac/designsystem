@@ -22,23 +22,17 @@
         color: var(--theme-functional-error);
     }
 
-
     .p-chip-icon {
         margin: 0;
     }
 
     &:has(.p-chip-icon:only-child) {
-        padding-left: 0;
-        padding-right: 0;
-        width: 2.4rem;
-        justify-content: center;
+        @include make-badge-chip('icon-only');
     }
 
-
     &--solid {
-        color: var(--theme-binary-light);
+        @include make-badge-chip('solid');
         background-color: var(--theme-primary);
-        border: none;
 
         &.p-chip--pending,
         &.p-chip--grey {

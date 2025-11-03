@@ -8,8 +8,8 @@
     }
 
     &--solid {
-        color: var(--theme-binary-light);
-        border: none;
+        @include make-badge-chip('solid');
+
         background-color: var(--theme-text-muted);
 
         @each $key, $value in $inf-theme-colors {
@@ -17,5 +17,9 @@
                 background-color: $value;
             }
         } 
+    }
+
+    &--icon{
+        @include make-badge-chip('icon-only');
     }
 }
