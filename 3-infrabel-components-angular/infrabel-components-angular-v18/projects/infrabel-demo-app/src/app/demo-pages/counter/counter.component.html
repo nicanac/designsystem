@@ -86,6 +86,26 @@
       [step]="1000"
     ></p-inputNumber>
   </div>
+  <h3 class="section-title --subtitle">Secondary buttons</h3>
+  <div class="section-box --transparent">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueSecondary"
+      inputId="horizontal8"
+      styleClass="p-inputnumber--small p-inputnumber--secondary"
+    />
+  </div>
+   <div class="section-box --transparent">
+    <p-inputNumber
+      infCounter
+      [(ngModel)]="valueSecondary2"
+      inputId="horizontal4"
+      [min]="0"
+      [max]="10"
+      styleClass="p-inputnumber--secondary"
+    />
+  </div>
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>

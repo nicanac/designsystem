@@ -87,6 +87,6 @@
         pointer-events: none;
         color: var(--theme-disabled-text);
         background-color: var(--theme-disabled-surface);
-        border: solid currentColor 1px;
+        border: solid var(--theme-disabled-border) 1px;
     }
 }
