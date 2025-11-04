@@ -1,0 +1,21 @@
+
+@media print {
+  input[type="checkbox"]::before,
+  input[type="checkbox"]::after,
+  input[type="radio"]::before,
+  input[type="radio"]::after {
+    content: inherit !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    background: inherit !important;
+    color: inherit !important;
+    box-shadow: inherit !important;
+    border: inherit !important;
+  }
+
+  /* Force background and shadows rendering*/
+  * {
+    -webkit-print-color-adjust: exact !important; /* Chrome / Safari */
+    print-color-adjust: exact !important;         /* Firefox */
+  }
+}
