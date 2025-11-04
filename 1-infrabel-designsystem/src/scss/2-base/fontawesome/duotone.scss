@@ -18,8 +18,8 @@
   font-weight: 900;
   font-display: $fa-font-display;
   src:
-    url("../../assets/fonts/fa-duotone-900.woff2") format("woff2"),
-    url("../../assets/fonts/fa-duotone-900.ttf") format("truetype");
+    url($fa-font-path + "/fa-duotone-900.woff2") format("woff2"),
+    url($fa-font-path + "/fa-duotone-900.ttf") format("truetype");
 }
 
 .fad,

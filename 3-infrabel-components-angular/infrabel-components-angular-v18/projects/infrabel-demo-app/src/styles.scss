@@ -1,4 +1,7 @@
 /* This SCSS is only used in the demo app. All changes should be made in infrabel-components-angular/scss */
+$fa-font-path: "./assets/fonts";
+$path-to-assets: "./assets";
+$path-to-images: "./assets/images";
 @import "../../../../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/infrabel-common.scss";
 
 :root {
