@@ -18,10 +18,11 @@
   @import '~bootstrap/scss/reboot';
 
   // Remove specific utilities from bootstrap
-  $utilities: map-remove($utilities, 
-    "color",
-    "background-color", 
-    "border-color"
+  $utilities: map-remove(
+    $utilities,
+    'color',
+    'background-color',
+    'border-color'
   );
 
   // NOT Required
@@ -60,11 +61,14 @@
   // Utilities
   @import '~bootstrap/scss/utilities/api';
 }
+$path-to-assets: '../assets';
+$fa-font-path: '../assets/fonts';
+$path-to-images: '../assets/images';
 
 // Infrabel core styles
 // @import '~@infrabel/infrabel-designsystem/styles';
-@import "../../../../1-infrabel-designsystem/src/styles.scss"; // Needed for local developement
- 
+@import '../../../../1-infrabel-designsystem/src/styles.scss'; // Needed for local developement
+
 // Color Theme
 @import 'theme/light';
 @import 'theme/dark';

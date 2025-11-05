@@ -4,6 +4,8 @@
 
 $fa-style: 400;
 $fa-font-path: "../../../assets/fonts" !default;
+$path-to-assets: "../../assets" !default;
+$path-to-images: "../../../assets/images" !default;
 @import "1-core/index";
 @import "2-base/index";
 @import "3-helpers/index";
