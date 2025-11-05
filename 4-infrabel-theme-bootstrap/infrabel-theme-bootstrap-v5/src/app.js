@@ -75,6 +75,7 @@ const routes = [
     { route: '/button', title: 'Button', page: 'pages/button' },
     { route: '/button-icon', title: 'Button Icon', page: 'pages/button-icon' },
     { route: '/button-link', title: 'Button Link', page: 'pages/button-link' },
+    { route: '/button-placeholder', title: 'Button Placeholder', page: 'pages/button-placeholder' },
     { route: '/checkbox', title: 'Checkbox', page: 'pages/checkbox' },
     { route: '/checkbox-3-states', title: 'Checkbox 3 States', page: 'pages/checkbox-3-states' },
     { route: '/counter', title: 'Counter', page: 'pages/counter' },

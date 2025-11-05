@@ -89,10 +89,10 @@
         &.--validated {
           color: var(--theme-text);
 
-          &::before {
-            background-color: var(--theme-functional-success);
-            opacity: 1;
-          }
+          // &::before {
+          //   background-color: var(--theme-functional-success);
+          //   opacity: 1;
+          // }
         }
 
         &.--active {
@@ -107,25 +107,22 @@
           background-color: var(--theme-menu-item-hover-surface);
         }
 
-        &::before {
-          content:'';
-          display: block;
-          width: 1.2rem;
-          height: 1.2rem;
-          border-radius: 50%;
-          background-color: var(--theme-disabled-text);
-          position: absolute;
-          top: 50%;
-          right: var(--spacing-m);
-          transform: translate(0, -50%);
-          border: solid 2px var(--theme-surface-alt);
-          opacity: 0;
-          pointer-events: none;
-        }
+        // &::before {
+        //   content:'';
+        //   display: block;
+        //   width: 1.2rem;
+        //   height: 1.2rem;
+        //   border-radius: 50%;
+        //   background-color: var(--theme-disabled-text);
+        //   position: absolute;
+        //   top: 50%;
+        //   right: var(--spacing-m);
+        //   transform: translate(0, -50%);
+        //   border: solid 2px var(--theme-surface-alt);
+        //   opacity: 0;
+        //   pointer-events: none;
+        // }
       
       }
-
-
-
 }    
 

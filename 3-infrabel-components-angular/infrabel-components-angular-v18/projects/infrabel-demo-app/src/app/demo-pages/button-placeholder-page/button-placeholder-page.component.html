@@ -25,7 +25,7 @@
     <div class="section-box --transparent --large">
         <div class="w-100" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr)); gap: var(--main-grid-gap)">
             @for(e of [].constructor(3); track e) {
-                <p-card header="Title section" styleClass="p-card--tile p-card--row"  [style]="{ opacity: '.4' }">
+                <p-card header="Title section" styleClass="p-card--tile p-card--row"  [style]="{ opacity: '.2' }">
                     <ng-template pTemplate="header">
                         <inf-icon
                         icon="home"
@@ -35,7 +35,7 @@
                     <p>Lorem ipsum dolor sit.</p>
                 </p-card>
             }
-            <p-button icon="far fa-plus" label="Create new wagon" styleClass="button-placeholder"></p-button>
+            <p-button icon="far fa-plus" label="Add item" styleClass="button-placeholder"></p-button>
         </div>
     </div>
 

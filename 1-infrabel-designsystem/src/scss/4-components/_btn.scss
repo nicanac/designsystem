@@ -369,8 +369,11 @@
     color: var(--theme-disabled-text);
   }
 
-  &.p-button-icon-only {
-    .p-button-icon {
+  &.p-button-icon-only,
+  &.button-icon-only {
+    
+    .p-button-icon,
+    i {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -382,7 +385,8 @@
     }
 
     &:disabled {
-      .p-button-icon {
+      .p-button-icon,
+      i {
         color: var(--theme-disabled-text);
         background-color: transparent;
       }
