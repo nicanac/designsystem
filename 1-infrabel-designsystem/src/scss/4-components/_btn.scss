@@ -8,14 +8,15 @@
   overflow: visible;
   cursor: pointer;
   box-shadow: none;
-  
+
   &:disabled,
   &.p-disabled {
     pointer-events: none;
   }
 }
 
-@mixin btn-base( $shape: 'default') {  // $shape: default, circle
+@mixin btn-base($shape: "default") {
+  // $shape: default, circle
   @include btn-reset;
   position: relative;
   display: inline-flex;
@@ -27,124 +28,121 @@
   border: solid 1px transparent;
   min-height: var(--input-height);
 
-  @if $shape == 'default' {
+  @if $shape == "default" {
     gap: var(--spacing-s);
     padding: var(--spacing-m) var(--spacing-l);
     border-radius: var(--radius-m);
   }
 }
 
-@mixin color-btn-primary($state : 'default') { // $state : default, hover, focus, active, disabled
-  @if $state == 'hover' or $state == 'focus'  {
+@mixin color-btn-primary($state: "default") {
+  // $state : default, hover, focus, active, disabled
+  @if $state == "hover" or $state == "focus" {
     background-color: var(--theme-primary-hover);
-  }
-  @else if $state == 'active' {
+  } @else if $state == "active" {
     background-color: var(--theme-primary-pressed);
-  }
-  @else if $state == 'disabled' {
+  } @else if $state == "disabled" {
     background-color: var(--theme-disabled-surface);
-    color: var(--theme-disabled-text); 
-  }
-  @else { // Default
+    color: var(--theme-disabled-text);
+  } @else {
+    // Default
     background-color: var(--theme-primary);
     color: var(--theme-text-invert);
   }
 }
 
-
-@mixin color-btn-transparent($state : 'default', $textColor : var(--theme-text)) { // $state : default, hover, focus, active, disabled
-  @if $state == 'hover' or $state == 'focus'  {
+@mixin color-btn-transparent($state: "default", $textColor: var(--theme-text)) {
+  // $state : default, hover, focus, active, disabled
+  @if $state == "hover" or $state == "focus" {
     background-color: var(--theme-button-transparent-surface-hover);
-  }
-  @else if $state == 'active' {
+  } @else if $state == "active" {
     background-color: var(--theme-button-transparent-surface-pressed);
-  }
-  @else if $state == 'disabled' {
+  } @else if $state == "disabled" {
     background-color: transparent;
-    color: var(--theme-disabled-text); 
-  }
-  @else { // Default
+    color: var(--theme-disabled-text);
+  } @else {
+    // Default
     background-color: rgba(var(--theme-button-transparent-rgb), 0);
     color: $textColor;
   }
 }
 
-
-@mixin make-btn ($type : 'primary', $shape: 'default') { // $type: primary, secondary, text;  // $shape: default, circle
+@mixin make-btn($type: "primary", $shape: "default") {
+  // $type: primary, secondary, text;  // $shape: default, circle
   @include btn-base($shape);
 
   &:focus-visible {
     @include button-focus;
   }
-  
-  @if $type == 'secondary' {  // Secondary
+
+  @if $type == "secondary" {
+    // Secondary
     @include color-btn-transparent;
     border-color: currentColor;
 
-     &:hover,
-     &:is(a):hover,
-     &.--active:hover,
-     &:focus-visible  {
-      @include color-btn-transparent('hover');
+    &:hover,
+    &:is(a):hover,
+    &.--active:hover,
+    &:focus-visible {
+      @include color-btn-transparent("hover");
     }
-    
+
     &:active,
     &.--active {
-      @include color-btn-transparent('active');
+      @include color-btn-transparent("active");
     }
 
     &:disabled {
-      @include color-btn-transparent('disabled');
+      @include color-btn-transparent("disabled");
       border-color: var(--theme-disabled-border);
     }
-  }
+  } @else if $type == "text" {
+    // Text
+    @include color-btn-transparent("default", $textColor: var(--theme-primary));
 
-  @else if $type == 'text' { // Text
-    @include color-btn-transparent('default', $textColor : var(--theme-primary));
-
-     &:hover,
-     &:is(a):hover,
-     &:focus-visible  {
-      @include color-btn-transparent('hover');
+    &:hover,
+    &:is(a):hover,
+    &:focus-visible {
+      @include color-btn-transparent("hover");
     }
-    
+
     &:active {
-      @include color-btn-transparent('active');
+      @include color-btn-transparent("active");
     }
 
     &:disabled {
-      @include color-btn-transparent('disabled');
+      @include color-btn-transparent("disabled");
     }
-  }
-
-  @else { // Primary
+  } @else {
+    // Primary
     @include color-btn-primary;
 
     &:hover,
     &:is(a):hover,
     &.--active:hover,
     &:focus-visible {
-      @include color-btn-primary('hover');
+      @include color-btn-primary("hover");
     }
 
     &:active,
     &.--active,
     .--expanded > & {
-      @include color-btn-primary('active');
+      @include color-btn-primary("active");
     }
 
     &:disabled {
-      @include color-btn-primary('disabled');
+      @include color-btn-primary("disabled");
     }
   }
 
-  @if $shape == 'circle' {  // Circle
+  @if $shape == "circle" {
+    // Circle
     @include make-btn-circle($type);
   }
 }
 
-
-@mixin make-btn-circle ($type : 'default') { // $type: default, primary, secondary, text;
+@mixin make-btn-circle($type: "default") {
+  // $type: default, primary, secondary, text;
   padding: 0;
   height: 4rem;
   width: 4rem;
@@ -152,10 +150,9 @@
   gap: 0;
   border-radius: 50%;
 
-  @if $type=="text" { 
+  @if $type== "text" {
     color: var(--theme-text);
-  }
-  @else if $type == 'default' { 
+  } @else if $type == "default" {
     color: var(--theme-text);
   }
 
@@ -180,28 +177,25 @@
     &.p-disabled,
     &:disabled {
       box-shadow: none;
-      @include color-btn-primary('disabled');
+      @include color-btn-primary("disabled");
     }
   }
 }
 
-
-@mixin make-btn-group($align:"left") {
+@mixin make-btn-group($align: "left") {
   display: flex;
   gap: var(--spacing-l);
   flex-wrap: wrap;
-  
-  @if($align == 'center') {
+
+  @if ($align == "center") {
     justify-content: center;
-  } 
-  @else if($align == 'right') {
+  } @else if($align == "right") {
     justify-content: flex-end;
-  }
-  @else {
+  } @else {
     justify-content: flex-start;
   }
 
-  @include media('max', 'phone') {
+  @include media("max", "phone") {
     flex-direction: column;
 
     & > * {
@@ -214,8 +208,8 @@
   }
 }
 
-@mixin make-btn-link($property : "default") {
-  @if ($property == 'default') {
+@mixin make-btn-link($property: "default") {
+  @if ($property == "default") {
     @include btn-reset;
     position: relative;
     display: inline-flex;
@@ -224,7 +218,7 @@
     gap: var(--spacing-s);
     min-height: auto;
     padding: 0;
-    border-radius: .0;
+    border-radius: 0;
     background-color: transparent;
     color: var(--theme-primary);
     font-size: var(--fz-text-s);
@@ -233,49 +227,47 @@
 
     &:hover,
     &:focus-visible {
-        background-color: transparent;
-        color: var(--theme-primary-hover);
+      background-color: transparent;
+      color: var(--theme-primary-hover);
     }
 
     &:focus-visible {
       @include button-focus;
-        outline-offset: 0rem;
+      outline-offset: 0rem;
     }
 
     &:active {
-        background-color: transparent;
-        color: var(--theme-primary-pressed);
+      background-color: transparent;
+      color: var(--theme-primary-pressed);
     }
 
     &.p-disabled,
     &.disabled,
     &:disabled {
-        background-color: transparent;
-        color: var(--theme-disabled-text);
-        pointer-events: none;
+      background-color: transparent;
+      color: var(--theme-disabled-text);
+      pointer-events: none;
     }
-  }
-
-  @else if($property == 'underline') {
+  } @else if($property == "underline") {
     &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: -0.2rem;
-        display: block;
-        width: 100%;
-        height: 1px;
-        background-color: currentColor;
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      display: block;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
     }
   }
 }
 
-@mixin make-btn-severity($severity : 'default') {
+@mixin make-btn-severity($severity: "default") {
   background-color: transparent !important;
   z-index: 0;
 
   &::before {
-    content:'';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -285,22 +277,20 @@
     border-radius: var(--radius-m);
     z-index: -1;
 
-    @if $severity == 'error' {  
+    @if $severity == "error" {
       background-color: var(--theme-functional-error);
     }
   }
 
   &:hover::before,
   &:focus-visible::before {
-      opacity: .16;
+    opacity: 0.16;
   }
 
   &:active::before {
-      opacity: .24;
+    opacity: 0.24;
   }
 }
-
-
 
 // Styles
 // ----------------------------------------------------------------
@@ -329,56 +319,82 @@
   @include make-btn;
 
   &-secondary {
-    @include make-btn('secondary');
+    @include make-btn("secondary");
   }
 
   &-text {
-    @include make-btn('text');
+    @include make-btn("text");
   }
 }
 
+// button-placeholder
+.button-area,
+.button-placeholder {
+  @include btn-base('default');
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: var(--theme-surface-alt);
+  border: dashed var(--theme-border-item) 1.5px;
+  color: var(--theme-primary);
 
-.button-area {
- @include btn-reset;
- position: relative;
- width: 100%;
- display: flex;
- align-items: center;
- justify-content: center;
- height: 100%;
- padding: var(--spacing-s);
- background-color: var(--theme-item-surface);
- border-radius: var(--radius-m);
- outline: dashed var(--theme-border-item) 1.5px;
-
- &:hover {
-  background-color: var(--theme-surface2);
- }
-
- &:focus-visible {
-  outline: dashed var(--theme-accent) 2px;
-  background-color: var(--theme-surface2);
-
-  .button-area-button {
-    @include color-btn-transparent('hover');
-    pointer-events: none;
+  &:hover {
+    background-color: var(--theme-cyanblue-50);
   }
-}
 
-&:active {
-  background-color: var(--theme-cyanblue-50);
-  
-  .button-area-button {
-    @include color-btn-transparent('active');
+  &:focus-visible {
+    border: dashed var(--theme-accent) 2px;
+    background-color: var(--theme-cyanblue-50);
+    outline-offset: -1px;
+
+    .button-area-button {
+      @include color-btn-transparent("hover");
+      pointer-events: none;
+    }
   }
-}
+
+  &:active {
+    background-color: var(--theme-cyanblue-100);
+
+    .button-area-button {
+      @include color-btn-transparent("active");
+    }
+  }
+
+  &:disabled {
+    background-color: var(--theme-disabled-surface2);
+    color: var(--theme-disabled-text);
+  }
+
+  &.p-button-icon-only {
+    .p-button-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 50%;
+      color: var(--theme-text);
+      background-color: var(--theme-surface-100);
+    }
+
+    &:disabled {
+      .p-button-icon {
+        color: var(--theme-disabled-text);
+        background-color: transparent;
+      }
+    }
+  }
 }
 
 .button-area-button {
   position: unset;
 
   &::after {
-    content:'';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -393,7 +409,7 @@
 
 .hyperlink {
   @include make-btn-link;
-  @include make-btn-link('underline');
+  @include make-btn-link("underline");
   display: inline;
 
   &:visited:not(:hover):not(:active²) {
@@ -413,8 +429,8 @@
       margin-right: var(--spacing-xs);
 
       &::after {
-        content:'\f08e';
-        font-family: 'Font Awesome 6 Pro';
+        content: "\f08e";
+        font-family: "Font Awesome 6 Pro";
         margin-left: var(--spacing-s);
       }
 
