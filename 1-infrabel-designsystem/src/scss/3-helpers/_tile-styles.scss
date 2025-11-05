@@ -24,9 +24,13 @@
 }
 
 @mixin tile-disabled {
-    background-color: var(--theme-disabled-surface);
-    color: var(--theme-disabled-text);
-    border-color:  var(--theme-disabled-surface);
+    background-color: var(--theme-disabled-surface) !important;
+    color: var(--theme-disabled-text) !important;
+    border-color:  var(--theme-disabled-surface) !important;
     pointer-events: none;
     user-select: none;
+
+    * {
+        color: var(--theme-disabled-text);
+    }
 }

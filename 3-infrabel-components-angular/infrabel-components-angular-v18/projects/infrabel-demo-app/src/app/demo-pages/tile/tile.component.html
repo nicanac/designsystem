@@ -30,7 +30,7 @@
         </a>
     </div>
     <div class="section-box">
-        <a href="/tile" class="p-card-link p-disabled">
+        <a href="/tile" class="p-card-link p-disabled" tabindex="-1">
             
             <p-card [header]="item.title" styleClass="p-card--tile p-card--row">
                 <ng-template pTemplate="header">
@@ -79,9 +79,47 @@
     </div>
 
 
+    <h3 class="section-title --subtitle">Blue Tile</h3>
+    <div class="section-box">
+        <a href="/tile" class="p-card-link w-auto">
+            <p-card  styleClass="p-card--bluetile" [style]="{width: '155px', height: '142px'}">
+                <ng-template pTemplate="header">
+                    <div class="flex align-items-baseline">
+                        <i class="fa fa-square-sliders-vertical mr-xs"></i> Kit
+                    </div>
+                </ng-template>
+                
+                <div class="p-card-title">Components</div>
+                
+                <ng-template pTemplate="footer">
+                    <div class="flex align-items-baseline">
+                    Jump to <i class="fa fa-arrow-right ml-s"></i>
+                    </div>
+                </ng-template>
+            </p-card>
+        </a>
+    </div>
+    <div class="section-box">
+        <a href="" class="p-card-link w-auto p-disabled" tabindex="-1">
+            <p-card  styleClass="p-card--bluetile" [style]="{width: '155px', height: '142px'}">
+                <ng-template pTemplate="header">
+                    <div class="flex align-items-baseline">
+                        <i class="fa fa-square-sliders-vertical mr-xs"></i> Kit
+                    </div>
+                </ng-template>
+                
+                <div class="p-card-title">Components</div>
+                
+                <ng-template pTemplate="footer">
+                    <div class="flex align-items-baseline">
+                    Jump to <i class="fa fa-arrow-right ml-s"></i>
+                    </div>
+                </ng-template>
+            </p-card>
+        </a>
+    </div>
 
     <!-- Tiles List -->
-
     <h3 class="section-title --subtitle">Tiles List</h3>
     <div class="section-box --extended">
 
