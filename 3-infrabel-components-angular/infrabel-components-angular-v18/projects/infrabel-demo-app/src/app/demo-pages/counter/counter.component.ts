@@ -34,5 +34,7 @@ export class CounterComponent {
   valueBiggerStep = 0;
   minValue = 0;
   maxValue = 50;
+  valueSecondary = 0;
+  valueSecondary2 = 0;
 }
 

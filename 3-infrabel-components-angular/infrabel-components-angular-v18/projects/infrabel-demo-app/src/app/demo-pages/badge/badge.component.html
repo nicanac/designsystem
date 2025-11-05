@@ -1,5 +1,5 @@
 <section class="demo-section">
-  <h2 class="section-title">Indicators</h2>
+  <h1 class="section-title">Indicators</h1>
   <!-- Badge -->
   <demo-page-title subtitle></demo-page-title>
 
@@ -12,10 +12,24 @@
   </div>
 
   <div class="section-box">
-    <i class="fa-regular fa-icons" infBadge value="110000"></i>
+    <p-button #btn [outlined]="true" icon="fa fa-bell" infBadge value="1000"></p-button>
   </div>
+
+  <h2 class="section-title --subtitle">Variations</h2>
+  <div class="section-box --large">
+    <div class="flex-center w-100 gap-12">
+      <p-badge infBadge value="14" severity="danger"></p-badge>
+      <p-badge infBadge value="14" severity="info"></p-badge>
+      <p-badge infBadge value="14" severity="success"></p-badge>
+      <p-badge infBadge value="14" severity="warning"></p-badge>
+      <p-badge infBadge value="14" styleClass="bg-grey"></p-badge>
+    </div>
+
+  </div>
+
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>
   </div>
+
 </section>

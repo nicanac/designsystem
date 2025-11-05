@@ -42,8 +42,8 @@
     background-color: var(--theme-primary-pressed);
   }
   @else if $state == 'disabled' {
-    background-color: var(--theme-disabled-surface2);
-    color: var(--color-disabled-light); 
+    background-color: var(--theme-disabled-surface);
+    color: var(--theme-disabled-text); 
   }
   @else { // Default
     background-color: var(--theme-primary);
@@ -61,7 +61,7 @@
   }
   @else if $state == 'disabled' {
     background-color: transparent;
-    color: var(--color-disabled-light); 
+    color: var(--theme-disabled-text); 
   }
   @else { // Default
     background-color: rgba(var(--theme-button-transparent-rgb), 0);

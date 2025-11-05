@@ -25,31 +25,36 @@
         opacity: 1;
     }
     
+   
 } 
 
 .btn-icon {
     @include btn-base('circle');
     background-image: none;
 
-    &-primary {
+    &.btn-icon-primary {
         @include make-btn('primary', 'circle');
     }
 
-    &-secondary {
+    &.btn-icon-secondary {
         @include make-btn('secondary', 'circle');
         @include color-btn-transparent('hover');
         font-size: var(--fz-text-m);
         
-        &:not(:hover):not(.show) {
+        &:not(.--squared):not(:hover):not(.show) {
             border-color: transparent;
         }
 
         &.show {
             @include color-btn-transparent('active');
         }
+
+        &:disabled {
+             @include color-btn-primary('disabled');
+        }
     }
 
-    &-text {
+    &.btn-icon-text {
         @include make-btn('text', 'circle');
     }
 
@@ -59,18 +64,28 @@
         width: var(--input-height);
 
         &.btn-icon-text {
-          color: var(--theme-primary);
+            color: var(--theme-primary);
+
+            &:disabled {
+                @include color-btn-transparent('disabled');
+            }
         }
-      
+        
         &.btn-icon-secondary {
-          border-color: currentColor;
-      
-          &:not(:hover) {
-            background-color: transparent;
-          }
+            border-color: currentColor;
+            
+            &:not(:hover) {
+                background-color: transparent;
+            }
+            
+            &:disabled {
+                @include color-btn-transparent('disabled');
+                border-color: var(--theme-disabled-border);
+            }
         }
-      }
+    }
 } 
+
 
 .--floating {
     &[class*="btn"] {

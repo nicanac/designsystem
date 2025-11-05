@@ -1,22 +1,35 @@
 // Mixins
 // ----------------------------------------------------------------
 
-@mixin make-badge-chip {
-    display: inline-flex;
-    align-items: center;
-    white-space: nowrap;
-    gap: var(--spacing-s);
-    height: 2.4rem;
-    padding: 0 var(--spacing-s);
-    @include text-xs;
-    line-height: 1;
-    color: var(--theme-text-muted);
-    border: solid currentColor 1px;
-    background-color: var(--theme-surface);
-    background-image: none;
-    border-radius: 100rem;
+@mixin make-badge-chip($properties : 'default') {
+    @if($properties == 'default'){
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+        gap: var(--spacing-s);
+        height: 2.4rem;
+        padding: 0 var(--spacing-s);
+        @include text-xs;
+        line-height: 1;
+        color: var(--theme-text-muted);
+        border: solid currentColor 1px;
+        background-color: var(--theme-surface);
+        background-image: none;
+        border-radius: 100rem;
+    
+        * {
+            color: currentColor;
+        }
+    }
+    @if($properties == 'solid') {
+        color: var(--theme-binary-light);
+        border: none;
+    }
 
-    * {
-        color: currentColor;
+    @if($properties == 'icon-only') {
+        padding-left: 0;
+        padding-right: 0;
+        width: 2.4rem;
+        justify-content: center;
     }
 }

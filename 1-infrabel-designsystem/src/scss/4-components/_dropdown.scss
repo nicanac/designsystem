@@ -11,7 +11,7 @@
     box-shadow: var(--shadow-l);
 }
 
-@mixin dropdown-pin {
+@mixin dropdown-pin($position:'center') {
     &::before {
         content: "";
         display: block;
@@ -32,6 +32,17 @@
         
         @content;
     
+    }
+    @if($position == 'left') {
+        &::before {
+            left: calc((#{var(--trigger-size)} / 2) + #{var(--offsetX)});
+        }
+    }
+    @else if($position == 'right') {
+        &::before {
+            right: calc(#{var(--offsetX)} + ( 1.4rem / 2));
+            left: auto;
+        }
     }
 }
 

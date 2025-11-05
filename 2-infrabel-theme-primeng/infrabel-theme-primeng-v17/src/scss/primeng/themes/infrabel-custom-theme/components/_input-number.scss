@@ -47,6 +47,31 @@ p-inputnumber {
             border-right: none;
         }
     }
+
+
+    // Secondary buttons
+    &--secondary {
+        .p-inputnumber-button {
+            @include color-btn-transparent();
+            background-color: var(--theme-item-surface);
+            border: solid 1px currentColor;
+
+            &:hover {
+                @include color-btn-transparent('hover');
+            }
+
+            &:active {
+                @include color-btn-transparent('active');
+            }
+
+            &:disabled {
+                @include counter-button('disabled');
+            }
+            &:focus-visible {
+                @include color-btn-transparent('focus');
+            }
+        }
+    }
 }
 
 

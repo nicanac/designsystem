@@ -80,7 +80,36 @@
     >
     </inf-action-menu>
   </div>
-
+ <div class="section-box">
+    <p-button
+      #btn2
+      [outlined]="true"
+      icon="fas fa-ellipsis-vertical"
+      (click)="actionMenu2.toggleOverlay($event)"
+    />
+    <inf-action-menu
+      #actionMenu2
+      [model]="items"
+      popup
+      [align]="'left'"
+    >
+    </inf-action-menu>
+  </div>
+<div class="section-box">
+    <p-button
+      #btn3
+      [outlined]="true"
+      icon="fas fa-ellipsis-vertical"
+      (click)="actionMenu3.toggleOverlay($event)"
+    />
+    <inf-action-menu
+      #actionMenu3
+      [model]="items"
+      popup
+      [align]="'right'"
+    >
+    </inf-action-menu>
+  </div>
   <h3 class="section-title --subtitle">Source Code</h3>
   <div class="section-box --large p-0 bg-transparent border-transparent">
     <inf-demo-page-source-component></inf-demo-page-source-component>

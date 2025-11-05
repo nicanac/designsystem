@@ -82,7 +82,7 @@
 
     
     <h2 class="section-title --subtitle">Stepped Counter</h2>
-  
+    
     <div class="section-box">
         <div class="form-counter form-counter--small">
             <button class="form-counter-button form-counter-button--down" aria-label="Decrease number" tabindex="-1">
@@ -94,7 +94,7 @@
             </button>
         </div>
     </div>
-
+    
     <div class="section-box">
         <div class="form-counter">
             <button class="form-counter-button form-counter-button--down" aria-label="Decrease number" tabindex="-1">
@@ -102,6 +102,31 @@
             </button>
             <input type="number" class="form-control form-counter-input" step="1000" value="0">
             <button class="form-counter-button form-counter-button--up" aria-label="Decrease number" tabindex="-1">
+                <i class="fa fa-plus"></i>
+            </button>
+        </div>
+    </div>
+
+
+    <h2 class="section-title --subtitle">Secondary buttons</h2>
+    <div class="section-box --transparent">
+        <div class="form-counter form-counter--small">
+            <button class="form-counter-button form-counter-button--secondary form-counter-button--down" aria-label="Decrease number" tabindex="-1">
+                <i class="fa fa-minus"></i>
+            </button>
+            <input type="number" class="form-control form-counter-input" value="0">
+            <button class="form-counter-button form-counter-button--secondary form-counter-button--up" aria-label="Increase number" tabindex="-1">
+                <i class="fa fa-plus"></i>
+            </button>
+        </div>
+    </div>
+    <div class="section-box --transparent">
+        <div class="form-counter">
+            <button class="form-counter-button form-counter-button--secondary form-counter-button--down" aria-label="Decrease number" tabindex="-1">
+                <i class="fa fa-minus"></i>
+            </button>
+            <input type="number" class="form-control form-counter-input" min="0"  max="10" value="0">
+            <button class="form-counter-button form-counter-button--secondary form-counter-button--up" aria-label="Increase number" tabindex="-1">
                 <i class="fa fa-plus"></i>
             </button>
         </div>

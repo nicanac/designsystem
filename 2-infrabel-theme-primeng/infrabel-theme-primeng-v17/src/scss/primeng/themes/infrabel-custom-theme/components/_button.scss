@@ -20,8 +20,14 @@ p-button {
             @include make-btn('text');
         }
     
-        // Button Icon 
-        &.p-button-icon-only {
+        // Button Icon (squared)
+        &.p-button-icon-only.--squared {
+            height: var(--input-height);
+            width: var(--input-height);
+        }
+
+        // Button Icon (circle)
+        &.p-button-icon-only:not(.--squared) {
                 @include make-btn('primary', 'circle');
             
             &.p-button-text  {
@@ -38,6 +44,10 @@ p-button {
                 &:hover {
                     border-color: currentColor;   
                 }
+
+                &:disabled {
+                    @include color-btn-primary('disabled');
+                }
     
                 .--expanded &,
                 &.--expanded {
@@ -45,24 +55,6 @@ p-button {
                     border-color: currentColor;   
                 }
             }
-
-            &.--squared {
-                border-radius: var(--radius-m);
-                height: var(--input-height);
-                width: var(--input-height);
-
-                &.p-button-icon-only.p-button-text {
-                  color: var(--theme-primary);
-                }
-              
-                &.p-button-outlined {
-                  border-color: currentColor;
-              
-                  &:not(:hover) {
-                    background-color: transparent;
-                  }
-                }
-              }
         }
     
         // Button Link
@@ -84,7 +76,9 @@ p-button {
             box-shadow: var(--shadow-s);
         }
 
-       
+       &.p-ripple::after {
+            display: none;
+        }
     }
    
     

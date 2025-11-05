@@ -8,7 +8,8 @@
         margin-bottom: var(--spacing-xs);
     }
 
-    &--pending {
+    &--pending,
+    &--grey {
         color: var(--theme-text-muted);
     }
     &--success {
@@ -21,18 +22,20 @@
         color: var(--theme-functional-error);
     }
 
-
     .p-chip-icon {
         margin: 0;
     }
 
+    &:has(.p-chip-icon:only-child) {
+        @include make-badge-chip('icon-only');
+    }
 
     &--solid {
-        color: var(--theme-binary-light);
+        @include make-badge-chip('solid');
         background-color: var(--theme-primary);
-        border: none;
 
-        &.p-chip--pending {
+        &.p-chip--pending,
+        &.p-chip--grey {
             background-color: var(--theme-text-muted);
         }
         &.p-chip--success {
