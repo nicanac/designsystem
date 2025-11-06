@@ -12,6 +12,42 @@
         @include card('row');
     }
 
+    // Bluetile
+    &--bluetile {
+        @include bluetile('base');
+
+         .card-header {
+            font-size: var(--fz-text-xs);
+            color: var(--theme-primary);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .card-body {
+            flex-grow: 1;
+            padding: 0;
+        }
+
+        .card-content {
+            margin-top: 0;
+            position: relative;
+        }
+
+        .card-title {
+            @include text-large;
+            font-weight: 500;
+
+            @include bluetile('decoration');
+        }
+        
+        .card-footer {
+            @include text-small;
+            font-style: italic;
+            padding-top: 0;
+        }
+
+    }
+
 }
 
 
@@ -24,6 +60,14 @@
     &:hover {
         .card {
             @include card('hover');     
+
+             &.card--bluetile {
+                @include bluetile('hover');
+
+                .card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
@@ -34,6 +78,14 @@
             &--tile {
                 background-color: var(--theme-item-surface);
             }
+
+            &.card--bluetile {
+                @include bluetile('active');
+
+                .card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
@@ -42,7 +94,15 @@
         box-shadow: none;
         
         .card {
-            @include card('focus');     
+            @include card('focus');   
+            
+            &.card--bluetile {
+                @include bluetile('hover');
+
+                .card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
@@ -50,7 +110,15 @@
         pointer-events: none;
         
         .card {
-            @include card('disabled');     
+            @include card('disabled'); 
+            
+            &.card--bluetile {
+                box-shadow: none;
+
+                .card-title::before {
+                    background-color: var(--theme-disabled-text);
+                }
+            }
         }
 
         .card-icon {
