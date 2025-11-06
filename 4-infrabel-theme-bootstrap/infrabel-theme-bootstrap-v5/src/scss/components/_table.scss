@@ -59,6 +59,10 @@
             }
         }
     }
+
+    .table-reorder-handle {
+        @include make-table-row-reorder-handle;
+    }
 }
 
 .table {
@@ -148,3 +152,39 @@
         transform: scaleY(-1);
     }
 } 
+
+
+
+//  Sortabke JS 
+.sortable-chosen {
+    opacity: 1;
+    
+    &:not(.sortable-ghost) td::before {
+        background-color: var(--theme-surface-100-2);
+    }
+
+    &.sortable-ghost {
+    opacity: .3;
+    }
+}
+
+.sortable-drop-indicator {
+    td {
+        height: 3px;
+        padding: 0;
+
+        &::after {
+            display: none;
+        }
+
+        &::before {
+                content: "";
+                background-color: var(--theme-primary);
+                height: 1px;
+                border: none;
+                top: 1px;
+        }
+    }
+}
+
+

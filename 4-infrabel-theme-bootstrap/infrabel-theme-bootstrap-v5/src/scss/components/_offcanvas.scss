@@ -1,7 +1,8 @@
 .offcanvas {
     @include make-sidesheet-container;
 
-    & + .modal-backdrop {
+    & + .modal-backdrop,
+    & + .offcanvas-backdrop {
         z-index: zindex('sidesheet', - 1);
     }
 }

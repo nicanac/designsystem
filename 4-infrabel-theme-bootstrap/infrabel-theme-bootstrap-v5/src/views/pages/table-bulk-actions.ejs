@@ -1,1 +1,77 @@
-<%- include('../partials/emptypage') %>
+<section class="demo-section">
+    <h1 class="section-title">
+      Tables
+    </h1>
+    <h2 class="section-title --subtitle">
+      Bulk actions
+    </h2>
+    <div class="section-box --extended --transparent">
+                
+        <div class="flex justify-content-end w-100">
+        <div class="dropdown">
+                <button type="button" class="btn btn-primary" aria-label="Toggle action menu" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Action
+                    <i class="fas fa-caret-down"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu--small dropdown-menu--right">
+                    <div class="dropdown-list">
+                        <a class="dropdown-item" href="#"><i class="fa fa-pen"></i>Edit</a>
+                        <a class="dropdown-item" href="#"><i class="fa fa-arrow-turn-down-right"></i>Move</a>
+                        <a class="dropdown-item" href="#"><i class="fa fa-arrows-up-down-left-right"></i>Reorder</a>
+                        <a class="dropdown-item" href="#"><i class="fa fa-trash"></i>Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="table-wrapper">
+            <table class="table" data-toggle="table" data-click-to-select="true">
+                <thead>
+                    <tr>
+                        <th class="cell--shrink cell--sticky" data-checkbox="true"></th> 
+                        <th>Product</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Time</th>
+                        <th>Participants</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                 <tbody>
+                    <% data.users.forEach(function(user) { %>
+                    <tr>
+                        <td class="cell--shrink cell--sticky"></td>
+                        <td>
+                            <strong><%= user.prod %></strong> <br>
+                            <small><%= user.loc %></small>
+                        </td>
+                        <td><span class="badge badge-<%= user.stat === 'New' ? 'primary' : user.stat.toLowerCase() %>"><%= user.stat %></span></td>
+                        <td><%= user.loc %></td>
+                        <td>
+                            <div class="flex-align-center gap-s">
+                                <i class="fa fa-clock-rotate-left"></i>11:27
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex-align-center gap-s">
+                                <div class="avatar avatar--l">
+                                    <img src="<%= user.image %>" alt="">
+                                </div>
+                                <%= user.user %>
+                            </div>
+                        </td>
+                        <td class="cell--shrink">
+                            <div class="flex-align-center gap-l">
+                                <button class="btn btn-secondary">Button</button>
+                                <button class="btn btn-primary">Button</button>
+                            </div>
+                        </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+  </section>
