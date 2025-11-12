@@ -6,7 +6,7 @@ p-inputnumber {
 }
 .p-inputnumber {
     @include counter-container;
-    .p-inputtext {
+    &:has(.p-inputnumber-button) .p-inputtext {
         @include counter-input;
     }
 &--small {

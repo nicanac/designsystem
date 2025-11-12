@@ -28,8 +28,9 @@
         cursor: pointer;
     }
     @else if $properties == 'hover' {
-        background: var(--theme-surface-100);
-        border-color: transparent;
+        background-color: red;
+        background: var(--theme-surface-200);
+        // border-color: transparent;
     }
     @else if $properties == 'active' {
         background-color: var(--theme-paginator-item-active-surface);

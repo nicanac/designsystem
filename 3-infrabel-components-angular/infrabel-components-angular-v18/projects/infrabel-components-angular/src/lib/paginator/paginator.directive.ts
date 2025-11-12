@@ -170,9 +170,6 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
 
     const leftDiv = this.renderer.createElement('div');
     this.renderer.addClass(leftDiv, 'p-paginator-left-section');
-    this.renderer.setStyle(leftDiv, 'display', 'flex');
-    this.renderer.setStyle(leftDiv, 'align-items', 'center');
-    this.renderer.setStyle(leftDiv, 'gap', '0.5rem');
 
     const showingDiv = this.renderer.createElement('div');
     this.renderer.addClass(showingDiv, 'p-paginator-showing-text');
@@ -192,8 +189,6 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.renderer.insertBefore(paginatorElement, leftDiv, paginatorElement.firstChild);
 
     this.renderer.setStyle(paginatorElement, 'display', 'flex');
-    this.renderer.setStyle(paginatorElement, 'justify-content', 'space-between');
-    this.renderer.setStyle(paginatorElement, 'align-items', 'center');
 
     this.paginator.onPageChange
       .pipe(this.destroy$())
@@ -286,7 +281,25 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
               first: e.first,
               rows: e.rows,
             });
-            this.window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+                 
+          // Retrieve the height of header
+            const headerElement = this.document.querySelector('header') || 
+                                  this.document.querySelector('.header') ||
+                                  this.document.querySelector('[role="banner"]');
+            
+            const headerHeight = headerElement 
+              ? headerElement.getBoundingClientRect().height 
+              : 0;
+            
+            const offset = headerHeight + 48;
+            const tableTop = this.table.el.nativeElement.getBoundingClientRect().top;
+            const scrollPosition = window.pageYOffset + tableTop - offset;
+            
+            this.window.scrollTo({ 
+              top: Math.max(0, scrollPosition),
+              behavior: 'smooth' 
+            });
           }),
         )
         .subscribe();

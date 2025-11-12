@@ -5,7 +5,7 @@ p-paginator {
     display: block;
     
     * + & {
-        margin-top: var(--spacing-xl);
+        margin-top: var(--spacing-l);
     }
 }
 
@@ -107,5 +107,66 @@ p-paginator {
         text-align: center;
         padding-left: var(--spacing-xs);
         padding-right: var(--spacing-xs);
+    }
+}
+
+.p-paginator-left-section {
+    font-size: var(--fz-text-s);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    min-width: auto;
+    height: auto;
+    padding: 0;
+    
+    @container paginator (max-width: 709px) {
+        width: 100%;
+        flex-shrink:0;
+        margin-bottom: var(--spacing-l);
+    } 
+    @container paginator (min-width: 710px) {
+        margin-right: auto;
+    }
+}
+
+p-paginator:has(.p-paginator-rpp-options) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.p-paginator-spacer {
+    flex: 1 1 0; 
+    min-width: 0; 
+    height: 10px;
+    background-color: red;
+}
+.p-paginator-rpp-options {
+    
+    &.p-inputwrapper {
+        width: auto;
+    }
+    .p-inputtext {
+        @include   color-btn-transparent;
+        border-radius: var(--radius-m);
+        border: none;
+        min-width: 0;
+
+        &:hover{
+            @include color-btn-transparent('hover');
+        }
+    }
+    &.p-dropdown-open .p-inputtext {
+        @include color-btn-transparent('hover');
+    }
+
+    .p-overlay {
+        top: 50% !important;
+        left: 100% !important;
+        transform: translate(0px, -50%) !important;
     }
 }

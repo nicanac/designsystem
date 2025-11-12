@@ -39,7 +39,7 @@ chevrondownicon,
 
 .p-dropdown:has(.p-dropdown-trigger) {
     .p-inputtext {
-        padding-right: calc(var(--spacing-m) + 1.6rem + var(--spacing-m));
+        padding-right: calc(var(--spacing-m) + 1rem + var(--spacing-m));
 
         &::after {
             content:"\f0d7";
