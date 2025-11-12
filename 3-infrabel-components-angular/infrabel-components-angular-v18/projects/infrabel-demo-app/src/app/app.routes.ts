@@ -72,7 +72,8 @@ import {
   PasswordPageComponent,
   PhoneInputPageComponent,
   TableBulkActionsPageComponent,
-  ViewTogglePageComponent
+  ViewTogglePageComponent,
+  DataTagPageComponent
 } from './demo-pages';
 import { EmailTemplateComponent } from './demo-pages/email-template/email-template.component';
 
@@ -521,6 +522,12 @@ export const indicatorsRoutes: Routes = [
     component: TagPageComponent,
     title: 'Tag',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'tag-page.component'  },
+  },
+  {
+    path: 'data-tag',
+    component: DataTagPageComponent,
+    title: 'Data tag',
+    data: { statusClass: StatusClass.WORK_IN_PROGRESS, fileName: 'data-tag.component'  },
   },
 ];
 export const layoutsRoutes: Routes = [
