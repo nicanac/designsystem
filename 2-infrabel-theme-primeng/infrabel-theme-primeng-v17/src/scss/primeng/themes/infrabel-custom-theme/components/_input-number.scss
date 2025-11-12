@@ -1,48 +1,35 @@
 p-inputnumber {
     width: 100%;
-
-    &:has(.p-inputnumber--small) {
+&:has(.p-inputnumber--small) {
         width: auto;
     }
 }
-
-.p-inputnumber:has(.p-inputnumber-button-up) {
+.p-inputnumber {
     @include counter-container;
-
     .p-inputtext {
         @include counter-input;
     }
-
-    &.p-inputnumber--small {
+&--small {
         @include counter-container('small');
-
         .p-inputtext {
             @include counter-input('small');
-        }
-
-         .p-inputnumber-button {
-            height: 100%;
-         }
+        } 
     }
 
     .p-inputnumber-button {
         @include counter-button;
-
-        &-up {
+&-up {
             @include counter-button('up');
         }
-
-        &-down {
+&-down {
             @include counter-button('down');
         }
-
-        &:disabled {
+&:disabled {
             @include counter-button('disabled');
         }
     }
-
-    &:has(input[disabled] ){
-        & > * {
+&:has(input[disabled] ){
+& > * {
             @include counter-button('disabled');
         }
         .p-inputtext {
@@ -51,36 +38,30 @@ p-inputnumber {
         }
     }
 
-
     // Secondary buttons
-    &--secondary {
+&--secondary {
         .p-inputnumber-button {
             @include color-btn-transparent();
             background-color: var(--theme-item-surface);
             border: solid 1px currentColor;
-
-            &:hover {
+&:hover {
                 @include color-btn-transparent('hover');
             }
-
-            &:active {
+&:active {
                 @include color-btn-transparent('active');
             }
-
-            &:disabled {
+&:disabled {
                 @include counter-button('disabled');
             }
-            &:focus-visible {
+&:focus-visible {
                 @include color-btn-transparent('focus');
             }
         }
     }
 }
 
-
 .p-overlaypanel-nav .p-inputnumber {
     height: 4rem;
-
     input, button {
         height: 100%;
     }
