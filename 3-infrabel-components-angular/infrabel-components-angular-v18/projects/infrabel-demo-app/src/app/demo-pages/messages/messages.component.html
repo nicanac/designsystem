@@ -32,73 +32,57 @@
     </div>
 
     <h3 class="section-title --subtitle">Messages with icon</h3>
-    <div class="section-box">
+    <div class="section-box gap-xxl">
       <inf-message
-        message="Message with icon"
+        message="Default"
         type="info"
         [showIcon]="true">
       </inf-message>
-    </div>
-
-    <div class="section-box">
       <inf-message
-        message="Success message with icon"
+        message="Default"
         type="success"
         [showIcon]="true">
       </inf-message>
-    </div>
-
-    <div class="section-box">
       <inf-message
-        message="Warning with icon"
+        message="Default"
         type="warning"
         [showIcon]="true">
       </inf-message>
-    </div>
-
-    <div class="section-box">
       <inf-message
-        message="Error message with icon"
+        message="Default"
         type="error"
         [showIcon]="true">
       </inf-message>
     </div>
 
-    <h3 class="section-title --subtitle">Messages With Custom Icons</h3>
-    <div class="section-box">
+    <div class="section-box gap-xxl">
       <inf-message
-        message="Message with custom user icon"
+        message="Custom"
         type="info"
         customIcon="fa fa-user">
       </inf-message>
-    </div>
-
-    <div class="section-box">
       <inf-message
-        message="Message with custom pen icon"
+        message="Custom"
         type="success"
         customIcon="fa fa-pen">
       </inf-message>
-    </div>
-
-    <div class="section-box">
       <inf-message
-        message="Message with custom bell icon"
+        message="Custom"
         type="warning"
-        customIcon="fa fa-bell">
+        customIcon="fa fa-clock">
+      </inf-message>
+      <inf-message
+        message="Custom"
+        type="error"
+        customIcon="fa fa-phone">
       </inf-message>
     </div>
+
+
 
     <h3 class="section-title --subtitle">Closable Messages</h3>
-    <div class="section-box">
-      <inf-message
-        message="This message can be closed by <b>clicking the X button</b>"
-        type="info"
-        [closable]="true">
-      </inf-message>
-    </div>
 
-    <div class="section-box">
+    <div class="section-box --large">
       <inf-message
         message="This warning can be dismissed"
         type="warning"
@@ -117,14 +101,6 @@
 
     <div class="section-box">
       <inf-message
-        message="New notification available"
-        type="info"
-        [metaAction]="viewAction">
-      </inf-message>
-    </div>
-
-    <div class="section-box">
-      <inf-message
         message="Connection failed"
         type="error"
         [metaAction]="retryAction">
@@ -135,7 +111,13 @@
     <div class="section-box --large">
       <div class="w-100">
         <inf-message
-          message="Custom styled message with all features enabled"
+          message="Custom styled message with all features enabled <ul>
+            <li>This message can be closed by <b>clicking the X button</b></li>
+            <li>This warning can be dismissed</li>
+            <li>File deleted successfully</li>
+            <li>New notification available</li>
+            <li>Connection failed</li>
+          </ul>"
           type="warning"
           customIcon="fa fa-exclamation-circle"
           [closable]="true"

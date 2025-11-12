@@ -31,7 +31,7 @@
 
 .p-message-wrapper {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     padding-top: 0;
     padding-bottom: 0;
     padding-left: var(--spacing-m);
@@ -58,8 +58,17 @@
     }
 }
 
+.p-message-content {
+    ul {
+        margin: var(--spacing-m) 0;
+        padding: 0;
+        list-style-position: inside;
+    }
+}
+
 .p-message-icon {
     margin: 0;
+    margin-top: 1.1rem;
 }
 
 .p-message-link {
@@ -69,4 +78,5 @@
 .p-message-close {
     color: var(--theme-text);
     margin-left: var(--spacing-s);
+    margin-top: .2rem;
 }
