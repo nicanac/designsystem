@@ -1,90 +1,71 @@
 p-inputnumber {
-    width: 100%;
-
-    &:has(.p-inputnumber--small) {
-        width: auto;
-    }
+  width: 100%;
+  &:has(.p-inputnumber--small) {
+    width: auto;
+  }
 }
-
-.p-inputnumber:has(.p-inputnumber-button-up) {
-    @include counter-container;
-
+.p-inputnumber {
+  @include counter-container;
+  .p-inputtext {
+    @include counter-input;
+  }
+  &--small {
+    @include counter-container('small');
     .p-inputtext {
-        @include counter-input;
+      @include counter-input('small');
     }
+  }
 
-    &.p-inputnumber--small {
-        @include counter-container('small');
-
-        .p-inputtext {
-            @include counter-input('small');
-        }
-
-         .p-inputnumber-button {
-            height: 100%;
-         }
+  .p-inputnumber-button {
+    @include counter-button;
+    &-up {
+      @include counter-button('up');
     }
+    &-down {
+      @include counter-button('down');
+    }
+    &:disabled {
+      @include counter-button('disabled');
+    }
+  }
+  &:has(input[disabled] ){
+    & > * {
+      @include counter-button('disabled');
+    }
+    .p-inputtext {
+      border-left: none;
+      border-right: none;
+    }
+  }
 
+  // Secondary buttons
+  &--secondary {
     .p-inputnumber-button {
-        @include counter-button;
-
-        &-up {
-            @include counter-button('up');
-        }
-
-        &-down {
-            @include counter-button('down');
-        }
-
-        &:disabled {
-            @include counter-button('disabled');
-        }
+      @include color-btn-transparent();
+      background-color: var(--theme-item-surface);
+      border: solid 1px currentColor;
+      &:hover {
+        @include color-btn-transparent('hover');
+      }
+      &:active {
+        @include color-btn-transparent('active');
+      }
+      &:disabled {
+        @include counter-button('disabled');
+      }
+      &:focus-visible {
+        @include color-btn-transparent('focus');
+      }
     }
-
-    &:has(input[disabled] ){
-        & > * {
-            @include counter-button('disabled');
-        }
-        .p-inputtext {
-            border-left: none;
-            border-right: none;
-        }
-    }
-
-
-    // Secondary buttons
-    &--secondary {
-        .p-inputnumber-button {
-            @include color-btn-transparent();
-            background-color: var(--theme-item-surface);
-            border: solid 1px currentColor;
-
-            &:hover {
-                @include color-btn-transparent('hover');
-            }
-
-            &:active {
-                @include color-btn-transparent('active');
-            }
-
-            &:disabled {
-                @include counter-button('disabled');
-            }
-            &:focus-visible {
-                @include color-btn-transparent('focus');
-            }
-        }
-    }
+  }
 }
-
 
 .p-overlaypanel-nav .p-inputnumber {
-    height: 4rem;
-
-    input, button {
-        height: 100%;
-    }
-    button {
-        width: 4rem;
-    }
+  height: 4rem;
+  input, button {
+    height: 100%;
+  }
+  button {
+    width: 4rem;
+  }
 }
