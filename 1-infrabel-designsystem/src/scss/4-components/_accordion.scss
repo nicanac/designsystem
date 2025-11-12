@@ -10,12 +10,10 @@
         }
         @else if ($level == 2) {
             @include accordion-list('flush');
-            margin-bottom: var(--spacing-xxl);
         }
 
         @if ($level == 3) {
             gap: var(--spacing-xs);
-            margin-bottom: var(--spacing-l);
         }
     
         & > * {
@@ -105,12 +103,8 @@
                 border-radius: var(--radius-l);
                 color: currentColor;
                 background-color: transparent;
+                box-shadow: none;
                 transition: border-radius 0.4s ease;
-
-                @include media('max', 'phone') {
-                    padding-left: var(--main-grid-margin);
-                    padding-right: var(--main-grid-margin);
-                }
 
                 &::after {
                     content: '\f078';
@@ -124,6 +118,9 @@
                     color: currentColor;
                     background-color: transparent;
                     font-size: 1.4rem;
+                    background-image: none;
+                    margin-left: 0;
+                    transition: none;
 
                     .p-accordion-header.p-highlight & {
                     transform: rotate(-180deg);
@@ -158,19 +155,15 @@
             border-radius: 0;
             background-color: transparent;
             padding-top: 0;
-            
-            @include media('max', 'phone') {
-                padding-left: var(--main-grid-margin);
-                padding-right: var(--main-grid-margin);
-            }
+            padding-bottom: var(--spacing-l);
+            padding-left: var(--accordion-padding);
+            padding-right: var(--accordion-padding);
+            background-color: transparent;
+
 
             p {
                 @include text-small;
                 margin-top: 0;
-            }
-
-            &:has(> p-accordion:last-child) {
-                padding-bottom: 0;
             }
         }
     }
@@ -192,7 +185,6 @@
         @if($level == 1) {
             border-color: var(--theme-border-active);
             background-color: var(--theme-surface);
-            z-index: 1;
             
             @if($style == "flush") {
                 border-width: 1px;
@@ -200,6 +192,7 @@
         }
         @else if($level == 2) {
             background-color: var(--theme-surface2);
+            border-color: var(--theme-border-active);
         }
         @else if($level == 3) {
             border-color: var(--theme-border-active);
@@ -207,11 +200,14 @@
         }
     }
 
-    @else if ($state == "focus") {
-        @include accordion-state("hover");
+    @else if ($state == "focusStroke") {
         @include button-focus;
         outline-offset: -1px;
         border-color: transparent;
+    }
+    @else if ($state == "focus") {
+        @include accordion-state("hover", $level);
+        @include accordion-state("focusStroke", $level);
     }
     @else if ($state == "disabled") {
         pointer-events: none;

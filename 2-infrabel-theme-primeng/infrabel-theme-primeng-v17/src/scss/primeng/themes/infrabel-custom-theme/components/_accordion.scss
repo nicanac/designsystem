@@ -19,16 +19,32 @@ p-accordion {
     display: none;
   }
 
+  // Active
   &.p-accordion-tab-active {
     @include accordion-state($state:'active');
   }
-
+  
+  // Hover
   &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
     @include accordion-state($state:'hover');
   }
-      
+  
+  // Focus
   &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
+      @include accordion-state($state:'focusStroke');
+  } 
+
+  &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
     @include accordion-state($state:'focus');
+    
+    .p-accordion-tab & {
+      @include accordion-state($state:'focus', $level: 2);
+      
+      .p-accordion-tab & {
+        @include accordion-state($state:'focus', $level: 3);
+      }
+    }
+    
   }
 }
 
@@ -88,6 +104,11 @@ p-accordion {
 .p-accordion--flush > p-accordiontab {
   & > .p-accordion-tab {
     @include accordion-container('base', 1, 'flush');
+ 
+    
+    &.p-accordion-tab-active {
+      @include accordion-state('active', 1, 'flush');
+    }
   }
 }
 
