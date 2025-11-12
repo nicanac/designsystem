@@ -38,6 +38,7 @@ export * from './input-text/input-text.component';
 export * from './link-button/link-button.component';
 export * from './list/list.component';
 export * from './loader-spinner/loader-spinner.component';
+export * from './messages/messages.component';
 export * from './logo-page/logo-page.component';
 export * from './paginator/paginator.component';
 export * from './notifications-page/notifications-page.component';

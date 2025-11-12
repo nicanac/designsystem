@@ -163,6 +163,11 @@
       outline-offset: -0.14rem;
     }
   }
+  
+  &.--small {
+    width: 3.2rem;
+    height: 3.2rem;
+  }
 
   &.--large {
     font-size: 2rem;
