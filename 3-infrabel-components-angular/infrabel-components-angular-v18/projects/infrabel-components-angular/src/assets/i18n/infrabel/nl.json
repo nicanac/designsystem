@@ -1,6 +1,8 @@
 {
   "infrabel": {
     "add": "Toevoegen",
+    "showing" : "Weergave",
+    "ofEntries": "van {{totalRecords}} elementen",
     "applyFilters": "Filters toepassen",
     "calendar.cancel": "Annuleren",
     "calendar.done": "Klaar",

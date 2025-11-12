@@ -1,6 +1,8 @@
 {
   "infrabel": {
     "add": "Add",
+    "showing": "Showing",
+    "ofEntries": "of {{totalRecords}} entries",
     "applyFilters": "Apply Filters",
     "calendar.cancel": "Cancel",
     "calendar.done": "Done",

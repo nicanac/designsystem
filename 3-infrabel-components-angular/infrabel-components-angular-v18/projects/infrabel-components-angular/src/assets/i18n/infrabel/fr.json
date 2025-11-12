@@ -1,6 +1,8 @@
 {
   "infrabel": {
     "add": "Ajouter",
+    "showing" : "Montrer",
+    "ofEntries": "de {{totalRecords}} entrées",
     "applyFilters": "Appliquer les filtres",
     "calendar.cancel": "Annuler",
     "calendar.done": "Valider",

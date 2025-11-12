@@ -70,6 +70,8 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
   private window: Window;
   private _table: Table;
   private translocoService = inject(TranslocoService);
+  private showingTextNode: Text | null = null;
+  private ofEntriesElement: HTMLElement | null = null;
 
   /**
    * Creates a new instance of the PaginatorDirective class.
@@ -114,7 +116,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
 
   /**
    * Called after Angular has initialized all data-bound properties of the directive.
-   * Adds infrabel attributes, adapts table on page change and determines the page link size.
+   * Subscribes to translation changes, adapts table on page change, determines page link size, and hides paginator if only one page exists.
    */
   ngOnInit(): void {
     this.translocoService
@@ -122,6 +124,7 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
       .pipe(this.destroy$())
       .subscribe(() => {
         this.addInfrabelAttributes();
+        this.updateCustomTexts();
         this.changeDetectorRef.detectChanges();
       });
 
@@ -132,37 +135,108 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
       .pipe(debounceTime(100), this.destroy$())
       .subscribe(() => this.determinePageLinkSize());
 
-    // Check if paginator must be hidden
     this.hidePaginatorIfSinglePage();
   }
 
   /**
    * Called after Angular has fully initialized the directive's view.
-   * Add a p-paginator-element-list element.
+   * Waits for translations to be loaded before creating the custom layout.
    */
   ngAfterViewInit() {
-    const referenceElement = this.elementRef.nativeElement.querySelector(
-      '.p-paginator-current',
-    ) as HTMLElement;
+    this.translocoService
+      .selectTranslation()
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        this.createCustomLayout();
+      });
+  }
 
-    if (referenceElement) {
-      const divElement = this.renderer.createElement('div');
-      this.renderer.addClass(divElement, 'p-paginator-element-list');
+  /**
+   * Creates custom paginator layout with left section containing "Showing", dropdown, and "of X entries" text.
+   * Only creates the layout if rowsPerPageOptions is defined (dropdown exists).
+   */
+  private createCustomLayout(): void {
+    const paginatorElement = this.elementRef.nativeElement;
 
-      let nextElement = referenceElement.nextElementSibling;
-      while (nextElement) {
-        divElement.appendChild(nextElement);
-        nextElement = referenceElement.nextElementSibling;
-      }
+    if (paginatorElement.querySelector('.p-paginator-left-section')) {
+      return;
+    }
 
-      this.renderer.appendChild(referenceElement.parentElement, divElement);
+    const dropdown = paginatorElement.querySelector('.p-dropdown');
+
+    if (!dropdown) {
+      return;
+    }
+
+    const leftDiv = this.renderer.createElement('div');
+    this.renderer.addClass(leftDiv, 'p-paginator-left-section');
+    this.renderer.setStyle(leftDiv, 'display', 'flex');
+    this.renderer.setStyle(leftDiv, 'align-items', 'center');
+    this.renderer.setStyle(leftDiv, 'gap', '0.5rem');
+
+    const showingDiv = this.renderer.createElement('div');
+    this.renderer.addClass(showingDiv, 'p-paginator-showing-text');
+    this.showingTextNode = this.renderer.createText(
+      this.translocoService.translate('infrabel.showing') || 'Showing'
+    );
+    this.renderer.appendChild(showingDiv, this.showingTextNode);
+    this.renderer.appendChild(leftDiv, showingDiv);
+
+    this.renderer.appendChild(leftDiv, dropdown);
+
+    this.ofEntriesElement = this.renderer.createElement('div');
+    this.renderer.addClass(this.ofEntriesElement, 'p-paginator-of-entries-text');
+    this.updateOfEntriesText(this.ofEntriesElement);
+    this.renderer.appendChild(leftDiv, this.ofEntriesElement);
+
+    this.renderer.insertBefore(paginatorElement, leftDiv, paginatorElement.firstChild);
+
+    this.renderer.setStyle(paginatorElement, 'display', 'flex');
+    this.renderer.setStyle(paginatorElement, 'justify-content', 'space-between');
+    this.renderer.setStyle(paginatorElement, 'align-items', 'center');
+
+    this.paginator.onPageChange
+      .pipe(this.destroy$())
+      .subscribe(() => {
+        if (this.ofEntriesElement) {
+          this.updateOfEntriesText(this.ofEntriesElement);
+        }
+      });
+  }
+
+  /**
+   * Updates custom text elements when language changes.
+   * Updates both "Showing" text and "of X entries" text with new translations.
+   */
+  private updateCustomTexts(): void {
+    if (this.showingTextNode) {
+      this.renderer.setValue(
+        this.showingTextNode,
+        this.translocoService.translate('infrabel.showing')
+      );
+    }
+
+    if (this.ofEntriesElement) {
+      this.updateOfEntriesText(this.ofEntriesElement);
     }
   }
 
-  
+  /**
+   * Updates the "of X entries" text element with current total records count.
+   * @param element - The HTML element to update.
+   */
+  private updateOfEntriesText(element: HTMLElement): void {
+    const totalRecords = this.paginator.totalRecords || 0;
+    const text = this.translocoService.translate('infrabel.ofEntries', { totalRecords });
+    this.renderer.setProperty(element, 'textContent', text);
+  }
+
+  /**
+   * Hides the paginator if there is only one page or less to display.
+   */
   private hidePaginatorIfSinglePage(): void {
     const paginatorElement = this.elementRef.nativeElement;
-  
+
     if (this.paginator.totalRecords <= this.paginator.rows) {
       this.renderer.setStyle(paginatorElement, 'display', 'none');
     } else {
@@ -170,6 +244,10 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Determines the number of page links to display based on screen width.
+   * Uses desktop size for screens >= 1024px, otherwise uses tablet/mobile size.
+   */
   private determinePageLinkSize(): void {
     const screenWidth = window.innerWidth;
     if (screenWidth >= 1024) {
@@ -181,6 +259,9 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.changeDetectorRef.detectChanges();
   }
 
+  /**
+   * Adds table-specific attributes to the paginator and synchronizes pagination state.
+   */
   private addTablePaginatorAttributes() {
     this.renderer.addClass(this.elementRef.nativeElement, 'p-paginator-bottom');
     this.paginator.first = this.table.first;
@@ -188,10 +269,13 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     this.paginator.totalRecords = this.table.totalRecords;
     this.paginator.rowsPerPageOptions = this.table.rowsPerPageOptions;
 
-    // Check if paginator must be hidden
     this.hidePaginatorIfSinglePage();
   }
 
+  /**
+   * Adapts table pagination when page changes occur.
+   * Updates table state and scrolls to top of page.
+   */
   private adaptTableOnPageChange() {
     if (this.table) {
       this.paginator.onPageChange
@@ -209,15 +293,20 @@ export class PaginatorDirective implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Adds custom Infrabel attributes to the paginator.
+   * Sets the current page report template with translated text if not already defined.
+   */
   private addInfrabelAttributes() {
-    this.paginator.currentPageReportTemplate = this.translocoService.translate(
-      'infrabel.pageReport',
-      {
-        first: '{first}',
-        last: '{last}',
-        totalRecords: '{totalRecords}',
-      },
-    );
+    if (!this.paginator.currentPageReportTemplate) {
+      this.paginator.currentPageReportTemplate = this.translocoService.translate(
+        'infrabel.pageReport',
+        {
+          first: '{first}',
+          last: '{last}',
+          totalRecords: '{totalRecords}',
+        },
+      );
+    }
   }
 }
-
