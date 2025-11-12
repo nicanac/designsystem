@@ -1,0 +1,46 @@
+<section class="demo-section">
+    <h2 class="section-title">Actions</h2>
+    <h3 class="section-title --subtitle">Button Placeholder</h3>
+
+    <div class="section-box --transparent">
+        <p-button icon="far fa-plus" label="Create new wagon" styleClass="button-placeholder"
+            [style]="{ width: '300px', height: '150px' }"></p-button>
+    </div>
+    <div class="section-box --transparent">
+        <p-button icon="far fa-plus" label="Create new wagon" styleClass="button-placeholder"
+            [style]="{ width: '300px', height: '150px' }" disabled></p-button>
+    </div>
+
+    <div class="section-box --transparent">
+        <p-button icon="far fa-plus" ariaLabel="Add new item" styleClass="button-placeholder"
+            [style]="{ width: '120px', height: '68px' }"></p-button>
+    </div>
+    <div class="section-box --transparent">
+        <p-button icon="far fa-plus" ariaLabel="Add new item" styleClass="button-placeholder"
+            [style]="{ width: '120px', height: '68px' }" disabled></p-button>
+    </div>
+
+
+    <h3 class="section-title --subtitle">Automatically sized</h3>
+    <div class="section-box --transparent --large">
+        <div class="w-100" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr)); gap: var(--main-grid-gap)">
+            @for(e of [].constructor(3); track e) {
+                <p-card header="Title section" styleClass="p-card--tile p-card--row"  [style]="{ opacity: '.2' }">
+                    <ng-template pTemplate="header">
+                        <inf-icon
+                        icon="home"
+                        class="p-card-icon"
+                        />
+                    </ng-template>
+                    <p>Lorem ipsum dolor sit.</p>
+                </p-card>
+            }
+            <p-button icon="far fa-plus" label="Add item" styleClass="button-placeholder"></p-button>
+        </div>
+    </div>
+
+    <h3 class="section-title --subtitle">Source Code</h3>
+    <div class="section-box --large p-0 bg-transparent border-transparent">
+        <inf-demo-page-source-component></inf-demo-page-source-component>
+    </div>
+</section>

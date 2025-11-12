@@ -1,0 +1,60 @@
+
+<section class="demo-section">
+    <h1 class="section-title">
+        Actions
+    </h1>
+    <h2 class="section-title --subtitle">
+        Button Placeholder
+    </h2>
+    <div class="section-box --transparent">
+        <button class="button-placeholder" style="width: 300px; height: 150px">
+          <i class="far fa-plus"></i> Create new wagon
+        </button>
+    </div>
+    <div class="section-box --transparent">
+        <button class="button-placeholder" disabled style="width: 300px; height: 150px">
+          <i class="far fa-plus"></i> Create new wagon
+        </button>
+    </div>
+
+    <div class="section-box --transparent">
+        <button class="button-placeholder button-icon-only" aria-label="Add new item" style="width: 120px; height: 68px">
+          <i class="far fa-plus"></i>
+        </button>
+    </div>
+    <div class="section-box --transparent">
+        <button class="button-placeholder button-icon-only" aria-label="Add new item" disabled style="width: 120px; height: 68px">
+          <i class="far fa-plus"></i>
+        </button>
+    </div>
+
+    <h2 class="section-title --subtitle">
+        Automatically sized
+    </h2>
+    <div class="section-box --transparent --large">
+        <div class="w-100" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr)); gap: var(--main-grid-gap)">  
+                <% for (var i = 0; i < 3; i++) { %>
+                <div class="card card--tile card--row" style="opacity: .2">
+                    <div class="card-header">
+                        <div class="illustrative-icon card-icon">
+                            <svg aria-hidden="true">
+                                <use href="dist/assets/images/inf-icons.svg#home"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-title">
+                            Title section
+                        </div>
+                        <div class="card-content">
+                            <p>Lorem ipsum dolor sit.</p>
+                        </div>
+                    </div>
+                </div>
+            <% }; %> 
+            <button class="button-placeholder">
+                <i class="far fa-plus"></i> Add item
+            </button>
+        </div>
+    </div>
+</section>

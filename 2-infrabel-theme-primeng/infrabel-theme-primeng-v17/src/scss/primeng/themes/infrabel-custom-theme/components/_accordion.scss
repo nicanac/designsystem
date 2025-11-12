@@ -1,62 +1,56 @@
+// Accordions List
 p-accordion {
   width: 100%;
 }
 
 .p-accordion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-s);
-  width: 100%;
-
-  & > * {
-    display: block;
-    width: 100%;
-  }
+@include accordion-list;
 
   &.p-accordion--flush {
-    gap: 0;
+    @include accordion-list('flush');
   }
 }
 
+// Accordion Button
 .p-accordion-tab {
-  @include accordion-container( "default");
-
-  .p-accordion & {
-    margin-bottom: 0;
-  }
+  @include accordion-container($part:'base');
 
   .p-accordion-toggle-icon {
     display: none;
   }
 
+  // Active
   &.p-accordion-tab-active {
-    @include tile-selected;
+    @include accordion-state($state:'active');
   }
-
+  
+  // Hover
   &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
-        border-color: var(--theme-border3);
+    @include accordion-state($state:'hover');
   }
-
+  
+  // Focus
   &:has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
-    @include tile-focus;
+      @include accordion-state($state:'focusStroke');
+  } 
+
+  &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:focus-visible) {
+    @include accordion-state($state:'focus');
+    
+    .p-accordion-tab & {
+      @include accordion-state($state:'focus', $level: 2);
+      
+      .p-accordion-tab & {
+        @include accordion-state($state:'focus', $level: 3);
+      }
+    }
+    
   }
 }
 
 .p-accordion-header-link {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-s);
-  min-height: 7.2rem;
-  border: none;
-  border-radius: var(--radius-l);
-  color: currentColor;
-  background-color: transparent;
-  transition: border-radius 0.4s ease;
 
-  @include media('max', 'phone') {
-    padding-left: var(--main-grid-margin);
-    padding-right: var(--main-grid-margin);
-  }
+  @include accordion-container('button', 1, 'default');
 
   .p-accordion-header.p-highlight & {
     border-bottom-left-radius: 0;
@@ -67,50 +61,15 @@ p-accordion {
     }
   }
 
-  &::after {
-    content: '\f078';
-    font-family: 'Font Awesome 6 Pro';
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 50%;
-    color: currentColor;
-    background-color: transparent;
 
-    .p-accordion-header.p-highlight & {
-      transform: rotate(-180deg);
-    }
-  }
 }
 
 .p-accordion-content {
-  border: none;
-  border-radius: 0;
-  background-color: transparent;
-  padding-top: 0;
-  
-  @include media('max', 'phone') {
-    padding-left: var(--main-grid-margin);
-    padding-right: var(--main-grid-margin);
-  }
-
-  p {
-    @include text-small;
-    margin-top: 0;
-  }
-
-  &:has(> p-accordion:last-child) {
-    padding-bottom: 0;
-  }
+  @include accordion-container('content');
 }
 
 .p-accordion-header-text {
-  margin-right: auto;
-  @include text-large;
-  font-weight: 400;
-  color: currentColor;
+     @include accordion-container('button-text', 1);
 }
 
 .p-accordion-footer {
@@ -139,57 +98,17 @@ p-accordion {
   }
 }
 
-// Borderless accordion
+// Flush accordion
 // //////////////////
 
 .p-accordion--flush > p-accordiontab {
   & > .p-accordion-tab {
-    border-radius: 0;
-    border-top: 0;
-    border-left: 0;
-    border-right: 0;
-    margin-bottom: 0;
-    background-color: transparent;
-
-    & > .p-accordion-header .p-accordion-header-link {
-      border-radius: 0;
-    }
-
+    @include accordion-container('base', 1, 'flush');
+ 
+    
     &.p-accordion-tab-active {
-      border-color: var(--theme-text);
+      @include accordion-state('active', 1, 'flush');
     }
-  }
-
-  &:has(+ p-accordiontab > .p-accordion-tab.p-accordion-tab-active) {
-    & > .p-accordion-tab {
-      border-color: var(--theme-text);
-    }
-  }
-
-  & > .p-accordion-tab > .p-toggleable-content > .p-accordion-content > p-accordion > .p-accordion > p-accordiontab:last-child{
-    &:last-child > .p-accordion-tab {
-      &,
-      &:not(.p-accordion-tab-active) .p-accordion-header-link,
-      .p-accordion-content {
-        border-bottom-right-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-    }
-  }
-}
-
-// FAQ accordion
-// //////////////////
-
-.p-accordion--faq {
-  .p-accordion-header.p-highlight .p-accordion-header-link {
-    padding-top: var(--spacing-m);
-    padding-bottom: var(--spacing-m);
-  }
-
-  .p-accordion-content {
-    padding-left: var(--spacing-xxl);
-    padding-right: var(--spacing-xxl);
   }
 }
 
@@ -197,167 +116,81 @@ p-accordion {
 // //////////////////
 
 .p-accordion-tab:has(.p-accordion-header.p-disabled) {
-  pointer-events: none;
-  border-color: var(--theme-disabled-border);
-  background-color: var(--theme-disabled-surface);
+  @include accordion-state('disabled');
 
   .p-chip {
     color: currentColor;
     background-color: transparent;
   }
+}
 
-  .p-accordion--flush & {
-    border-color: var(--theme-disabled-border);
-  }
-}
-.p-accordion-header.p-disabled {
-  color: var(--theme-disabled-text);
-}
 
 // Accordion 2nd level
 // //////////////////
-
 p-accordion {
   p-accordion {
     & > .p-accordion {
-      gap: 0;
+      @include accordion-list('default', 2)
     }
-    p-accordiontab {
-      &:has(.p-accordion-tab-active) + p-accordiontab > .p-accordion-tab {
-          border-color: var(--theme-border-item) !important;
-      }
-      & > .p-accordion-tab {
-        border-radius: 0;
-        border-left: 0;
-        border-right: 0;
-        border-bottom: 0;
-        margin-bottom: 0;
-        border-color: var(--theme-border);
-        margin-left: calc(#{var(--spacing-xl)} * -1);
-        margin-right: calc(#{var(--spacing-xl)} * -1);
-        background-color: transparent;
 
-        @include media('max', 'phone') {
-          margin-left: calc(#{var(--main-grid-margin)} * -1);
-          margin-right: calc(#{var(--main-grid-margin)} * -1);
-  
-        }
-      
+    p-accordiontab {
+      & > .p-accordion-tab {
+        @include accordion-container('base', 2);
       
         & > .p-accordion-header {
           .p-accordion-header-link {
-            padding-top: var(--spacing-l);
-            padding-bottom: var(--spacing-l);
-            border-radius: 0;
-            min-height: 5.6rem;
-
-            &:hover {
-              background-color: var(--theme-surface-200);
-            }
+            @include accordion-container('button', 2);
             
             .p-accordion-header-text {
-              @include text-default;
-              font-weight: 600;
+               @include accordion-container('button-text', 2);
             }
-          }
-          
-          &.p-highlight .p-accordion-header-link {
-            background-color: var(--theme-surface-200);
-          }
-        }
-
-        & > .p-toggleable-content > .p-accordion-content {
-          padding-top: var(--spacing-xxl);
-
-          &:has(> p-accordion:last-child) {
-            padding-bottom: var(--spacing-l);
           }
         }
 
         &.p-accordion-tab-active {
-          border-color: var(--theme-border-item);
-          background-color: var(--theme-surface2);
+          @include accordion-state('active', 2);
         }
 
         &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
-          border-color: var(--theme-border);
-        }
-      }
-
-      &:last-child > .p-accordion-tab {
-        border-bottom-width: 0;
-        
-        &,
-        &:not(.p-accordion-tab-active) .p-accordion-header-link,
-        .p-accordion-content {
-          border-bottom-right-radius: var(--radius-l);
-          border-bottom-left-radius: var(--radius-l);
+          @include accordion-state('hover', 2);
         }
       }
     }
-  }
-  & > .p-accordion.p-accordion--flush {
-      p-accordion {
-        p-accordiontab .p-accordion-tab.p-accordion-tab-active {
-          background-color: var(--theme-surface2-alt);
-        }
-      }
   }
 }
 
 
 // Accordion 3nd level
 // //////////////////
-
 p-accordion {
   p-accordion {
     p-accordion {
       & > .p-accordion {
-        gap: var(--spacing-s);
+        @include accordion-list('default', 3);
       }
       p-accordiontab {
         .p-accordion-tab {
-          @include tile-base;
-          margin-left: 0;
-          margin-right: 0;
-
+          @include accordion-container('base', 3);
 
           .p-accordion-header {
             .p-accordion-header-link {
-              padding-top: var(--spacing-l);
-              padding-bottom: var(--spacing-l);
-              min-height: 5.6rem;
-              border-radius: var(--radius-l);
-              color: currentColor;
-              transition: border-radius 0.4s ease;
-            }
+              @include accordion-container('button', 3);
 
-            &.p-highlight .p-accordion-header-link {
-              border-bottom-left-radius: 0;
-              border-bottom-right-radius: 0;
+              .p-accordion-header-text {
+                @include accordion-container('button-text', 3);
+              }
             }
           }
 
-          & > .p-toggleable-content > .p-accordion-content {
-            padding-left: var(--spacing-xl);
-            padding-right: var(--spacing-xl);
-            // background-color: var(--theme-item-surface);
-            border-bottom-left-radius: var(--radius-l);
-            border-bottom-right-radius: var(--radius-l);
-
-            @include media('max', 'phone') {
-              padding: var(--spacing-l) var(--spacing-xl);
-            }
+          &:not(.p-accordion-tab-active):has(> .p-accordion-header .p-accordion-header-link:hover) {
+            @include accordion-state('hover', 3);
           }
 
           &.p-accordion-tab-active {
-            @include tile-selected;
-            background-color: var(--theme-surface-alt);
+            @include accordion-state('active', 3);
           }
         }
-        &:last-child > .p-accordion-tab {
-          border-bottom-width: 1px;
-        }
+       
       }
     }
   }

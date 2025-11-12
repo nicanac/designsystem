@@ -50,6 +50,7 @@ p-card {
 
     .p-card-footer {
         @include card-footer;
+        padding-top: 0;
     }
 
     .p-tag-container {
@@ -99,6 +100,40 @@ p-card {
     &--row {
         @include card('row');
     }
+
+    // Tile card
+    &--bluetile {
+        @include bluetile('base');
+
+        .p-card-header {
+            font-size: var(--fz-text-xs);
+            color: var(--theme-primary);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .p-card-body {
+            flex-grow: 1;
+            padding: 0;
+        }
+
+        .p-card-content {
+            margin-top: 0;
+            position: relative;
+        }
+
+        .p-card-title {
+            @include text-large;
+            font-weight: 500;
+
+            @include bluetile('decoration');
+        }
+        
+        .p-card-footer {
+            @include text-small;
+            font-style: italic
+        }
+    }
 }
 
 .p-card-list {
@@ -127,7 +162,6 @@ p-card {
 
 
 // Card Link
-
 .p-card-link {
     max-width: 450px;
     width: 100%;
@@ -145,6 +179,14 @@ p-card {
     &:hover {
         .p-card {
             @include card('hover');     
+
+            &.p-card--bluetile {
+                @include bluetile('hover');
+
+                .p-card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
@@ -155,12 +197,28 @@ p-card {
             &--tile {
                 background-color: var(--theme-item-surface);
             }
+
+            &.p-card--bluetile {
+                @include bluetile('active');
+
+                .p-card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
     &:focus-visible {
         .p-card {
-            @include card('focus');     
+            @include card('focus');
+
+             &.p-card--bluetile {
+                @include bluetile('hover');
+
+                .p-card-title::before {
+                    display: none;
+                }
+            }
         }
     }
 
@@ -168,7 +226,15 @@ p-card {
         pointer-events: none;
 
         .p-card {
-            @include card('disabled');     
+            @include card('disabled'); 
+            
+             &.p-card--bluetile {
+                box-shadow: none;
+
+                .p-card-title::before {
+                    background-color: var(--theme-disabled-text);
+                }
+            }
         }
 
         .p-card-img {

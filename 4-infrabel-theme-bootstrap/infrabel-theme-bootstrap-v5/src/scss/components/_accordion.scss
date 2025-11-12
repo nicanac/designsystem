@@ -1,19 +1,16 @@
 .accordion {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-s);
-    width: 100%;
+    @include accordion-list;
 
     &.accordion-flush {
-        gap: 0;
+        @include accordion-list('flush');
     }
 }
 
 .accordion-item {
-    @include accordion-container( "default");
+    @include accordion-container($part:'base');
 
     .accordion-flush > & {
-        @include accordion-container( "flush");
+        @include accordion-container('base', 1, 'flush');
     }
     
     .accordion-flush > &:first-child {
@@ -22,31 +19,57 @@
         }
     }
 
-    &:has(> .accordion-header .accordion-button:hover),
-    &:has(> .accordion-collapse.show),
-    &:has(> .accordion-collapse.collapsing) {
-        border-color: var(--theme-border3);
-
-        .accordion-flush & {
-            @include accordion-container( "active");
-        }
+    &:has(> .accordion-header .accordion-button.collapsed:hover) {
+        @include accordion-state('hover');
     }
 
     &:has(> .accordion-collapse.show),
     &:has(> .accordion-collapse.collapsing) {
-        .accordion-flush & {
-            &:not(:first-child)::before {
-                opacity: 1;
-            }
+        @include accordion-state('active');
+
+        .accordion-flush > & {
+            @include accordion-state('active', 1, 'flush');
         }
     }
 
     &:has(> .accordion-header .accordion-button:disabled) {
-        @include accordion-container( "disabled");
+        @include accordion-state('disabled');
     }
 
-    &:has(> .accordion-header .accordion-button:focus-visible) {
-        @include accordion-container( "focus");
+
+    .accordion-collapse {
+        padding: 0 !important
+    }
+    .accordion-body {
+        @include accordion-container('content');
+    }
+
+    
+    //Focus
+    &:has(> .accordion-collapse.show),
+        &:has(> .accordion-collapse.collapsing) {
+           &:has(> .accordion-header .accordion-button:focus-visible) {
+                @include accordion-state($state:'focusStroke');
+
+                .accordion-item & {
+                    @include accordion-state($state:'focusStroke', $level:2);
+
+                    .accordion-item & {
+                        @include accordion-state($state:'focusStroke', $level:3);
+                    }
+                }
+            } 
+        }
+    &:has(> .accordion-header .accordion-button.collapsed:focus-visible) {
+        @include accordion-state($state:'focus');
+
+        .accordion-item & {
+            @include accordion-state($state:'focus', $level:2);
+
+            .accordion-item & {
+                @include accordion-state($state:'focus', $level:3);
+            }
+        }
     }
 }
 
@@ -56,195 +79,88 @@
 }
 
 .accordion-button {
-    @include accordion-button('default');
+    @include accordion-container('button', 1, 'default');
 
     .accordion-title {
-        @include accordion-title('default');
+        @include accordion-container('button-text', 1);
     }
 
-    .accordion-flush & {
-        @include accordion-button('flush');
-    }
 
     &.collapsed::after {
         transform: rotate(0deg);
     }
 
-    // &:not(.collapsed) {
-    //     @include accordion-button('active');
-    // }
-
     &:focus {
         outline: none;
         box-shadow: none;
     }
-
-            
-    .accordion-item:has(.show) > .accordion-header &,
-    .accordion-item:has(.collapsing) > .accordion-header &  {
-        border-bottom-left-radius: 0 !important;
-        border-bottom-right-radius: 0 !important;
-    }
-}
-
-.accordion-button-meta {
-    margin-left: auto;
 }
 
 .accordion-body {
-    padding: var(--spacing-l) var(--spacing-xl);
-    padding-top: 0;
-    @include text-small;
-
-    p {
-        margin-top: 0;
-    }
-
-    // & > p:last-child {
-    //     margin-bottom: 0;
-    // }
-
-  .accordion--faq & {
-    padding-left: var(--spacing-xxl);
-    padding-right: var(--spacing-xxl);
-
-  }
+    @include accordion-container('content');
 }
 
 .accordion-footer {
-    @include text-small;
-    padding-top: var(--spacing-l);
     padding-bottom: var(--spacing-l);
-    padding-left: var(--spacing-xl);
-    padding-right: var(--spacing-xl);
-    border-top: solid var(--theme-border-item) 1px;
-    border-bottom-left-radius: var(--accordion-radius);
-    border-bottom-right-radius: var(--accordion-radius);
-
-    @include tile-selected;
-
-    &:has(input[type="checkbox"]),
-    &:has(input[type="radio"]) {
-        padding-top: var(--spacing-s);
-        padding-bottom: var(--spacing-s);
-    }
+    padding-left: var(--accordion-padding);
+    padding-right: var(--accordion-padding);
 }
 
 // Accordion 2nd level 
 // //////////////////
 .accordion .accordion {
-    gap: 0;
-    margin-bottom: calc(#{var(--spacing-l)} * -1);
+    @include accordion-list('default', 2);
 
     & > .accordion-item {
-        @include accordion-container( "flush");
-        @include accordion-container( "level2");
+        @include accordion-container('base', 2);
 
-        &:first-child::before {
-            background-color: var(--theme-disabled-border);
-            opacity: 1;
-        }
-
-        &:last-child,
-        &:last-child > .accordion-header .accordion-button {
-            border-bottom-left-radius: var(--accordion-radius);
-            border-bottom-right-radius: var(--accordion-radius);
-        }
-
-        &:has(> .accordion-header .accordion-button:hover) {
-            border-color: var(--theme-border);
-
-            & > .accordion-header .accordion-button {
-                background-color: var(--theme-surface-200);
-            }
+        &:has(> .accordion-header .accordion-button.collapsed:hover) {
+            @include accordion-state('hover', 2);
         }
 
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                border-color: var(--theme-border-item);
-                background-color: var(--theme-surface2);
-
-                &::before {
-                    background-color:  var(--theme-border-item) !important;
-                    opacity: 1;
-                }
-                
-                & > .accordion-header .accordion-button {
-                    background-color: var(--theme-surface-200);
-                }
+                @include accordion-state('active', 2);
             }
         }
 
         & > .accordion-header .accordion-button {
-            @include accordion-button( "flush");
-            @include accordion-button( "level2");
+            @include accordion-container('button', 2);
 
             .accordion-title {
-                @include accordion-title( "level2");
-            }
-        }
-
-        & > .accordion-collapse {
-            padding-top: var(--spacing-xxl);
-        }
-    }
-}
-
-.accordion.accordion-flush .accordion {
-    & > .accordion-item {
-        &:first-child::before {
-            background-color: var(--theme-disabled-border);
-            opacity: 1;
-        }
-        &:last-child,
-        &:last-child > .accordion-header .accordion-button {
-            border-bottom-left-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-        
-        &:has(> .accordion-collapse.show),
-        &:has(> .accordion-collapse.collapsing) {
-            &, &:hover {
-                background-color: var(--theme-surface2-alt);
+                @include accordion-container('button-text', 2);
             }
         }
     }
 }
-
 
 
 // Accordion 3nd level
 // //////////////////
 .accordion .accordion .accordion {
-    gap: var(--spacing-s);
-    margin-bottom: 0;
+    @include accordion-list('default', 3);
 
     & > .accordion-item {
-        @include accordion-container( "default");
-        background-color: var(--theme-item-surface);
-
+        @include accordion-container('base', 3);
 
         & > .accordion-header .accordion-button {
-            border-radius: var(--accordion-radius);
-            @include accordion-button( "level2");
+            @include accordion-container('button', 3);
+
+            .accordion-title {
+                @include accordion-container('button-text', 3);
+            }
+        }
+
+        &:has(> .accordion-header .accordion-button.collapsed:hover) {
+            @include accordion-state('hover', 3);
         }
 
         &:has(> .accordion-collapse.show),
         &:has(> .accordion-collapse.collapsing) {
             &, &:hover {
-                @include accordion-container( "active");
-                background-color: var(--theme-surface-alt);
+                @include accordion-state('active', 3);
             }
-        }
-    }
-}
-.accordion.accordion-flush .accordion .accordion {
-    & > .accordion-item {
-        &:last-child,
-        &:last-child .accordion-button {
-            border-bottom-left-radius: var(--accordion-radius);
-            border-bottom-right-radius: var(--accordion-radius);
         }
     }
 }

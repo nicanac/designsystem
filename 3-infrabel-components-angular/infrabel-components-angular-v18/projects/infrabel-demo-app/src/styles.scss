@@ -1,7 +1,10 @@
 /* This SCSS is only used in the demo app. All changes should be made in infrabel-components-angular/scss */
-$fa-font-path: "../../../../../1-infrabel-designsystem/dist/assets/fonts";
-$path-to-assets: "../../../../../1-infrabel-designsystem/dist/assets";
-$path-to-images: "../../../../../1-infrabel-designsystem/dist/assets/images";
+$path-to-assets: "../../../../../1-infrabel-designsystem/src/assets";
+
+$path-to-fonts: "#{$path-to-assets}/fonts";
+$path-to-images: "#{$path-to-assets}/images";
+$fa-font-path: $path-to-fonts;
+
 @import "../../../../../2-infrabel-theme-primeng/dist/infrabel-theme-primeng-v17/infrabel-common.scss";
 :root {
   --demo-side-menu-width: 28rem;

@@ -11,6 +11,7 @@ import {
   BasketPageComponent,
   BreadcrumbPageComponent,
   ButtonComponent,
+  ButtonPlaceholderPageComponent,
   CardComponent,
   Checkbox3StateComponent,
   CheckboxComponent,
@@ -171,6 +172,12 @@ export const actionRoutes: Routes = [
     component: LinkButtonComponent,
     title: 'Button Link',
     data: { statusClass: StatusClass.VALIDATED, fileName: 'link-button.component'  },
+  },
+  {
+    path: 'placeholder-button',
+    component: ButtonPlaceholderPageComponent,
+    title: 'Button Placeholder',
+    data: { statusClass: StatusClass.VALIDATED, fileName: 'button-placeholder-page.component'  },
   },
 ];
 export const formRoutes: Routes = [
