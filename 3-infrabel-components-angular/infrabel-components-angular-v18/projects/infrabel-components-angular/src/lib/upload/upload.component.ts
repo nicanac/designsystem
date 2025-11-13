@@ -230,7 +230,7 @@ export class UploadComponent implements OnInit {
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
   private urlDocumentPatternRegex =
-    '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+    '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';  
 
   /**
    * Creates a new instance of the UploadComponent class.
@@ -449,6 +449,12 @@ export class UploadComponent implements OnInit {
                   event.type.toString(),
                 ),
               });
+              this.uploadedFiles.push({
+              name: file.name,
+              fileUploaded: file,
+              inputReadonly: true,
+              thumbnailUrl: './assets/images/Light_Image-S.png',
+            });
               this.onError.emit({ files: [file] });
             }
             this.inProgressFiles = this.inProgressFiles.filter(
@@ -482,6 +488,12 @@ export class UploadComponent implements OnInit {
               e.colno,
             ),
           });
+          this.uploadedFiles.push({
+              name: file.name,
+              fileUploaded: file,
+              inputReadonly: true,
+              thumbnailUrl: './assets/images/Light_Image-S.png',
+            });
           this.onError.emit({ files: [file], error: e });
         }
         this.inProgressFiles = this.inProgressFiles.filter(

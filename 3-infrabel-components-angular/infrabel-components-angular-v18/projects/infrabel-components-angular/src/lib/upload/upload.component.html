@@ -142,9 +142,9 @@
                       aria-label="Loading image preview"
                     ></p-skeleton>
                   } @else {
-                    <i 
-                    class="fas fa-circle-check color-success"
-                    aria-label="Upload successful"
+                    <i
+                      class="fas fa-circle-check color-success"
+                      aria-label="Upload successful"
                     ></i>
                   }
                 </div>
@@ -177,6 +177,13 @@
         <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">
           @for (message of messages; track message; let i2 = $index) {
             <li class="listbox-item --file border-error">
+              <div class="file-display">             
+                <img
+                  src="./assets/images/Light_Image-S.png"
+                  class="thumbnail-image"
+                  alt="Default image for failed upload"
+                />                
+              </div>
               <span class="listbox-item-content">
                 {{ getFailedFileName(i2) }}
                 <small class="listbox-item-description">{{
@@ -218,8 +225,9 @@
                     (error)="handleImageError($event)"
                   />
                 } @else {
-                  <i class="fas fa-circle-check color-success"
-                  aria-label="Upload successful"
+                  <i
+                    class="fas fa-circle-check color-success"
+                    aria-label="Upload successful"
                   ></i>
                 }
               </div>
