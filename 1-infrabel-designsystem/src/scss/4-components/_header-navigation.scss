@@ -107,3 +107,14 @@ header {
     display: none;
   }
 }
+
+.p-button.p-button--header {
+  font-size: var(--fz-text-s);
+  padding-top: var(--spacing-xs);
+  padding-bottom: var(--spacing-xs);
+  border-radius: var(--radius-s);
+  
+  &:hover {
+    background-color: var(--theme-cyanblue-50);
+  }
+}
