@@ -1,5 +1,6 @@
 @mixin make-sidesheet-container {
     --sidebar-padding: var(--spacing-l);
+    --sidebar-right-margin: var(--spacing-m);
 
     outline: solid var(--theme-overlay-transparent) 150vw;
     background: var(--theme-surface2);
@@ -30,11 +31,13 @@
 
         @include media("min", "phone") {
             --sidebar-padding: var(--spacing-xl);
+            --sidebar-right-margin: var(--spacing-xs);
             max-width: 51rem;
         }
 
         @include media("min", "desktop") {
             --sidebar-padding: var(--spacing-section-s);
+            --sidebar-right-margin: var(--spacing-m);
         }
 }
 
@@ -52,9 +55,10 @@
 
 
 @mixin make-sidesheet-body {
-    padding: 0 var(--sidebar-padding);
+    padding: 0 calc(#{var(--sidebar-padding)} - #{var(--sidebar-right-margin)})  0 var(--sidebar-padding);
     padding-bottom: var(--spacing-3xl);
-    @include make-custom-scrollbar;
+    margin-right: var(--sidebar-right-margin);
+    @include make-custom-scrollbar($bgColor : var(--theme-surface2));
 }
 
 @mixin make-sidesheet-footer {
