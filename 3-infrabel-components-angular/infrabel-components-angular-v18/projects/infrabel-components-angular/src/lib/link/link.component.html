@@ -3,6 +3,7 @@
     <a
       [routerLink]="routerLink"
       routerLinkActive="--active"
+      [routerLinkActiveOptions]="{ exact: true }"
       [ngClass]="{
         'p-button': displayAsButton,
         'p-button-icon-only': !linkLabel && displayAsButton,
