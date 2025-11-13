@@ -9,6 +9,7 @@ import {
 } from '@angular/common/http';
 import {
   Component,
+  CUSTOM_ELEMENTS_SCHEMA,
   EventEmitter,
   Input,
   OnInit,
@@ -46,6 +47,7 @@ import {
   UploadFile,
 } from './upload.interface';
 import { TranslocoDirective, translate } from '@jsverse/transloco';
+import { SkeletonModule } from 'primeng/skeleton';
 
 @Component({
   selector: 'inf-upload',
@@ -60,7 +62,9 @@ import { TranslocoDirective, translate } from '@jsverse/transloco';
     AvatarModule,
     TranslocoDirective,
     FileUploadDragDropDirective,
+    SkeletonModule,
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './upload.component.html',
   styleUrl: './upload.component.scss',
 })
@@ -226,7 +230,7 @@ export class UploadComponent implements OnInit {
 
   private defaultPatternRegex = '[a-zA-Z0-9\\s_-]*';
   private urlDocumentPatternRegex =
-    '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';
+    '(https?://)?([\\da-z.-]+)\\.([a-z.]{2,6})[/\\w .-]*/?';  
 
   /**
    * Creates a new instance of the UploadComponent class.
@@ -338,6 +342,28 @@ export class UploadComponent implements OnInit {
   }
 
   /**
+   * Supported MIME types for image thumbnail preview.
+   */
+  private readonly SUPPORTED_IMAGE_TYPES = [
+    'image/jpeg',
+    'image/png',
+    'image/gif',
+    'image/webp',
+    'image/svg+xml'
+  ] as const;
+  /**
+   * Determines if a file is an image based on its MIME type.
+   * @param file - The file to check.
+   * @returns True if the file is a supported image type, false otherwise.
+   */
+  isImage(file: File | undefined): boolean {
+    if (!file) {
+      return false;
+    }
+    return this.SUPPORTED_IMAGE_TYPES.includes(file.type as any);
+  }
+
+  /**
    * Upload a file based on its name.
    * @param name - File name.
    */
@@ -361,6 +387,10 @@ export class UploadComponent implements OnInit {
     if (!inProgressFile) {
       return;
     }
+
+    inProgressFile.file = file;
+
+    inProgressFile.fileUploaded = file;
 
     this.count++;
     inProgressFile.start = true;
@@ -398,13 +428,17 @@ export class UploadComponent implements OnInit {
             inProgressFile.progress = 100;
             inProgressFile.estimatedTimeRemaining = '0s';
             if (event.status >= 200 && event.status < 300) {
-              this.uploadedFiles.push({
-                name: file.name,
-                fileUploaded: file,
-                inputReadonly: true,
+              this.generateThumbnail(file).then((thumbnailUrl) => {
+                inProgressFile.thumbnailUrl = thumbnailUrl;
+                this.uploadedFiles.push({
+                  name: file.name,
+                  fileUploaded: file,
+                  inputReadonly: true,
+                  thumbnailUrl: thumbnailUrl,
+                });
+                this.addFormControl(file.name);
+                this.onUpload.emit({ originalEvent: event, files: [file] });
               });
-              this.addFormControl(file.name);
-              this.onUpload.emit({ originalEvent: event, files: [file] });
             } else {
               this.fileUpload.msgs.push({
                 severity: 'error',
@@ -415,6 +449,12 @@ export class UploadComponent implements OnInit {
                   event.type.toString(),
                 ),
               });
+              this.uploadedFiles.push({
+              name: file.name,
+              fileUploaded: file,
+              inputReadonly: true,
+              thumbnailUrl: './assets/images/Light_Image-S.png',
+            });
               this.onError.emit({ files: [file] });
             }
             this.inProgressFiles = this.inProgressFiles.filter(
@@ -448,6 +488,12 @@ export class UploadComponent implements OnInit {
               e.colno,
             ),
           });
+          this.uploadedFiles.push({
+              name: file.name,
+              fileUploaded: file,
+              inputReadonly: true,
+              thumbnailUrl: './assets/images/Light_Image-S.png',
+            });
           this.onError.emit({ files: [file], error: e });
         }
         this.inProgressFiles = this.inProgressFiles.filter(
@@ -459,6 +505,43 @@ export class UploadComponent implements OnInit {
     if (this.count === this.fileUpload.files.length) {
       this.fileUpload.clear();
     }
+  }
+
+  /**
+   * Generates a base64-encoded data URL for image file preview.
+   * @param file - The image file to generate a thumbnail for.
+   * @returns A promise that resolves to a data URL string.
+   * @throws {Error} If the file cannot be read or is not a valid image.
+   */
+  generateThumbnail(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        const result = e.target?.result;
+        if (typeof result === 'string') {
+          resolve(result);
+        } else {
+          reject(new Error('Failed to read file as data URL'));
+        }
+      };
+
+      reader.onerror = (error) => {
+        reject(new Error(`Failed to read file: ${file.name}`));
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /**
+   * Handles the error event triggered when an image fails to load.
+   * Replaces the failed image source with a default fallback image.
+   * @param event - The error event triggered during image loading.
+   */
+  handleImageError(event: Event) {
+    const target = event.target as HTMLImageElement;
+    target.src = './assets/images/Light_Image-S.png';
   }
 
   /**

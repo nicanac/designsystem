@@ -134,6 +134,20 @@
                     ></p-progressBar>
                   </small>
                 </span>
+                <div class="file-display">
+                  @if (file.progress < 100 && isImage(file.fileUploaded)) {
+                    <p-skeleton
+                      height="50px"
+                      class="p-skeleton--image"
+                      aria-label="Loading image preview"
+                    ></p-skeleton>
+                  } @else {
+                    <i
+                      class="fas fa-circle-check color-success"
+                      aria-label="Upload successful"
+                    ></i>
+                  }
+                </div>
                 <span class="p-buttonset listbox-item-remove">
                   <!--<i class="fa-solid fa-upload"></i>-->
                   <p-button
@@ -147,7 +161,7 @@
                   </p-button>
                   <p-button
                     pRipple
-                    icon="fa fa-trash"
+                    icon="fa fa-remove"
                     [text]="true"
                     (click)="deleteFile(i1)"
                     class="p-button-icon-only"
@@ -163,6 +177,13 @@
         <ul class="file-upload-list uploaded-failed-files listbox mb-xxl">
           @for (message of messages; track message; let i2 = $index) {
             <li class="listbox-item --file border-error">
+              <div class="file-display">             
+                <img
+                  src="./assets/images/Light_Image-S.png"
+                  class="thumbnail-image"
+                  alt="Default image for failed upload"
+                />                
+              </div>
               <span class="listbox-item-content">
                 {{ getFailedFileName(i2) }}
                 <small class="listbox-item-description">{{
@@ -195,7 +216,21 @@
               class="uploaded-success-row listbox-item --file border-success"
               [ngClass]="{ 'ng-invalid': hasNameInErrors(i3) }"
             >
-              <i class="fas fa-circle-check color-success"></i>
+              <div class="file-display">
+                @if (isImage(file.fileUploaded)) {
+                  <img
+                    [src]="file.thumbnailUrl"
+                    class="thumbnail-image"
+                    alt="Uploaded image preview"
+                    (error)="handleImageError($event)"
+                  />
+                } @else {
+                  <i
+                    class="fas fa-circle-check color-success"
+                    aria-label="Upload successful"
+                  ></i>
+                }
+              </div>
               <span class="listbox-item-content">
                 {{ file.name }}
 
